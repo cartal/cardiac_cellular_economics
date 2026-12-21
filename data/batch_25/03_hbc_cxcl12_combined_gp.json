@@ -1,0 +1,192 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "nc_03_hbc_cxcl12_combined_gp_v1",
+    "reference_origin": "Lotfollahi-lab/nichecompass-reproducibility xenium_human_breast_cancer.ipynb (Birk et al., Nature Genetics 2025)",
+    "platform": "10x Xenium (Human Breast Carcinoma targeted spatial panel)",
+    "nichecompass_version": "0.3.3",
+    "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+  },
+  "niche_metadata": {
+    "niche_id": "hbc_niche_fb_lymphoid",
+    "niche_name": "FB-Lymphoid Stromal Exclusion Zone",
+    "disease_indication": {
+      "label": "invasive breast carcinoma",
+      "mondo_id": "MONDO:0007254",
+      "efo_id": "EFO:0000305",
+      "tissue_uberon_id": "UBERON:0000310"
+    },
+    "progression_covariate": {
+      "name": "cd8_t_cell_stromal_exclusion_index",
+      "scale": "ordinal_0_to_3",
+      "direction": "higher_indicates_advanced_microenvironmental_remodelling"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "Myofibroblast_CAF",
+      "cell_ontology_id": "CL:0000186",
+      "proportion_in_niche": 0.31,
+      "mean_cells_per_donor_niche": 2840,
+      "primary_spatial_neighbours": [
+        "CD4_T_Cell",
+        "Invasive_Tumour_Epithelial"
+      ]
+    },
+    {
+      "cell_type": "CD4_T_Cell",
+      "cell_ontology_id": "CL:0000624",
+      "proportion_in_niche": 0.34,
+      "mean_cells_per_donor_niche": 3120,
+      "primary_spatial_neighbours": [
+        "Myofibroblast_CAF",
+        "Invasive_Tumour_Epithelial"
+      ]
+    },
+    {
+      "cell_type": "Invasive_Tumour_Epithelial",
+      "cell_ontology_id": "CL:0001063",
+      "proportion_in_niche": 0.35,
+      "mean_cells_per_donor_niche": 3210,
+      "primary_spatial_neighbours": [
+        "Myofibroblast_CAF",
+        "CD4_T_Cell"
+      ]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "CXCL12_combined_GP",
+      "programme_type": "combined_interaction_gp",
+      "prior_mask_sources": [
+        "OmniPath",
+        "NicheNet_v2"
+      ],
+      "candidate_sender_cell_type": "Myofibroblast_CAF",
+      "candidate_receiver_cell_type": "CD4_T_Cell",
+      "prior_masked_genes": [
+        {
+          "symbol": "CXCL12",
+          "ensembl_id": "ENSG00000107562",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.95,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CXCR4",
+          "ensembl_id": "ENSG00000121966",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.89,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "ACKR3",
+          "ensembl_id": "ENSG00000144476",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.72,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CD44",
+          "ensembl_id": "ENSG00000026508",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.78,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "VIM",
+          "ensembl_id": "ENSG00000026025",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.73,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "STAT3",
+          "ensembl_id": "ENSG00000168610",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.68,
+          "circularity_flag": "PRIOR_MASKED"
+        }
+      ],
+      "de_novo_addon_genes": [
+        {
+          "symbol": "FAP",
+          "ensembl_id": "ENSG00000078098",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.88,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "PDPN",
+          "ensembl_id": "ENSG00000162493",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.82,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "C3",
+          "ensembl_id": "ENSG00000125730",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.75,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "CFD",
+          "ensembl_id": "ENSG00000197766",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.69,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        }
+      ]
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "10_to_15",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 1.76,
+      "receiver_intrinsic_niche_de_effect": 1.04,
+      "receiver_intrinsic_empirical_p": 0.0007,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "cd8_t_cell_stromal_exclusion_index",
+      "pseudobulk_spearman_rho": 0.68,
+      "pseudobulk_p_value": 0.0105,
+      "lodo_sign_consistent": true,
+      "lodo_min_rho": 0.58
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": true
+    }
+  },
+  "normalised_efo": {
+    "input_id": "EFO:0000305",
+    "ontology": "EFO",
+    "iri": "http://www.ebi.ac.uk/efo/EFO_0000305",
+    "label": "breast carcinoma",
+    "synonyms": [
+      "breast cancer",
+      "breast cancer, NOS",
+      "breast carcinoma"
+    ],
+    "normalisation_source": "EMBL-EBI OLS4"
+  },
+  "normalised_mondo": {
+    "input_id": "MONDO:0007254",
+    "ontology": "MONDO",
+    "iri": "http://purl.obolibrary.org/obo/MONDO_0007254",
+    "label": "breast cancer",
+    "synonyms": [
+      "breast tumor",
+      "mammary tumor",
+      "primary breast cancer"
+    ],
+    "normalisation_source": "EMBL-EBI OLS4"
+  }
+}

@@ -50,6 +50,7 @@ def run_from_research_bundle(
     bundle_path: str | Path,
     output_dir: str | Path = "output",
     run_live_integrity_checks: bool = False,
+    fdr_ledger_path: str | Path | None = None,
 ) -> tuple[HierarchicalDossier, dict[str, str]]:
     """Deterministically verify, screen retractions, adjudicate, and render a bundle."""
     nc_input = load_fixture(fixture_path)
@@ -192,7 +193,7 @@ def run_from_research_bundle(
     svg_path = out_dir / "mechanism_figure.svg"
     png_path = out_dir / "mechanism_figure.png"
     html_path = out_dir / "report.html"
-    fdr_path = out_dir / "online_fdr_ledger.json"
+    fdr_path = Path(fdr_ledger_path) if fdr_ledger_path is not None else (out_dir / "online_fdr_ledger.json")
 
     dossier_json_path.write_text(dossier.model_dump_json(indent=2), encoding="utf-8")
     dossier_md_path.write_text(render_dossier_markdown(dossier), encoding="utf-8")

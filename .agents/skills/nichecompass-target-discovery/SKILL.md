@@ -55,7 +55,7 @@ Record every subagent's `conversation_id`, `delegation_contract`, `queries_execu
 
 ### Step 4: Publish Visualisation-First Explorer Directly Inside Antigravity
 Follow the `generative_ui` skill to publish a standalone, theme-adaptive HTML Artifact (`UserFacing: true`, `RequestFeedback: false`) featuring:
-- **Fig 1**: BioRender-style Mechanistic Pathway SVG
+- **Fig 1**: BioRender-style Mechanistic Pathway SVG (**for batch/portfolio runs, you MUST inline-embed the generated `mechanism_figure.svg` of EVERY `PROMOTE` programme inside a dedicated interactive gallery tab with unique SVG marker IDs so no promoted mechanism figure is ever omitted**).
 - **Fig 2**: Interactive Target Decoder Weight, Provenance & Tractability SVG Lollipop Chart
 - **Fig 3**: Interactive Gene-by-Atlas Orthogonal Corroboration SVG Heatmap Matrix
 - **Fig 4**: Interactive 2D Adversarial Risk Matrix + Cross-Examination Weak-Evidence Linkage Graph

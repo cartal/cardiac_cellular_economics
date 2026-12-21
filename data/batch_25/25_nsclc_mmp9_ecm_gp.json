@@ -1,0 +1,192 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "nc_25_nsclc_mmp9_ecm_gp_v1",
+    "reference_origin": "Lotfollahi-lab/nichecompass-reproducibility nanostring_cosmx_human_nsclc.ipynb (Birk et al., Nature Genetics 2025)",
+    "platform": "NanoString CosMx SMI (Human NSCLC 960-plex spatial panel)",
+    "nichecompass_version": "0.3.3",
+    "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+  },
+  "niche_metadata": {
+    "niche_id": "nsclc_niche_08_stroma",
+    "niche_name": "Stroma ECM Remodelling Zone",
+    "disease_indication": {
+      "label": "non-small cell lung carcinoma",
+      "mondo_id": "MONDO:0005233",
+      "efo_id": "EFO:0003060",
+      "tissue_uberon_id": "UBERON:0002048"
+    },
+    "progression_covariate": {
+      "name": "collagen_crosslinking_fibrosis_score",
+      "scale": "ordinal_0_to_3",
+      "direction": "higher_indicates_advanced_microenvironmental_remodelling"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "Infiltrating_Macrophage",
+      "cell_ontology_id": "CL:0000235",
+      "proportion_in_niche": 0.31,
+      "mean_cells_per_donor_niche": 2840,
+      "primary_spatial_neighbours": [
+        "Myofibroblast_CAF",
+        "NSCLC_Tumour_Epithelial"
+      ]
+    },
+    {
+      "cell_type": "Myofibroblast_CAF",
+      "cell_ontology_id": "CL:0000186",
+      "proportion_in_niche": 0.34,
+      "mean_cells_per_donor_niche": 3120,
+      "primary_spatial_neighbours": [
+        "Infiltrating_Macrophage",
+        "NSCLC_Tumour_Epithelial"
+      ]
+    },
+    {
+      "cell_type": "NSCLC_Tumour_Epithelial",
+      "cell_ontology_id": "CL:0001063",
+      "proportion_in_niche": 0.35,
+      "mean_cells_per_donor_niche": 3210,
+      "primary_spatial_neighbours": [
+        "Infiltrating_Macrophage",
+        "Myofibroblast_CAF"
+      ]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "MMP9_ITGB1_combined_GP",
+      "programme_type": "combined_interaction_gp",
+      "prior_mask_sources": [
+        "OmniPath",
+        "NicheNet_v2"
+      ],
+      "candidate_sender_cell_type": "Infiltrating_Macrophage",
+      "candidate_receiver_cell_type": "Myofibroblast_CAF",
+      "prior_masked_genes": [
+        {
+          "symbol": "MMP9",
+          "ensembl_id": "ENSG00000100985",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.9,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "MMP2",
+          "ensembl_id": "ENSG00000087245",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.84,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "ITGB1",
+          "ensembl_id": "ENSG00000150093",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.85,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CD44",
+          "ensembl_id": "ENSG00000026508",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.82,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "COL1A1",
+          "ensembl_id": "ENSG00000108821",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.83,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "TIMP1",
+          "ensembl_id": "ENSG00000102265",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.77,
+          "circularity_flag": "PRIOR_MASKED"
+        }
+      ],
+      "de_novo_addon_genes": [
+        {
+          "symbol": "LOX",
+          "ensembl_id": "ENSG00000113083",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.88,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "PLOD2",
+          "ensembl_id": "ENSG00000152952",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.83,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "SERPINH1",
+          "ensembl_id": "ENSG00000149257",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.78,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "COL3A1",
+          "ensembl_id": "ENSG00000168542",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.75,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        }
+      ]
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "5_to_10",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 1.66,
+      "receiver_intrinsic_niche_de_effect": 0.96,
+      "receiver_intrinsic_empirical_p": 0.0013,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "collagen_crosslinking_fibrosis_score",
+      "pseudobulk_spearman_rho": 0.64,
+      "pseudobulk_p_value": 0.0149,
+      "lodo_sign_consistent": true,
+      "lodo_min_rho": 0.52
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": true
+    }
+  },
+  "normalised_efo": {
+    "input_id": "EFO:0003060",
+    "ontology": "EFO",
+    "iri": "http://www.ebi.ac.uk/efo/EFO_0003060",
+    "label": "non-small cell lung carcinoma",
+    "synonyms": [
+      "NSCLC - non-small cell lung cancer",
+      "NSCLC",
+      "non-small cell cancer of lung"
+    ],
+    "normalisation_source": "EMBL-EBI OLS4"
+  },
+  "normalised_mondo": {
+    "input_id": "MONDO:0005233",
+    "ontology": "MONDO",
+    "iri": "http://purl.obolibrary.org/obo/MONDO_0005233",
+    "label": "non-small cell lung carcinoma",
+    "synonyms": [
+      "NSCLC - non-small cell lung cancer",
+      "NSCLC",
+      "non-small cell cancer of lung"
+    ],
+    "normalisation_source": "EMBL-EBI OLS4"
+  }
+}

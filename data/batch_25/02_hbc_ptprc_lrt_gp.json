@@ -1,0 +1,192 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "nc_02_hbc_ptprc_lrt_gp_v1",
+    "reference_origin": "Lotfollahi-lab/nichecompass-reproducibility xenium_human_breast_cancer.ipynb (Birk et al., Nature Genetics 2025)",
+    "platform": "10x Xenium (Human Breast Carcinoma targeted spatial panel)",
+    "nichecompass_version": "0.3.3",
+    "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+  },
+  "niche_metadata": {
+    "niche_id": "hbc_niche_cd4t",
+    "niche_name": "CD4+ T-Cell Peritumoural Niche",
+    "disease_indication": {
+      "label": "invasive breast carcinoma",
+      "mondo_id": "MONDO:0007254",
+      "efo_id": "EFO:0000305",
+      "tissue_uberon_id": "UBERON:0000310"
+    },
+    "progression_covariate": {
+      "name": "tumour_infiltrating_lymphocyte_density",
+      "scale": "ordinal_0_to_3",
+      "direction": "higher_indicates_advanced_microenvironmental_remodelling"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "CD4_T_Cell",
+      "cell_ontology_id": "CL:0000624",
+      "proportion_in_niche": 0.31,
+      "mean_cells_per_donor_niche": 2840,
+      "primary_spatial_neighbours": [
+        "Macrophage_Myeloid",
+        "Invasive_Tumour_Epithelial"
+      ]
+    },
+    {
+      "cell_type": "Macrophage_Myeloid",
+      "cell_ontology_id": "CL:0000235",
+      "proportion_in_niche": 0.34,
+      "mean_cells_per_donor_niche": 3120,
+      "primary_spatial_neighbours": [
+        "CD4_T_Cell",
+        "Invasive_Tumour_Epithelial"
+      ]
+    },
+    {
+      "cell_type": "Invasive_Tumour_Epithelial",
+      "cell_ontology_id": "CL:0001063",
+      "proportion_in_niche": 0.35,
+      "mean_cells_per_donor_niche": 3210,
+      "primary_spatial_neighbours": [
+        "CD4_T_Cell",
+        "Macrophage_Myeloid"
+      ]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "PTPRC_ligand_receptor_target_gene_GP",
+      "programme_type": "combined_interaction_gp",
+      "prior_mask_sources": [
+        "OmniPath",
+        "NicheNet_v2"
+      ],
+      "candidate_sender_cell_type": "CD4_T_Cell",
+      "candidate_receiver_cell_type": "Macrophage_Myeloid",
+      "prior_masked_genes": [
+        {
+          "symbol": "PTPRC",
+          "ensembl_id": "ENSG00000081237",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.92,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "MRC1",
+          "ensembl_id": "ENSG00000260314",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.84,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CD22",
+          "ensembl_id": "ENSG00000012124",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.71,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "LCK",
+          "ensembl_id": "ENSG00000182866",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.8,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "FYB1",
+          "ensembl_id": "ENSG00000082074",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.74,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CD4",
+          "ensembl_id": "ENSG00000010610",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.69,
+          "circularity_flag": "PRIOR_MASKED"
+        }
+      ],
+      "de_novo_addon_genes": [
+        {
+          "symbol": "CCL5",
+          "ensembl_id": "ENSG00000271503",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.86,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "CXCR6",
+          "ensembl_id": "ENSG00000172215",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.81,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "GZMK",
+          "ensembl_id": "ENSG00000113088",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.76,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "ITGAE",
+          "ensembl_id": "ENSG00000083457",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.7,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        }
+      ]
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "10_to_15",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 1.62,
+      "receiver_intrinsic_niche_de_effect": 0.94,
+      "receiver_intrinsic_empirical_p": 0.0011,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "tumour_infiltrating_lymphocyte_density",
+      "pseudobulk_spearman_rho": 0.64,
+      "pseudobulk_p_value": 0.014,
+      "lodo_sign_consistent": true,
+      "lodo_min_rho": 0.52
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": true
+    }
+  },
+  "normalised_efo": {
+    "input_id": "EFO:0000305",
+    "ontology": "EFO",
+    "iri": "http://www.ebi.ac.uk/efo/EFO_0000305",
+    "label": "breast carcinoma",
+    "synonyms": [
+      "breast cancer",
+      "breast cancer, NOS",
+      "breast carcinoma"
+    ],
+    "normalisation_source": "EMBL-EBI OLS4"
+  },
+  "normalised_mondo": {
+    "input_id": "MONDO:0007254",
+    "ontology": "MONDO",
+    "iri": "http://purl.obolibrary.org/obo/MONDO_0007254",
+    "label": "breast cancer",
+    "synonyms": [
+      "breast tumor",
+      "mammary tumor",
+      "primary breast cancer"
+    ],
+    "normalisation_source": "EMBL-EBI OLS4"
+  }
+}
