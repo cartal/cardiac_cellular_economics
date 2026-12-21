@@ -1,0 +1,83 @@
+# Commercial Licence Policy for NicheCompass Mechanistic Target Discovery
+# Enforced programmatically by src/nichecompass_agent/compliance/.
+
+permitted_sources:
+  open_targets:
+    licence: "Apache-2.0"
+    status: "PERMITTED"
+  ols4:
+    licence: "Apache-2.0 / CC BY 4.0"
+    status: "PERMITTED"
+  pubmed_eutilities:
+    licence: "Public Domain (NLM)"
+    status: "PERMITTED"
+  europe_pmc:
+    licence: "CC BY 4.0 / Open Access"
+    status: "PERMITTED"
+  pubtator3:
+    licence: "Public Domain (NLM)"
+    status: "PERMITTED"
+  biorxiv_medrxiv:
+    licence: "Preprint API (metadata and open-access text)"
+    status: "PERMITTED"
+  signor_4:
+    licence: "CC BY 4.0"
+    status: "PERMITTED"
+  humanbase:
+    licence: "CC BY 4.0"
+    status: "PERMITTED"
+  paxdb_6:
+    licence: "CC BY 4.0"
+    status: "PERMITTED"
+  pdc_cptac:
+    licence: "CC BY 4.0"
+    status: "PERMITTED"
+
+conditional_sources:
+  omnipath:
+    required_params:
+      license: "commercial"
+    notes: "Hardcode license=commercial on every OmniPath REST or Python client request."
+  human_protein_atlas:
+    licence: "CC BY 4.0 (core)"
+    excluded_subsets:
+      - "AlphaFold3"
+      - "ProteinTalks-DB"
+      - "GTEx"
+      - "TCGA"
+      - "DepMap"
+      - "OpenCell"
+      - "BioPlex"
+    notes: "Strip third-party non-commercial or user-restricted subsections."
+  decoupler_py:
+    blocked_methods:
+      - "viper"
+    required_params:
+      license: "commercial"
+  maayan_set_search:
+    apis:
+      - "Rummagene"
+      - "RummaGEO"
+      - "L2S2"
+      - "SigCom LINCS"
+    notes: "Confirm institutional MSIP commercial terms prior to production fan-out."
+
+blocked_sources:
+  - name: "SemMedDB"
+    reason: "Deprecated December 2024 and blocked for commercial use by individual UMLS licensing."
+  - name: "Enrichr"
+    reason: "Requires commercial licence from Mount Sinai Innovation Partners (MSIP)."
+  - name: "ARCHS4"
+    reason: "Non-commercial data restriction; requires MSIP commercial licence."
+  - name: "Human Cytokine Dictionary"
+    reason: "Underlying Parse Biosciences data distributed under CC BY-NC 4.0."
+  - name: "DisGeNET"
+    reason: "Free academic tier prohibits commercial use and redistribution."
+  - name: "KEGG"
+    reason: "Commercial API and redistribution require a paid licence."
+  - name: "COSMIC"
+    reason: "Commercial use requires a paid licence."
+  - name: "OncoKB"
+    reason: "Commercial use requires a paid licence."
+  - name: "decoupler.viper"
+    reason: "Non-commercial software licence."

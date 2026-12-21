@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nichecompass-agent"
+version = "0.1.0"
+description = "Falsifiable multi-agentic workflow for NicheCompass mechanistic spatial target discovery."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pydantic>=2.9.0,<3.0.0",
+    "pydantic-settings>=2.6.0",
+    "pydantic-ai>=0.1.0",
+    "langgraph>=1.0.0",
+    "langgraph-checkpoint-sqlite>=2.0.0",
+    "google-genai>=1.0.0",
+    "httpx>=0.28.0",
+    "tenacity>=9.0.0",
+    "pyyaml>=6.0.2",
+    "typer>=0.15.0",
+    "rich>=13.9.0",
+    "svgwrite>=1.4.3",
+    "cairosvg>=2.7.1",
+    "jinja2>=3.1.4",
+    "python-dotenv>=1.0.1",
+    "fastmcp>=2.0.0",
+    "diskcache>=5.6.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "respx>=0.22.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+]
+spatial = [
+    "anndata>=0.11.0",
+    "spatialdata>=0.3.0",
+    "scanpy>=1.10.0",
+    "decoupler>=2.0.0",
+    "liana>=1.4.0",
+    "pyucell>=0.1.0",
+    "cellxgene-census>=1.17.0",
+    "acro>=1.1.0",
+    "online-fdr>=0.2.0",
+    "runcrate>=0.6.0",
+    "scipy>=1.14.0",
+    "pandas>=2.2.0",
+    "pyarrow>=18.0.0",
+]
+literature = [
+    "paper-qa>=5.0.0",
+    "sentence-transformers>=3.3.0",
+    "docling>=2.10.0",
+]
+
+[project.scripts]
+nichecompass-agent = "nichecompass_agent.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nichecompass_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["nichecompass_agent"]
+mypy_path = "src"
