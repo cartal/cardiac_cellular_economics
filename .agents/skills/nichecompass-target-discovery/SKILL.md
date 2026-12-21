@@ -30,8 +30,13 @@ Use this skill whenever the user supplies a NicheCompass spatial gene programme 
 
 ## Execution Procedure
 
-### Step 0: Auto-Open Real-Time Pipeline Visualiser Inline in Chat
-Before starting ingestion, create a compact, flush inline HTML artifact (`pipeline_live_status.html`, `<= 420px` tall, `bg-transparent`, following `generative_ui`) in the conversation's artifact directory (`UserFacing: true`, `RequestFeedback: false`) **and immediately embed it inline in your chat message using `<agent-embed src="file:///<artifact_dir>/pipeline_live_status.html"></agent-embed>`** so it opens and activates automatically in front of the user with zero manual clicking. Update `pipeline_live_status.html` in place and re-embed at major phase transitions (Phase A -> Phase B -> Integrity & Adjudication -> Complete) alongside `update_steps`.
+### Step 0: Auto-Open Reproducible Real-Time Pipeline Visualiser Inline in Chat
+**Strict UI Reproducibility Mandate**: NEVER hand-write ad-hoc HTML, cards, or progress bars for `pipeline_live_status.html`. Always generate its HTML deterministically via `nichecompass_agent.ui_templates.render_live_pipeline_dag_html(PipelineLiveStatus(...))` so every run across every chat renders the exact same canonical 5-stage, 12-node SVG DAG:
+```bash
+source env/load_env.sh agent
+python3 -c "from nichecompass_agent.ui_templates import PipelineLiveStatus, render_live_pipeline_dag_html; print(render_live_pipeline_dag_html(PipelineLiveStatus(programme_label='MY_PROGRAMME', current_stage=1, stage_subtitle='Stage 1: Ingesting fixture and sealing SHA-256 spec...')))"
+```
+Write that exact returned HTML string to `<artifact_dir>/pipeline_live_status.html` using `write_file` (`UserFacing: true`, `RequestFeedback: false`) and **immediately embed it inline in chat via `<agent-embed src="file:///<artifact_dir>/pipeline_live_status.html"></agent-embed>`**. Re-render from `render_live_pipeline_dag_html(...)` and re-embed at each phase transition (Stage 1 -> Stage 2 Phase A -> Stage 3 Phase B -> Stage 4 Integrity/Adjudication -> Stage 5 Complete) alongside `update_steps`.
 
 ### Step 1: Inspect Fixture & Seal Pre-Registration
 Read the NicheCompass JSON fixture and confirm niche metadata, EFO/MONDO indication, cellular composition, `prior_masked_genes`, and `de_novo_addon_genes`. Update `pipeline_live_status.html` to mark Ingestion, OLS4 Normalisation, and SHA-256 Pre-Registration as `DONE` and Phase A subagents as `RUNNING`.
