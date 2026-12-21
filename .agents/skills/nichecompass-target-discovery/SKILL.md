@@ -28,8 +28,8 @@ Use this skill whenever the user supplies a NicheCompass spatial gene programme 
 
 ## Execution Procedure
 
-### Step 0: Launch Real-Time Pipeline Visualiser (Antigravity Side Pane)
-Before starting ingestion, initialise a live visual workflow DAG artifact (`pipeline_live_status.html`) in the conversation's artifact directory using `write_file` (`UserFacing: true`, `RequestFeedback: false`, following `generative_ui`), alongside `update_steps` in chat. Update `pipeline_live_status.html` at every phase transition so the user can monitor each node's real-time state (`PENDING`, `RUNNING`, `DONE`, or `FLAGGED`), live verified claim counts, retraction-check results, and active subagent conversation IDs directly inside Antigravity.
+### Step 0: Auto-Open Real-Time Pipeline Visualiser Inline in Chat
+Before starting ingestion, create a compact, flush inline HTML artifact (`pipeline_live_status.html`, `<= 420px` tall, `bg-transparent`, following `generative_ui`) in the conversation's artifact directory (`UserFacing: true`, `RequestFeedback: false`) **and immediately embed it inline in your chat message using `<agent-embed src="file:///<artifact_dir>/pipeline_live_status.html"></agent-embed>`** so it opens and activates automatically in front of the user with zero manual clicking. Update `pipeline_live_status.html` in place and re-embed at major phase transitions (Phase A -> Phase B -> Integrity & Adjudication -> Complete) alongside `update_steps`.
 
 ### Step 1: Inspect Fixture & Seal Pre-Registration
 Read the NicheCompass JSON fixture and confirm niche metadata, EFO/MONDO indication, cellular composition, `prior_masked_genes`, and `de_novo_addon_genes`. Update `pipeline_live_status.html` to mark Ingestion, OLS4 Normalisation, and SHA-256 Pre-Registration as `DONE` and Phase A subagents as `RUNNING`.
