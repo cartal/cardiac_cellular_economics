@@ -10,6 +10,7 @@ A modular, falsifiable Python multi-agentic workflow that transforms NicheCompas
 │   └── licence_policy.yaml          # Commercial licence allowlist and blocklist
 ├── data/
 │   ├── raw/                         # Local spatial inputs (ignored by git)
+│   ├── cohorts/                     # Simulated toy cohorts (ignored by git)
 │   └── toy_nichecompass_fixture.json # Self-contained Xenium breast cancer fixture
 ├── docs/
 │   └── architecture.md              # Architecture and governance summary
@@ -33,7 +34,15 @@ A modular, falsifiable Python multi-agentic workflow that transforms NicheCompas
 │       ├── mechanism_compiler.py    # Quadruple compiler and pre-registration sealer
 │       ├── orthogonal_evaluator.py  # Programme-as-unit transcriptomic/proteomic checks
 │       ├── adjudicator.py           # Rule-bound Promote/Revise/Kill engine
-│       ├── figure_generator.py      # BioRender-style SVG and 300 DPI PNG visualiser
+│       ├── theme.py                 # The figure and report palette, single-sourced
+│       ├── figure_generator.py      # Flat-vector SVG and 300 DPI PNG visualiser
+│       ├── spatial/
+│       │   ├── simulate.py          # Deterministic toy Xenium-like cohort with a decoy
+│       │   ├── spec.py              # Sealed, SHA-256 hashed SpatialTestSpec
+│       │   ├── compiler.py          # Seals the spec before the cohort is opened
+│       │   ├── executor.py          # Contact contrasts, spillover and composition gates
+│       │   ├── bridge.py            # Stamps computed values with their provenance
+│       │   └── pipeline.py          # The spatial tier, end to end
 │       ├── orchestrator.py          # LangGraph state graph with SQLite checkpointing
 │       ├── research_swarm/
 │       │   ├── literature_agent.py  # 3-round deep search (PubMed/EPMC/bioRxiv/PubTator3)
@@ -71,3 +80,29 @@ A modular, falsifiable Python multi-agentic workflow that transforms NicheCompas
    ```
 
 See [env/README.md](env/README.md) for full details on switching between `agent`, `spatial`, and `literature` environments or using Conda/Mamba backends.
+
+
+## The Spatial Tier
+
+Every number that decided a verdict used to be a hand-written field in the input fixture, including the compositional audit the adjudicator gates on. The `spatial/` package computes them instead.
+
+Simulate a cohort, run the sealed spatial test, then run the rest of the pipeline on the fixture it writes:
+
+```bash
+python -m nichecompass_agent.main simulate-cohort --out data/cohorts/toy_cohort.npz
+
+python -m nichecompass_agent.main spatial-test \
+    --fixture data/toy_nichecompass_fixture.json \
+    --cohort data/cohorts/toy_cohort.npz \
+    --output-dir output/spp1
+
+python -m nichecompass_agent.main run \
+    --fixture output/spp1/fixture_with_computed_statistics.json \
+    --output-dir output/spp1 --offline
+```
+
+The cohort is 21,600 cells across 12 donors and 199 genes, with a whole-cell matrix that carries transcript spillover and a clean nucleus-only matrix beside it. It holds two programmes: the real SPP1 axis from macrophages onto myofibroblast CAFs, and a decoy whose niche-level rise is pure cell-type composition. On the default settings the real programme comes out `SUPPORTED` with every gate passed, and the decoy comes out `REFUTED`. A battery that cannot separate the two is decoration, so that separation is asserted in `tests/integration/test_spatial_executor.py`.
+
+The specification is compiled and sealed with a SHA-256 digest before the cohort is opened, and `assert_sealed` refuses any specification edited after sealing. The ligand and its receptors are removed from the outcome signature, so the test cannot score the prior it came from. Statistical choices follow the single-cell best practices book (https://www.sc-best-practices.org/); `docs/architecture.md` records which ones and why.
+
+A fixture whose statistics were hand-written is marked `DECLARED` rather than `COMPUTED`, and the adjudicator says so in the evidence passage instead of treating the numbers as measured.

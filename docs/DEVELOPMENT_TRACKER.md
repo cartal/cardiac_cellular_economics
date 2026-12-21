@@ -34,6 +34,13 @@ This document is the living engineering ledger for the project, tracking what is
   - `src/nichecompass_agent/compliance/provenance.py`: Workflow Run RO-Crate 1.3 (`output/ro-crate-metadata.json`) with SHA-256 digests of all inputs and artefacts.
   - `src/nichecompass_agent/compliance/online_fdr.py`: Persistent LORD-style online-FDR & e-value wealth ledger (`output/online_fdr_ledger.json`).
   - `src/nichecompass_agent/spatial_atlas_scorer.py`: Phase 2 CZ CELLxGENE Census + `pyUCell` / `decoupler-py` harness with hardcoded `viper` block.
+- **Spatial Statistics Executor (`src/nichecompass_agent/spatial/`)**:
+  - `simulate.py`: Deterministic toy Xenium-like cohort (21,600 cells, 12 donors, 199 genes) with whole-cell and nucleus-only matrices, the real SPP1 programme and a composition-only decoy.
+  - `spec.py`: `SpatialTestSpec`, sealed with a canonical SHA-256 digest; `assert_sealed` refuses an unsealed or post-hoc edited specification.
+  - `compiler.py`: Seals the specification from the programme schema alone, before the cohort is opened, and removes the ligand and its receptors from the outcome signature.
+  - `executor.py`: Donor-matched contact contrasts with a donor-and-density-stratified permutation null, three spillover arms, a Dirichlet-multinomial composition audit against a pre-registered reference cell type, Moran's I and the progression association.
+  - `bridge.py` / `pipeline.py`: `SpatialEvidenceProvenance` stamping and the end-to-end tier, exposed as the `simulate-cohort` and `spatial-test` CLI commands.
+  - Calibration: the real SPP1 programme is `SUPPORTED` with every gate passed; the composition-only decoy is `REFUTED`.
 - **Reporting & Reproducibility**:
   - `src/nichecompass_agent/figure_generator.py`: BioRender-style flat vector `.svg` and 300 DPI `.png`.
   - `src/nichecompass_agent/report_generator.py`: Self-contained interactive HTML report (`output/report.html`) with inline SVG.
@@ -49,5 +56,8 @@ This document is the living engineering ledger for the project, tracking what is
    - PaxDb 6.0 (CC BY 4.0) is best served from a local downloaded tissue-abundance TSV cache rather than live web scraping; marked `DEFERRED_TO_LOCAL_FLATFILE_CACHE` in live mode.
 4. **Phase 2 Spatial Environment & Local Atlas Scoring**:
    - Run `./env/setup_envs.sh spatial && source env/load_env.sh spatial` to activate live CZ CELLxGENE Census TileDB-SOMA slicing, `pyUCell`, `decoupler-py`, and `ACRO` SDC checks.
-5. **In-VPC Enterprise Deployment Layers**:
+5. **A Real Spatial Dataset**:
+   - The executor runs on a simulated cohort because neither the `nichecompass` nor the `nichecompass-reproducibility` repository ships a downloadable toy spatial object; the reproducibility repo carries an SRTsim simulation recipe in R and gene-programme TSVs, but no `.h5ad`. `ToyCohort.to_anndata()` exists so a real AnnData can be substituted without touching the executor.
+   - Decontamination is a crude neighbour-subtraction stand-in. A production run should call a real decontamination step (SPLIT, CellDot, ResolVI) and feed its matrix in as the third arm.
+6. **In-VPC Enterprise Deployment Layers**:
    - AWS Bedrock PrivateLink / Gemini Enterprise ZDR, self-hosted licence-filtered INDRA CoGEx Neo4j, self-hosted `paper-qa` + OpenScholar-8B over licensed PDF archives, and upstream GPU spatial decontamination gates (ResolVI, SPLIT, Ovrlpy, Niche-DE).

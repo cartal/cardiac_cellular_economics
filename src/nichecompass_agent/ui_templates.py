@@ -155,10 +155,10 @@ def render_live_pipeline_dag_html(status: PipelineLiveStatus) -> str:
     <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
       <span class="truncate">{_esc(status.stage_subtitle)}</span>
       <div class="flex items-center gap-3 shrink-0">
-        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#1E7A56"></span>Done</span>
-        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#2E7D9A"></span>Running</span>
-        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#B83232"></span>Critical</span>
-        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#94A3B8"></span>Pending</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#33454F"></span>Done</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#33454F"></span>Running</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#9C5244"></span>Critical</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#78909C"></span>Pending</span>
       </div>
     </div>
   </div>
@@ -195,7 +195,7 @@ def render_live_pipeline_dag_html(status: PipelineLiveStatus) -> str:
 
     NODES.forEach(n => {{
       const st = n.status;
-      const col = st === "done" ? "#1E7A56" : st === "running" ? "#2E7D9A" : st === "flagged" ? "#B83232" : "#94A3B8";
+      const col = st === "done" ? "#33454F" : st === "running" ? "#33454F" : st === "flagged" ? "#9C5244" : "#78909C";
       out += `
         <g opacity="${{st === 'pending' ? '0.42' : '1'}}">
           <rect x="${{n.x}}" y="${{n.y}}" width="${{n.w}}" height="${{n.h}}" rx="8" fill="var(--card)" stroke="${{col}}" stroke-width="${{st === 'running' ? 2.8 : 1.8}}" class="${{st === 'running' ? 'node-running' : ''}}"/>

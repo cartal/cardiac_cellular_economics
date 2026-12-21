@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from nichecompass_agent.research_swarm.verifier import verify_claim
 from nichecompass_agent.schemas import (
+    SpatialProvenanceKind,
     AdversarialChallenge,
     CellTypeNode,
     CircularityFlag,
@@ -37,6 +38,22 @@ def _cohort_evidence_claim(nc_input: NicheCompassInput, programme: NicheCompassG
     prog = stats.progression_association
     comp = stats.composition_audit
 
+    prov = stats.spatial_provenance
+    if prov.kind is SpatialProvenanceKind.COMPUTED:
+        provenance_line = (
+            f" Computed from {prov.dataset_id} ({prov.n_cells} cells, {prov.n_donors} donors, "
+            f"data digest {prov.dataset_sha256[:16]}) under sealed specification "
+            f"{prov.spec_sha256[:16]}: contact-conditioned effect {prov.contact_effect:.2f} at "
+            f"p={prov.contact_empirical_p:.4f}, spillover gate "
+            f"{'passed' if prov.spillover_gate_passed else 'failed'} with "
+            f"{prov.spillover_decontaminated_retention:.0%} of the effect retained after "
+            f"decontamination, Moran's I {prov.moran_i:.4f} at p={prov.moran_empirical_p:.4f}."
+        )
+    else:
+        provenance_line = (
+            " These values were declared in the input file; no spatial test was executed."
+        )
+
     passage = (
         f"SDC-cleared cohort aggregate ({stats.cohort_summary.n_donors_band} donors, "
         f"{stats.cohort_summary.inference_mode}): {programme.programme_name} shows "
@@ -45,7 +62,8 @@ def _cohort_evidence_claim(nc_input: NicheCompassInput, programme: NicheCompassG
         f"(empirical p={enr.receiver_intrinsic_empirical_p:.4f} at {enr.spatial_kernel_bandwidth_um:.1f} um), "
         f"progression Spearman rho={prog.pseudobulk_spearman_rho:.2f} (p={prog.pseudobulk_p_value:.4f}, "
         f"LODO sign consistent={prog.lodo_sign_consistent}, min rho={prog.lodo_min_rho:.2f}), "
-        f"and intrinsic persistence after scCODA conditioning={comp.intrinsic_signal_persists_after_conditioning}."
+        f"and intrinsic persistence after compositional conditioning="
+        f"{comp.intrinsic_signal_persists_after_conditioning}." + provenance_line
     )
     quote = (
         f"receiver-intrinsic Niche-DE effect={enr.receiver_intrinsic_niche_de_effect:.2f} "
@@ -152,11 +170,34 @@ def adjudicate_and_build_dossier(
             )
 
     stats = nc_input.aggregate_statistics
+    prov = stats.spatial_provenance
+    spatial_computed = prov.kind is SpatialProvenanceKind.COMPUTED
+
+    # Two hard spatial gates, each able to refute on its own.
+    #
+    # Gate B, the cell-type-composition confound, has always been checked here,
+    # but until the executor existed it read a boolean that a person had written
+    # into the input file. Gate A, segmentation spillover, could not be checked
+    # at all, because the architecture assumed it had been resolved upstream.
+    # Both are now checked against values the executor computed, when the
+    # provenance says they were computed.
+    composition_gate = stats.composition_audit.intrinsic_signal_persists_after_conditioning
+    spillover_gate = prov.spillover_gate_passed if spatial_computed else True
     cohort_gates_pass = (
-        stats.composition_audit.intrinsic_signal_persists_after_conditioning
+        composition_gate
+        and spillover_gate
         and stats.progression_association.lodo_sign_consistent
         and stats.programme_niche_enrichment.receiver_intrinsic_empirical_p < spec.online_fdr_alpha
     )
+    failed_spatial_gates: list[str] = []
+    if not composition_gate:
+        failed_spatial_gates.append("cell-type-composition confound")
+    if not spillover_gate:
+        failed_spatial_gates.append("segmentation spillover")
+    if not stats.progression_association.lodo_sign_consistent:
+        failed_spatial_gates.append("leave-one-donor-out sign consistency")
+    if stats.programme_niche_enrichment.receiver_intrinsic_empirical_p >= spec.online_fdr_alpha:
+        failed_spatial_gates.append("receiver-intrinsic empirical p-value")
 
     # Rule-bound adjudication decision tree (no prose debate or sycophancy)
     if spec.critical_challenge_rejects and critical_challenges:
@@ -167,9 +208,15 @@ def adjudicate_and_build_dossier(
         )
     elif not cohort_gates_pass:
         overall_verdict = Verdict.REJECT
+        provenance_note = (
+            f"Spatial evidence was computed from {prov.dataset_id} under sealed specification "
+            f"{prov.spec_sha256[:16]}. {prov.verdict_reason}"
+            if spatial_computed
+            else "Spatial evidence was declared in the input file and not computed here."
+        )
         overall_reason = (
-            "Rejected because deterministic spatial cohort gates were not satisfied "
-            "(compositional conditioning, leave-one-donor-out sign consistency, or empirical p-value threshold)."
+            "Rejected because the deterministic spatial gates were not satisfied: "
+            f"{', '.join(failed_spatial_gates)}. {provenance_note}"
         )
     elif depth_deficits:
         if revision_count < spec.max_revision_cycles:
