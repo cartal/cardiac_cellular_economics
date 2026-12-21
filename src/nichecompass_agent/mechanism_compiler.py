@@ -83,6 +83,7 @@ def compile_and_seal_spec(
     revision_notes: str = "",
     sender_override: str | None = None,
     receiver_override: str | None = None,
+    enforce_tier2_depth_floors: bool = True,
 ) -> PreRegisteredTestSpec:
     """Compile a candidate quadruple and seal an immutable SHA-256 test specification."""
     quadruple = compile_quadruple(
@@ -103,6 +104,11 @@ def compile_and_seal_spec(
         primary_estimand="receiver_intrinsic_niche_de_effect",
         min_independent_literature_claims=2,
         min_orthogonal_programme_hits=1,
+        min_unique_primary_pmids=6,
+        min_de_novo_gene_coverage=0.75,
+        min_adversarial_challenges_audited=4,
+        min_full_text_sources=1,
+        enforce_tier2_depth_floors=enforce_tier2_depth_floors,
         require_verbatim_quotes=True,
         allow_prior_recovery_as_independent=False,
         critical_challenge_rejects=True,

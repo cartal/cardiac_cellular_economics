@@ -80,6 +80,7 @@ def _build_graph(http_client: CachedAsyncHTTPClient) -> StateGraph[WorkflowState
             programme_index=0,
             revision_number=rev,
             revision_notes=notes,
+            enforce_tier2_depth_floors=not bool(state.get("offline_mode", False)),
         )
         return {"spec": spec.model_dump(mode="json")}
 

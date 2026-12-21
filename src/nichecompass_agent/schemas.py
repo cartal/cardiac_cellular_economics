@@ -221,6 +221,11 @@ class PreRegisteredTestSpec(BaseModel):
     primary_estimand: str = "receiver_intrinsic_niche_de_effect"
     min_independent_literature_claims: int = 2
     min_orthogonal_programme_hits: int = 1
+    min_unique_primary_pmids: int = 6
+    min_de_novo_gene_coverage: float = 0.75
+    min_adversarial_challenges_audited: int = 4
+    min_full_text_sources: int = 1
+    enforce_tier2_depth_floors: bool = True
     require_verbatim_quotes: bool = True
     allow_prior_recovery_as_independent: bool = False
     critical_challenge_rejects: bool = True

@@ -117,6 +117,40 @@ def adjudicate_and_build_dossier(
     critical_challenges = [ch for ch in verified_challenges if ch.severity == Severity.CRITICAL]
     major_challenges = [ch for ch in verified_challenges if ch.severity == Severity.MAJOR]
 
+    # Deterministic Tier 2 depth-floor audit (prevents shallow promotion)
+    valid_lit = [
+        c
+        for c in literature_claims
+        if c.verified_substring and c.supports_mechanism and not c.retracted and not c.snippet_only_blocked
+    ]
+    unique_primary_sources = {c.source_id.strip().upper() for c in valid_lit}
+    full_text_count = sum(1 for c in valid_lit if c.retrieval_depth.strip().lower() == "full_text_xml")
+
+    de_novo_symbols = {g.symbol.upper() for g in programme.de_novo_addon_genes}
+    covered_de_novo: set[str] = set()
+    for c in independent_lit_and_causal:
+        covered_de_novo.update(g.upper() for g in c.target_genes if g.upper() in de_novo_symbols)
+    de_novo_coverage = (len(covered_de_novo) / len(de_novo_symbols)) if de_novo_symbols else 1.0
+
+    depth_deficits: list[str] = []
+    if spec.enforce_tier2_depth_floors:
+        if len(unique_primary_sources) < spec.min_unique_primary_pmids:
+            depth_deficits.append(
+                f"primary literature sources {len(unique_primary_sources)} < {spec.min_unique_primary_pmids}"
+            )
+        if de_novo_coverage < spec.min_de_novo_gene_coverage:
+            depth_deficits.append(
+                f"de novo gene coverage {de_novo_coverage:.0%} < {spec.min_de_novo_gene_coverage:.0%}"
+            )
+        if len(verified_challenges) < spec.min_adversarial_challenges_audited:
+            depth_deficits.append(
+                f"adversarial challenges audited {len(verified_challenges)} < {spec.min_adversarial_challenges_audited}"
+            )
+        if full_text_count < spec.min_full_text_sources:
+            depth_deficits.append(
+                f"full-text XML sources {full_text_count} < {spec.min_full_text_sources}"
+            )
+
     stats = nc_input.aggregate_statistics
     cohort_gates_pass = (
         stats.composition_audit.intrinsic_signal_persists_after_conditioning
@@ -137,6 +171,19 @@ def adjudicate_and_build_dossier(
             "Rejected because deterministic spatial cohort gates were not satisfied "
             "(compositional conditioning, leave-one-donor-out sign consistency, or empirical p-value threshold)."
         )
+    elif depth_deficits:
+        if revision_count < spec.max_revision_cycles:
+            overall_verdict = Verdict.REVISE
+            overall_reason = (
+                "Blocked from PROMOTE owing to insufficient Tier 2 research depth "
+                f"({'; '.join(depth_deficits)}); routed to revision cycle {revision_count + 1}."
+            )
+        else:
+            overall_verdict = Verdict.REJECT
+            overall_reason = (
+                "Rejected after exhausting maximum revision cycles without satisfying "
+                f"Tier 2 research depth floors ({'; '.join(depth_deficits)})."
+            )
     elif len(independent_lit_and_causal) < spec.min_independent_literature_claims:
         if revision_count < spec.max_revision_cycles:
             overall_verdict = Verdict.REVISE
@@ -309,6 +356,14 @@ def adjudicate_and_build_dossier(
             "prior_recovery_claims_flagged": sum(
                 1 for c in verified_claims if c.circularity_flag == CircularityFlag.PRIOR_RECOVERY
             ),
+            "depth_audit": {
+                "tier2_depth_floors_enforced": spec.enforce_tier2_depth_floors,
+                "unique_primary_sources": len(unique_primary_sources),
+                "de_novo_gene_coverage_ratio": round(de_novo_coverage, 3),
+                "adversarial_challenges_audited": len(verified_challenges),
+                "full_text_xml_sources": full_text_count,
+                "depth_deficits": depth_deficits,
+            },
         },
     )
 
