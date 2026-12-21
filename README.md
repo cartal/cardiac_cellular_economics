@@ -40,7 +40,7 @@ A modular, falsifiable Python multi-agentic workflow that transforms NicheCompas
 │       │   ├── simulate.py          # Deterministic toy Xenium-like cohort with a decoy
 │       │   ├── spec.py              # Sealed, SHA-256 hashed SpatialTestSpec
 │       │   ├── compiler.py          # Seals the spec before the cohort is opened
-│       │   ├── executor.py          # Contact contrasts, spillover and composition gates
+│       │   ├── executor.py          # Contact contrasts and the composition gate
 │       │   ├── bridge.py            # Stamps computed values with their provenance
 │       │   └── pipeline.py          # The spatial tier, end to end
 │       ├── orchestrator.py          # LangGraph state graph with SQLite checkpointing
@@ -101,7 +101,9 @@ python -m nichecompass_agent.main run \
     --output-dir output/spp1 --offline
 ```
 
-The cohort is 21,600 cells across 12 donors and 199 genes, with a whole-cell matrix that carries transcript spillover and a clean nucleus-only matrix beside it. It holds two programmes: the real SPP1 axis from macrophages onto myofibroblast CAFs, and a decoy whose niche-level rise is pure cell-type composition. On the default settings the real programme comes out `SUPPORTED` with every gate passed, and the decoy comes out `REFUTED`. A battery that cannot separate the two is decoration, so that separation is asserted in `tests/integration/test_spatial_executor.py`.
+The cohort is 21,600 cells across 12 donors and 199 genes. It holds two programmes: the real SPP1 axis from macrophages onto myofibroblast CAFs, and a decoy whose niche-level rise is pure cell-type composition. On the default settings the real programme comes out `SUPPORTED` with every gate passed, and the decoy comes out `REFUTED`. A battery that cannot separate the two is decoration, so that separation is asserted in `tests/integration/test_spatial_executor.py`.
+
+Segmentation spillover, 3D z-plane overlap and ambient background are the user's to correct upstream, before ingestion, as `docs/architecture.md` has always said. The skill trusts that correction: `SpatialTestSpec.test_segmentation_spillover` is off by default, the provenance records `spillover_tested: false`, and nothing gates on it. Setting it to `True` adds a nucleus-only arm and a neighbour-subtracted arm, for the case where someone runs on raw data; the cohort simulator carries a nucleus-only matrix so that path can be exercised.
 
 The specification is compiled and sealed with a SHA-256 digest before the cohort is opened, and `assert_sealed` refuses any specification edited after sealing. The ligand and its receptors are removed from the outcome signature, so the test cannot score the prior it came from. Statistical choices follow the single-cell best practices book (https://www.sc-best-practices.org/); `docs/architecture.md` records which ones and why.
 

@@ -74,6 +74,7 @@ def aggregate_statistics_from_result(
             n_donors=result.n_donors,
             contact_effect=primary.effect,
             contact_empirical_p=primary.empirical_p,
+            spillover_tested=result.spillover.tested,
             spillover_gate_passed=result.spillover.survives_spillover_gate,
             spillover_decontaminated_retention=result.spillover.decontaminated_retention,
             moran_i=result.moran.moran_i,

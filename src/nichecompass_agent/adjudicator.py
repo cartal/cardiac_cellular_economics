@@ -44,10 +44,15 @@ def _cohort_evidence_claim(nc_input: NicheCompassInput, programme: NicheCompassG
             f" Computed from {prov.dataset_id} ({prov.n_cells} cells, {prov.n_donors} donors, "
             f"data digest {prov.dataset_sha256[:16]}) under sealed specification "
             f"{prov.spec_sha256[:16]}: contact-conditioned effect {prov.contact_effect:.2f} at "
-            f"p={prov.contact_empirical_p:.4f}, spillover gate "
-            f"{'passed' if prov.spillover_gate_passed else 'failed'} with "
-            f"{prov.spillover_decontaminated_retention:.0%} of the effect retained after "
-            f"decontamination, Moran's I {prov.moran_i:.4f} at p={prov.moran_empirical_p:.4f}."
+            f"p={prov.contact_empirical_p:.4f}, "
+            + (
+                f"spillover gate {'passed' if prov.spillover_gate_passed else 'failed'} with "
+                f"{prov.spillover_decontaminated_retention:.0%} of the effect retained after "
+                "decontamination, "
+                if prov.spillover_tested
+                else "segmentation spillover assumed corrected upstream and not retested, "
+            )
+            + f"Moran's I {prov.moran_i:.4f} at p={prov.moran_empirical_p:.4f}."
         )
     else:
         provenance_line = (
@@ -182,7 +187,8 @@ def adjudicate_and_build_dossier(
     # Both are now checked against values the executor computed, when the
     # provenance says they were computed.
     composition_gate = stats.composition_audit.intrinsic_signal_persists_after_conditioning
-    spillover_gate = prov.spillover_gate_passed if spatial_computed else True
+    spillover_tested = spatial_computed and prov.spillover_tested
+    spillover_gate = prov.spillover_gate_passed if spillover_tested else True
     cohort_gates_pass = (
         composition_gate
         and spillover_gate

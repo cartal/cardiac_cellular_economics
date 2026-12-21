@@ -38,7 +38,8 @@ This document is the living engineering ledger for the project, tracking what is
   - `simulate.py`: Deterministic toy Xenium-like cohort (21,600 cells, 12 donors, 199 genes) with whole-cell and nucleus-only matrices, the real SPP1 programme and a composition-only decoy.
   - `spec.py`: `SpatialTestSpec`, sealed with a canonical SHA-256 digest; `assert_sealed` refuses an unsealed or post-hoc edited specification.
   - `compiler.py`: Seals the specification from the programme schema alone, before the cohort is opened, and removes the ligand and its receptors from the outcome signature.
-  - `executor.py`: Donor-matched contact contrasts with a donor-and-density-stratified permutation null, three spillover arms, a Dirichlet-multinomial composition audit against a pre-registered reference cell type, Moran's I and the progression association.
+  - `executor.py`: Donor-matched contact contrasts with a donor-and-density-stratified permutation null, a Dirichlet-multinomial composition audit against a pre-registered reference cell type, Moran's I and the progression association. The cell-type-composition confound is the hard gate.
+  - Segmentation spillover stays out of scope by design: imaging artefacts are the user's to correct upstream, as `docs/architecture.md` states. `SpatialTestSpec.test_segmentation_spillover` is `False` by default and nothing gates on it; set it only when running on raw data.
   - `bridge.py` / `pipeline.py`: `SpatialEvidenceProvenance` stamping and the end-to-end tier, exposed as the `simulate-cohort` and `spatial-test` CLI commands.
   - Calibration: the real SPP1 programme is `SUPPORTED` with every gate passed; the composition-only decoy is `REFUTED`.
 - **Reporting & Reproducibility**:
@@ -58,6 +59,6 @@ This document is the living engineering ledger for the project, tracking what is
    - Run `./env/setup_envs.sh spatial && source env/load_env.sh spatial` to activate live CZ CELLxGENE Census TileDB-SOMA slicing, `pyUCell`, `decoupler-py`, and `ACRO` SDC checks.
 5. **A Real Spatial Dataset**:
    - The executor runs on a simulated cohort because neither the `nichecompass` nor the `nichecompass-reproducibility` repository ships a downloadable toy spatial object; the reproducibility repo carries an SRTsim simulation recipe in R and gene-programme TSVs, but no `.h5ad`. `ToyCohort.to_anndata()` exists so a real AnnData can be substituted without touching the executor.
-   - Decontamination is a crude neighbour-subtraction stand-in. A production run should call a real decontamination step (SPLIT, CellDot, ResolVI) and feed its matrix in as the third arm.
+   - The optional decontamination arm is a crude neighbour-subtraction stand-in, used only when `test_segmentation_spillover` is set. It is not a substitute for a real upstream step such as SPLIT, CellDot or ResolVI, which is where the architecture puts that work.
 6. **In-VPC Enterprise Deployment Layers**:
    - AWS Bedrock PrivateLink / Gemini Enterprise ZDR, self-hosted licence-filtered INDRA CoGEx Neo4j, self-hosted `paper-qa` + OpenScholar-8B over licensed PDF archives, and upstream GPU spatial decontamination gates (ResolVI, SPLIT, Ovrlpy, Niche-DE).

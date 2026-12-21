@@ -168,6 +168,7 @@ class SpatialEvidenceProvenance(BaseModel):
     n_donors: int = 0
     contact_effect: float = 0.0
     contact_empirical_p: float = 1.0
+    spillover_tested: bool = False
     spillover_gate_passed: bool = False
     spillover_decontaminated_retention: float = 0.0
     moran_i: float = 0.0

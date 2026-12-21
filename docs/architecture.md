@@ -34,16 +34,15 @@ Every node carries:
 8. `figure_generator.py`: Programmatic SVG and 300 DPI PNG mechanism visualiser.
 9. `orchestrator.py`: LangGraph state machine with persistent SQLite checkpointing.
 
-## Spatial Artefacts Are Tested, Not Assumed Away
-Segmentation spillover and the cell-type-composition confound are the two ways a spatial programme most often turns out to be an artefact, so neither is assumed to have been resolved upstream. Both are first-class gates computed inside the pipeline.
+## Simplifying Scope Assumption
+Imaging-based single-cell spatial artefacts (segmentation spillover, 3D z-plane overlap, and ambient background) are assumed to be resolved upstream prior to ingestion.
 
-Segmentation spillover is tested on three matrices: the whole-cell counts, a nucleus-only matrix, and a neighbour-subtracted matrix standing in for a decontamination step such as SPLIT or CellDot. The gate asks how much of the contact effect survives decontamination, and fails the programme when too little does.
+The executor therefore does not re-derive them by default. `SpatialTestSpec.test_segmentation_spillover` is `False` unless it is set, and with it off the pipeline runs the contact contrast on the whole-cell matrix alone, trusts the upstream correction, and records `spillover_tested: false` in `SpatialEvidenceProvenance` so the dossier never implies a check that did not happen. Setting it to `True` is for running on raw, uncorrected data: it adds a nucleus-only arm and a neighbour-subtracted arm standing in for a decontamination step such as SPLIT or CellDot, and gates on how much of the contact effect survives.
 
-The composition confound is tested with a Dirichlet-multinomial model of cell-type proportions against a pre-registered reference cell type, and with a within-cell-type matched contrast. The gate asks whether the receiver's own state changes once composition is conditioned on, rather than whether the niche-level score rises.
+## The Composition Confound Is Computed, Not Declared
+The cell-type-composition confound is not an imaging artefact and is not assumed away: the adjudicator has always gated on it, and the executor now computes it rather than reading it from the input fixture. It is tested with a Dirichlet-multinomial model of cell-type proportions against a pre-registered reference cell type, and with a within-cell-type matched contrast. The gate asks whether the receiver's own state changes once composition is conditioned on, rather than whether the niche-level score rises.
 
-Both gates run against a `SpatialTestSpec` sealed before the cohort is opened, and both appear in the dossier through `SpatialEvidenceProvenance`, which records the data digest, the specification digest and every gate's outcome. A fixture whose statistics were hand-written is marked `DECLARED`, and the adjudicator says so in the evidence passage rather than treating the numbers as computed.
-
-Ambient background and 3D z-plane overlap are still out of scope.
+The gates run against a `SpatialTestSpec` sealed before the cohort is opened, and appear in the dossier through `SpatialEvidenceProvenance`, which records the data digest, the specification digest and every gate's outcome. A fixture whose statistics were hand-written is marked `DECLARED`, and the adjudicator says so in the evidence passage rather than treating the numbers as computed.
 
 ## Statistical Choices
 The pseudobulk-level choices follow the single-cell best practices book (https://www.sc-best-practices.org/): aggregation to pseudobulk samples rather than per-cell tests, floors of 10 cells and 1,000 counts per sample, per-cell-type gene filtering, and a compositional model with an explicit reference cell type rather than a test on raw proportions. The contact radius is 30 um, conservative against the 69 um mean interaction length NCEM reports. The permutation null is stratified by donor and by local cell density, so a difference in how crowded contact and control neighbourhoods are cannot produce the effect on its own.

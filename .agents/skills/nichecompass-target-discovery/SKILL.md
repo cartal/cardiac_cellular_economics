@@ -52,7 +52,7 @@ python3 -m nichecompass_agent.main spatial-test \
     --output-dir <artifact_dir>
 ```
 
-Substitute a real cohort for the simulated one whenever there is one. The specification is sealed with a SHA-256 digest before the cohort is opened, so never edit a threshold after seeing a result: `assert_sealed` will refuse the run, and that refusal is the point. If the spatial verdict is `REFUTED`, report that and stop. Do not spend research-subagent calls arguing for a programme whose segmentation-spillover or composition gate has already failed.
+Substitute a real cohort for the simulated one whenever there is one. Segmentation spillover, z-plane overlap and ambient background are assumed to have been corrected upstream, before ingestion: do not re-derive them, and do not turn on `test_segmentation_spillover` unless the data is known to be raw. The specification is sealed with a SHA-256 digest before the cohort is opened, so never edit a threshold after seeing a result: `assert_sealed` will refuse the run, and that refusal is the point. If the spatial verdict is `REFUTED`, report that and stop. Do not spend research-subagent calls arguing for a programme whose composition gate has already failed.
 
 Every later step runs on `<artifact_dir>/fixture_with_computed_statistics.json`, whose statistics carry `spatial_provenance.kind = COMPUTED`.
 

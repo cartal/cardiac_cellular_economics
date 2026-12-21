@@ -75,17 +75,17 @@ def build_figure_spec(
 
     prov = stats.spatial_provenance
     if prov.kind is SpatialProvenanceKind.COMPUTED:
-        retention = (
-            f"{prov.spillover_decontaminated_retention:.2f}"
-            if prov.spillover_decontaminated_retention is not None
-            else "n/a"
+        spillover_note = (
+            f"decontaminated retention {prov.spillover_decontaminated_retention:.2f}"
+            if prov.spillover_tested
+            else "spillover assumed corrected upstream"
         )
         spatial_lines = [
             (
                 f"Spatial test computed on {prov.dataset_id} "
                 f"({prov.n_cells:,} cells, {prov.n_donors} donors): "
                 f"contact effect {prov.contact_effect:.3f} (p={prov.contact_empirical_p:.4f}); "
-                f"decontaminated retention {retention}; "
+                f"{spillover_note}; "
                 f"Moran's I {prov.moran_i:.4f} (p={prov.moran_empirical_p:.4f})"
             ),
             (
@@ -97,7 +97,7 @@ def build_figure_spec(
     else:
         spatial_lines = [
             "Spatial statistics were declared in the input file; no spatial test was executed, "
-            "so the segmentation-spillover and composition gates rest on the submitter's own numbers.",
+            "so the composition gate rests on the submitter's own numbers.",
         ]
 
     return MechanismFigureSpec(

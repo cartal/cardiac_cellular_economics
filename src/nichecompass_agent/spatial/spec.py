@@ -162,6 +162,12 @@ class SpatialTestSpec(BaseModel):
     pseudobulk: PseudobulkSpec = Field(default_factory=PseudobulkSpec)
     composition: CompositionSpec
     threshold: ThresholdSpec = Field(default_factory=ThresholdSpec)
+    # Segmentation spillover, 3D z-plane overlap and ambient background are the
+    # user's to correct upstream, before ingestion. The skill trusts that
+    # correction and does not re-derive it. Set this to True only when running on
+    # raw, uncorrected data; it then adds the nucleus-only and decontamination
+    # arms and gates on how much of the contact effect survives.
+    test_segmentation_spillover: bool = False
     nucleus_only_sensitivity: bool = True
     decontamination_arm: DecontaminationArm = DecontaminationArm.NEIGHBOUR_SUBTRACTION
     random_seed: int = 0
@@ -247,15 +253,21 @@ class CompositionResult(BaseModel):
 
 
 class SpilloverResult(BaseModel):
-    """Whether the contact effect survives removal of transcript spillover."""
+    """Whether the contact effect survives removal of transcript spillover.
 
+    When `tested` is False the arms were not run: segmentation spillover is
+    assumed to have been corrected upstream, as the architecture states, and
+    every other field is a placeholder that nothing gates on.
+    """
+
+    tested: bool = True
     whole_cell_effect: float
-    nucleus_only_effect: float
-    decontaminated_effect: float
-    nucleus_only_retention: float
-    decontaminated_retention: float
-    spillover_index: float
-    survives_spillover_gate: bool
+    nucleus_only_effect: float = 0.0
+    decontaminated_effect: float = 0.0
+    nucleus_only_retention: float = 0.0
+    decontaminated_retention: float = 0.0
+    spillover_index: float = 0.0
+    survives_spillover_gate: bool = True
     verdict_reason: str
 
 

@@ -11,19 +11,17 @@ The division of labour the reports ask for is enforced structurally:
 - it never edits the specification, and emits only the typed result;
 - every result carries the specification digest and a digest of the data.
 
-Two gates are first class, and either can refute a programme on its own.
-
-**Gate A, segmentation spillover.** The contact-conditioned contrast is re-run
-on nucleus-only counts and on a neighbour-subtracted matrix. Nucleus-only
-analysis halves contact-dependent spillover without removing it, because the
-nucleus collects some of its neighbours' transcripts too, so the decontaminated
-arm is the one that decides.
-
-**Gate B, the cell-type-composition confound.** The contrast is within one
+**The composition confound is the hard gate.** The contrast is within one
 receiver cell type, between contacting cells and non-contacting cells matched on
 local density, baseline state and depth, inside the same donor and niche. A
 programme whose niche-level rise disappears under that contrast is a composition
 shift, not a change in how a cell uses the programme, and is refuted.
+
+**Segmentation spillover is the user's to correct upstream**, as
+docs/architecture.md states, so it is not tested by default. Setting
+`SpatialTestSpec.test_segmentation_spillover` adds a nucleus-only arm and a
+neighbour-subtracted arm and gates on how much of the effect survives; that is
+for running on raw data, not for data that arrived already decontaminated.
 """
 
 from __future__ import annotations
@@ -440,8 +438,6 @@ def run_spatial_test(cohort: ToyCohort, spec: SpatialTestSpec) -> SpatialTestRes
     rng = np.random.default_rng(spec.random_seed)
 
     whole = _normalise(cohort.counts)
-    nucleus = _normalise(cohort.nucleus_counts)
-    decontaminated = _normalise(_neighbour_subtracted(cohort, spec))
 
     # Gene filtering, done within the receiver cell type as the best practices
     # book recommends, before anything is scored.
@@ -467,14 +463,7 @@ def run_spatial_test(cohort: ToyCohort, spec: SpatialTestSpec) -> SpatialTestRes
         )
     score = scaled_rank_score(whole, sig_idx)
 
-    # Primary arm and the two spillover arms.
     primary = _contact_contrast(cohort, spec, whole, "primary", "whole_cell", rng, sig_idx)
-    nucleus_arm = _contact_contrast(
-        cohort, spec, nucleus, "spillover_sensitivity", "nucleus_only", rng, sig_idx
-    )
-    decon_arm = _contact_contrast(
-        cohort, spec, decontaminated, "decontamination", "neighbour_subtracted", rng, sig_idx
-    )
 
     if dropped_sig:
         primary.notes += (
@@ -482,43 +471,64 @@ def run_spatial_test(cohort: ToyCohort, spec: SpatialTestSpec) -> SpatialTestRes
             f"{spec.receiver.cell_type}: {', '.join(dropped_sig)}"
         )
 
-    alpha = _spillover_index(cohort)
+    # Segmentation spillover is assumed corrected upstream, before ingestion, as
+    # docs/architecture.md states. The arms run only when the sealed
+    # specification pre-registers them; with them off, nothing here gates.
+    arms = [primary]
+    if spec.test_segmentation_spillover:
+        nucleus = _normalise(cohort.nucleus_counts)
+        decontaminated = _normalise(_neighbour_subtracted(cohort, spec))
+        nucleus_arm = _contact_contrast(
+            cohort, spec, nucleus, "spillover_sensitivity", "nucleus_only", rng, sig_idx
+        )
+        decon_arm = _contact_contrast(
+            cohort, spec, decontaminated, "decontamination", "neighbour_subtracted", rng, sig_idx
+        )
+        arms += [nucleus_arm, decon_arm]
 
-    def _retention(arm_effect: float) -> float:
-        """Share of the whole-cell effect retained, in the same direction.
+        def _retention(arm_effect: float) -> float:
+            """Share of the whole-cell effect retained, in the same direction.
 
-        A ratio of two negative numbers is positive, so the sign is checked
-        before the ratio is taken: an arm that reverses direction retains
-        nothing, however large it is.
-        """
-        if primary.effect <= 0:
-            return 0.0
-        if arm_effect <= 0:
-            return 0.0
-        return arm_effect / primary.effect
+            A ratio of two negative numbers is positive, so the sign is checked
+            before the ratio is taken: an arm that reverses direction retains
+            nothing, however large it is.
+            """
+            if primary.effect <= 0 or arm_effect <= 0:
+                return 0.0
+            return arm_effect / primary.effect
 
-    nuc_ret = _retention(nucleus_arm.effect)
-    dec_ret = _retention(decon_arm.effect)
-    survives_spillover = bool(
-        decon_arm.effect >= spec.threshold.effect_min
-        and dec_ret >= spec.threshold.spillover_retention_min
-        and decon_arm.empirical_p <= spec.threshold.p_max
-    )
-    spillover = SpilloverResult(
-        whole_cell_effect=primary.effect,
-        nucleus_only_effect=nucleus_arm.effect,
-        decontaminated_effect=decon_arm.effect,
-        nucleus_only_retention=float(nuc_ret),
-        decontaminated_retention=float(dec_ret),
-        spillover_index=alpha,
-        survives_spillover_gate=survives_spillover,
-        verdict_reason=(
-            f"the decontaminated arm retains {dec_ret:.0%} of the whole-cell effect at p="
-            f"{decon_arm.empirical_p:.4f}; the nucleus-only arm retains {nuc_ret:.0%}, which is "
-            "a sensitivity check rather than the deciding one, because nucleus-only analysis "
-            "halves contact-dependent spillover without removing it"
-        ),
-    )
+        nuc_ret = _retention(nucleus_arm.effect)
+        dec_ret = _retention(decon_arm.effect)
+        spillover = SpilloverResult(
+            tested=True,
+            whole_cell_effect=primary.effect,
+            nucleus_only_effect=nucleus_arm.effect,
+            decontaminated_effect=decon_arm.effect,
+            nucleus_only_retention=float(nuc_ret),
+            decontaminated_retention=float(dec_ret),
+            spillover_index=_spillover_index(cohort),
+            survives_spillover_gate=bool(
+                decon_arm.effect >= spec.threshold.effect_min
+                and dec_ret >= spec.threshold.spillover_retention_min
+                and decon_arm.empirical_p <= spec.threshold.p_max
+            ),
+            verdict_reason=(
+                f"the decontaminated arm retains {dec_ret:.0%} of the whole-cell effect at p="
+                f"{decon_arm.empirical_p:.4f}; the nucleus-only arm retains {nuc_ret:.0%}, which "
+                "is a sensitivity check rather than the deciding one, because nucleus-only "
+                "analysis halves contact-dependent spillover without removing it"
+            ),
+        )
+    else:
+        spillover = SpilloverResult(
+            tested=False,
+            whole_cell_effect=primary.effect,
+            survives_spillover_gate=True,
+            verdict_reason=(
+                "segmentation spillover was not tested: the scope assumption is that imaging "
+                "artefacts were corrected upstream, before ingestion"
+            ),
+        )
 
     # Niche-level quantities, which are the ones the composition confound inflates.
     in_niche = cohort.niche == spec.niche
@@ -568,7 +578,8 @@ def run_spatial_test(cohort: ToyCohort, spec: SpatialTestSpec) -> SpatialTestRes
         "contact_effect",
         primary.effect >= spec.threshold.effect_min and primary.empirical_p <= spec.threshold.p_max,
     )
-    gate("segmentation_spillover", spillover.survives_spillover_gate)
+    if spillover.tested:
+        gate("segmentation_spillover", spillover.survives_spillover_gate)
     gate("composition_confound", composition.intrinsic_signal_persists_after_conditioning)
     gate("spatial_autocorrelation", moran.exceeds_composition_matched_null)
     gate(
@@ -578,7 +589,9 @@ def run_spatial_test(cohort: ToyCohort, spec: SpatialTestSpec) -> SpatialTestRes
     )
     gate("donor_sign_consistency", primary.donor_sign_consistent)
 
-    hard_gates = {"segmentation_spillover", "composition_confound"}
+    hard_gates = {"composition_confound"}
+    if spillover.tested:
+        hard_gates.add("segmentation_spillover")
     if hard_gates & set(gates_failed):
         verdict = "REFUTED"
         reason = (
@@ -591,8 +604,8 @@ def run_spatial_test(cohort: ToyCohort, spec: SpatialTestSpec) -> SpatialTestRes
         verdict = "SUPPORTED"
         reason = (
             f"every gate passed. The contact-conditioned effect is {primary.effect:.2f} at p="
-            f"{primary.empirical_p:.4f}, it survives decontamination, and it persists in matched "
-            "receiver cells at fixed composition."
+            f"{primary.empirical_p:.4f}, and it persists in matched receiver cells at fixed "
+            "composition." + (" It also survives decontamination." if spillover.tested else "")
         )
     else:
         verdict = "WEAK"
@@ -606,7 +619,7 @@ def run_spatial_test(cohort: ToyCohort, spec: SpatialTestSpec) -> SpatialTestRes
         dataset_sha256=cohort.checksum(),
         n_cells=cohort.n_cells,
         n_donors=cohort.n_donors,
-        arms=[primary, nucleus_arm, decon_arm],
+        arms=arms,
         composition=composition,
         spillover=spillover,
         moran=moran,

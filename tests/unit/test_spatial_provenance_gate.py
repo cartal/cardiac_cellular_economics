@@ -24,6 +24,7 @@ def _computed_input(**overrides):
     prov.n_donors = 12
     prov.contact_effect = 0.39
     prov.contact_empirical_p = 0.001
+    prov.spillover_tested = False
     prov.spillover_gate_passed = True
     prov.spillover_decontaminated_retention = 0.99
     prov.moran_i = 0.0131
@@ -55,7 +56,7 @@ def test_computed_statistics_carry_their_digests_into_the_evidence_passage() -> 
     assert "nc_toy_xenium_like_v1" in claim.source_passage
     assert "a" * 16 in claim.source_passage
     assert "b" * 16 in claim.source_passage
-    assert "spillover gate passed" in claim.source_passage
+    assert "segmentation spillover assumed corrected upstream" in claim.source_passage
 
 
 def _dossier(nc_input):
@@ -78,8 +79,26 @@ def _dossier(nc_input):
     )
 
 
-def test_a_failed_spillover_gate_rejects_even_when_every_declared_field_passes() -> None:
+def test_an_untested_spillover_gate_cannot_reject() -> None:
+    """The scope assumption is that imaging artefacts were corrected upstream.
+
+    A provenance record that says spillover was not tested must not be read as a
+    spillover failure, whatever the placeholder fields hold.
+    """
     nc_input = _computed_input(
+        spillover_tested=False,
+        spillover_gate_passed=False,
+        spillover_decontaminated_retention=0.0,
+    )
+    dossier = _dossier(nc_input)
+
+    assert dossier.overall_verdict is not Verdict.REJECT
+    assert "segmentation spillover" not in dossier.overall_reason
+
+
+def test_a_failed_spillover_gate_rejects_when_it_was_actually_tested() -> None:
+    nc_input = _computed_input(
+        spillover_tested=True,
         spillover_gate_passed=False,
         spillover_decontaminated_retention=0.18,
         gates_failed=["segmentation_spillover"],

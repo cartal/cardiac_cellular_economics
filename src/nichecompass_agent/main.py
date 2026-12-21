@@ -86,7 +86,12 @@ def spatial_test_cmd(
     table.add_row("Spec SHA-256", spec.canonical_sha256)
     table.add_row("Dataset", f"{result.dataset_id} ({result.n_cells} cells, {result.n_donors} donors)")
     table.add_row("Contact effect", f"{primary.effect:.3f} (p={primary.empirical_p:.4f})")
-    table.add_row("Spillover gate", "passed" if result.spillover.survives_spillover_gate else "FAILED")
+    table.add_row(
+        "Spillover gate",
+        ("passed" if result.spillover.survives_spillover_gate else "FAILED")
+        if result.spillover.tested
+        else "not tested (assumed corrected upstream)",
+    )
     table.add_row(
         "Composition gate",
         "passed" if result.composition.intrinsic_signal_persists_after_conditioning else "FAILED",

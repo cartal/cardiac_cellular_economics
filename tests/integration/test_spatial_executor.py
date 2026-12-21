@@ -66,7 +66,6 @@ def test_real_spp1_programme_is_supported() -> None:
     assert primary.effect > 0.0
     assert primary.empirical_p <= 0.05
     assert result.composition.intrinsic_signal_persists_after_conditioning is True
-    assert result.spillover.survives_spillover_gate is True
 
 
 def test_composition_only_decoy_is_refuted() -> None:
@@ -131,3 +130,28 @@ def test_spatial_tier_writes_a_fixture_whose_statistics_are_computed(tmp_path: P
     assert provenance.kind is SpatialProvenanceKind.COMPUTED
     assert provenance.spec_sha256 == spec.canonical_sha256
     assert provenance.spatial_verdict == result.overall_spatial_verdict
+
+
+def test_spillover_is_not_tested_unless_the_specification_asks_for_it() -> None:
+    """The scope assumption is that the user corrected imaging artefacts upstream."""
+    spec = _spp1_spec()
+    assert spec.test_segmentation_spillover is False
+
+    result = run_spatial_test(_cohort(), spec)
+
+    assert result.spillover.tested is False
+    assert len(result.arms) == 1
+    assert "segmentation_spillover" not in result.gates_passed
+    assert "segmentation_spillover" not in result.gates_failed
+
+
+def test_the_spillover_arms_run_when_the_specification_pre_registers_them() -> None:
+    spec = _spp1_spec()
+    spec.test_segmentation_spillover = True
+    spec.seal()
+
+    result = run_spatial_test(_cohort(), spec)
+
+    assert result.spillover.tested is True
+    assert [a.matrix for a in result.arms] == ["whole_cell", "nucleus_only", "neighbour_subtracted"]
+    assert "segmentation_spillover" in result.gates_passed + result.gates_failed
