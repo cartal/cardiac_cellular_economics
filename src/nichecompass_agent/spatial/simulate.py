@@ -144,8 +144,13 @@ class CohortConfig:
 
 
 @dataclass
-class ToyCohort:
-    """A simulated cohort, held as plain arrays so no spatial stack is required."""
+class Cohort:
+    """A cohort, held as plain arrays so no spatial stack is required.
+
+    Simulated or real. `donor` is whatever unit replication is blocked on: real
+    donors where there are several, otherwise the fields of view of a single
+    section, which is weaker and must be said so in the provenance.
+    """
 
     dataset_id: str
     genes: list[str]
@@ -201,7 +206,7 @@ class ToyCohort:
         return out
 
     @classmethod
-    def from_npz(cls, path: str | Path) -> ToyCohort:
+    def from_npz(cls, path: str | Path) -> Cohort:
         with np.load(Path(path), allow_pickle=False) as z:
             donor_stage = {
                 str(k): int(v) for k, v in zip(z["donor_ids"], z["donor_stages"], strict=True)
@@ -308,7 +313,7 @@ def _radius_neighbours(coords: np.ndarray, radius: float) -> list[np.ndarray]:
     return [np.asarray(n, dtype=int) for n in tree.query_ball_point(coords, r=radius)]
 
 
-def simulate_cohort(cfg: CohortConfig | None = None) -> ToyCohort:
+def simulate_cohort(cfg: CohortConfig | None = None) -> Cohort:
     """Build the whole cohort. Deterministic for a given config."""
     cfg = cfg or CohortConfig()
     rng = np.random.default_rng(cfg.seed)
@@ -408,7 +413,7 @@ def simulate_cohort(cfg: CohortConfig | None = None) -> ToyCohort:
         all_ct.append(cell_type)
         all_niche.append(niche)
 
-    return ToyCohort(
+    return Cohort(
         dataset_id=cfg.dataset_id,
         genes=genes,
         counts=np.vstack(all_counts).astype(np.int64),
@@ -420,3 +425,7 @@ def simulate_cohort(cfg: CohortConfig | None = None) -> ToyCohort:
         donor_stage=donor_stage,
         config=cfg,
     )
+
+
+# The simulator's product is a Cohort like any other; the old name still works.
+ToyCohort = Cohort

@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from nichecompass_agent.spatial.simulate import ToyCohort
+from nichecompass_agent.spatial.simulate import Cohort
 from nichecompass_agent.spatial.spec import (
     ArmResult,
     CompositionResult,
@@ -210,7 +210,7 @@ def _density_strata(density: np.ndarray, n_strata: int = 5) -> np.ndarray:
 
 
 def _contact_contrast(
-    cohort: ToyCohort,
+    cohort: Cohort,
     spec: SpatialTestSpec,
     expr: np.ndarray,
     arm_name: str,
@@ -347,7 +347,7 @@ def _contact_contrast(
     )
 
 
-def _neighbour_subtracted(cohort: ToyCohort, spec: SpatialTestSpec) -> np.ndarray:
+def _neighbour_subtracted(cohort: Cohort, spec: SpatialTestSpec) -> np.ndarray:
     """A crude decontamination: remove the estimated neighbour contribution.
 
     This stands in for a method such as SPLIT or CellDot. It is not as good as
@@ -365,7 +365,7 @@ def _neighbour_subtracted(cohort: ToyCohort, spec: SpatialTestSpec) -> np.ndarra
     return cleaned
 
 
-def _spillover_index(cohort: ToyCohort) -> float:
+def _spillover_index(cohort: Cohort) -> float:
     """Share of a cell's whole-cell counts attributable to its neighbours.
 
     Estimated from genes that a cell type does not express: in a cell type where
@@ -432,7 +432,7 @@ def _morans_i(
 # --------------------------------------------------------------------------
 
 
-def run_spatial_test(cohort: ToyCohort, spec: SpatialTestSpec) -> SpatialTestResult:
+def run_spatial_test(cohort: Cohort, spec: SpatialTestSpec) -> SpatialTestResult:
     """Execute a sealed specification against a cohort and return typed results."""
     assert_sealed(spec)
     rng = np.random.default_rng(spec.random_seed)
@@ -566,7 +566,18 @@ def run_spatial_test(cohort: ToyCohort, spec: SpatialTestSpec) -> SpatialTestRes
         cohort.coords, score, cohort.config.k_neighbours, rng, strata, min(spec.n_permutations, 199)
     )
 
-    progression = _progression_analysis(cohort, spec, score)
+    if spec.test_progression_association:
+        progression = _progression_analysis(cohort, spec, score)
+    else:
+        progression = ProgressionResult(
+            tested=False,
+            covariate=spec.covariate,
+            not_tested_reason=(
+                "the specification pre-registers no progression test: this dataset has no "
+                "progression axis, and deriving one from the data would make the gate a "
+                "composition test in disguise"
+            ),
+        )
 
     gates_passed: list[str] = []
     gates_failed: list[str] = []
@@ -582,11 +593,12 @@ def run_spatial_test(cohort: ToyCohort, spec: SpatialTestSpec) -> SpatialTestRes
         gate("segmentation_spillover", spillover.survives_spillover_gate)
     gate("composition_confound", composition.intrinsic_signal_persists_after_conditioning)
     gate("spatial_autocorrelation", moran.exceeds_composition_matched_null)
-    gate(
-        "progression_association",
-        progression.lodo_sign_consistent
-        and abs(progression.lodo_min_rho) >= spec.threshold.lodo_min_abs_rho,
-    )
+    if progression.tested:
+        gate(
+            "progression_association",
+            progression.lodo_sign_consistent
+            and abs(progression.lodo_min_rho) >= spec.threshold.lodo_min_abs_rho,
+        )
     gate("donor_sign_consistency", primary.donor_sign_consistent)
 
     hard_gates = {"composition_confound"}
@@ -681,7 +693,7 @@ def _dirichlet_multinomial_lfc(
 
 
 def _composition_analysis(
-    cohort: ToyCohort,
+    cohort: Cohort,
     spec: SpatialTestSpec,
     score: np.ndarray,
     primary: ArmResult,
@@ -787,7 +799,7 @@ def _composition_analysis(
 
 
 def _progression_analysis(
-    cohort: ToyCohort, spec: SpatialTestSpec, score: np.ndarray
+    cohort: Cohort, spec: SpatialTestSpec, score: np.ndarray
 ) -> ProgressionResult:
     """Per-donor pseudobulk against the covariate, with leave-one-donor-out.
 

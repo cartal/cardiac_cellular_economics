@@ -167,6 +167,10 @@ class SpatialTestSpec(BaseModel):
     # correction and does not re-derive it. Set this to True only when running on
     # raw, uncorrected data; it then adds the nucleus-only and decontamination
     # arms and gates on how much of the contact effect survives.
+    # A single tissue section has no progression axis. Pre-register this as
+    # False rather than invent a covariate from the data, which would turn the
+    # progression gate into a composition test in disguise.
+    test_progression_association: bool = True
     test_segmentation_spillover: bool = False
     nucleus_only_sensitivity: bool = True
     decontamination_arm: DecontaminationArm = DecontaminationArm.NEIGHBOUR_SUBTRACTION
@@ -280,14 +284,16 @@ class MoranResult(BaseModel):
 
 
 class ProgressionResult(BaseModel):
+    tested: bool = True
     covariate: str
-    n_donors: int
-    n_donors_dropped_by_floor: int
-    pseudobulk_spearman_rho: float
-    pseudobulk_p_value: float
-    lodo_sign_consistent: bool
-    lodo_min_rho: float
-    donor_stage_confounding_flag: bool
+    n_donors: int = 0
+    n_donors_dropped_by_floor: int = 0
+    pseudobulk_spearman_rho: float = 0.0
+    pseudobulk_p_value: float = 1.0
+    lodo_sign_consistent: bool = True
+    lodo_min_rho: float = 0.0
+    donor_stage_confounding_flag: bool = False
+    not_tested_reason: str = ""
 
 
 class SpatialTestResult(BaseModel):

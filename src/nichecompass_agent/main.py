@@ -64,6 +64,24 @@ def spatial_test_cmd(
     niche: Annotated[
         str | None, typer.Option("--niche", help="Override the niche label to test.")
     ] = None,
+    reference: Annotated[
+        str | None,
+        typer.Option("--reference", help="Compositional reference cell type."),
+    ] = None,
+    no_progression: Annotated[
+        bool,
+        typer.Option(
+            "--no-progression",
+            help="Pre-register no progression test, for data with no progression axis.",
+        ),
+    ] = False,
+    test_spillover: Annotated[
+        bool,
+        typer.Option(
+            "--test-spillover",
+            help="Test segmentation spillover. Only for raw, uncorrected data.",
+        ),
+    ] = False,
     permutations: Annotated[
         int, typer.Option("--permutations", help="Permutations for the null.")
     ] = 999,
@@ -76,6 +94,9 @@ def spatial_test_cmd(
         programme_index=programme_index,
         cohort_path=cohort,
         niche_override=niche,
+        reference_cell_type=reference,
+        test_progression_association=not no_progression,
+        test_segmentation_spillover=test_spillover,
         n_permutations=permutations,
         random_seed=seed,
     )

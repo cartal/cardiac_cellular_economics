@@ -16,16 +16,16 @@ from nichecompass_agent.schemas import NicheCompassInput
 from nichecompass_agent.spatial.bridge import aggregate_statistics_from_result
 from nichecompass_agent.spatial.compiler import compile_spatial_spec
 from nichecompass_agent.spatial.executor import run_spatial_test
-from nichecompass_agent.spatial.simulate import CohortConfig, ToyCohort, simulate_cohort
+from nichecompass_agent.spatial.simulate import CohortConfig, Cohort, simulate_cohort
 from nichecompass_agent.spatial.spec import SpatialTestResult, SpatialTestSpec
 
 
 def load_or_simulate_cohort(
     cohort_path: str | Path | None = None, config: CohortConfig | None = None
-) -> ToyCohort:
+) -> Cohort:
     """Load a cohort from disk, or build the reproducible toy cohort."""
     if cohort_path is not None and Path(cohort_path).exists():
-        return ToyCohort.from_npz(cohort_path)
+        return Cohort.from_npz(cohort_path)
     return simulate_cohort(config)
 
 
@@ -36,6 +36,9 @@ def run_spatial_tier(
     cohort_path: str | Path | None = None,
     cohort_config: CohortConfig | None = None,
     niche_override: str | None = None,
+    reference_cell_type: str | None = None,
+    test_progression_association: bool = True,
+    test_segmentation_spillover: bool = False,
     n_permutations: int = 999,
     random_seed: int = 0,
 ) -> tuple[Path, SpatialTestSpec, SpatialTestResult]:
@@ -53,10 +56,20 @@ def run_spatial_tier(
         programme,
         n_permutations=n_permutations,
         random_seed=random_seed,
+        reference_cell_type=reference_cell_type,
     )
+    # Overrides are applied by re-sealing a copy, never by mutating a sealed
+    # object, so the digest always matches what was executed. They are all
+    # choices about the test, made before the cohort is opened.
+    update: dict[str, Any] = {}
     if niche_override:
-        # Re-seal rather than mutate a sealed object, so the digest stays honest.
-        spec = spec.model_copy(update={"niche": niche_override, "canonical_sha256": ""}).seal()
+        update["niche"] = niche_override
+    if not test_progression_association:
+        update["test_progression_association"] = False
+    if test_segmentation_spillover:
+        update["test_segmentation_spillover"] = True
+    if update:
+        spec = spec.model_copy(update={**update, "canonical_sha256": ""}).seal()
 
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -76,6 +89,8 @@ def run_spatial_tier(
     )
     raw["fixture_metadata"]["upstream_artefacts_status"] = (
         "SPILLOVER_AND_COMPOSITION_TESTED_IN_PIPELINE"
+        if spec.test_segmentation_spillover
+        else "SPILLOVER_ASSUMED_CORRECTED_UPSTREAM__COMPOSITION_TESTED_IN_PIPELINE"
     )
     fixture_out = out / "fixture_with_computed_statistics.json"
     fixture_out.write_text(json.dumps(raw, indent=2), encoding="utf-8")
