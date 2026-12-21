@@ -1,15 +1,24 @@
 {
   "fixture_metadata": {
-    "fixture_id": "nc_12_hbc_dll4_notch3_gp_v1",
-    "reference_origin": "Lotfollahi-lab/nichecompass-reproducibility xenium_human_breast_cancer.ipynb (Birk et al., Nature Genetics 2025)",
-    "platform": "10x Xenium (Human Breast Carcinoma targeted spatial panel)",
+    "fixture_id": "nc_12_hbc_dll4_notch3_gp_v2",
+    "reference_origin": "Lotfollahi-lab/nichecompass-reproducibility analysis/data_analysis/xenium_human_breast_cancer.ipynb; Birk et al., Quantitative characterization of cell niches in spatially resolved omics data, Nature Genetics 2025, doi 10.1038/s41588-025-02120-6",
+    "platform": "10x Xenium (human breast carcinoma targeted panel)",
     "nichecompass_version": "0.3.3",
     "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
-    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "prior_mask_provenance": {
+      "mask": "OmniPath",
+      "gene_programme_key": "DLL4_ligand_receptor_GP",
+      "retrieved_by": "scripts/gp_sourcing/fetch_prior_gps.py",
+      "n_genes_in_mask": 5,
+      "n_genes_in_fixture": 5
+    },
+    "decoder_weight_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL",
+    "de_novo_addon_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL"
   },
   "niche_metadata": {
-    "niche_id": "hbc_niche_fb_endo",
-    "niche_name": "FB-Endo Perivascular Mural Niche",
+    "niche_id": "xenium_human_breast_cancer_fb_endo",
+    "niche_name": "FB-Endo",
     "disease_indication": {
       "label": "invasive breast carcinoma",
       "mondo_id": "MONDO:0007254",
@@ -17,127 +26,93 @@
       "tissue_uberon_id": "UBERON:0000310"
     },
     "progression_covariate": {
-      "name": "vascular_remodelling_index",
-      "scale": "ordinal_0_to_3",
-      "direction": "higher_indicates_advanced_microenvironmental_remodelling"
+      "name": "histological_grade",
+      "scale": "ordinal_1_to_3",
+      "direction": "higher_indicates_less_differentiated_tumour"
     }
   },
   "cellular_composition": [
     {
-      "cell_type": "Vascular_Endothelial",
+      "cell_type": "Endothelial",
       "cell_ontology_id": "CL:0000115",
-      "proportion_in_niche": 0.31,
-      "mean_cells_per_donor_niche": 2840,
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
       "primary_spatial_neighbours": [
-        "Pericyte_VSMC",
-        "Invasive_Tumour_Epithelial"
+        "Fibroblast"
       ]
     },
     {
-      "cell_type": "Pericyte_VSMC",
-      "cell_ontology_id": "CL:0000669",
-      "proportion_in_niche": 0.34,
-      "mean_cells_per_donor_niche": 3120,
+      "cell_type": "Fibroblast",
+      "cell_ontology_id": "CL:0000057",
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
       "primary_spatial_neighbours": [
-        "Vascular_Endothelial",
-        "Invasive_Tumour_Epithelial"
+        "Endothelial",
+        "Endothelial"
       ]
     },
     {
-      "cell_type": "Invasive_Tumour_Epithelial",
-      "cell_ontology_id": "CL:0001063",
-      "proportion_in_niche": 0.35,
-      "mean_cells_per_donor_niche": 3210,
+      "cell_type": "Endothelial",
+      "cell_ontology_id": "CL:0000115",
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
       "primary_spatial_neighbours": [
-        "Vascular_Endothelial",
-        "Pericyte_VSMC"
+        "Fibroblast"
       ]
     }
   ],
   "gene_programmes": [
     {
-      "programme_name": "DLL4_NOTCH3_combined_GP",
+      "programme_name": "DLL4_ligand_receptor_GP",
       "programme_type": "combined_interaction_gp",
       "prior_mask_sources": [
-        "OmniPath",
-        "NicheNet_v2"
+        "OmniPath"
       ],
-      "candidate_sender_cell_type": "Vascular_Endothelial",
-      "candidate_receiver_cell_type": "Pericyte_VSMC",
+      "candidate_sender_cell_type": "Endothelial",
+      "candidate_receiver_cell_type": "Fibroblast",
       "prior_masked_genes": [
         {
           "symbol": "DLL4",
           "ensembl_id": "ENSG00000128917",
           "nichecompass_role": "neighbourhood_source_ligand",
-          "decoder_weight": 0.91,
-          "circularity_flag": "PRIOR_MASKED"
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "ligand"
         },
         {
-          "symbol": "JAG1",
-          "ensembl_id": "ENSG00000101384",
-          "nichecompass_role": "neighbourhood_source_ligand",
-          "decoder_weight": 0.83,
-          "circularity_flag": "PRIOR_MASKED"
+          "symbol": "NOTCH1",
+          "ensembl_id": "ENSG00000148400",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "NOTCH2",
+          "ensembl_id": "ENSG00000134250",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
         },
         {
           "symbol": "NOTCH3",
           "ensembl_id": "ENSG00000074181",
           "nichecompass_role": "self_target_receptor",
-          "decoder_weight": 0.89,
-          "circularity_flag": "PRIOR_MASKED"
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
         },
         {
-          "symbol": "HEY1",
-          "ensembl_id": "ENSG00000164683",
-          "nichecompass_role": "self_downstream_target",
-          "decoder_weight": 0.82,
-          "circularity_flag": "PRIOR_MASKED"
-        },
-        {
-          "symbol": "HES1",
-          "ensembl_id": "ENSG00000114315",
-          "nichecompass_role": "self_downstream_target",
-          "decoder_weight": 0.78,
-          "circularity_flag": "PRIOR_MASKED"
-        },
-        {
-          "symbol": "RGS5",
-          "ensembl_id": "ENSG00000143248",
-          "nichecompass_role": "self_downstream_target",
-          "decoder_weight": 0.74,
-          "circularity_flag": "PRIOR_MASKED"
+          "symbol": "NOTCH4",
+          "ensembl_id": "ENSG00000204301",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
         }
       ],
-      "de_novo_addon_genes": [
-        {
-          "symbol": "MCAM",
-          "ensembl_id": "ENSG00000076706",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.85,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        },
-        {
-          "symbol": "PDGFRB",
-          "ensembl_id": "ENSG00000113721",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.81,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        },
-        {
-          "symbol": "CSPG4",
-          "ensembl_id": "ENSG00000173546",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.76,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        },
-        {
-          "symbol": "NDUFA4L2",
-          "ensembl_id": "ENSG00000185633",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.7,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        }
-      ]
+      "de_novo_addon_genes": []
     }
   ],
   "aggregate_statistics": {
@@ -164,29 +139,5 @@
       "sccoda_receiver_shift_credible": true,
       "intrinsic_signal_persists_after_conditioning": true
     }
-  },
-  "normalised_efo": {
-    "input_id": "EFO:0000305",
-    "ontology": "EFO",
-    "iri": "http://www.ebi.ac.uk/efo/EFO_0000305",
-    "label": "breast carcinoma",
-    "synonyms": [
-      "breast cancer",
-      "breast cancer, NOS",
-      "breast carcinoma"
-    ],
-    "normalisation_source": "EMBL-EBI OLS4"
-  },
-  "normalised_mondo": {
-    "input_id": "MONDO:0007254",
-    "ontology": "MONDO",
-    "iri": "http://purl.obolibrary.org/obo/MONDO_0007254",
-    "label": "breast cancer",
-    "synonyms": [
-      "breast tumor",
-      "mammary tumor",
-      "primary breast cancer"
-    ],
-    "normalisation_source": "EMBL-EBI OLS4"
   }
 }

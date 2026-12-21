@@ -110,3 +110,46 @@ def test_deep_bundle_satisfying_all_four_floors_reaches_promote() -> None:
     )
     assert dossier.overall_verdict == Verdict.PROMOTE
     assert dossier.compliance_audit["depth_audit"]["depth_deficits"] == []
+
+
+def test_programme_without_de_novo_addon_genes_is_recorded_as_a_deficit() -> None:
+    """An empty add-on programme must not score full de novo coverage.
+
+    Before this gate, ``de_novo_coverage`` fell back to 1.0 when a programme had
+    no add-on genes, so a fixture that declared none cleared the coverage floor
+    with no evidence at all.
+    """
+    nc_input = load_fixture(FIXTURE_PATH)
+    nc_input.gene_programmes[0].de_novo_addon_genes = []
+    spec = compile_and_seal_spec(nc_input, enforce_tier2_depth_floors=True)
+    causal = _offline_causal_claims(spec.quadruple, nc_input.gene_programmes[0].prior_gene_symbols)
+    orth = _offline_orthogonal_result(spec.quadruple)
+
+    deep_lit = [
+        _make_lit(1, ["POSTN", "CTHRC1"], depth="full_text_xml"),
+        _make_lit(2, ["THBS2"], depth="abstract"),
+        _make_lit(3, ["INHBA"], depth="abstract"),
+        _make_lit(4, ["COL11A1"], depth="abstract"),
+        _make_lit(5, ["SFRP4"], depth="abstract"),
+        _make_lit(6, ["SPP1", "CD44"], depth="abstract"),
+    ]
+    deep_adv = [
+        _make_adv(1, "clinical_failure_or_safety"),
+        _make_adv(2, "competing_ligand_or_bystander"),
+        _make_adv(3, "cell_type_misattribution"),
+        _make_adv(4, "contradictory_regulation"),
+    ]
+
+    dossier = adjudicate_and_build_dossier(
+        nc_input=nc_input,
+        spec=spec,
+        literature_claims=deep_lit,
+        causal_claims=causal,
+        orthogonal_result=orth,
+        adversarial_challenges=deep_adv,
+        revision_count=0,
+    )
+    audit = dossier.compliance_audit["depth_audit"]
+    assert audit["de_novo_gene_coverage_ratio"] is None
+    assert any("no de novo add-on genes" in d for d in audit["depth_deficits"])
+    assert dossier.overall_verdict == Verdict.REVISE

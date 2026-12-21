@@ -264,6 +264,7 @@ class PreRegisteredTestSpec(BaseModel):
     min_orthogonal_programme_hits: int = 1
     min_unique_primary_pmids: int = 6
     min_de_novo_gene_coverage: float = 0.75
+    require_de_novo_addon_programme: bool = True
     min_adversarial_challenges_audited: int = 4
     min_full_text_sources: int = 1
     enforce_tier2_depth_floors: bool = True

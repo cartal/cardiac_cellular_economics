@@ -153,7 +153,13 @@ def adjudicate_and_build_dossier(
     covered_de_novo: set[str] = set()
     for c in independent_lit_and_causal:
         covered_de_novo.update(g.upper() for g in c.target_genes if g.upper() in de_novo_symbols)
-    de_novo_coverage = (len(covered_de_novo) / len(de_novo_symbols)) if de_novo_symbols else 1.0
+    # An empty add-on programme used to score 1.0, which let a fixture with no
+    # de novo genes clear the coverage floor without any evidence at all. A
+    # programme with no add-on genes now has no coverage to report, and the
+    # floor records that as a deficit unless the specification waives it.
+    de_novo_coverage = (
+        (len(covered_de_novo) / len(de_novo_symbols)) if de_novo_symbols else None
+    )
 
     depth_deficits: list[str] = []
     if spec.enforce_tier2_depth_floors:
@@ -161,7 +167,13 @@ def adjudicate_and_build_dossier(
             depth_deficits.append(
                 f"primary literature sources {len(unique_primary_sources)} < {spec.min_unique_primary_pmids}"
             )
-        if de_novo_coverage < spec.min_de_novo_gene_coverage:
+        if de_novo_coverage is None:
+            if spec.require_de_novo_addon_programme:
+                depth_deficits.append(
+                    "no de novo add-on genes in the programme, so de novo gene coverage "
+                    "cannot be evaluated; a trained NicheCompass model is needed to supply them"
+                )
+        elif de_novo_coverage < spec.min_de_novo_gene_coverage:
             depth_deficits.append(
                 f"de novo gene coverage {de_novo_coverage:.0%} < {spec.min_de_novo_gene_coverage:.0%}"
             )
@@ -412,7 +424,9 @@ def adjudicate_and_build_dossier(
             "depth_audit": {
                 "tier2_depth_floors_enforced": spec.enforce_tier2_depth_floors,
                 "unique_primary_sources": len(unique_primary_sources),
-                "de_novo_gene_coverage_ratio": round(de_novo_coverage, 3),
+                "de_novo_gene_coverage_ratio": (
+                    round(de_novo_coverage, 3) if de_novo_coverage is not None else None
+                ),
                 "adversarial_challenges_audited": len(verified_challenges),
                 "full_text_xml_sources": full_text_count,
                 "depth_deficits": depth_deficits,

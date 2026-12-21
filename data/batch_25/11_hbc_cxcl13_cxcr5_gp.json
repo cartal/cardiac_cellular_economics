@@ -1,15 +1,24 @@
 {
   "fixture_metadata": {
-    "fixture_id": "nc_11_hbc_cxcl13_cxcr5_gp_v1",
-    "reference_origin": "Lotfollahi-lab/nichecompass-reproducibility xenium_human_breast_cancer.ipynb (Birk et al., Nature Genetics 2025)",
-    "platform": "10x Xenium (Human Breast Carcinoma targeted spatial panel)",
+    "fixture_id": "nc_11_hbc_cxcl13_cxcr5_gp_v2",
+    "reference_origin": "Lotfollahi-lab/nichecompass-reproducibility analysis/data_analysis/xenium_human_breast_cancer.ipynb; Birk et al., Quantitative characterization of cell niches in spatially resolved omics data, Nature Genetics 2025, doi 10.1038/s41588-025-02120-6",
+    "platform": "10x Xenium (human breast carcinoma targeted panel)",
     "nichecompass_version": "0.3.3",
     "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
-    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "prior_mask_provenance": {
+      "mask": "OmniPath",
+      "gene_programme_key": "CXCL13_ligand_receptor_GP",
+      "retrieved_by": "scripts/gp_sourcing/fetch_prior_gps.py",
+      "n_genes_in_mask": 6,
+      "n_genes_in_fixture": 6
+    },
+    "decoder_weight_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL",
+    "de_novo_addon_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL"
   },
   "niche_metadata": {
-    "niche_id": "hbc_niche_epi_bcells",
-    "niche_name": "Epi-Bcells Tertiary Lymphoid Niche",
+    "niche_id": "xenium_human_breast_cancer_epi_bcells",
+    "niche_name": "Epi-Bcells",
     "disease_indication": {
       "label": "invasive breast carcinoma",
       "mondo_id": "MONDO:0007254",
@@ -17,127 +26,103 @@
       "tissue_uberon_id": "UBERON:0000310"
     },
     "progression_covariate": {
-      "name": "tertiary_lymphoid_structure_maturity",
-      "scale": "ordinal_0_to_3",
-      "direction": "higher_indicates_advanced_microenvironmental_remodelling"
+      "name": "histological_grade",
+      "scale": "ordinal_1_to_3",
+      "direction": "higher_indicates_less_differentiated_tumour"
     }
   },
   "cellular_composition": [
     {
-      "cell_type": "Tfh_CD4_T_Cell",
-      "cell_ontology_id": "CL:0002038",
-      "proportion_in_niche": 0.31,
-      "mean_cells_per_donor_niche": 2840,
+      "cell_type": "CD4+T",
+      "cell_ontology_id": "CL:0000624",
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
       "primary_spatial_neighbours": [
-        "B_Cell",
-        "Invasive_Tumour_Epithelial"
+        "B_cells",
+        "Fibroblast"
       ]
     },
     {
-      "cell_type": "B_Cell",
+      "cell_type": "B_cells",
       "cell_ontology_id": "CL:0000236",
-      "proportion_in_niche": 0.34,
-      "mean_cells_per_donor_niche": 3120,
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
       "primary_spatial_neighbours": [
-        "Tfh_CD4_T_Cell",
-        "Invasive_Tumour_Epithelial"
+        "CD4+T",
+        "Fibroblast"
       ]
     },
     {
-      "cell_type": "Invasive_Tumour_Epithelial",
-      "cell_ontology_id": "CL:0001063",
-      "proportion_in_niche": 0.35,
-      "mean_cells_per_donor_niche": 3210,
+      "cell_type": "Fibroblast",
+      "cell_ontology_id": "CL:0000057",
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
       "primary_spatial_neighbours": [
-        "Tfh_CD4_T_Cell",
-        "B_Cell"
+        "CD4+T",
+        "B_cells"
       ]
     }
   ],
   "gene_programmes": [
     {
-      "programme_name": "CXCL13_CXCR5_combined_GP",
+      "programme_name": "CXCL13_ligand_receptor_GP",
       "programme_type": "combined_interaction_gp",
       "prior_mask_sources": [
-        "OmniPath",
-        "NicheNet_v2"
+        "OmniPath"
       ],
-      "candidate_sender_cell_type": "Tfh_CD4_T_Cell",
-      "candidate_receiver_cell_type": "B_Cell",
+      "candidate_sender_cell_type": "CD4+T",
+      "candidate_receiver_cell_type": "B_cells",
       "prior_masked_genes": [
         {
           "symbol": "CXCL13",
           "ensembl_id": "ENSG00000156234",
           "nichecompass_role": "neighbourhood_source_ligand",
-          "decoder_weight": 0.94,
-          "circularity_flag": "PRIOR_MASKED"
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "ligand"
         },
         {
-          "symbol": "LTB",
-          "ensembl_id": "ENSG00000227507",
-          "nichecompass_role": "neighbourhood_source_ligand",
-          "decoder_weight": 0.82,
-          "circularity_flag": "PRIOR_MASKED"
+          "symbol": "ACKR1",
+          "ensembl_id": "ENSG00000213088",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "ACKR4",
+          "ensembl_id": "ENSG00000129048",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "CCR10",
+          "ensembl_id": "ENSG00000184451",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "CXCR3",
+          "ensembl_id": "ENSG00000186810",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
         },
         {
           "symbol": "CXCR5",
           "ensembl_id": "ENSG00000160683",
           "nichecompass_role": "self_target_receptor",
-          "decoder_weight": 0.9,
-          "circularity_flag": "PRIOR_MASKED"
-        },
-        {
-          "symbol": "LTBR",
-          "ensembl_id": "ENSG00000111321",
-          "nichecompass_role": "self_target_receptor",
-          "decoder_weight": 0.77,
-          "circularity_flag": "PRIOR_MASKED"
-        },
-        {
-          "symbol": "BCL6",
-          "ensembl_id": "ENSG00000113916",
-          "nichecompass_role": "self_downstream_target",
-          "decoder_weight": 0.81,
-          "circularity_flag": "PRIOR_MASKED"
-        },
-        {
-          "symbol": "MS4A1",
-          "ensembl_id": "ENSG00000156738",
-          "nichecompass_role": "self_downstream_target",
-          "decoder_weight": 0.79,
-          "circularity_flag": "PRIOR_MASKED"
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
         }
       ],
-      "de_novo_addon_genes": [
-        {
-          "symbol": "MZB1",
-          "ensembl_id": "ENSG00000170476",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.86,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        },
-        {
-          "symbol": "JCHAIN",
-          "ensembl_id": "ENSG00000132465",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.82,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        },
-        {
-          "symbol": "FDCSP",
-          "ensembl_id": "ENSG00000181617",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.75,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        },
-        {
-          "symbol": "CR2",
-          "ensembl_id": "ENSG00000117322",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.71,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        }
-      ]
+      "de_novo_addon_genes": []
     }
   ],
   "aggregate_statistics": {
@@ -164,29 +149,5 @@
       "sccoda_receiver_shift_credible": true,
       "intrinsic_signal_persists_after_conditioning": true
     }
-  },
-  "normalised_efo": {
-    "input_id": "EFO:0000305",
-    "ontology": "EFO",
-    "iri": "http://www.ebi.ac.uk/efo/EFO_0000305",
-    "label": "breast carcinoma",
-    "synonyms": [
-      "breast cancer",
-      "breast cancer, NOS",
-      "breast carcinoma"
-    ],
-    "normalisation_source": "EMBL-EBI OLS4"
-  },
-  "normalised_mondo": {
-    "input_id": "MONDO:0007254",
-    "ontology": "MONDO",
-    "iri": "http://purl.obolibrary.org/obo/MONDO_0007254",
-    "label": "breast cancer",
-    "synonyms": [
-      "breast tumor",
-      "mammary tumor",
-      "primary breast cancer"
-    ],
-    "normalisation_source": "EMBL-EBI OLS4"
   }
 }
