@@ -14,6 +14,7 @@ sys.path.insert(0, str(SCRIPTS))
 
 import claim_table  # noqa: E402
 import fulltext  # noqa: E402
+import local_pipeline  # noqa: E402
 import passages  # noqa: E402
 import registry_claims  # noqa: E402
 
@@ -205,3 +206,38 @@ def test_claim_table_numbers_registry_claims_after_the_workers_own(tmp_path: Pat
     assert "| deep_causal_002 | OmniPath:interactions/CCL5 |" in table
     assert "A / B" in table
     assert "Counter-evidence" in table
+
+
+def test_partial_phase_files_are_not_adjudicated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(local_pipeline, "BATCH", tmp_path)
+    programme = tmp_path / "99_test_gp"
+    programme.mkdir()
+    for name in local_pipeline.PHASE_FILES:
+        (programme / name).write_text(json.dumps({"status": "complete"}), encoding="utf-8")
+    assert local_pipeline.phase_files_complete("99_test_gp") is True
+    (programme / "phase_a_causal.json").write_text(json.dumps({"status": "partial"}), encoding="utf-8")
+    assert local_pipeline.phase_files_complete("99_test_gp") is False
+    (programme / "phase_a_causal.json").write_text("{not json", encoding="utf-8")
+    assert local_pipeline.phase_files_complete("99_test_gp") is False
+    (programme / "phase_a_causal.json").unlink()
+    assert local_pipeline.phase_files_complete("99_test_gp") is False
+
+
+def test_fresh_start_archives_outputs_and_keeps_the_inputs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(local_pipeline, "BATCH", tmp_path)
+    monkeypatch.setattr(local_pipeline, "ROOT", tmp_path.parent)
+    programme = tmp_path / "99_test_gp"
+    programme.mkdir()
+    for name in ("dossier.json", "phase_a_causal.json", "progress.jsonl", "undermind_dois.txt",
+                 "undermind.json", "fulltext.sqlite"):
+        (programme / name).write_text("x", encoding="utf-8")
+    (tmp_path / "online_fdr_ledger.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "online_fdr_ledger.20261222T000000Z.bak.json").write_text("{}", encoding="utf-8")
+    moved = local_pipeline.stage_archive(["99_test_gp"], "before")
+    archive = tmp_path / "_archive" / "before"
+    assert moved == 5
+    assert sorted(p.name for p in programme.iterdir()) == ["fulltext.sqlite", "undermind.json", "undermind_dois.txt"]
+    assert (archive / "99_test_gp" / "dossier.json").exists()
+    assert (archive / "online_fdr_ledger.json").exists()
+    assert (archive / "online_fdr_ledger.20261222T000000Z.bak.json").exists()
+    assert not (tmp_path / "online_fdr_ledger.json").exists()

@@ -75,6 +75,14 @@ def run_programme(fixture_path: Path, out_dir: Path, ledger_path: Path) -> dict:
     adverse: dict[str, str] = {}
     if review_path.exists():
         adverse = json.loads(review_path.read_text(encoding="utf-8")).get("adverse_claim_ids", {})
+    # The cross-examiner names Phase A claims whose own text contradicts the specified
+    # sender, receiver, sign or direction but that the worker left as support.
+    phase_b_path = out_dir / "phase_b_adversarial.json"
+    if phase_b_path.exists():
+        corrections = json.loads(phase_b_path.read_text(encoding="utf-8")).get("direction_corrections") or {}
+        if isinstance(corrections, dict):
+            for claim_id, reason in corrections.items():
+                adverse.setdefault(str(claim_id), str(reason))
 
     # Registry claims (OmniPath, SIGNOR, Open Targets) are built from the prefetch by
     # registry_claims.py when that file exists. They are appended after the worker's

@@ -102,13 +102,18 @@ cost. In your programme directory:
   duplicates of the same finding.
 * Do not read a whole paper to find one sentence. Use the digest sentences and
   `passages.py search`.
+* Write early. A usage-limit cut-off ends a worker mid-task and loses everything it
+  has not written. As soon as you hold about six verified claims, write your output
+  file with `"status": "partial"` at the top level, and rewrite it as you add claims.
+  When the file is final, write it once more with `"status": "complete"` and call the
+  heartbeat with state `done`. A file left `partial` is never adjudicated.
 * Report progress with one short call at each stage:
-  `python3 -I scripts/batch_25/heartbeat.py <programme dir> <A1|A2|A3|B> <searching|reading|extracting|writing> <claims so far> "<a few words>"`.
-  The dashboard shows it. Finishing is detected from your output file.
+  `python3 -I scripts/batch_25/heartbeat.py <programme dir> <A1|A2|A3|B> <searching|reading|extracting|writing|done> <claims so far> "<a few words>"`.
+  The dashboard shows it.
 
 ## Direction, scratch files and the audit record
 
-* Every claim entry may carry `"supports_mechanism": false`. Set it on any claim
+* Every claim entry carries `"supports_mechanism"`, explicitly `true` or `false`. Set `false` on any claim
   whose own text reports opposite, null, negative or attribution-contradicting
   evidence for this programme. The runner counts every claim as support unless
   you say otherwise, so an unmarked adverse claim inflates the programme's
@@ -196,9 +201,11 @@ Write one JSON file, UTF-8, at the path your prompt names. Its shape:
       "retrieval_depth": "full_text_xml",
       "confidence": 0.85,
       "target_genes": ["SPP1", "CD44"],
-      "target_cell_types": ["Macrophage", "EMT"]
+      "target_cell_types": ["Macrophage", "EMT"],
+      "supports_mechanism": true
     }
   ],
+  "status": "complete",
   "agent_audit_trail": {
     "agent_role": "literature_researcher",
     "conversation_id": "<programme id>_A1",
@@ -237,6 +244,13 @@ Write one JSON file, UTF-8, at the path your prompt names. Its shape:
   ]
 }
 ```
+
+`phase_b_adversarial.json` also carries a top-level `direction_corrections`
+object, claim id to one-sentence reason, naming every Phase A claim whose own text
+contradicts the specified sender, receiver, sign or direction but which its worker
+left as support (or which one worker marked as support in one file and as against in
+another). The assembler marks those claims as not supporting the mechanism. Add
+`"status": "complete"` to the file as well.
 
 Claim ids are assigned by the runner in file order: the nth entry of
 `literature_claims` becomes `deep_lit_00n`, of `causal_claims`
