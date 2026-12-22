@@ -1,0 +1,113 @@
+{
+  "causal_claims": [
+    {
+      "source_type": "database",
+      "source_id": "OmniPath:interactions/HGF",
+      "title": "OmniPath ligand-receptor edges for HGF (license=commercial)",
+      "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.",
+      "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64",
+      "source_passage": "OmniPath interactions (license=commercial), directed edges from the programme ligand to the programme receptors (prefetch.json omnipath_edges):\nsource_genesymbol\ttarget_genesymbol\tkind\tis_stimulation\tis_inhibition\tcuration_effort\nHGF\tMET\tligand_to_receptor\tTrue\tFalse\t64\nHGF\tNRP1\tligand_to_receptor\tFalse\tFalse\t3\nHGF\tSDC1\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tCD44\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tSDC2\tligand_to_receptor\tFalse\tFalse\t6\nHGF\tFN1\tligand_to_receptor\tTrue\tFalse\t3\nHGF\tEGFR\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tSTAT3\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tMAPK3\tligand_to_receptor\tFalse\tTrue\t2\nHGF\tMAPK1\tligand_to_receptor\tFalse\tTrue\t2",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.3,
+      "target_genes": [
+        "CD44",
+        "EGFR",
+        "FN1",
+        "HGF",
+        "MAPK1",
+        "MAPK3",
+        "MET",
+        "NRP1",
+        "SDC1",
+        "SDC2",
+        "STAT3"
+      ],
+      "target_cell_types": [],
+      "circularity_flag": "PRIOR_RECOVERY"
+    },
+    {
+      "source_type": "signor",
+      "source_id": "SIGNOR-249450",
+      "title": "SIGNOR 4.0 causal interaction MAPK3 -> STAT3 (PMID:14551213)",
+      "claim_text": "SIGNOR 4.0 records 36 curated directed edges among the programme genes, for example MAPK3 to STAT3 (up-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.",
+      "verbatim_quote": "The hematopoietic-specific Galpha16 protein has recently been shown to mediate receptor-induced activation of the signal transducer and activator of transcription 3 (STAT3)",
+      "source_passage": "SIGNOR 4.0 record SIGNOR-249450 | regulator: MAPK3 | target: STAT3 | mechanism: phosphorylation | effect: up-regulates activity | cell: BTO:0000007 | PMID 14551213 | curated sentence: The hematopoietic-specific Galpha16 protein has recently been shown to mediate receptor-induced activation of the signal transducer and activator of transcription 3 (STAT3). In the present study, we have delineated the mechanism by which Galpha16 stimulates STAT3 in human embryonic kidney 293 cells. A constitutively active Galpha16 mutant, Galpha16QL, stimulated STAT3-dependent luciferase activity as well as the phosphorylation of STAT3 at both Tyr705 and Ser727. Galpha16QL-induced STAT3 activation was enhanced by overexpression of extracellular signal-regulated kinase 1 (ERK1),",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.3,
+      "target_genes": [
+        "EGFR",
+        "FN1",
+        "HGF",
+        "MAPK1",
+        "MAPK3",
+        "MET",
+        "STAT3"
+      ],
+      "target_cell_types": [],
+      "circularity_flag": "PRIOR_RECOVERY"
+    },
+    {
+      "source_type": "opentargets",
+      "source_id": "OpenTargets:ENSG00000146648",
+      "title": "Open Targets Platform: EGFR tractability and clinical candidates",
+      "claim_text": "EGFR has 82 clinical candidates (TESEVATINIB, AFATINIB, CETUXIMAB SAROTALOCAN, BRIGATINIB, LAZERTINIB, IMGATUZUMAB, AFATINIB DIMALEATE, AZD-3759, EPITINIB, PANITUMUMAB, FUTUXIMAB, LAPATINIB, DULIGOTUZUMAB, PELITINIB, PIMURUTAMAB, SAPITINIB, LAZERTINIB MESYLATE, CANERTINIB DIHYDROCHLORIDE, BMS-690514, ROCILETINIB, TUXOBERTINIB, PYROTINIB, NERATINIB, NAQUOTINIB, OLMUTINIB, ERLOTINIB, CUDC-101, NAZARTINIB, ZALUTUMUMAB flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+      "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=82",
+      "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). EGFR (epidermal growth factor receptor, ENSG00000146648): tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=82: RUSERONTINIB (PHASE_3; in this indication: False), TESEVATINIB (PHASE_3; in this indication: True), AFATINIB (PHASE_4; in this indication: True), CETUXIMAB SAROTALOCAN (APPROVAL; in this indication: True), MDX-447 (PHASE_1; in this indication: False), ALLITINIB (PHASE_1; in this indication: False), BRIGATINIB (APPROVAL; in this indication: True), LAZERTINIB (APPROVAL; in this indication: True), IMGATUZUMAB (PHASE_2; in this indication: True), AFATINIB DIMALEATE (APPROVAL; in this indication: True), THELIATINIB (PHASE_1; in this indication: False), AZD-3759 (PHASE_2_3; in this indication: True); safety liabilities recorded: 20",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.5,
+      "target_genes": [
+        "EGFR"
+      ],
+      "target_cell_types": []
+    },
+    {
+      "source_type": "opentargets",
+      "source_id": "OpenTargets:ENSG00000105976",
+      "title": "Open Targets Platform: MET tractability and clinical candidates",
+      "claim_text": "MET has 38 clinical candidates (FORETINIB, SAVOLITINIB, TELISOTUZUMAB VEDOTIN, MERESTINIB, TEPOTINIB, CRIZOTINIB, BPI-9016, ONARTUZUMAB, SAR-125844, CAPMATINIB, NINGETINIB, TIVANTINIB, AMIVANTAMAB, GLESATINIB, CABOZANTINIB S-MALATE, AMUVATINIB, CABOZANTINIB, BAFISONTAMAB, CAPMATINIB HYDROCHLORIDE, TEPOTINIB HYDROCHLORIDE, EMIBETUZUMAB flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+      "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=38",
+      "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). MET (MET proto-oncogene, receptor tyrosine kinase, ENSG00000105976): tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=38: SGX-523 (PHASE_1; in this indication: False), FORETINIB (PHASE_2; in this indication: True), TELISOTUZUMAB (PHASE_1; in this indication: False), SAVOLITINIB (PHASE_3; in this indication: True), TELISOTUZUMAB VEDOTIN (PHASE_3; in this indication: True), MERESTINIB (PHASE_2; in this indication: True), TEPOTINIB (APPROVAL; in this indication: True), CRIZOTINIB (PHASE_4; in this indication: True), BPI-9016 (PHASE_1; in this indication: True), ONARTUZUMAB (PHASE_3; in this indication: True), SAR-125844 (PHASE_2; in this indication: True), CAPMATINIB (PHASE_4; in this indication: True); safety liabilities recorded: 1",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.5,
+      "target_genes": [
+        "MET"
+      ],
+      "target_cell_types": []
+    },
+    {
+      "source_type": "opentargets",
+      "source_id": "OpenTargets:ENSG00000100030",
+      "title": "Open Targets Platform: MAPK1 tractability and clinical candidates",
+      "claim_text": "MAPK1 has 6 clinical candidates (ASN007, TEMUTERKIB flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+      "verbatim_quote": "tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [GO CC high conf]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=6",
+      "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). MAPK1 (mitogen-activated protein kinase 1, ENSG00000100030): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [GO CC high conf]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=6: ULIXERTINIB (PHASE_2; in this indication: False), RAVOXERTINIB (PHASE_1; in this indication: False), ASN007 (PHASE_1; in this indication: True), TEMUTERKIB (PHASE_2; in this indication: True), MK-8353 (PHASE_1; in this indication: False), KO-947 (PHASE_1; in this indication: False); safety liabilities recorded: 2",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.5,
+      "target_genes": [
+        "MAPK1"
+      ],
+      "target_cell_types": []
+    },
+    {
+      "source_type": "opentargets",
+      "source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414",
+      "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates",
+      "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+      "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]",
+      "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). HGF (hepatocyte growth factor, ENSG00000019991): tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]; clinical candidates n=2: FICLATUZUMAB (PHASE_3; in this indication: True), RILOTUMUMAB (PHASE_3; in this indication: True); safety liabilities recorded: 1 CD44 (CD44 molecule (IN blood group), ENSG00000026508): tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Phase 1 Clinical]; clinical candidates n=2: BIVATUZUMAB MERTANSINE (UNKNOWN; in this indication: False), BIVATUZUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 FN1 (fibronectin 1, ENSG00000115414): tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=5: RADRETUMAB (PHASE_2; in this indication: True), L19IL2 (PHASE_3; in this indication: True), AS-1409 (PHASE_1; in this indication: False), OCRIPLASMIN (WITHDRAWAL; in this indication: False), L19TNFA (PHASE_1_2; in this indication: False); safety liabilities recorded: 0 MAPK3 (mitogen-activated protein kinase 3, ENSG00000102882): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=6: ULIXERTINIB (PHASE_2; in this indication: False), MK-8353 (PHASE_1; in this indication: False), KO-947 (PHASE_1; in this indication: False), RAVOXERTINIB (PHASE_1; in this indication: False), ASN007 (PHASE_1; in this indication: True), TEMUTERKIB (PHASE_2; in this indication: True); safety liabilities recorded: 2 NRP1 (neuropilin 1, ENSG00000099250): tractability SM [Structure with Ligand, High-Quality Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: VESENCUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 SDC1 (syndecan 1, ENSG00000115884): tractability SM [Structure with Ligand]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data]; OC [Advanced Clinical]; clinical candidates n=1: INDATUXIMAB RAVTANSINE (PHASE_2; in this indication: False); safety liabilities recorded: 0 SDC2 (syndecan 2, ENSG00000169439): tractability AB [GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 STAT3 (signal transducer and activator of transcription 3, ENSG00000168610): tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: DANVATIRSEN (PHASE_2; in this indication: True); safety liabilities recorded: 1",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.5,
+      "target_genes": [
+        "HGF",
+        "CD44",
+        "FN1",
+        "MAPK3",
+        "NRP1",
+        "SDC1",
+        "SDC2",
+        "STAT3"
+      ],
+      "target_cell_types": []
+    }
+  ]
+}

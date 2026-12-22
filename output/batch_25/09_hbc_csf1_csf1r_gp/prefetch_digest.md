@@ -1,5 +1,5 @@
 # Prefetch digest: 09_hbc_csf1_csf1r_gp
-Spec SHA-256 a5ec05be83e0d57f. Niche FB-Myeloid; Fibroblast to Macrophage; ligands CSF1; receptors CSF1R, CSF2RA, CSF3R.
+Spec SHA-256 f5dd530023629a90. Niche FB-Myeloid; Fibroblast to Macrophage; ligands CSF1; receptors CSF1R, CSF2RA, CSF3R.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -7,16 +7,16 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath CSF1 -> CSF3R (ligand_to_receptor, sign +, curation 3, refs SIGNOR:16492764, SignaLink3:23331499, SignaLink3:16492764)
 - OmniPath CSF1 -> CSF1R (ligand_to_receptor, sign +, curation 34, refs Cellinker:7883784, DIP:22902366, Baccin2019:8355686)
 - OmniPath CSF1_IL34 -> CSF1R (ligand_to_receptor, sign ?, curation 1, refs ICELLNET:26095744)
-- SIGNOR SIGNOR-72455 CSF1 -> CSF2RA: up-regulates, PMID 10572088
-- SIGNOR SIGNOR-255568 CSF1 -> CSF1R: up-regulates activity [BTO:0000876], PMID 24890514
 - SIGNOR SIGNOR-277713 CSF1 -> CSF1R: up-regulates activity [BTO:0000801], PMID 39416792
 - SIGNOR SIGNOR-144737 CSF1 -> CSF3R: up-regulates, PMID 16492764
-- SIGNOR SIGNOR-127536 CSF1R -> CSF1R: up-regulates, PMID 15297464
+- SIGNOR SIGNOR-72455 CSF1 -> CSF2RA: up-regulates, PMID 10572088
+- SIGNOR SIGNOR-255568 CSF1 -> CSF1R: up-regulates activity [BTO:0000876], PMID 24890514
 - SIGNOR SIGNOR-127626 CSF1R -> CSF1R: down-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127614 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127622 CSF1R -> CSF1R: down-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127618 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127540 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
+- SIGNOR SIGNOR-127536 CSF1R -> CSF1R: up-regulates, PMID 15297464
 
 ## Tractability and clinical precedence (Open Targets)
 - CSF1 (colony stimulating factor 1; also CSF-1, M-CSF, MCSF, PG-M-CSF, MGC31930): SM none; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 2 in breast cancer (MCS-110, PD-360324); safety: regulation of gene expression

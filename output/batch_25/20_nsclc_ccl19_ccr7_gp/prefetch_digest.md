@@ -1,5 +1,5 @@
 # Prefetch digest: 20_nsclc_ccl19_ccr7_gp
-Spec SHA-256 8dbe43875b3139d2. Niche 11- Lymphoid aggregates; Fibroblast to CD4+T; ligands CCL19; receptors ACKR2, ACKR4, CCR10, CCR7, CCRL2, CXCR3.
+Spec SHA-256 ede0b45c9282a771. Niche 11- Lymphoid aggregates; Fibroblast to CD4+T; ligands CCL19; receptors ACKR2, ACKR4, CCR10, CCR7, CCRL2, CXCR3.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -9,8 +9,8 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath CCL19 -> CXCR3 (ligand_to_receptor, sign +, curation 7, refs LRdb:9660793, Baccin2019:9660793, CellTalkDB:9660793)
 - OmniPath CCL19 -> CCR10 (ligand_to_receptor, sign +, curation 8, refs ConnectomeDB2025:10706668, InnateDB:10706668, LRdb:10706668)
 - OmniPath CCL19 -> ACKR2 (ligand_to_receptor, sign +, curation 6, refs SPIKE_LC:16189514, LRdb:10706668, CellTalkDB:10706668)
-- SIGNOR SIGNOR-278123 CCL19 -> CCR7: up-regulates activity [BTO:0000007], PMID 19497875
 - SIGNOR SIGNOR-268416 CCL19 -> ACKR4: up-regulates activity [BTO:0001938], PMID 23341447
+- SIGNOR SIGNOR-278123 CCL19 -> CCR7: up-regulates activity [BTO:0000007], PMID 19497875
 
 ## Tractability and clinical precedence (Open Targets)
 - CCL19 (C-C motif chemokine ligand 19; also ELC, MIP-3-beta, MIP3B, SCYA19, MIP-3b): SM none; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)

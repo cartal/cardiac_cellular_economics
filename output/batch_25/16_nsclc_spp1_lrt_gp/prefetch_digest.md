@@ -1,5 +1,5 @@
 # Prefetch digest: 16_nsclc_spp1_lrt_gp
-Spec SHA-256 386759b63d7870c4. Niche 12- Macrophage rich stroma; Macrophage to Fibroblast; ligands SPP1; receptors CD44, S1PR1, ITGA9, ITGB1, ITGAV, ITGB3, ITGB5, ITGA4, ITGA8, ITGA5, ITGB6.
+Spec SHA-256 795027a587576560. Niche 12- Macrophage rich stroma; Macrophage to Fibroblast; ligands SPP1; receptors CD44, S1PR1, ITGA9, ITGB1, ITGAV, ITGB3, ITGB5, ITGA4, ITGA8, ITGA5, ITGB6.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

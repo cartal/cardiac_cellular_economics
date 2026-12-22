@@ -1,5 +1,5 @@
 # Prefetch digest: 04_hbc_tgfb1_combined_gp
-Spec SHA-256 ded2e55bf71455d4. Niche FB-EMT; Macrophage to Fibroblast; ligands TGFB1; receptors ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, EGFR, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, MTOR, NOS2, PDGFRA, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN.
+Spec SHA-256 d5cca5d312a725ed. Niche FB-EMT; Macrophage to Fibroblast; ligands TGFB1; receptors ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, EGFR, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, MTOR, NOS2, PDGFRA, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -35,8 +35,6 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath TGFB1 -> ACVR1_TGFBR2 (ligand_to_receptor, sign ?, curation 0, refs )
 - OmniPath TGFB1 -> PDGFRA (ligand_to_receptor, sign -, curation 11, refs ACSN:20519943, ACSN:21900405, ACSN:14557817)
 - OmniPath TGFB1 -> MTOR (ligand_to_receptor, sign +, curation 2, refs ProtMapper:24670043, ProtMapper:22815997)
-- SIGNOR SIGNOR-249548 TGFB1 -> TGFBR1: up-regulates activity, PMID 22703233
-- SIGNOR SIGNOR-255960 TGFB1 -> TGFBR1: up-regulates activity, PMID 22326956
 - SIGNOR SIGNOR-196022 TGFB1 -> TGFBR1: up-regulates activity, PMID 22326956
 - SIGNOR SIGNOR-74384 MMP2 -> TGFB1: up-regulates, PMID 10652271
 - SIGNOR SIGNOR-255030 TGFB1 -> TGFBR2: up-regulates, PMID 26194464
@@ -45,13 +43,11 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-74461 MMP9 -> TGFB1: up-regulates, PMID 10652271
 - SIGNOR SIGNOR-255031 TGFB1 -> TGFBR1: up-regulates, PMID 26194464
 - SIGNOR SIGNOR-236080 TGFB1 -> TGFBR2: up-regulates activity [BTO:0004055], PMID 1310899
+- SIGNOR SIGNOR-249548 TGFB1 -> TGFBR1: up-regulates activity, PMID 22703233
+- SIGNOR SIGNOR-255960 TGFB1 -> TGFBR1: up-regulates activity, PMID 22326956
 - SIGNOR SIGNOR-279490 TGFBR1 -> ACVR1: up-regulates activity, PMID 29376829
 - SIGNOR SIGNOR-256350 MMP2 -> DCN: down-regulates quantity by destabilization, PMID 9148753
 - SIGNOR SIGNOR-256349 MMP2 -> DCN: down-regulates quantity by destabilization, PMID 9148753
-- SIGNOR SIGNOR-236531 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-235951 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236483 EGFR -> EGFR: up-regulates activity, PMID 10653583
 - SIGNOR SIGNOR-235956 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
@@ -61,8 +57,12 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-251093 EGFR -> EGFR: up-regulates activity, PMID 10635327
 - SIGNOR SIGNOR-236523 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236479 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-235427 MTOR -> MTOR: up-regulates activity [BTO:0000944], PMID 20022946
+- SIGNOR SIGNOR-236531 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
+- SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-75394 MTOR -> MTOR: up-regulates activity [BTO:0000782], PMID 10702316
+- SIGNOR SIGNOR-235427 MTOR -> MTOR: up-regulates activity [BTO:0000944], PMID 20022946
 - SIGNOR SIGNOR-250252 PDGFRA -> PDGFRA: up-regulates activity [BTO:0004007], PMID 7535778
 - SIGNOR SIGNOR-250250 PDGFRA -> PDGFRA: up-regulates activity [BTO:0004007], PMID 7535778
 - SIGNOR SIGNOR-249716 PDGFRA -> PDGFRA: up-regulates activity, PMID 9546424
@@ -73,8 +73,8 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-246728 TGFBR2 -> TGFBR1: up-regulates activity, PMID 8576253
 - SIGNOR SIGNOR-255962 TGFBR2 -> TGFBR1: up-regulates activity, PMID 8576253
 - SIGNOR SIGNOR-32748 TGFBR2 -> TGFBR1: up-regulates activity, PMID 7774578
-- SIGNOR SIGNOR-48412 TGFBR2 -> TGFBR2: down-regulates activity, PMID 9155023
-- SIGNOR SIGNOR-246743 TGFBR2 -> TGFBR2: up-regulates activity [BTO:0000972], PMID 9155023
+- SIGNOR SIGNOR-246737 TGFBR2 -> TGFBR2: down-regulates activity [BTO:0000972], PMID 9155023
+- SIGNOR SIGNOR-48859 TGFBR2 -> TGFBR2: up-regulates activity, PMID 9169454
 - ... 5 more SIGNOR edges in prefetch.json
 
 ## Tractability and clinical precedence (Open Targets)

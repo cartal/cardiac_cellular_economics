@@ -1,5 +1,5 @@
 # Prefetch digest: 23_nsclc_cd47_sirpa_gp
-Spec SHA-256 7d4123bcb921d6e8. Niche 3- Tumor (neutrophil border); Tumour to Macrophage; ligands CD47; receptors SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4.
+Spec SHA-256 a7016bab94b3ea76. Niche 3- Tumor (neutrophil border); Tumour to Macrophage; ligands CD47; receptors SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

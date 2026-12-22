@@ -1,5 +1,5 @@
 # Prefetch digest: 17_nsclc_areg_egfr_gp
-Spec SHA-256 8fc47a7c016df158. Niche 2- Tumor interior; Tumour to Tumour; ligands AREG; receptors EGFR, ERBB2, ERBB3, MMP9.
+Spec SHA-256 5e5151ad2253b769. Niche 2- Tumor interior; Tumour to Tumour; ligands AREG; receptors EGFR, ERBB2, ERBB3, MMP9.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -12,14 +12,6 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-236356 AREG -> EGFR: up-regulates, PMID 20513444
 - SIGNOR SIGNOR-65576 AREG -> EGFR: up-regulates, PMID 10085134
 - SIGNOR SIGNOR-31199 AREG -> ERBB2: up-regulates, PMID 7679104
-- SIGNOR SIGNOR-235951 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-251094 EGFR -> ERBB2: up-regulates activity [BTO:0000356], PMID 12354693
-- SIGNOR SIGNOR-34748 EGFR -> ERBB3: up-regulates [BTO:0000150], PMID 7929151
-- SIGNOR SIGNOR-236483 EGFR -> EGFR: up-regulates activity, PMID 10653583
-- SIGNOR SIGNOR-235956 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236467 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-236527 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-34752 EGFR -> ERBB3: up-regulates [BTO:0000150], PMID 7929151
 - SIGNOR SIGNOR-236475 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-251093 EGFR -> EGFR: up-regulates activity, PMID 10635327
 - SIGNOR SIGNOR-106500 EGFR -> ERBB2: up-regulates, PMID 11279155
@@ -31,10 +23,14 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-147838 ERBB2 -> EGFR: up-regulates, PMID 8816440
 - SIGNOR SIGNOR-278474 ERBB2 -> EGFR: up-regulates activity, PMID 23027125
-- SIGNOR SIGNOR-124856 ERBB2 -> ERBB2: up-regulates [BTO:0000150], PMID 15156151
-- SIGNOR SIGNOR-278200 ERBB2 -> ERBB3: up-regulates activity, PMID 23912457
-- SIGNOR SIGNOR-251130 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
-- SIGNOR SIGNOR-251128 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
+- SIGNOR SIGNOR-235951 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-251094 EGFR -> ERBB2: up-regulates activity [BTO:0000356], PMID 12354693
+- SIGNOR SIGNOR-34748 EGFR -> ERBB3: up-regulates [BTO:0000150], PMID 7929151
+- SIGNOR SIGNOR-236483 EGFR -> EGFR: up-regulates activity, PMID 10653583
+- SIGNOR SIGNOR-235956 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236467 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
+- SIGNOR SIGNOR-236527 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-34752 EGFR -> ERBB3: up-regulates [BTO:0000150], PMID 7929151
 - SIGNOR SIGNOR-124860 ERBB2 -> ERBB2: up-regulates, PMID 15156151
 - SIGNOR SIGNOR-21199 ERBB2 -> ERBB2: up-regulates, PMID 1706616
 - SIGNOR SIGNOR-251129 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
@@ -43,6 +39,10 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-99569 ERBB2 -> ERBB3: up-regulates, PMID 12648465
 - SIGNOR SIGNOR-251127 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
 - SIGNOR SIGNOR-21211 ERBB2 -> ERBB2: down-regulates, PMID 1706616
+- SIGNOR SIGNOR-124856 ERBB2 -> ERBB2: up-regulates [BTO:0000150], PMID 15156151
+- SIGNOR SIGNOR-278200 ERBB2 -> ERBB3: up-regulates activity, PMID 23912457
+- SIGNOR SIGNOR-251130 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
+- SIGNOR SIGNOR-251128 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
 
 ## Tractability and clinical precedence (Open Targets)
 - AREG (amphiregulin; also Amphiregulin, AR, CRDGF, AREGB, SDGF): SM Druggable Family; AB GO CC high conf,UniProt SigP or TMHMM; 0 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
@@ -53,50 +53,49 @@ Open prefetch.json only for a record this digest points at.
 
 ## Terminated, withdrawn or suspended non-small cell lung cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
-### gene EGFR: 45 trials
+### gene EGFR: 48 trials
 - NCT00503971 TERMINATED: Phase I/II of Oral Vorinostat Combination With Erlotinib in NSCLC Patients With EGFR Mutations With DP After E | why: Reason not specified in registry.
-- NCT00830245 TERMINATED: A Study to Assess the Efficacy of Erlotinib for Leptomeningeal Carcinomatosis in EGFR Mutation Positive Non-sm | why: low accrual rate
+- NCT00768131 WITHDRAWN: A Study to Determine Whether EGFR Status by FISH Can Predict Results in Non Small Cell Lung Cancer (NSCLC) Pat | why: Reason not specified in registry.
+- NCT00986284 SUSPENDED: Epidermal Growth Factor Receptor (EGFR) Status Based Gefitinib Neoadjuvant Therapy in Non Small Cell Lung Canc | why: Lack of patients and some progressed disease soon after surgery
 - NCT01380795 TERMINATED: Feasibility of the Research for Mutation of K-ras and EGFR in CTCs From Metastatic Non Small Cells Bronchial C | why: Reason not specified in registry.
-- NCT01526928 TERMINATED: Study to Evaluate Safety, Pharmacokinetics, and Efficacy of Rociletinib (CO-1686) in Previously Treated Mutant | why: Reason not specified in registry.
 - NCT01646125 TERMINATED: An Open-label, Randomized Phase II Study to Evaluate the Efficacy of AUY922 vs Pemetrexed or Docetaxel in NSCL | why: An interim analysis was conducted in May-2014. Upon review of the data, the committee recommended study termination due to futility.
-- NCT01836341 WITHDRAWN: Afatinib In Combination With Cisplatin Or Carboplatin + Pemetrexed In Patients With EGFR-Mutant Lung Cancers U | why: Reason not specified in registry.
 - NCT01953926 TERMINATED: Basket Study of Neratinib in Participants With Solid Tumors Harboring Somatic HER2 or EGFR Exon 18 Mutations | why: The study was terminated to align with the sponsor's current development plans for neratinib. The decision was not based on any new efficacy
+- NCT01996098 TERMINATED: Icotinib Following Chemotherapy Versus Chemotherapy as Adjuvant Therapy in Stage IIA-IIIA NSCLC With EGFR Muta | why: Slow accural.
 - NCT02147990 TERMINATED: Multicenter Study of Rociletinib Administered to Patients With Previously Treated Mutant EGFR Non-small Cell L | why: Sponsor discontinued development of CO-1686 for NSCLC.
 - NCT02186301 TERMINATED: TIGER-1: Safety and Efficacy Study of Rociletinib (CO-1686) or Erlotinib in Patients With EGFR-mutant/Metastat | why: Sponsor discontinued development of CO-1686 for NSCLC
 - NCT02192697 TERMINATED: An Open Study of ASP8273 in Patients With Non-Small-Cell Lung Cancer (NSCLC) Who Have Epidermal Growth Factor  | why: Following recommendation by SOLAR Study IDMC, Astellas closed enrollment in ASP8273 studies.
-- ... 35 more in prefetch.json
-### drug erlotinib: 9 trials
+- ... 38 more in prefetch.json
+### drug erlotinib: 6 trials
 - NCT00452075 TERMINATED: Erlotinib as First-line Treatment of Advanced Non-small Cell Lung Cancer (NSCLC) for Patients Unfit for Chemot | why: Poor recruitment
-- NCT01244191 TERMINATED: Tivantinib Plus Erlotinib Versus Placebo Plus Erlotinib for the Treatment of Non-squamous, Non-small-cell Lung | why: Sponsor decision due to the protocol-defined stopping boundary for futility was met based on the interim OS data.
 - NCT01504542 WITHDRAWN: Immune Response and Safety of HS110 Vaccine in Combination With Erlotinib in Patients With Non-Small Cell Lung | why: Lack of enrollment
-- NCT01857271 TERMINATED: Erlotinib Hydrochloride Before Surgery in Treating Patients With Stage III Non-Small Cell Lung Cancer | why: low accrual
-- NCT01928160 WITHDRAWN: Pemetrexed Disodium and Carboplatin or Cisplatin With or Without Erlotinib Hydrochloride in Treating Patient W | why: study not accruing
-- NCT01990261 TERMINATED: A Study to Assess the Survival of Non-small Cell Lung Cancer Patients Treated With Tarceva After Failed Chemot | why: Reason not specified in registry.
-- NCT02034097 WITHDRAWN: A Study to Evaluate Foretinib in Subjects With Non-Small-Cell Lung Cancer | why: GSK has decided to terminate the Product Development of foretinib and conclude our Development Agreement with Exelixis
+- NCT01822496 TERMINATED: Erlotinib Hydrochloride or Crizotinib and Chemoradiation Therapy in Treating Patients With Stage III Non-small | why: Reason not specified in registry.
+- NCT02044601 WITHDRAWN: Biomarker-Integrated Approach of Targeted Therapy for Lung Cancer Elimination Plus External Beam Radiation The | why: Reason not specified in registry.
 - NCT02277457 WITHDRAWN: Personalized Adaptive Radiation Therapy With Individualized Systemic Targeted Therapy (PARTIST) for Locally Ad | why: Reason not specified in registry.
 - NCT02991651 TERMINATED: Study of IRX4204 With Erlotinib in Previously Treated Advanced NSCLC | why: Study drug supply expired. No replacement manufactured. Sponsor did not want to continue study.
-### drug trastuzumab: 5 trials
+### drug trastuzumab: 6 trials
 - NCT00758134 TERMINATED: Trastuzumab Therapy in Non-Small Cell Lung Cancer Patients | why: Insufficient accrual
 - NCT01679743 WITHDRAWN: GRN1005 for Brain Metastases From Breast or Lung Cancer | why: Reason not specified in registry.
 - NCT03505710 TERMINATED: DS-8201a in Human Epidermal Growth Factor Receptor 2 (HER2)-Expressing or -Mutated Non-Small Cell Lung Cancer | why: Last participant transitioned to alternative study.
+- NCT04464967 WITHDRAWN: Safety and Preliminary Efficacy of SNK01 in Combination With Trastuzumab or Cetuximab in Subjects With Advance | why: Trial not initiated
 - NCT05395052 TERMINATED: FT536 Monotherapy and in Combination With Monoclonal Antibodies in Advanced Solid Tumors | why: This study was terminated by the Sponsor.
 - NCT07428044 WITHDRAWN: A Study of Trastuzumab Deruxtecan in People With Non-Small Cell Lung Cancer | why: sponsor closed study
-### drug poziotinib: 4 trials
-- NCT03066206 TERMINATED: Poziotinib in EGFR Exon 20 Mutant Advanced NSCLC | why: \<75% participation
-- NCT04044170 TERMINATED: Poziotinib in Patients With NSCLC Having EGFR or HER2 Exon 20 Insertion Mutation | why: Study termination by the Sponsor
+### drug poziotinib: 2 trials
 - NCT04402008 TERMINATED: Study of Poziotinib in Japanese Patients With NSCLC | why: Business decision, not related to safety.
 - NCT05378763 SUSPENDED: A Study of Poziotinib in Previously Treated Participants With Locally Advanced or Metastatic NSCLC Harboring H | why: The study has not enrolled any patients. The study design is under discussion and will likely be redesigned in consultation with the FDA.
-### drug afatinib: 2 trials
-- NCT02470065 SUSPENDED: Neoadjuvant Afatinib in Early Stage Non Small Cell Lung Cancer. | why: Study never started
-- NCT02491775 TERMINATED: Afatinib Genomic Landscape | why: Changes in treatment plan affecting drug therapy choices
 ### drug lapatinib: 1 trials
 - NCT00073008 TERMINATED: A Study Of Oral GW572016 In Advanced Or Metastatic Non-Small Cell Lung Cancer | why: Based on interim analysis at the end of Stage 1, and predefined stopping rules for futility, further enrollment was stopped due to lack of e
+### drug afatinib: 1 trials
+- NCT02491775 TERMINATED: Afatinib Genomic Landscape | why: Changes in treatment plan affecting drug therapy choices
 ### drug seribantumab: 1 trials
 - NCT02538627 TERMINATED: Phase 1 Combination Study of MM-151 With MM-121, MM-141, or Trametinib | why: Sponsor decision
 ### drug rociletinib: 1 trials
 - NCT02580708 TERMINATED: Phase 1/2 Study of the Safety and Efficacy of Rociletinib in Combination With Trametinib in Patients With mEGF | why: Discontinued development of rociletinib in NSCLC. Stopped enrollment of new patients into all studies involving rociletinib.
+### drug tarloxotinib: 1 trials
+- NCT03805841 TERMINATED: Study of Tarloxotinib in Pts With NSCLC (EGFR Exon 20 Insertion, HER2-activating Mutations) & Other Solid Tumo | why: enrollment pause
 ### drug tucatinib: 1 trials
 - NCT05091528 TERMINATED: A Safety and Activity Study of SBT6050 in Combination With Other HER2-directed Therapies for HER2-positive Can | why: Sponsor decision based on strategic re-alignment
+### drug lazertinib: 1 trials
+- NCT05477615 TERMINATED: Lazertinib/Pemetrexed/Carboplatin After Osimertinib Failure in NSCLC With Brain Metastases | why: Slow accrual; enrollment was closed after 14 of 28 planned participants.
 ### drug dacomitinib: 1 trials
 - NCT06075615 WITHDRAWN: A Study to Learn About Dacomitnib in Patients With Non-small Cell Lung Cancer Which Has Spread to the Brain. | why: Sponsor Decision
 

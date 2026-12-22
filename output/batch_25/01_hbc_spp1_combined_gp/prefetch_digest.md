@@ -1,5 +1,5 @@
 # Prefetch digest: 01_hbc_spp1_combined_gp
-Spec SHA-256 b7267f2783570448. Niche EMT-Mɸ; Macrophage to EMT; ligands SPP1; receptors CD44, ITGA4, ITGA5, ITGA8, ITGA9, ITGAV, ITGB1, ITGB3, ITGB5, ITGB6, ITGB8, S1PR1.
+Spec SHA-256 178ca91c4b61c361. Niche EMT-Mɸ; Macrophage to EMT; ligands SPP1; receptors CD44, ITGA4, ITGA5, ITGA8, ITGA9, ITGAV, ITGB1, ITGB3, ITGB5, ITGB6, ITGB8, S1PR1.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

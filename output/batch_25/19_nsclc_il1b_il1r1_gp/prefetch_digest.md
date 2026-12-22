@@ -1,5 +1,5 @@
 # Prefetch digest: 19_nsclc_il1b_il1r1_gp
-Spec SHA-256 8808e5d00b98a64a. Niche 6- Tumor-infiltrating neutrophils; Neutrophil to Fibroblast; ligands IL1B; receptors ADRB2, IL12RB2, IL1R1, IL1R2, IL1RAP, JAK2, TYK2.
+Spec SHA-256 16b945a4a823ff15. Niche 6- Tumor-infiltrating neutrophils; Neutrophil to Fibroblast; ligands IL1B; receptors ADRB2, IL12RB2, IL1R1, IL1R2, IL1RAP, JAK2, TYK2.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -14,14 +14,12 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath IL1B -> JAK2 (ligand_to_receptor, sign +, curation 6, refs ProtMapper:7594594, ProtMapper:10198225, ProtMapper:8943050)
 - OmniPath IL1B -> IL12RB2 (ligand_to_receptor, sign +, curation 6, refs ProtMapper:7594594, ProtMapper:10198225, ProtMapper:8943050)
 - OmniPath IL1B -> TYK2 (ligand_to_receptor, sign +, curation 6, refs ProtMapper:7594594, ProtMapper:10198225, ProtMapper:8943050)
-- SIGNOR SIGNOR-38302 IL1B -> IL1R2: down-regulates [BTO:0000876], PMID 8332913
 - SIGNOR SIGNOR-58122 IL1B -> IL1R1: up-regulates, PMID 9625767
 - SIGNOR SIGNOR-61744 IL1B -> IL1RAP: up-regulates, PMID 9820540
 - SIGNOR SIGNOR-249511 IL1B -> IL1R1: up-regulates activity [BTO:0000801], PMID 24166242
+- SIGNOR SIGNOR-38302 IL1B -> IL1R2: down-regulates [BTO:0000876], PMID 8332913
 - SIGNOR SIGNOR-251981 IL1R1 -> IL1RAP: up-regulates activity [BTO:0000007], PMID 10854325
 - SIGNOR SIGNOR-97396 IL1RAP -> IL1R1: up-regulates, PMID 12530978
-- SIGNOR SIGNOR-236294 JAK2 -> JAK2: up-regulates activity [BTO:0000007], PMID 20304997
-- SIGNOR SIGNOR-235910 JAK2 -> JAK2: up-regulates activity [BTO:0000007], PMID 15121872
 - SIGNOR SIGNOR-251360 JAK2 -> JAK2: up-regulates activity [BTO:0000298], PMID 17027227
 - SIGNOR SIGNOR-176054 JAK2 -> JAK2: down-regulates activity, PMID 21841788
 - SIGNOR SIGNOR-251357 JAK2 -> JAK2: up-regulates activity, PMID 9111318
@@ -34,8 +32,10 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-251356 JAK2 -> JAK2: up-regulates activity [BTO:0000007], PMID 15143187
 - SIGNOR SIGNOR-236290 JAK2 -> JAK2: up-regulates [BTO:0000007], PMID 20304997
 - SIGNOR SIGNOR-251358 JAK2 -> JAK2: unknown, PMID 9111318
-- SIGNOR SIGNOR-43092 TYK2 -> TYK2: up-regulates activity [BTO:0000452], PMID 8702790
+- SIGNOR SIGNOR-236294 JAK2 -> JAK2: up-regulates activity [BTO:0000007], PMID 20304997
+- SIGNOR SIGNOR-235910 JAK2 -> JAK2: up-regulates activity [BTO:0000007], PMID 15121872
 - SIGNOR SIGNOR-43088 TYK2 -> TYK2: up-regulates activity [BTO:0000452], PMID 8702790
+- SIGNOR SIGNOR-43092 TYK2 -> TYK2: up-regulates activity [BTO:0000452], PMID 8702790
 
 ## Tractability and clinical precedence (Open Targets)
 - IL1B (interleukin 1 beta; also IL1F2, IL-1B, IL1-BETA, Catabolin): SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 5 clinical candidates, 1 in non-small cell lung cancer (CANAKINUMAB); safety: drug toxicities, peptic ulcer, weight gain

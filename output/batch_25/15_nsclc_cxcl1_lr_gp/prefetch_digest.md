@@ -1,5 +1,5 @@
 # Prefetch digest: 15_nsclc_cxcl1_lr_gp
-Spec SHA-256 c2641504e1cdc8b1. Niche 7- Neutrophil expansion; Tumour to Neutrophil; ligands CXCL1; receptors ACKR1, CXCR1, CXCR2.
+Spec SHA-256 d368db84232bc8d4. Niche 7- Neutrophil expansion; Tumour to Neutrophil; ligands CXCL1; receptors ACKR1, CXCR1, CXCR2.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

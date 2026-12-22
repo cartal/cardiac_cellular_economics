@@ -1,5 +1,5 @@
 # Prefetch digest: 05_hbc_vegfa_combined_gp
-Spec SHA-256 6ddf8be0249e1565. Niche EMT-Endo; EMT to Endothelial; ligands VEGFA; receptors CD44, CDH5, EPHB2, FLT1, GPC1, ITGA9, ITGB1, KDR, NOS3, NRP1, NRP2.
+Spec SHA-256 b29b752a6ae411c3. Niche EMT-Endo; EMT to Endothelial; ligands VEGFA; receptors CD44, CDH5, EPHB2, FLT1, GPC1, ITGA9, ITGB1, KDR, NOS3, NRP1, NRP2.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -18,12 +18,12 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-121132 VEGFA -> FLT1: up-regulates [BTO:0004980], PMID 14704231
 - SIGNOR SIGNOR-157100 VEGFA -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244
 - SIGNOR SIGNOR-251124 EPHB2 -> EPHB2: up-regulates activity, PMID 10572014
-- SIGNOR SIGNOR-59762 FLT1 -> FLT1: up-regulates, PMID 9722576
 - SIGNOR SIGNOR-50834 FLT1 -> FLT1: up-regulates, PMID 9299537
 - SIGNOR SIGNOR-59754 FLT1 -> FLT1: up-regulates, PMID 9722576
 - SIGNOR SIGNOR-59750 FLT1 -> FLT1: up-regulates, PMID 9722576
 - SIGNOR SIGNOR-59758 FLT1 -> FLT1: up-regulates, PMID 9722576
 - SIGNOR SIGNOR-110850 FLT1 -> FLT1: up-regulates, PMID 11583921
+- SIGNOR SIGNOR-59762 FLT1 -> FLT1: up-regulates, PMID 9722576
 - SIGNOR SIGNOR-157093 KDR -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244
 - SIGNOR SIGNOR-157089 KDR -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244
 - SIGNOR SIGNOR-157097 KDR -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244

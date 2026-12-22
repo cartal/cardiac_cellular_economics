@@ -1,5 +1,5 @@
 # Prefetch digest: 22_nsclc_tnfsf13b_tnfrsf17_gp
-Spec SHA-256 26a5d77f0b68b570. Niche 9- Plasmablast rich stroma; Macrophage to Plasmablast; ligands TNFSF13B; receptors CD40, MAP3K14, TNFRSF13B, TNFRSF13C, TNFRSF17.
+Spec SHA-256 fe894665bd70d5f4. Niche 9- Plasmablast rich stroma; Macrophage to Plasmablast; ligands TNFSF13B; receptors CD40, MAP3K14, TNFRSF13B, TNFRSF13C, TNFRSF17.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

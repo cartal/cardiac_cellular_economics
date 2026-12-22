@@ -1,5 +1,5 @@
 # Prefetch digest: 10_hbc_lgals9_havcr2_gp
-Spec SHA-256 8770a3b888b523c2. Niche EMT-Immune; EMT to CD8+T; ligands LGALS9; receptors CD44, HAVCR2, PTPRC.
+Spec SHA-256 41c1c5721bb683e9. Niche EMT-Immune; EMT to CD8+T; ligands LGALS9; receptors CD44, HAVCR2, PTPRC.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

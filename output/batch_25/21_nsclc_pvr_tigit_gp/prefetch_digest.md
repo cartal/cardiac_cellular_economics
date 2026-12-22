@@ -1,5 +1,5 @@
 # Prefetch digest: 21_nsclc_pvr_tigit_gp
-Spec SHA-256 42fddbf13d1f4744. Niche 5- Infiltrated tumor; Tumour to CD8+T; ligands PVR; receptors CD226, TIGIT, CD96, PVRIG, NECTIN3, KIR2DL5A, NECTIN4.
+Spec SHA-256 1912015d4138d0db. Niche 5- Infiltrated tumor; Tumour to CD8+T; ligands PVR; receptors CD226, TIGIT, CD96, PVRIG, NECTIN3, KIR2DL5A, NECTIN4.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

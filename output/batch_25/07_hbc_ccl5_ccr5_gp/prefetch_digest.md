@@ -1,5 +1,5 @@
 # Prefetch digest: 07_hbc_ccl5_ccr5_gp
-Spec SHA-256 bf5f82a9aee2bc35. Niche CD4+T; CD8+T to CD4+T; ligands CCL5; receptors ACKR1, ACKR2, ACKR4, CCR1, CCR3, CCR4, CCR5, CXCR3, DPP4, GPR75, SDC1.
+Spec SHA-256 19ee4571b3cb4ddd. Niche CD4+T; CD8+T to CD4+T; ligands CCL5; receptors ACKR1, ACKR2, ACKR4, CCR1, CCR3, CCR4, CCR5, CXCR3, DPP4, GPR75, SDC1.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -14,9 +14,9 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath CCL5 -> SDC1 (ligand_to_receptor, sign ?, curation 10, refs SPIKE_LC:16189514, ConnectomeDB2025:14637022, Cellinker:8573157)
 - OmniPath CCL5 -> DPP4 (ligand_to_receptor, sign ?, curation 7, refs HINT:11390394, Cellinker:21314817, HINT:9516414)
 - OmniPath CCL5 -> ACKR4 (ligand_to_receptor, sign ?, curation 5, refs Cellinker:9469451, SPIKE_LC:16189514, LRdb:9469451)
+- SIGNOR SIGNOR-254367 CCL5 -> CCR1: up-regulates, PMID 10734056
 - SIGNOR SIGNOR-277726 CCL5 -> CCR5: up-regulates activity [BTO:0000584], PMID 38339310
 - SIGNOR SIGNOR-254370 CCL5 -> CCR3: up-regulates, PMID 10734056
-- SIGNOR SIGNOR-254367 CCL5 -> CCR1: up-regulates, PMID 10734056
 
 ## Tractability and clinical precedence (Open Targets)
 - CCL5 (C-C motif chemokine ligand 5; also RANTES(3-68), RANTES(4-68), TCP228, D17S136E, SCYA5): SM Structure with Ligand,High-Quality Ligand; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)

@@ -1,5 +1,5 @@
 # Prefetch digest: 13_hbc_kitlg_kit_gp
-Spec SHA-256 b8cb834bbeb12685. Niche Mast-Stromal; Fibroblast to Mast; ligands KITLG; receptors EPOR, KIT, STAT3.
+Spec SHA-256 28b0cb2ab35109eb. Niche Mast-Stromal; Fibroblast to Mast; ligands KITLG; receptors EPOR, KIT, STAT3.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

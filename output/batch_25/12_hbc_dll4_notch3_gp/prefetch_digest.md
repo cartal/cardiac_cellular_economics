@@ -1,5 +1,5 @@
 # Prefetch digest: 12_hbc_dll4_notch3_gp
-Spec SHA-256 50fe13c242889ed6. Niche FB-Endo; Endothelial to Fibroblast; ligands DLL4; receptors NOTCH1, NOTCH2, NOTCH3, NOTCH4.
+Spec SHA-256 f911f408069293cf. Niche FB-Endo; Endothelial to Fibroblast; ligands DLL4; receptors NOTCH1, NOTCH2, NOTCH3, NOTCH4.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

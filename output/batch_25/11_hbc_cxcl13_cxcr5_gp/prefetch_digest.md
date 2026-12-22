@@ -1,5 +1,5 @@
 # Prefetch digest: 11_hbc_cxcl13_cxcr5_gp
-Spec SHA-256 16b39692512f7d80. Niche Epi-Bcells; CD4+T to B_cells; ligands CXCL13; receptors ACKR1, ACKR4, CCR10, CXCR3, CXCR5.
+Spec SHA-256 98be8e20db40afef. Niche Epi-Bcells; CD4+T to B_cells; ligands CXCL13; receptors ACKR1, ACKR4, CCR10, CXCR3, CXCR5.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

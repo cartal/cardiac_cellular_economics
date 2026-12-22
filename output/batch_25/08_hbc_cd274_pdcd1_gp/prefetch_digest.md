@@ -1,5 +1,5 @@
 # Prefetch digest: 08_hbc_cd274_pdcd1_gp
-Spec SHA-256 d1701d86f965e94b. Niche Epi-Immune; Epithelial to CD8+T; ligands CD274; receptors CD80, PDCD1, PDCD1LG2.
+Spec SHA-256 c62fb47256d6b0be. Niche Epi-Immune; Epithelial to CD8+T; ligands CD274; receptors CD80, PDCD1, PDCD1LG2.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

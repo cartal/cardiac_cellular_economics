@@ -1,5 +1,5 @@
 # Prefetch digest: 02_hbc_ptprc_lrt_gp
-Spec SHA-256 21016b1a3871d336. Niche EMT-Immune; CD8+T to EMT; ligands PTPRC; receptors CD22, MRC1, DPP4, CD247, CD4.
+Spec SHA-256 c0cbebb21f7d8de7. Niche EMT-Immune; CD8+T to EMT; ligands PTPRC; receptors CD22, MRC1, DPP4, CD247, CD4.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -58,6 +58,8 @@ Many match a receptor through an established class of drug (for example HER2 the
 - NCT05488145 TERMINATED: A Feasibility Trial of a Web Based App Intervention in Hormone Positive Breast Cancer Patients to Improve Adhe | why: Insufficient Staff
 ### drug oblimersen sodium: 1 trials
 - NCT00063934 TERMINATED: Oblimersen Plus Doxorubicin and Docetaxel in Treating Patients With Metastatic or Locally Advanced Breast Canc | why: Reason not specified in registry.
+### gene ADM: 1 trials
+- NCT01853436 TERMINATED: Impact of ADM in Reduction of Surgical Complexity of Breast Reconstructions With Implants (Nava) | why: Lifecell became part of Allergan; company deciscion
 ### drug venetoclax: 1 trials
 - NCT03878524 TERMINATED: Serial Measurements of Molecular and Architectural Responses to Therapy (SMMART) PRIME Trial | why: Low accrual
 

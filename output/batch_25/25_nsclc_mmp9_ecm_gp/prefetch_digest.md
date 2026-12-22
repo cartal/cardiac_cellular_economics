@@ -1,5 +1,5 @@
 # Prefetch digest: 25_nsclc_mmp9_ecm_gp
-Spec SHA-256 be2d27a6df9cfa34. Niche 8- Stroma; Neutrophil to Fibroblast; ligands MMP9; receptors ITGAM, RECK, CD44, ITGB2, EPHB2, LRP1, IFNAR1, TLR9, DDR1.
+Spec SHA-256 2bf7401bfe79c354. Niche 8- Stroma; Neutrophil to Fibroblast; ligands MMP9; receptors ITGAM, RECK, CD44, ITGB2, EPHB2, LRP1, IFNAR1, TLR9, DDR1.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

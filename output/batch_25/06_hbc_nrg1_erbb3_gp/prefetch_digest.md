@@ -1,5 +1,5 @@
 # Prefetch digest: 06_hbc_nrg1_erbb3_gp
-Spec SHA-256 4860c0a70bcd2b1a. Niche FB-Epi; Fibroblast to Epithelial; ligands NRG1; receptors EGFR, ERBB2, ERBB3, ERBB4, ITGAV, ITGB3, PTK2.
+Spec SHA-256 77b1261bb985ed46. Niche FB-Epi; Fibroblast to Epithelial; ligands NRG1; receptors EGFR, ERBB2, ERBB3, ERBB4, ITGAV, ITGB3, PTK2.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -13,16 +13,10 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath NRG1 -> ITGAV (ligand_to_receptor, sign ?, curation 1, refs ConnectomeDB2025:20682778)
 - OmniPath NRG1 -> ITGB3 (ligand_to_receptor, sign ?, curation 1, refs ConnectomeDB2025:20682778)
 - OmniPath NRG1 -> PTK2 (ligand_to_receptor, sign +, curation 2, refs ProtMapper:18801360, ProtMapper:12753909)
-- SIGNOR SIGNOR-122053 NRG1 -> ERBB4: up-regulates, PMID 14967450
 - SIGNOR SIGNOR-26875 NRG1 -> ERBB2: up-regulates [BTO:0000150], PMID 7514177
 - SIGNOR SIGNOR-26878 NRG1 -> ERBB3: up-regulates [BTO:0000150], PMID 7514177
 - SIGNOR SIGNOR-26061 NRG1 -> ERBB3: up-regulates, PMID 7477375
-- SIGNOR SIGNOR-106500 EGFR -> ERBB2: up-regulates, PMID 11279155
-- SIGNOR SIGNOR-236523 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236479 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-236531 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-167650 EGFR -> PTK2: up-regulates, PMID 20802513
+- SIGNOR SIGNOR-122053 NRG1 -> ERBB4: up-regulates, PMID 14967450
 - SIGNOR SIGNOR-167646 EGFR -> PTK2: up-regulates, PMID 20802513
 - SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
@@ -38,13 +32,12 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-34752 EGFR -> ERBB3: up-regulates [BTO:0000150], PMID 7929151
 - SIGNOR SIGNOR-236475 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-251093 EGFR -> EGFR: up-regulates activity, PMID 10635327
-- SIGNOR SIGNOR-251130 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
-- SIGNOR SIGNOR-43844 ERBB2 -> ERBB4: up-regulates, PMID 8816440
-- SIGNOR SIGNOR-251128 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
-- SIGNOR SIGNOR-124860 ERBB2 -> ERBB2: up-regulates, PMID 15156151
-- SIGNOR SIGNOR-21199 ERBB2 -> ERBB2: up-regulates, PMID 1706616
-- SIGNOR SIGNOR-251129 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
-- SIGNOR SIGNOR-43841 ERBB2 -> ERBB3: up-regulates, PMID 8816440
+- SIGNOR SIGNOR-106500 EGFR -> ERBB2: up-regulates, PMID 11279155
+- SIGNOR SIGNOR-236523 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236479 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
+- SIGNOR SIGNOR-236531 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
+- SIGNOR SIGNOR-167650 EGFR -> PTK2: up-regulates, PMID 20802513
 - SIGNOR SIGNOR-21203 ERBB2 -> ERBB2: up-regulates, PMID 1706616
 - SIGNOR SIGNOR-99569 ERBB2 -> ERBB3: up-regulates, PMID 12648465
 - SIGNOR SIGNOR-251127 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
@@ -52,6 +45,13 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-21211 ERBB2 -> ERBB2: down-regulates, PMID 1706616
 - SIGNOR SIGNOR-124856 ERBB2 -> ERBB2: up-regulates [BTO:0000150], PMID 15156151
 - SIGNOR SIGNOR-278200 ERBB2 -> ERBB3: up-regulates activity, PMID 23912457
+- SIGNOR SIGNOR-251130 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
+- SIGNOR SIGNOR-43844 ERBB2 -> ERBB4: up-regulates, PMID 8816440
+- SIGNOR SIGNOR-251128 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
+- SIGNOR SIGNOR-124860 ERBB2 -> ERBB2: up-regulates, PMID 15156151
+- SIGNOR SIGNOR-21199 ERBB2 -> ERBB2: up-regulates, PMID 1706616
+- SIGNOR SIGNOR-251129 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
+- SIGNOR SIGNOR-43841 ERBB2 -> ERBB3: up-regulates, PMID 8816440
 - SIGNOR SIGNOR-257718 ITGB3 -> PTK2: up-regulates activity, PMID 15688067
 - ... 8 more SIGNOR edges in prefetch.json
 
@@ -67,30 +67,30 @@ Open prefetch.json only for a record this digest points at.
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
-### drug trastuzumab: 22 trials
-- NCT00053339 WITHDRAWN: Trastuzumab With or Without Tamoxifen in Treating Women With Progressive Stage IV Breast Cancer | why: The study was not activated.
+### drug trastuzumab: 19 trials
+- NCT00016276 TERMINATED: Combination Chemotherapy, Surgery, and Radiation Therapy With or Without Dexrazoxane and Trastuzumab in Treati | why: Administratively complete.
+- NCT00138125 TERMINATED: Fulvestrant and/or Trastuzumab as First-Line Therapy in Treating Postmenopausal Women With Stage IV Breast Can | why: Due to low accrual
 - NCT00140140 TERMINATED: A Phase I/II Study of ABI-007 (Abraxane®, Nab®-Paclitaxel)and Vinorelbine in Patients With Stage IV (Metastati | why: Unable to determine the optimum tolerated dose
 - NCT00169104 TERMINATED: Effects of Granulocyte Colony-stimulating Factor (G-CSF), Trastuzumab, and Vinorelbine on Immune Cell Function | why: Closed due to achievement of primary study endpoint
-- NCT00216047 TERMINATED: PTK787 + Trastuzumab for HER2 Overexpressing Metastatic Breast Cancer | why: Low patient enrollment; toxicities
-- NCT00434031 WITHDRAWN: CETRA: Neoadjuvant Caelyx and Trastuzumab in Her-2 Positive Breast Cancer | why: lack of enrollment
-- NCT00674414 TERMINATED: Trastuzumab With or Without Everolimus in Treating Women With Breast Cancer That Can Be Removed By Surgery | why: IDMC decision due to accrual issue (82 pts accrued / 120 expected)
+- NCT00427427 TERMINATED: Delayed Adjuvant Herceptin® Treatment in Patients With HER-2 Positive Breast Cancer | why: lack of accrual
+- NCT00520975 TERMINATED: Bevacizumab in Treating Patients With Metastatic Breast Cancer That Overexpresses HER-2/NEU | why: Closed early due to slow accrual
 - NCT00817362 TERMINATED: Efficacy and Safety of IPI-504 With Trastuzumab Pretreated, Locally Advanced or Metastatic HER2 Positive Breas | why: Limited efficacy response observed during interim analysis.
-- NCT00824733 TERMINATED: Agatolimod and Trastuzumab in Treating Patients With Locally Advanced or Metastatic Breast Cancer | why: Inaccurate patient accrual for trial
-- NCT00864175 TERMINATED: Open Label Trial of INCB07839 to Determine Effect and Safety of INCB007839 Plus Trastuzumab in HER2 Positive M | why: Incyte suspended development of the compound.
+- NCT01185509 TERMINATED: Trastuzumab and Vinorelbine in Advanced Breast Cancer | why: Not enough confirmed responses to continue treatment.
 - NCT01187381 TERMINATED: An Observational Study of the Mean Duration of Trastuzumab (Herceptin) Treatment in Participants With Early or | why: Study was prematurely terminated because of missing data collection.
-- ... 12 more in prefetch.json
-### drug lapatinib: 18 trials
+- NCT01220128 TERMINATED: Evaluation of an Anti-cancer Immunotherapy Combined With Standard Neoadjuvant Treatment in Patients With WT1-p | why: Study termination due to negative Ph III of another study product from same technology platform.
+- ... 9 more in prefetch.json
+### drug lapatinib: 15 trials
 - NCT00225758 TERMINATED: Lapatinib in Metastatic Breast Cancer Resistant to Hormone Therapy | why: slow accrual
 - NCT00251433 TERMINATED: GW572016 With Docetaxel and Trastuzumab for the Treatment Of Untreated ErbB2 Over-Expressing Metastatic Breast | why: EGF100161 (NCT00251433) was terminated in Phase I (Phase II expansion portion of the study was never initiated) by sponsor decision.
 - NCT00272987 TERMINATED: ErbB2 Over-expressing Metastatic Breast Cancer Study Using Paclitaxel, Trastuzumab, and Lapatinib | why: Enrollment was closed after the open label stage due to poor recruitment rate (randomized stage never opened).
 - NCT00479856 TERMINATED: Lapatinib In Combination With Chemotherapy In Subjects With Relapsed Breast Cancer | why: Study was terminated due to difficulty in identifying eligible subjects
 - NCT00496366 TERMINATED: Capecitabine (Xeloda) and Lapatinib (Tykerb) as First-line Therapy in HER2/Neu-positive Breast Cancer | why: Reason not specified in registry.
-- NCT00499681 TERMINATED: PhII Neo-Adjuvant Letrozole & Lapatinib in Pts w/HER2+ & Hormone Receptor+ Operable Breast CA SPORE | why: slow accrual
 - NCT00634088 TERMINATED: Phase I Study of Ixabepilone Plus Lapatinib With or Without Capecitabine in the Treatment of Human Epidermal G | why: Slow Accrual
+- NCT00657137 TERMINATED: APRiCOT-B: Study to Evaluate Apricoxib in Combination With Lapatinib and Capecitabine in the Treatment of HER2 | why: Slow accrual
 - NCT00759642 TERMINATED: Lapatinib in Women With Metastatic Breast Cancer Who Have Failed Prior Antihormone Therapy | why: IRB decision
-- NCT00903656 TERMINATED: Lapatinib Plus Caelyx in Patients With Advanced Metastatic Breast Cancer Following Failure of Trastuzumab Ther | why: Caelyx was not available anymore
+- NCT00898573 WITHDRAWN: Lapatinib Resistance in Patients With Breast Cancer | why: Reason not specified in registry.
 - NCT00968968 TERMINATED: Continued HER2 Suppression With Lapatinib Plus Trastuzumab Versus Trastuzumab Alone | why: Reason not specified in registry.
-- ... 8 more in prefetch.json
+- ... 5 more in prefetch.json
 ### gene EGFR: 8 trials
 - NCT00343759 WITHDRAWN: Presurgical Therapy With Lapatinib to Explore Molecular Determinants of Response to EGFR/erbB2 Targeted Therap | why: Reason not specified in registry.
 - NCT00739063 TERMINATED: Phase II Study of Erlotinib, an EGFR Inhibitor in Metastatic EGFR-positive 'Triple Receptor-negative' Breast C | why: Poor Accrual
@@ -103,12 +103,12 @@ Many match a receptor through an established class of drug (for example HER2 the
 ### drug pertuzumab: 8 trials
 - NCT01805908 TERMINATED: Imaging With 111 Indium (111In)-Pertuzumab (PmAb) to Predict Response to Trastuzumab (TmAb) in Human Epidermal | why: Accrual is very poor
 - NCT01912963 TERMINATED: Phase II Study of Eribulin Mesylate, Trastuzumab, and Pertuzumab in Women With Metastatic, Unresectable Locall | why: The study terminated early due to weak accrual.
-- NCT02229149 TERMINATED: Phase 2 Study of Standard Chemotherapy With Trastuzumab, Plus or Minus Pertuzumab, for Pre-treated Metastatic  | why: per Sponsor request
 - NCT03894007 TERMINATED: Improving Pre-operative Systemic Therapy for Human Epidermal Growth Factor Receptor 2 (HER2) Amplified Breast  | why: Security and effect data from another ongoing study.
-- NCT04578106 TERMINATED: Omission of Surgery in Clinically Low-risk HER2positive Breast Cancer With High HER2 Addiction and a Complete  | why: The study was prematurely halted primarily due to low patient accrual. Despite efforts to optimize recruitment, the enrollment rate remained
+- NCT04351230 WITHDRAWN: T-DM1 With or Without Abemaciclib for the Treatment of HER2-Positive Metastatic Breast Cancer | why: There are no patients enrolled on this study and all efforts are being discontinued
+- NCT04740918 TERMINATED: A Study of Trastuzumab Emtansine in Combination With Atezolizumab or Placebo as a Treatment for Participants W | why: Due to low enrollment, the Sponsor decided to prematurely terminate the study
+- NCT05744375 TERMINATED: Trastuzumab Deruxtecan in First-line HER2-positive Locally Advanced/MBC Patients Resistant to Trastuzumab+Pert | why: The study stopped due to insufficient accrual (only two patients were included), and the sponsor has decided on its premature termination.
 - NCT05954143 TERMINATED: Trial of BDC-1001 +/- Pertuzumab in Subjects With HER2-Positive Metastatic Breast Cancer | why: Sponsor Decision
 - NCT06038539 TERMINATED: Efficacy and Safety of the Proposed Biosimilar Pertuzumab (PERT-IJS) Versus EU-Perjeta® Along With Trastuzumab | why: US FDA is streamlining the Biosimilar development. Thus, Biocon decided to terminate the study.
-- NCT06884254 WITHDRAWN: Efficacy and Safety Study of EG1206A (EirGenix' Pertuzumab) Compared With EU-sourced Perjeta® (Pertuzumab) in  | why: Following SA from both the US FDA and the EMA, EirGenix, Inc. has decided to streamline the clinical-development program for EG1206A (biosim
 ### drug erlotinib: 6 trials
 - NCT00503841 TERMINATED: Erlotinib in Treating Women Undergoing Surgery For Stage I, Stage II, or Stage III Breast Cancer | why: All enrolled participants were screen failures, no data were collected for outcome measures.
 - NCT00597597 TERMINATED: Phase II Open-Label Trial of Tarceva in Women With Metastatic, Hormone- and HER2-Negative Breast Cancer | why: not enough patients enrolled
@@ -116,22 +116,28 @@ Many match a receptor through an established class of drug (for example HER2 the
 - NCT01013506 WITHDRAWN: Phase 2, Endocrine Therapy + OSI-906 With or Without Erlotinib for Hormone-sensitive Metastatic Breast Cancer | why: Study was abandoned before opening to accrual. Replaced by another study.
 - NCT01205685 TERMINATED: Endocrine Therapy + OSI-906 With or Without Erlotinib for Hormone-Sensitive Metastatic Breast Cancer | why: PI closed study early, all patients experienced severe toxicities and progressed
 - NCT05827614 TERMINATED: Study of the CHK1 Inhibitor BBI-355, an ecDNA-directed Therapy (ecDTx), and the RNR Inhibitor BBI-825, in Subj | why: Decision was made to halt the study based on overall clinical experience and market considerations. This decision was not driven by any safe
+### drug trastuzumab emtansine: 4 trials
+- NCT01702558 TERMINATED: A Combination Study of Kadcyla (Trastuzumab Emtansine) and Capecitabine in Participants With Human Epidermal G | why: The sponsor decided to terminate study after 70% of participants had experienced a progression-free survival event.
+- NCT04042051 TERMINATED: Copanlisib in Combination With T-DM1 in Pretreated Unresectable Locally Advanced or Metastatic HER2-positive B | why: Accrual rate to date was too low to finish the trial in a reasonable timeframe
+- NCT04296942 TERMINATED: BN-Brachyury, Entinostat, Adotrastuzumab Emtansine and M7824 in Advanced Stage Breast Cancer (BrEAsT) | why: One participant was accrued, and the study was stopped due to new safety data from the company for M7824 and slow accrual.
+- NCT06595563 TERMINATED: HER2 Molecular Imaging With 89Zr-trastuzumab PET/CT as a Predictive Biomarker for Antibody-drug Conjugate Sequ | why: Study logistics or limited study population, as defined by the iclusion/exclusion criteria, leading to a poor recruitment
 ### drug neratinib: 4 trials
 - NCT03289039 TERMINATED: Neratinib +/- Fulvestrant in HER2+, ER+ Metastatic Breast Cancer | why: Slow accrual
 - NCT03786107 TERMINATED: HER-Seq: A Blood-based Screening Study to Identify Patients With HER2 Mutations for Enrollment Into Clinical R | why: The study was stopped early due to increased global access to genomic screening. It is no longer economical to continue with this particular
 - NCT04856475 WITHDRAWN: Evaluation of Neratinib for Treatment and Prevention of Subsequent CNS Event(s) in Patients With Brain Metasta | why: Termination of collaboration with PUMA
 - NCT05760612 TERMINATED: Adjuvant Trastuzumab Plus Neratinib in Hormone Receptor-Positive/Human Epidermal Growth Factor Receptor 2-Posi | why: Poor accrual
-### drug trastuzumab emtansine: 2 trials
-- NCT01702558 TERMINATED: A Combination Study of Kadcyla (Trastuzumab Emtansine) and Capecitabine in Participants With Human Epidermal G | why: The sponsor decided to terminate study after 70% of participants had experienced a progression-free survival event.
-- NCT04296942 TERMINATED: BN-Brachyury, Entinostat, Adotrastuzumab Emtansine and M7824 in Advanced Stage Breast Cancer (BrEAsT) | why: One participant was accrued, and the study was stopped due to new safety data from the company for M7824 and slow accrual.
+### drug afatinib: 2 trials
+- NCT01531764 TERMINATED: BIBW 2992 (Afatinib) and Vinorelbine | why: The recruitment was discontinued because of failure to meet expected enrolment goals
+- NCT03878524 TERMINATED: Serial Measurements of Molecular and Architectural Responses to Therapy (SMMART) PRIME Trial | why: Low accrual
+### drug tucatinib: 2 trials
+- NCT03846583 WITHDRAWN: Tucatinib + Abemaciclib + Herceptin for HER2+ MBC | why: Study halted prematurely, prior to enrollment of first participant.
+- NCT04512261 WITHDRAWN: TOPAZ: Tucatinib in COmbination With Pembrolizumab And TrastuZumab in Patients With HER2-Positive Breast Cance | why: Study withdrawn due to change in treatment landscape for HER2+ metastatic breast cancer.
+### gene ERBB2: 1 trials
+- NCT00709618 TERMINATED: Lapatinib + Vinorelbine in ErbB2 Overexpressing, First or Second Line Metastatic Breast Cancer Subjects | why: Evolving standard of care practices in this disease setting was limiting enrolment and leading to a delay in delivering this study informati
 ### drug seribantumab: 1 trials
 - NCT03241810 TERMINATED: Phase 2 Trial of Seribantumab Plus Fulvestrant in Postmenopausal Women With Metastatic Breast Cancer | why: Merrimack Inc. terminated the trial early due to business decision
 ### drug poziotinib: 1 trials
 - NCT03744715 TERMINATED: A Study to Allow Continued Dosing and/or Follow-up of Patients Who Have Had Previous Exposure to Poziotinib | why: Business reasons, not related to safety.
-### drug tucatinib: 1 trials
-- NCT03846583 WITHDRAWN: Tucatinib + Abemaciclib + Herceptin for HER2+ MBC | why: Study halted prematurely, prior to enrollment of first participant.
-### drug afatinib: 1 trials
-- NCT03878524 TERMINATED: Serial Measurements of Molecular and Architectural Responses to Therapy (SMMART) PRIME Trial | why: Low accrual
 ### drug pyrotinib: 1 trials
 - NCT04066790 TERMINATED: Pyrotinib or Trastuzumab Plus Nab-paclitaxel as Neoadjuvant Therapy in HER2-positive Breast Cancer | why: We terminated this trial and initiated a new one including pertuzumab.
 ### gene NRG1: 1 trials

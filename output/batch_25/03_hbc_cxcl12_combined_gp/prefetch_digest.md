@@ -1,5 +1,5 @@
 # Prefetch digest: 03_hbc_cxcl12_combined_gp
-Spec SHA-256 ccf414eec0bb756b. Niche FB-Lymphoid; Fibroblast to CD4+T; ligands CXCL12; receptors ACKR3, CD4, CXCR3, CXCR4, DPP4, ITGA4, ITGA5, ITGAV, ITGB1, ITGB3.
+Spec SHA-256 9f9e07393ce91ce1. Niche FB-Lymphoid; Fibroblast to CD4+T; ligands CXCL12; receptors ACKR3, CD4, CXCR3, CXCR4, DPP4, ITGA4, ITGA5, ITGAV, ITGB1, ITGB3.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

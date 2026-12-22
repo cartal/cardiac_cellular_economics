@@ -1,5 +1,5 @@
 # Prefetch digest: 14_hbc_d_lactate_mebocost_gp
-Spec SHA-256 dfa861f8ac7c2b6a. Niche Stromal; EMT to Macrophage; ligands HAGH, HAGHL; receptors .
+Spec SHA-256 b8cecb6cad041e5c. Niche Stromal; EMT to Macrophage; ligands HAGH, HAGHL; receptors .
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
