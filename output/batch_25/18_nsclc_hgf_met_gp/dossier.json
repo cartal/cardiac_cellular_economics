@@ -1,0 +1,1959 @@
+{
+  "dossier_id": "dossier__nanostring_cosmx_human_nsclc_1_tumor_stroma_border__HGF_ligand_receptor_GP__rev0",
+  "generated_utc": "2026-12-22T22:12:57+00:00",
+  "pre_registration_sha256": "8d0ed2f363b77a34df477ca75282a8289d821e8e40003fff4437e33aaef8e974",
+  "revision_count": 0,
+  "overall_verdict": "REVISE",
+  "overall_reason": "Deferred to revision cycle 1 to refine hypothesis scope in light of 12 MAJOR adversarial findings.",
+  "quadruple": {
+    "quadruple_id": "nanostring_cosmx_human_nsclc_1_tumor_stroma_border__HGF_ligand_receptor_GP__rev0",
+    "niche_name": "1- Tumor (stroma border)",
+    "programme_name": "HGF_ligand_receptor_GP",
+    "sender_cell_type": "Fibroblast",
+    "mediating_ligands": [
+      "HGF"
+    ],
+    "mediating_receptors": [
+      "CD44",
+      "EGFR",
+      "FN1",
+      "MAPK1",
+      "MAPK3",
+      "MET",
+      "NRP1",
+      "SDC1",
+      "SDC2",
+      "STAT3"
+    ],
+    "receiver_cell_type": "Tumour",
+    "downstream_prior_targets": [],
+    "downstream_de_novo_targets": [],
+    "disease_label": "non-small cell lung carcinoma",
+    "disease_efo_id": "EFO:0003060",
+    "disease_mondo_id": "MONDO:0005233",
+    "revision_number": 0,
+    "revision_notes": ""
+  },
+  "niche": {
+    "niche_id": "nanostring_cosmx_human_nsclc_1_tumor_stroma_border",
+    "niche_name": "1- Tumor (stroma border)",
+    "disease_label": "non-small cell lung carcinoma",
+    "disease_efo_id": "EFO:0003060",
+    "disease_mondo_id": "MONDO:0005233",
+    "verdict": "REVISE",
+    "verdict_reason": "Deferred to revision cycle 1 to refine hypothesis scope in light of 12 MAJOR adversarial findings.",
+    "evidence_claims": [
+      {
+        "claim_id": "cohort_agg_001",
+        "source_type": "cohort_aggregate",
+        "source_id": "Fixture:nc_18_nsclc_hgf_met_gp_v2",
+        "title": "SDC-cleared spatial cohort enrichment and progression summary",
+        "claim_text": "HGF_ligand_receptor_GP persists after compositional conditioning and correlates with invasive_front_emt_score across leave-one-donor-out checks.",
+        "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.06 (empirical p=0.0007 at 30.0 um), progression Spearman rho=0.68",
+        "source_passage": "SDC-cleared cohort aggregate (5_to_10 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): HGF_ligand_receptor_GP shows niche enrichment log2FC=1.78, receiver-intrinsic Niche-DE effect=1.06 (empirical p=0.0007 at 30.0 um), progression Spearman rho=0.68 (p=0.0102, LODO sign consistent=True, min rho=0.58), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.92,
+        "retrieval_depth": "abstract",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HGF",
+          "CD44",
+          "EGFR",
+          "FN1",
+          "MAPK1",
+          "MAPK3",
+          "MET",
+          "NRP1",
+          "SDC1",
+          "SDC2",
+          "STAT3"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Tumour"
+        ]
+      },
+      {
+        "claim_id": "deep_lit_001",
+        "source_type": "pubmed",
+        "source_id": "PMID:40524253",
+        "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.",
+        "claim_text": "Fibroblast-secreted HGF (with NRG1) drove resistance of ALK-rearranged lung tumour cells to ALK inhibitors through AKT signalling; knockdown or antibody blockade in fibroblasts attenuated it (in vitro 3D co-culture, ALK-driven not generic NSCLC).",
+        "verbatim_quote": "CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.",
+        "source_passage": "CAFs significantly diminished the apoptotic response of lung tumor cells to ALK inhibitors while simultaneously enhancing their proliferative capacity. Single-cell RNA sequencing identified lipogenesis-associated genes as a key transcriptional difference between TKI-treated homotypic and heterotypic lung tumor spheroids. CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation. These metabolic adaptations were critical for promoting tumor cell survival and fostering therapy resistance. Notably, both dual inhibition of ALK and the lipid-regulatory factor SREBP-1, as well as co-treatment with ferroptosis inducers such as erastin or RSL3, effectively disrupted the CAF-driven metabolic-supportive niche and restored sensitivi",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.8,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HGF",
+          "MET"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Tumour"
+        ]
+      },
+      {
+        "claim_id": "deep_lit_002",
+        "source_type": "pubmed",
+        "source_id": "PMID:38756586",
+        "title": "Betaglycan sustains HGF/Met signaling in lung cancer and endothelial cells promoting cell migration and tumor growth.",
+        "claim_text": "HGF drives lung cancer cell migration via Met/PI3K/mTOR, betaglycan enhances HGF/Met signalling, and high MET, HGF and PREX1 expression associates with reduced survival in lung cancer datasets (HGF cellular source not resolved).",
+        "verbatim_quote": "Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival.",
+        "source_passage": "a PI3K and mTOR. This effect was enhanced by recombinant soluble betaglycan (solBG) via a mechanism attributable to its glycosaminoglycan chains, as a mutant without them did not modulate HGF effects. Moreover, soluble betaglycan extended the effect of HGF-induced phosphorylation of Met, Akt, and Erk, and membrane recruitment of the RhoGEF P-Rex1. Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival. Soluble betaglycan showed biochemical interaction with HGF and, together, they increased tumor growth in immunocompetent mice. In conclusion, the oncogenic properties of the HGF/Met pathway are enhanced and sustained by GAG-containing soluble betaglycan.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.65,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HGF",
+          "MET"
+        ],
+        "target_cell_types": [
+          "Tumour"
+        ]
+      }
+    ],
+    "cell_types": [
+      {
+        "cell_type": "Fibroblast",
+        "cell_ontology_id": "CL:0000057",
+        "role_in_mechanism": "Sender Cell Type",
+        "proportion_in_niche": 0.33,
+        "verdict": "REVISE",
+        "verdict_reason": "Confirmed ligand-producing sender (HGF) adjacent to Tumour.",
+        "evidence_claims": [
+          {
+            "claim_id": "deep_lit_001",
+            "source_type": "pubmed",
+            "source_id": "PMID:40524253",
+            "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.",
+            "claim_text": "Fibroblast-secreted HGF (with NRG1) drove resistance of ALK-rearranged lung tumour cells to ALK inhibitors through AKT signalling; knockdown or antibody blockade in fibroblasts attenuated it (in vitro 3D co-culture, ALK-driven not generic NSCLC).",
+            "verbatim_quote": "CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.",
+            "source_passage": "CAFs significantly diminished the apoptotic response of lung tumor cells to ALK inhibitors while simultaneously enhancing their proliferative capacity. Single-cell RNA sequencing identified lipogenesis-associated genes as a key transcriptional difference between TKI-treated homotypic and heterotypic lung tumor spheroids. CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation. These metabolic adaptations were critical for promoting tumor cell survival and fostering therapy resistance. Notably, both dual inhibition of ALK and the lipid-regulatory factor SREBP-1, as well as co-treatment with ferroptosis inducers such as erastin or RSL3, effectively disrupted the CAF-driven metabolic-supportive niche and restored sensitivi",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.8,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "HGF",
+              "MET"
+            ],
+            "target_cell_types": [
+              "Fibroblast",
+              "Tumour"
+            ]
+          },
+          {
+            "claim_id": "deep_lit_005",
+            "source_type": "pubmed",
+            "source_id": "PMID:28619066",
+            "title": "Hepatocyte growth factor produced in lung fibroblasts enhances non-small cell lung cancer cell survival and tumor progression.",
+            "claim_text": "Lung fibroblasts produced more HGF than NSCLC cells and promoted cancer cell survival, tumorigenicity and tumour progression through HGF/Met signalling, with a reciprocal increase in fibroblast HGF induced by cancer cells.",
+            "verbatim_quote": "HGF was produced to a greater extent by lung fibroblasts than NSCLC cells.",
+            "source_passage": "Lung fibroblast-conditioned media enhanced the survival of the three NSCLC cell lines tested. HGF was produced to a greater extent by lung fibroblasts than NSCLC cells. Exogenous HGF enhanced the survival of NSCLC cells. Either an anti-HGF neutralizing antibody or the Met inhibitor PHA-665752 inhibited the fibroblast-conditioned media-enhanced survival of NSCLC cells. The co-inoculation of mice with NSCLC cells and fibroblasts enhanced tumorigenicity and tumor progression in a mouse xenograft model. PHA-665752 si",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.8,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "HGF",
+              "MET"
+            ],
+            "target_cell_types": [
+              "Fibroblast",
+              "Tumour"
+            ]
+          }
+        ],
+        "programmes": []
+      },
+      {
+        "cell_type": "Tumour",
+        "cell_ontology_id": "CL:0001063",
+        "role_in_mechanism": "Receiver Cell Type",
+        "proportion_in_niche": 0.33,
+        "verdict": "REVISE",
+        "verdict_reason": "Confirmed receiver cell type expressing CD44, EGFR, FN1, MAPK1, MAPK3, MET, NRP1, SDC1, SDC2, STAT3 with intrinsic HGF_ligand_receptor_GP activation.",
+        "evidence_claims": [
+          {
+            "claim_id": "deep_lit_001",
+            "source_type": "pubmed",
+            "source_id": "PMID:40524253",
+            "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.",
+            "claim_text": "Fibroblast-secreted HGF (with NRG1) drove resistance of ALK-rearranged lung tumour cells to ALK inhibitors through AKT signalling; knockdown or antibody blockade in fibroblasts attenuated it (in vitro 3D co-culture, ALK-driven not generic NSCLC).",
+            "verbatim_quote": "CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.",
+            "source_passage": "CAFs significantly diminished the apoptotic response of lung tumor cells to ALK inhibitors while simultaneously enhancing their proliferative capacity. Single-cell RNA sequencing identified lipogenesis-associated genes as a key transcriptional difference between TKI-treated homotypic and heterotypic lung tumor spheroids. CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation. These metabolic adaptations were critical for promoting tumor cell survival and fostering therapy resistance. Notably, both dual inhibition of ALK and the lipid-regulatory factor SREBP-1, as well as co-treatment with ferroptosis inducers such as erastin or RSL3, effectively disrupted the CAF-driven metabolic-supportive niche and restored sensitivi",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.8,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "HGF",
+              "MET"
+            ],
+            "target_cell_types": [
+              "Fibroblast",
+              "Tumour"
+            ]
+          },
+          {
+            "claim_id": "deep_lit_002",
+            "source_type": "pubmed",
+            "source_id": "PMID:38756586",
+            "title": "Betaglycan sustains HGF/Met signaling in lung cancer and endothelial cells promoting cell migration and tumor growth.",
+            "claim_text": "HGF drives lung cancer cell migration via Met/PI3K/mTOR, betaglycan enhances HGF/Met signalling, and high MET, HGF and PREX1 expression associates with reduced survival in lung cancer datasets (HGF cellular source not resolved).",
+            "verbatim_quote": "Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival.",
+            "source_passage": "a PI3K and mTOR. This effect was enhanced by recombinant soluble betaglycan (solBG) via a mechanism attributable to its glycosaminoglycan chains, as a mutant without them did not modulate HGF effects. Moreover, soluble betaglycan extended the effect of HGF-induced phosphorylation of Met, Akt, and Erk, and membrane recruitment of the RhoGEF P-Rex1. Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival. Soluble betaglycan showed biochemical interaction with HGF and, together, they increased tumor growth in immunocompetent mice. In conclusion, the oncogenic properties of the HGF/Met pathway are enhanced and sustained by GAG-containing soluble betaglycan.",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.65,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "HGF",
+              "MET"
+            ],
+            "target_cell_types": [
+              "Tumour"
+            ]
+          }
+        ],
+        "programmes": [
+          {
+            "programme_name": "HGF_ligand_receptor_GP",
+            "programme_type": "combined_interaction_gp",
+            "verdict": "REVISE",
+            "verdict_reason": "Deferred to revision cycle 1 to refine hypothesis scope in light of 12 MAJOR adversarial findings.",
+            "evidence_claims": [
+              {
+                "claim_id": "cohort_agg_001",
+                "source_type": "cohort_aggregate",
+                "source_id": "Fixture:nc_18_nsclc_hgf_met_gp_v2",
+                "title": "SDC-cleared spatial cohort enrichment and progression summary",
+                "claim_text": "HGF_ligand_receptor_GP persists after compositional conditioning and correlates with invasive_front_emt_score across leave-one-donor-out checks.",
+                "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.06 (empirical p=0.0007 at 30.0 um), progression Spearman rho=0.68",
+                "source_passage": "SDC-cleared cohort aggregate (5_to_10 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): HGF_ligand_receptor_GP shows niche enrichment log2FC=1.78, receiver-intrinsic Niche-DE effect=1.06 (empirical p=0.0007 at 30.0 um), progression Spearman rho=0.68 (p=0.0102, LODO sign consistent=True, min rho=0.58), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.92,
+                "retrieval_depth": "abstract",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "HGF",
+                  "CD44",
+                  "EGFR",
+                  "FN1",
+                  "MAPK1",
+                  "MAPK3",
+                  "MET",
+                  "NRP1",
+                  "SDC1",
+                  "SDC2",
+                  "STAT3"
+                ],
+                "target_cell_types": [
+                  "Fibroblast",
+                  "Tumour"
+                ]
+              },
+              {
+                "claim_id": "deep_orth_001",
+                "source_type": "database",
+                "source_id": "HPA:ENSG00000019991",
+                "title": "Human Protein Atlas: HGF (hepatocyte growth factor), single cell type and protein sections",
+                "claim_text": "In the Human Protein Atlas single-cell data HGF mRNA is enhanced in several mesenchymal and stellate groups, with fibroblasts among them (113.1 nCPM), and HGF is annotated as a secreted growth factor, so fibroblast-derived HGF is plausible; the atlas does not make fibroblasts the dominant source (stellate cells, basophils and mural cells are higher), and its tissue protein staining peaks in smooth muscle cells, not fibroblasts. For a secreted ligand, lack of fibroblast-resolved IHC is not a veto.",
+                "verbatim_quote": "\"Fibroblasts\": \"113.1\"",
+                "source_passage": "Human Protein Atlas gene record ENSG00000019991 (HGF), core data retrieved from proteinatlas.org on 2026-12-22. RNA single cell type group specificity: Cell type enhanced. RNA single cell type group specific nCPM: {\"Basophils\": \"152.0\", \"Fibroblasts\": \"113.1\", \"Mononuclear phagocytes\": \"125.6\", \"Mural cells\": \"149.8\", \"Stellate cells\": \"299.2\"}. Protein cell type specificity: Cell type enriched. Protein cell type specific Intensity: {\"Smooth muscle cells\": \"15307.0\"}. Secretome location: Secreted to blood.",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": false,
+                "confidence": 0.55,
+                "retrieval_depth": "registry_record",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "HGF"
+                ],
+                "target_cell_types": [
+                  "Fibroblast"
+                ]
+              },
+              {
+                "claim_id": "deep_orth_002",
+                "source_type": "database",
+                "source_id": "HPA:ENSG00000105976",
+                "title": "Human Protein Atlas: MET (MET proto-oncogene, receptor tyrosine kinase), protein and single cell sections",
+                "claim_text": "Human Protein Atlas MET protein is group-enriched in alveolar cell types with plasma-membrane localisation, and lung MET RNA is enriched in type 2 alveolar cells, so the receptor sits on lung epithelial cells (the normal counterpart of the tumour receiver) and not on fibroblasts. The data are from normal tissue, so they do not show tumour-cell MET abundance.",
+                "verbatim_quote": "\"Alveolar cell types\": \"1794640.6\"",
+                "source_passage": "Human Protein Atlas gene record ENSG00000105976 (MET), core data retrieved from proteinatlas.org on 2026-12-22. RNA single cell type group specificity: Cell type enhanced. RNA single cell type group specific nCPM: {\"Glandular cells\": \"1048.6\"}. RNA tissue cell type enrichment: [\"Adipose visceral - Mesothelial cells\", \"Lung - Alveolar cells type 2\", \"Testis - Endothelial cells\"]. Protein cell type specificity: Group enriched. Protein cell type specific Intensity: {\"Alveolar cell types\": \"1794640.6\", \"Pancreas epithelial cells\": \"2481523.2\"}. Subcellular main location: [\"Plasma membrane\"].",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.6,
+                "retrieval_depth": "registry_record",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "MET"
+                ],
+                "target_cell_types": [
+                  "Tumour",
+                  "Epithelial"
+                ]
+              },
+              {
+                "claim_id": "deep_lit_001",
+                "source_type": "pubmed",
+                "source_id": "PMID:40524253",
+                "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.",
+                "claim_text": "Fibroblast-secreted HGF (with NRG1) drove resistance of ALK-rearranged lung tumour cells to ALK inhibitors through AKT signalling; knockdown or antibody blockade in fibroblasts attenuated it (in vitro 3D co-culture, ALK-driven not generic NSCLC).",
+                "verbatim_quote": "CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.",
+                "source_passage": "CAFs significantly diminished the apoptotic response of lung tumor cells to ALK inhibitors while simultaneously enhancing their proliferative capacity. Single-cell RNA sequencing identified lipogenesis-associated genes as a key transcriptional difference between TKI-treated homotypic and heterotypic lung tumor spheroids. CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation. These metabolic adaptations were critical for promoting tumor cell survival and fostering therapy resistance. Notably, both dual inhibition of ALK and the lipid-regulatory factor SREBP-1, as well as co-treatment with ferroptosis inducers such as erastin or RSL3, effectively disrupted the CAF-driven metabolic-supportive niche and restored sensitivi",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.8,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "HGF",
+                  "MET"
+                ],
+                "target_cell_types": [
+                  "Fibroblast",
+                  "Tumour"
+                ]
+              },
+              {
+                "claim_id": "deep_lit_002",
+                "source_type": "pubmed",
+                "source_id": "PMID:38756586",
+                "title": "Betaglycan sustains HGF/Met signaling in lung cancer and endothelial cells promoting cell migration and tumor growth.",
+                "claim_text": "HGF drives lung cancer cell migration via Met/PI3K/mTOR, betaglycan enhances HGF/Met signalling, and high MET, HGF and PREX1 expression associates with reduced survival in lung cancer datasets (HGF cellular source not resolved).",
+                "verbatim_quote": "Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival.",
+                "source_passage": "a PI3K and mTOR. This effect was enhanced by recombinant soluble betaglycan (solBG) via a mechanism attributable to its glycosaminoglycan chains, as a mutant without them did not modulate HGF effects. Moreover, soluble betaglycan extended the effect of HGF-induced phosphorylation of Met, Akt, and Erk, and membrane recruitment of the RhoGEF P-Rex1. Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival. Soluble betaglycan showed biochemical interaction with HGF and, together, they increased tumor growth in immunocompetent mice. In conclusion, the oncogenic properties of the HGF/Met pathway are enhanced and sustained by GAG-containing soluble betaglycan.",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.65,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "HGF",
+                  "MET"
+                ],
+                "target_cell_types": [
+                  "Tumour"
+                ]
+              }
+            ],
+            "genes": [
+              {
+                "symbol": "HGF",
+                "ensembl_id": "ENSG00000019991",
+                "nichecompass_role": "neighbourhood_source_ligand",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_001",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:40524253",
+                    "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.",
+                    "claim_text": "Fibroblast-secreted HGF (with NRG1) drove resistance of ALK-rearranged lung tumour cells to ALK inhibitors through AKT signalling; knockdown or antibody blockade in fibroblasts attenuated it (in vitro 3D co-culture, ALK-driven not generic NSCLC).",
+                    "verbatim_quote": "CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.",
+                    "source_passage": "CAFs significantly diminished the apoptotic response of lung tumor cells to ALK inhibitors while simultaneously enhancing their proliferative capacity. Single-cell RNA sequencing identified lipogenesis-associated genes as a key transcriptional difference between TKI-treated homotypic and heterotypic lung tumor spheroids. CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation. These metabolic adaptations were critical for promoting tumor cell survival and fostering therapy resistance. Notably, both dual inhibition of ALK and the lipid-regulatory factor SREBP-1, as well as co-treatment with ferroptosis inducers such as erastin or RSL3, effectively disrupted the CAF-driven metabolic-supportive niche and restored sensitivi",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.8,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_002",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:38756586",
+                    "title": "Betaglycan sustains HGF/Met signaling in lung cancer and endothelial cells promoting cell migration and tumor growth.",
+                    "claim_text": "HGF drives lung cancer cell migration via Met/PI3K/mTOR, betaglycan enhances HGF/Met signalling, and high MET, HGF and PREX1 expression associates with reduced survival in lung cancer datasets (HGF cellular source not resolved).",
+                    "verbatim_quote": "Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival.",
+                    "source_passage": "a PI3K and mTOR. This effect was enhanced by recombinant soluble betaglycan (solBG) via a mechanism attributable to its glycosaminoglycan chains, as a mutant without them did not modulate HGF effects. Moreover, soluble betaglycan extended the effect of HGF-induced phosphorylation of Met, Akt, and Erk, and membrane recruitment of the RhoGEF P-Rex1. Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival. Soluble betaglycan showed biochemical interaction with HGF and, together, they increased tumor growth in immunocompetent mice. In conclusion, the oncogenic properties of the HGF/Met pathway are enhanced and sustained by GAG-containing soluble betaglycan.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.65,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET"
+                    ],
+                    "target_cell_types": [
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_003",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:39751636",
+                    "title": "Role of the HGF/c-MET pathway in resistance to immune checkpoint inhibitors in advanced non-small cell lung cancer.",
+                    "claim_text": "In patients on immune checkpoint inhibitors, plasma HGF varied but active MET in tumour cells did not, which the authors read as MET activation in cancer cells not being the main route of HGF-mediated immunosuppression; the HGF effect is on lymphocytes, not the tumour receiver.",
+                    "verbatim_quote": "However, despite variations in HGF levels among patients, the levels of active MET in cancer cells did not differ significantly among patients, implying that MET activation in cancer cells may not be the main mechanism of immunosuppression mediated by HGF in NSCLC.",
+                    "source_passage": "s enhancing the efficacy of ICIs. Consistently, we present evidence in our work that the inhibition of MET activity using crizotinib interferes with NSCLC-mediating inhibition of CD8+ activation in the context of ICI inhibition, confirming the contribution of MET signaling in immune suppression as a mechanism of tumor-mediating resistance to ICIs. However, despite variations in HGF levels among patients, the levels of active MET in cancer cells did not differ significantly among patients, implying that MET activation in cancer cells may not be the main mechanism of immunosuppression mediated by HGF in NSCLC. In fact, it has been observed that CD8+ cytotoxic T lymphocytes (CTLs), when primed with specific antigens or exposed to the immune environment, express MET. Consequently, HGF could directly interfere with CTLs. We validated this hypothesis by demonstrating that recombinant HGF suppresses CTL activation and the production of IFN-γ, even in the pre",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.7,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET"
+                    ],
+                    "target_cell_types": [
+                      "Tumour",
+                      "T cell"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "CD44",
+                "ensembl_id": "ENSG00000026508",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_010",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:12464636",
+                    "title": "CD44 is required for two consecutive steps in HGF/c-Met signaling.",
+                    "claim_text": "CD44v6 is required for c-Met activation by HGF and for signalling from c-Met to MEK and ERK in carcinoma cells, supporting CD44 as a receptor-side partner (rat and human carcinoma and keratinocytes, not NSCLC specifically; abstract only).",
+                    "verbatim_quote": "A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes.",
+                    "source_passage": "The tyrosine kinase receptor c-Met and its ligand HGF/SF, ezrin, and splice variants of CD44 have independently been identified as tumor metastasis-associated proteins. We now show that these proteins cooperate. A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes. CD44v6-deficient tumor cells were unable to activate c-Met unless they were transfected with a CD44v6-bearing isoform. Antibodies to two v6-encoded epitopes inhibited autophosphorylation of c-Met by interfering with the formation of a complex formed by c-Met, CD44v6, and HGF/SF. In addition, signal transduction from activated c-Met to MEK and Erk",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.5,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET",
+                      "CD44",
+                      "MAPK1",
+                      "MAPK3"
+                    ],
+                    "target_cell_types": [
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_causal_008",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:12464636",
+                    "title": "CD44 is required for two consecutive steps in HGF/c-Met signaling.",
+                    "claim_text": "CD44v6 is required for HGF-driven c-Met activation and MEK/ERK signalling in carcinoma cells, supporting CD44 as a MET co-receptor; the work is not in lung cancer and predates the programme, so it is not NSCLC-specific.",
+                    "verbatim_quote": "A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes.",
+                    "source_passage": "The tyrosine kinase receptor c-Met and its ligand HGF/SF, ezrin, and splice variants of CD44 have independently been identified as tumor metastasis-associated proteins. We now show that these proteins cooperate. A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes. CD44v6-deficient tumor cells were unable to activate c-Met unless they were transfected with a CD44v6-bearing isoform. Antibodies to two v6-encoded epitopes inhibited autophosphorylation of c-Met by interfering with the formation of a complex formed by c-Met, CD44v6, and HGF/SF. In addition, signal transduction from activated c-Met to MEK and Erk required the presence of the cytoplasmic tail of CD44 including a binding motif for ERM proteins. This suggests a role for ERM proteins and possibly their link to the cortical actin cytoskeleton in signal transfer.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.55,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD44",
+                      "MET",
+                      "HGF",
+                      "MAPK1",
+                      "MAPK3"
+                    ],
+                    "target_cell_types": [
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_causal_013",
+                    "source_type": "database",
+                    "source_id": "OmniPath:interactions/HGF",
+                    "title": "OmniPath ligand-receptor edges for HGF (license=commercial)",
+                    "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.",
+                    "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64",
+                    "source_passage": "OmniPath interactions (license=commercial), directed edges from the programme ligand to the programme receptors (prefetch.json omnipath_edges):\nsource_genesymbol\ttarget_genesymbol\tkind\tis_stimulation\tis_inhibition\tcuration_effort\nHGF\tMET\tligand_to_receptor\tTrue\tFalse\t64\nHGF\tNRP1\tligand_to_receptor\tFalse\tFalse\t3\nHGF\tSDC1\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tCD44\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tSDC2\tligand_to_receptor\tFalse\tFalse\t6\nHGF\tFN1\tligand_to_receptor\tTrue\tFalse\t3\nHGF\tEGFR\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tSTAT3\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tMAPK3\tligand_to_receptor\tFalse\tTrue\t2\nHGF\tMAPK1\tligand_to_receptor\tFalse\tTrue\t2",
+                    "verified_substring": true,
+                    "circularity_flag": "PRIOR_RECOVERY",
+                    "supports_mechanism": false,
+                    "confidence": 0.3,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD44",
+                      "EGFR",
+                      "FN1",
+                      "HGF",
+                      "MAPK1",
+                      "MAPK3",
+                      "MET",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  }
+                ]
+              },
+              {
+                "symbol": "EGFR",
+                "ensembl_id": "ENSG00000146648",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_006",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:28968967",
+                    "title": "Targeting the tumor-promoting microenvironment in MET-amplified NSCLC cells with a novel inhibitor of pro-HGF activation.",
+                    "claim_text": "HGF from fibroblasts sustains MET and EGFR signalling and downstream ERK and AKT activation in MET-amplified NSCLC cells under MET inhibition, and inhibiting pro-HGF activation reverses this (cell lines; HGF does not add MET signalling in the absence of MET inhibitor).",
+                    "verbatim_quote": "Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells.",
+                    "source_passage": "Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells. We showed that HGF is sufficient to sustain MET and EGFR signaling and downstream activation of ERK and AKT upon MET inhibition. Inhibitors of pro-HGF that we developed blocked the pro-survival activity of fibroblasts, indicating that dual inhibition of MET and HGF is required to overcome resistance to MET-targeted therapy in MET-amplified NSCLC.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.8,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET",
+                      "EGFR",
+                      "MAPK1",
+                      "MAPK3"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_007",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:31339210",
+                    "title": "Secretion of high amounts of hepatocyte growth factor is a characteristic feature of cancer-associated fibroblasts with EGFR-TKI resistance-promoting phenotype: A study of 18 cases of cancer-associated fibroblasts.",
+                    "claim_text": "Cancer-associated fibroblasts that promote EGFR-TKI resistance in lung cancer cells secrete high amounts of HGF, and HGF neutralising antibody annulled the resistance induced by their conditioned medium (cell culture; abstract only).",
+                    "verbatim_quote": "This study suggests that the secretion of higher amounts of HGF is the robust feature of EGFR-TKI resistance-promoting CAFs.",
+                    "source_passage": "resistance of PC-9 cells to EGFR-TKI in five out of 18 cases. Relative expression ratio of HGF messenger RNA was significantly higher in these five CAFs compared to others (P = 0.0013), whereas other cytokines were not. In four of these five cases, the addition of HGF neutralizing antibody significantly decreased the survival ratio of PC-9 cells. This study suggests that the secretion of higher amounts of HGF is the robust feature of EGFR-TKI resistance-promoting CAFs.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.7,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET",
+                      "EGFR"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_011",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:27937096",
+                    "title": "Results From the Phase III Randomized Trial of Onartuzumab Plus Erlotinib Versus Erlotinib in Previously Treated Stage IIIB or IV Non-Small-Cell Lung Cancer: METLung.",
+                    "claim_text": "The phase III trial of the anti-MET antibody onartuzumab plus erlotinib in MET-positive NSCLC gave no clinical benefit and shorter overall survival, so MET-axis blockade has failed clinically in this selected population (abstract only).",
+                    "verbatim_quote": "Conclusion Onartuzumab plus erlotinib did not improve clinical outcomes, with shorter OS in the onartuzumab arm, compared with erlotinib in patients with MET-positive non-small-cell lung cancer.",
+                    "source_passage": "status and gene expression showed no benefit for onartuzumab; patients with EGFR mutations showed a trend toward shorter OS with onartuzumab treatment (HR, 4.68; 95% CI, 0.97 to 22.63). Grade 3 to 5 adverse events were reported by 56.0% and 51.2% of patients, with serious AEs in 33.9% and 30.7%, for experimental versus control arms, respectively. Conclusion Onartuzumab plus erlotinib did not improve clinical outcomes, with shorter OS in the onartuzumab arm, compared with erlotinib in patients with MET-positive non-small-cell lung cancer.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.75,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "MET",
+                      "HGF",
+                      "EGFR"
+                    ],
+                    "target_cell_types": [
+                      "Tumour"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "FN1",
+                "ensembl_id": "ENSG00000115414",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_causal_013",
+                    "source_type": "database",
+                    "source_id": "OmniPath:interactions/HGF",
+                    "title": "OmniPath ligand-receptor edges for HGF (license=commercial)",
+                    "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.",
+                    "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64",
+                    "source_passage": "OmniPath interactions (license=commercial), directed edges from the programme ligand to the programme receptors (prefetch.json omnipath_edges):\nsource_genesymbol\ttarget_genesymbol\tkind\tis_stimulation\tis_inhibition\tcuration_effort\nHGF\tMET\tligand_to_receptor\tTrue\tFalse\t64\nHGF\tNRP1\tligand_to_receptor\tFalse\tFalse\t3\nHGF\tSDC1\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tCD44\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tSDC2\tligand_to_receptor\tFalse\tFalse\t6\nHGF\tFN1\tligand_to_receptor\tTrue\tFalse\t3\nHGF\tEGFR\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tSTAT3\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tMAPK3\tligand_to_receptor\tFalse\tTrue\t2\nHGF\tMAPK1\tligand_to_receptor\tFalse\tTrue\t2",
+                    "verified_substring": true,
+                    "circularity_flag": "PRIOR_RECOVERY",
+                    "supports_mechanism": false,
+                    "confidence": 0.3,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD44",
+                      "EGFR",
+                      "FN1",
+                      "HGF",
+                      "MAPK1",
+                      "MAPK3",
+                      "MET",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  },
+                  {
+                    "claim_id": "deep_causal_014",
+                    "source_type": "signor",
+                    "source_id": "SIGNOR-249450",
+                    "title": "SIGNOR 4.0 causal interaction MAPK3 -> STAT3 (PMID:14551213)",
+                    "claim_text": "SIGNOR 4.0 records 36 curated directed edges among the programme genes, for example MAPK3 to STAT3 (up-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.",
+                    "verbatim_quote": "The hematopoietic-specific Galpha16 protein has recently been shown to mediate receptor-induced activation of the signal transducer and activator of transcription 3 (STAT3)",
+                    "source_passage": "SIGNOR 4.0 record SIGNOR-249450 | regulator: MAPK3 | target: STAT3 | mechanism: phosphorylation | effect: up-regulates activity | cell: BTO:0000007 | PMID 14551213 | curated sentence: The hematopoietic-specific Galpha16 protein has recently been shown to mediate receptor-induced activation of the signal transducer and activator of transcription 3 (STAT3). In the present study, we have delineated the mechanism by which Galpha16 stimulates STAT3 in human embryonic kidney 293 cells. A constitutively active Galpha16 mutant, Galpha16QL, stimulated STAT3-dependent luciferase activity as well as the phosphorylation of STAT3 at both Tyr705 and Ser727. Galpha16QL-induced STAT3 activation was enhanced by overexpression of extracellular signal-regulated kinase 1 (ERK1),",
+                    "verified_substring": true,
+                    "circularity_flag": "PRIOR_RECOVERY",
+                    "supports_mechanism": true,
+                    "confidence": 0.3,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "EGFR",
+                      "FN1",
+                      "HGF",
+                      "MAPK1",
+                      "MAPK3",
+                      "MET",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  },
+                  {
+                    "claim_id": "deep_causal_018",
+                    "source_type": "opentargets",
+                    "source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414",
+                    "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates",
+                    "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+                    "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]",
+                    "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). HGF (hepatocyte growth factor, ENSG00000019991): tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]; clinical candidates n=2: FICLATUZUMAB (PHASE_3; in this indication: True), RILOTUMUMAB (PHASE_3; in this indication: True); safety liabilities recorded: 1 CD44 (CD44 molecule (IN blood group), ENSG00000026508): tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Phase 1 Clinical]; clinical candidates n=2: BIVATUZUMAB MERTANSINE (UNKNOWN; in this indication: False), BIVATUZUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 FN1 (fibronectin 1, ENSG00000115414): tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=5: RADRETUMAB (PHASE_2; in this indication: True), L19IL2 (PHASE_3; in this indication: True), AS-1409 (PHASE_1; in this indication: False), OCRIPLASMIN (WITHDRAWAL; in this indication: False), L19TNFA (PHASE_1_2; in this indication: False); safety liabilities recorded: 0 MAPK3 (mitogen-activated protein kinase 3, ENSG00000102882): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=6: ULIXERTINIB (PHASE_2; in this indication: False), MK-8353 (PHASE_1; in this indication: False), KO-947 (PHASE_1; in this indication: False), RAVOXERTINIB (PHASE_1; in this indication: False), ASN007 (PHASE_1; in this indication: True), TEMUTERKIB (PHASE_2; in this indication: True); safety liabilities recorded: 2 NRP1 (neuropilin 1, ENSG00000099250): tractability SM [Structure with Ligand, High-Quality Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: VESENCUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 SDC1 (syndecan 1, ENSG00000115884): tractability SM [Structure with Ligand]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data]; OC [Advanced Clinical]; clinical candidates n=1: INDATUXIMAB RAVTANSINE (PHASE_2; in this indication: False); safety liabilities recorded: 0 SDC2 (syndecan 2, ENSG00000169439): tractability AB [GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 STAT3 (signal transducer and activator of transcription 3, ENSG00000168610): tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: DANVATIRSEN (PHASE_2; in this indication: True); safety liabilities recorded: 1",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.5,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "CD44",
+                      "FN1",
+                      "MAPK3",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  }
+                ]
+              },
+              {
+                "symbol": "MAPK1",
+                "ensembl_id": "ENSG00000100030",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_006",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:28968967",
+                    "title": "Targeting the tumor-promoting microenvironment in MET-amplified NSCLC cells with a novel inhibitor of pro-HGF activation.",
+                    "claim_text": "HGF from fibroblasts sustains MET and EGFR signalling and downstream ERK and AKT activation in MET-amplified NSCLC cells under MET inhibition, and inhibiting pro-HGF activation reverses this (cell lines; HGF does not add MET signalling in the absence of MET inhibitor).",
+                    "verbatim_quote": "Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells.",
+                    "source_passage": "Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells. We showed that HGF is sufficient to sustain MET and EGFR signaling and downstream activation of ERK and AKT upon MET inhibition. Inhibitors of pro-HGF that we developed blocked the pro-survival activity of fibroblasts, indicating that dual inhibition of MET and HGF is required to overcome resistance to MET-targeted therapy in MET-amplified NSCLC.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.8,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET",
+                      "EGFR",
+                      "MAPK1",
+                      "MAPK3"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_010",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:12464636",
+                    "title": "CD44 is required for two consecutive steps in HGF/c-Met signaling.",
+                    "claim_text": "CD44v6 is required for c-Met activation by HGF and for signalling from c-Met to MEK and ERK in carcinoma cells, supporting CD44 as a receptor-side partner (rat and human carcinoma and keratinocytes, not NSCLC specifically; abstract only).",
+                    "verbatim_quote": "A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes.",
+                    "source_passage": "The tyrosine kinase receptor c-Met and its ligand HGF/SF, ezrin, and splice variants of CD44 have independently been identified as tumor metastasis-associated proteins. We now show that these proteins cooperate. A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes. CD44v6-deficient tumor cells were unable to activate c-Met unless they were transfected with a CD44v6-bearing isoform. Antibodies to two v6-encoded epitopes inhibited autophosphorylation of c-Met by interfering with the formation of a complex formed by c-Met, CD44v6, and HGF/SF. In addition, signal transduction from activated c-Met to MEK and Erk",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.5,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET",
+                      "CD44",
+                      "MAPK1",
+                      "MAPK3"
+                    ],
+                    "target_cell_types": [
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_014",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:37957870",
+                    "title": "Tumor-associated Macrophages Mediate Gefitinib Resistance in Lung Cancer through HGF/c-met Signaling Pathway.",
+                    "claim_text": "In an in vitro THP-1 model, M2 macrophages rather than fibroblasts supplied HGF that activated c-met and ERK and caused gefitinib resistance in EGFR-mutant lung cancer cells, a competing HGF sender (abstract only).",
+                    "verbatim_quote": "Conclusion Our results revealed that M2 macrophages promote gefitinib resistance by activating ERK and HGF/c-met signaling pathways in HCC827 and PC9 cells.",
+                    "source_passage": "GF antibodies abolished the proliferation and invasion of both HCC827 and PC9 cells promoted by M2 macrophages. Furthermore, M2 macrophages or exogenous HGF significantly increased the expression of p-met and p-ERK in HCC827 and PC9 cells, while anti-HGF antibodies diminished the expression of p-met and p-ERK by neutralizing HGF in M2 macrophages. Conclusion Our results revealed that M2 macrophages promote gefitinib resistance by activating ERK and HGF/c-met signaling pathways in HCC827 and PC9 cells. Our findings provide a new therapeutic strategy for gefitinib resistance in lung cancer.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.6,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET",
+                      "MAPK1",
+                      "MAPK3"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "Tumour"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "MAPK3",
+                "ensembl_id": "ENSG00000102882",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_006",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:28968967",
+                    "title": "Targeting the tumor-promoting microenvironment in MET-amplified NSCLC cells with a novel inhibitor of pro-HGF activation.",
+                    "claim_text": "HGF from fibroblasts sustains MET and EGFR signalling and downstream ERK and AKT activation in MET-amplified NSCLC cells under MET inhibition, and inhibiting pro-HGF activation reverses this (cell lines; HGF does not add MET signalling in the absence of MET inhibitor).",
+                    "verbatim_quote": "Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells.",
+                    "source_passage": "Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells. We showed that HGF is sufficient to sustain MET and EGFR signaling and downstream activation of ERK and AKT upon MET inhibition. Inhibitors of pro-HGF that we developed blocked the pro-survival activity of fibroblasts, indicating that dual inhibition of MET and HGF is required to overcome resistance to MET-targeted therapy in MET-amplified NSCLC.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.8,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET",
+                      "EGFR",
+                      "MAPK1",
+                      "MAPK3"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_010",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:12464636",
+                    "title": "CD44 is required for two consecutive steps in HGF/c-Met signaling.",
+                    "claim_text": "CD44v6 is required for c-Met activation by HGF and for signalling from c-Met to MEK and ERK in carcinoma cells, supporting CD44 as a receptor-side partner (rat and human carcinoma and keratinocytes, not NSCLC specifically; abstract only).",
+                    "verbatim_quote": "A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes.",
+                    "source_passage": "The tyrosine kinase receptor c-Met and its ligand HGF/SF, ezrin, and splice variants of CD44 have independently been identified as tumor metastasis-associated proteins. We now show that these proteins cooperate. A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes. CD44v6-deficient tumor cells were unable to activate c-Met unless they were transfected with a CD44v6-bearing isoform. Antibodies to two v6-encoded epitopes inhibited autophosphorylation of c-Met by interfering with the formation of a complex formed by c-Met, CD44v6, and HGF/SF. In addition, signal transduction from activated c-Met to MEK and Erk",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.5,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET",
+                      "CD44",
+                      "MAPK1",
+                      "MAPK3"
+                    ],
+                    "target_cell_types": [
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_014",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:37957870",
+                    "title": "Tumor-associated Macrophages Mediate Gefitinib Resistance in Lung Cancer through HGF/c-met Signaling Pathway.",
+                    "claim_text": "In an in vitro THP-1 model, M2 macrophages rather than fibroblasts supplied HGF that activated c-met and ERK and caused gefitinib resistance in EGFR-mutant lung cancer cells, a competing HGF sender (abstract only).",
+                    "verbatim_quote": "Conclusion Our results revealed that M2 macrophages promote gefitinib resistance by activating ERK and HGF/c-met signaling pathways in HCC827 and PC9 cells.",
+                    "source_passage": "GF antibodies abolished the proliferation and invasion of both HCC827 and PC9 cells promoted by M2 macrophages. Furthermore, M2 macrophages or exogenous HGF significantly increased the expression of p-met and p-ERK in HCC827 and PC9 cells, while anti-HGF antibodies diminished the expression of p-met and p-ERK by neutralizing HGF in M2 macrophages. Conclusion Our results revealed that M2 macrophages promote gefitinib resistance by activating ERK and HGF/c-met signaling pathways in HCC827 and PC9 cells. Our findings provide a new therapeutic strategy for gefitinib resistance in lung cancer.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.6,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET",
+                      "MAPK1",
+                      "MAPK3"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "Tumour"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "MET",
+                "ensembl_id": "ENSG00000105976",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_001",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:40524253",
+                    "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.",
+                    "claim_text": "Fibroblast-secreted HGF (with NRG1) drove resistance of ALK-rearranged lung tumour cells to ALK inhibitors through AKT signalling; knockdown or antibody blockade in fibroblasts attenuated it (in vitro 3D co-culture, ALK-driven not generic NSCLC).",
+                    "verbatim_quote": "CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.",
+                    "source_passage": "CAFs significantly diminished the apoptotic response of lung tumor cells to ALK inhibitors while simultaneously enhancing their proliferative capacity. Single-cell RNA sequencing identified lipogenesis-associated genes as a key transcriptional difference between TKI-treated homotypic and heterotypic lung tumor spheroids. CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation. These metabolic adaptations were critical for promoting tumor cell survival and fostering therapy resistance. Notably, both dual inhibition of ALK and the lipid-regulatory factor SREBP-1, as well as co-treatment with ferroptosis inducers such as erastin or RSL3, effectively disrupted the CAF-driven metabolic-supportive niche and restored sensitivi",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.8,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_002",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:38756586",
+                    "title": "Betaglycan sustains HGF/Met signaling in lung cancer and endothelial cells promoting cell migration and tumor growth.",
+                    "claim_text": "HGF drives lung cancer cell migration via Met/PI3K/mTOR, betaglycan enhances HGF/Met signalling, and high MET, HGF and PREX1 expression associates with reduced survival in lung cancer datasets (HGF cellular source not resolved).",
+                    "verbatim_quote": "Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival.",
+                    "source_passage": "a PI3K and mTOR. This effect was enhanced by recombinant soluble betaglycan (solBG) via a mechanism attributable to its glycosaminoglycan chains, as a mutant without them did not modulate HGF effects. Moreover, soluble betaglycan extended the effect of HGF-induced phosphorylation of Met, Akt, and Erk, and membrane recruitment of the RhoGEF P-Rex1. Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival. Soluble betaglycan showed biochemical interaction with HGF and, together, they increased tumor growth in immunocompetent mice. In conclusion, the oncogenic properties of the HGF/Met pathway are enhanced and sustained by GAG-containing soluble betaglycan.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.65,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET"
+                    ],
+                    "target_cell_types": [
+                      "Tumour"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_003",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:39751636",
+                    "title": "Role of the HGF/c-MET pathway in resistance to immune checkpoint inhibitors in advanced non-small cell lung cancer.",
+                    "claim_text": "In patients on immune checkpoint inhibitors, plasma HGF varied but active MET in tumour cells did not, which the authors read as MET activation in cancer cells not being the main route of HGF-mediated immunosuppression; the HGF effect is on lymphocytes, not the tumour receiver.",
+                    "verbatim_quote": "However, despite variations in HGF levels among patients, the levels of active MET in cancer cells did not differ significantly among patients, implying that MET activation in cancer cells may not be the main mechanism of immunosuppression mediated by HGF in NSCLC.",
+                    "source_passage": "s enhancing the efficacy of ICIs. Consistently, we present evidence in our work that the inhibition of MET activity using crizotinib interferes with NSCLC-mediating inhibition of CD8+ activation in the context of ICI inhibition, confirming the contribution of MET signaling in immune suppression as a mechanism of tumor-mediating resistance to ICIs. However, despite variations in HGF levels among patients, the levels of active MET in cancer cells did not differ significantly among patients, implying that MET activation in cancer cells may not be the main mechanism of immunosuppression mediated by HGF in NSCLC. In fact, it has been observed that CD8+ cytotoxic T lymphocytes (CTLs), when primed with specific antigens or exposed to the immune environment, express MET. Consequently, HGF could directly interfere with CTLs. We validated this hypothesis by demonstrating that recombinant HGF suppresses CTL activation and the production of IFN-γ, even in the pre",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.7,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET"
+                    ],
+                    "target_cell_types": [
+                      "Tumour",
+                      "T cell"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "NRP1",
+                "ensembl_id": "ENSG00000099250",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_causal_013",
+                    "source_type": "database",
+                    "source_id": "OmniPath:interactions/HGF",
+                    "title": "OmniPath ligand-receptor edges for HGF (license=commercial)",
+                    "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.",
+                    "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64",
+                    "source_passage": "OmniPath interactions (license=commercial), directed edges from the programme ligand to the programme receptors (prefetch.json omnipath_edges):\nsource_genesymbol\ttarget_genesymbol\tkind\tis_stimulation\tis_inhibition\tcuration_effort\nHGF\tMET\tligand_to_receptor\tTrue\tFalse\t64\nHGF\tNRP1\tligand_to_receptor\tFalse\tFalse\t3\nHGF\tSDC1\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tCD44\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tSDC2\tligand_to_receptor\tFalse\tFalse\t6\nHGF\tFN1\tligand_to_receptor\tTrue\tFalse\t3\nHGF\tEGFR\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tSTAT3\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tMAPK3\tligand_to_receptor\tFalse\tTrue\t2\nHGF\tMAPK1\tligand_to_receptor\tFalse\tTrue\t2",
+                    "verified_substring": true,
+                    "circularity_flag": "PRIOR_RECOVERY",
+                    "supports_mechanism": false,
+                    "confidence": 0.3,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD44",
+                      "EGFR",
+                      "FN1",
+                      "HGF",
+                      "MAPK1",
+                      "MAPK3",
+                      "MET",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  },
+                  {
+                    "claim_id": "deep_causal_018",
+                    "source_type": "opentargets",
+                    "source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414",
+                    "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates",
+                    "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+                    "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]",
+                    "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). HGF (hepatocyte growth factor, ENSG00000019991): tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]; clinical candidates n=2: FICLATUZUMAB (PHASE_3; in this indication: True), RILOTUMUMAB (PHASE_3; in this indication: True); safety liabilities recorded: 1 CD44 (CD44 molecule (IN blood group), ENSG00000026508): tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Phase 1 Clinical]; clinical candidates n=2: BIVATUZUMAB MERTANSINE (UNKNOWN; in this indication: False), BIVATUZUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 FN1 (fibronectin 1, ENSG00000115414): tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=5: RADRETUMAB (PHASE_2; in this indication: True), L19IL2 (PHASE_3; in this indication: True), AS-1409 (PHASE_1; in this indication: False), OCRIPLASMIN (WITHDRAWAL; in this indication: False), L19TNFA (PHASE_1_2; in this indication: False); safety liabilities recorded: 0 MAPK3 (mitogen-activated protein kinase 3, ENSG00000102882): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=6: ULIXERTINIB (PHASE_2; in this indication: False), MK-8353 (PHASE_1; in this indication: False), KO-947 (PHASE_1; in this indication: False), RAVOXERTINIB (PHASE_1; in this indication: False), ASN007 (PHASE_1; in this indication: True), TEMUTERKIB (PHASE_2; in this indication: True); safety liabilities recorded: 2 NRP1 (neuropilin 1, ENSG00000099250): tractability SM [Structure with Ligand, High-Quality Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: VESENCUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 SDC1 (syndecan 1, ENSG00000115884): tractability SM [Structure with Ligand]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data]; OC [Advanced Clinical]; clinical candidates n=1: INDATUXIMAB RAVTANSINE (PHASE_2; in this indication: False); safety liabilities recorded: 0 SDC2 (syndecan 2, ENSG00000169439): tractability AB [GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 STAT3 (signal transducer and activator of transcription 3, ENSG00000168610): tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: DANVATIRSEN (PHASE_2; in this indication: True); safety liabilities recorded: 1",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.5,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "CD44",
+                      "FN1",
+                      "MAPK3",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  },
+                  {
+                    "claim_id": "deep_orth_003",
+                    "source_type": "database",
+                    "source_id": "HPA:ENSG00000099250",
+                    "title": "Human Protein Atlas: NRP1 (neuropilin 1), protein and single cell sections",
+                    "claim_text": "Human Protein Atlas places NRP1 protein mainly in capillaries and its RNA enrichment in endothelial cells, with evidence only at transcript level, so as a co-receptor candidate it is not attributable to epithelial or tumour receivers; this weakens the NRP1 member of the programme.",
+                    "verbatim_quote": "\"Capillaries\": \"4482766.2\"",
+                    "source_passage": "Human Protein Atlas gene record ENSG00000099250 (NRP1), core data retrieved from proteinatlas.org on 2026-12-22. HPA evidence: Evidence at transcript level. RNA single cell type group specificity: Low cell type specificity. RNA tissue cell type enrichment: [\"Adipose subcutaneous - Endothelial cells\", \"Adipose visceral - Endothelial cells\", \"Adrenal gland - Fibroblasts\", \"Breast - Endothelial cells\", \"Prostate - Endothelial cells\", \"Skeletal muscle - Fibroblasts\"]. Protein cell type specificity: Cell type enhanced. Protein cell type specific Intensity: {\"Capillaries\": \"4482766.2\"}. Subcellular main location: [\"Mitochondria\"].",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.5,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "NRP1"
+                    ],
+                    "target_cell_types": [
+                      "Endothelial",
+                      "Tumour"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "SDC1",
+                "ensembl_id": "ENSG00000115884",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_causal_013",
+                    "source_type": "database",
+                    "source_id": "OmniPath:interactions/HGF",
+                    "title": "OmniPath ligand-receptor edges for HGF (license=commercial)",
+                    "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.",
+                    "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64",
+                    "source_passage": "OmniPath interactions (license=commercial), directed edges from the programme ligand to the programme receptors (prefetch.json omnipath_edges):\nsource_genesymbol\ttarget_genesymbol\tkind\tis_stimulation\tis_inhibition\tcuration_effort\nHGF\tMET\tligand_to_receptor\tTrue\tFalse\t64\nHGF\tNRP1\tligand_to_receptor\tFalse\tFalse\t3\nHGF\tSDC1\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tCD44\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tSDC2\tligand_to_receptor\tFalse\tFalse\t6\nHGF\tFN1\tligand_to_receptor\tTrue\tFalse\t3\nHGF\tEGFR\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tSTAT3\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tMAPK3\tligand_to_receptor\tFalse\tTrue\t2\nHGF\tMAPK1\tligand_to_receptor\tFalse\tTrue\t2",
+                    "verified_substring": true,
+                    "circularity_flag": "PRIOR_RECOVERY",
+                    "supports_mechanism": false,
+                    "confidence": 0.3,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD44",
+                      "EGFR",
+                      "FN1",
+                      "HGF",
+                      "MAPK1",
+                      "MAPK3",
+                      "MET",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  },
+                  {
+                    "claim_id": "deep_causal_018",
+                    "source_type": "opentargets",
+                    "source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414",
+                    "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates",
+                    "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+                    "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]",
+                    "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). HGF (hepatocyte growth factor, ENSG00000019991): tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]; clinical candidates n=2: FICLATUZUMAB (PHASE_3; in this indication: True), RILOTUMUMAB (PHASE_3; in this indication: True); safety liabilities recorded: 1 CD44 (CD44 molecule (IN blood group), ENSG00000026508): tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Phase 1 Clinical]; clinical candidates n=2: BIVATUZUMAB MERTANSINE (UNKNOWN; in this indication: False), BIVATUZUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 FN1 (fibronectin 1, ENSG00000115414): tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=5: RADRETUMAB (PHASE_2; in this indication: True), L19IL2 (PHASE_3; in this indication: True), AS-1409 (PHASE_1; in this indication: False), OCRIPLASMIN (WITHDRAWAL; in this indication: False), L19TNFA (PHASE_1_2; in this indication: False); safety liabilities recorded: 0 MAPK3 (mitogen-activated protein kinase 3, ENSG00000102882): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=6: ULIXERTINIB (PHASE_2; in this indication: False), MK-8353 (PHASE_1; in this indication: False), KO-947 (PHASE_1; in this indication: False), RAVOXERTINIB (PHASE_1; in this indication: False), ASN007 (PHASE_1; in this indication: True), TEMUTERKIB (PHASE_2; in this indication: True); safety liabilities recorded: 2 NRP1 (neuropilin 1, ENSG00000099250): tractability SM [Structure with Ligand, High-Quality Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: VESENCUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 SDC1 (syndecan 1, ENSG00000115884): tractability SM [Structure with Ligand]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data]; OC [Advanced Clinical]; clinical candidates n=1: INDATUXIMAB RAVTANSINE (PHASE_2; in this indication: False); safety liabilities recorded: 0 SDC2 (syndecan 2, ENSG00000169439): tractability AB [GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 STAT3 (signal transducer and activator of transcription 3, ENSG00000168610): tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: DANVATIRSEN (PHASE_2; in this indication: True); safety liabilities recorded: 1",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.5,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "CD44",
+                      "FN1",
+                      "MAPK3",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  },
+                  {
+                    "claim_id": "deep_orth_004",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:40524253",
+                    "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.",
+                    "claim_text": "In an scRNA-seq study of ALK-driven lung adenocarcinoma spheroids with CAFs, HGF was the abundant CAF ligand and was predicted to bind MET and SDC1 on tumour cells; the pairing came from a curated ligand-receptor list, so it partly restates the prior, and no atlas or spatial evidence is involved.",
+                    "verbatim_quote": "The highly abundant HGF was predicted to bind not only to its cognate receptor MET but also to SDC1 and ST14 (Table 2; Fig. 4A).",
+                    "source_passage": ". The results of the top predicted interaction pairs (interaction score > 0.2) across all conditions for both the H2228 and H3122 samples are listed in Table 2. Among the computed interactions, key paracrine ligands derived from CAFs include RTK ligands such as HGF, FGF2 and NRG1 as well as Wnt signaling-associated factors (e.g., WNT5A and SFRP1). The highly abundant HGF was predicted to bind not only to its cognate receptor MET but also to SDC1 and ST14 (Table 2; Fig. 4A). HGF is a widely known CAF-secreted factor, and the HGF/MET-axis has often been found to be associated with cancer progression and the induction of therapy resistance [41, 42]. Secreted WNT5A was suggested to interact with a wide range of tumor cell-expressing receptors, such as LRP5, LRP6, FZD5, and FZD6 (Table 2; Fig. 4A). WNT5A, an activator of",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.6,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "MET",
+                      "SDC1"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Tumour"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "SDC2",
+                "ensembl_id": "ENSG00000169439",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_causal_013",
+                    "source_type": "database",
+                    "source_id": "OmniPath:interactions/HGF",
+                    "title": "OmniPath ligand-receptor edges for HGF (license=commercial)",
+                    "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.",
+                    "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64",
+                    "source_passage": "OmniPath interactions (license=commercial), directed edges from the programme ligand to the programme receptors (prefetch.json omnipath_edges):\nsource_genesymbol\ttarget_genesymbol\tkind\tis_stimulation\tis_inhibition\tcuration_effort\nHGF\tMET\tligand_to_receptor\tTrue\tFalse\t64\nHGF\tNRP1\tligand_to_receptor\tFalse\tFalse\t3\nHGF\tSDC1\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tCD44\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tSDC2\tligand_to_receptor\tFalse\tFalse\t6\nHGF\tFN1\tligand_to_receptor\tTrue\tFalse\t3\nHGF\tEGFR\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tSTAT3\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tMAPK3\tligand_to_receptor\tFalse\tTrue\t2\nHGF\tMAPK1\tligand_to_receptor\tFalse\tTrue\t2",
+                    "verified_substring": true,
+                    "circularity_flag": "PRIOR_RECOVERY",
+                    "supports_mechanism": false,
+                    "confidence": 0.3,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD44",
+                      "EGFR",
+                      "FN1",
+                      "HGF",
+                      "MAPK1",
+                      "MAPK3",
+                      "MET",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  },
+                  {
+                    "claim_id": "deep_causal_018",
+                    "source_type": "opentargets",
+                    "source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414",
+                    "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates",
+                    "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+                    "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]",
+                    "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). HGF (hepatocyte growth factor, ENSG00000019991): tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]; clinical candidates n=2: FICLATUZUMAB (PHASE_3; in this indication: True), RILOTUMUMAB (PHASE_3; in this indication: True); safety liabilities recorded: 1 CD44 (CD44 molecule (IN blood group), ENSG00000026508): tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Phase 1 Clinical]; clinical candidates n=2: BIVATUZUMAB MERTANSINE (UNKNOWN; in this indication: False), BIVATUZUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 FN1 (fibronectin 1, ENSG00000115414): tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=5: RADRETUMAB (PHASE_2; in this indication: True), L19IL2 (PHASE_3; in this indication: True), AS-1409 (PHASE_1; in this indication: False), OCRIPLASMIN (WITHDRAWAL; in this indication: False), L19TNFA (PHASE_1_2; in this indication: False); safety liabilities recorded: 0 MAPK3 (mitogen-activated protein kinase 3, ENSG00000102882): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=6: ULIXERTINIB (PHASE_2; in this indication: False), MK-8353 (PHASE_1; in this indication: False), KO-947 (PHASE_1; in this indication: False), RAVOXERTINIB (PHASE_1; in this indication: False), ASN007 (PHASE_1; in this indication: True), TEMUTERKIB (PHASE_2; in this indication: True); safety liabilities recorded: 2 NRP1 (neuropilin 1, ENSG00000099250): tractability SM [Structure with Ligand, High-Quality Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: VESENCUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 SDC1 (syndecan 1, ENSG00000115884): tractability SM [Structure with Ligand]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data]; OC [Advanced Clinical]; clinical candidates n=1: INDATUXIMAB RAVTANSINE (PHASE_2; in this indication: False); safety liabilities recorded: 0 SDC2 (syndecan 2, ENSG00000169439): tractability AB [GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 STAT3 (signal transducer and activator of transcription 3, ENSG00000168610): tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: DANVATIRSEN (PHASE_2; in this indication: True); safety liabilities recorded: 1",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.5,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "CD44",
+                      "FN1",
+                      "MAPK3",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  },
+                  {
+                    "claim_id": "cohort_agg_001",
+                    "source_type": "cohort_aggregate",
+                    "source_id": "Fixture:nc_18_nsclc_hgf_met_gp_v2",
+                    "title": "SDC-cleared spatial cohort enrichment and progression summary",
+                    "claim_text": "HGF_ligand_receptor_GP persists after compositional conditioning and correlates with invasive_front_emt_score across leave-one-donor-out checks.",
+                    "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.06 (empirical p=0.0007 at 30.0 um), progression Spearman rho=0.68",
+                    "source_passage": "SDC-cleared cohort aggregate (5_to_10 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): HGF_ligand_receptor_GP shows niche enrichment log2FC=1.78, receiver-intrinsic Niche-DE effect=1.06 (empirical p=0.0007 at 30.0 um), progression Spearman rho=0.68 (p=0.0102, LODO sign consistent=True, min rho=0.58), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.92,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "CD44",
+                      "EGFR",
+                      "FN1",
+                      "MAPK1",
+                      "MAPK3",
+                      "MET",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Tumour"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "STAT3",
+                "ensembl_id": "ENSG00000168610",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_causal_013",
+                    "source_type": "database",
+                    "source_id": "OmniPath:interactions/HGF",
+                    "title": "OmniPath ligand-receptor edges for HGF (license=commercial)",
+                    "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.",
+                    "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64",
+                    "source_passage": "OmniPath interactions (license=commercial), directed edges from the programme ligand to the programme receptors (prefetch.json omnipath_edges):\nsource_genesymbol\ttarget_genesymbol\tkind\tis_stimulation\tis_inhibition\tcuration_effort\nHGF\tMET\tligand_to_receptor\tTrue\tFalse\t64\nHGF\tNRP1\tligand_to_receptor\tFalse\tFalse\t3\nHGF\tSDC1\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tCD44\tligand_to_receptor\tFalse\tFalse\t8\nHGF\tSDC2\tligand_to_receptor\tFalse\tFalse\t6\nHGF\tFN1\tligand_to_receptor\tTrue\tFalse\t3\nHGF\tEGFR\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tSTAT3\tligand_to_receptor\tTrue\tFalse\t2\nHGF\tMAPK3\tligand_to_receptor\tFalse\tTrue\t2\nHGF\tMAPK1\tligand_to_receptor\tFalse\tTrue\t2",
+                    "verified_substring": true,
+                    "circularity_flag": "PRIOR_RECOVERY",
+                    "supports_mechanism": false,
+                    "confidence": 0.3,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD44",
+                      "EGFR",
+                      "FN1",
+                      "HGF",
+                      "MAPK1",
+                      "MAPK3",
+                      "MET",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  },
+                  {
+                    "claim_id": "deep_causal_014",
+                    "source_type": "signor",
+                    "source_id": "SIGNOR-249450",
+                    "title": "SIGNOR 4.0 causal interaction MAPK3 -> STAT3 (PMID:14551213)",
+                    "claim_text": "SIGNOR 4.0 records 36 curated directed edges among the programme genes, for example MAPK3 to STAT3 (up-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.",
+                    "verbatim_quote": "The hematopoietic-specific Galpha16 protein has recently been shown to mediate receptor-induced activation of the signal transducer and activator of transcription 3 (STAT3)",
+                    "source_passage": "SIGNOR 4.0 record SIGNOR-249450 | regulator: MAPK3 | target: STAT3 | mechanism: phosphorylation | effect: up-regulates activity | cell: BTO:0000007 | PMID 14551213 | curated sentence: The hematopoietic-specific Galpha16 protein has recently been shown to mediate receptor-induced activation of the signal transducer and activator of transcription 3 (STAT3). In the present study, we have delineated the mechanism by which Galpha16 stimulates STAT3 in human embryonic kidney 293 cells. A constitutively active Galpha16 mutant, Galpha16QL, stimulated STAT3-dependent luciferase activity as well as the phosphorylation of STAT3 at both Tyr705 and Ser727. Galpha16QL-induced STAT3 activation was enhanced by overexpression of extracellular signal-regulated kinase 1 (ERK1),",
+                    "verified_substring": true,
+                    "circularity_flag": "PRIOR_RECOVERY",
+                    "supports_mechanism": true,
+                    "confidence": 0.3,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "EGFR",
+                      "FN1",
+                      "HGF",
+                      "MAPK1",
+                      "MAPK3",
+                      "MET",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  },
+                  {
+                    "claim_id": "deep_causal_018",
+                    "source_type": "opentargets",
+                    "source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414",
+                    "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates",
+                    "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+                    "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]",
+                    "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). HGF (hepatocyte growth factor, ENSG00000019991): tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]; clinical candidates n=2: FICLATUZUMAB (PHASE_3; in this indication: True), RILOTUMUMAB (PHASE_3; in this indication: True); safety liabilities recorded: 1 CD44 (CD44 molecule (IN blood group), ENSG00000026508): tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Phase 1 Clinical]; clinical candidates n=2: BIVATUZUMAB MERTANSINE (UNKNOWN; in this indication: False), BIVATUZUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 FN1 (fibronectin 1, ENSG00000115414): tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=5: RADRETUMAB (PHASE_2; in this indication: True), L19IL2 (PHASE_3; in this indication: True), AS-1409 (PHASE_1; in this indication: False), OCRIPLASMIN (WITHDRAWAL; in this indication: False), L19TNFA (PHASE_1_2; in this indication: False); safety liabilities recorded: 0 MAPK3 (mitogen-activated protein kinase 3, ENSG00000102882): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=6: ULIXERTINIB (PHASE_2; in this indication: False), MK-8353 (PHASE_1; in this indication: False), KO-947 (PHASE_1; in this indication: False), RAVOXERTINIB (PHASE_1; in this indication: False), ASN007 (PHASE_1; in this indication: True), TEMUTERKIB (PHASE_2; in this indication: True); safety liabilities recorded: 2 NRP1 (neuropilin 1, ENSG00000099250): tractability SM [Structure with Ligand, High-Quality Ligand, Med-Quality Pocket]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: VESENCUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 SDC1 (syndecan 1, ENSG00000115884): tractability SM [Structure with Ligand]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data]; OC [Advanced Clinical]; clinical candidates n=1: INDATUXIMAB RAVTANSINE (PHASE_2; in this indication: False); safety liabilities recorded: 0 SDC2 (syndecan 2, ENSG00000169439): tractability AB [GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 STAT3 (signal transducer and activator of transcription 3, ENSG00000168610): tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1: DANVATIRSEN (PHASE_2; in this indication: True); safety liabilities recorded: 1",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.5,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HGF",
+                      "CD44",
+                      "FN1",
+                      "MAPK3",
+                      "NRP1",
+                      "SDC1",
+                      "SDC2",
+                      "STAT3"
+                    ],
+                    "target_cell_types": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cell_type": "Endothelial",
+        "cell_ontology_id": "CL:0000115",
+        "role_in_mechanism": "Niche Context / Bystander Comparator",
+        "proportion_in_niche": 0.33,
+        "verdict": "REVISE",
+        "verdict_reason": "Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.",
+        "evidence_claims": [
+          {
+            "claim_id": "deep_orth_003",
+            "source_type": "database",
+            "source_id": "HPA:ENSG00000099250",
+            "title": "Human Protein Atlas: NRP1 (neuropilin 1), protein and single cell sections",
+            "claim_text": "Human Protein Atlas places NRP1 protein mainly in capillaries and its RNA enrichment in endothelial cells, with evidence only at transcript level, so as a co-receptor candidate it is not attributable to epithelial or tumour receivers; this weakens the NRP1 member of the programme.",
+            "verbatim_quote": "\"Capillaries\": \"4482766.2\"",
+            "source_passage": "Human Protein Atlas gene record ENSG00000099250 (NRP1), core data retrieved from proteinatlas.org on 2026-12-22. HPA evidence: Evidence at transcript level. RNA single cell type group specificity: Low cell type specificity. RNA tissue cell type enrichment: [\"Adipose subcutaneous - Endothelial cells\", \"Adipose visceral - Endothelial cells\", \"Adrenal gland - Fibroblasts\", \"Breast - Endothelial cells\", \"Prostate - Endothelial cells\", \"Skeletal muscle - Fibroblasts\"]. Protein cell type specificity: Cell type enhanced. Protein cell type specific Intensity: {\"Capillaries\": \"4482766.2\"}. Subcellular main location: [\"Mitochondria\"].",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": false,
+            "confidence": 0.5,
+            "retrieval_depth": "registry_record",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "NRP1"
+            ],
+            "target_cell_types": [
+              "Endothelial",
+              "Tumour"
+            ]
+          }
+        ],
+        "programmes": []
+      }
+    ]
+  },
+  "orthogonal_evaluation": {
+    "programme_name": "HGF_ligand_receptor_GP",
+    "evaluated_genes": [
+      "HGF",
+      "CD44",
+      "EGFR",
+      "FN1",
+      "MAPK1",
+      "MAPK3",
+      "MET",
+      "NRP1",
+      "SDC1",
+      "SDC2",
+      "STAT3"
+    ],
+    "de_novo_genes_evaluated": [],
+    "rummagene_hits": [],
+    "rummageo_hits": [],
+    "l2s2_hits": [],
+    "humanbase_coexpression_score": null,
+    "hpa_protein_corroboration": {},
+    "paxdb_protein_abundance": {},
+    "protein_asymmetric_boost": true,
+    "protein_absence_caveat": "Human Protein Atlas core data (proteinatlas.org, retrieved 2026-12-22; GTEx, TCGA, DepMap, OpenCell and BioPlex subsections not used) give protein or single-cell support for the receiver MET (group-enriched in alveolar epithelium, plasma membrane) and for fibroblast HGF mRNA (113.1 nCPM, not dominant), and cast doubt on NRP1 as a tumour-side co-receptor (endothelial, transcript-level evidence only). CD44, SDC1 and STAT3 have low cell-type specificity and EGFR is keratinocyte-weighted, so protein data cannot discriminate them. HPA normal-tissue data say nothing on tumour tissue. CPTAC/PDC and PaxDb are refused by the network policy: reported as a gap, not a negative result. Asymmetric weighting for a secreted paracrine ligand was applied: the lack of fibroblast-resolved HGF protein staining is not scored against the programme. Atlas recurrence: the two NSCLC single-cell or spatial atlases read in full (Chen 2023, Cords 2024) do not mention HGF or MET in indexed text, so module recurrence in atlases is not demonstrated.",
+    "orthogonal_claims": [
+      {
+        "claim_id": "deep_orth_001",
+        "source_type": "database",
+        "source_id": "HPA:ENSG00000019991",
+        "title": "Human Protein Atlas: HGF (hepatocyte growth factor), single cell type and protein sections",
+        "claim_text": "In the Human Protein Atlas single-cell data HGF mRNA is enhanced in several mesenchymal and stellate groups, with fibroblasts among them (113.1 nCPM), and HGF is annotated as a secreted growth factor, so fibroblast-derived HGF is plausible; the atlas does not make fibroblasts the dominant source (stellate cells, basophils and mural cells are higher), and its tissue protein staining peaks in smooth muscle cells, not fibroblasts. For a secreted ligand, lack of fibroblast-resolved IHC is not a veto.",
+        "verbatim_quote": "\"Fibroblasts\": \"113.1\"",
+        "source_passage": "Human Protein Atlas gene record ENSG00000019991 (HGF), core data retrieved from proteinatlas.org on 2026-12-22. RNA single cell type group specificity: Cell type enhanced. RNA single cell type group specific nCPM: {\"Basophils\": \"152.0\", \"Fibroblasts\": \"113.1\", \"Mononuclear phagocytes\": \"125.6\", \"Mural cells\": \"149.8\", \"Stellate cells\": \"299.2\"}. Protein cell type specificity: Cell type enriched. Protein cell type specific Intensity: {\"Smooth muscle cells\": \"15307.0\"}. Secretome location: Secreted to blood.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.55,
+        "retrieval_depth": "registry_record",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HGF"
+        ],
+        "target_cell_types": [
+          "Fibroblast"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_002",
+        "source_type": "database",
+        "source_id": "HPA:ENSG00000105976",
+        "title": "Human Protein Atlas: MET (MET proto-oncogene, receptor tyrosine kinase), protein and single cell sections",
+        "claim_text": "Human Protein Atlas MET protein is group-enriched in alveolar cell types with plasma-membrane localisation, and lung MET RNA is enriched in type 2 alveolar cells, so the receptor sits on lung epithelial cells (the normal counterpart of the tumour receiver) and not on fibroblasts. The data are from normal tissue, so they do not show tumour-cell MET abundance.",
+        "verbatim_quote": "\"Alveolar cell types\": \"1794640.6\"",
+        "source_passage": "Human Protein Atlas gene record ENSG00000105976 (MET), core data retrieved from proteinatlas.org on 2026-12-22. RNA single cell type group specificity: Cell type enhanced. RNA single cell type group specific nCPM: {\"Glandular cells\": \"1048.6\"}. RNA tissue cell type enrichment: [\"Adipose visceral - Mesothelial cells\", \"Lung - Alveolar cells type 2\", \"Testis - Endothelial cells\"]. Protein cell type specificity: Group enriched. Protein cell type specific Intensity: {\"Alveolar cell types\": \"1794640.6\", \"Pancreas epithelial cells\": \"2481523.2\"}. Subcellular main location: [\"Plasma membrane\"].",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.6,
+        "retrieval_depth": "registry_record",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "MET"
+        ],
+        "target_cell_types": [
+          "Tumour",
+          "Epithelial"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_003",
+        "source_type": "database",
+        "source_id": "HPA:ENSG00000099250",
+        "title": "Human Protein Atlas: NRP1 (neuropilin 1), protein and single cell sections",
+        "claim_text": "Human Protein Atlas places NRP1 protein mainly in capillaries and its RNA enrichment in endothelial cells, with evidence only at transcript level, so as a co-receptor candidate it is not attributable to epithelial or tumour receivers; this weakens the NRP1 member of the programme.",
+        "verbatim_quote": "\"Capillaries\": \"4482766.2\"",
+        "source_passage": "Human Protein Atlas gene record ENSG00000099250 (NRP1), core data retrieved from proteinatlas.org on 2026-12-22. HPA evidence: Evidence at transcript level. RNA single cell type group specificity: Low cell type specificity. RNA tissue cell type enrichment: [\"Adipose subcutaneous - Endothelial cells\", \"Adipose visceral - Endothelial cells\", \"Adrenal gland - Fibroblasts\", \"Breast - Endothelial cells\", \"Prostate - Endothelial cells\", \"Skeletal muscle - Fibroblasts\"]. Protein cell type specificity: Cell type enhanced. Protein cell type specific Intensity: {\"Capillaries\": \"4482766.2\"}. Subcellular main location: [\"Mitochondria\"].",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.5,
+        "retrieval_depth": "registry_record",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "NRP1"
+        ],
+        "target_cell_types": [
+          "Endothelial",
+          "Tumour"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_004",
+        "source_type": "pubmed",
+        "source_id": "PMID:40524253",
+        "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.",
+        "claim_text": "In an scRNA-seq study of ALK-driven lung adenocarcinoma spheroids with CAFs, HGF was the abundant CAF ligand and was predicted to bind MET and SDC1 on tumour cells; the pairing came from a curated ligand-receptor list, so it partly restates the prior, and no atlas or spatial evidence is involved.",
+        "verbatim_quote": "The highly abundant HGF was predicted to bind not only to its cognate receptor MET but also to SDC1 and ST14 (Table 2; Fig. 4A).",
+        "source_passage": ". The results of the top predicted interaction pairs (interaction score > 0.2) across all conditions for both the H2228 and H3122 samples are listed in Table 2. Among the computed interactions, key paracrine ligands derived from CAFs include RTK ligands such as HGF, FGF2 and NRG1 as well as Wnt signaling-associated factors (e.g., WNT5A and SFRP1). The highly abundant HGF was predicted to bind not only to its cognate receptor MET but also to SDC1 and ST14 (Table 2; Fig. 4A). HGF is a widely known CAF-secreted factor, and the HGF/MET-axis has often been found to be associated with cancer progression and the induction of therapy resistance [41, 42]. Secreted WNT5A was suggested to interact with a wide range of tumor cell-expressing receptors, such as LRP5, LRP6, FZD5, and FZD6 (Table 2; Fig. 4A). WNT5A, an activator of",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.6,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HGF",
+          "MET",
+          "SDC1"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Tumour"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_005",
+        "source_type": "pubmed",
+        "source_id": "PMID:34624218",
+        "title": "Three subtypes of lung cancer fibroblasts define distinct therapeutic paradigms.",
+        "claim_text": "A living biobank of patient-derived NSCLC CAFs defines an HGF and FGF7 high, strongly cancer-protective fibroblast subtype, so HGF-high fibroblasts are a defined functional subtype in a patient-derived biobank, one of three; the abstract-level record does not give spatial or tumour-resolved data.",
+        "verbatim_quote": "By functionally interrogating CAF heterogeneity using the same therapeutics received by patients, we identify three functional subtypes: (1) robustly protective of cancers and highly expressing HGF and FGF7; (2) moderately protective of cancers and highly expressing FGF7; and (3) those providing minimal protection.",
+        "source_passage": "ck of a comprehensive understanding of CAFs' functional distinctions, it remains unclear how cancer treatments could be personalized based on CAFs in a patient's tumor. We have established a living biobank of CAFs derived from biopsies of patients' non-small lung cancer (NSCLC) that encompasses a broad molecular spectrum of CAFs in clinical NSCLC. By functionally interrogating CAF heterogeneity using the same therapeutics received by patients, we identify three functional subtypes: (1) robustly protective of cancers and highly expressing HGF and FGF7; (2) moderately protective of cancers and highly expressing FGF7; and (3) those providing minimal protection. These functional differences among CAFs are governed by their intrinsic TGF-β signaling, which suppresses HGF and FGF7 expression. This CAF functional classification correlates with patients' clinical response to targeted therapies and also associates with the tumor immune microenvironment, therefore providing an avenue to guide personalized treat",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.7,
+        "retrieval_depth": "abstract",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HGF",
+          "FGF7"
+        ],
+        "target_cell_types": [
+          "Fibroblast"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_006",
+        "source_type": "pubmed",
+        "source_id": "PMID:41433419",
+        "title": "Cancer-associated fibroblasts confer ALK inhibitor resistance in &lt;i&gt;EML4-ALK&lt;/i&gt;-driven lung cancer by concurrent integrin and MET signaling.",
+        "claim_text": "In EML4-ALK lung cancer cocultures, CAF HGF acts through MET but the fibronectin-integrin beta 1 route contributes equally, which supports FN1 and MET acting together as a module while showing MET blockade alone is insufficient.",
+        "verbatim_quote": "However, cell-selective labeling of the proteome in cocultures also revealed an equally important contribution by the fibronectin-integrin pathway, specifically integrin β 1 , which was confirmed through pharmacological inhibition and cell-specific silencing or knockout.",
+        "source_passage": "ions, we observed substantial CAF-mediated drug resistance to clinically used inhibitors of the tyrosine kinase ALK. Array-based cytokine profiling of CAF-derived conditioned medium indicated that a major contributor to the phenomenon was the secreted growth factor HGF, and blocking its receptor MET overcame paracrine resistance to ALK inhibition. However, cell-selective labeling of the proteome in cocultures also revealed an equally important contribution by the fibronectin-integrin pathway, specifically integrin β 1 , which was confirmed through pharmacological inhibition and cell-specific silencing or knockout. Concurrent targeting of MET and integrin signaling effectively abrogated ALK inhibitor resistance in EML4-ALK + NSCLC cells cocultured with CAFs. Moreover, the combination of the ALK inhibitor alectinib with the MET inhibitor capmatinib and/or the integrin inhibitor cilengitide was more effective than single-agent treatment in suppressing tumor gr",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.6,
+        "retrieval_depth": "abstract",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HGF",
+          "MET",
+          "FN1"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Tumour"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_007",
+        "source_type": "pubmed",
+        "source_id": "PMID:38115703",
+        "title": "Single-cell and spatial transcriptomics reveal POSTN + cancer-associated fibroblasts correlated with immune suppression and tumour progression in non-small cell lung cancer.",
+        "claim_text": "A single-cell and Stereo-seq NSCLC atlas places POSTN-high myofibroblastic CAFs beside SPP1 macrophages; its fibroblast-neighbourhood programme is matrix and macrophage centred, and the indexed full text has no sentence on HGF or MET, so this atlas does not recover the HGF to MET programme.",
+        "verbatim_quote": "Through spatial transcriptomic analysis, we found that expression of POSTN, COL1A1, COL1A2 and SPP1 was high in the ‘Macrophage/Fibroblast’ cluster, indicating close localization of POSTN + CAFs and SPP1 + macrophages.",
+        "source_passage": "Through spatial transcriptomic analysis, we found that expression of POSTN, COL1A1, COL1A2 and SPP1 was high in the ‘Macrophage/Fibroblast’ cluster, indicating close localization of POSTN + CAFs and SPP1 + macrophages. Recent studies have depicted SPP1 as a prominent marker for TAMs with M2‐like immune‐suppressive functions and poor prognosis in various cancers. 26 , 59 The association and interactions of SPP1 + macrophages with CAFs promoted the formation of desmoplastic barrier that hindered immune infiltration and limited the efficacies of ICI immunotherapies",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.6,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "POSTN",
+          "SPP1",
+          "FN1",
+          "HGF",
+          "MET"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_008",
+        "source_type": "pubmed",
+        "source_id": "PMID:38242124",
+        "title": "Cancer-associated fibroblast phenotypes are associated with patient outcome in non-small cell lung cancer.",
+        "claim_text": "An imaging mass cytometry atlas of 1,070 NSCLC patients resolves 11 CAF phenotypes with distinct spatial distributions; the indexed full text mentions neither HGF nor MET (only the abbreviation of metastasis), so this large spatial atlas neither recovers nor tests the programme.",
+        "verbatim_quote": "Further, we discovered that different CAF types varied in their spatial distribution in the TME.",
+        "source_passage": "terize heterogeneous CAF phenotypes and the interactions of these cells with tumor and immune cells in NSCLC.42,43,44 We identified most of our previously annotated CAF types in this dataset, showed that CAF phenotypes were a strong prognostic factor for NSCLC, and identified specific CAF phenotypes associated with good and poor patient prognosis. Further, we discovered that different CAF types varied in their spatial distribution in the TME. Our data lay the foundation for future mechanistic studies to identify CAF phenotypes that causally affect tumor growth or improve immune infiltration.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.55,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HGF",
+          "MET"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Tumour"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_009",
+        "source_type": "pubmed",
+        "source_id": "PMID:15083185",
+        "title": "The tumour-stromal interaction between intratumoral c-Met and stromal hepatocyte growth factor associated with tumour growth and prognosis in non-small-cell lung cancer patients.",
+        "claim_text": "Immunohistochemistry on 88 resected NSCLCs found tumour-cell c-Met in 36, stromal HGF in 14 and no stromal c-Met, with higher Ki-67 in stromal HGF-positive tumours; this is protein-level support for stromal HGF acting on tumour c-Met, but stromal cells were not typed as fibroblasts and intratumoral HGF (22 cases) was more frequent.",
+        "verbatim_quote": "In all, 22 carcinomas (25.0%) were intratumoral HGF-positive, 14 carcinomas (15.9%) were stromal HGF-positive, and 36 carcinomas (40.9%) were intratumoral c-Met-positive.",
+        "source_passage": "Immunohistochemical analyses of the effects of hepatocyte growth factor (HGF) and c-Met expression on tumour growth and angiogenesis were performed on 88 patients with non-small-cell lung cancers (NSCLCs). In all, 22 carcinomas (25.0%) were intratumoral HGF-positive, 14 carcinomas (15.9%) were stromal HGF-positive, and 36 carcinomas (40.9%) were intratumoral c-Met-positive. None of the carcinomas were stromal c-Met-positive. Examination of tumour growth revealed that the frequency of tumours with a high Ki-67 index was significantly greater for stromal HGF-positive tumours than for stromal HGF-negative tumours (P=0.0197). The frequency of tumours with a high Ki-67 index was also significantly greater for intratumoral",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.6,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HGF",
+          "MET"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Tumour"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_010",
+        "source_type": "pubmed",
+        "source_id": "PMID:39751636",
+        "title": "Role of the HGF/c-MET pathway in resistance to immune checkpoint inhibitors in advanced non-small cell lung cancer.",
+        "claim_text": "In NSCLC culture supernatants HGF was produced by tumour cells themselves, and the study also lists neutrophils as an HGF source, so the sender may be tumour-autonomous or myeloid rather than fibroblast.",
+        "verbatim_quote": "ELISA analysis of supernatants collected from cultured NSCLC cells showed that HGF was produced by tumor cells.",
+        "source_passage": "onuclear cells (PBMC) with or without pembrolizumab, with recombinant HGF, or cocultured with NSCLC patients-derived explants. Additionally, c-MET inhibitors were used to evaluate the contribution of MET activation in NSCLC-mediated immunosuppression. High HGF levels were associated with high progression rate with IO (p = 0.0092), but not with CT. ELISA analysis of supernatants collected from cultured NSCLC cells showed that HGF was produced by tumor cells. Furthermore, when activated PBMCs were cultured in the presence of recombinant HGF or on NSCLC monolayer, the proliferation of CD3+CD8+ lymphocytes was inhibited, even in the presence of pembrolizumab. The addition of HGF/MET inhibitors restored lymphocyte activation and induced IFNγ production. In conclusion, inhibiting the HGF/MET signaling path",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.6,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HGF",
+          "MET"
+        ],
+        "target_cell_types": [
+          "Tumour",
+          "Neutrophil"
+        ]
+      }
+    ],
+    "overall_programme_corroborated": true
+  },
+  "adversarial_challenges": [
+    {
+      "challenge_id": "deep_adv_001",
+      "category": "clinical_failure_or_safety",
+      "description": "Phase A treats MET as a clean tractable receiver-side node (Open Targets records, SAFFRON) without registering the hallmark class toxicity of MET inhibition. A 2026 full-text report states that peripheral oedema occurs in 47 to 51 per cent of patients on capmatinib and 63 to 70 per cent on tepotinib, and attributes it to disruption of protective HGF/MET signalling in the vascular endothelium. That mechanism is a direct problem for the programme as written: it places functionally important HGF/MET signalling in endothelium, a cell type the programme does not name, and it makes the ligand-receptor pair homeostatic rather than purely tumour-promoting. Blocking the axis to interrupt a fibroblast-to-tumour edge therefore carries an on-target cost in a third compartment.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43005273",
+      "verbatim_quote": "Peripheral edema is the hallmark class-effect toxicity of MET inhibitors, shown in 47-51% of patients receiving capmatinib and 63-70% of patients receiving tepotinib [5]. The suggested mechanism involves disruption of protective HGF/MET signaling in the vascular endothelium, increasing endothelial permeability and interstitial fluid accumulation",
+      "source_passage": "Peripheral edema is the hallmark class-effect toxicity of MET inhibitors, shown in 47-51% of patients receiving capmatinib and 63-70% of patients receiving tepotinib [5]. The suggested mechanism involves disruption of protective HGF/MET signaling in the vascular endothelium, increasing endothelial permeability and interstitial fluid accumulation [14,15]. The FDA-approved dose modification for tepotinib allows reduction from 450 mg to 225 mg once daily, with permanent discontinuation recommended if the reduced dose",
+      "verified_substring": true,
+      "suggested_revision": "State the endothelial compartment explicitly in the programme and test whether HGF/MET signalling at the stroma border is separable from endothelial HGF/MET: for example, compare phospho-MET in tumour cells versus capillary endothelium in the same CosMx fields, and score any proposed intervention against grade 3 or higher oedema rather than against target tractability alone.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "OpenTargets:ENSG00000105976",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim lists 38 MET clinical candidates and notes only that absence of safety records is not clearance; it omits the documented class-effect peripheral oedema of the two approved MET inhibitors, which runs to 47 to 70 per cent of treated patients."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:42929693",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "SAFFRON is cited as evidence of MET tractability with no account of the toxicity profile of savolitinib-class MET inhibition, and the claim's own tumour-MET selection means the trial cannot speak to safety of interrupting a stromal ligand edge."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_002",
+      "category": "clinical_failure_or_safety",
+      "description": "deep_lit_012 and deep_causal_010 concede that randomised ficlatuzumab plus gefitinib was null overall but keep the rescue that a VeriStrat poor subgroup may benefit. A live ClinicalTrials.gov v2 sweep shows that the trial built to test exactly that rescue, a randomised double-blind phase 2 of ficlatuzumab plus erlotinib restricted to BDX004 (VeriStrat) positive, previously untreated EGFR-mutated NSCLC, was terminated by sponsor decision with an actual enrolment of 10 participants. The biomarker-selected hypothesis was therefore abandoned rather than confirmed, and ligand-side HGF neutralisation has no positive randomised evidence in this indication at any level of selection.",
+      "severity": "MAJOR",
+      "source_id": "NCT02318368",
+      "verbatim_quote": "A Phase 2, Multicenter, Randomized, Double-blind Study of Ficlatuzumab Plus Erlotinib Versus Placebo Plus Erlotinib in Subjects Who Have Previously Untreated Metastatic, EGFR-mutated Non-small Cell Lung Cancer (NSCLC) and BDX004 Positive Label",
+      "source_passage": "ClinicalTrials.gov v2 record NCT02318368, retrieved live on 2026-12-22. Official title: A Phase 2, Multicenter, Randomized, Double-blind Study of Ficlatuzumab Plus Erlotinib Versus Placebo Plus Erlotinib in Subjects Who Have Previously Untreated Metastatic, EGFR-mutated Non-small Cell Lung Cancer (NSCLC) and BDX004 Positive Label. Overall status: TERMINATED. Why stopped: Sponsor's decision. Enrolment: 10 (ACTUAL). Brief summary: Phase 2 multicenter, controlled, randomized, double-blind study to evaluate the efficacy and safety of ficlatuzumab versus placebo when administered with erlotinib in subjects with previously untreated metastatic EGFR-mutated NSCLC and BDX004 Positive Label.",
+      "verified_substring": true,
+      "suggested_revision": "Drop the VeriStrat rescue from the causal narrative, or replace it with a prospective biomarker that is measured on the sender: stratify by fibroblast HGF protein at the stroma border rather than by a serum proteomic classifier, and state plainly that no randomised trial of HGF neutralisation in NSCLC has reached a positive primary endpoint.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "PMID:27448761",
+          "weakness_type": "unsupported_subgroup_rescue",
+          "critique_summary": "The claim softens a null randomised result with a retrospective VeriStrat poor subgroup; the confirmatory biomarker-selected trial NCT02318368 was terminated after enrolling 10 patients, so the subgroup was never tested."
+        },
+        {
+          "target_claim_id": "deep_lit_012",
+          "target_source_id": "PMID:27448761",
+          "weakness_type": "unsupported_subgroup_rescue",
+          "critique_summary": "Same source cited twice across files; neither entry records that the follow-up trial of the proposed responsive subgroup was abandoned by the sponsor."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_003",
+      "category": "clinical_failure_or_safety",
+      "description": "The clinical record for interrupting this axis in NSCLC is worse than Phase A represents. Beyond onartuzumab (METLung) and ficlatuzumab, a live sweep returns a phase 3, randomised, double-blind, placebo-controlled trial of the MET inhibitor tivantinib plus erlotinib in previously treated non-squamous NSCLC that was terminated when the protocol-defined futility boundary was met on interim overall survival. Three randomised programmes across both the ligand side and the receptor side have now failed in unselected or MET-protein-selected NSCLC, which means the programme's clinical corroboration rests entirely on the narrow MET exon 14 and MET-amplified populations, where MET activation is tumour-intrinsic and ligand-independent rather than fibroblast-driven.",
+      "severity": "MAJOR",
+      "source_id": "NCT01244191",
+      "verbatim_quote": "Sponsor decision due to the protocol-defined stopping boundary for futility was met based on the interim OS data.",
+      "source_passage": "ClinicalTrials.gov v2 record NCT01244191, retrieved live on 2026-12-22. Official title: A Phase 3, Randomized, Double-Blind, Placebo-Controlled Study of ARQ197 Plus Erlotinib Versus Placebo Plus Erlotinib in Previously Treated Subjects With Locally Advanced or Metastatic, Non-Squamous, Non-Small-Cell Lung Cancer (NSCLC). Overall status: TERMINATED. Why stopped: Sponsor decision due to the protocol-defined stopping boundary for futility was met based on the interim OS data. Brief summary: This study is to determine if the combination regimen of tivantinib with erlotinib will improve overall survival relative to erlotinib alone in subjects with locally advanced or metastatic non-squamous, non-small cell lung cancer who have received 1 or 2 prior systemic anti-cancer therapies.",
+      "verified_substring": true,
+      "suggested_revision": "Restrict any clinical framing of this programme to MET exon 14 or MET-amplified disease and say explicitly that the paracrine fibroblast HGF hypothesis predicts benefit in a population (HGF-high stroma, MET wild type) in which three randomised trials have failed. A fibroblast HGF-stratified trial, not a tumour MET-stratified one, is the test the hypothesis actually implies.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:42929693",
+          "weakness_type": "population_mismatch",
+          "critique_summary": "SAFFRON is used as the positive clinical anchor, but its MET overexpression or amplification selection identifies tumour-intrinsic, ligand-independent MET; the trials that tested the ligand-dependent setting this programme describes were stopped for futility."
+        },
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "OpenTargets:ENSG00000105976",
+          "weakness_type": "registry_count_without_outcome",
+          "critique_summary": "Counting 38 MET clinical candidates in this indication conveys tractability while leaving the phase 3 futility terminations of that candidate list unrepresented."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_004",
+      "category": "competing_ligands",
+      "description": "The programme names HGF as the single mediating ligand, and deep_orth_006 is recorded as support, yet that source's own abstract states that the fibronectin-integrin beta 1 route contributes equally to CAF-mediated resistance and that concurrent targeting of MET and integrin signalling was needed to abrogate it. Taken with deep_causal_002 (NRG1 gave a concentration-dependent rescue where HGF did not) and deep_causal_004 (only one of three patient-derived CAF subtypes is HGF and FGF7 high), the fibroblast sender is multi-ligand and HGF is not shown to be the dominant arm. A programme that scores HGF alone as the mediator is overfitted to one cytokine array hit, and the collinearity between HGF output and the other CAF-secreted factors is uncontrolled in every supporting claim.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41433419",
+      "verbatim_quote": "However, cell-selective labeling of the proteome in cocultures also revealed an equally important contribution by the fibronectin-integrin pathway, specifically integrin β 1 , which was confirmed through pharmacological inhibition and cell-specific silencing or knockout. Concurrent targeting of MET and integrin signaling effectively abrogated ALK inhibitor resistance",
+      "source_passage": "ions, we observed substantial CAF-mediated drug resistance to clinically used inhibitors of the tyrosine kinase ALK. Array-based cytokine profiling of CAF-derived conditioned medium indicated that a major contributor to the phenomenon was the secreted growth factor HGF, and blocking its receptor MET overcame paracrine resistance to ALK inhibition. However, cell-selective labeling of the proteome in cocultures also revealed an equally important contribution by the fibronectin-integrin pathway, specifically integrin β 1 , which was confirmed through pharmacological inhibition and cell-specific silencing or knockout. Concurrent targeting of MET and integrin signaling effectively abrogated ALK inhibitor resistance in EML4-ALK + NSCLC cells cocultured with CAFs. Moreover, the combination of the ALK inhibitor alectinib with the MET inhibitor capmatinib and/or the integrin inhibitor cilengitide was more effective than single-agent treatment in suppressing tumor gr",
+      "verified_substring": true,
+      "suggested_revision": "Reformulate the programme as a multi-ligand fibroblast module (HGF with NRG1, FGF7 and fibronectin-integrin beta 1) and require, for HGF primacy, a co-culture or spatial experiment in which HGF or MET is blocked while fibronectin-integrin signalling is held constant, and the converse. Until that is done, mark deep_orth_006 as not supporting an HGF-only mediator.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_006",
+          "target_source_id": "PMID:41433419",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "The claim is recorded as support for an HGF-to-MET module although its quoted passage reports an equally important fibronectin-integrin beta 1 arm and shows MET blockade alone to be insufficient."
+        },
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:40524253",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Fibroblast conditioned medium carries HGF and NRG1 together and the same paper's dose-response favours NRG1; attributing the protective effect to HGF leaves the co-secreted ligands uncontrolled."
+        },
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "PMID:34624218",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The HGF-high protective subtype is also FGF7-high and both are co-regulated by intrinsic TGF-beta signalling, so HGF cannot be separated from FGF7 in this biobank."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_005",
+      "category": "cellular_attribution",
+      "description": "deep_orth_001 is recorded as support for a fibroblast sender, but its own Human Protein Atlas record puts fibroblasts fourth of five enhanced single-cell groups: stellate cells 299.2, basophils 152.0, mural cells 149.8 and mononuclear phagocytes 125.6 all exceed fibroblasts at 113.1 nCPM, and the only cell type with enriched HGF protein intensity is smooth muscle cells. The orthogonal protein layer therefore favours a perivascular, mural or stellate mesenchymal source over fibroblasts, and the programme's assignment of HGF to the Fibroblast sender is not recoverable from the atlas. The asymmetric-weighting argument for secreted ligands excuses absent fibroblast staining, but it cannot convert a record in which other cell types rank higher into positive evidence for fibroblasts.",
+      "severity": "MAJOR",
+      "source_id": "HPA:ENSG00000019991",
+      "verbatim_quote": "RNA single cell type group specific nCPM: {\"Basophils\": \"152.0\", \"Fibroblasts\": \"113.1\", \"Mononuclear phagocytes\": \"125.6\", \"Mural cells\": \"149.8\", \"Stellate cells\": \"299.2\"}. Protein cell type specificity: Cell type enriched. Protein cell type specific Intensity: {\"Smooth muscle cells\": \"15307.0\"}",
+      "source_passage": "Human Protein Atlas gene record ENSG00000019991 (HGF), core data retrieved from proteinatlas.org on 2026-12-22. RNA single cell type group specificity: Cell type enhanced. RNA single cell type group specific nCPM: {\"Basophils\": \"152.0\", \"Fibroblasts\": \"113.1\", \"Mononuclear phagocytes\": \"125.6\", \"Mural cells\": \"149.8\", \"Stellate cells\": \"299.2\"}. Protein cell type specificity: Cell type enriched. Protein cell type specific Intensity: {\"Smooth muscle cells\": \"15307.0\"}. Secretome location: Secreted to blood.",
+      "verified_substring": true,
+      "suggested_revision": "Segment the CosMx fields for mural, smooth muscle and myeloid cells as well as fibroblasts and show that HGF transcript density at the stroma border is higher in fibroblasts than in those neighbours before the sender is fixed as Fibroblast; otherwise relabel the sender as stromal mesenchymal.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "HPA:ENSG00000019991",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The claim is marked as supporting a fibroblast sender while its own record ranks stellate, basophil, mural and mononuclear phagocyte groups above fibroblasts and localises HGF protein to smooth muscle cells."
+        },
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:28619066",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The fibroblast-versus-tumour comparison is a two-cell culture experiment; it cannot exclude the mural, stellate and myeloid sources that the atlas and the macrophage and neutrophil literature put ahead of or alongside fibroblasts in tissue."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_006",
+      "category": "spatial_or_functional_contradiction",
+      "description": "deep_lit_006 and deep_causal_003 carry the fibroblast HGF to tumour MET path on PMID:28968967, but that paper's own supplementary result states that HGF, fibroblasts or SRI31215 alone did not alter the expression or the activity of MET, EGFR, Gab1 or AKT. Fibroblast HGF restored phosphorylation only in cells whose MET was pharmacologically inhibited. The programme posits a constitutive paracrine edge operating in untreated tumour tissue at a stroma border, which is a different claim from drug-induced rescue, and the only full-text mechanistic source for downstream EGFR, MAPK1 and MAPK3 activation in fact reports no effect in the untreated condition. The plasma and tissue data point the same way: in a 2025 ICI cohort there was no correlation between tumour phospho-MET and circulating HGF.",
+      "severity": "MAJOR",
+      "source_id": "PMID:28968967",
+      "verbatim_quote": "Treatment of cells with HGF, fibroblasts or SRI31215 alone did not alter the expression or the activity of MET, EGFR, Gab1 or AKT (Supplementary Figure 3B).",
+      "source_passage": "hibition by JNJ38877605. Importantly, SRI31215 blocked fibroblast-induced MET and EGFR signaling and AKT and ERK activation in MET-inhibited cells (Figure 3C), consistent with its ability to sensitize EBC-1 and H1993 cells to JNJ38877605 (Figure 3A and 3B). The levels of total MET, EGFR, Gab1 and AKT were not altered by the treatments (Figure 3C). Treatment of cells with HGF, fibroblasts or SRI31215 alone did not alter the expression or the activity of MET, EGFR, Gab1 or AKT (Supplementary Figure 3B).",
+      "verified_substring": true,
+      "suggested_revision": "Qualify the programme as a drug-pressure-conditional paracrine edge rather than a constitutive one, and test the constitutive form directly: measure phospho-MET, phospho-ERK and Gab1 in tumour cells adjacent to HGF-high fibroblasts in treatment-naive CosMx sections, with distance to the nearest HGF-positive fibroblast as the predictor.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:28968967",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "The claim's own text concedes that HGF adds no MET signalling without a MET inhibitor, yet it is recorded as support for a constitutive fibroblast-to-tumour MET, EGFR and ERK axis."
+        },
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "PMID:28968967",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "A rescue-from-inhibitor effect in two MET-amplified cell lines is carried to a druggable step in tissue; no in vivo or patient-tissue confirmation of the pro-HGF activation step is offered."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:38756586",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Recombinant HGF stimulation of cell lines plus a bulk expression correlation is used for a paracrine tissue claim, and the claim itself concedes that the cellular source of HGF is unresolved."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_007",
+      "category": "spatial_or_functional_contradiction",
+      "description": "The programme is a spatial hypothesis about a tumour-stroma border in CosMx data, yet the largest spatially resolved CAF study in NSCLC, imaging mass cytometry of 1,070 patients, resolves 11 CAF phenotypes with distinct spatial distributions and prognostic weight along tumour-like, inflammatory, interferon-response and matrix axes. None of those axes is an HGF axis, and the indexed full text mentions neither HGF nor MET. deep_orth_008 records this and is correctly marked as not supporting, but deep_orth_004, the only claim that pairs HGF with receptors on tumour cells, rests on a curated ligand-receptor prediction from a spheroid co-culture and is flagged PRIOR_RECOVERY while still counting as support. There is therefore no independent spatial observation in this programme that an HGF-high fibroblast sits beside a MET-high tumour cell.",
+      "severity": "MAJOR",
+      "source_id": "PMID:38242124",
+      "verbatim_quote": "We identify four prognostic patient groups based on 11 CAF phenotypes with distinct spatial distributions and show that CAFs are independent prognostic factors for patient survival.",
+      "source_passage": "low. A better understanding of the cellular heterogeneity and interplay of cancer-associated fibroblasts (CAFs) within the tumor microenvironment will support the development of personalized therapies. We report a spatially resolved single-cell imaging mass cytometry (IMC) analysis of CAFs in a non-small cell lung cancer cohort of 1,070 patients. We identify four prognostic patient groups based on 11 CAF phenotypes with distinct spatial distributions and show that CAFs are independent prognostic factors for patient survival. The presence of tumor-like CAFs is strongly correlated with poor prog",
+      "verified_substring": true,
+      "suggested_revision": "Require one independent spatial observation before promotion: in the CosMx fields themselves, test whether tumour cells within a fixed radius of HGF-positive fibroblasts carry higher MET and MET-pathway transcript scores than matched tumour cells far from them, and report the null as readily as the positive.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:40524253",
+          "weakness_type": "prior_recovery_as_spatial_support",
+          "critique_summary": "The HGF to MET and SDC1 pairing is a prediction from a curated ligand-receptor list applied to spheroid scRNA-seq, not a spatial measurement, so it cannot stand in for atlas-level spatial recovery of the programme."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_008",
+      "category": "spatial_or_functional_contradiction",
+      "description": "PMID:15083185 is the programme's only patient-tissue protein evidence and is used three times as support (deep_lit_008, deep_causal_006, deep_orth_009). The same full text reports that there was no significant difference in survival in relation to intratumoral HGF status and, in addition, no significant difference with relation to stromal HGF status. The claims carry forward the Ki-67 association while leaving the survival null unstated; they also do not record that no carcinoma was stromal c-Met-positive and that intratumoral HGF (25.0 per cent) was commoner than stromal HGF (15.9 per cent). Read whole, this 2004 series supports neither a prognostic effect of stromal HGF nor fibroblast dominance of the sender.",
+      "severity": "MAJOR",
+      "source_id": "PMID:15083185",
+      "verbatim_quote": "There was no significant difference in survival among the patients in relation to intratumoral HGF status. In addition, there was also no significant difference with relation to stromal HGF status.",
+      "source_passage": "3.361.10.440641.775.50.1184 Poorly66.733.80.461057.131.60.331612.549.40.0599 Histology Adenocarcinoma54.149.70.493675.049.60.509733.965.90.0399 Squamous cell carcinoma75.055.80.36090.067.20.157341.371.80.1464 Large-cell carcinoma100.033.30.384660.025.00.25680.045.50.0610 Total60.348.60.173550.752.20.840933.863.20.0095HGF=hepatocyte growth factor.. There was no significant difference in survival among the patients in relation to intratumoral HGF status. In addition, there was also no significant difference with relation to stromal HGF status.",
+      "verified_substring": true,
+      "suggested_revision": "Rewrite the three claims built on this series to state the survival null for both stromal and intratumoral HGF, and down-weight the source to a proliferation-index association in 88 patients with untyped stromal cells. Replace it as the tissue anchor with a modern cohort in which the HGF-positive stromal cell is typed as a fibroblast and outcome is a prespecified endpoint.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_008",
+          "target_source_id": "PMID:15083185",
+          "weakness_type": "selective_reporting_of_source",
+          "critique_summary": "The claim reports worse prognosis from stromal HGF with tumour c-Met, but the paper states no significant survival difference by stromal HGF status taken alone."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:15083185",
+          "weakness_type": "selective_reporting_of_source",
+          "critique_summary": "The same prognostic framing is repeated in the causal file; an observational association with Ki-67 in 88 resections cannot establish a directed sender-to-receiver path."
+        },
+        {
+          "target_claim_id": "deep_orth_009",
+          "target_source_id": "PMID:15083185",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "Marked as support although its own passage shows intratumoral HGF to be commoner than stromal HGF and the stromal cells were never typed as fibroblasts."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ctgov_v2_001",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 WITHDRAWN trial NCT05045404: Poziotinib and Ramucirumab for the Treatment of EGFR Exon 20 Mutant Stage IV Non-small Cell Lung Cancer",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT05045404",
+      "verbatim_quote": "overallStatus=WITHDRAWN. whyStopped: Study closed due to funding, 0 patient accrual.",
+      "source_passage": "ClinicalTrials.gov registry record NCT05045404 (Poziotinib and Ramucirumab for the Treatment of EGFR Exon 20 Mutant Stage IV Non-small Cell Lung Cancer): overallStatus=WITHDRAWN. whyStopped: Study closed due to funding, 0 patient accrual.",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT05045404 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    },
+    {
+      "challenge_id": "ctgov_v2_002",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 TERMINATED trial NCT02775006: Docetaxel Versus Intercalated Erlotinib-docetaxel in Patients With Relapsed EGFR Wild Type, ALK Negative Non Squamous Cell Carcinoma",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT02775006",
+      "verbatim_quote": "overallStatus=TERMINATED. whyStopped: accrual to slow, target not achievable",
+      "source_passage": "ClinicalTrials.gov registry record NCT02775006 (Docetaxel Versus Intercalated Erlotinib-docetaxel in Patients With Relapsed EGFR Wild Type, ALK Negative Non Squamous Cell Carcinoma): overallStatus=TERMINATED. whyStopped: accrual to slow, target not achievable",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT02775006 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    },
+    {
+      "challenge_id": "ctgov_v2_003",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 TERMINATED trial NCT02342353: Pacritinib in Patients With Endothelial Growth Factor (EGFR) Mutant Non-small Cell Lung Cancer (NSCLC) After EGFR Tyrosine Kinase Inhibitor (TKI)",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT02342353",
+      "verbatim_quote": "overallStatus=TERMINATED. whyStopped: Drug shortage",
+      "source_passage": "ClinicalTrials.gov registry record NCT02342353 (Pacritinib in Patients With Endothelial Growth Factor (EGFR) Mutant Non-small Cell Lung Cancer (NSCLC) After EGFR Tyrosine Kinase Inhibitor (TKI)): overallStatus=TERMINATED. whyStopped: Drug shortage",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT02342353 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    },
+    {
+      "challenge_id": "ctgov_v2_004",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 TERMINATED trial NCT00694603: Cetuximab as Therapy for Recurrent Non-Small Cell Lung Cancer Patients Who Have Received Prior Therapy",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT00694603",
+      "verbatim_quote": "overallStatus=TERMINATED. whyStopped: Slow accrual",
+      "source_passage": "ClinicalTrials.gov registry record NCT00694603 (Cetuximab as Therapy for Recurrent Non-Small Cell Lung Cancer Patients Who Have Received Prior Therapy): overallStatus=TERMINATED. whyStopped: Slow accrual",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT00694603 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    }
+  ],
+  "compliance_audit": {
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "omnipath_licence_enforced": "commercial",
+    "blocked_sources_used": [],
+    "unverified_quotes_rejected": 0,
+    "prior_recovery_claims_flagged": 2,
+    "depth_audit": {
+      "tier2_depth_floors_enforced": true,
+      "unique_primary_sources": 7,
+      "de_novo_gene_coverage_ratio": null,
+      "adversarial_challenges_audited": 12,
+      "full_text_xml_sources": 5,
+      "depth_deficits": []
+    }
+  }
+}

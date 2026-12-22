@@ -1,0 +1,246 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The programme nominates eleven receptors, ten of which are integrin subunits, and Phase A treats the NSCLC integrin trials as neutral clinical precedence. A live ClinicalTrials.gov v2 sweep shows the alpha5beta1 (ITGA5/ITGB1) antibody volociximab was terminated in phase 2 for lack of efficacy in ovarian cancer (NCT00516841, n=16) and for insufficient clinical activity in melanoma (NCT00369395, n=19); in NSCLC it never advanced beyond phase 1b safety cohorts (NCT00666692 closed at an actual enrolment of 7) and the phase 2 NSCLC combination with erlotinib (NCT00278187) sits at UNKNOWN status with no results. The alphavbeta3/alphavbeta5 agent cilengitide was stopped for 'Discontinuation of development program' (NCT01558687) and the pan-alphav antibody abituzumab was terminated in a lung-fibrosis indication (NCT02745145, SSc-ILD, n=24). Open Targets itself records VOLOCIXIMAB and ABITUZUMAB as ITGB1 candidates flagged in this indication, so the integrin receptor arm has been tested in NSCLC and in lung fibrosis and has repeatedly failed on efficacy, not merely on safety.",
+      "severity": "MAJOR",
+      "source_id": "NCT00516841",
+      "verbatim_quote": "Decision to terminate recruitment based on lack of efficacy",
+      "source_passage": "A Phase 2, Single-Arm Study of Volociximab Monotherapy in Subjects With Platinum-Resistant Advanced Epithelial Ovarian Cancer or Primary Peritoneal Cancer (ClinicalTrials.gov NCT00516841, interventions: Volociximab, phase PHASE2, actual enrolment 16). Overall status: TERMINATED. Why stopped: Decision to terminate recruitment based on lack of efficacy",
+      "suggested_revision": "Drop the integrin subunits from the mediating-receptor set unless a fibroblast-specific integrin perturbation in NSCLC tissue is supplied, and restate the clinical-precedence claims as negative efficacy precedence rather than as neutral tractability.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:22904239",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The volociximab phase Ib record is cited for safety precedence without noting that the same programme was terminated in two phase 2 cancer trials for lack of efficacy and never ran a reported phase 2 in NSCLC."
+        },
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "PMID:25939894",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "CERTO is cited as safety precedence for alphavbeta3/alphavbeta5 blockade, but the registry shows the cilengitide development programme was discontinued outright, so this is failed precedence, not available precedence."
+        },
+        {
+          "target_claim_id": "deep_lit_014",
+          "target_source_id": "PMID:25939894",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "A PFS trend in a phase II combination trial is treated as 'potential clinical activity' when the programme it belonged to was subsequently abandoned."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "CD44 is the only receptor in the programme with positive functional support, so the clinical record for CD44 blockade carries the whole translational case. The first-in-human anti-CD44 antibody RG7356 was terminated early because no clinical or pharmacodynamic dose-response relationship could be shown, and the optimal biological dose was therefore never reached; the earlier CD44v6 conjugate bivatuzumab mertansine was abandoned after severe skin toxicity, and the registry sweep confirms its dose-escalation studies in breast (NCT02254031) and squamous cell carcinoma (NCT02254044) are both TERMINATED. Phase A quotes only the 'acceptable safety profile' sentence and relegates the early termination to its own commentary, so the claim as written reads as supportive precedence when the record is a pharmacodynamic failure. No CD44-directed agent has ever been tested in NSCLC.",
+      "severity": "MAJOR",
+      "source_id": "PMID:27507056",
+      "verbatim_quote": "The study was terminated early due to no evidence of a clinical and/or pharmacodynamic (PD) dose-response relationship with RG7356, but not due to safety concerns.",
+      "source_passage": "This first-in-human phase I clinical trial with RG7356, a mAb targeted to the constant region of CD44, showed an acceptable safety profile in patients with advanced, CD44-expressing solid tumors. The study was terminated early due to no evidence of a clinical and/or pharmacodynamic (PD) dose-response relationship with RG7356, but not due to safety concerns. Consequently, the optimal biological dose schedule was not achieved. Headache and pyrexia were the most common AEs, the majority of which was related to IRRs most frequently occurring d",
+      "suggested_revision": "Reframe the CD44 precedence as a failed pharmacodynamic programme and require, as the next step, a demonstration that CD44 engagement in NSCLC stroma produces a measurable fibroblast pharmacodynamic readout before any therapeutic framing of this axis.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "PMID:27507056",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The chosen quote reports an acceptable safety profile while the adjacent sentence records early termination for absent dose-response and a never-reached biological dose; the claim is left as support."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "The macrophage-to-stroma matrix phenotype that this programme attributes to SPP1 is produced in NSCLC by at least one other myeloid ligand with a different receptor. In lung adenocarcinoma, SPON1 from inflammatory tumour-infiltrating monocytes signals through LRP8 to activate TGF-beta1 and drive fibrillar collagen production, and the authors report that LRP8 levels on CAFs were comparable with those on cancer cells and that CAFs responded to SPON1 comparably. LRP8 is not in the programme's receptor set and SPON1 is not in its ligand set, so a myeloid ligand that reproduces the same collagen output on the same receiver is unmodelled. Taken with macrophage WNT5A-YAP/INHBA signalling to MMP11+ myCAFs in LUAD, the inferred SPP1 edges in the spatial papers are not identified against competing myeloid ligands: no Phase A claim shows that removing SPP1 abolishes the fibroblast matrix programme while competing myeloid ligands remain intact.",
+      "severity": "MAJOR",
+      "source_id": "PMID:38716730",
+      "verbatim_quote": "Interestingly, we also found that levels of LRP8 expression on CAFs were comparable with those of our cancer cell lines, and their ability to respond to SPON1 to produce collagens was also comparable.",
+      "source_passage": "s (85, 86). The proteomic analysis also revealed upregulation of several types of collagens in both tumor cells and stromal cells (86). Building upon these previous findings, we identified a mechanistic link by which SPON1+ TIMs signal through LRP8+ cancer cells to activate TGF-β1, resulting in robust cancer cell production of fibrillar collagens. Interestingly, we also found that levels of LRP8 expression on CAFs were comparable with those of our cancer cell lines, and their ability to respond to SPON1 to produce collagens was also comparable. These intriguing findings suggest that cancer cells may model “CAF-mimicry,” such as when establishing and promoting a micrometastatic niche. Thus, while CAFs’ roles in collagen production are well established (87), this work reveals a previously unappreciated role of how SPON1+ TIMs can induce collagen deposition within the ECM via tumor cells.",
+      "suggested_revision": "Require a competing-ligand control: ligand-receptor inference restricted to SPP1 should be re-run with SPON1-LRP8, WNT5A and TGFB1 in the candidate set, and the conditioned-medium experiments should be repeated with SPON1 and WNT5A neutralisation alongside SPP1 neutralisation.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:40799444",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "A CellChat 'strongest interaction' between FAP+ fibroblasts and SPP1+ macrophages is reported without any competing-ligand control; SPP1+ macrophages co-express several ligands that act on the same fibroblast output."
+        },
+        {
+          "target_claim_id": "deep_lit_004",
+          "target_source_id": "PMID:38115703",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Stereo-seq co-localisation of POSTN+ CAFs with SPP1+ macrophages is used to support SPP1-integrin edges that were computational only; proximity cannot discriminate SPP1 from SPON1, WNT5A or TGFB1 carried by the same cells."
+        },
+        {
+          "target_claim_id": "deep_lit_009",
+          "target_source_id": "PMID:41132964",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The SPP1-ITGA4/ITGB1 fibroblast arm is purely inferred while the functional work in the same paper addresses T cells, so the fibroblast edge is an uncontrolled inference."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "The study that established the SPP1+ macrophage to FAP+ fibroblast axis as a pan-cancer concept does not assign the fibroblast extracellular matrix programme to SPP1 at all: it attributes it to IL1A, IL1B or TGFB1 secreted by the same SPP1+ macrophages. SPP1 in that framework is a marker of the macrophage state, not the mediating ligand to the fibroblast. This is a direct sign and mediator problem for the present programme, which places SPP1 itself as the mediating ligand onto fibroblast CD44 and integrins. Phase A notes the finding but files it as 'computational and from another tissue', which understates it: it is the source of the niche concept the programme rests on, and the NSCLC papers that report the same cell pair re-use the same inference machinery without testing SPP1 against these cytokines.",
+      "severity": "MAJOR",
+      "source_id": "PMID:35365629",
+      "verbatim_quote": "SPP1+ macrophages promote the expression of ECM-related genes in FAP+ fibroblasts by secreting cytokines encoded by IL1A, IL1B, or TGFB1",
+      "source_passage": "ons between FAP+ fibroblasts and SPP1+ macrophages from multiple aspects, including single-cell and spatial transcriptomics, immunofluorescent labeling, and imputation analysis of other datasets. We predicted that FAP+ fibroblasts might promote the differentiation of THBS1+ macrophages into SPP1+ macrophages through the RARRES2/CMKLR1 interaction. ECM remodeling is necessary for generating desmoplastic regions, and SPP1+ macrophages promote the expression of ECM-related genes in FAP+ fibroblasts by secreting cytokines encoded by IL1A, IL1B, or TGFB1, suggesting the desmoplastic microenvironment is controlled by SPP1+ macrophages and FAP+ fibroblast interactions. Desmoplastic TME promotes tumor growth, and invasion through ECM remodeling, in which stromal cells play a key role84,85. Interestingly, we found that although tumor tissues with high infiltration of both FAP+ fibroblasts and SPP1+ macrophages showed high neoantigen features, they were characterized by non-silent richness and SNV neoantigens. The",
+      "suggested_revision": "Re-specify the programme with SPP1 as a macrophage state marker and test the mediating ligand explicitly: block IL1A, IL1B and TGFB1 in macrophage-fibroblast co-culture from NSCLC tissue and show that SPP1 neutralisation still removes the matrix programme.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:40799444",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Increased SPP1+ macrophage to FAP+ fibroblast contacts in tumour tissue are offered as module recurrence, but the concept's founding study assigns the fibroblast matrix output to IL1A/IL1B/TGFB1 from those same macrophages."
+        },
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/SPP1",
+          "weakness_type": "prior_recovery_circularity",
+          "critique_summary": "Nineteen OmniPath SPP1-receptor edges restate the NicheNet prior mask with no cell-type resolution and cannot adjudicate between SPP1 and the cytokines actually nominated as mediators."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The sender attribution to macrophages is the weakest link in the chain. The one study that tested the SPP1-CD44-fibroblast edge with receptor blockade in lung adenocarcinoma used extracellular-vesicle SPP1 from A549 tumour cells, not macrophages, and reproduced the entire MMP11+ CAF programme from that tumour-cell source. In lung tissue SPP1 is additionally produced by the fibroblasts themselves, where knockdown blocks TGF-beta1-driven myofibroblast differentiation, so an autocrine fibroblast loop can generate the same readout with no macrophage involved. The macrophage-sender evidence in Phase A is conditioned medium from THP-1 cells and lentiviral SPP1 overexpression in macrophage lines: no claim in the programme reports a macrophage-specific Spp1 deletion with a fibroblast activation readout. The one in vivo Lyz2-Cre Spp1 knockout cited measured tumour size and T-cell infiltration, not fibroblast or matrix endpoints.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43127590",
+      "verbatim_quote": "Mechanistically, EV-associated SPP1 mainly interacted with CD44 on fibroblasts to activate PI3K–AKT signaling, leading to sustained differentiation into the MMP11⁺ CAF phenotype.",
+      "source_passage": "une exclusion, and was correlated with poor clinical outcomes. Tumor cells had varying abilities to trigger this CAF program, which was primarily mediated by tumor-derived EVs rather than soluble factors. Comparative EV proteomics identified secreted phosphoprotein 1 (SPP1) as a selectively enriched cargo in EVs with high CAF-programming activity. Mechanistically, EV-associated SPP1 mainly interacted with CD44 on fibroblasts to activate PI3K–AKT signaling, leading to sustained differentiation into the MMP11⁺ CAF phenotype. Clinically, the presence of MMP11⁺ CAFs was associated with dense matrix buildup, immune exclusion, reduced intratumoral T-cell infiltration, and poor responses to chemo-immunotherapy. Disrupting the EV–SPP1 pathway reduced MMP11⁺ CAF development, attenuated stromal structure, revived anti-tumor T-cell immunity, and increased tumor sensitivity to",
+      "suggested_revision": "The decisive experiment is a macrophage-specific Spp1 deletion, or macrophage-restricted SPP1 rescue, in an orthotopic NSCLC model with fibroblast activation and collagen deposition as the primary readout, run alongside tumour-cell Spp1 deletion so the two senders are separated.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:38074471",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "SPP1 overexpression in THP-1 cells raising fibroblast FN1/FAP/ACTA2 shows sufficiency of supraphysiological ligand, not that macrophages are the operative source in NSCLC tissue."
+        },
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "PMID:38074471",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "An overexpression co-culture in cell lines is carried to a directed macrophage-to-fibroblast causal claim with no receptor perturbation and no tissue validation."
+        },
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "PMID:42625168",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "THP-1 conditioned medium on HFL-1 fibroblasts with SPP1 neutralisation is the strongest perturbation in the programme, yet it tests a cell-line surrogate of the sender and cannot exclude the tumour-cell or autocrine fibroblast sources."
+        },
+        {
+          "target_claim_id": "deep_orth_009",
+          "target_source_id": "HPA:ENSG00000118785",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "HPA single-cell RNA enrichment of SPP1 in mononuclear phagocytes comes from non-tumour reference tissue and does not establish the macrophage as the dominant SPP1 source in NSCLC stroma, where tumour cells and fibroblasts also transcribe it."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The spatial evidence contradicts itself inside a single paper, and the Phase A workers split on it. The NSCLC single-cell and spatial atlas reports more SPP1+ macrophage to FAP+ fibroblast colocalisation in tumour than adjacent tissue, which Phase A uses as module recurrence; the same multiplex staining shows that SPP1-negative macrophages interacting with FAP+ fibroblasts outnumber the SPP1-positive pairings, and the paper's own NicheNet output nominates VCAN-ITGB1 rather than SPP1 as the strongest macrophage-to-fibroblast mediator. Only three human samples were quantified. A niche in which the majority of fibroblast-contacting macrophages are SPP1-negative is not a niche defined by SPP1, so the spatial recurrence claim and the mechanistic claim cannot both stand on this dataset.",
+      "severity": "MAJOR",
+      "source_id": "PMID:40799444",
+      "verbatim_quote": "tumor tissues contain a significantly higher number of SPP1− macrophages interacting with FAP+ fibroblasts compared to adjacent tissues, exceeding the interactions observed between SPP1+ macrophages and FAP+ fibroblasts",
+      "source_passage": "multiplex immunofluorescence staining in NSCLC patients adjacent and tumor tissues, which confirmed more colocalization of FAP+ fibroblasts and SPP1+ macrophages in tumors, indicating a potential functional crosstalk between these two cells (Figure 4E,4F, Table S2). We also assessed the interactions between SPP1− macrophages and FAP+ fibroblasts. The results demonstrate that tumor tissues contain a significantly higher number of SPP1− macrophages interacting with FAP+ fibroblasts compared to adjacent tissues, exceeding the interactions observed between SPP1+ macrophages and FAP+ fibroblasts. Based on previous studies, these SPP1− macrophages may represent M1, M2, or other types of tumor-associated macrophages (80-82), each potentially serving distinct functions. This finding highlights the existence of multiple cell interactions within TME, which can either promote or inhibit tumor progression. The diversity of these interactions cont",
+      "suggested_revision": "Re-score the spatial data as the fraction of FAP+ fibroblast contacts made by SPP1+ versus SPP1-negative macrophages, with per-sample statistics on a cohort larger than three, and report whether fibroblast activation markers differ between the two contact classes.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:40799444",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The same staining experiment that supplies the recurrence claim also shows SPP1-negative macrophages dominate fibroblast contacts; the orthogonal worker logged both but kept the positive reading as module support."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:40799444",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The literature worker recorded the inferred strongest SPP1 interaction as support while the causal and orthogonal workers recorded the staining result from the same paper as counter-evidence."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:40799444",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Lyz2-Cre Spp1 knockout is the programme's only in vivo causal anchor but reports tumour size and CD3/CD8 infiltration; no fibroblast or matrix endpoint ties myeloid SPP1 to the receiver cell this programme specifies."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "Ten of the eleven specified receptors are contradicted or mis-localised. In the only study that blocked the receptors directly in lung fibroblasts, integrin blockade had limited effect while CD44 inhibition reduced activation, which removes functional support from ITGA4, ITGA5, ITGA8, ITGA9, ITGAV, ITGB1, ITGB3, ITGB5 and ITGB6. The eleventh receptor, S1PR1, is endothelial in the Human Protein Atlas core single-cell data, with endothelial cells listed for lung and no fibroblast entry, so it is mis-assigned to the receiver cell. What remains is a single receptor, CD44, which the atlas records as showing low cell-type specificity and which has a demonstrated functional receiver in CD8+ T cells in NSCLC. The programme as specified is therefore an eleven-receptor module supported at one receptor that is not fibroblast-specific.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43127590",
+      "verbatim_quote": "While blocking integrin receptors had limited effects, inhibiting CD44 significantly reduced fibroblast activation",
+      "source_passage": "most prominent interactions involved integrin αvβ1, integrin αvβ5, and CD44 (Fig. 7C). To identify the most functionally important signaling axis, we added receptor-blocking antibodies to co-culture systems where MRC-5 fibroblasts and primary human lung fibroblasts (PLFs) were stimulated with A549-derived EVs or recombinant human SPP1 (Fig. 7D-G). While blocking integrin receptors had limited effects, inhibiting CD44 significantly reduced fibroblast activation, indicating that the SPP1-CD44 interaction is a key functional axis driving CAF activation in LUAD.",
+      "suggested_revision": "Re-specify the programme as SPP1-CD44 only, drop S1PR1 and the integrin subunits from the mediating-receptor set, and demonstrate fibroblast-restricted CD44 dependence by conditional Cd44 deletion in fibroblasts rather than by antibody blockade in mixed culture.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "OpenTargets:ENSG00000170989",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "S1PR1 tractability and clinical candidates are logged as support although the orthogonal worker's own HPA record places S1PR1 in endothelial cells with no fibroblast enrichment."
+        },
+        {
+          "target_claim_id": "deep_lit_008",
+          "target_source_id": "PMID:42959600",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The integrin edges in this claim are inferred for a cancer-cell sender acting on immune cells, not for macrophage-to-fibroblast signalling, so they cannot be read as receptor support for this programme."
+        },
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "PMID:41495843",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Functional SPP1-CD44 blockade in NSCLC acts on CD8+ T cells in vivo, so the only receptor with in vivo support has a demonstrated non-fibroblast receiver."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The scripted Open Targets claim states that SPP1, CD44, ITGB1 and the remaining programme genes 'have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication', but the record pasted into that same claim contradicts it: ITGB1 carries six clinical candidates with VOLOCIXIMAB and ABITUZUMAB both flagged in this indication, CD44 carries bivatuzumab and bivatuzumab mertansine, SPP1 carries ASK-8007, and BRD2 carries six including molibresib and birabresib flagged in this indication. The claim is left unmarked, so the runner counts a factually inverted null statement as independent support. The practical consequence is that the programme's clinical precedence is recorded as absent when it in fact exists and, per the registry sweep, is largely negative.",
+      "severity": "MINOR",
+      "source_id": "OpenTargets:ENSG00000118785+ENSG00000026508+ENSG00000144668",
+      "verbatim_quote": "clinical candidates n=6: VOLOCIXIMAB (PHASE_2; in this indication: True), NATALIZUMAB (PHASE_4; in this indication: False), ABITUZUMAB (PHASE_2; in this indication: True)",
+      "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). SPP1 (secreted phosphoprotein 1, ENSG00000118785): tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; clinical candidates n=1: ASK-8007 (PHASE_1_2; in this indication: False); safety liabilities recorded: 0 CD44 (CD44 molecule (IN blood group), ENSG00000026508): tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Phase 1 Clinical]; clinical candidates n=2: BIVATUZUMAB MERTANSINE (UNKNOWN; in this indication: False), BIVATUZUMAB (PHASE_1; in this indication: False); safety liabilities recorded: 0 ITGA9 (integrin subunit alpha 9, ENSG00000144668): tractability AB [GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; clinical candidates n=0: none; safety liabilities recorded: 0 ITGB1 (integrin subunit beta 1, ENSG00000150093): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=6: VOLOCIXIMAB (PHASE_2; in this indication: True), NATALIZUMAB (PHASE_4; in this indication: False), ABITUZUMAB (PHASE_2; in this indication: True), FIRATEGRAST (PHASE_2; in this indication: False), RG-7594 (PHASE_1; in this indication: False), ATN-161 (PHASE_2; in this indication: False); safety liabilities recorded: 0 ITGAV (integrin subunit alpha V, ENSG00000138448): tractability SM [Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=9: CILENGITIDE (PHASE_3; in this indication: True), STX-100 (PHASE_2; in this indication: False), RG-7594 (PHASE_1; in this indication: False), ABCIXIMAB (PHASE_4; in this indication: False), INTETUMUMAB (PHASE_2; in this indication: False), ABITUZUMAB (PHASE_2; in this indication: True), ATN-161 (PHASE_2; in this indication: False), ETARACIZUMAB (PHASE_2; in this indication: False), IMGN-388 (PHASE_1; in this indication: False); safety liabilities recorded: 0 ITGB3 (integrin subunit beta 3, ENSG00000259207): tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=11: ATN-161 (PHASE_2; in this indication: False), TIROFIBAN HYDROCHLORIDE (APPROVAL; in this indication: False), INTETUMUMAB (PHASE_2; in this indication: False), ETARACIZUMAB (PHASE_2; in this indication: False), ZALUNFIBAN (PHASE_3; in this indication: False), TIROFIBAN (PHASE_4; in this indication: False), EPTIFIBATIDE (WITHDRAWAL; in this indication: False), ABCIXIMAB (PHASE_4; in this indication: False), TADOCIZUMAB (PHASE_2; in this indication: False), ABITUZUMAB (PHASE_2; in this indication: True), CILENGITIDE (PHASE_3; in this indication: True); safety liabilities recorded: 0 ITGB5 (integrin subunit beta 5, ENSG00000082781): tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=3: CILENGITIDE (PHASE_3; in this indication: True), INTETUMUMAB (PHASE_2; in this indication: False), ABITUZUMAB (PHASE_2; in this indication: True); safety liabilities recorded: 0 ITGA4 (integrin subunit alpha 4, ENSG00000115232): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [Approved Drug, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=5: NATALIZUMAB (PHASE_4; in this indication: False), FIRATEGRAST (PHASE_2; in this indication: False), VEDOLIZUMAB (PHASE_4; in this indication: False), ABRILUMAB (PHASE_2; in this indication: False), UCB-1184197 (PHASE_2; in this indication: False); safety liabilities recorded: 0 ITGA8 (integrin subunit alpha 8, ENSG00000077943): tractability AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination]; clinical candidates n=0: none; safety liabilities recorded: 0 ITGA5 (integrin subunit alpha 5, ENSG00000161638): tractability SM [High-Quality Ligand, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=3: VOLOCIXIMAB (PHASE_2; in this indication: True), ATN-161 (PHASE_2; in this indication: False), PF-04605412 (PHASE_1; in this indication: False); safety liabilities recorded: 0 ITGB6 (integrin subunit beta 6, ENSG00000115221): tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; clinical candidates n=4: ABITUZUMAB (PHASE_2; in this indication: True), STX-100 (PHASE_2; in this indication: False), SIGVOTATUG VEDOTIN (PHASE_3; in this indication: True), SIGVOTATUG (UNKNOWN; in this indication: False); safety liabilities recorded: 0 ABCB1 (ATP binding cassette subfamily B member 1, ENSG00000085563): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=5: ZOSUQUIDAR (PHASE_1_2; in this indication: False), TARIQUIDAR (PHASE_3; in this indication: True), VALSPODAR (PHASE_3; in this indication: False), BIRICODAR (PHASE_2; in this indication: False), ENCEQUIDAR (PHASE_3; in this indication: False); safety liabilities recorded: 72 ACTA2 (actin alpha 2, smooth muscle, ENSG00000107796): tractability PR [Database Ubiquitination]; clinical candidates n=0: none; safety liabilities recorded: 0 ADM (adrenomedullin, ENSG00000148926): tractability SM [Structure with Ligand, High-Quality Ligand]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination]; clinical candidates n=1: ENIBARCIMAB (PHASE_2_3; in this indication: False); safety liabilities recorded: 0 ALOX5AP (arachidonate 5-lipoxygenase activating protein, ENSG00000132965): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [UniProt SigP or TMHMM]; PR [Half-life Data, Small Molecule Binder]; clinical candidates n=3: FIBOFLAPON (PHASE_2; in this indication: False), VELIFLAPON (PHASE_3; in this indication: False), FIBOFLAPON SODIUM (PHASE_2; in this indication: False); safety liabilities recorded: 0 ANKRD1 (ankyrin repeat domain 1, ENSG00000148677): tractability none recorded; clinical candidates n=0: none; safety liabilities recorded: 0 AREG (amphiregulin, ENSG00000109321): tractability SM [Druggable Family]; AB [GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 ASS1 (argininosuccinate synthase 1, ENSG00000130707): tractability SM [Structure with Ligand, Med-Quality Pocket]; PR [Database Ubiquitination, Half-life Data]; clinical candidates n=0: none; safety liabilities recorded: 0 ATF3 (activating transcription factor 3, ENSG00000162772): tractability PR [UniProt Ubiquitination, Database Ubiquitination]; clinical candidates n=0: none; safety liabilities recorded: 0 BAX (BCL2 associated X, apoptosis regulator, ENSG00000087088): tractability SM [Structure with Ligand, High-Quality Ligand]; AB [UniProt SigP or TMHMM]; PR [UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 1 BCL2 (BCL2 apoptosis regulator, ENSG00000171791): tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [UniProt SigP or TMHMM]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=7: OBLIMERSEN SODIUM (PHASE_3; in this indication: True), NAVITOCLAX (APPROVAL; in this indication: True), OBLIMERSEN (APPROVAL; in this indication: True), APG-2575 (PHASE_3; in this indication: False), OBATOCLAX MESYLATE (PHASE_3; in this indication: True), OBATOCLAX (PHASE_2; in this indication: True), VENETOCLAX (PHASE_4; in this indication: True); safety liabilities recorded: 2 BCL2L1 (BCL2 like 1, ENSG00000171552): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [UniProt SigP or TMHMM]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=3: OBATOCLAX (PHASE_2; in this indication: True), NAVITOCLAX (APPROVAL; in this indication: True), OBATOCLAX MESYLATE (PHASE_3; in this indication: True); safety liabilities recorded: 0 BCL2L11 (BCL2 like 11, ENSG00000153094): tractability SM [Structure with Ligand, High-Quality Ligand]; AB [UniProt loc med conf]; PR [UniProt Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 3 BCL3 (BCL3 transcription coactivator, ENSG00000069399): tractability SM [High-Quality Ligand]; PR [UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 BCL6 (BCL6 transcription repressor, ENSG00000113916): tractability SM [Structure with Ligand, High-Quality Ligand, Med-Quality Pocket]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 BDNF (brain derived neurotrophic factor, ENSG00000176697): tractability AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 6 BHLHE40 (basic helix-loop-helix family member e40, ENSG00000134107): tractability PR [UniProt Ubiquitination, Database Ubiquitination, Half-life Data]; clinical candidates n=0: none; safety liabilities recorded: 0 BIRC3 (baculoviral IAP repeat containing 3, ENSG00000023445): tractability SM [Advanced Clinical, High-Quality Ligand, Druggable Family]; PR [UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; clinical candidates n=1: BIRINAPANT (PHASE_2; in this indication: True); safety liabilities recorded: 0 BIRC5 (baculoviral IAP repeat containing 5, ENSG00000089685): tractability SM [High-Quality Ligand, Med-Quality Pocket, Druggable Family]; PR [UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=2: SVN53-67/M57-KLH PEPTIDE VACCINE (PHASE_2; in this indication: False), GATAPARSEN (PHASE_2; in this indication: True); safety liabilities recorded: 0 BMP4 (bone morphogenetic protein 4, ENSG00000125378): tractability SM [Druggable Family]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 BRCA1 (BRCA1 DNA repair associated, ENSG00000012048): tractability SM [Druggable Family]; AB [GO CC high conf]; PR [UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 BRD2 (bromodomain containing 2, ENSG00000204256): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Med-Quality Pocket, Druggable Family]; PR [Literature, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=6: MOLIBRESIB (PHASE_2; in this indication: True), APABETALONE (PHASE_3; in this indication: False), PELABRESIB (APPROVAL; in this indication: False), BIRABRESIB (PHASE_2; in this indication: True), RO-6870810 (PHASE_1; in this indication: False), EZOBRESIB (PHASE_1_2; in this indication: False); safety liabilities recorded: 0 BTG1 (BTG anti-proliferation factor 1, ENSG00000133639): tractability none recorded; clinical candidates n=0: none; safety liabilities recorded: 0",
+      "suggested_revision": "Split the scripted Open Targets claim into the genes that genuinely have no candidate and those that do, and attach the registry outcome for each named candidate so that failed precedence is not recorded as absent precedence.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_018",
+          "target_source_id": "OpenTargets:ENSG00000118785+ENSG00000026508+ENSG00000144668",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim text asserts no clinical candidates for genes whose own pasted record lists six for ITGB1, two for CD44 and one for SPP1, and the claim is counted as support."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_causal_016": "Its own evidence is null to adverse for the specified receiver: S1PR1 clinical candidates are logged as support while the same programme's HPA record places S1PR1 in endothelial cells with no fibroblast enrichment, so one worker marked S1PR1 as support and another as against.",
+    "deep_causal_017": "The claim's own text records that no APP clinical candidate is flagged in this indication, which is null evidence for the programme, yet it was left counting as support.",
+    "deep_causal_018": "The claim asserts that the programme genes have no clinical candidate and therefore no clinical precedence, a null statement that its own pasted Open Targets record contradicts (ITGB1 n=6 with volociximab and abituzumab flagged in this indication), yet it was left counting as support."
+  },
+  "counter_evidence_for_phase_b": [],
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "16_nsclc_spp1_lrt_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "ClinicalTrials.gov v2 query.intr=cilengitide filter.overallStatus=TERMINATED,WITHDRAWN,SUSPENDED",
+      "ClinicalTrials.gov v2 query.intr=volociximab filter.overallStatus=TERMINATED,WITHDRAWN,SUSPENDED",
+      "ClinicalTrials.gov v2 query.intr=abituzumab filter.overallStatus=TERMINATED,WITHDRAWN,SUSPENDED",
+      "ClinicalTrials.gov v2 query.intr=etaracizumab|intetumumab|bivatuzumab|RG7356|anti-CD44 filter.overallStatus=TERMINATED,WITHDRAWN,SUSPENDED",
+      "ClinicalTrials.gov v2 query.intr=cilengitide|volociximab|RO5429083 query.cond=lung",
+      "ClinicalTrials.gov v2 full records NCT00516841, NCT00369395, NCT00278187, NCT02745145, NCT01558687, NCT00666692",
+      "passages.py search: SPP1 knockout had no effect on fibroblast activation",
+      "passages.py search: osteopontin promotes antitumour immunity protective",
+      "passages.py search: CD44 blockade adverse effect toxicity patients",
+      "passages.py search: Spon1 inflammatory monocytes collagen remodeling lung adenocarcinoma fibroblast",
+      "passages.py search: senescent SPP1 macrophages remodel tumor microenvironment receptor",
+      "passages.py search: SPON1 acts on LRP8-expressing cancer cells to activate TGF"
+    ],
+    "era_strata": {
+      "2024_2026": 3,
+      "2019_2023": 2,
+      "pre_2019": 1
+    },
+    "claims_returned": 8,
+    "claims_rejected_by_self": 2,
+    "notes": "Eight challenges spanning clinical efficacy and safety (integrin and CD44 arms), competing ligands (SPON1-LRP8 and IL1A/IL1B/TGFB1), cellular attribution of the SPP1 sender, spatial self-contradiction in the main NSCLC atlas, and receptor mis-localisation. No CRITICAL severity was used: the adverse material shows the sender attribution, the receptor set and the clinical precedence to be weak or mis-signed, but nothing retrieved refutes macrophage SPP1 acting on fibroblast CD44 outright, and one cell-line perturbation study (PMID:42625168) does support it. Two drafted challenges were dropped for want of an exact quote: an attempt to show a published SPP1 loss-of-function with a null fibroblast readout found no such study in the index, and no CPTAC or proteomic confirmation of macrophage SPP1 protein in NSCLC stroma could be retrieved (CPTAC/PDC is refused by the network policy, so that remains a gap, not a negative result). The ClinicalTrials.gov v2 sweep returned no trial of SPP1 or osteopontin itself in any lung indication, terminated or otherwise, and none of a CD44-directed agent in NSCLC; the prefetch digest had matched only two BRCA1 trials, so the integrin and CD44 terminations reported here are new to this programme. No tool was refused by permissions."
+  }
+}
