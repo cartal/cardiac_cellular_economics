@@ -105,3 +105,25 @@ def test_programme_filter_and_status_record(tmp_path: Path, monkeypatch: pytest.
     local_pipeline.record("prefetch", 3, 25, "4 processes")
     payload = json.loads((tmp_path / "local_status.json").read_text())
     assert payload["stages"]["prefetch"]["done"] == 3 and payload["stages"]["prefetch"]["total"] == 25
+
+
+def test_spelling_variants_and_gene_aliases_widen_the_query_without_widening_the_quote() -> None:
+    assert passages.spelling_variants("tumour") == {"tumour", "tumor"}
+    assert "signalling" in passages.spelling_variants("signaling")
+    expression = passages.match_expression("PD-L1 tumour AND CD274", True, {"CD274": ["PD-L1", "B7-H1"]})
+    assert '"tumor"' in expression and '"B7-H1"' in expression and "AND AND" not in expression
+
+
+def test_british_query_finds_american_text_and_read_returns_the_paper_in_order(tmp_path: Path) -> None:
+    db = passages.connect(tmp_path)
+    meta = {"pmid": "9", "pmcid": "PMC9", "doi": None, "year": "2024", "title": "Signaling in tumors"}
+    passages.store(db, meta, ["Tumor cells use autocrine signaling to sustain NRG1 dependent growth in vitro.",
+                              "A second paragraph describes the sample size of twelve patients in the cohort."],
+                   "full_text_xml")
+    db.commit()
+    db.close()
+    hits = passages.search(tmp_path, "tumour signalling autocrine", 3, None, None, False)
+    assert hits and hits[0]["source_id"] == "PMID:9"
+    paper = passages.read(tmp_path, "PMID:9", 10000)
+    assert paper["found"] and paper["paragraphs_total"] == 2 and paper["text"][0].startswith("Tumor cells")
+    assert passages.read(tmp_path, "PMID:404", 100)["found"] is False

@@ -20,6 +20,12 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-249511 IL1B -> IL1R1: up-regulates activity [BTO:0000801], PMID 24166242
 - SIGNOR SIGNOR-251981 IL1R1 -> IL1RAP: up-regulates activity [BTO:0000007], PMID 10854325
 - SIGNOR SIGNOR-97396 IL1RAP -> IL1R1: up-regulates, PMID 12530978
+- SIGNOR SIGNOR-236294 JAK2 -> JAK2: up-regulates activity [BTO:0000007], PMID 20304997
+- SIGNOR SIGNOR-235910 JAK2 -> JAK2: up-regulates activity [BTO:0000007], PMID 15121872
+- SIGNOR SIGNOR-251360 JAK2 -> JAK2: up-regulates activity [BTO:0000298], PMID 17027227
+- SIGNOR SIGNOR-176054 JAK2 -> JAK2: down-regulates activity, PMID 21841788
+- SIGNOR SIGNOR-251357 JAK2 -> JAK2: up-regulates activity, PMID 9111318
+- SIGNOR SIGNOR-176058 JAK2 -> JAK2: down-regulates activity, PMID 21841788
 - SIGNOR SIGNOR-236298 JAK2 -> JAK2: up-regulates [BTO:0000007], PMID 20304997
 - SIGNOR SIGNOR-236502 JAK2 -> JAK2: down-regulates [BTO:0000007], PMID 19364823
 - SIGNOR SIGNOR-251359 JAK2 -> JAK2: down-regulates activity [BTO:0000007], PMID 15143187
@@ -28,24 +34,18 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-251356 JAK2 -> JAK2: up-regulates activity [BTO:0000007], PMID 15143187
 - SIGNOR SIGNOR-236290 JAK2 -> JAK2: up-regulates [BTO:0000007], PMID 20304997
 - SIGNOR SIGNOR-251358 JAK2 -> JAK2: unknown, PMID 9111318
-- SIGNOR SIGNOR-236294 JAK2 -> JAK2: up-regulates activity [BTO:0000007], PMID 20304997
-- SIGNOR SIGNOR-235910 JAK2 -> JAK2: up-regulates activity [BTO:0000007], PMID 15121872
-- SIGNOR SIGNOR-251360 JAK2 -> JAK2: up-regulates activity [BTO:0000298], PMID 17027227
-- SIGNOR SIGNOR-176054 JAK2 -> JAK2: down-regulates activity, PMID 21841788
-- SIGNOR SIGNOR-251357 JAK2 -> JAK2: up-regulates activity, PMID 9111318
-- SIGNOR SIGNOR-176058 JAK2 -> JAK2: down-regulates activity, PMID 21841788
 - SIGNOR SIGNOR-43092 TYK2 -> TYK2: up-regulates activity [BTO:0000452], PMID 8702790
 - SIGNOR SIGNOR-43088 TYK2 -> TYK2: up-regulates activity [BTO:0000452], PMID 8702790
 
 ## Tractability and clinical precedence (Open Targets)
-- IL1B: SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 5 clinical candidates, 1 in non-small cell lung cancer (CANAKINUMAB); safety: drug toxicities, peptic ulcer, weight gain
-- ADRB2: SM Approved Drug,Structure with Ligand; AB UniProt loc high conf,GO CC high conf; 96 clinical candidates, 2 in non-small cell lung cancer (FORMOTEROL FUMARATE, VILANTEROL); safety: Promotion, mesovarian leiomyomas, bradycardia, bronchodilation, bronchospasm
-- IL12RB2: SM none; AB GO CC high conf,UniProt SigP or TMHMM; 0 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
-- IL1R1: SM High-Quality Ligand; AB Advanced Clinical,UniProt loc high conf; 3 clinical candidates, 1 in non-small cell lung cancer (ANAKINRA); safety: no liability records (absence of records, not clearance)
-- IL1R2: SM none; AB UniProt loc high conf,GO CC high conf; 0 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
-- IL1RAP: SM none; AB Approved Drug,GO CC high conf; 3 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
-- JAK2: SM Approved Drug,Structure with Ligand; AB GO CC high conf,UniProt loc med conf; 31 clinical candidates, 8 in non-small cell lung cancer (AZD-1480, BARICITINIB, MOMELOTINIB, NEZULCITINIB, PACRITINIB, RUXOLITINIB); safety: heart disease, regulation of catalytic activity
-- TYK2: SM Approved Drug,Structure with Ligand; AB GO CC high conf; 17 clinical candidates, 4 in non-small cell lung cancer (NEZULCITINIB, RUXOLITINIB, TOFACITINIB, UPADACITINIB); safety: no liability records (absence of records, not clearance)
+- IL1B (interleukin 1 beta; also IL1F2, IL-1B, IL1-BETA, Catabolin): SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 5 clinical candidates, 1 in non-small cell lung cancer (CANAKINUMAB); safety: drug toxicities, peptic ulcer, weight gain
+- ADRB2 (adrenoceptor beta 2; also ADRB2R, B2AR, ADRBR, BAR, ARB2): SM Approved Drug,Structure with Ligand; AB UniProt loc high conf,GO CC high conf; 96 clinical candidates, 2 in non-small cell lung cancer (FORMOTEROL FUMARATE, VILANTEROL); safety: Promotion, mesovarian leiomyomas, bradycardia, bronchodilation, bronchospasm
+- IL12RB2 (interleukin 12 receptor subunit beta 2; also IL-12RB2): SM none; AB GO CC high conf,UniProt SigP or TMHMM; 0 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
+- IL1R1 (interleukin 1 receptor type 1; also IL-1R-1, IL-1RT-1, IL-1RT1, IL-1R-alpha, CD121a): SM High-Quality Ligand; AB Advanced Clinical,UniProt loc high conf; 3 clinical candidates, 1 in non-small cell lung cancer (ANAKINRA); safety: no liability records (absence of records, not clearance)
+- IL1R2 (interleukin 1 receptor type 2; also IL-1R-2, IL-1RT-2, IL-1RT2, IL-1R-beta, CD121b): SM none; AB UniProt loc high conf,GO CC high conf; 0 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
+- IL1RAP (interleukin 1 receptor accessory protein; also IL-1RAcP, IL-1R-3, IL-1R3, C3orf13, IL1R3): SM none; AB Approved Drug,GO CC high conf; 3 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
+- JAK2 (Janus kinase 2; also JAK-2, JTK10): SM Approved Drug,Structure with Ligand; AB GO CC high conf,UniProt loc med conf; 31 clinical candidates, 8 in non-small cell lung cancer (AZD-1480, BARICITINIB, MOMELOTINIB, NEZULCITINIB, PACRITINIB, RUXOLITINIB); safety: heart disease, regulation of catalytic activity
+- TYK2 (tyrosine kinase 2; also JTK1): SM Approved Drug,Structure with Ligand; AB GO CC high conf; 17 clinical candidates, 4 in non-small cell lung cancer (NEZULCITINIB, RUXOLITINIB, TOFACITINIB, UPADACITINIB); safety: no liability records (absence of records, not clearance)
 
 ## Terminated, withdrawn or suspended non-small cell lung cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
@@ -77,14 +77,17 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:42724375 PMC13559581 OA [IL1B] Midkine restrains T-cell mediated anti-tumor immunity by suppressing macrophage M1 polarization in lung adenocarcinoma.
 - PMID:42092113 PMC13338245 OA [IL12RB2] Muscle loss and pentraxin-3 as predictors of immunotherapy outcomes in non-small cell lung cancer: a prospective study.
 - PMID:41454327 PMC12860169 OA [TYK2] Network pharmacology analysis and in vitro experimental validation of liriodenine against non-small cell lung cancer.
-### 2019_2023: 47 candidates
+### 2019_2023: 46 candidates
+- PMID:38102594 PMC10724919 OA [IL1B,IL1R1] Establishment of a prognosis prediction model for lung squamous cell carcinoma related to PET/CT: basing on immunogenic 
 - PMID:37985999 PMC10658741 OA [IL1R1,IL1RAP] IL-1β mediates the induction of immune checkpoint regulators IDO1 and PD-L1 in lung adenocarcinoma cells.
 - PMID:36552262 PMC9774707 OA [ADRB2] A Systems Biology and LASSO-Based Approach to Decipher the Transcriptome-Interactome Signature for Predicting Non-Small 
 - PMID:37990309 PMC10664478 OA [ADRB2] A real-world study and network pharmacology analysis of EGFR-TKIs combined with ZLJT to delay drug resistance in advance
 - PMID:37815661 PMC11797292 -- [JAK2] Alteration of serum bile acids in non-small cell lung cancer identified by a validated LC-MS/MS method.
 - PMID:34967077 PMC8898732 OA [IL1R2] An aging-related signature predicts favorable outcome and immunogenicity in lung adenocarcinoma.
+- PMID:32194745 PMC7039103 OA [IL1RAP] Association between interleukin-36γ and tumor progression in non-small cell lung cancer.
 - PMID:35372081 PMC8971721 OA [IL1R2] Association of Polymorphisms in Inflammation Genes With the Prognosis of Advanced Non-Small Cell Lung Cancer Patients Re
 - PMID:37898752 PMC10612243 OA [IL12RB2] CD28/PD1 co-expression: dual impact on CD8 + T cells in peripheral blood and tumor tissue, and its significance in NSCLC
+- PMID:35116307 PMC8798920 OA [JAK2] COL6A6 inhibits the proliferation and metastasis of non-small cell lung cancer through the JAK signalling pathway.
 - PMID:36591516 PMC9797958 OA [TYK2] Case report: Liquid biopsy, the sooner the better?
 - PMID:38044943 PMC10690610 OA [IL1B] Cellular crosstalk of macrophages and therapeutic implications in non-small cell lung cancer revealed by integrative inf
 - PMID:36999050 PMC10043753 OA [TYK2] Clinical relevance of RNA editing profiles in lung adenocarcinoma.
@@ -93,16 +96,13 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:36625357 PMC9834935 OA [IL1R2] Construction and Validation of a Novel Immune-Related Gene Pairs-Based Prognostic Model in Lung Adenocarcinoma.
 - PMID:36865560 PMC9972222 OA [IL1R2] Construction of IL-1 signalling pathway correlation model in lung adenocarcinoma and association with immune microenviro
 - PMID:35645820 PMC9130494 OA [IL1B] Deciphering the Effects and Mechanisms of Yi-Fei-San-Jie-pill on Non-Small Cell Lung Cancer With Integrating Network Tar
-- PMID:35584864 PMC9119185 OA [IL1B] Deconvolution of malignant pleural effusions immune landscape unravels a novel macrophage signature associated with wors
 - PMID:33284895 PMC7716130 -- [IL1R1] Differences in key genes in human alveolar macrophages between phenotypically normal smokers and nonsmokers: diagnostic 
 - PMID:32102656 PMC7045575 OA [IL1RAP] Downregulation of hsa-microRNA-204-5p and identification of its potential regulatory network in non-small cell lung canc
 - PMID:37069494 PMC10111667 OA [ADRB2] EZH2 as a prognostic-related biomarker in lung adenocarcinoma correlating with cell cycle and immune infiltrates.
-- PMID:38102594 PMC10724919 OA [IL1R1] Establishment of a prognosis prediction model for lung squamous cell carcinoma related to PET/CT: basing on immunogenic 
 - PMID:36059804 PMC9439898 OA [JAK2] Expression of Mucin Family Proteins in Non-Small-Cell Lung Cancer and its Role in Evaluation of Prognosis.
-- PMID:34903842 PMC8980035 -- [IL1RAP] First-in-human phase 1 dose-escalation study of CAN04, a first-in-class interleukin-1 receptor accessory protein (IL1RAP
-- PMID:37958349 PMC10650702 OA [IL1RAP] Flow Cytometric Analysis of Macrophages and Cytokines Profile in the Bronchoalveolar Lavage Fluid in Patients with Lung 
 - PMID:38102678 PMC10724909 OA [TYK2] Genetic and observational associations of lung function with gastrointestinal tract diseases: pleiotropic and mendelian 
 - PMID:32953510 PMC7481578 OA [TYK2] High integrin α3 expression is associated with poor prognosis in patients with non-small cell lung cancer.
+- PMID:37420297 PMC10329395 OA [TYK2] Higher expression of pseudouridine synthase 7 promotes non-small cell lung cancer progression and suggests a poor progno
 ### pre_2019: 45 candidates
 - PMID:28359318 PMC5372268 OA [IL1R1,IL1R2] 24h-gene variation effect of combined bevacizumab/erlotinib in advanced non-squamous non-small cell lung cancer using ex
 - PMID:28989534 PMC5620486 OA [JAK2,TYK2] Activation of Janus kinase 1 confers poor prognosis in patients with non-small cell lung cancer.
@@ -110,10 +110,12 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:29200719 PMC5701397 OA [IL1RAP] Anti-cancer Effects of Polyphenolic Compounds in Epidermal Growth Factor Receptor Tyrosine Kinase Inhibitor-resistant No
 - PMID:25250715 PMC4175467 OA [IL1R2] Association between gene expression profiles and clinical outcome of pemetrexed-based treatment in patients with advance
 - PMID:27935865 PMC5386655 OA [IL1R2] Bronchial airway gene expression signatures in mouse lung squamous cell carcinoma and their modulation by cancer chemopr
+- PMID:29398577 PMC5927801 OA [IL1B] Cell Death, Inflammation, Tumor Burden, and Proliferation Blood Biomarkers Predict Lung Cancer Radiotherapy Response and
+- PMID:29570930 PMC5928373 OA [ADRB2] Cigarette smoke enhances oncogene addiction to c-MET and desensitizes EGFR-expressing non-small cell lung cancer to EGFR
 - PMID:27446945 PMC4944087 OA [IL12RB2] Classification of Non-Small Cell Lung Cancer Using Significance Analysis of Microarray-Gene Set Reduction Algorithm.
 - PMID:29062084 PMC5653836 OA [TYK2] Comparative Network Analysis of Patients with Non-Small Cell Lung Cancer and Smokers for Representing Potential Therapeu
 - PMID:28930110  -- [IL1B] Cytokine single-nucleotide polymorphisms and risk of non-small-cell lung cancer.
-- PMID:27230571 PMC4882747 OA [IL1RAP] Different dietary patterns and reduction of lung cancer risk: A large case-control study in the U.S.
+- PMID:26919112 PMC4951275 OA [IL1RAP] Deletion of IL-33R attenuates VEGF expression and enhances necrosis in mammary carcinoma.
 - PMID:30287499 PMC6435557 OA [IL1R1] Effect of miR-495 on lower extremity deep vein thrombosis through the TLR4 signaling pathway by regulation of IL1R1.
 - PMID:28515924 PMC5431311 -- [IL1RAP] Effect of serum interleukin-1 receptor antagonist level on survival of patients with non-small cell lung cancer.
 - PMID:29440769 PMC5811447 OA [IL1B] Epithelial-mesenchymal transition (EMT) signature is inversely associated with T-cell infiltration in non-small cell lun
@@ -123,18 +125,12 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:29942094  -- [IL1R2] Global characterization of T cells in non-small-cell lung cancer by single-cell sequencing.
 - PMID:26483173  -- [IL1R2] High-throughput alternative splicing detection using dually constrained correspondence analysis (DCCA).
 - PMID:30008938 PMC6036325 OA [ADRB2] Hub genes and key pathways of non-small lung cancer identified using bioinformatics.
+- PMID:19582164 PMC2702099 OA [IL12RB2] IL-12 can target human lung adenocarcinoma cells and normal bronchial epithelial cells surrounding tumor lesions.
 - PMID:28881680 PMC5584281 OA [ADRB2] Identification of dysregulated long non-coding RNAs/microRNAs/mRNAs in TNM I stage lung adenocarcinoma.
 - PMID:25597281 PMC4475444 -- [IL1R1] Interleukin polymorphisms associated with overall survival, disease-free survival, and recurrence in non-small cell lung
-- PMID:28807247  -- [IL1B] Interleukins as new prognostic genetic biomarkers in non-small cell lung cancer.
 - PMID:30400936 PMC6218988 OA [ADRB2] Investigate the mechanisms of Chinese medicine Fuzhengkangai towards EGFR mutation-positive lung adenocarcinomas by netw
-- PMID:30320341  -- [IL1RAP] Involvement of caspase‑8 in apoptosis enhancement by cotreatment with retinoic acid‑inducible gene‑I‑like receptor agoni
-- PMID:28729401 PMC5628136 -- [TYK2] JAK1/STAT3 Activation through a Proinflammatory Cytokine Pathway Leads to Resistance to Molecularly Targeted Therapy in 
 
 ## Exact full-text sentences (copy a sentence verbatim to use it as a quote)
 ### PMC12716744 PMID:41417784 2025 A novel prognostic model for lung squamous cell carcinoma based on multi-omics analysis and machine 
 - In our study, we found that most TLS-related genes, such as CD40, CCL20, CD200, IL1R2, CD38, exhibited alterations in both expression and mutation in LUSC patients.
 - Furthermore, immunohistochemical analysis revealed higher IL1R2 expression in tumor tissues of LUAD patients, with lower IL1R2 levels being associated with better prognosis [44].
-### PMC13414110 PMID:42528570 2026 Bioinformatics-based identification of glycolysis-related signatures associated with drug resistance
-- In vitro and in vivo studies using A549 cells and their cisplatin-resistant derivative A549/DDP revealed aberrant expression of VIPR1, ADRB2, RXFP1, PDGFB, WNT3A, and SPRY1 in the resistant cell line and in corresponding xenograft tumor tissues.
-- Notably, six of the 19 prognostic genes are non-enzymatic regulators that modulate glycolytic flux via receptor signaling or transcriptional control (16–21).Quantitative real-time PCR (qRT-PCR) analysis demonstrated that the mRNA expression levels of WNT3A, VIPR1, ADRB2, SPRY1, PDGFB, and RXFP1 were elevated in cisplatin-resistant cell lines compared with their parental counterparts.
-- In vitro cell experiments have shown that the mRNA expression levels of WNT3A, VIPR1, ADRB2, SPRY1, PDGFB, and RXFP1 are significantly higher in drug-resistant NSCLC cell lines compared to non-resistant cell lines, with particularly significant differences observed in WNT3A, ADRB2, and SPRY1.

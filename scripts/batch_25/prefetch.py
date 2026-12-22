@@ -186,7 +186,7 @@ def signor_edges(brief: dict[str, Any], uniprot: dict[str, str]) -> list[dict[st
 
 # --------------------------------------------------------------------------- Open Targets
 OT_QUERY = """query($id:String!){target(ensemblId:$id){
-  approvedSymbol
+  approvedSymbol approvedName synonyms{label source}
   tractability{modality label value}
   drugAndClinicalCandidates{count rows{id maxClinicalStage drug{id name}
     diseases{diseaseFromSource disease{id name}}}}
@@ -250,8 +250,16 @@ def opentargets(brief: dict[str, Any], ensembl: dict[str, str]) -> dict[str, Any
                     "diseases": diseases[:6],
                 }
             )
+        aliases = []
+        for syn in target.get("synonyms") or []:
+            label = (syn.get("label") or "").strip()
+            if (label and label.upper() != symbol.upper() and " " not in label and 2 <= len(label) <= 12
+                    and syn.get("source") in ("HGNC", "uniprot") and label not in aliases):
+                aliases.append(label)
         return symbol, {
             "ensembl_id": eid,
+            "approved_name": target.get("approvedName"),
+            "aliases": aliases[:8],
             "tractability_true": buckets,
             "n_clinical_candidates": len(clinical),
             "clinical_candidates": clinical[:40],
@@ -323,7 +331,7 @@ def strip_tags(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text or "")).strip()
 
 
-def literature(brief: dict[str, Any]) -> list[dict[str, Any]]:
+def literature(brief: dict[str, Any], ot: dict[str, Any]) -> list[dict[str, Any]]:
     extra: list[str] = []
     if "MEBOCOST" in brief["prior_mask"]:
         # A metabolite programme: the "ligands" are enzymes, the sensors sit in the downstream list,
@@ -335,7 +343,9 @@ def literature(brief: dict[str, Any]) -> list[dict[str, Any]]:
 
     def one(job: tuple[str, str, int, int]) -> list[dict[str, Any]]:
         gene, era, lo, hi = job
-        query = (f'"{gene}" AND {disease} AND PUB_YEAR:[{lo} TO {hi}] '
+        names = [gene, *(ot.get(gene, {}).get("aliases") or [])[:3]]
+        gene_clause = "(" + " OR ".join(f'"{n}"' for n in names) + ")"
+        query = (f'{gene_clause} AND {disease} AND PUB_YEAR:[{lo} TO {hi}] '
                  'AND (SRC:MED OR SRC:PMC) AND NOT PUB_TYPE:"review"')
         response = get(f"{EPMC}/search", {"query": query, "resultType": "core",
                                           "pageSize": PER_GENE_PER_ERA, "format": "json"})
@@ -421,9 +431,10 @@ def write_digest(result: dict[str, Any], brief: dict[str, Any], path: Path) -> N
         if "error" in info:
             add(f"- {gene}: {info['error']}")
             continue
+        names = f" ({info['approved_name']}; also {', '.join(info['aliases'][:5])})" if info.get("aliases") else ""
         t = info["tractability_true"]
         breast = [c for c in info["clinical_candidates"] if c["in_indication"]]
-        add(f"- {gene}: SM {','.join(t.get('SM', [])[:2]) or 'none'}; AB {','.join(t.get('AB', [])[:2]) or 'none'}; "
+        add(f"- {gene}{names}: SM {','.join(t.get('SM', [])[:2]) or 'none'}; AB {','.join(t.get('AB', [])[:2]) or 'none'}; "
             f"{info['n_clinical_candidates']} clinical candidates, {len(breast)} in {label} "
             f"({', '.join(sorted({c['drug'] for c in breast if c['drug']})[:6])}); "
             f"safety: {', '.join(info['safety_liabilities'][:4]) or 'no liability records (absence of records, not clearance)'}")
@@ -470,7 +481,7 @@ def run_prefetch(fixture_path: Path, programme_dir: Path, omnipath_tsv: Path) ->
     with ThreadPoolExecutor(3) as pool:
         f_signor = pool.submit(signor_edges, brief, op["uniprot"])
         f_trials = pool.submit(trials, brief, ot)
-        f_lit = pool.submit(literature, brief)
+        f_lit = pool.submit(literature, brief, ot)
         sig, tri, lit = f_signor.result(), f_trials.result(), f_lit.result()
     pas = passages(lit, brief)
 

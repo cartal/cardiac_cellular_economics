@@ -9,10 +9,10 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-82604 CD274 -> PDCD1: up-regulates [BTO:0000782], PMID 11015443
 
 ## Tractability and clinical precedence (Open Targets)
-- CD274: SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 13 clinical candidates, 8 in breast cancer (ADEBRELIMAB, ATEZOLIZUMAB, AVELUMAB, BINTRAFUSP ALFA, DURVALUMAB, ENVAFOLIMAB); safety: no liability records (absence of records, not clearance)
-- CD80: SM none; AB Advanced Clinical,UniProt loc high conf; 3 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
-- PDCD1: SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 26 clinical candidates, 18 in breast cancer (BALSTILIMAB, BUDIGALIMAB, CADONILIMAB, CAMRELIZUMAB, CEMIPLIMAB, DOSTARLIMAB); safety: no liability records (absence of records, not clearance)
-- PDCD1LG2: SM none; AB Phase 1 Clinical,UniProt loc high conf; 1 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- CD274 (CD274 molecule; also PD-L1, hPD-L1, B7-H1, B7H1, PDCD1L1): SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 13 clinical candidates, 8 in breast cancer (ADEBRELIMAB, ATEZOLIZUMAB, AVELUMAB, BINTRAFUSP ALFA, DURVALUMAB, ENVAFOLIMAB); safety: no liability records (absence of records, not clearance)
+- CD80 (CD80 molecule; also B7, CD28LG, CD28LG1, LAB7, B7.1): SM none; AB Advanced Clinical,UniProt loc high conf; 3 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- PDCD1 (programmed cell death 1; also hPD-1, CD279, PD1, hSLE1, PD-1): SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 26 clinical candidates, 18 in breast cancer (BALSTILIMAB, BUDIGALIMAB, CADONILIMAB, CAMRELIZUMAB, CEMIPLIMAB, DOSTARLIMAB); safety: no liability records (absence of records, not clearance)
+- PDCD1LG2 (programmed cell death 1 ligand 2; also PD-L2, B7-DC, CD273, B7DC, PDCD1L2): SM none; AB Phase 1 Clinical,UniProt loc high conf; 1 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
@@ -60,70 +60,77 @@ Many match a receptor through an established class of drug (for example HER2 the
 - NCT07134556 WITHDRAWN: Phase II Trial Evaluating the Safety and Efficacy of the Combination of Zimberelimab, Domvanalimab and Sacituz | why: The interim analysis of the STAR-221 study showed that the domvanalimab combination did not improve overall survival compared to standard of
 
 ## Primary-study candidates by era (title, PMID, open access)
-### 2024_2026: 22 candidates
-- PMID:43140815 PMC13834572 OA [CD274,PDCD1] &lt;i&gt;RAD51C&lt;/i&gt; as a prognostic and immune-associated biomarker in breast cancer.
-- PMID:42747628  -- [CD274,PDCD1] Identification of a circulating miR-6838-5p/miR-195-5p signature in invasive ductal breast carcinoma.
-- PMID:42268522 PMC13504141 OA [PDCD1LG2] A prognostic model for breast cancer based on mitochondria-associated endoplasmic reticulum membrane (MAM) signature gen
+### 2024_2026: 23 candidates
+- PMID:42906170  -- [CD274,CD80] Reinforcement of Solid Lipid Nanoparticles for Targeted PD-L1 Downregulation in Breast Cancer.
+- PMID:43140815 PMC13834572 OA [PDCD1] &lt;i&gt;RAD51C&lt;/i&gt; as a prognostic and immune-associated biomarker in breast cancer.
+- PMID:42448430 PMC13374488 OA [PDCD1] Anti-PD1-IL18 immunoconjugate promotes effector T cell-mediated antitumor immunity.
+- PMID:42969725  -- [CD80] BBR-RHE Co-Loaded Nanoemulsion Potentiates Anti-PD-L1 Efficacy via Lipid Metabolic Reprogramming in Triple-Negative Brea
 - PMID:43195055  -- [CD274] CD8&lt;sup&gt;+&lt;/sup&gt; T-cell-derived IFN-γ activates STAT1-IRF1 signalling to regulate CD274/PD-L1 and inflammator
-- PMID:43011255 PMC13748290 OA [CD80] Characterization and ex vivo functional properties of NKG2C&lt;sup&gt;+&lt;/sup&gt; NK cells with adaptive features in b
+- PMID:42863323 PMC13679307 OA [CD80] Cell-resolved spatial mapping of antibody-drug conjugate targets in breast cancer.
+- PMID:42748864  -- [CD274] Conformation-driven design, synthesis and biological evaluation of novel PAK1 inhibitors that downregulate PD-L1 for tri
 - PMID:42616478 PMC13568575 OA [PDCD1LG2] Conserved miRNA regulators of PD-1/PD-L1 in glioblastoma and colorectal cancer.
-- PMID:42713707 PMC13728813 OA [PDCD1LG2] Differential FGFR1 copy number status displays unique tumour immune microenvironment in triple-negative breast cancer.
-- PMID:42587052  -- [PDCD1] First-line PD-1/VEGF bispecific antibody plus chemotherapy in triple-negative breast cancer: a phase 2 trial.
-- PMID:42865119 PMC13661048 OA [PDCD1LG2] JAK-STAT pathway heterogeneity governs immunotherapy response in breast cancer.
-- PMID:42638991 PMC13500527 OA [CD80] Macrophage polarization regulated by the βTrCP-NF-κB inflammatory signaling pathway is required for valproic acid's dual
-- PMID:42425950 PMC13633259 OA [CD80] Merlin deficiency supports an immunosuppressive milieu in breast cancer.
-- PMID:42732862  -- [CD80] Micron-scale lactoferrin proteinosomes potentiate immune activation and chemo-immunotherapy in breast cancer.
-- PMID:42179786 PMC13189848 OA [PDCD1] Multi-omics Data Reveal SLC9A3R2 Promotes Breast Cancer Progression and an Immunosuppressive Microenvironment.
+- PMID:42919899 PMC13694708 OA [PDCD1LG2] Dysregulation of the Hippo pathway enhances PD-L2 transcription to promote immune evasion in head and neck squamous cell
+- PMID:41740575  -- [PDCD1] Engineered biohybrids for photothermally enhanced chemodynamic-immunotherapy through reprograming immunosuppressive micr
+- PMID:42747628  -- [PDCD1] Identification of a circulating miR-6838-5p/miR-195-5p signature in invasive ductal breast carcinoma.
+- PMID:43058149 PMC13785659 OA [PDCD1] Immune landscape in PD-L1- and TROP2-positive triple-negative breast cancer.
+- PMID:42401791 PMC13587499 OA [PDCD1LG2] PD-L1 and PD-L2 regulate in cell-autonomous and N-glycosylation-dependent manners the pro-tumorigenic characteristics an
 - PMID:42854321  -- [CD274] PD-L1-Targeted and ROS-Responsive Nanoplatform for Simultaneous Chemotherapy and Dual-Modal Imaging of Treatment Respons
-- PMID:42358833 PMC13292059 OA [PDCD1LG2] Prognosis and Immunotherapy Effect of Triple-Negative Breast Cancer by Lactylation-Related Genes and Experimental Valida
-- PMID:42858139  -- [PDCD1] Real-world efficacy and safety of neoadjuvant immunochemotherapy in patients with triple-negative breast cancer.
-- PMID:42906170  -- [CD274] Reinforcement of Solid Lipid Nanoparticles for Targeted PD-L1 Downregulation in Breast Cancer.
+- PMID:43171746  -- [CD274] PD-L1-targeted CAR engineering enhances the cytotoxicity of iPSC-derived NK cells against solid tumors.
+- PMID:42503762  -- [CD80] Personalized Autologous Vaccines Activate Stimulator of Interferon Gene and Suppress Dendritic Cell Programmed Death Lig
+- PMID:42906174  -- [CD80] Preclinical Evaluation of B7-H3-Targeted ADC-Based Molecular Imaging in Lung and Triple-Negative Breast Cancer.
+- PMID:42807708 PMC13617414 OA [PDCD1LG2] Radiation-induced SLAMF1 reconfigures the SLAM family receptors landscape in triple-negative breast cancer cells.
+- PMID:43161789 PMC13849617 OA [PDCD1LG2] Soluble immune checkpoints proteins are significantly associated with the susceptibility of renal cell cancer, a case-co
 - PMID:42520478 PMC13446292 OA [CD80] Spatial proteomic profiling reveals an association between NF1-Ras/Raf/MEK signaling and immune cell infiltration in loc
 - PMID:42644391 PMC13507861 OA [PDCD1LG2] Synergistic interaction between the macrophage polarizing signals IL-4 and IFNγ is controlled by the STAT6/STAT1/IRF1 ax
 - PMID:43154139  -- [PDCD1] T cell trafficking and expansion as early indicators of sustained clinical response to immune checkpoint blockade.
 - PMID:42749183  -- [CD274] The AR/ARD1/DLGAP5 axis drives oncogenesis and immune evasion via PD-L1 upregulation in androgen receptor-positive tripl
-- PMID:42409091  -- [CD80] The novel PARP-1 inhibitor BMMP-TSC bridges mitochondrial dysfunction and innate immunity via mtDNA leakage and cGAS-STI
-### 2019_2023: 20 candidates
-- PMID:35614183 PMC9132954 OA [CD274,PDCD1LG2] Comprehensive Analysis of Prognostic and immune infiltrates for FOXPs Transcription Factors in Human Breast Cancer.
-- PMID:37986367 PMC10659707 OA [CD274,PDCD1] Construction and validation of a transient receptor potential-related long noncoding RNA signature for prognosis predict
-- PMID:38201582 PMC10778345 OA [CD274,PDCD1] Ferroptosis Inducers Upregulate PD-L1 in Recurrent Triple-Negative Breast Cancer.
-- PMID:38197075 PMC10774071 OA [CD274,PDCD1] HTRA1 expression is associated with immune-cell infiltration and survival in breast cancer.
-- PMID:36922898 PMC10015813 OA [CD80] A positive feedback loop driven by fibronectin and IL-1β sustains the inflammatory microenvironment in breast cancer.
+### 2019_2023: 23 candidates
+- PMID:38213050  -- [CD274,CD80] The Association of Immune Cell Infiltration with Metastasis Location in De Novo Metastatic Triple Negative Breast Cancer
+- PMID:37768345 PMC10991109 -- [PDCD1LG2] An alternatively spliced PD-L1 isoform PD-L1∆3, and PD-L2 expression in breast cancers: implications for eligibility sco
+- PMID:36460337 PMC9723957 OA [CD274] Anti-TGF-β/PD-L1 bispecific antibody promotes T cell infiltration and exhibits enhanced antitumor activity in triple-neg
 - PMID:37162544 PMC10173802 OA [CD80] Anti-triple-negative breast cancer metastasis efficacy and molecular mechanism of the STING agonist for innate immune pa
-- PMID:37404831 PMC10315498 OA [CD80] Breast cancer associated CD169 + macrophages possess broad immunosuppressive functions but enhance antibody secretion by
-- PMID:37178414 PMC10284980 OA [PDCD1LG2] Establishment of a N1-methyladenosine-related risk signature for breast carcinoma by bioinformatics analysis and experim
+- PMID:37759316 PMC10536751 OA [PDCD1] Clinical implications of aberrant PD-1 expression for acute leukemia prognosis.
+- PMID:37294948 PMC10477829 OA [CD80] Discovery and Preclinical Characterization of XMT-1660, an Optimized B7-H4-Targeted Antibody-Drug Conjugate for the Trea
+- PMID:38102446  -- [CD274] Evaluation of immune density, PD-L1, and CXCR4 expressions in metaplastic breast carcinoma to predict potential immunoth
+- PMID:37961947  -- [CD274] Evaluation of tumor-infiltrating lymphocytes, PD-L1, and PIK3CA mutations and association with prognosis in HER2-positiv
 - PMID:None PMC10555415 OA [PDCD1] FRI253 Concurrent Adrenal Insufficiency And Hyperthyroidism In A Breast Cancer Patient Treated With Pembrolizumab Therap
-- PMID:37898871 PMC10770690 OA [CD80] Immunohistochemical study of the expressed cluster differentiation markers proteins type 20 and 56 in breast tissues fro
+- PMID:38201582 PMC10778345 OA [PDCD1] Ferroptosis Inducers Upregulate PD-L1 in Recurrent Triple-Negative Breast Cancer.
+- PMID:37152039 PMC10157209 OA [PDCD1] High VISTA expression is linked to a potent epithelial-mesenchymal transition and is positively correlated with PD1 in b
+- PMID:37985752 PMC10662283 OA [PDCD1LG2] Identifying a locus in super-enhancer and its resident NFE2L1/MAFG as transcriptional factors that drive PD-L1 expressio
+- PMID:37642903  -- [CD80] Immunohistological analysis of B7-H4, IDO1, and PD-L1 expression and tumor immune microenvironment based on triple-negat
 - PMID:37795441 PMC10546427 OA [CD80] Integrative dissection of 5-hydroxytryptamine receptors-related signature in the prognosis and immune microenvironment o
 - PMID:37383199 PMC10293725 OA [PDCD1LG2] KYNU-related transcriptome profile and clinical outcome from 2994 breast tumors.
+- PMID:37686163 PMC10487900 OA [PDCD1LG2] PD-L1 Downregulation and DNA Methylation Inhibition for Molecular Therapy against Cancer Stem Cells in Hepatocellular Ca
 - PMID:37906592  -- [CD274] PD-L1-mediated immune evasion in triple-negative breast cancer is linked to the loss of ZNF652.
-- PMID:38070139  -- [PDCD1] PROGRAMMED CELL DEATH LIGAND 1 (PD-L1) EXPRESSION IN TRIPLE NEGATIVE BREAST CANCER CASES IN BENIN CITY.
-- PMID:38107057 PMC10724500 OA [CD274] STAT4 facilitates PD-L1 level via IL-12R/JAK2/STAT3 axis and predicts immunotherapy response in breast cancer.
-- PMID:37895248 PMC10606556 OA [PDCD1LG2] Survival and Enrichment Analysis of Epithelial-Mesenchymal Transition Genes in Bladder Urothelial Carcinoma.
-- PMID:38081884 PMC10713618 OA [CD80] THEM6 is a prognostic biomarker for breast cancer and is associated with immune infiltration.
-- PMID:37212960  -- [PDCD1] The PD-1 single-nucleotide polymorphism rs11568821 and rs2227981 as a novel prognosis model in a triple-negative breast 
-- PMID:34545132 PMC8452722 OA [PDCD1LG2] The immunotherapy candidate TNFSF4 may help the induction of a promising immunological response in breast carcinomas.
+- PMID:38070139  -- [CD274] PROGRAMMED CELL DEATH LIGAND 1 (PD-L1) EXPRESSION IN TRIPLE NEGATIVE BREAST CANCER CASES IN BENIN CITY.
+- PMID:37006239 PMC10060638 OA [PDCD1LG2] Pan-cancer analysis identifies PD-L2 as a tumor promotor in the tumor microenvironment.
+- PMID:36281760  -- [PDCD1] Programmed cell death 1 and programmed cell death ligand 1 expression in invasive breast carcinoma using CAL10 and NAT10
+- PMID:37794509 PMC10548745 OA [CD80] The loss of B7-H4 expression in breast cancer cells escaping from T cell cytotoxicity contributes to epithelial-to-mesen
+- PMID:37882915  -- [PDCD1] The upregulation of immune checkpoints after photodynamic therapy reducing immune effect for treating breast cancer.
 - PMID:36901916 PMC10003642 OA [PDCD1LG2] Variable Intrinsic Expression of Immunoregulatory Biomarkers in Breast Cancer Cell Lines, Mammospheres, and Co-Cultures.
-### pre_2019: 19 candidates
-- PMID:30607158 PMC6310715 OA [CD274,CD80,PDCD1LG2] miR-195/miR-497 Regulate CD274 Expression of Immune Regulatory Ligands in Triple-Negative Breast Cancer.
+### pre_2019: 22 candidates
 - PMID:28579282  -- [CD274,PDCD1] A radiosensitivity gene signature and PD-L1 status predict clinical outcome of patients with invasive breast carcinoma i
-- PMID:29587679 PMC5870240 OA [CD80,PDCD1] Activated innate lymphoid cell populations accumulate in human tumour tissues.
-- PMID:30288360 PMC6169572 -- [CD274,CD80] IL-6 augments IL-4-induced polarization of primary human macrophages through synergy of STAT3, STAT6 and BATF transcript
+- PMID:30607158 PMC6310715 OA [CD80,PDCD1LG2] miR-195/miR-497 Regulate CD274 Expression of Immune Regulatory Ligands in Triple-Negative Breast Cancer.
 - PMID:30324115 PMC6175593 -- [CD80] A Survey on the Role of Interleukin-10 in Breast Cancer: A Narrative.
-- PMID:28299476 PMC5410215 OA [PDCD1LG2] A comparison of the molecular subtypes of triple-negative breast cancer among non-Asian and Taiwanese women.
-- PMID:30213946 PMC6137146 OA [PDCD1] A small molecule targeting myoferlin exerts promising anti-tumor effects on breast cancer.
+- PMID:29587679 PMC5870240 OA [PDCD1] Activated innate lymphoid cell populations accumulate in human tumour tissues.
 - PMID:26942414 PMC5216091 OA [CD80] Altered expression of major immune regulatory molecules in peripheral blood immune cells associated with breast cancer.
+- PMID:26942059 PMC4760282 OA [PDCD1LG2] B7-H4 is a positive regulator of antitumor immunity.
+- PMID:30112019 PMC6090468 OA [CD80] Combined diagnosis of breast cancer in the early stage by MRI and detection of gene expression.
+- PMID:29721184 PMC5922378 OA [PDCD1LG2] Correlation between lower balance of Th2 helper T-cells and expression of PD-L1/PD-1 axis genes enables prognostic predi
 - PMID:30241942  -- [CD274] ERα is a negative regulator of PD-L1 gene transcription in breast cancer.
 - PMID:30139555  -- [CD274] Effect of anthracycline and taxane on the expression of programmed cell death ligand-1 and galectin-9 in triple-negative
 - PMID:29447919  -- [PDCD1] Expression of programmed cell death protein 1 (PD-1) and indoleamine 2,3-dioxygenase (IDO) in the tumor microenvironment
-- PMID:28652380 PMC5628128 -- [PDCD1LG2] Immune Escape in Breast Cancer During In Situ to Invasive Carcinoma Transition.
-- PMID:28791367 PMC5647040 OA [CD80] Molecular mechanisms of breast cancer metastasis by gene expression profile analysis.
-- PMID:30002742 PMC5996449 OA [PDCD1LG2] Predicting and Understanding Cancer Response to Treatment.
-- PMID:29902298 PMC6139049 -- [PDCD1LG2] Prevalence of PDL1 Amplification and Preliminary Response to Immune Checkpoint Blockade in Solid Tumors.
-- PMID:30443687  -- [CD274] Radiotherapy with the anti-programmed cell death ligand-1 immune checkpoint blocker avelumab: acute toxicities in triple
-- PMID:30301506  -- [PDCD1] SMAR1 promotes immune escape of Tri-negative Breast Cancer through a mechanism involving T-bet/PD-1 Axis.
+- PMID:29933930  -- [CD274] JAK2 and PD-L1 Amplification Enhance the Dynamic Expression of PD-L1 in Triple-negative Breast Cancer.
+- PMID:25349132 PMC4322919 -- [PDCD1LG2] PD-1, PD-L1, PD-L2 expression in the chordoma microenvironment.
+- PMID:30230111 PMC6724200 -- [PDCD1] PD-L1 expression and CD8-positive T cells are associated with favorable survival in HER2-positive invasive breast cancer
+- PMID:30037229 PMC6127800 OA [CD274] Peptide-Based 68 Ga-PET Radiotracer for Imaging PD-L1 Expression in Cancer.
+- PMID:27457217 PMC5055166 OA [PDCD1LG2] Prognostic value of HMGB1 in early breast cancer patients under neoadjuvant chemotherapy.
+- PMID:29923634  -- [CD274] Radioimmunoimaging and targeting treatment in an immunocompetent murine model of triple-negative breast cancer using rad
+- PMID:29421981  -- [PDCD1] Standing in the GAP : To formulate a novel radioimmunotherapy regime to improve the long-term outcome in breast cancer.
+- PMID:30603685 PMC6300616 OA [CD80] Targeting B7-H1 (PD-L1) sensitizes cancer cells to chemotherapy.
+- PMID:30356816 PMC6190749 OA [PDCD1] The Antitumor Activity of Combinations of Cytotoxic Chemotherapy and Immune Checkpoint Inhibitors Is Model-Dependent.
 - PMID:29038297 PMC5668177 -- [PDCD1LG2] Tumor PDCD1LG2 (PD-L2) Expression and the Lymphocytic Reaction to Colorectal Cancer.
-- PMID:30498278 PMC6255743 OA [PDCD1] Update Breast Cancer 2018 (Part 3) - Genomics, Individualized Medicine and Immune Therapies - in the Middle of a New Era
+- PMID:30348199 PMC6198508 OA [CD80] Tumor-derived granulocyte colony-stimulating factor diminishes efficacy of breast tumor cell vaccines.
 
 ## Exact full-text sentences (copy a sentence verbatim to use it as a quote)
 ### PMC6310715 PMID:30607158 2018 miR-195/miR-497 Regulate CD274 Expression of Immune Regulatory Ligands in Triple-Negative Breast Can
@@ -138,37 +145,29 @@ Many match a receptor through an established class of drug (for example HER2 the
 - Scatter-plot analysis (Figure 4E-4L) revealed negative correlations between RAD51C expression and CCL2 (r=−0.107; P=3.67×10⁻⁴), CCL5 (r=−0.127; P=2.57×10⁻⁵), CXCR3 (r=−0.167; P=2.54×10⁻⁸), CCR5 (r=−0.135; P=7.23×10⁻⁶), PDCD1 (r=−0.137; P=5.54×10⁻⁶), CD274 (r=−0.126; P=2.62×10⁻⁵), TGFB1 (r=−0.301; P<2.20×10⁻¹⁶), and TIGIT (r=−0.100; P=8.78×10⁻⁴).
 - Correlation between immunogenic factors and RAD51C expression across multiple cancer types. (A-D) Association of pan-cancer RAD51C expression with immune-cell chemokines (A), chemokine receptors (B), immunostimulators (C), and immunoinhibitors (D). (E-L) Scatter-plot analysis showing negative correlations between RAD51C expression and the following immune-related molecules: chemokines CCL2 (E) and CCL5 (F); chemokine receptors CXCR3 (G) and CCR5 (H); and immune checkpoint molecules PDCD1 (I), CD274 (J), TGFB1 (K), and TIGIT (L).
 - Meanwhile, high RAD51C expression coincided with the decreased expression of CCL5, CXCR3, CCR5, PDCD1, and CD274 (Figure 4F-4J).
-### PMC5870240 PMID:29587679 2018 Activated innate lymphoid cell populations accumulate in human tumour tissues.
-- Binding of CTLA-4 to its natural ligands CD80 and CD86 can induce apoptosis and clonal deletion of activated human T cells [31].
-### PMC9132954 PMID:35614183 2022 Comprehensive Analysis of Prognostic and immune infiltrates for FOXPs Transcription Factors in Human
-- Additionally, FOXP3 has a significant positive correlation with PDCD1, CD274, CTLA4 and TMB in breast cancer, and FOXP3 expression showed a statistically significant correlation with infiltration of immune cells.
-- FOXPs and immune checkpoints mutation analysis and the relationship between the expression of FOXPs and immune checkpoints genes (PDCD1, CD274, CTLA4) in BRCA. (A) Landscape of FOXPs and immune checkpoint alteration in Breast Invasive Carcinoma (cBioPortal). (B) FOXP3 has a significant positive correlation with PDCD1, CD274, CTLA4, but FOXP1, 2, 4 didn’t.
-### PMC10659707 PMID:37986367 2023 Construction and validation of a transient receptor potential-related long noncoding RNA signature f
-- Therefore, the ggplot2, ggpubr and ggExtra R packages (v1.13.0; https://www.bioconductor.org/packages/devel/bioc/html/DiscoRhythm.html) were employed to elucidate the correlation between the TRP-associated lncRNAs risk model and the expression of immune checkpoint blockade (ICB) related genes, including PD1, CD274, LAG3, CTLA4, and TIM3.
-- As shown in Figure 10, the expression levels of 5 key ICB genes were elevated in low-risk group both in training set and validation set, including PD1, CD274, LAG3, CTLA4 as well as TIM3(P < .05). simultaneously, the transcriptional expression of important mismatch repair genes in each tumor specimen were assessed and compared.
-- The expression levels of PD1 (A), CD274 (B), CTLA4 (C), LAG3 (D) and TIM3 (E) in high- and low- risk groups in training set (P < .01).
-- The expression levels of PD1 (F), CD274 (G), CTLA4 (H), LAG3 (I) and TIM3 (J) in high- and low-risk groups in validation set (P < .01).
-### PMC10778345 PMID:38201582 2023 Ferroptosis Inducers Upregulate PD-L1 in Recurrent Triple-Negative Breast Cancer.
-- In breast cancer, CD274 expression is associated with overall survival.
-- Breast tumors presenting high expression of CD274 upregulated some ferroptosis drivers associated with prognosis: IDO1, IFNG and TNFAIP3.
-- The tumor expression of CD274, TNFAIP3, IFNG and IDO1, in a biopsy of breast ductal carcinoma, was confirmed at the protein level (4) Conclusions: Ferroptosis inducers upregulate PD-L1 in TNBC cells, known to be an effective target of immunotherapy in high-risk early TNBC patients who received neo-adjuvant therapy.
-- Basal and TNBC tumors highly expressed CD274 and ferroptosis drivers: IFNG, TNFAIP3 and IDO1.
-- In breast tumors from the TCGA cohort, the expression of CD274 is associated with overall survival, and tumors presenting high expression levels of CD274 upregulated some ferroptosis-driver genes also associated with prognosis, like IDO1, IFNG and TNFAIP3.
-- The tumoral expression of CD274, TNFAIP3, IFNG and IDO1 in biopsy of breast ductal carcinoma was confirmed at the protein level via immunohistochemistry imaging.
-### PMC10774071 PMID:38197075 2023 HTRA1 expression is associated with immune-cell infiltration and survival in breast cancer.
-- Among them, PDCD1 [programmed cell death protein 1 (PD-1)], CD274 [programmed cell death ligand 1 (PD-L1)], CTLA4 and LAG3 are important immune checkpoint markers that are associated with tumor immune escape (28); TIGIT, HAVCR2, LAYN, and CXCL3 are T cell exhaustion markers; IFNG [interferon γ (IFN-γ)], IL2 [interleukin 2 (IL-2)], GZMB (granzyme B), and PRF1 (perforin) are T cell effector function markers.
-- Regarding immune cell markers, HTRA1 expression was positively correlated with specific biomarkers for CD8+ T cells (CD8A, CD8B), TFH (BCL6), Th1 (T-bet/TBX21, STAT4), Th2 (CCR3, GATA3, STAT5A, STAT6), Th9 (IRF4, PU.1/SPI1, TGFBR2), Th17 (IL-21R, IL-23R, STAT3), Th22 (AHR, CCR10), Treg (CCR8, FOXP3), M1 macrophage (COX2/PTGS2, INOS/NOS2), M2 macrophage (CD206/MRC1, CD115/CSF1R), and TAM (PDCD1LG2, CD80, CD40); whereas it was negatively correlated with biomarkers for B cells (CD38), Th1 (IL2RB2), and Th17 (IL-17A) in BRCA (Table S4).
-- In BRCA tissues, HTRA1 expression showed a positive correlation with the levels of CD274 (PD-L1), TIGIT, HAVCR2, LAYN, IL2 (IL-2), PRF1 (perforin), and TP53.
-- The correlation between HTRA1 expression and immuno-related markers in BRCA (Spearman correlation). (A-D) Correlation of HTRA1 expression and immune checkpoint marker PDCD1 (PD-1), CD274 (PD-L1), CTLA4 and LAG3. (E-H) Correlation of HTRA1 expression and T cell exhaustion marker TIGIT, HAVCR2, LAYN, and CXCL3. (I-L) Correlation of HTRA1 expression and T cell effector function marker IFNG (IFN-γ), IL2 (IL-2), GZMB (granzyme B), and PRF1 (perforin). (M) Correlation of HTRA1 expression and MKI67 (Ki-67). (N) Correlation of HTRA1 expression and TP53.
-- HTRA1, high temperature requirement A1; BRCA, breast cancer; PDCD1 (PD-1), programmed cell death 1; PD-L1, programmed cell death 1 ligand 1; CTLA4, cytotoxic T-lymphocyte associated protein 4; LAG3, lymphocyte activating 3; TIGIT, T cell immunoreceptor with Ig and ITIM domains; HAVCR2, hepatitis A virus cellular receptor 2; LAYN, layilin; CXCL3, C-X-C motif chemokine ligand 3; IFNG (IFN-γ), interferon gamma; IL-2, interleukin 2; GZMB, granzyme B; PRF1 (perforin), perforin 1; MKI67 (Ki67), marker of proliferation Ki-67; TP53, tumor protein p53.
-### PMC13504141 PMID:42268522 2026 A prognostic model for breast cancer based on mitochondria-associated endoplasmic reticulum membrane
-- It predicted a heightened likelihood of benefit from anti-PD-1 blockade in the low-risk group, whereas the association with anti-CTLA-4 response was less pronounced (Fig. 7B).Interrogation of a panel of 43 canonical immune checkpoint molecules revealed a distinct expression pattern, with transcripts for PDCD1 (PD-1), CD274 (PD-L1), PDCD1LG2 (PD-L2), and CTLA-4 being significantly more abundant in tumors from the low-risk group (P < 0.001).
-### PMC13748290 PMID:43011255 2026 Characterization and ex vivo functional properties of NKG2C&lt;sup&gt;+&lt;/sup&gt; NK cells with ad
-- As expected, the addition of total NK cells enhanced DC maturation in response to TRZ-opsonized tumor cells, as evidenced by increased CD80 and CD86 expression and a higher proportion of CD83+ DCs (Supplementary Figure 4B).
-- Purified NK-cell subsets were then co-cultured with immature monocyte-derived DCs in the presence or absence of BT474 cells, either untreated or opsonized with trastuzumab (TRZ). (B) Expression of DCs maturation markers, CD83 (left), CD80 (middle) and CD86 (right), after co-culture with BT-474 cells plus TRZ, modulated by aNK or cNK cells (n=5) Wald-test.
-- Although both subsets increased CD80 expression, only aNK cells significantly enhanced CD83 and CD86 expression in the presence of TRZ.
+### PMC13374488 PMID:42448430 2026 Anti-PD1-IL18 immunoconjugate promotes effector T cell-mediated antitumor immunity.
+- Briefly, NK92 cells were transduced using an EF1ɑ driven lentiviral expression construct to express the human PD-1 gene sequence and a blasticidin marker for selection (PDCD1 NM_005018; vector VB210226-1046xyn, LPP-B0169-Lv156-200, Biocat).
+- To characterize PD-1+IL-18R+ T cells across cancer types, we assessed the enrichment of co-expressed PDCD1, IL18R1 and IL18RAP transcripts across the Tumor Immune Cell Atlas covering 13 solid malignancies30 (figure 5A, online supplemental figure 6A).
+- High enrichment scores (hereafter referred to as PDCD1-IL18R signature) were almost exclusively confined to CD4+ and CD8+ T cells, with minimal enrichment observed in other lymphoid or myeloid lineages (figure 5B).
+- Within each lineage, we identified cells with high versus low expression of the PDCD1-IL18R signature (online supplemental figure 7C-F).
+- In CD8+ T cells, PDCD1-IL18R signature-high cells significantly enriched for exhausted (Tex) phenotypes (terminal Tex, GZMK+ Tex) in both datasets.
+- Consistent with prior reports acknowledging similar PDCD1, IL18R1, and IL18RAP expressing tumor-reactive effector CD8+ T-cell subsets in human lung cancer digests treated with PD1-IL2v,15 these findings indicate that PD-1+IL-18R+ T cells constitute a recurrent intratumoral population across human cancers whose anti-tumor activity may be further amplified by aPD1-IL18mut treatment.
 ### PMC13568575 PMID:42616478 2026 Conserved miRNA regulators of PD-1/PD-L1 in glioblastoma and colorectal cancer.
 - Correlation analysis revealed significant inverse associations between several miRNAs and checkpoint gene expression, including moderate inverse correlations for CD274–miR-106a-5p in GBM, CD274–miR-20a-5p in CRC and PDCD1LG2–miR-20a-5p in both cancers.
 - As expected, PDCD1 expression showed stronger associations with T-cell populations than CD274, supporting the notion that bulk PDCD1 expression largely reflects immune-cell infiltration rather than tumour-cell intrinsic expression (Table 3).Table 3.Correlation of gene expression and immune cell infiltration.
 - GBM – glioblastoma, COAD – colon adenocarcinoma, Treg – regulatory T cells, NK cells – natural killer cells.Table showing immune cell correlations with PDCD1 and CD274 in GBM and COAD.The table has five columns: unnamed, PDCD1 GBM, PDCD1 COAD, CD274 GBM, CD274 COAD.
 - They showed reproducible differences between tumour and normal tissue, significant associations with OS and/or DFS, and largely inverse correlations with CD274 and PDCD1/PDCDLG2 expressions across multiple independent datasets.
+### PMC13694708 PMID:42919899 2026 Dysregulation of the Hippo pathway enhances PD-L2 transcription to promote immune evasion in head an
+- Among the T cell-inflamed GEPs, PDCD1LG2 was the most highly expressed in LATS1/2 KO cells compared to WT CAL27 cells, as well as CTGF, CYR61, and CD274 (PD-L1) (Fig. 3c and Supplementary Fig. 5b).
+### PMC13785659 PMID:43058149 2026 Immune landscape in PD-L1- and TROP2-positive triple-negative breast cancer.
+- Transcriptome and clinical data from 1,500 primary TNBC patients were analyzed to compare immune-related gene expression patterns between high and low expression of CD274 (PD-L1), TACSTD2 (TROP2), and PDCD1 (PD1).
+- The monoclonal antibody pembrolizumab targets the PD1 receptor on T cells, which is encoded by the PDCD1 gene.
+- This study aimed to investigate the gene expression differences in TNBC samples based on hormone receptor and HER2 receptor status, CD274 (PD-L1), TACSTD2 (TROP2), and PDCD1 (PD1) gene expression data, and TNBC subgroups.
+- TACSTD2 and PDCD1 expression data were available for all patients (n = 1500), whereas CD274 expression data were available for a subset of 802 patients with early-stage TNBC.
+- In the third analysis, we compared PD1+ and PD1- cohorts of TNBC tumor samples, based on the expression of the PDCD1 gene.
+- Mann–Whitney test comparing the gene expression for all immune-related genes was evaluated in TNBC patients expressing PD-L1 (CD274), TROP2 (TACSTD2), and PD1 (PDCD1) at low and high expression levels.
+### PMC13849617 PMID:43161789 2026 Soluble immune checkpoints proteins are significantly associated with the susceptibility of renal ce
+- Compared to normal tissues, ccRCC tumor tissues showed significantly increased expression of PDCD1 (PD-1), CD274 (PD-L1), CTLA4, BTLA, LAG3, IDO1 (IDO), TNFRSF14 (HVEM), CD27, TNFRSF9 (CD137), and CD28.
+- The expression of CD80 and PDCD1LG2 (PD-L2) was significantly lower in ccRCC tumor tissues than in normal tissues (Table S6).
+- CTLA-4 competes with CD28 to bind their common ligands, CD80 and CD86, constituting the most definitely characterized regulatory T cell pathway [24].
+- Additionally, compared with healthy controls, the median levels of sCTLA-4 in patients with basal cell carcinoma (BCC) increased by 15.9-fold and were significantly positively correlated with the expression of transforming growth factor-β1 (TGF-β1) [26]. sCTLA-4 was found to have immunosuppressive capabilities like CTLA-4 by binding with CD80 and CD86, thereby inhibiting lymphocyte activation [27, 28].

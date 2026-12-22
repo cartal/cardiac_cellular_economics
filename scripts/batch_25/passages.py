@@ -16,6 +16,7 @@ Commands (all take the programme directory first):
   add     add papers by PMID, PMCID or DOI, for example those that Undermind
           found but the prefetch did not
   search  rank sentences for a query, as JSON
+  read    one paper's paragraphs in order, for the few papers a worker judges in full
   stats   what the index holds
 
 Examples:
@@ -135,7 +136,9 @@ def index_many(db: sqlite3.Connection, metas: list[dict[str, Any]], threads: int
     return counts
 
 
-def build(programme_dir: Path, maximum: int, threads: int) -> dict[str, int]:
+def build(programme_dir: Path, maximum: int, threads: int, rebuild: bool = False) -> dict[str, int]:
+    if rebuild:
+        (programme_dir / DB_NAME).unlink(missing_ok=True)
     prefetch = json.loads((programme_dir / "prefetch.json").read_text(encoding="utf-8"))
     candidates = sorted(prefetch["literature"],
                         key=lambda h: (h["era"] != "2024_2026", -len(h["genes"]), -int(h["year"] or 0)))
@@ -188,18 +191,56 @@ def add(programme_dir: Path, identifiers: list[str], threads: int) -> list[dict[
 
 
 # --------------------------------------------------------------------------- search
-def match_expression(query: str, require_all: bool) -> str:
-    tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9_\-]*", query)
-    return (" AND " if require_all else " OR ").join(f'"{t}"' for t in tokens)
+OPERATORS = {"AND", "OR", "NOT", "NEAR"}
+UK_TO_US = [("our", "or"), ("lling", "ling"), ("lled", "led"), ("isation", "ization"), ("ised", "ized"),
+            ("ising", "izing"), ("ise", "ize"), ("oe", "e"), ("aem", "em")]
+US_TO_UK = [("tumor", "tumour"), ("signaling", "signalling"), ("estrogen", "oestrogen"), ("behavior", "behaviour"),
+            ("anemia", "anaemia"), ("edema", "oedema"), ("color", "colour"), ("ization", "isation"),
+            ("ized", "ised"), ("izing", "ising"), ("ize", "ise")]
+
+
+def spelling_variants(token: str) -> set[str]:
+    """British and American spellings, so 'tumour' finds 'tumor' and 'signalling' finds 'signaling'."""
+    out = {token}
+    lower = token.lower()
+    for uk, us in UK_TO_US:
+        if uk in lower:
+            out.add(lower.replace(uk, us))
+    for us, uk in US_TO_UK:
+        if us in lower:
+            out.add(lower.replace(us, uk))
+    return out
+
+
+def load_aliases(programme_dir: Path) -> dict[str, list[str]]:
+    path = programme_dir / "prefetch.json"
+    if not path.exists():
+        return {}
+    ot = json.loads(path.read_text(encoding="utf-8")).get("opentargets", {})
+    return {symbol.upper(): info.get("aliases", []) for symbol, info in ot.items() if isinstance(info, dict)}
+
+
+def match_expression(query: str, require_all: bool, aliases: dict[str, list[str]] | None = None) -> str:
+    """FTS5 expression: spelling variants and known gene aliases are alternatives for each word."""
+    aliases = aliases or {}
+    parts = []
+    for token in re.findall(r"[A-Za-z0-9][A-Za-z0-9_\-]*", query):
+        if token in OPERATORS:
+            continue
+        variants = spelling_variants(token) | set(aliases.get(token.upper(), []))
+        parts.append("(" + " OR ".join(f'"{v}"' for v in sorted(variants)) + ")" if len(variants) > 1
+                     else f'"{token}"')
+    return (" AND " if require_all else " OR ").join(parts)
 
 
 def search(programme_dir: Path, query: str, k: int, since: int | None, depth: str | None,
            require_all: bool) -> list[dict[str, Any]]:
     """Sentences containing every query word first, then, unless --all, those containing any."""
-    hits = ranked(programme_dir, match_expression(query, True), k, since, depth)
+    aliases = load_aliases(programme_dir)
+    hits = ranked(programme_dir, match_expression(query, True, aliases), k, since, depth)
     if not require_all and len(hits) < k:
         seen = {h["verbatim_quote"] for h in hits}
-        hits += [h for h in ranked(programme_dir, match_expression(query, False), k * 2, since, depth)
+        hits += [h for h in ranked(programme_dir, match_expression(query, False, aliases), k * 2, since, depth)
                  if h["verbatim_quote"] not in seen][: k - len(hits)]
     return hits
 
@@ -245,6 +286,27 @@ def ranked(programme_dir: Path, expression: str, k: int, since: int | None, dept
     return out
 
 
+def read(programme_dir: Path, paper_id: str, max_chars: int) -> dict[str, Any]:
+    """One paper's text from the index, in reading order, for the few papers a worker must judge in full."""
+    db = connect(programme_dir)
+    wanted = paper_id.replace("PMID:", "").replace("PMCID:", "").strip()
+    paper = db.execute("SELECT key, pmid, pmcid, year, title, depth FROM papers WHERE key=? OR pmid=? OR pmcid=?",
+                       (wanted, wanted, wanted.upper())).fetchone()
+    if not paper:
+        return {"found": False, "hint": "add it first with: passages.py add <dir> <id>"}
+    text = [row[0] for row in db.execute("SELECT text FROM paragraphs WHERE key=? ORDER BY id", (paper[0],))]
+    db.close()
+    body, used = [], 0
+    for paragraph in text:
+        if body and used + len(paragraph) > max_chars:
+            break
+        body.append(paragraph)
+        used += len(paragraph)
+    return {"found": True, "source_id": f"PMID:{paper[1]}" if paper[1] else paper[2], "pmcid": paper[2],
+            "year": paper[3], "title": paper[4], "retrieval_depth": paper[5],
+            "paragraphs_shown": len(body), "paragraphs_total": len(text), "text": body}
+
+
 def stats(programme_dir: Path) -> dict[str, Any]:
     db = connect(programme_dir)
     by_depth = dict(db.execute("SELECT depth, COUNT(*) FROM papers GROUP BY depth"))
@@ -261,6 +323,7 @@ def main() -> None:
     b.add_argument("programme_dir", type=Path)
     b.add_argument("--max", type=int, default=80, dest="maximum", help="open-access papers to read in full")
     b.add_argument("--threads", type=int, default=8)
+    b.add_argument("--rebuild", action="store_true", help="delete the index first (papers added by hand are lost)")
     a = sub.add_parser("add")
     a.add_argument("programme_dir", type=Path)
     a.add_argument("ids", nargs="+")
@@ -272,16 +335,22 @@ def main() -> None:
     s.add_argument("--since", type=int)
     s.add_argument("--depth", choices=["full_text_xml", "abstract"])
     s.add_argument("--all", action="store_true", dest="require_all", help="require every word")
+    r = sub.add_parser("read")
+    r.add_argument("programme_dir", type=Path)
+    r.add_argument("paper_id")
+    r.add_argument("--max-chars", type=int, default=24000)
     t = sub.add_parser("stats")
     t.add_argument("programme_dir", type=Path)
     args = parser.parse_args()
 
     if args.command == "build":
-        result: Any = build(args.programme_dir, args.maximum, args.threads)
+        result: Any = build(args.programme_dir, args.maximum, args.threads, args.rebuild)
     elif args.command == "add":
         result = add(args.programme_dir, args.ids, args.threads)
     elif args.command == "search":
         result = search(args.programme_dir, args.query, args.k, args.since, args.depth, args.require_all)
+    elif args.command == "read":
+        result = read(args.programme_dir, args.paper_id, args.max_chars)
     else:
         result = stats(args.programme_dir)
     print(json.dumps(result, indent=1, ensure_ascii=False))

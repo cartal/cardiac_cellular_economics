@@ -13,10 +13,18 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath NRG1 -> ITGAV (ligand_to_receptor, sign ?, curation 1, refs ConnectomeDB2025:20682778)
 - OmniPath NRG1 -> ITGB3 (ligand_to_receptor, sign ?, curation 1, refs ConnectomeDB2025:20682778)
 - OmniPath NRG1 -> PTK2 (ligand_to_receptor, sign +, curation 2, refs ProtMapper:18801360, ProtMapper:12753909)
+- SIGNOR SIGNOR-122053 NRG1 -> ERBB4: up-regulates, PMID 14967450
 - SIGNOR SIGNOR-26875 NRG1 -> ERBB2: up-regulates [BTO:0000150], PMID 7514177
 - SIGNOR SIGNOR-26878 NRG1 -> ERBB3: up-regulates [BTO:0000150], PMID 7514177
 - SIGNOR SIGNOR-26061 NRG1 -> ERBB3: up-regulates, PMID 7477375
-- SIGNOR SIGNOR-122053 NRG1 -> ERBB4: up-regulates, PMID 14967450
+- SIGNOR SIGNOR-106500 EGFR -> ERBB2: up-regulates, PMID 11279155
+- SIGNOR SIGNOR-236523 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236479 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
+- SIGNOR SIGNOR-236531 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
+- SIGNOR SIGNOR-167650 EGFR -> PTK2: up-regulates, PMID 20802513
+- SIGNOR SIGNOR-167646 EGFR -> PTK2: up-regulates, PMID 20802513
+- SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-147838 ERBB2 -> EGFR: up-regulates, PMID 8816440
 - SIGNOR SIGNOR-278474 ERBB2 -> EGFR: up-regulates activity, PMID 23027125
@@ -30,17 +38,6 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-34752 EGFR -> ERBB3: up-regulates [BTO:0000150], PMID 7929151
 - SIGNOR SIGNOR-236475 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-251093 EGFR -> EGFR: up-regulates activity, PMID 10635327
-- SIGNOR SIGNOR-106500 EGFR -> ERBB2: up-regulates, PMID 11279155
-- SIGNOR SIGNOR-236523 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236479 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-236531 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-167650 EGFR -> PTK2: up-regulates, PMID 20802513
-- SIGNOR SIGNOR-167646 EGFR -> PTK2: up-regulates, PMID 20802513
-- SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-21211 ERBB2 -> ERBB2: down-regulates, PMID 1706616
-- SIGNOR SIGNOR-124856 ERBB2 -> ERBB2: up-regulates [BTO:0000150], PMID 15156151
-- SIGNOR SIGNOR-278200 ERBB2 -> ERBB3: up-regulates activity, PMID 23912457
 - SIGNOR SIGNOR-251130 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
 - SIGNOR SIGNOR-43844 ERBB2 -> ERBB4: up-regulates, PMID 8816440
 - SIGNOR SIGNOR-251128 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
@@ -52,18 +49,21 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-99569 ERBB2 -> ERBB3: up-regulates, PMID 12648465
 - SIGNOR SIGNOR-251127 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
 - SIGNOR SIGNOR-278475 ERBB2 -> PTK2: up-regulates activity, PMID 27638858
+- SIGNOR SIGNOR-21211 ERBB2 -> ERBB2: down-regulates, PMID 1706616
+- SIGNOR SIGNOR-124856 ERBB2 -> ERBB2: up-regulates [BTO:0000150], PMID 15156151
+- SIGNOR SIGNOR-278200 ERBB2 -> ERBB3: up-regulates activity, PMID 23912457
 - SIGNOR SIGNOR-257718 ITGB3 -> PTK2: up-regulates activity, PMID 15688067
 - ... 8 more SIGNOR edges in prefetch.json
 
 ## Tractability and clinical precedence (Open Targets)
-- NRG1: SM none; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
-- EGFR: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 82 clinical candidates, 17 in breast cancer (AFATINIB, AFATINIB DIMALEATE, BMS-690514, BRIGATINIB, CANERTINIB DIHYDROCHLORIDE, CUDC-101); safety: ALT increase, AST increase, Diarrhea, Hepatotoxicity
-- ERBB2: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 48 clinical candidates, 29 in breast cancer (AFATINIB, ANVATABART OPADOTIN, BMS-690514, CANERTINIB DIHYDROCHLORIDE, CUDC-101, DACOMITINIB ANHYDROUS); safety: cardiotoxicity, heart disease, more sensitive to trastuzamab
-- ERBB3: SM Approved Drug,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 17 clinical candidates, 10 in breast cancer (ELGEMTUMAB, LUMRETUZUMAB, MM-111, PATRITUMAB, PATRITUMAB DERUXTECAN, POZIOTINIB); safety: no liability records (absence of records, not clearance)
-- ERBB4: SM Approved Drug,Structure with Ligand; AB UniProt loc high conf,GO CC high conf; 15 clinical candidates, 9 in breast cancer (AFATINIB, AFATINIB DIMALEATE, BMS-690514, CANERTINIB DIHYDROCHLORIDE, DACOMITINIB ANHYDROUS, NERATINIB); safety: no liability records (absence of records, not clearance)
-- ITGAV: SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,GO CC high conf; 9 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
-- ITGB3: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 11 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
-- PTK2: SM Advanced Clinical,Structure with Ligand; AB UniProt loc med conf,GO CC med conf; 7 clinical candidates, 0 in breast cancer (); safety: Hypertension, QT prolongation, Tumour promotion: increased metabolism and increased cell migration/invasion, abnormal platelet production and function
+- NRG1 (neuregulin 1; also Neuregulin-1, Pro-NRG1, ARIA, HRG, GGF): SM none; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- EGFR (epidermal growth factor receptor; also ERBB, ERBB1, HER1, ERRP): SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 82 clinical candidates, 17 in breast cancer (AFATINIB, AFATINIB DIMALEATE, BMS-690514, BRIGATINIB, CANERTINIB DIHYDROCHLORIDE, CUDC-101); safety: ALT increase, AST increase, Diarrhea, Hepatotoxicity
+- ERBB2 (erb-b2 receptor tyrosine kinase 2; also CD340, HER2, MLN19, NEU, NGL): SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 48 clinical candidates, 29 in breast cancer (AFATINIB, ANVATABART OPADOTIN, BMS-690514, CANERTINIB DIHYDROCHLORIDE, CUDC-101, DACOMITINIB ANHYDROUS); safety: cardiotoxicity, heart disease, more sensitive to trastuzamab
+- ERBB3 (erb-b2 receptor tyrosine kinase 3; also HER3): SM Approved Drug,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 17 clinical candidates, 10 in breast cancer (ELGEMTUMAB, LUMRETUZUMAB, MM-111, PATRITUMAB, PATRITUMAB DERUXTECAN, POZIOTINIB); safety: no liability records (absence of records, not clearance)
+- ERBB4 (erb-b2 receptor tyrosine kinase 4; also 4ICD, E4ICD, HER4, ALS19, p180erbB4): SM Approved Drug,Structure with Ligand; AB UniProt loc high conf,GO CC high conf; 15 clinical candidates, 9 in breast cancer (AFATINIB, AFATINIB DIMALEATE, BMS-690514, CANERTINIB DIHYDROCHLORIDE, DACOMITINIB ANHYDROUS, NERATINIB); safety: no liability records (absence of records, not clearance)
+- ITGAV (integrin subunit alpha V; also CD51, MSK8, VNRA, VTNR): SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,GO CC high conf; 9 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- ITGB3 (integrin subunit beta 3; also GPIIIa, CD61, GP3A): SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 11 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- PTK2 (protein tyrosine kinase 2; also FRNK, PPP1R71, FAK, FAK1, FADK): SM Advanced Clinical,Structure with Ligand; AB UniProt loc med conf,GO CC med conf; 7 clinical candidates, 0 in breast cancer (); safety: Hypertension, QT prolongation, Tumour promotion: increased metabolism and increased cell migration/invasion, abnormal platelet production and function
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
@@ -142,100 +142,88 @@ Many match a receptor through an established class of drug (for example HER2 the
 - NCT05177796 WITHDRAWN: Panitumumab and Pembrolizumab in Combination With Neoadjuvant Chemotherapy for the Treatment of Stage III-IV T | why: 0 participants recruited
 
 ## Primary-study candidates by era (title, PMID, open access)
-### 2024_2026: 40 candidates
-- PMID:42863323 PMC13679307 OA [EGFR,ERBB2,ERBB3] Cell-resolved spatial mapping of antibody-drug conjugate targets in breast cancer.
+### 2024_2026: 46 candidates
+- PMID:42863323 PMC13679307 OA [ERBB2,ERBB3] Cell-resolved spatial mapping of antibody-drug conjugate targets in breast cancer.
 - PMID:42938825 PMC13702652 OA [ITGAV,ITGB3] Defined Extracellular Matrix Contexts Rewire 3D Breast Cancer Cell Models: Effects of Sulfated Hyaluronan in the Express
-- PMID:42248463 PMC13330678 OA [ERBB3,ERBB4] Differential ErbB receptor dimerization modulates the ability of EGF receptor ligands to regulate metabolic flux.
-- PMID:42416488 PMC13337381 OA [ERBB3,ERBB4] Evaluation of HER2 status and characteristics by next-generation sequencing in breast cancer.
-- PMID:42666385 PMC13522128 OA [EGFR,ERBB2] MicroRNA cluster 7/17/155 as a potential driver for high-grade breast tumors transformation through EGFR-associated EMT.
-- PMID:43069873 PMC13789303 OA [ITGAV,ITGB3] Stigmasterol Inhibits Breast Cancer Stemness and Tumor Growth by Suppressing TGF-β/SMAD Signaling Pathway.
-- PMID:42719185 PMC13555607 OA [ERBB3,ERBB4] Trastuzumab-TKI combination in HER2-Positive tumors: a FAERS-Based safety profile and multimodal analysis of Tanespimyci
+- PMID:42432329  -- [PTK2] A truncated TNS3 isoform expressed in metastatic triple negative breast cancer stabilizes FAK and promotes lung metastas
 - PMID:42636671  -- [PTK2] Acid-activated Fe-doped layered double hydroxides coupling FAK blockade and chemodynamic therapy for triple-negative bre
 - PMID:42967513  -- [ITGAV] An Asp49 phospholipase A&lt;sub&gt;2&lt;/sub&gt; from Bothrops pictus impairs triple-negative breast cancer cell prolife
-- PMID:42732274 PMC13570578 OA [EGFR] Breast Carcinoma En Cuirasse: Proposal of a Novel Diagnostic Criterion.
+- PMID:43193842 PMC13885694 OA [NRG1] Association of &lt;i&gt;KRAS&lt;/i&gt; alteration with clinically relevant co-alterations in primary and metastatic panc
+- PMID:42436192 PMC13658008 OA [ERBB3] Breast cancer genomic subtype-specific copy number alterations in metastases.
+- PMID:42450262 PMC13361414 OA [EGFR] Complete Imaging Resolution of Ductal Carcinoma In Situ During Osimertinib Therapy for Synchronous EGFR Exon 19-Mutant N
 - PMID:None PMC13863181 OA [ERBB2] Correlation of GATA3 immunohistochemical expression with other prognostic factors of breast carcinoma
-- PMID:42767788  -- [ERBB2] Discordant pathologic response to neoadjuvant human epidermal growth factor receptor 2-directed therapy in primary breas
-- PMID:42882355 PMC13664427 OA [ITGB3] Expression Profiles of hsa-miR-4715-3p and hsa-miR-5000-3p in Breast Cancer: Findings from Functional and Regulatory Net
+- PMID:42362880  -- [ERBB4] Cyclin E1 Expression Predicts Poorer Outcome in HER2-positive Breast Cancer with Residual Disease after Neoadjuvant Chem
+- PMID:43128492  -- [ERBB2] Diagnostic challenges in atypical breast cancer presentations initially managed as occult breast cancer: a case report o
+- PMID:43103580  -- [ITGB3] Doxorubicin-loaded platelet-mimicking liposomes suppress postoperative metastasis of triple-negative breast cancer.
+- PMID:42416488 PMC13337381 OA [ERBB4] Evaluation of HER2 status and characteristics by next-generation sequencing in breast cancer.
+- PMID:42601812 PMC13476526 OA [EGFR] Exceptional Response of HER2-Positive Breast Cancer to Osimertinib: A Case Report.
+- PMID:41636910  -- [NRG1] Exercise training decreases Neuregulin-1 concentrations in HER2-positive breast cancer patients undergoing adjuvant tras
 - PMID:42875405 PMC13668767 OA [PTK2] FAK Mediated Coordination of Extracellular Matrix Remodeling and Cellular Mechanics Impairs Nanomedicine Delivery in Sol
 - PMID:42450320 PMC13362414 OA [PTK2] FAK and Pyk2: Paralogous Kinases with Opposing Roles in Vasculogenic Mimicry in Triple-Negative Breast Cancer.
-- PMID:43147055 PMC13843613 OA [NRG1] Generation and Preclinical Evaluation of a Novel HER2-Targeting Nanobody for Radiotheranostic Applications.
-- PMID:41477765 PMC12959317 OA [NRG1] Growth factors maintain intratumoral heterogeneity and drive therapeutic resistance in triple-negative breast cancer.
-- PMID:42229377  -- [PTK2] Hedyotis diffusa injection suppresses breast cancer progression and lung metastasis through dual targeting of PTK2B and 
+- PMID:43088176 PMC13800619 OA [PTK2] Focal Adhesion Kinase Signaling Promotes Metastasis of BRAF&lt;sup&gt;V600E&lt;/sup&gt;-Driven Melanoma.
+- PMID:42970860 PMC13756090 OA [ERBB3] Genomic landscape of ERBB3 alterations in metastatic solid tumours: a real-world data analysis.
+- PMID:42785914 PMC13650353 OA [ERBB4] HER1-HER4 expression and co-expression in advanced urothelial carcinoma.
+- PMID:41891984 PMC13038339 OA [NRG1] Hypoxia‑induced exosomal CAMTA1 promotes radio‑resistance in MDA‑MB‑231 cells by regulating NRG1 to mediate M2 macrophag
+- PMID:42464319 PMC13397660 OA [ITGAV] ICAM-1⁺CD51⁺ CAFs drive immunosuppression in colorectal cancer via OPN-triggered chemokine secretion.
 - PMID:43187225  -- [ITGAV] ITGAV&lt;sup&gt;high&lt;/sup&gt;-adipocyte progenitor cells mediate lipid-driven CD8&lt;sup&gt;+&lt;/sup&gt; T cells imp
-- PMID:42620280 PMC13485578 OA [ERBB4] Identification of a nuclear transcriptional module associated with ERα and E2F/FOXM1 signaling across PAM50 breast cance
-- PMID:43158927 PMC13852169 OA [NRG1] Impact of the postpartum period and lymphatic invasion on breast cancer prognosis.
-- PMID:42897436 PMC13680547 OA [ERBB3] Integrated Spatial and Bulk Transcriptomic Analysis Identifies a Multicellular Ecosystem Involved in Progression of Youn
-- PMID:43115603 PMC13817878 OA [PTK2] LC-HRMS-guided molecular investigation of &lt;i&gt;Carissa carandas&lt;/i&gt; L. flavonoids: antioxidant activity, antip
-- PMID:42840200 PMC13638616 OA [EGFR] Metaplastic breast carcinoma versus triple-negative breast cancer: distinct metastatic patterns and inferior overall sur
-- PMID:42169120 PMC13464650 OA [ITGAV] MicroRNA-563 as a potential biomarker in triple-negative breast cancer: impeding tumor progression by targeting ITGAV an
-### 2019_2023: 43 candidates
-- PMID:38201434 PMC10778229 OA [EGFR,ERBB3,ERBB4,PTK2] Intragenic EGFR::EGFR .E1E8 Fusion (EGFRvIII) in 4331 Solid Tumors.
-- PMID:37724182 PMC10505441 OA [ITGAV,PTK2] Network pharmacology combined with molecular docking and in vitro verification reveals the therapeutic potential of Delp
+- PMID:42696205  -- [EGFR] Identification of STK35L1 as a potential prognostic biomarker in breast carcinoma, and its expression exhibits high corr
+- PMID:43093397 PMC13807658 OA [EGFR] Integrated Network Pharmacology, Multi-Omics Characterization and Molecular Dynamics Analyses Reveal Potential Targets o
+### 2019_2023: 47 candidates
 - PMID:35664762 PMC9157648 OA [ERBB4,NRG1] Neuregulin 4 Boosts the Efficacy of Anti-ERBB2 Neutralizing Antibodies.
 - PMID:36739475 PMC9909612 OA [ERBB2] A Rare Case of Invasive Cribriform Carcinoma in Male Breast.
-- PMID:36313438 PMC9596791 OA [ERBB4] A genomic and transcriptomic study toward breast cancer.
-- PMID:37783677 PMC10545677 OA [NRG1] A primary luminal/HER2 negative breast cancer patient with mismatch repair deficiency.
+- PMID:35429924  -- [PTK2] A chalcone-syringaldehyde hybrid inhibits triple-negative breast cancer cell proliferation and migration by inhibiting C
+- PMID:37783677 PMC10545677 OA [ERBB2] A primary luminal/HER2 negative breast cancer patient with mismatch repair deficiency.
+- PMID:36913160 PMC10140101 OA [ERBB4] Anticancer effect of zanubrutinib in HER2-positive breast cancer cell lines.
+- PMID:32415868 PMC7385388 OA [ERBB4] Biasing human epidermal growth factor receptor 4 (HER4) tyrosine kinase signaling with antibodies: Induction of cell dea
 - PMID:37234659 PMC10205526 OA [ITGAV] Bioinformatics and network biology approach to identifying type 2 diabetes genes and pathways that influence the progres
+- PMID:None PMC11474495 OA [ERBB2] Breaking barriers in breast cancer therapy
 - PMID:37121557  -- [PTK2] CircKIF4A combines EIF4A3 to stabilize SDC1 expression to activate c-src/FAK and promotes TNBC progression.
+- PMID:33014146 PMC7517995 OA [ERBB4] Clinicopathologic significance of nuclear HER4 and phospho-YAP(S 127 ) in human breast cancers and matching brain metast
+- PMID:37654845 PMC10465783 OA [EGFR] Comparative docking analysis of tyrosine kinase inhibitors with HER2 and HER4 receptors.
 - PMID:36538387 PMC11062402 -- [ERBB2] Current Laboratory Testing Practices for Assessment of ERBB2/HER2 in Endometrial Serous Carcinoma and Colorectal Carcino
 - PMID:37620794 PMC10464112 OA [ERBB3] Desmocollin-1 is associated with pro-metastatic phenotype of luminal A breast cancer cells and is modulated by parthenol
 - PMID:36266942  -- [ERBB3] Discoidin domain receptor 1 regulates ErbB2/ErbB3 signaling in mammary epithelial cells.
+- PMID:38414930 PMC10898916 OA [EGFR] EGFR and HER2 expression in cervical cancer patients in Ibadan, Nigeria.
+- PMID:37426424 PMC10325823 OA [EGFR] Editorial: Cancer treatment and early detection targeting HER receptors, Volume II.
 - PMID:36707514 PMC9883495 OA [NRG1] Epigenetic regulation of Neuregulin 1 promotes breast cancer progression associated to hyperglycemia.
-- PMID:34971015 PMC8898724 OA [ERBB4] ErbB4-mediated regulation of vasculogenic mimicry capability in breast cancer cells.
+- PMID:34971015 PMC8898724 OA [NRG1] ErbB4-mediated regulation of vasculogenic mimicry capability in breast cancer cells.
 - PMID:37389721 PMC10374477 OA [NRG1] Exploring the Binding Mechanism of NRG1-ERBB3 Complex and Discovery of Potent Natural Products to Reduce Diabetes-Assist
 - PMID:None PMC10670120 OA [ERBB3] Expression of Soluble Form of Aurora A as a Predictive Factor for Neoadjuvant Therapy in Breast Cancer Patients: A Singl
-- PMID:37378935 PMC10505887 OA [ITGAV] Genomic Index of Sensitivity to Chemotherapy for Triple Negative Breast Cancer.
-- PMID:36971999  -- [EGFR] Glycol chitosan stabilized nanomedicine of lapatinib and doxorubicin for the management of metastatic breast tumor.
-- PMID:38125938 PMC10730678 OA [EGFR] High-grade fetal adenocarcinoma of the lung misdiagnosed as male breast carcinoma: a case report and literature review.
-- PMID:36533074 PMC9751198 OA [PTK2] Identification of PTK2 as an adverse prognostic biomarker in breast cancer by integrated bioinformatics and experimental
-- PMID:37773865 PMC10545372 OA [ERBB3] Identification of common genetic features and pathways involved in pulmonary lymphangioleiomyomatosis and ER-positive br
-- PMID:35037689 PMC8819662 OA [ERBB3] Identification of potential immunotherapy biomarkers for breast cancer by bioinformatics analysis.
-- PMID:36601474 PMC9806337 OA [ERBB4] Identification of potential target genes of honokiol in overcoming breast cancer resistance to tamoxifen.
-- PMID:37868568 PMC10589732 OA [ERBB2] Incidentaloma on Staging CT Revealed to Be Breast to Renal Tumour-to-Tumour Metastasis.
-- PMID:37904233 PMC10614342 OA [ITGB3] Indacaterol inhibits collective cell migration and IGDQ-mediated single cell migration in metastatic breast cancer MDA-M
-- PMID:35943683  -- [EGFR] Ketamine promotes breast tumor growth in a mouse breast tumor model involving with high expression of miR-27b-3p and EGF
-### pre_2019: 39 candidates
-- PMID:28653173 PMC5750199 OA [EGFR,ERBB2,ERBB3,ERBB4] Human Metaplastic Breast Carcinoma and Decorin.
-- PMID:30382159 PMC6208346 OA [ERBB3,ITGAV,PTK2] Identifying a miRNA signature for predicting the stage of breast cancer.
-- PMID:29281877 PMC5980876 OA [EGFR,ERBB2] Cellular and Molecular Changes in MNU-Induced Breast Tumours Injected with PF4 or bFGF
-- PMID:30367623 PMC6204010 OA [ERBB3,NRG1] Clinicopathological and prognostic correlations of HER3 expression and its degradation regulators, NEDD4-1 and NRDP1, in
-- PMID:30545388 PMC6293553 OA [ERBB2,ERBB4] ErbB2-driven downregulation of the transcription factor Irf6 in breast epithelial cells is required for their 3D growth.
-- PMID:28750640 PMC5530949 OA [ERBB3,ERBB4] Impact of somatic PI3K pathway and ERBB family mutations on pathological complete response (pCR) in HER2-positive breast
+- PMID:38001709  -- [ERBB3] Expression of Soluble Form of Aurora A as a Predictive Factor for Neoadjuvant Therapy in Breast Cancer Patients: A Singl
+- PMID:37537339 PMC10400567 OA [ERBB3] HER3 targeting augments the efficacy of panobinostat in claudin-low triple-negative breast cancer cells.
+- PMID:36241655 PMC9568506 OA [ERBB4] Identification of in vivo roles of ErbB4-JMa and its direct nuclear signaling using a novel isoform-specific knock out m
+- PMID:37323662 PMC10267749 OA [ITGB3] Integrated analysis of circRNA-associated ceRNA network in ischemic stroke.
+- PMID:33564352 PMC7868786 -- [ITGB3] Integrated bioinformatic analysis identifies COL4A3, COL4A4, and KCNJ1 as key biomarkers in Wilms tumor.
+### pre_2019: 45 candidates
+- PMID:30367623 PMC6204010 OA [EGFR,ERBB2,ERBB3] Clinicopathological and prognostic correlations of HER3 expression and its degradation regulators, NEDD4-1 and NRDP1, in
+- PMID:28653173 PMC5750199 OA [EGFR,ERBB3] Human Metaplastic Breast Carcinoma and Decorin.
 - PMID:29636067 PMC5894135 OA [NRG1] A novel neuregulin - jagged1 paracrine loop in breast cancer transendothelial migration.
+- PMID:30233209 PMC6134948 OA [ITGAV] Absence of AIF1L contributes to cell migration and a poor prognosis of breast cancer.
 - PMID:30010030  -- [PTK2] Antiproliferative and antimetastatic properties of 3-benzyloxy-16-hydroxymethylene-estradiol analogs against breast canc
-- PMID:30175411 PMC6157300 OA [PTK2] Association of miR-1247-5p expression with clinicopathological parameters and prognosis in breast cancer.
-- PMID:27374079 PMC5217010 OA [ITGB3] Chamaejasmenin B, a novel candidate, inhibits breast tumor metastasis by rebalancing TGF-beta paradox.
-- PMID:30005627 PMC6045826 OA [NRG1] Chromoanasynthesis is a common mechanism that leads to ERBB2 amplifications in a cohort of early stage HER2 + breast can
-- PMID:30112036 PMC6090421 OA [ERBB3] Comprehensive integrated analysis of gene expression datasets identifies key anti-cancer targets in different stages of 
-- PMID:28659634 PMC5489534 OA [EGFR] DACH1 suppresses breast cancer as a negative regulator of CD44.
-- PMID:28302091 PMC5356237 OA [NRG1] Development of a test that measures real-time HER2 signaling function in live breast cancer cell lines and primary cells
-- PMID:30139236 PMC6171384 OA [EGFR] Differential Expression of RAGE, EGFR and Ki-67 in Primary Tumors and Lymph Node Deposits of Breast Carcinoma
-- PMID:29615825 PMC5882905 OA [NRG1] Epigenetic alterations to Polycomb targets precede malignant transition in a mouse model of breast cancer.
-- PMID:30336339  -- [ERBB4] ErbB4 receptor polymorphism 2368A>C and risk of breast cancer.
-- PMID:28096693 PMC5207330 OA [ITGAV] Gastric and colon metastasis from breast cancer: case report, review of the literature, and possible underlying mechanis
+- PMID:28935175  -- [ITGB3] CD61+ and CAF+ were found to be good prognosis factors for invasive breast cancer patients.
+- PMID:29849822 PMC5926522 OA [ITGAV] CXCR4/CXCL12 Signaling and Protumor Macrophages in Primary Tumors and Sentinel Lymph Nodes Are Involved in Luminal B Bre
+- PMID:29119846 PMC8240997 OA [EGFR] Carbonate apatite nanoparticles carry siRNA(s) targeting growth factor receptor genes egfr1 and erbb2 to regress mouse b
+- PMID:29515634 PMC5831068 OA [ERBB2] Chromogenic in situ Hybridization Compared with Real time Quantitative Polymerase Chain Reaction to Evaluate HER2/neu St
+- PMID:28430337  -- [NRG1] Circulating neuregulin-1 and galectin-3 can be prognostic markers in breast cancer.
+- PMID:29858224 PMC6330656 -- [NRG1] ERBB Signaling Interrupted: Targeting Ligand-Induced Pathway Activation.
+- PMID:26984508  -- [PTK2] FAK tyrosine 407 organized with integrin αVβ5 in Hs578Ts(i)8 advanced triple-negative breast cancer cells.
+- PMID:29805554 PMC5950032 OA [EGFR] FGFR1 and HER1 or HER2 co-amplification in breast cancer indicate poor prognosis.
+- PMID:28361350  -- [PTK2] FOXM1 transcriptionally regulates expression of integrin β1 in triple-negative breast cancer.
 - PMID:30104415 PMC6905494 -- [ERBB2] Germline and Somatic NF1 Alterations Are Linked to Increased HER2 Expression in Breast Cancer.
+- PMID:30458882 PMC6247692 OA [ERBB4] HER4 expression in estrogen receptor-positive breast cancer is associated with decreased sensitivity to tamoxifen treatm
+- PMID:24333426 PMC3908545 -- [ERBB4] HER4 selectively coregulates estrogen stimulated genes associated with breast tumor cell proliferation.
+- PMID:26238412  -- [ERBB4] HER4 tumor expression in breast cancer patients randomized to treatment with or without tamoxifen.
+- PMID:27624535 PMC5079542 -- [ITGB3] Hierarchical heterogeneity in mammary tumors and its regulation by autophagy.
+- PMID:28384967 PMC5376811 -- [ERBB3] Human Epidermal Growth Factor Receptor-3 mRNA Expression as a Prognostic Marker for Invasive Duct Carcinoma not Otherwis
 - PMID:29383126 PMC5777738 OA [ITGB3] Hypoxia-mediated translational activation of ITGB3 in breast cancer cells enhances TGF-β signaling and malignant feature
-- PMID:29512753 PMC5928598 OA [NRG1] Identification of genes and pathways associated with MDR in MCF-7/MDR breast cancer cells by RNA-seq analysis.
-- PMID:24729020 PMC4039119 OA [ITGB3] Inhibition of Integrin-HER2 signaling by Cucurbitacin B leads to in vitro and in vivo breast tumor growth suppression.
+- PMID:29630900  -- [PTK2] IP 3 R3 silencing induced actin cytoskeletal reorganization through ARHGAP18/RhoA/mDia1/FAK pathway in breast cancer cel
+- PMID:26297948  -- [ITGB3] Identification of a PEAK1/ZEB1 signaling axis during TGFβ/fibronectin-induced EMT in breast cancer.
+- PMID:30382159 PMC6208346 OA [ITGAV] Identifying a miRNA signature for predicting the stage of breast cancer.
 - PMID:29728441 PMC5987921 OA [ITGAV] Inhibition of UGT8 suppresses basal-like breast cancer progression by attenuating sulfatide-αVβ5 axis.
-- PMID:30486830 PMC6263970 OA [ITGAV] Inhibition of skin carcinogenesis by suppression of NF-κB dependent ITGAV and TIMP-1 expression in IL-32γ overexpressed 
-- PMID:27568101  -- [ERBB4] Metaplastic Breast Cancer: Molecular Typing and Identification of Potential Targeted Therapies at a Single Institution.
 
 ## Exact full-text sentences (copy a sentence verbatim to use it as a quote)
-### PMC5750199 PMID:28653173 2017 Human Metaplastic Breast Carcinoma and Decorin.
-- Immunohistochemical analyses have shown that >90% of MBCs are negative for estrogen receptor (ER), progesterone receptor (PR) and human epidermal growth factor receptor 2 (HER2/neu), and that they have a consistent expression of basal markers such as cytokeratin 5/6 (CK 5/6) and/or epidermal growth factor receptor (EGFR) [4].
-- Finally, the effect of Ad-DCN transduction on the expression of the ErbB family members, EGFR (ErbB1), ErbB2 (HER-2, c-Neu), ErbB3 and ErbB4 was also analyzed.
-- The sections were stained with antibodies against ER (clone SP1; rabbit), PR (clone 1E2; rabbit), HER2 (clone 4B5; rabbit), EGFR (clone 5B7; rabbit), cytokeratin Pan (CkPan, clone AE1/AE3&PCK26; mouse), cytokeratin 7 (clone SP52; rabbit), p63 (clone 4A4; mouse), CD10 (clone SP67; rabbit), vimentin (clone V9; mouse), epithelial membrane antigen (EMA, clone E29; mouse), CK5/6 (clone D5/16B4; mouse) and Ki-67 (clone 30–9; rabbit) using Ventana Medical Systems/Roche Diagnostics with BenchMark XT immunostainer and ultraVIEW Universal DAB Detection Kit (Ventana/Roche; Tucson, Arizona, USA).
-- Real-Time PCR (RT-qPCR) analyses of EGFR, ErbB2, ErbB3 and ErbB4 (JM-a) isoform expression was performed as previously described [58].
-- The results indicated that the MBC tissue expressed roughly similar levels of both EGFR and ErbB2 in all the samples; decorin cDNA and LacZ transduced, and negative controls (Fig. 1, Online Resource 2).
-- The results showed that the MBC tissue expressed both EGFR and ErbB2, but the Ad-DCN transduction was not able to decrease their expression.
-### PMC10778229 PMID:38201434 2023 Intragenic EGFR::EGFR .E1E8 Fusion (EGFRvIII) in 4331 Solid Tumors.
-- EGFR amplification and EGFR over-expression are observed in many cancer types, including glioblastoma [10,11,12], non-small-cell lung cancer [13], and breast cancer [14].
-- EGFR amplification strongly correlates with increased EGFR expression and EGFR immunohistochemistry staining on tumor cells in glioblastoma [15,16].
-- EGFRvIII is constitutively activated and confers dysregulated intracellular EGFR signaling, leading to uncontrolled tumor cell growth and proliferation resistance to wild-type EGFR therapeutics [18].
-- EGFRvIII is associated with EGFR amplification in 30–40% of glioblastoma cases [19], and the expression of EGFRvIII is a negative prognostic marker for the overall survival in patients with glioblastoma surviving at least 1 year long [20,21].
-- Immunohistochemical staining for EGFR was performed in two cases, with both showing a diffuse strong expression of EGFR (Figure 3).
-- Shinojima et al. analyzed the prognostic value of EGFR gene amplification and mutation in 87 patients with newly diagnosed glioblastoma and demonstrated that EGFRvIII expression in the presence of EGFR gene amplification is an independent indicator and is the strongest indicator of a poor survival prognosis [34].
+### PMC6204010 PMID:30367623 2018 Clinicopathological and prognostic correlations of HER3 expression and its degradation regulators, N
+- An inverse correlation between NRDP1 and HER3 expression in situ has been demonstrated in breast tumours derived from ERBB2 transgenic mice [75] and in human breast carcinomas [76].
 ### PMC13679307 PMID:42863323 2026 Cell-resolved spatial mapping of antibody-drug conjugate targets in breast cancer.
 - HER2 (ERBB2), TROP2 (TACSTD2), HER3 (ERBB3), NECTIN4 and MUC1 were enriched in tumor epithelium.
 - HER2 and TROP2 tumor enrichment recurred in both Xenium specimens, whereas EGFR was not tumor restricted.
@@ -246,16 +234,27 @@ Many match a receptor through an established class of drug (for example HER2 the
 ### PMC13702652 PMID:42938825 2026 Defined Extracellular Matrix Contexts Rewire 3D Breast Cancer Cell Models: Effects of Sulfated Hyalu
 - Kaplan–Meier survival analysis was used to assess the association of ITGB1, ITGAV, ITGB3, CD44, and RHAMM expression with patient outcome in Luminal A and TNBC cohorts.
 - Additional exploratory Kaplan–Meier analyses of overall survival suggested that high ITGB1 expression was associated with poorer prognosis in TNBC patients (HR = 3.26, p = 0.015), whereas ITGAV and ITGB3 showed no significant associations.
-### PMC13330678 PMID:42248463 2026 Differential ErbB receptor dimerization modulates the ability of EGF receptor ligands to regulate me
-- In MCF-7 cells that express similar, low levels of EGF receptors and ErbB4, a mixture of EGF receptor homodimers or EGFR/ErbB4 heterodimers would form in response to agonists that bind only to the EGF receptor.
+### PMC5750199 PMID:28653173 2017 Human Metaplastic Breast Carcinoma and Decorin.
+- Immunohistochemical analyses have shown that >90% of MBCs are negative for estrogen receptor (ER), progesterone receptor (PR) and human epidermal growth factor receptor 2 (HER2/neu), and that they have a consistent expression of basal markers such as cytokeratin 5/6 (CK 5/6) and/or epidermal growth factor receptor (EGFR) [4].
+- Finally, the effect of Ad-DCN transduction on the expression of the ErbB family members, EGFR (ErbB1), ErbB2 (HER-2, c-Neu), ErbB3 and ErbB4 was also analyzed.
+- The sections were stained with antibodies against ER (clone SP1; rabbit), PR (clone 1E2; rabbit), HER2 (clone 4B5; rabbit), EGFR (clone 5B7; rabbit), cytokeratin Pan (CkPan, clone AE1/AE3&PCK26; mouse), cytokeratin 7 (clone SP52; rabbit), p63 (clone 4A4; mouse), CD10 (clone SP67; rabbit), vimentin (clone V9; mouse), epithelial membrane antigen (EMA, clone E29; mouse), CK5/6 (clone D5/16B4; mouse) and Ki-67 (clone 30–9; rabbit) using Ventana Medical Systems/Roche Diagnostics with BenchMark XT immunostainer and ultraVIEW Universal DAB Detection Kit (Ventana/Roche; Tucson, Arizona, USA).
+- Real-Time PCR (RT-qPCR) analyses of EGFR, ErbB2, ErbB3 and ErbB4 (JM-a) isoform expression was performed as previously described [58].
+- The results indicated that the MBC tissue expressed roughly similar levels of both EGFR and ErbB2 in all the samples; decorin cDNA and LacZ transduced, and negative controls (Fig. 1, Online Resource 2).
+- The results showed that the MBC tissue expressed both EGFR and ErbB2, but the Ad-DCN transduction was not able to decrease their expression.
+### PMC9157648 PMID:35664762 2022 Neuregulin 4 Boosts the Efficacy of Anti-ERBB2 Neutralizing Antibodies.
+- We also observed that HER2-enriched breast cancers express intermediate ERBB4 mRNA levels compared to luminal and triple-negative/basal-like subgroups, which displayed the highest and the lowest levels, respectively.
+- To this end, we employed two HER2+ breast cancer cellular models (BT474 and SKBR3), which express intermediate/high and low ERBB4 levels, respectively.
+- During puberty and pregnancy EGFR, ERBB2, and ERBB3 were demonstrated to drive the proliferation of mammary epithelial cells [reviewed in (4–6)].
+- Intriguingly, higher ERBB3 expression levels correlate with lower relapse-free survival in basal-like/triple-negative (HER2-/ER-/PR-) breast cancer patients, and NRG1/ERBB3/ERBB2 axis was shown to promote anchorage-independent cell growth in basal-like/triple-negative breast cancer cells (10).
+- ERBB4 is the only ERBB receptor that is not necessary for the proliferation of breast epithelial cells in puberty and early pregnancy; however, it drives cell differentiation in late pregnancy and early lactation (11, 12) [reviewed in (13, 14)].
+- In line with a positive role in cell differentiation and/or apoptosis, increased ERBB4 expression was found associated with longer relapse-free survival (15–17), disease-free survival (17, 18), and overall survival (15, 17–20) in breast cancer patients [reviewed in (13, 21)].
+### PMC13361414 PMID:42450262 2026 Complete Imaging Resolution of Ductal Carcinoma In Situ During Osimertinib Therapy for Synchronous E
+- The ERBB (epidermal growth factor receptor) family of receptor tyrosine kinases, like EGFR (ERBB1) and HER2 (ERBB2), regulate epithelial proliferation and survival through downstream MAPK and PI3K/AKT signaling [3].
+- High-grade DCIS frequently expresses ERBB family receptor tyrosine kinases, including EGFR (ERBB1) and HER2 (ERBB2).
+- EGFR–HER2 heterodimers can further couple to SRC-family kinases and other effectors to support transformed mammary epithelial growth, and experimental models suggest ERBB heterodimer signaling is critical for tumor initiation.
+- Consistent with this biology, EGFR-directed therapies in invasive cancer models reduce malignant epithelial proliferation and increase apoptosis in preclinical settings, providing a mechanistic rationale to interrogate ERBB network dependence in DCIS [4].
+- Retrospective data showed a poor correlation between EGFR expression and survival in ER+ breast cancer [11].
 ### PMC13337381 PMID:42416488 2026 Evaluation of HER2 status and characteristics by next-generation sequencing in breast cancer.
 - To further support classification into broad (polysomic) status, the estimated ERBB2 gene copy number (GCN) in tumor cells was evaluated.
 - To examine the interplay between ERBB2 amplification and concurrent mutations, we compared HER2 protein expression levels and ERBB2 copy numbers between the amplification-only group and the amplification-plus-mutation group.
 - The results showed that the presence of co-occurring ERBB2 mutations did not significantly affect HER2 expression (Supplementary Figure S1).
-### PMC13522128 PMID:42666385 2026 MicroRNA cluster 7/17/155 as a potential driver for high-grade breast tumors transformation through 
-- Spatial mRNA–miRNA interactions in each breast cancer grade were identified, and a series of q-PCR, immunohistochemical analysis of epidermal growth factor receptor (EGFR) expression, and Single-cell RNA sequencing were used to validate findings.
-- These tu-mors also showed marked activation of EGFR-mediated epithelial-mesenchymal transition (EMT) and elevated histological EGFR levels. scRNA-seq revealed a stem cell-like and undifferentiated cellular pop-ulation characterized by miRNAs 7, 17, and 155, as well as EGFR-associated EMT activation.
-- Activation of the EGF receptor (EGFR) in breast carcinoma cells has been shown to trigger downstream signaling pathways, including mitogen-activated protein kinase (MAPK), Ak strain transforming (AKT), and signal transducer and activator of transcription (STAT), thereby facilitating EMT induction in epithelial cells (Ali and Wendt, 2017).
-- To achieve this, we integrate high-throughput transcriptomic analyses (microarray and single-cell RNA sequencing) with experimental validation to test the central hypothesis that a specific miRNA cluster—miR-7/17/155—functions as a driver of breast tumor dedifferentiation by augmenting EGFR-mediated EMT, thereby promoting the emergence of aggressive, high-grade disease.
-- The survival and prognostic value of microRNAs 7, 17, and 155 and EGFR expression levels for breast cancer patients were determined using the Kaplan-Meier Plotter database (http://kmplot.com/analysis).
-- A semiquantitative scoring system was applied to determine the proportion of EGFR-positive tumor cells, categorized as follows: 0 = 0%, 1 = <1%, 2 = 1–10%, 3 = 11–33%, 4 = 34–66%, and 5 = >67%.

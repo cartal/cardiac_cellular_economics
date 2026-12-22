@@ -12,6 +12,13 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-236356 AREG -> EGFR: up-regulates, PMID 20513444
 - SIGNOR SIGNOR-65576 AREG -> EGFR: up-regulates, PMID 10085134
 - SIGNOR SIGNOR-31199 AREG -> ERBB2: up-regulates, PMID 7679104
+- SIGNOR SIGNOR-235951 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-251094 EGFR -> ERBB2: up-regulates activity [BTO:0000356], PMID 12354693
+- SIGNOR SIGNOR-34748 EGFR -> ERBB3: up-regulates [BTO:0000150], PMID 7929151
+- SIGNOR SIGNOR-236483 EGFR -> EGFR: up-regulates activity, PMID 10653583
+- SIGNOR SIGNOR-235956 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236467 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
+- SIGNOR SIGNOR-236527 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-34752 EGFR -> ERBB3: up-regulates [BTO:0000150], PMID 7929151
 - SIGNOR SIGNOR-236475 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-251093 EGFR -> EGFR: up-regulates activity, PMID 10635327
@@ -24,13 +31,8 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-147838 ERBB2 -> EGFR: up-regulates, PMID 8816440
 - SIGNOR SIGNOR-278474 ERBB2 -> EGFR: up-regulates activity, PMID 23027125
-- SIGNOR SIGNOR-235951 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-251094 EGFR -> ERBB2: up-regulates activity [BTO:0000356], PMID 12354693
-- SIGNOR SIGNOR-34748 EGFR -> ERBB3: up-regulates [BTO:0000150], PMID 7929151
-- SIGNOR SIGNOR-236483 EGFR -> EGFR: up-regulates activity, PMID 10653583
-- SIGNOR SIGNOR-235956 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236467 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-236527 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-124856 ERBB2 -> ERBB2: up-regulates [BTO:0000150], PMID 15156151
+- SIGNOR SIGNOR-278200 ERBB2 -> ERBB3: up-regulates activity, PMID 23912457
 - SIGNOR SIGNOR-251130 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
 - SIGNOR SIGNOR-251128 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
 - SIGNOR SIGNOR-124860 ERBB2 -> ERBB2: up-regulates, PMID 15156151
@@ -41,15 +43,13 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-99569 ERBB2 -> ERBB3: up-regulates, PMID 12648465
 - SIGNOR SIGNOR-251127 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
 - SIGNOR SIGNOR-21211 ERBB2 -> ERBB2: down-regulates, PMID 1706616
-- SIGNOR SIGNOR-124856 ERBB2 -> ERBB2: up-regulates [BTO:0000150], PMID 15156151
-- SIGNOR SIGNOR-278200 ERBB2 -> ERBB3: up-regulates activity, PMID 23912457
 
 ## Tractability and clinical precedence (Open Targets)
-- AREG: SM Druggable Family; AB GO CC high conf,UniProt SigP or TMHMM; 0 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
-- EGFR: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 82 clinical candidates, 29 in non-small cell lung cancer (AFATINIB, AFATINIB DIMALEATE, AZD-3759, BMS-690514, BRIGATINIB, CANERTINIB DIHYDROCHLORIDE); safety: ALT increase, AST increase, Diarrhea, Hepatotoxicity
-- ERBB2: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 48 clinical candidates, 23 in non-small cell lung cancer (AFATINIB, BMS-690514, CANERTINIB, CANERTINIB DIHYDROCHLORIDE, CUDC-101, DACOMITINIB); safety: cardiotoxicity, heart disease, more sensitive to trastuzamab
-- ERBB3: SM Approved Drug,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 17 clinical candidates, 11 in non-small cell lung cancer (DULIGOTUZUMAB, ISTIRATUMAB, LUMRETUZUMAB, PATRITUMAB, PATRITUMAB DERUXTECAN, POZIOTINIB); safety: no liability records (absence of records, not clearance)
-- MMP9: SM Advanced Clinical,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 5 clinical candidates, 3 in non-small cell lung cancer (ANDECALIXIMAB, MARIMASTAT, REBIMASTAT); safety: regulation of catalytic activity, regulation of gene expression
+- AREG (amphiregulin; also Amphiregulin, AR, CRDGF, AREGB, SDGF): SM Druggable Family; AB GO CC high conf,UniProt SigP or TMHMM; 0 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
+- EGFR (epidermal growth factor receptor; also ERBB, ERBB1, HER1, ERRP): SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 82 clinical candidates, 29 in non-small cell lung cancer (AFATINIB, AFATINIB DIMALEATE, AZD-3759, BMS-690514, BRIGATINIB, CANERTINIB DIHYDROCHLORIDE); safety: ALT increase, AST increase, Diarrhea, Hepatotoxicity
+- ERBB2 (erb-b2 receptor tyrosine kinase 2; also CD340, HER2, MLN19, NEU, NGL): SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 48 clinical candidates, 23 in non-small cell lung cancer (AFATINIB, BMS-690514, CANERTINIB, CANERTINIB DIHYDROCHLORIDE, CUDC-101, DACOMITINIB); safety: cardiotoxicity, heart disease, more sensitive to trastuzamab
+- ERBB3 (erb-b2 receptor tyrosine kinase 3; also HER3): SM Approved Drug,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 17 clinical candidates, 11 in non-small cell lung cancer (DULIGOTUZUMAB, ISTIRATUMAB, LUMRETUZUMAB, PATRITUMAB, PATRITUMAB DERUXTECAN, POZIOTINIB); safety: no liability records (absence of records, not clearance)
+- MMP9 (matrix metallopeptidase 9; also MMP-9, GELB, CLG4B): SM Advanced Clinical,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 5 clinical candidates, 3 in non-small cell lung cancer (ANDECALIXIMAB, MARIMASTAT, REBIMASTAT); safety: regulation of catalytic activity, regulation of gene expression
 
 ## Terminated, withdrawn or suspended non-small cell lung cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
@@ -104,81 +104,81 @@ Many match a receptor through an established class of drug (for example HER2 the
 ### 2024_2026: 27 candidates
 - PMID:42942547 PMC13706909 OA [EGFR,ERBB2] &lt;i&gt;ADAM10&lt;/i&gt; as a Potential Biomarker in Non-Small Cell Lung Cancer and Its Major Histologic Subtypes.
 - PMID:42794883 PMC13604284 OA [EGFR,ERBB2] A Computational Histology Artificial Intelligence Prognostic Biomarker in Non-Small Cell Lung Cancer Using the Cancer Ge
-- PMID:41671297 PMC12893602 OA [ERBB2,MMP9] Identifying regulatory driver motifs in non-small cell lung carcinoma via a systematic approach.
+- PMID:41671297 PMC12893602 OA [ERBB3,MMP9] Identifying regulatory driver motifs in non-small cell lung carcinoma via a systematic approach.
 - PMID:42393288 PMC13407172 OA [AREG] Amphiregulin-mediated EGFR activation drives both intrinsic and acquired resistance to KRAS G12C inhibitors in KRAS G12C
+- PMID:42222481 PMC13221990 OA [AREG] An autoantibody signature targeting cuproptosis-related proteins for non-small cell lung cancer detection and prognosis.
 - PMID:42063689 PMC13125418 OA [ERBB3] Analysis of Somatic Mutations and Immunotherapy Biomarkers in Chinese Patients With Non-Small Cell Lung Cancer During 20
 - PMID:41808714 PMC12969179 OA [ERBB3] Analysis of clinical and genomic features in a Chinese cohort with &lt;i&gt;NRG1&lt;/i&gt; variations: a retrospective s
 - PMID:42180617 PMC13195410 OA [AREG] Breaking senescence restriction: MAFK-AREG axis promotes NSCLC cells to resist doxorubicin.
-- PMID:42106797 PMC13156893 OA [AREG] CASK promotes non-small cell lung cancer growth through coordinated regulation of EGFR expression, trafficking, and p21 
-- PMID:42780026 PMC13597235 OA [ERBB3] Dynamic clonal evolution of multiple bypass resistance mechanisms in &lt;i&gt;EGFR&lt;/i&gt;-mutant lung adenocarcinoma:
+- PMID:42530085 PMC13432865 OA [AREG] Cancer associated fibroblast-T cell crosstalk promotes purinergic synthesis in non-small cell lung cancer (NSCLC).
+- PMID:42991389 PMC13735794 OA [MMP9] Cytotoxic metabolites from the endophytic fungus &lt;i&gt;Penicillium&lt;/i&gt; sp. ArD1 derived from &lt;i&gt;Corchorus
+- PMID:43156217  -- [MMP9] Dasatinib-loaded PEGylated liposomal nanoparticles against lung adenocarcinoma: potential effects on cell proliferation,
 - PMID:42724720 PMC13559556 OA [EGFR] Evaluation of the subtype-specific epigenetic prognostic association of HELLS in non-small cell lung cancer: integrated 
-- PMID:42958376 PMC13721247 OA [EGFR] Fibrinogen alpha chain is associated with response to immune checkpoint inhibitors in non-small cell lung cancer: a mult
+- PMID:42398861  -- [EGFR] Focadhesin interacts with SALL4 to regulate EGFR signaling and oncogenesis in non-small cell lung cancer.
 - PMID:42945595  -- [EGFR] Genomic characteristics and immunotherapy benefit in MSI-H/dMMR lung cancer: Insights from comparative analyses of Chine
 - PMID:42394988 PMC13323327 OA [ERBB2] HER2-mutated lung squamous cell carcinoma responding to trastuzumab deruxtecan followed by pyrotinib: a Case Report.
 - PMID:41931244 PMC13076752 OA [MMP9] HIF-1α siRNA Enhances the Efficacy of Erlotinib in Non-small Cell Lung Cancer: A Novel Strategy to Reverse Hypoxia-Induc
-- PMID:43027861 PMC13762795 OA [MMP9] High Intratumoral PROS1 Expression Is Associated with Improved Survival, Reduced Hypoxia Score Markers, and Alterations 
-- PMID:42723788 PMC13557874 OA [ERBB3] Identification of candidate variants in plasma associated with early versus late disease progression under anti-PD-1 the
-- PMID:42883968 PMC13665066 OA [ERBB3] Integrated Molecular, Clinicopathological and Immune Profiling of Non-Small Cell Lung Cancer: The MONREPOS Hellenic Coop
 - PMID:43135199 PMC13830579 OA [MMP9] Integrated network pharmacology, molecular simulation and &lt;i&gt;in vitro&lt;/i&gt; validation identify salidroside as
-- PMID:43060757 PMC13782795 OA [MMP9] KDELR2 promotes the progression of non-small cell lung cancer by regulating HIF-1α mediated glycolysis.
 - PMID:42996685 PMC13740723 OA [EGFR] Lactate dehydrogenase to albumin ratio as a potential indicator of pathological response and prognosis in non-small cell
-- PMID:42381268 PMC13319413 OA [ERBB3] MET Dependence Oversteps EGFR Dependence via Balancing Dimerization of the Receptor Tyrosine Kinases in Osimertinib-Resi
+- PMID:43028249 PMC13763881 OA [AREG] MED19 Knockdown Induces G1 Cell-Cycle Arrest Through Downregulation of AREG and CKS1B in Lung and Breast Cancer Cells.
+- PMID:42828105 PMC13631637 OA [ERBB3] Methyltransferase-like 7B promotes M2-like macrophage polarization in lung adenocarcinoma via upregulating human epiderm
 - PMID:None PMC13865566 OA [MMP9] Multiplex Extracellular Vesicle Proteomic Profiling Identifies Plasma EV‐Associated MMP9 as a Candidate Prognostic Bioma
-- PMID:42523944 PMC13408373 OA [AREG] Spatially fractionated radiotherapy for liver metastases: two cases of intrahepatic response dissociation.
+- PMID:43211985  -- [ERBB3] Patritumab deruxtecan (HER3-DXd) versus platinum-based chemotherapy in EGFR-mutated non-small cell lung cancer previousl
+- PMID:42851084 PMC13650494 OA [ERBB2] Preanalytical variables affect predictive immunohistochemical biomarker testing in non-small cell lung carcinoma cytolog
 - PMID:42592740 PMC13470766 OA [ERBB2] TERT Promoter Mutations Are Preferentially Associated With the ERBB2 G776-Altered Subtype of HER2-Mutant NSCLC.
-- PMID:39858622 PMC11764513 OA [AREG] The X-Linked Tumor Suppressor TSPX Regulates Genes Involved in the EGFR Signaling Pathway and Cell Viability to Suppress
-### 2019_2023: 27 candidates
+- PMID:41901620 PMC13028177 OA [ERBB3] The Effect of HER3 Expression on Prognosis in EGFR-Mutant Non-Small Cell Lung Cancer: A Retrospective Real-World Study.
+### 2019_2023: 28 candidates
 - PMID:38204702 PMC10775106 OA [EGFR,ERBB2,ERBB3] Genomic profiling and metastatic risk in early-stage non-small cell lung cancer.
-- PMID:37704455 PMC10643798 OA [EGFR,ERBB2] Clinical significance of DNA damage response mutations in stage I and stage IIIa NSCLC.
-- PMID:37766998 PMC10520875 -- [AREG] An immunosuppressive subtype of senescent tumor cells predicted worse immunotherapy response in lung adenocarcinoma.
+- PMID:36096509 PMC9626339 OA [ERBB3] A case of multiple primary lung adenocarcinoma with a CD74-NRG1 fusion protein and HER2 mutation benefit from combined t
+- PMID:37964204 PMC10644579 OA [MMP9] ANKRD49 promotes the metastasis of NSCLC via activating JNK-ATF2/c-Jun-MMP-2/9 axis.
 - PMID:37171352 PMC10174420 OA [EGFR] Analysis of immune subtypes in non-small-cell lung cancer based on TCGA database.
-- PMID:36647494 PMC9840037 OA [ERBB2] Characterization of driver mutations in Chinese non-small cell lung cancer patients using a novel targeted sequencing pa
-- PMID:36922519 PMC10017798 OA [ERBB3] Comprehensive characterization of B7 family members in NSCLC and identification of its regulatory network.
+- PMID:37704455 PMC10643798 OA [ERBB2] Clinical significance of DNA damage response mutations in stage I and stage IIIa NSCLC.
+- PMID:36922519 PMC10017798 OA [EGFR] Comprehensive characterization of B7 family members in NSCLC and identification of its regulatory network.
 - PMID:37924135 PMC10623851 OA [EGFR] DNA damage response and repair gene mutations are associated with tumor mutational burden and outcomes to platinum-based
 - PMID:37073425 PMC10260498 OA [ERBB3] Downregulation of circ_PLXND1 inhibits tumorigenesis of non-small cell lung carcinoma via miR-1287-5p/ERBB3 axis.
 - PMID:37587479 PMC10428614 OA [ERBB3] Durable response to afatinib in advanced lung adenocarcinoma harboring a novel NPTN-NRG1 fusion: a case report.
+- PMID:37795095 PMC10547148 OA [ERBB2] Efficacy and safety of immunotherapy combined with single-agent chemotherapy as second- or later-line therapy for metast
 - PMID:38020306 PMC10660168 OA [EGFR] Efficacy of neoadjuvant therapy for lung squamous cell carcinoma and lung adenocarcinoma: A retrospective comparative st
 - PMID:37575065 PMC10642926 OA [AREG] Establishment of a prognostic model toward lung squamous cell carcinoma based on m 7 G-related genes in the cancer genom
+- PMID:37694246 PMC10492599 OA [ERBB2] Evaluation of Expression Levels of NFATc2 and PPARG Genes Two Effector Elements of WNT Pathway in Non-Small Cell Lung Ca
 - PMID:37363568 PMC10289698 OA [ERBB2] Exploration of HER2 (ERBB2) immunohistochemistry in non-small cell lung cancer: correlation with ERBB2 mutational status
+- PMID:34084213 PMC8162178 OA [ERBB3] HER3 expression and MEK activation in non-small-cell lung carcinoma.
 - PMID:36439487 PMC9686304 OA [AREG] Heparin binding epidermal growth factor-like growth factor is a prognostic marker correlated with levels of macrophages 
 - PMID:37746966 PMC10519496 OA [MMP9] Identification of a cancer-associated fibroblast classifier for predicting prognosis and therapeutic response in lung sq
-- PMID:35373517 PMC9178359 OA [AREG] Inhibition of epidermal growth factor receptor suppresses parathyroid hormone-related protein expression in tumours and 
 - PMID:35968342 PMC9360236 -- [AREG] Interfering with ITGB1-DT expression delays cancer progression and promotes cell sensitivity of NSCLC to cisplatin by in
-- PMID:36612193 PMC9818269 OA [ERBB2] Intrinsic and Extrinsic Transcriptional Profiles That Affect the Clinical Response to PD-1 Inhibitors in Patients with N
-- PMID:34309639 PMC8312254 OA [ERBB3] MUSTARD-a comprehensive resource of mutation-specific therapies in cancer.
-- PMID:34659558 PMC8517996 OA [MMP9] Overexpression of P4HA1 associates with poor prognosis and promotes cell proliferation and metastasis of lung adenocarci
+- PMID:36612193 PMC9818269 OA [AREG] Intrinsic and Extrinsic Transcriptional Profiles That Affect the Clinical Response to PD-1 Inhibitors in Patients with N
 - PMID:37337223 PMC10278297 OA [ERBB3] PSMD3-ILF3 signaling cascade drives lung cancer cell proliferation and migration.
 - PMID:37978381 PMC10657002 OA [MMP9] Prediction and validation of common targets in atherosclerosis and non-small cell lung cancer influenced by atorvastatin
 - PMID:36245823 PMC9557165 OA [MMP9] Prognostic significance of SPARC expression in non-small cell lung cancer: A meta-analysis and bioinformatics analysis.
+- PMID:37397358 PMC10313119 OA [AREG] Quantitative proteomics identifies tumour matrisome signatures in patients with non-small cell lung cancer.
+- PMID:37625265 PMC10470261 OA [AREG] Sex disparities in non-small cell lung cancer: mechanistic insights from a cRaf transgenic disease model.
 - PMID:38025400 PMC10676108 OA [MMP9] Single-Cell Profiling of Tumor-Associated Neutrophils in Advanced Non-Small Cell Lung Cancer.
-- PMID:36276869 PMC9586741 OA [AREG] The Pharmacological Mechanism of Curcumin against Drug Resistance in Non-Small Cell Lung Cancer: Findings of Network Pha
-- PMID:37583652 PMC10424693 OA [EGFR] Transformation of Lung Squamous Cell Carcinoma to Small Cell Lung Cancer After Immunotherapy Resistance: A Case Report.
-### pre_2019: 28 candidates
+### pre_2019: 25 candidates
+- PMID:26486077 PMC4741453 OA [EGFR,ERBB2,ERBB3] Comprehensive investigation of oncogenic driver mutations in Chinese non-small cell lung cancer patients.
+- PMID:30584328 PMC6287414 OA [ERBB2,ERBB3] Clinical benefit from afatinib in an advanced squamous cell lung carcinoma patient harboring HER2 S310Y mutation: a case
 - PMID:30066858 PMC6086630 OA [EGFR,ERBB3] Downregulation of HOXA3 in lung adenocarcinoma and its relevant molecular mechanism analysed by RT-qPCR, TCGA and in sil
 - PMID:29384143 PMC5802325 OA [EGFR,MMP9] Expression and Comparison of Cbl-b in Lung Squamous Cell Carcinoma and Adenocarcinoma.
 - PMID:30233241 PMC6130280 OA [MMP9] A novel SWIM domain protein ZSWIM5 inhibits the malignant progression of non-small-cell lung cancer.
-- PMID:30584328 PMC6287414 OA [ERBB2] Clinical benefit from afatinib in an advanced squamous cell lung carcinoma patient harboring HER2 S310Y mutation: a case
-- PMID:30400986 PMC6219073 OA [ERBB2] Clinical utility of tumor genomic profiling in patients with high plasma circulating tumor DNA burden or metabolically a
-- PMID:28954633 PMC5618728 OA [EGFR] Clusterin modulates transdifferentiation of non-small-cell lung cancer.
+- PMID:28600504 PMC5466625 OA [AREG] Amphiregulin contained in NSCLC-exosomes induces osteoclast differentiation through the activation of EGFR pathway.
+- PMID:27994498 PMC5165686 OA [EGFR] Association between survivin genetic polymorphisms and epidermal growth factor receptor mutation in non-small-cell lung 
+- PMID:29632297 PMC5909419 OA [MMP9] Baicalin, a Chinese Herbal Medicine, Inhibits the Proliferation and Migration of Human Non-Small Cell Lung Carcinoma (NS
+- PMID:30410599 PMC6218768 OA [AREG] CDK5 Functions as a Tumor Promoter in Human Lung Cancer.
+- PMID:30416762 PMC6196211 -- [ERBB2] Combination immuno-oncology therapy with pembrolizumab, an anti-PD-1 monoclonal antibody targeting immune evasion, and s
 - PMID:30412601 PMC6226179 OA [AREG] Comparative mRNA and miRNA transcriptome analysis of a mouse model of IGFIR-driven lung cancer.
-- PMID:26486077 PMC4741453 OA [ERBB3] Comprehensive investigation of oncogenic driver mutations in Chinese non-small cell lung cancer patients.
-- PMID:25735706 PMC4348413 OA [AREG] Exosomal proteins as potential diagnostic markers in advanced non-small cell lung carcinoma.
-- PMID:30505499 PMC6236175 -- [ERBB2] Exploratory analysis of introducing next-generation sequencing-based method to treatment-naive lung cancer patients.
-- PMID:30498362 PMC6207221 OA [MMP9] FAM129B promoted tumor invasion and proliferation via facilitating the phosphorylation of FAK signaling and associated w
+- PMID:29215816 PMC5729642 OA [ERBB2] Efficacy of Afatinib in a Previously-Treated Patient with Non-Small Cell Lung Cancer Harboring HER2 Mutation: Case Repor
+- PMID:29112457 PMC5946328 -- [AREG] FOSL1 Promotes Kras-induced Lung Cancer through Amphiregulin and Cell Survival Gene Regulation.
 - PMID:29139039  -- [ERBB2] Genetic screening and molecular characterization of MET alterations in non-small cell lung cancer.
-- PMID:30221693 PMC6203151 OA [MMP9] High expression of Copine 1 promotes cell growth and metastasis in human lung adenocarcinoma.
-- PMID:30416860 PMC6220136 -- [AREG] Immunotherapy strategy of EGFR mutant lung cancer.
 - PMID:30662813 PMC6325473 -- [AREG] Incense burning smoke sensitizes lung cancer cells to EGFR TKI by inducing AREG expression.
 - PMID:29207124 PMC5783456 OA [MMP9] Inhibiting proliferation and migration of lung cancer using small interfering RNA targeting on Aldo-keto reductase famil
 - PMID:28148898 PMC5386658 OA [MMP9] Multiple functional SNPs in differentially expressed genes modify risk and survival of non-small cell lung cancer in Chi
-- PMID:30643577 PMC6310320 -- [ERBB3] NRG1 : a cinderella fusion in lung cancer?
-- PMID:29282042 PMC5745773 OA [EGFR] Overexpression of EMMPRIN is associated with lymph node metastasis and advanced stage of non-small cell lung cancer: a r
-- PMID:29207658 PMC5710938 OA [EGFR] Overexpression of RAD51B predicts a preferable prognosis for non-small cell lung cancer patients.
 - PMID:28415726 PMC5458206 OA [AREG] PGE2/EP3/SRC signaling induces EGFR nuclear translocation and growth through EGFR ligands release in lung adenocarcinoma
-- PMID:28472537 PMC5517339 -- [AREG] Phase 1/2 study of rilotumumab (AMG 102), a hepatocyte growth factor inhibitor, and erlotinib in patients with advanced 
-- PMID:29556275 PMC5843997 OA [ERBB3] Sequencing of circulating tumor DNA for dynamic monitoring of gene mutations in advanced non-small cell lung cancer.
-- PMID:29391810 PMC5769570 OA [ERBB2] The clinical characteristics and prognostic analysis of Chinese advanced NSCLC patients based on circulating tumor DNA s
+- PMID:28851360 PMC5576330 OA [ERBB3] Phospholipid Phosphatase 4 promotes proliferation and tumorigenesis, and activates Ca 2+ -permeable Cationic Channel in 
+- PMID:27456862 PMC5055171 OA [MMP9] Prognostic value of MMP9 activity level in resected stage I B lung adenocarcinoma.
+- PMID:28724602 PMC5554781 OA [ERBB2] The clinical and prognostic value of polo-like kinase 1 in lung squamous cell carcinoma patients: immunohistochemical an
 - PMID:29285225 PMC5739612 OA [ERBB3] The protective value of miR-204-5p for prognosis and its potential gene network in various malignancies: a comprehensive
+- PMID:28293073 PMC5320927 OA [ERBB3] Virtual screening of natural compounds as inhibitors of EGFR 696-1022 T790M associated with non-small cell lung cancer.
+- PMID:30184531  -- [EGFR] YXQ-EQ Induces Apoptosis and Inhibits Signaling Pathways Important for Metastasis in Non-Small Cell Lung Carcinoma Cells
+- PMID:30235512 PMC6166010 OA [EGFR] p40 Immunohistochemistry Is an Excellent Marker in Primary Lung Squamous Cell Carcinoma.
 
 ## Exact full-text sentences (copy a sentence verbatim to use it as a quote)
 ### PMC13706909 PMID:42942547 2026 &lt;i&gt;ADAM10&lt;/i&gt; as a Potential Biomarker in Non-Small Cell Lung Cancer and Its Major Histo

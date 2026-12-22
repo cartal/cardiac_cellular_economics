@@ -62,8 +62,18 @@ cost. In your programme directory:
   `python3 -I scripts/batch_25/passages.py search <programme dir> "words about the finding" --k 8 [--since 2019] [--depth full_text_xml]`.
   A hit already carries `source_id`, `title`, `year`, `retrieval_depth`,
   `verbatim_quote` and `source_passage`. Copy those into a claim as they are:
-  the quote is a true substring of the paper by construction. This is how you
-  read papers; do not open whole papers to hunt for a sentence. A hit with
+  the quote is a true substring of the paper by construction. Gene aliases
+  (PD-L1 for CD274) and British or American spellings (tumour, tumor) are
+  matched for you. Search finds the words you give it, not the direction of a
+  finding, so also write at least three direction-opposed queries (no effect,
+  failed, terminated, produced by another cell type, opposite direction) and
+  list them in `queries_executed`. A sentence can hide a hedge, a citation of
+  someone else's result, or a negation in the next sentence, so read the
+  `source_passage`, not only the quote. For the (at most six) papers a claim
+  leans on most, judge the study itself, not one sentence of it:
+  `python3 -I scripts/batch_25/passages.py read <programme dir> <PMID>` prints
+  the paper in order (design, model, sample size, limitations). Do not open
+  other whole papers to hunt for a sentence. A hit with
   `retrieval_depth` `abstract` comes from the abstract only, because no open
   full text exists, and must keep that tag.
 * `undermind.json` names an Undermind deep search for this programme.

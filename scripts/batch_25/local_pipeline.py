@@ -74,11 +74,15 @@ def job_prefetch(pid: str) -> dict:
     return run_prefetch(DATA / f"{pid}.json", BATCH / pid, OMNIPATH)
 
 
-def job_index(pid: str) -> dict:
+def job_index(pid: str, rebuild: bool = False) -> dict:
     from passages import build
     started = time.time()
-    counts = build(BATCH / pid, maximum=80, threads=8)
+    counts = build(BATCH / pid, maximum=80, threads=8, rebuild=rebuild)
     return {"programme": pid, "seconds": round(time.time() - started, 1), **counts}
+
+
+def job_index_rebuild(pid: str) -> dict:
+    return job_index(pid, rebuild=True)
 
 
 def fan_out(stage: str, job, ids: list[str], jobs: int, ready=lambda pid: True) -> list[dict]:
@@ -163,7 +167,7 @@ def main() -> None:
         fan_out("prefetch", job_prefetch, ids, args.jobs,
                 lambda i: args.force or not (BATCH / i / "prefetch.json").exists())
     if args.stage in ("index", "all"):
-        fan_out("index", job_index, ids, args.jobs,
+        fan_out("index", job_index_rebuild if args.force else job_index, ids, args.jobs,
                 lambda i: (args.force or not (BATCH / i / "fulltext.sqlite").exists())
                 and (BATCH / i / "prefetch.json").exists())
     if args.stage in ("verify", "all"):

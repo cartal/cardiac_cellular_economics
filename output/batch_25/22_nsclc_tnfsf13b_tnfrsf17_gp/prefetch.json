@@ -1,7 +1,7 @@
 {
  "programme": "22_nsclc_tnfsf13b_tnfrsf17_gp",
  "spec_sha256": "26a5d77f0b68b5708100d207b3aa71c0b40ad2fb845c55853d74a0d67c7c9484",
- "built_in_seconds": 12.0,
+ "built_in_seconds": 9.8,
  "omnipath_edges": [
   {
    "kind": "ligand_to_receptor",
@@ -85,16 +85,6 @@
  "signor_edges": [
   {
    "source": "TNFSF13B",
-   "target": "TNFRSF13B",
-   "effect": "up-regulates",
-   "mechanism": "binding",
-   "cell": "",
-   "pmid": "10956646",
-   "signor_id": "SIGNOR-81360",
-   "sentence": "Tumor necrosis factor (tnf) receptor superfamily member taci is a high affinity receptor for tnf family members april and blys."
-  },
-  {
-   "source": "TNFSF13B",
    "target": "TNFRSF13C",
    "effect": "up-regulates activity",
    "mechanism": "binding",
@@ -114,6 +104,16 @@
    "sentence": "Baff specifically binds baff receptor"
   },
   {
+   "source": "TNFSF13B",
+   "target": "TNFRSF13B",
+   "effect": "up-regulates",
+   "mechanism": "binding",
+   "cell": "",
+   "pmid": "10956646",
+   "signor_id": "SIGNOR-81360",
+   "sentence": "Tumor necrosis factor (tnf) receptor superfamily member taci is a high affinity receptor for tnf family members april and blys."
+  },
+  {
    "source": "MAP3K14",
    "target": "MAP3K14",
    "effect": "up-regulates activity",
@@ -127,6 +127,17 @@
  "opentargets": {
   "TNFSF13B": {
    "ensembl_id": "ENSG00000102524",
+   "approved_name": "TNF superfamily member 13b",
+   "aliases": [
+    "BLyS",
+    "TALL-1",
+    "CD257",
+    "BAFF",
+    "BLYS",
+    "TALL1",
+    "TNFSF20",
+    "ZTNF4"
+   ],
    "tractability_true": {
     "SM": [
      "Structure with Ligand",
@@ -233,6 +244,13 @@
   },
   "CD40": {
    "ensembl_id": "ENSG00000101017",
+   "approved_name": "CD40 molecule",
+   "aliases": [
+    "TNFRSF5",
+    "p50",
+    "Bp50",
+    "CDw40"
+   ],
    "tractability_true": {
     "AB": [
      "Advanced Clinical",
@@ -382,6 +400,14 @@
   },
   "MAP3K14": {
    "ensembl_id": "ENSG00000006062",
+   "approved_name": "mitogen-activated protein kinase kinase kinase 14",
+   "aliases": [
+    "HsNIK",
+    "NIK",
+    "HSNIK",
+    "FTDCR1B",
+    "HS"
+   ],
    "tractability_true": {
     "SM": [
      "Structure with Ligand",
@@ -400,6 +426,12 @@
   },
   "TNFRSF13B": {
    "ensembl_id": "ENSG00000240505",
+   "approved_name": "TNF receptor superfamily member 13B",
+   "aliases": [
+    "CD267",
+    "TACI",
+    "IGAD2"
+   ],
    "tractability_true": {
     "AB": [
      "GO CC high conf",
@@ -415,6 +447,13 @@
   },
   "TNFRSF13C": {
    "ensembl_id": "ENSG00000159958",
+   "approved_name": "TNF receptor superfamily member 13C",
+   "aliases": [
+    "BAFF-R",
+    "CD268",
+    "BAFFR",
+    "BR3"
+   ],
    "tractability_true": {
     "AB": [
      "Advanced Clinical",
@@ -445,6 +484,13 @@
   },
   "TNFRSF17": {
    "ensembl_id": "ENSG00000048462",
+   "approved_name": "TNF receptor superfamily member 17",
+   "aliases": [
+    "CD269",
+    "BCM",
+    "BCMA",
+    "TNFRSF13A"
+   ],
    "tractability_true": {
     "AB": [
      "Approved Drug",
@@ -590,15 +636,14 @@
   },
   {
    "era": "2024_2026",
-   "pmid": "41640653",
-   "pmcid": "PMC12867194",
-   "year": "2025",
-   "title": "Main Genes Linked to the Immune Microenvironment in High-Grade Serous Ovarian Cancer.",
+   "pmid": "42801642",
+   "pmcid": "PMC13616289",
+   "year": "2026",
+   "title": "A Multi-Targeting Chimeric Antigen Receptor-T Cell Platform to Overcome Antigen Heterogeneity in the Treatment of Non-Small Cell Lung Cancer.",
    "open_access": true,
-   "abstract": "Background Ovarian cancer is a rare cancer, it has the worst prognosis and the highest mortality rate, especially in high-grade serous ovarian cancer (HGSOC). High-throughput data generation is developed and provides an opportunity to investigate molecular pathways involved in cancer progression. The purpose of this study is to explore the role of main genes linked to the immune system and immune microenvironment in HGSOC using bioinformatics approaches to introduce promising biomarkers. Materials and methods After a systematic search was performed in the Gene Expression Omnibus database, high-throughput sequencing, two RNAseq datasets were selected. The integrated dataset was used to obtain differentially expressed (DE) genes. The immune infiltrate abundances related to DE genes were determined. The pathway, gene-set, and hallmark analyses were performed for the extraction of the immune system-related genes. Then, genes that were included in an integrated network, with acceptable AUC for immunotherapy response, were selected, and survival, gene expression, and mutation analyses were done. Results The NCF1, MAP4K1 , CIITA, CD3E , PTPN22 , SAMHD1 , LCP2 , TSHR, DOCK2 , FANCD2 , GNAI1 , GNG12 , ZBP1 , TXK , STAT4 , and RASGRP2 genes offer as key genes linked the immune system. MAP4K1 and TXK genes have targeted compounds. Conclusions The current study recognized the most relevant genes involved in the immune system in high-grade serous ovarian cancer. The findings of this study provided a holistic understanding of the tumor microenvironment that can be used for introducing therapeutic targets.",
+   "abstract": "Chimeric antigen receptor (CAR)-T cell therapy for solid tumors is limited by antigen heterogeneity and T cell exhaustion. To address these limitations, we develop a novel multi-targeting \"Bicephali\" CAR-T platform featuring a dual-transmembrane protein with two distinct extracellular antigen-binding domains and a shared intracellular 4-1BB co-stimulatory/CD3ζ signaling domain. CD276 and NKG2D ligands (NKG2DLs) show high and heterogeneous expression in non-small cell lung cancer (NSCLC) and are undetectable in normal tissues. Bicephali CAR-T cells targeting CD276 and NKG2DLs demonstrate superior tumoricidal activity against NSCLC than conventional BB002 CAR-T cells in vitro and in vivo, together with improved immunological synapse formation and mitochondrial metabolic fitness. In homogeneous NSCLC models co-expressing CD276 and NKG2DLs, Bicephali CAR-T cells achieve prolonged survival outcomes compared to monospecific CAR-T cells. In antigenically heterogeneous NSCLC, Bicephali CAR-T cells more consistently control tumors and prolong survival, whereas monospecific CAR-T cells fail to eliminate tumors following antigen loss. Mechanistically, improved mitochondrial fitness and antioxidant capacity in Bicephali CAR-T cells are associated with sustained T cell function, preserved stem-like differentiation, and durable effector responses. These findings support a multi-targeting CAR-T approach to address antigen heterogeneity in NSCLC and potentially other solid tumors.",
    "genes": [
-    "TNFRSF13C",
-    "TNFSF13B"
+    "TNFRSF17"
    ]
   },
   {
@@ -639,50 +684,26 @@
   },
   {
    "era": "2024_2026",
-   "pmid": "41917327",
-   "pmcid": "PMC13179379",
-   "year": "2026",
-   "title": "Bcl-xL blockade targets neutrophils and synergizes with chemotherapy in lung squamous cell carcinoma.",
-   "open_access": true,
-   "abstract": "Tumor-associated neutrophils (TANs) represent a large fraction of immune cells in tumors, but how their regulation and function vary in distinct cancer subtypes remains unknown. In Kras LSL-G12D/WT ; p53 fl/fl mouse models of lung adenocarcinoma (LUAD), TANs have an increased lifespan compared to normal neutrophils. Specifically, TANs upregulate the anti-apoptotic protein Bcl-xL, whose blockade by a BH3 mimetic selectively kills ageing TANs and diminishes tumor growth. Here, we have addressed this issue in lung squamous cell carcinoma (LUSC) using the Rosa26 LSL-Sox2-IRES-GFP ; Nkx2-1 fl/fl ; Lkb1 fl/fl mouse model, where we demonstrate increased TAN survival with a rise in Bcl-xL similarly to LUAD. However, unlike in LUAD, inhibiting Bcl-xL alone was insufficient to alter tumor progression in LUSC. After carboplatin and paclitaxel treatment, a combination chemotherapy used in human LUSC, we detected increased neutrophils in circulation, spleen and tumors, and increased Bcl-xL in neutrophils and TANs. Bcl-xL blockade decreased the pool of Bcl-xL-high TANs and synergized with chemotherapy. Altogether, our results suggest distinct outcomes for targeting TANs in different tumor types and reinforce the concept of repurposing BH3 mimetics against cancer.",
-   "genes": [
-    "CD40"
-   ]
-  },
-  {
-   "era": "2024_2026",
-   "pmid": "41260511",
-   "pmcid": "PMC12750971",
-   "year": "2026",
-   "title": "CD40 drives tumor growth in non-small cell lung cancer via non-canonical immune-independent mechanisms.",
-   "open_access": false,
-   "abstract": "",
-   "genes": [
-    "CD40"
-   ]
-  },
-  {
-   "era": "2024_2026",
-   "pmid": "38981473",
-   "pmcid": "PMC11294841",
-   "year": "2024",
-   "title": "Cross-attention enables deep learning on limited omics-imaging-clinical data of 130 lung cancer patients.",
-   "open_access": true,
-   "abstract": "Deep-learning tools that extract prognostic factors derived from multi-omics data have recently contributed to individualized predictions of survival outcomes. However, the limited size of integrated omics-imaging-clinical datasets poses challenges. Here, we propose two biologically interpretable and robust deep-learning architectures for survival prediction of non-small cell lung cancer (NSCLC) patients, learning simultaneously from computed tomography (CT) scan images, gene expression data, and clinical information. The proposed models integrate patient-specific clinical, transcriptomic, and imaging data and incorporate Kyoto Encyclopedia of Genes and Genomes (KEGG) and Reactome pathway information, adding biological knowledge within the learning process to extract prognostic gene biomarkers and molecular pathways. While both models accurately stratify patients in high- and low-risk groups when trained on a dataset of only 130 patients, introducing a cross-attention mechanism in a sparse autoencoder significantly improves the performance, highlighting tumor regions and NSCLC-related genes as potential biomarkers and thus offering a significant methodological advancement when learning from small imaging-omics-clinical samples.",
-   "genes": [
-    "MAP3K14"
-   ]
-  },
-  {
-   "era": "2024_2026",
-   "pmid": "39944136",
-   "pmcid": "PMC11810926",
+   "pmid": "41292522",
+   "pmcid": "PMC12643680",
    "year": "2025",
-   "title": "DNA methylation biomarker analysis from low-survival-rate cancers based on genetic functional approaches.",
+   "title": "Association of Immune Cells, Inflammatory Cytokines, and Lung Cancer: A Mediating Mendelian Randomization Study.",
    "open_access": true,
-   "abstract": "Identifying cancer biomarkers through DNA methylation analysis is an efficient approach toward the detection of aberrant changes in epigenetic regulation associated with early-stage cancer types. Among all cancer types, cancers with relatively low five-year survival rates and high incidence rates were pancreatic (10%), esophageal (20%), liver (20%), lung (21%), and brain (27%) cancers. This study integrated genome-wide DNA methylation profiles and comorbidity patterns to identify the common biomarkers with multi-functional analytics across the aforementioned five cancer types. In addition, gene ontology was used to categorize the biomarkers into several functional groups and establish the relationships between gene functions and cancers. ALX3, HOXD8, IRX1, HOXA9, HRH1, PTPRN2, TRIM58, and NPTX2 were identified as important methylation biomarkers for the five cancers characterized by low five-year survival rates. To extend the applicability of these biomarkers, their annotated genetic functions were explored through GO and KEGG pathway analyses. The combination of ALX3, NPTX2, and TRIM58 was selected from distinct functional groups. An accuracy prediction of 93.3% could be achieved by validating the ten most common cancers, including the initial five low-survival-rate cancer types.",
+   "abstract": "Background Lung cancer oncogenesis involves interactions between immune cells and inflammatory cytokines. However, their causal relationships and mediating mechanism remain unclear. Methods Using a mediating Mendelian randomization (MR) approach, we analyzed genome-wide association study (GWAS) data for 731 immune-cellular phenotypes, 41 cytokines, and eight related lung cancer phenotypes. Results BAFF-R expression in IgD + CD24 + B cells was positively associated with lung adenocarcinoma (LUAD) risk (odds ratio [OR], 1.0168 [95% confidence interval [CI], 1.0006-1.0332]), mediated by macrophage migration inhibition factor (MIF) with a mediation proportion of 14.2% (95% CI, 0.00007-0.0046). CD39 expression on secreting CD4 Tregs was related to an increased risk of small-cell lung cancer (SCLC) (OR, 1.0306 [95% CI, 1.0006-1.0616]), mediated by interleukin (IL)-2 and IL-6 with mediation proportions of 8.43% (95% CI, 0.00005-0.005) and 5.1% (95% CI, 0.00006-0.003), respectively. CD28 expression on CD39 + CD4 + T cells was positively correlated to lung squamous cell carcinoma (LUSC) risk (OR, 1.0335 [95% CI, 1.009-1.0586]), inversely mediated by IL-16 (95% CI, -0.01 to -0.0003). Conclusions These findings reveal the associations between immune cells, inflammatory cytokines, and lung cancer risk, providing insights into cancer diagnosis and treatment.",
    "genes": [
-    "MAP3K14"
+    "TNFRSF13C"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "41137079",
+   "pmcid": "PMC12553267",
+   "year": "2025",
+   "title": "B cell maturation antigen is a novel target for immunotherapy of acute myeloid leukemia.",
+   "open_access": true,
+   "abstract": "B cell maturation antigen (BCMA) has emerged as a prominent immunotherapeutic target in multiple myeloma (MM) due to its restricted expression on MM cells, plasma cells and mature B cells, with minimal presence in other normal tissues. In this study, we demonstrate through RNA sequencing and flow cytometry analyses of acute myeloid leukemia (AML) cell lines and primary patient samples that BCMA is also a relevant AML-associated antigen. Its robust surface expression on AML cells positions it as a promising candidate for targeted immunotherapy. Functionally, our findings indicate that BCMA in AML operates similarly to its role in MM - engaging the NF-kB pathway upon ligand binding, thereby activating gene expression programs that support leukemia cell survival and proliferation. We assessed several BCMA-targeted immunotherapeutic strategies, including bispecific T-cell engagers (TCE) and chimeric antigen receptor (CAR) transduced T-cells, NK-cells, and macrophages. We found that TCE treatment and BCMA CAR engineering markedly improved effector cell mediated cytotoxicity against AML cells, underscoring BCMA's potential as a viable therapeutic target in AML. Furthermore, BCMA- directed TCE therapy significantly augmented the anti-leukemic activity of adoptively transferred CD8 + T-cells in a human AML xenograft model. Taken together, these findings support BCMA as a novel immunotherapeutic target in AML. Leveraging existing BCMA-directed treatments developed for MM could enable rapid clinical translation and broaden immunotherapy options for patients with AML.",
+   "genes": [
+    "TNFRSF17"
    ]
   },
   {
@@ -699,30 +720,6 @@
   },
   {
    "era": "2024_2026",
-   "pmid": "43069223",
-   "pmcid": "PMC13791574",
-   "year": "2026",
-   "title": "Development and validation of a machine learning-based cell death-immune prognostic model for risk stratification in diffuse large B-cell lymphoma.",
-   "open_access": true,
-   "abstract": "Background Diffuse large B-cell lymphoma (DLBCL) shows marked prognostic heterogeneity, partly driven by interactions between regulated cell death and the tumor immune microenvironment. A framework integrating multiple cell-death programs with immune states is still lacking. Methods This study integrated bulk and single-cell transcriptomic data to characterize immune-cell-death interactions in DLBCL. Immune-cell-death-related genes were identified by intersecting differentially expressed genes with immune and cell-death gene sets. A cell-death-immune score (CDIS) was constructed using 101 machine-learning combinations and evaluated in three external cohorts. This study assessed immune infiltration, cell-death transcriptional programs, cell-cell communication, ligand-target interactions, pseudotime trajectories, drug connectivity, molecular docking and virtual perturbation. In vitro assays further tested BAFF stimulation and tamoxifen treatment in DLBCL cell lines. Results We identified 159 immune-cell-death-related genes and selected 16 genes from 25 candidates to construct the CDIS prognostic model; CoxBoost plus random survival forest ranked highest (mean C-index 0.703). High CDIS was associated with suppressed transcriptional programs of immunogenic cell death and an immune-cold microenvironment with M2-like macrophage enrichment. CDIS provides incremental value over International Prognostic Index (IPI), particularly within the IPI 2 stratum, where it significantly further distinguished high- from low-risk patients (5-year overall survival 63.6% vs. 42.7%; log-rank P = 0.012). Single-cell analysis localized model genes mainly to macrophages and identified an M2-like macrophage-BAFF/APRIL-malignant B-cell axis. Exogenous BAFF promoted DLBCL-cell proliferation and reduced apoptosis, whereas tamoxifen inhibited proliferation dose-dependently. Conclusions CDIS serves as a complementary prognostic model to IPI, refining risk within IPI strata, and reveals a candidate mechanism centered on the M2-like macrophage-BAFF/APRIL-malignant B-cell axis.",
-   "genes": [
-    "TNFRSF13B"
-   ]
-  },
-  {
-   "era": "2024_2026",
-   "pmid": "41035061",
-   "pmcid": "PMC12487532",
-   "year": "2025",
-   "title": "Development of a prognostic model based on seven mitochondrial autophagy- and ferroptosis-related genes in lung adenocarcinoma.",
-   "open_access": true,
-   "abstract": "BACKGROUND: Lung adenocarcinoma (LUAD) is a leading cause of cancer-related mortality globally, necessitating finding novel therapeutic targets. Mitochondrial autophagy (mitophagy) and ferroptosis have emerged as promising avenues in cancer research. This study aimed to identify mitophagy- and ferroptosis-related genes (MiFeRGs) in LUAD and develop a prognostic risk model based on these genes. METHODS: Integration of transcriptomic data from the TCGA dataset with MiFeRG databases was performed. Subsequently, differentially expressed MiFeRGs were identified. A prognostic risk model was developed using univariate, LASSO, and multivariate Cox regression analyses. Survival analysis, immune infiltration assessment, and GSEA analysis were conducted to evaluate the prognostic value and potential mechanisms of MiFeRGs in LUAD. Expression levels and functions of prognostic MiFeRGs were further validated in cells. RESULTS: A total of 136 differentially expressed MiFeRGs were identified, with enrichment in signaling pathways associated with cancer progression. Seven MiFeRGs (ARPC1A, AURKA, BRD2, HNRNPL, METTL3, NR4A1, and TRPM2) were selected for the prognostic risk model. The model showed wide applicability across various clinical parameters. Furthermore, the PPI network revealed potential associations between MiFeRGs and TCR-related genes, with hub MiFeRG AURKA and TCR-related gene AKT1 having the highest degree values. The levels of AURKA were upregulated in the LUAD cell line and tumor tissues. Moreover, AURKA was associated with mTORC1 activation. CONCLUSION: The identified MiFeRGs and the developed prognostic risk model provide valuable insights into the molecular mechanisms underlying LUAD progression and offer potential prognostic and therapeutic implications for clinical management.",
-   "genes": [
-    "MAP3K14"
-   ]
-  },
-  {
-   "era": "2024_2026",
    "pmid": "41701405",
    "pmcid": "PMC13018504",
    "year": "2026",
@@ -731,6 +728,30 @@
    "abstract": "Glucosamine‑phosphate N‑acetyltransferase 1(GNPNAT1) is involved in metabolism in eukaryotic cells.Researches have reported that GNPNAT1 promoted the malignant behaviors of cancers.The role of GNPNAT1 in lung adenocarcinoma(LUAD) is little known.We analyzed the LUAD prognosis-associated genes using data from.The Cancer Genome Atlas(TCGA).And GNPNAT1 was identified.which was validated by quantitative real-time polymerase chain reaction, colony formation assay and MTT assay. UALCAN, The Human Protein Atlas(HPA), the Cancer Cell Line Encyclopedia(CCLE), TIMER, and TISIDB were used to analyze its relationship with clinical characteristics, co-expressed genes, immune infiltration, correlation with immunomodulators.GNPNAT1-associated gene, CD40LG was used to build a risk model to evaluate immunotherapy outcomes of patients with LUAD.GNPNAT1 was upregulated in LUAD both at mRNA and protein level in tumor tissues. Based on CD40LG, a risk model could predict the prognosis and immunotherapy outcome of LUAD.GNPNAT1 was an independent prognostic factor for LUAD.Our results have identified a prognosis-related gene that is useful to evaluate immunotherapy outcomes of LUAD patients.The signature may have crucial clinical significance in predicting survival prognosis, and immune infiltration based on GNPNAT1 gene.",
    "genes": [
     "TNFRSF13B"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42832554",
+   "pmcid": "PMC13638055",
+   "year": "2026",
+   "title": "EffAtt-LungNet: An attention-guided EfficientNet framework for three-class lung histopathology classification.",
+   "open_access": true,
+   "abstract": "This study presents EffAtt-LungNet, an attention-guided deep learning framework for three-class lung histopathology classification. The model combines an EfficientNetB3 backbone with the Convolutional Block Attention Module (CBAM) to refine features and improve discrimination among benign lung tissue, lung adenocarcinoma, and lung squamous cell carcinoma. Experiments used the publicly released LC25000 lung subset, which contains 15,000 images across three classes and was itself produced by augmenting a smaller collection of underlying histopathology images. We generated 10,500 additional fixed variants, creating a balanced working corpus of 25,500 images with training, validation, and test partitions of 15,300, 2,550, and 7,650 images. EffAtt-LungNet reached 99.86% accuracy, 99.86% precision, 99.86% recall, 99.86% F1 score, and 0.9997 AUC on the image-level test partition. Performance was stable across five random seeds (mean accuracy 99.86±0.02%), and paired errors differed from those of the EfficientNetB3 backbone (McNemar's test, χ2=47.27, p < 0.001). Because pre-augmentation source identifiers for the released LC25000 images were unavailable, independence at the earliest source-image level could not be confirmed. The results therefore represent internal tile-level benchmark performance and require validation on independent, non-augmented, multi-centre datasets before any translational or clinical claim can be made.",
+   "genes": [
+    "MAP3K14"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42724414",
+   "pmcid": "PMC13559638",
+   "year": "2026",
+   "title": "Expression of the NLRP12/NF-κB/iNOS axis in lung tissues across stages of non-small cell lung cancer and its mechanism in mediating immune cell regulation.",
+   "open_access": true,
+   "abstract": "Background Patients with lung squamous cell carcinoma (LUSC), a subtype of non-small cell lung cancer (NSCLC), face a dismal prognosis. Immune evasion driven by an imbalanced tumor immune microenvironment (TIME) and an abnormal enrichment of regulatory T cells (Tregs) is a central pathogenic mechanism, yet the regulatory pathways involved remain elusive. This study aims to investigate the expression profile and immunomodulatory mechanism of the NLR family pyrin domain containing 12 (NLRP12)/nuclear factor kappa B subunit 1 (NF-κB)/inducible nitric oxide synthase (iNOS) axis in LUSC, and to identify potential prognostic biomarkers and therapeutic targets. Methods We integrated bioinformatics analysis from databases such as gene expression profiling interactive analysis (GEPIA) and Kaplan-Meier Plotter with experimental validation in 48 clinical LUSC samples. Complementary in vitro models, including CD4 + T cell overexpression/silencing, pathway intervention, and co-culture assays, were employed. Mechanisms were verified using western blotting (WB), quantitative real-time polymerase chain reaction (qPCR), and flow cytometry. Results NLRP12 was highly expressed in LUSC and correlated with shortened overall survival (OS). Its expression showed a negative correlation with p-NF-κB and iNOS levels during tumor progression. Functionally, NLRP12 promoted the differentiation of CD4 + T cells into Tregs by inhibiting NF-κB phosphorylation and subsequent iNOS expression. The interleukin (IL)-10/transforming growth factor beta 1 (TGF-β) secreted by these NLRP12-driven Tregs enhanced the proliferation and invasion of LUSC cells in vitro, an effect reversed by neutralizing antibodies. Conclusions NLRP12 serves as a specific prognostic biomarker in LUSC. The NLRP12/NF-κB/iNOS/Treg axis remodels the TIME to foster tumor progression, offering a novel target and experimental rationale for precision diagnosis and therapy in LUSC.",
+   "genes": [
+    "MAP3K14"
    ]
   },
   {
@@ -747,36 +768,36 @@
   },
   {
    "era": "2024_2026",
-   "pmid": "42251193",
-   "pmcid": "PMC13490338",
+   "pmid": "43181915",
+   "pmcid": "PMC13866465",
    "year": "2026",
-   "title": "Immune-cold NSCLC tumors harbor tumor-associated macrophages with elevated expression of immunoglobulin genes.",
+   "title": "Genomic landscape of lung cancer brain metastasis reveals a TP53/EGFR-defined stratification with distinct clinical associations.",
    "open_access": true,
-   "abstract": "In the non-small cell lung cancer (NSCLC) tumor microenvironment (TME), tumor cells mediate inhibitory signals to key immune cells, promoting an immunosuppressive environment that facilitates tumor immune evasion. CD8 + cytotoxic T lymphocytes are central mediators of antitumor immunity, and tumors can be classified by immunohistochemistry (IHC) as immune-hot or immune-cold based on the abundance of tumor-infiltrating lymphocytes (TILs). Although cancer immunotherapy can boost lymphocyte functions and improve progression-free survival in patients with advanced NSCLC, only a minority of patients experience a durable clinical benefit. Tumor-associated macrophages (TAMs) are key immunoregulatory cells in the NSCLC microenvironment and capable of generating potent immunosuppressive signals. However, their functional roles in immune-hot versus immune-cold tumors remain poorly understood. In this study, we compared the transcriptional programs of TAMs from NSCLC patients with immune-hot or immune-cold tumors. We classified 11 surgically resected NSCLC tumors as immune‑hot or immune‑cold based on quantitative immunohistochemistry of CD4⁺ and CD8⁺ tumor‑infiltrating lymphocytes. TAMs were isolated from tumor and adjacent healthy tissue by fluorescence-activated cell sorting (FACS), followed by bulk RNA sequencing and differential gene expression analysis. TAMs from immune‑cold tumors exhibited a striking upregulation of genes involved in immunoglobulin-mediated immune responses. Additionally, these TAMs demonstrated increased expression of genes involved in extracellular matrix organization, including matrix metalloproteinases and collagen‑associated genes, suggesting enhanced matrix remodeling activity. These findings highlight TAMs' potential contribution to immunosuppression, stromal remodeling, and impaired lymphocyte infiltration. The TAM-mediated pathways identified here may represent actionable targets for future immunotherapeutic strategies aimed at reshaping the tumor microenvironment.",
+   "abstract": "Background Lung cancer brain metastasis (LCBM) is a distinct manifestation of lung cancer with a poor prognosis and is regarded as a disease entity separate from its primary counterpart. We sought to characterize the genomic landscape of LCBM and establish a novel molecular framework. Methods We integrated a multi-center LCBM genomic cohort by combining our in-house (n = 169) and public (n = 346) sequencing data, comprising both whole-exome sequencing (WES) and targeted panel sequencing. Guided by OncoclassfieR, our in-house Jaccard-based clustering method, we characterized population-associated mutational and clinical features and applied a practical TP53/EGFR-based stratification to map the mutational landscape, co-mutation networks, and subclonal evolutionary trajectories across clinical and histological boundaries. The WES datasets served for genome-wide characterization and for evaluating the same stratification. Results Comparison of the two panel cohorts revealed population-associated differences in genomic and clinical features. A practical TP53/EGFR-based stratification, guided by OncoclassfieR, defined four groups: TP53 + EGFR + was enriched for non-smoking female patients, whereas TP53 - EGFR - frequently harbored concurrent KRAS-STK11-KEAP1 mutations. TP53 + EGFR - showed the highest tumor mutational burden, dominant tobacco-associated signatures and the least favorable overall survival in Huashan_panel, whereas TP53 - EGFR + was characterized by recurrent CTNNB1 mutations and a more indolent clinical course. The same four groups were recovered in the independent WES datasets, and subclonal reconstruction in one case was consistent with EGFR/CTNNB1 subclone expansion after treatment. Conclusion A practical TP53/EGFR-based stratification defines four LCBM groups with distinct genomic and clinical associations. The TP53 + EGFR - group is associated with a highly aggressive, tobacco-driven and high-TMB phenotype, whereas the TP53 - /EGFR + group frequently harbors CTNNB1 mutations and confers a relatively indolent clinical course. These findings provide a basis for future risk stratification and biomarker-driven studies.",
    "genes": [
-    "TNFRSF17"
+    "CD40"
    ]
   },
   {
    "era": "2024_2026",
-   "pmid": "42877251",
-   "pmcid": "PMC13662155",
+   "pmid": "41857107",
+   "pmcid": "PMC13139395",
    "year": "2026",
-   "title": "Immunogenic cell death and tertiary lymphoid structures jointly define dysregulated antitumor immune states and therapeutic vulnerability in lung adenocarcinoma.",
+   "title": "ID1 in TAMs promoted the progression of non-small-cell carcinoma via increasing NF-κB/NPM1/SHP1/SHP2 signaling induced M2 polarization.",
    "open_access": true,
-   "abstract": "Background Immunogenic cell death (ICD) and tertiary lymphoid structures (TLSs) are biologically distinct yet interconnected components of antitumor immunity. ICD promotes danger-associated immune activation, whereas TLSs organize local adaptive immune responses. However, how these processes jointly affect immune heterogeneity, prognosis, and therapeutic responsiveness in lung adenocarcinoma (LUAD) remains unclear. Methods To define the coordinated roles of TLS- and ICD-related programs in LUAD, we used a multi-cohort and multi-layer analytical framework. This framework included transcriptomic analysis, Mendelian randomization, consensus machine-learning prognostic modeling, immune landscape characterization, single-cell RNA sequencing, multiplex immunohistochemistry, immunotherapy response assessment, exploratory drug screening, structural analyses, and multilayer network topology analysis. Results TLS- and ICD-associated genes were transcriptionally dysregulated in LUAD. By integrating 13 machine-learning algorithms, we developed 801 candidate prognostic models and identified optimal TLS- and ICD-related models that stratified patients effectively into high- and low-risk groups. These models showed strong performance in TCGA and remained robust across six external cohorts. Low-risk tumors had higher TLS+ICD scores than high-risk tumors. Immune landscape analysis indicated that low-risk tumors had elevated immune scores, enhanced antigen presentation, cytotoxic T/NK-cell signatures, checkpoint activation, and lower Tumor Immune Dysfunction and Exclusion (TIDE) scores, suggesting a more immunotherapy-responsive microenvironment. Consistently, higher TLS+ICD scores correlated with improved survival and greater immunotherapy responsiveness in independent cohorts. Mendelian randomization and survival analyses prioritized CD40, CD5, and GFI1 as candidate TLS-ICD immune-regulatory genes, with single-cell and mIHC analyses defining their major cellular origins, spatial protein phenotypes, and prognostic relevance. Drug prediction, molecular docking, and molecular dynamics simulations identified CAY10576, SCH772984, and SZ4TA2 as potential therapeutic agents for high-risk LUAD. Multilayer gene regulatory network reconstruction and GLMY homology analysis revealed progressive disruption of higher-order immune-regulatory organization from normal to tumor tissues and between low TLS-risk/low ICD-risk (LL-risk) and high TLS-risk/high ICD-risk (HH-risk) states. Conclusions TLS- and ICD-related programs jointly delineate clinically significant immune states in LUAD through convergent transcriptomic, genetic, single-cell, spatial, pharmacological, and systems-level evidence, and are associated with immune microenvironment remodeling, immunotherapy responsiveness, prognosis, and therapeutic vulnerability. These findings establish a biomarker-guided, machine learning-supported framework for LUAD risk stratification and may inform more precise immunotherapy-oriented therapeutic strategies.",
+   "abstract": "This study aimed to explore the effect of ID1 on promoting the progression of NSCLC (Non-small-cell carcinoma) by mediating the polarization of TAMs toward M2 and its potential mechanisms. NSCLC tumor-associated macrophage models were constructed and divided into groups: NC, ID1-OE, SN50, ID1-OE+SN50, SN50 + NPM1-OE, and ID1-OE+SN50 + NPM1-OE for subsequent experiments. Protein expression was detected by Western blot, IL-4, IL-10, Arginase-1, CD206, Cathepsin-K/L/S levels were measured by Q-PCR, transwell assays were used to assess NSCLC cell migration and invasion, and CCK-8 assays were performed to evaluate NSCLC cell proliferation. And subcutaneous tumor transplantation experiments in nude mice were used to detect the progression of NSCLC. Immunohistochemical staining was used to detect the expression of ID1 and p-NF-κB in human cancerous and adjacent non-cancerous tissues. In tumor-associated macrophages (TAMs), activation of the NF-κB signaling pathway by ID1 leads to NF-κB phosphorylation and increased NPM1 expression. NPM1 in turn amplifies the activity of the NF-κB subunits P50 and P65. These subunits form dimers that enter the nucleus, where they drive the overexpression of SHP1 and SHP2. Once activated, SHP1 and SHP2 push TAMs toward an M2-polarized state. Elevated levels of IL-4, IL-10, arginase-1, CD206, and cathepsin K/L/S are indicative of this change. M2-polarized TAMs increase the ability of non-small cell lung cancer (NSCLC) cells to proliferate, migrate, and invade by secreting these substances. This procedure significantly speeds up tumor development, as demonstrated by in vivo trials. Significantly increased levels of ID1 and phosphorylated NF-κB were found in NSCLC tissues when compared to nearby non-cancerous tissues, according to examinations of clinical samples. All of these findings suggest that this signaling pathway may have pathogenic significance in human non-small cell lung cancer. By boosting NF-κB/NPM1-induced overexpression of SHP1/SHP2 and M2 polarization, ID1 in TAMs accelerates the development of NSCLC.",
    "genes": [
-    "TNFRSF17"
+    "CD40"
    ]
   },
   {
    "era": "2024_2026",
-   "pmid": "41659881",
-   "pmcid": "PMC12872492",
-   "year": "2026",
-   "title": "Immunophenotyping TCF1-expressing TILs: spatial profiling and prognostic value in operable non-small cell lung cancer.",
+   "pmid": "39963673",
+   "pmcid": "PMC11830816",
+   "year": "2025",
+   "title": "Integrated analysis of M2 macrophage-related gene prognostic model and single-cell sequence to predict immunotherapy response in lung adenocarcinoma.",
    "open_access": true,
-   "abstract": "Background The spatial distribution and functional heterogeneity of tumor-infiltrating lymphocytes (TILs) significantly impact patient outcomes in non-small cell lung cancer (NSCLC). While T cell factor 1 (TCF1) expressing TILs have emerged as key players in sustaining anti-tumor immunity, their subset characterization, localization, and clinical significance within the tumor microenvironment remain poorly defined. Method We performed multiplex immunohistochemistry and immunofluorescence to characterize TCF1 + immune cell subsets, in 102 NSCLC tumors, separately analyzing the tumor center (TC) and invasive front (IF). We integrated this data with publicly available single-cell RNA-sequencing datasets and clinical outcome analyses. Results CD4 + T cells and CD79α + B cells, dominate the TCF1 + landscape, while CD8 + T cells constitute a minority of TCF1 + immune cells, particularly in the TC. We demonstrated the presence of tumor-infiltrating IgG + /IgA + plasma cells co-expressing TCF1. PD1 + TCF1 - cells were more frequent than PD1 + TCF1 + cells both in the TC and IF, reflecting that terminally differentiated exhausted TILs predominate within the tumor microenvironment. Survival analyses revealed significantly different prognostic impact of TILs including TCF1-expressing cells based on topography. Multivariate analysis showed that increased CD8 + TCF1 + cells (HR: 2.5; p=0.039) and increased TCF1 expression by cancer cells (HR: 2,7; p=0.041) in the TC and CD4 + TCF1 + cells (HR: 0.4; p=0.043) in the IF emerged as negative and positive independent prognostic markers for Disease-free survival (DFS), respectively. Integrating PD-L1 expression with TILs, PD-L1 immunopositivity was correlated with increased CD8 + and PD1 + TCF1 - cell infiltration and was associated with favorable DFS especially in the TC. Conclusions Our findings support a more refined framework for TCF1 + TIL assessment and TCF1 expression across cellular populations in the tumor microenvironment, with implications for prognostication in operable NSCLC.",
+   "abstract": "Background Lung adenocarcinoma (LUAD) patients have high heterogeneity. The significance and clinical value of M2 macrophage-related genes in LUAD require further exploration. We aimed to construct a prognostic signature to predict the immunotherapy efficacy and prognosis in LUAD. Methods GSE26939 and GSE19188 chips were downloaded from the Gene Expression Omnibus (GEO). Weighted gene co-expression network analysis (WGCNA) and least absolute shrinkage and selection operator (LASSO) analysis were used to screen M2 macrophage-related prognostic genes. A signature based on M2 macrophage-related prognostic genes was established and used to predict the prognosis and immunotherapy efficacy in LUAD. Results Twenty-two M2 macrophage-related genes associated with the prognosis of LUAD were confirmed using WGCNA, and then two molecular subtypes were identified with significantly different survival, gene expressions, and clinic characteristics were classified. LASSO analysis identified nine M2 macrophage-related prognostic genes to establish a risk signature, classifying patients into low- and high-risk groups. Data indicated that low-risk patients had better survival. Moreover, the signature was an independent prognostic factor for LUAD and a potential biomarker for patients receiving immunotherapy. Single-cell transcriptome analysis may provide important information on molecular subtypes and heterogeneity. Conclusion Risk signature based on M2 macrophage-related genes is a valuable tool for predicting prognosis and immunotherapy response in patients with LUAD.",
    "genes": [
     "TNFRSF13C"
    ]
@@ -795,26 +816,14 @@
   },
   {
    "era": "2024_2026",
-   "pmid": "41704746",
-   "pmcid": "PMC12907464",
-   "year": "2026",
-   "title": "Macrophage-Mediated Cellular Communication Networks in Lung Squamous Cell Carcinoma and Adenocarcinoma Revealed by Single-Cell Sequencing.",
-   "open_access": true,
-   "abstract": "Background Lung cancer, particularly the non-small cell lung cancer (NSCLC) subtypes lung squamous cell carcinoma (LUSC) and lung adenocarcinoma (LUAD), exhibits high heterogeneity and high mortality. This study aimed to explore their tumor microenvironment (TME) features, cellular interactions, and potential therapeutic targets. Methods Using scRNA-seq datasets (GSE200972, GSE117570, and GSE127465) and TCGA bulk RNA-seq data, we performed cell clustering, pseudotime trajectory, cell-cell communication, and survival analyses. Batch correction and quality control were applied first, followed by cell type annotation with SingleR, copy number variation inference with InferCNV, and intercellular signaling investigation with CellChat. Results Four epithelial signatures (S1-S4) with distinct gene expression profiles were identified, with S3 specific to LUSC and correlated with high malignancy. Pseudotime analysis revealed distinct differentiation trajectories: S2→S1→S3/S4 in LUSC and S4→S1→S2 in LUAD. In LUSC, S3 interacted with macrophages via the SPP1 and MIF ligand-receptor pairs, involving the PI3K-Akt pathways; in LUAD, S4 communicated with neutrophils through MIF , linked to interferon-related pathways. Macrophages played a central role in the TME, with SPP1-CD44 as a key ligand-receptor pair in LUSC and RESISTIN-CAP1 in LUAD. Additionally, CD44 and CD74 expression correlated with prognosis in LUSC and LUAD, respectively. Conclusion This study highlights subtype-specific epithelial signatures, identifies key signaling pathways (e.g., MIF ), and pinpoints candidate therapeutic targets ( CD44 , CD74 ). These discoveries shed new light on the distinct pathogenic mechanisms of LUSC and LUAD and provide actionable insights to facilitate the clinical translation of subtype-specific personalized immunotherapies.",
-   "genes": [
-    "CD40"
-   ]
-  },
-  {
-   "era": "2024_2026",
-   "pmid": "41465234",
-   "pmcid": "PMC12732581",
+   "pmid": "41640653",
+   "pmcid": "PMC12867194",
    "year": "2025",
-   "title": "Molecular and System-Level Characterization of MMP12 Suppression in Lung Cancer: A Combined Bioinformatics and Molecular Approach.",
+   "title": "Main Genes Linked to the Immune Microenvironment in High-Grade Serous Ovarian Cancer.",
    "open_access": true,
-   "abstract": "Lung cancer remains a major cause of cancer-related death, highlighting the need for new molecular targets and novel therapeutics. Matrix metalloproteinases are key regulators of invasion and microenvironment remodeling, and among them, matrix metalloproteinase-12 (MMP12) is a particularly attractive candidate whose network-level effects in cancer are still poorly defined. Herein, we applied an integrative strategy that combines bioinformatics methods with experimental validation in non-small cell lung cancer (NSCLC) cells. Protein-protein interaction (PPI) and pathway analyses of MMP12-regulated genes identified 113 downstream targets enriched in the extracellular matrix, PI3K-AKT, and immune pathways, from which an eight-gene panel (MMP12, CD44, ADAM9, NFKBIA, PSME3, SPARCL1, CCL15, and APOA1) was prioritized as a biomarker signature. Guided by these predictions, we screened a 31-compound MMP12 inhibitor library and selected five leads ( C1 , C7 , C9 , C10 , and C15 ) for testing in H1299 cells, with C9 showing the strongest antiproliferative activity. These compounds showed antimigratory activity ( C1 achieving a 90% inhibition of wound closure at its IC 50 concentration), reduced clonogenic growth, cell cycle perturbation, and induction of apoptosis. Gene- and protein-expression analyses confirmed MMP12 suppression and modulation of the eight-gene panel. Upstream regulator predictions implicated reduced AKT signaling alongside an ADAM9-centered adaptive axis. Collectively, these findings highlight C1 , C7 , C9 , C10 , and C15 as promising MMP12 inhibitors, supporting their further development in preclinical lung cancer and nominating the eight-gene panel as a pharmacodynamic signature for MMP12-targeted therapies.",
+   "abstract": "Background Ovarian cancer is a rare cancer, it has the worst prognosis and the highest mortality rate, especially in high-grade serous ovarian cancer (HGSOC). High-throughput data generation is developed and provides an opportunity to investigate molecular pathways involved in cancer progression. The purpose of this study is to explore the role of main genes linked to the immune system and immune microenvironment in HGSOC using bioinformatics approaches to introduce promising biomarkers. Materials and methods After a systematic search was performed in the Gene Expression Omnibus database, high-throughput sequencing, two RNAseq datasets were selected. The integrated dataset was used to obtain differentially expressed (DE) genes. The immune infiltrate abundances related to DE genes were determined. The pathway, gene-set, and hallmark analyses were performed for the extraction of the immune system-related genes. Then, genes that were included in an integrated network, with acceptable AUC for immunotherapy response, were selected, and survival, gene expression, and mutation analyses were done. Results The NCF1, MAP4K1 , CIITA, CD3E , PTPN22 , SAMHD1 , LCP2 , TSHR, DOCK2 , FANCD2 , GNAI1 , GNG12 , ZBP1 , TXK , STAT4 , and RASGRP2 genes offer as key genes linked the immune system. MAP4K1 and TXK genes have targeted compounds. Conclusions The current study recognized the most relevant genes involved in the immune system in high-grade serous ovarian cancer. The findings of this study provided a holistic understanding of the tumor microenvironment that can be used for introducing therapeutic targets.",
    "genes": [
-    "MAP3K14"
+    "TNFSF13B"
    ]
   },
   {
@@ -839,18 +848,6 @@
    "abstract": "Targeting Pyruvate dehydrogenase kinase (PDK) has emerged as one of the potential therapeutic strategies for non-small cell lung carcinoma (NSCLC). 64, a recently reported PDK1 inhibitor derived from 2,2-dichloroacetophenone (DAP), exhibited promising anticancer effects in NSCLC models. Herein, we sought to investigate the mechanism of action of 64 in two NSCLC cell lines, namely, NCI-H1975 and NCI-H1650. We found that 64 induced intrinsic cancer cell apoptosis by releasing cytochrome C (CytC) from mitochondria, leading to caspase-3 and poly (ADP-ribose) polymerase (PARP) cleavage, which was mediated by reactive oxygen species (ROS). Moreover, we have shown that 64 induced mitochondrial membrane potential (MMP) depolarization and AMPK/MAPK activations were also ROS driven. With the aid of sequencing studies and follow-up biochemical evaluations, we found that 64 activated the NF-κB pathway through P38 MAPK, while the combination of P38 MAPK inhibitor SB203580 with 64 diminished such activation. Interestingly, the combined use of 64 and NF-κB inhibitor (JSH-23) increased pro-apoptosis protein (Bax) expression and decreased pro-survival protein (Bcl-2) expression, resulting in enhanced cancer cell apoptosis via JNK pathway. Our results suggested that 64 induces cancer cell apoptosis in NSCLC models through ROS, while NF-κB activation serves as a survival mechanism upon PDK1 inhibition.",
    "genes": [
     "MAP3K14"
-   ]
-  },
-  {
-   "era": "2024_2026",
-   "pmid": "40269765",
-   "pmcid": "PMC12016321",
-   "year": "2025",
-   "title": "Pretreatment plasma sCD14 as a prognostic indicator in advanced non-small cell lung cancer patients undergoing immunotherapy.",
-   "open_access": true,
-   "abstract": "Background This study aims to evaluate cytokines as a prognostic biomarker in patients with advanced non-small cell lung cancer (aNSCLC) undergoing immunotherapy. Methods A comprehensive analysis was conducted to assess the prognostic significance of sCD14 and other cytokines in aNSCLC patients receiving immune checkpoint inhibitors (ICIs) using flow fluorescence. A discovery cohort (n = 42) was used to evaluate the differential expression of 41 cytokines between durable clinical benefit (DCB) and no durable benefit (NDB) groups in Cancer Hospital, Chinese Academy of Medical Sciences (CHCAMS). The prognostic value was further validated in multiple independent cohorts, including plasma protein measurements (n = 109), multiplex immunofluorescence (mIF) (n = 22), and messenger RNA datasets (n = 403) of NSCLC in CHCAMS. Results In the discovery cohort, 7 cytokines (CD14, CCL27, IL-17 A, EGF, TNFR1, GFAP, CHI3L1) exhibited differential expression between the DCB and NDB groups. Among these, CD14, CCL27, IL-17 A, and TNFR1 were significantly elevated in the DCB group, while EGF, CHI3L1, and CCL5 were higher in the NDB group. CD14 showed a high area under the curve (AUC = 0.84) for predicting clinical benefit. Functional enrichment analysis indicated that these cytokines are involved in key immune pathways, including the inflammatory response and MAPK signaling. Univariate COX for progression-free survival (PFS) analysis demonstrated prognostic value for CD14 (p Conclusion sCD14 is a promising prognostic biomarker for aNSCLC patients undergoing immunotherapy. Elevated plasma sCD14 levels are associated with improved PFS and a favorable immune response.",
-   "genes": [
-    "CD40"
    ]
   },
   {
@@ -891,6 +888,18 @@
   },
   {
    "era": "2024_2026",
+   "pmid": "42185586",
+   "pmcid": "PMC13478269",
+   "year": "2026",
+   "title": "SNORD50A/B disassemble ASC-1 complex to silence NF-κB and boost PD-1 blockade in non-small-cell lung cancer.",
+   "open_access": true,
+   "abstract": "Small nucleolar RNA SNORD50A and SNORD50B (SNORD50A/B) have increasingly been linked to tumorigenesis due to their high frequency of deletion across multiple cancer types. However, their biological roles in non-small-cell lung cancer (NSCLC) remain to be systematically investigated. In this study, we observed that SNORD50A/B were frequently deleted in lung adenocarcinomas, and this molecular event was strongly linked to poor patient survival. Subsequent in vitro and in vivo studies demonstrated the tumor-suppressive role of SNORD50A/B in NSCLC. Mechanistically, SNORD50A/B directly bound to activating signal cointegrator 1 complex subunit 1 (ASCC1), preventing its interaction with activating signal cointegrator 1 (ASC-1) and disrupting the integrity of ASC-1 complex, which attenuates NF-κB transcriptional activity and down-regulates PD-L1 expression. Synthetic Snord50a/b-loaded cationic liposomes showed potent anti-tumor effects and sensitized NSCLC cells to anti-PD-1 immunotherapy. Taken together, SNORD50A/B exert tumor-suppressive effects by disrupting the ASC-1 complex to silence NF-κB, highlighting its therapeutic potential via cationic liposomes for treating SNORD50A/B-deficient tumors.",
+   "genes": [
+    "CD40"
+   ]
+  },
+  {
+   "era": "2024_2026",
    "pmid": "42997880",
    "pmcid": "PMC13743206",
    "year": "2026",
@@ -899,6 +908,30 @@
    "abstract": "Background B-cell exhaustion (BEX) has emerged as a critical mechanism in tumor immune evasion. However, the prognostic significance of B-cell exhaustion-related genes (BEX-RGs) and their potential as therapeutic targets in lung adenocarcinoma (LUAD) remain unclear. This study aimed to identify a BEX-RGs-based prognostic signature and elucidate its implications for LUAD immunotherapy. Methods Transcriptomic data and BEX-RGs were obtained from public databases. Prognostic genes were obtained through univariate Cox analysis and least absolute shrinkage and selection operator (LASSO) regression analysis. Afterwards, a predictive model was constructed and validated. Further analyses yielded independent prognostic factors, and a nomogram was created. Additionally, enrichment analyses and immune microenvironment analyses were conducted to elucidate the underlying mechanisms of LUAD. Drug sensitivity analysis was conducted to identify drugs with differential sensitivity between groups, providing a basis for personalized treatment strategies. Immunohistochemical (IHC) staining was used to assess the protein expression of BEX-RGs in 90 LUAD specimens and paired distant normal lung tissues, and overall survival (OS) analysis was performed to evaluate their prognostic associations. Results In this study, five prognostic genes were identified: heparin-binding epidermal growth factor-like growth factor (HBEGF) and CD79A, CD101, adrenergic receptor β2 (ADRB2), and dipeptidase 2 (DPEP2). The developed prognostic model and nomogram had robust risk evaluation capability. Enrichment analyses highlighted immune dysregulation and metabolic alterations. High-risk patients exhibited reduced immune/stromal scores and heightened sensitivity to 36 chemotherapeutic agents. Conclusions Five BEX-related prognostic genes associated with LUAD prognosis were identified, and the constructed model showed potential value for prognostic stratification. Differences in immune microenvironment, gene mutations and drug sensitivity between risk groups provide evidence for tumor immunity research and targeted therapy development. IHC and OS results confirmed that the expression trends of the five genes were consistent with the results of the bioinformatics analysis.",
    "genes": [
     "TNFRSF13C"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "41865158",
+   "pmcid": null,
+   "year": "2026",
+   "title": "Single-cell dissection of pleural and systemic immunity uncovers pathogen-specific immune reprogramming in tuberculosis versus lung adenocarcinoma.",
+   "open_access": false,
+   "abstract": "To dissect how malignant versus infectious pleural disease reshapes local and systemic immunity, we compared lung adenocarcinoma with tuberculosis using matched pleural effusions and peripheral blood from patients and healthy controls using single cell transcriptome analysis and TCR clonotype tracking. Th1/17 polarized pro-inflammation dominating TB effusions, while their precursors, the recently activated CD4 T cells, adopt an antitumor trajectory in LUAD, but their recruitment and clonal expansion were effectively suppressed. In both diseases, CD8⁺ T cells diverged into GZMH⁺ and GZMK⁺ subsets. The former served as the antitumor killer cells but suppressed by multiple anti-inflammatory signals especially from the extracellular matrix in LUAD. The later could serve as stem-like precursors. MAITs and class-switched B cells both exhibited higher levels of activation and expanded in TB. Myeloid cells were mostly recovered from peripheral bloods and showed heightened activation in TB, upregulating TNFRSF14, TNFRSF13B, and pro-inflammatory cytokines (CXCL2, CXCL3, IL1), while LUAD featured immunosuppressive signals including MDK-NCL, FN1-CD44, and THBS1-CD47. Cell-cell communication highlighted LUAD-enriched outgoing interaction strengths by myeloid cells including monocytes and DCs, through IL16 and VISFATIN signaling, which strongly corelated with survivals. In conclusion, both pleural effusions and peripheral blood from TB and LUAD exhibit significant distinct immune landscapes. These results delineate disease-specific molecular mechanisms underlying immune regulation in pleural malignancies and infections.",
+   "genes": [
+    "TNFRSF13B"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42589238",
+   "pmcid": "PMC13465608",
+   "year": "2026",
+   "title": "Special Issue \"Advancements in Cancer Biomarkers\".",
+   "open_access": true,
+   "abstract": "This Special Issue, \"Advancements in Cancer Biomarkers\", focuses on recent developments in cancer biomarker research, providing an updated perspective on the rapidly evolving field of molecular oncology [...].",
+   "genes": [
+    "TNFRSF17"
    ]
   },
   {
@@ -915,14 +948,26 @@
   },
   {
    "era": "2024_2026",
-   "pmid": "42085932",
-   "pmcid": "PMC13157008",
+   "pmid": "43003091",
+   "pmcid": "PMC13811346",
    "year": "2026",
-   "title": "TCF1+CD4+ T cells and microglia co-orchestrate tertiary lymphoid structures to enhance prognosis and immunotherapy in non-small cell lung cancer with brain metastases.",
+   "title": "The CD39/CD73 adenosinergic pathway is increased by proinflammatory states and modified by chemo-radiation in human non-small cell lung cancer.",
    "open_access": true,
-   "abstract": "Background Non-small cell lung cancer brain metastases (NSCLC-BM) confer a poor prognosis, with only a minority of patients responding to immune checkpoint inhibitors (ICIs). Tertiary lymphoid structures (TLSs) have been linked to prognosis and response to immunotherapy across various tumours. Given the unique immune environment of brain metastases, TLSs within NSCLC-BM might exhibit distinct characteristics. Nevertheless, the function and formation mechanisms of these intracranial TLSs remain inadequately understood. Methods We retrospectively analysed 120 resected NSCLC-BM samples. Heterogeneity of TLS characteristics and functional states in NSCLC-BM was assessed using H&E and multiplex immunohistochemistry (mIHC). Associations with OS and iPFS were evaluated, and a nomogram incorporating TLS score was developed. Potential mechanisms underlying TLS formation were explored using public scRNA-seq datasets and mIHC, and were functionally validated in vivo in the LC-BrM mouse model. Findings TLSs were primarily intratumoral and immature. Elevated intratumoral TLS scores independently predicted prolonged OS and iPFS, and predicted benefit from postoperative ICIs. TLS-rich tumours exhibited increased CD8+ T cells, FOXP3-CD4+ T cells, and B cells. Mechanistically, TCF1+CD4+ T cells and microglia co-localised within TLSs and might facilitate their formation via LTβ/LTβR signalling. Meanwhile, stromal CXCL12 was further identified as a crucial chemoattractant for these cells and correlated with favourable outcomes of ICI therapy. Functionally, the combination of rmCXCL12 and anti-PD-1 promotes TLS formation and intracranial tumour control in an LTβR-dependent manner. Interpretation These findings highlight the significance of TLSs as prognostic biomarkers and potential therapeutic targets in patients with NSCLC-BM. Funding This work was supported by the Natural Science Foundation of China (82573031); the CQMU Program for Youth Innovation in Future Medicine (W0172); the Postdoctoral Fellowship Program of the China Postdoctoral Science Foundation (GZC20233356).",
+   "abstract": "Recent clinical trials show prominent anti-tumor activity of CD73-blocking antibodies in combination with programmed death-ligand 1 (PD-L1) antagonists in a subset of patients with resectable non-small cell lung cancer (NSCLC), which highlights the need to understand the properties of the CD39/CD73 pathway in human lung malignancies and its modulation by other anti-cancer therapies. To address this, we study the distribution, biological context, spatial heterogeneity, clinical significance, and modulation of CD39/CD73 using multiplexed quantitative immunofluorescence and spatial transcriptomics analysis of multiple NSCLC patient cohorts, as well as in vitro experiments of cultured NSCLC cells. Our results reveal an asymmetric distribution of the CD39/CD73 pathway within the tumor microenvironment, preferential expression in lung adenocarcinomas with elevated PD-L1 and effector T cell infiltration or lacking STK11/KEAP1 mutations, limited intratumor spatial heterogeneity, and differential modulation of cancer cell CD73 by proinflammatory cytokines and systemic radio-chemotherapy. Collectively, our results can inform optimal design of therapeutic interventions and patient selection strategies.",
    "genes": [
-    "TNFRSF17"
+    "CD40"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42022515",
+   "pmcid": "PMC13098104",
+   "year": "2026",
+   "title": "The Eye Never Lies: When A Lesion Unveils Lung Cancer.",
+   "open_access": true,
+   "abstract": "Ocular manifestations rarely represent the first sign of systemic malignancy and often pose a diagnostic challenge. While choroidal metastases are more common, iris involvement is uncommon and may be underrecognized. Lung adenocarcinoma, particularly non-small cell subtypes, is a known source of ocular metastases, with iris lesions occasionally preceding systemic symptoms. We report a 70-year-old previously healthy man presenting with one month of left eye blurred vision. Initial examination revealed conjunctival injection and visual acuity of 6/20 without detectable lesions; topical dexamethasone was prescribed. Six weeks later, vision declined to finger counting, and a hypopigmented iris mass (7.0 × 5.7 mm) was identified. A brain MRI revealed a right occipital lesion, and a CECT of the thorax, abdomen, and pelvis showed a left lung mass with bilateral nodules, mediastinal lymphadenopathy, and right iliac metastasis. CT-guided biopsy confirmed stage IV lung adenocarcinoma (TTF-1 and Napsin A positive, PD-L1 TPS 80%, EGFR/ALK/ROS1 negative). Pembrolizumab was initiated; filamentous keratitis developed during therapy, and progression at three months prompted conventional chemotherapy. This case emphasizes the rarity of iris metastasis as the initial presentation of lung adenocarcinoma.",
+   "genes": [
+    "MAP3K14"
    ]
   },
   {
@@ -951,14 +996,26 @@
   },
   {
    "era": "2024_2026",
-   "pmid": "40948829",
-   "pmcid": "PMC12432625",
-   "year": "2025",
-   "title": "Tumor-educated platelet RNA as a diagnostic biomarker for ground-glass opacity-related lung adenocarcinoma.",
+   "pmid": "41791482",
+   "pmcid": "PMC13513242",
+   "year": "2026",
+   "title": "Tumor-infiltrating natural killer cell profiling for therapeutic stratification in patients with resectable non-small cell lung cancer.",
    "open_access": true,
-   "abstract": "Background Ground-glass opacities (GGOs) are a common computed tomography (CT) imaging feature in various pulmonary diseases, including early-stage lung adenocarcinoma (LUAD). The investigation of tumor-specific biomarkers for the diagnosis of early LUAD holds significant clinical importance. The aim of this study was to integrate highly specific tumor-educated platelet (TEP)-derived biomarkers to optimize preoperative evaluation. Methods After identifying differentially expressed genes (DEGs), six machine learning methods were applied to the sequencing results of cohort 1, generating a DEG-TEP data set. The DEGs in cohort 2 were considered to be the DEG-TISSUES data set. The intersection of these two gene sets was designated as the intersection-17 data set. Validation of the genes in intersection-17 was conducted in cohort 3 (tissues) and cohort 4 (platelets) via real-time reverse-transcription quantitative polymerase chain reaction (RT-qPCR). si- AHNAK cell lines were established in PC9 and H1299 cell lines to validate the role of AHNAK in LUAD in vitro . Finally, a single-gene gene set enrichment analysis (GSEA) was carried out for AHNAK . Results A total of 7,753 DEGs were identified in cohort 1. After machine learning was applied, the DEG-TEP data set, consisting of 108 DEGs, was established, while the DEG-TISSUES data set contained 1,909 genes. The RT-qPCR results in cohort 3 indicated that the messenger RNA expression of AHNAK , LAD1 , and TNFRSF17 in tissues was consistent with the sequencing results. In cohort 4, only AHNAK exhibited differential expression, with an area under receiver operative characteristic curve of 0.78 (95% confidence interval: 0.61-0.95; P AHNAK has a suppressive effect on the proliferation, invasion, and metastatic abilities of LUAD. The single-gene GSEA was applied to preliminarily characterize the biological functions of AHNAK in tumors, revealing that AHNAK is predominantly enriched in ribosome-related pathways. Conclusions We found that AHNAK is significantly downregulated in tumor tissues and TEPs and that the low expression of AHNAK promotes the proliferation, invasion, and metastatic abilities of tumor cells. We further discovered that AHNAK had a low expression in the tissues and TEPs of patients with LUAD presenting as GGOs, and we further validated its diagnostic efficacy and in vitro tumor-suppressive effects. The downregulation in AHNAK may be associated with changes in the ribosomal pathway, affecting the malignancy of tumors.",
+   "abstract": "Objective Neoadjuvant chemoimmunotherapy has improved outcomes in resectable non-small cell lung cancer, yet its real-world implementation is often challenged by surgical delays, immune-mediated fibrosis, and postoperative complications. Smokers with non-small cell lung cancer, despite a high risk for surgical morbidity, show enhanced responses to neoadjuvant chemoimmunotherapy. This study aimed to identify smoking-associated immune cell determinants that could guide treatment strategies. Methods Single-cell RNA sequencing was performed on 61 lung tissues from nonsmokers and smokers to identify smoking-related immune compositions. The single-cell RNA sequencing data from 19 invasive lung adenocarcinomas were used to validate their presence in the tumor-immune microenvironment. Bulk RNA sequencing data from 102 patients with resected non-small cell lung cancer and 24 patients with non-small cell lung cancer treated with neoadjuvant chemoimmunotherapy followed by surgery were used for in silico cellular deconvolution and outcome analyses. Results Among 135 lung cellular phenotypes, 2 natural killer cell subsets were strongly associated with smoking and chronic obstructive pulmonary disease severity. \"Stress-responsive\" natural killer cells exhibited immature features and cytokine-responsive features, and \"adaptive and immunoregulatory natural killer\" cells showed mature features and elevated multiple immune checkpoint expression. High intratumoral \"stress-responsive\" natural killer cells correlated with improved survival after surgery, particularly in current smokers. Conversely, tumors with low \"stress-responsive\" natural killer and high \"adaptive and immunoregulatory natural killer\" cells responded more favorably to neoadjuvant chemoimmunotherapy. Conclusions Intratumoral natural killer cell phenotyping may aid in therapeutic stratification in patients with non-small cell lung cancer. \"Stress-responsive\" natural killer cell preservation predicts benefit from up-front surgery, whereas \"adaptive and immunoregulatory natural killer\" cell enrichment indicates improved response to neoadjuvant chemoimmunotherapy. These natural killer cell profiles may help optimize treatment by balancing therapeutic benefit and risk.",
    "genes": [
     "TNFRSF17"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "43149272",
+   "pmcid": "PMC13872167",
+   "year": "2026",
+   "title": "Unwarranted variation in lung cancer care in Western Australia: a Lung Cancer Clinical Quality Data Platform cohort study.",
+   "open_access": true,
+   "abstract": "",
+   "genes": [
+    "MAP3K14"
    ]
   },
   {
@@ -970,7 +1027,6 @@
    "open_access": true,
    "abstract": "CXCR4 (C-X-C chemokine receptor type 4) is the most commonly expressed of all chemokine receptors in malignant tumors. However, studies on CXCR4 in non-small cell lung cancer (NSCLC) tumor immune microenvironment, including those determining its immune efficacy and prognostic potential, are still scarce. Therefore, in this study, we determined the ability of CXCR4 to predict immunotherapy response and prognosis in NSCLC using immunohistochemical staining and RT-PCR, respectively, in two independent cohorts from the National Cancer Center of China. We analyzed transcriptome sequencing data and clinical information from multiple public databases to assess immune cell infiltration in NSCLC and constructed immune risk prognostic signatures based on CXCR4-related immunomodulators. We found that immune cell infiltration is significant differences in NSCLC tissues and is moderately correlated with CXCR4 expression. High CXCR4 expression was significantly associated with poor prognosis in NSCLC patients and a higher response rate to immunotherapy. The ROC curve showed that CXCR4 expression exhibited excellent performance in predicting the efficacy of immunotherapy in NSCLC. We identified 30 CXCR4-related immunomodulators in lung adenocarcinoma (LUAD) and lung squamous cell carcinoma (LUSC) and constructed immune prognostic signatures based on CXCR4-related immunomodulators and CXCR4-related mutant genes. The signature-based prognostic risk score showed good performance in predicting patient prognosis in both LUAD and LUSC; high risk scores were significantly associated with poor prognosis (P < 0.0001) and was established as an independent prognostic factor by multivariate Cox regression. We postulate that CXCR4 is a potential predictive marker of immunotherapy efficacy in NSCLC and should be used in clinical settings. Moreover, the constructed signatures may be valuable in predicting patient prognosis in NSCLC.",
    "genes": [
-    "CD40",
     "TNFRSF13B",
     "TNFRSF13C",
     "TNFRSF17",
@@ -1006,6 +1062,32 @@
    ]
   },
   {
+   "era": "pre_2019",
+   "pmid": "29312608",
+   "pmcid": "PMC5752521",
+   "year": "2017",
+   "title": "APRIL promotes non-small cell lung cancer growth and metastasis by targeting ERK1/2 signaling.",
+   "open_access": true,
+   "abstract": "Non-small-cell lung cancer (NSCLC) is the major subtype of lung cancer, which is the most common cause of cancer-related mortality in the world. It is a complex disease involving multiple genetic alterations. As a cytokine belonging to the Tumor Necrosis Factor-α (TNF- α) family, the - a proliferation-inducing ligand (APRIL) expression and its signaling have been studied in many human solid tumor types, but the data on APRIL signaling in NSCLC are lacking. The aim of this study was to evaluate the APRIL expression and investigate its signaling in NSCLC. The expression of APRIL and its receptors, B cell maturation antigen (BCMA) and transmembrane activator and calcium-modulatorand cyclophilin ligand interactor (TACI), was analyzed by using immunohistochemistry in NSCLC samples. Quantitative RT-PCR was performed to evaluate mRNA expression of APRIL, BCMA and TACI in human lung adenocarcinoma cell lines A549, H1299, and H1650. Cell proliferation was measured by using the cell proliferation and cytotoxicity assay kit 8 (CCK8) assay, cell migration by using wound healing assay, and cell invasion by using transwall assay. The protein level of APRIL, BCMA and TAC, and the activation of extracellular regulated protein kinases 1/2 (ERK1/2) signaling, were determined by western blot. Our results indicated, APRIL and its receptors BCMA and TACI, were overexpressed in most of human NSCLC samples and cell lines; APRIL promoted tumor proliferation, migration and metastasis in A549 and H1299 cells via BCMA and TACI. Furthermore, ERK1/2 activation was involved in APRIL signaling through TACI but not BCMA in A549 and H1299 cells. APRIL might serve as a potential prognostic biomarker for NSCLC, and APRIL related signaling pathway could be a therapeutic target for NSCLC.",
+   "genes": [
+    "TNFRSF13B",
+    "TNFRSF17"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "27900003",
+   "pmcid": "PMC5103951",
+   "year": "2016",
+   "title": "APRIL, BCMA and TACI proteins are abnormally expressed in non-small cell lung cancer.",
+   "open_access": true,
+   "abstract": "Lung cancer is the leading cause of cancer-associated mortality. Non-small cell lung cancer (NSCLC) accounts for >80% of lung cancers. The overall survival for NSCLC is dismal, with a 5-year survival of <5% for patients. Thus, identifying an effective biomarker for early diagnosis of lung cancer is the first essential step to reduce mortality. It has been recognized that certain inflammatory and immune responses are important in lung cancer development and prevention. The present study demonstrated that, in NSCLC, a proliferation-inducing ligand (APRIL), B-cell maturation antigen (BCMA)and transmembrane activator and CAML interactor (TACI) proteins are abnormally expressed by immunohistochemistry, reverse transcription-quantitative polymerase chain reaction and western blotting. In addition, the expression of APRIL, BCMA and TACI were observed to be involved in extracellular signal-regulated kinase (ERK)1/2 activation in A549 cells. Overall, the present study provides evidence that APRIL and its receptors, BCMA and TACI, may play roles in the biological processes of NSCLC tumors through the ERK1/2 signaling pathway.",
+   "genes": [
+    "TNFRSF13B",
+    "TNFRSF17"
+   ]
+  },
+  {
    "era": "2019_2023",
    "pmid": "35645578",
    "pmcid": "PMC9135582",
@@ -1016,6 +1098,19 @@
    "genes": [
     "TNFRSF13C",
     "TNFRSF17"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "27364554",
+   "pmcid": "PMC5010463",
+   "year": "2016",
+   "title": "BAFF and APRIL from Activin A-Treated Dendritic Cells Upregulate the Antitumor Efficacy of Dendritic Cells In Vivo.",
+   "open_access": false,
+   "abstract": "The members of the TGFβ superfamily play a key role in regulating developmental and homeostasis programs by controlling differentiation, proliferation, polarization, and survival of different cell types. Although the role of TGFβ1 in inflammation and immunity is well evident, the contribution of other TGFβ family cytokines in the modulation of the antitumor immune response remains less documented. Here we show that activin A triggers SMAD2 and ERK1/2 pathways in dendritic cells (DC) expressing type I and II activin receptors, and upregulates production of the TNFα family cytokines BAFF (TALL-1, TNFSF13B) and APRIL (TALL-2, TNFSF13A), which is blocked by SMAD2 and ERK1/2 inhibitors, respectively. BAFF and APRIL derived from activin A-treated DCs upregulate proliferation and survival of T cells expressing the corresponding receptors, BAFF-R and TACI. In vivo, activin A-stimulated DCs demonstrate a significantly increased ability to induce tumor-specific CTLs and inhibit the growth of melanoma and lung carcinoma, which relies on DC-derived BAFF and APRIL, as knockdown of the BAFF and APRIL gene expression in activin A-treated DCs blocks augmentation of their antitumor potential. Although systemic administration of activin A, BAFF, or APRIL for the therapeutic purposes is not likely due to the pluripotent effects on malignant and nonmalignant cells, our data open a novel opportunity for improving the efficacy of DC vaccines. In fact, a significant augmentation of the antitumor activity of DC pretreated with activin A and the proven role of DC-derived BAFF and APRIL in the induction of antitumor immunity in vivo support this direction. Cancer Res; 76(17); 4959-69. ©2016 AACR.",
+   "genes": [
+    "TNFRSF13C",
+    "TNFSF13B"
    ]
   },
   {
@@ -1032,82 +1127,6 @@
    ]
   },
   {
-   "era": "pre_2019",
-   "pmid": "24224175",
-   "pmcid": "PMC3810260",
-   "year": "2013",
-   "title": "Effect of adjuvant magnetic fields in radiotherapy on non-small-cell lung cancer cells in vitro.",
-   "open_access": true,
-   "abstract": "Objectives To explore sensitization and possible mechanisms of adjuvant magnetic fields (MFs) in radiotherapy (RT) of non-small-cell lung cancer. Methods Human A549 lung adenocarcinoma cells were treated with MF, RT, and combined MF-RT. Colony-forming efficiency was calculated, cell cycle and apoptosis were measured, and changes in cell cycle- and apoptosis-related gene expression were measured by microarray. Results A 0.5 T, 8 Hz stationary MF showed a duration-dependent inhibitory effect lasting for 1-4 hours. The MF-treated groups had significantly greater cell inhibition than did controls (P Conclusions MF may inhibit A549 cells and can increase their sensitivity to RT, possibly by affecting cell cycle- and apoptosis-related signaling pathways.",
-   "genes": [
-    "TNFRSF17",
-    "TNFSF13B"
-   ]
-  },
-  {
-   "era": "2019_2023",
-   "pmid": "35090416",
-   "pmcid": "PMC8796579",
-   "year": "2022",
-   "title": "Identification of a ZC3H12D-regulated competing endogenous RNA network for prognosis of lung adenocarcinoma at single-cell level.",
-   "open_access": true,
-   "abstract": "Background To identify hub genes from the competing endogenous RNA (ceRNA) network of lung adenocarcinoma (LUAD) and to explore their potential functions on prognosis of patients from a single-cell perspective. Methods We performed RNA-sequencing of LUAD to construct ceRNA regulatory network, integrating with public databases to identify the vital pathways related to patients' prognosis and to reveal the expression level of hub genes under different conditions, the functional enrichment of co-expressed genes and their potential immune-related mechanisms. Results ZC3H12D-hsa-miR-4443-ENST00000630242 axis was found to be related with LUAD. Lower ZC3H12D expression was significantly associated with shorter overall survival (OS) of patients (HR = 2.007, P Conclusion ZC3H12D-hsa-miR-4443-ENST00000630242 ceRNA network was identified in LUAD. ZC3H12D could affect prognosis of patients by regulating mRNA, miRNA, lncRNA, immune cells and immune molecules. Therefore, it may serve as a vital predictive marker and could be regarded as a potential therapeutic target for LUAD in the future.",
-   "genes": [
-    "TNFRSF13B",
-    "TNFRSF13C"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "30365077",
-   "pmcid": "PMC6236314",
-   "year": "2018",
-   "title": "LASSO‑based Cox‑PH model identifies an 11‑lncRNA signature for prognosis prediction in gastric cancer.",
-   "open_access": true,
-   "abstract": "The present study aimed to identify a long non‑coding (lnc) RNAs‑based signature for prognosis assessment in gastric cancer (GC) patients. By integrating gene expression data of GC and normal samples from the National Center for Biotechnology Information Gene Expression Omnibus, the EBI ArrayExpress and The Cancer Genome Atlas (TCGA) repositories, the common RNAs in Genomic Spatial Event (GSE) 65801, GSE29998, E‑MTAB‑1338, and TCGA set were screened and used to construct a weighted correlation network analysis (WGCNA) network for mining GC‑related modules. Consensus differentially expressed RNAs (DERs) between GC and normal samples in the four datasets were screened using the MetaDE method. From the overlapped lncRNAs shared by preserved WGCNA modules and the consensus DERs, an lncRNAs signature was obtained using L1‑penalized (lasso) Cox‑proportional hazard (PH) model. LncRNA‑mRNA networks were constructed for these signature lncRNAs, followed by functional annotation. A total of 14,824 common mRNAs and 2,869 common lncRNAs were identified in the 4 sets and 5 GC‑associated WGCNA modules were preserved across all sets. MetaDE method identified 1,121 consensus DERs. A total of 50 lncRNAs were shared by preserved WGCNA modules and the consensus DERs. Subsequently, an 11‑lncRNA signature was identified by LASSO‑based Cox‑PH model. The lncRNAs signature‑based risk score could divide patients into 2 risk groups with significantly different overall survival and recurrence‑free survival times. The predictive capability of this signature was verified in an independent set. These signature lncRNAs were implicated in several biological processes and pathways associated with the immune response, the inflammatory response and cell cycle control. The present study identified an 11‑lncRNA signature that could predict the survival rate for GC.",
-   "genes": [
-    "TNFRSF13C",
-    "TNFSF13B"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "28962123",
-   "pmcid": "PMC5609175",
-   "year": "2017",
-   "title": "Whole genome gene expression changes and hematological effects of rikkunshito in patients with advanced non-small cell lung cancer receiving first line chemotherapy.",
-   "open_access": true,
-   "abstract": "It has been demonstrated that the traditional Chinese medicine rikkunshito, ameliorates anorexia in several types of human cancer and attenuates lung injury by inhibiting neutrophil infiltration. The current study investigated the clinical and hematological effects of rikkunshito and its underlying mechanisms of action in the treatment of advanced non-small cell lung cancer (NSCLC). The Illumina microarray BeadChip was used to analyze the whole-genome expression profiles of peripheral blood mononuclear cells in 17 patients with advanced NSCLC. These patients were randomized to receive combination chemotherapy (cisplatin and gemcitabine) with (n=9, CTH+R group) or without (n=8, CTH group) rikkunshito. The primary endpoint was the treatment response and the categories of the scales of anorexia, nausea, vomiting and fatigue; secondary endpoints included the hematological effect and whole genome gene expression changes. The results of the current study indicated that there were no significant differences in clinical outcomes, including treatment response and toxicity events, between the two groups. Median one-year overall survival (OS) was 12 months in the CTH group and 11 months in the CTH+R group (P=0.058 by log-rank test), while old age (>60 years old) was the only independent factor associated with one-year OS (hazard ratio 1.095, 95% confidence interval, 1.09-1.189, P=0.030). Patients in the CTH+R group experienced significantly greater maximum decreases in both white cell count (P=0.034) and absolute neutrophil count (P=0.030) from the baseline. A total of 111 genes associated with neutrophil apoptosis, the cell-killing ability of neutrophils, natural killer cell activation and B cell proliferation were up-regulated following rikkunshito treatment. A total of 48 genes associated with neutrophil migration, coagulation, thrombosis and type I interferon signaling were down-regulated following rikkunshito treatment. Rikkunshito may therefore affect the blood neutrophil count when used with combination chemotherapy in patients with NSCLC, potentially by down-regulating prostaglandin-endoperoxidase synthase 1, MPL , AMICA1 and junctional adhesion molecule 3, while up-regulating elastase, neutrophil expressed, proteinase 3, cathepsin G and cluster of differentiation 24.",
-   "genes": [
-    "TNFRSF13B",
-    "TNFRSF17"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "25949876",
-   "pmcid": "PMC4404793",
-   "year": "2015",
-   "title": "A novel subset of B7-H3 + CD14 + HLA-DR -/low myeloid-derived suppressor cells are associated with progression of human NSCLC.",
-   "open_access": false,
-   "abstract": "Myeloid-derived suppressor cells (MDSC) potently inhibit antitumor immune responses, and thereby promoti tumor progression and metastasis. However, the nature of human tumor-infiltrating MDSC remains poorly characterized. Here, we find B7-H3 is exclusively expressed on a subset of intratumoral CD14 + HLA-DR -/low MDSC but absent from adjacent normal lung tissues of patients with non-small cell lung carcinoma (NSCLC). Cytokine analysis revealed that B7-H3 + CD14 + HLA-DR -/low MDSC (B7-H3 + MDSC) produced higher levels of IL-10 and TNFα but lower levels of IL-1β and IL-6 when compared with B7-H3 - CD14 + HLA-DR -/low myeloid-derived suppressor cells (B7-H3 - MDSC). In a murine lung cancer model, B7-H3 + MDSCs were found only in the tumor microenvironment and their frequencies increased during tumor progression. Clinical data analysis indicated that a higher frequency of B7-H3 + MDSCs was associated with reduced recurrence-free survival in patients with NSCLC. Taken together, we identify a novel subset of MDSCs within the tumor microenvironment that fosters tumor progression.",
-   "genes": [
-    "CD40"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "30209589",
-   "pmcid": "PMC6244998",
-   "year": "2018",
-   "title": "A phase I/randomized phase II study of GM.CD40L vaccine in combination with CCL21 in patients with advanced lung adenocarcinoma.",
-   "open_access": true,
-   "abstract": "The GM.CD40L vaccine, which recruits and activates dendritic cells, migrates to lymph nodes, activating T cells and leading to systemic tumor cell killing. When combined with the CCL21 chemokine, which recruits T cells and enhances T-cell responses, additive effects have been demonstrated in non-small cell lung cancer mouse models. Here, we compared GM.CD40L versus GM.CD40L plus CCL21 (GM.CD40L.CCL21) in lung adenocarcinoma patients with ≥ 1 line of treatment. In this phase I/II randomized trial (NCT01433172), patients received intradermal vaccines every 14 days (3 doses) and then monthly (3 doses). A two-stage minimax design was used. During phase I, no dose-limiting toxicities were shown in three patients who received GM.CD40L.CCL21. During phase II, of evaluable patients, 5/33 patients (15.2%) randomized for GM.DCD40L (p = .023) and 3/32 patients (9.4%) randomized for GM.DCD40L.CCL21 (p = .20) showed 6-month progression-free survival. Median overall survival was 9.3 versus 9.5 months with GM.DCD40L versus GM.DCD40L.CCL21 (95% CI 0.70-2.25; p = .44). For GM.CD40L versus GM.CD40L.CCL21, the most common treatment-related adverse events (TRAEs) were grade 1/2 injection site reaction (51.4% versus 61.1%) and grade 1/2 fatigue (35.1% versus 47.2%). Grade 1 immune-mediated TRAEs were isolated to skin. No patients showed evidence of pseudo-progression or immune-related TRAEs of grade 1 or greater of pneumonitis, endocrinopathy, or colitis, and none discontinued treatment due to toxicity. Although we found no significant associations between vaccine immunogenicity and outcomes, in limited biopsies, one patient treated with GMCD40L.CCL21 displayed abundant tumor-infiltrating lymphocytes. This possible effectiveness warrants further investigation of GM.CD40L in combination approaches.",
-   "genes": [
-    "CD40"
-   ]
-  },
-  {
    "era": "2019_2023",
    "pmid": "36457341",
    "pmcid": "PMC9708333",
@@ -1121,26 +1140,50 @@
   },
   {
    "era": "pre_2019",
-   "pmid": "27902785",
-   "pmcid": "PMC5130187",
-   "year": "2016",
-   "title": "Apoptosis-Related Gene Expression Profiling in Hematopoietic Cell Fractions of MDS Patients.",
+   "pmid": "29107330",
+   "pmcid": "PMC5720478",
+   "year": "2017",
+   "title": "Allele-Specific HLA Loss and Immune Escape in Lung Cancer Evolution.",
    "open_access": true,
-   "abstract": "Although the vast majority of patients with a myelodysplastic syndrome (MDS) suffer from cytopenias, the bone marrow is usually normocellular or hypercellular. Apoptosis of hematopoietic cells in the bone marrow has been implicated in this phenomenon. However, in MDS it remains only partially elucidated which genes are involved in this process and which hematopoietic cells are mainly affected. We employed sensitive real-time PCR technology to study 93 apoptosis-related genes and gene families in sorted immature CD34+ and the differentiating erythroid (CD71+) and monomyeloid (CD13/33+) bone marrow cells. Unsupervised cluster analysis of the expression signature readily distinguished the different cellular bone marrow fractions (CD34+, CD71+ and CD13/33+) from each other, but did not discriminate patients from healthy controls. When individual genes were regarded, several were found to be differentially expressed between patients and controls. Particularly, strong over-expression of BIK (BCL2-interacting killer) was observed in erythroid progenitor cells of low- and high-risk MDS patients (both p = 0.001) and TNFRSF4 (tumor necrosis factor receptor superfamily 4) was down-regulated in immature hematopoietic cells (p = 0.0023) of low-risk MDS patients compared to healthy bone marrow.",
+   "abstract": "Immune evasion is a hallmark of cancer. Losing the ability to present neoantigens through human leukocyte antigen (HLA) loss may facilitate immune evasion. However, the polymorphic nature of the locus has precluded accurate HLA copy-number analysis. Here, we present loss of heterozygosity in human leukocyte antigen (LOHHLA), a computational tool to determine HLA allele-specific copy number from sequencing data. Using LOHHLA, we find that HLA LOH occurs in 40% of non-small-cell lung cancers (NSCLCs) and is associated with a high subclonal neoantigen burden, APOBEC-mediated mutagenesis, upregulation of cytolytic activity, and PD-L1 positivity. The focal nature of HLA LOH alterations, their subclonal frequencies, enrichment in metastatic sites, and occurrence as parallel events suggests that HLA LOH is an immune escape mechanism that is subject to strong microenvironmental selection pressures later in tumor evolution. Characterizing HLA LOH with LOHHLA refines neoantigen prediction and may have implications for our understanding of resistance mechanisms and immunotherapeutic approaches targeting neoantigens. VIDEO ABSTRACT.",
+   "genes": [
+    "MAP3K14"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "25860498",
+   "pmcid": "PMC13004186",
+   "year": "2015",
+   "title": "Anti-proliferative, apoptotic and signal transduction effects of hesperidin in non-small cell lung cancer cells.",
+   "open_access": false,
+   "abstract": "Purpose Hesperidin, a glycoside flavonoid, is thought to act as an anti-cancer agent, since it has been found to exhibit both pro-apoptotic and anti-proliferative effects in several cancer cell types. The mechanisms underlying hesperidin-induced growth arrest and apoptosis are, however, not well understood. Here, we aimed to investigate the anti-proliferative and apoptotic effects of hesperidin on non-small cell lung cancer (NSCLC) cells and to investigate the mechanisms involved. Methods The anti-proliferative and apoptotic effects of hesperidin on two NSCLC-derived cell lines, A549 and NCI-H358, were determined using a WST-1 colorimetric assay, a LDH cytotoxicity assay, a Cell Death Detection assay, an AnnexinV-FITC assay, a caspase-3 assay and a JC-1 assay, respectively, all in a time- and dose-dependent manner. As a control, non-cancerous MRC-5 lung fibroblasts were included. Changes in whole genome gene expression profiles were assessed using an Illumina Human HT-12v4 beadchip microarray platform, and subsequent data analyses were performed using an Illumina Genome Studio and Ingenuity Pathway Analyser (IPA). Results We found that after hesperidin treatment, A549 and NCI-H358 cells exhibited decreasing cell proliferation and increasing caspase-3 and other apoptosis-related activities, in conjunction with decreasing mitochondrial membrane potential activities, in a dose- and time-dependent manner. Through a GO analysis, by which changes in gene expression profiles were compared, we found that the FGF and NF-κB signal transduction pathways were most significantly affected in the hesperidin treated NCI-H358 and A549 NSCLC cells. Conclusions Our results indicate that hesperidin elicits an in vitro growth inhibitory effect on NSCLC cells by modulating immune response-related pathways that affect apoptosis. When confirmed in vivo, hesperidin may serve as a novel anti-proliferative agent for non-small cell lung cancer.",
+   "genes": [
+    "TNFRSF13C"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "27668568",
+   "pmcid": "PMC10397943",
+   "year": "2016",
+   "title": "Biopsy Procedures and Molecular Testing Utilization and Related Costs in Patients with Metastatic Lung Cancer.",
+   "open_access": false,
+   "abstract": "Background Epidermal growth factor receptor (EGFR) gene mutations and anaplastic lymphoma kinase (ALK) gene rearrangements are key therapeutic targets for biomarker-driven treatment with an EGFR or ALK tyrosine kinase inhibitor (TKI) in patients with metastatic non-small cell lung cancer (NSCLC). To appropriately guide treatment decisions, since 2011, the National Comprehensive Cancer Network and the American Society of Clinical Oncology therefore recommend EGFR and ALK analysis in tumor samples obtained at the time of diagnosis in patients with non-squamous NSCLC. Currently, there are limited data on utilization patterns and cost of biopsy procedures and biomarker tests in patients with metastatic NSCLC who receive an EGFR or ALK TKI. Objectives To (a) describe utilization patterns and costs associated with biopsy procedures and biomarker testing in patients with NSCLC who received erlotinib or crizotinib between 2009 and 2012 and (b) investigate the timing of these procedures relative to the erlotinib or crizotinib index date. Methods Adult patients with metastatic lung cancer were identified by ICD-9-CM diagnostic codes within the Truven Health Analytic MarketScan database. Patients were included in the analysis if they had an index erlotinib or crizotinib claim between January 1, 2009, and September 30, 2012 (index period) and were continuously enrolled for ≥ 12 months before the index claim. Because there is no specific ICD-9-CM diagnostic code for NSCLC, patients with metastatic lung cancer who received erlotinib or crizotinib were considered to have metastatic NSCLC. Using CPT and ICD-9-CM codes, lung biopsy procedures performed during the 24 months before or 12 months after the index claim date were identified. For every patient, biomarker testing claims for EGFR and ALK were identified using the molecular pathology stacked CPT code during the 2 months before or 1 month after the index date. The frequency of claims for biopsy procedures and biomarker testing was analyzed descriptively. The overall summary measures for biomarker testing, especially frequency of EGFR testing in patients receiving erlotinib, was also described as before and after 2011, the year when biomarker testing became part of the guidelines. Per patient and overall costs for biopsy procedures and biomarker testing were calculated from payer and patient perspectives. Results Of the 4,926 identified patients, 4,801 (97.5%) received erlotinib, and 125 (2.5%) received crizotinib. Biopsy procedure claims were identified for 3,579 (72.7%) patients, including 3,503 (73.0%) erlotinib recipients and 76 (60.8%) crizotinib recipients. Biomarker testing claims were identified for 675 (13.7%) patients, including 634 (13.2%) erlotinib recipients and 41 (32.8%) crizotinib recipients. Overall, most biomarker testing procedures (476 of 741) were identified in 435 (of 675) patients after year 2011. Also, among erlotinib recipients, percentage of patients receiving EGFR testing was increased over the index period. Per patient mean (SD) numbers of biopsy procedures and biomarker tests were 1.2 (1.1) and 0.2 (0.4), respectively. In the outpatient setting, per patient mean (SD) cost per biopsy procedure was $1,223 ($1,899) from the payer perspective and $60 ($147) from the patient perspective, whereas in the inpatient setting, it was $8,163 ($18,712) and $180 ($691), respectively. Among patients receiving at least 1 biomarker test, the per patient mean (SD) cost for the overall population was $891 ($1,062) and $43 ($229); for erlotinib recipients, it was $906 ($1,084) and $42 ($228); and for crizotinib recipients, it was $664 ($576) and $55 ($243) in payer and patient perspectives, respectively. Conclusions This study provides insight into the use and cost of biopsy and biomarker testing procedures in patients with metastatic NSCLC. The low frequency of biomarker testing highlights the need for more awareness of testing to guide treatment decisions in these patients. Costs associated with biopsy procedures and biomarker testing provide insight into the economic impact on metastatic NSCLC patients treated with targeted therapy. Disclosures This study was sponsored by Merck & Co. Shinde is a study manager working for Merck under contract with AllSourcePPS, an Agile 1 company in Huntington Beach, California. Cao and Kothari are employees of Merck & Co., Kenilworth, New Jersey. Study concept and design were contributed primarily by Shinde and Kothari. Data analysis was performed by Cao. Data interpretation was performed by Shinde, Cao, and Kothari. Shinde wrote the manuscript with assistance from Cao and Kothari. The revision was completed primarily by Shinde and Kothari.",
    "genes": [
     "TNFRSF13B"
    ]
   },
   {
-   "era": "pre_2019",
-   "pmid": "29079756",
-   "pmcid": "PMC5660188",
-   "year": "2017",
-   "title": "Assessment of Variability in the SOMAscan Assay.",
-   "open_access": true,
-   "abstract": "SOMAscan is an aptamer-based proteomics assay capable of measuring 1,305 human protein analytes in serum, plasma, and other biological matrices with high sensitivity and specificity. In this work, we present a comprehensive meta-analysis of performance based on multiple serum and plasma runs using the current 1.3 k assay, as well as the previous 1.1 k version. We discuss normalization procedures and examine different strategies to minimize intra- and interplate nuisance effects. We implement a meta-analysis based on calibrator samples to characterize the coefficient of variation and signal-over-background intensity of each protein analyte. By incorporating coefficient of variation estimates into a theoretical model of statistical variability, we also provide a framework to enable rigorous statistical tests of significance in intervention studies and clinical trials, as well as quality control within and across laboratories. Furthermore, we investigate the stability of healthy subject baselines and determine the set of analytes that exhibit biologically stable baselines after technical variability is factored in. This work is accompanied by an interactive web-based tool, an initiative with the potential to become the cornerstone of a regularly updated, high quality repository with data sharing, reproducibility, and reusability as ultimate goals.",
+   "era": "2019_2023",
+   "pmid": "36382807",
+   "pmcid": null,
+   "year": "2022",
+   "title": "Can serum progranulin level be used as a prognostic biomarker in non-small cell lung cancer?",
+   "open_access": false,
+   "abstract": "Progranulin has been considered to be a poor prognostic biomarker for some types of malignancies. However, the clinical significance of serum progranulin level and the prognostic value are still not explored in advanced stages of lung cancer. The current study investigates the prognostic significance of progranulin serum levels in advanced-stage non-small cell lung cancer (NSCLC) patients. This study involved 94 subjects (70 advanced-stage NSCLC patients and 24 healthy controls). Serum progranulin level was measured by enzyme-linked immunosorbent assay (ELISA) and was correlated with patient outcome. The association between circulating progranulin level and clinicopathological parameters was detected. Serum progranulin cut-off level predicting six-month survival was determined. Serum progranulin level was found significantly elevated in NSCLC patients than in the control group (p<0.001). We did not determine a significant difference between stage IIIB and stage IV NSCLC patients for serum progranulin levels (p=0.166). When we evaluated the laboratory parameters, only serum LDH level was found significantly correlated with serum progranulin level (p=0.043), also bone and liver metastasis showed a significant correlation with progranulin level (p=0.008 and p = 0.024, respectively). The cut-off level of serum progranulin in predicting six months of survival was determined as 16.03 ng/ml (AUC = 0.973, 95%Cl: 0.903-0.997, p<0.001) with 97.06% sensitivity and 88.89% specificity. Overall survival was determined shorter in patients with progranulin level ≥16 ng/ml than those with <16 ng/ml (p<0.001). Also, in the multivariate analysis using the Cox regression model serum progranulin level was found as an independent prognostic factor for NSCLC (p=0.001). Serum progranulin level may be a useful biomarker for predicting poor survival in advanced-stage NSCLC patients.",
    "genes": [
-    "TNFRSF17"
+    "TNFRSF13B"
    ]
   },
   {
@@ -1169,12 +1212,48 @@
   },
   {
    "era": "pre_2019",
-   "pmid": "27999736",
-   "pmcid": "PMC5139633",
-   "year": "2016",
-   "title": "Characterization of cytokinome landscape for clinical responses in human cancers.",
+   "pmid": "29058636",
+   "pmcid": "PMC5651613",
+   "year": "2017",
+   "title": "Clinical trials of CAR-T cells in China.",
+   "open_access": true,
+   "abstract": "Novel immunotherapeutic agents targeting tumor-site microenvironment are revolutionizing cancer therapy. Chimeric antigen receptor (CAR)-engineered T cells are widely studied for cancer immunotherapy. CD19-specific CAR-T cells, tisagenlecleucel, have been recently approved for clinical application. Ongoing clinical trials are testing CAR designs directed at novel targets involved in hematological and solid malignancies. In addition to trials of single-target CAR-T cells, simultaneous and sequential CAR-T cells are being studied for clinical applications. Multi-target CAR-engineered T cells are also entering clinical trials. T cell receptor-engineered CAR-T and universal CAR-T cells represent new frontiers in CAR-T cell development. In this study, we analyzed the characteristics of CAR constructs and registered clinical trials of CAR-T cells in China and provided a quick glimpse of the landscape of CAR-T studies in China.",
+   "genes": [
+    "TNFRSF17"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29690935",
+   "pmcid": "PMC5916726",
+   "year": "2018",
+   "title": "Combination therapy involving radiofrequency ablation and targeted chemotherapy with bevacizumab plus paclitaxel and cisplatin in a rabbit VX2 lung tumor model.",
+   "open_access": true,
+   "abstract": "Objective Radiofrequency ablation (RFA) is less effective for large tumors > 3 cm in diameter. Various studies of combination therapy using RFA and other treatments have been conducted to improve the results of RFA treatment of lung tumors, survival was extended in a tumor model when RFA was followed by concomitant use of systemic chemotherapy. Bevacizumab (BCM) is a one of molecular target drugs. Numerous clinical trials and reports have shown BCM's effect when used in combination with cisplatin (CDDP) in lung tumor. Our objective is to evaluate the survival of concurrent, combined use of radiofrequency ablation and BCM, and platinum-doublet chemotherapy [CDDP/paclitaxel (PTX)] in a rabbit VX2 lung tumor. Results Survival times of the RFA alone, CDDP/PTX, CDDP/PTX/BCM, RFA/CDDP/PTX, and RFA/CDDP/PTX/BCM groups were significantly prolonged compared to that of the control group (P = 0.0055, P = 0.0055, P = 0.0004, P = 0.0002, P = 0.0019, respectively). Survival of the RFA/CDDP/PTX/BCM group was not significantly prolonged compared to the RFA alone (P = 0.53) and CDDP/PTX/BCM group (P = 0.68), while showing a significantly shorter survival time than that of the RFA/CDDP/PTX group (P = 0.017). The addition to BCM with combination RFA and systemic therapy with CDDP/PTX did not have a positive effect on survival.",
+   "genes": [
+    "TNFRSF17"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "28114446",
+   "pmcid": "PMC5464986",
+   "year": "2017",
+   "title": "Comparison of Prevalence and Types of Mutations in Lung Cancers Among Black and White Populations.",
    "open_access": false,
-   "abstract": "Dysfunctional intratumoral immune reactions are shaped by complex networks of cytokines (including chemokines), and how the cytokinome landscape coordinates with tumors has not been systematically investigated. Using high-dimensional datasets of cancer specimens, we explored the transcript abundance, biomarker potential, and prognostic impact of local cytokines across 19 tumor types. We found that most cytokines are highly locally dysregulated ( p = 0.024), revealing spatiotemporal pattern of local cytokines in the development of cancers. In addition, we noted the significant downregulation of CCL14 and CXCL12 in 9 and 10 cancer types, respectively, implying their crucial roles in tumor pathogenesis. We also found that cytokines showed significantly higher specificity properties compared to other protein-coding genes (PCGs) in primary tumor specimens ( p << 0.001), indicating that tissue context remains an issue when considering cancer cytokinomes. Finally, we linked concentrations of local cytokines to patient survival. Our results thus provide a panoramic view of pan-cancer cytokinomes, which highlights tumor type specificity of cancer-related cytokines and their impacts on disease prognosis.",
+   "abstract": "Importance Lung cancer is the leading cause of cancer death in the United States in all ethnic and racial groups. The overall death rate from lung cancer is higher in black patients than in white patients. Objective To compare the prevalence and types of somatic alterations between lung cancers from black patients and white patients. Differences in mutational frequencies could illuminate differences in prognosis and lead to the reduction of outcome disparities by more precisely targeting patients' treatment. Design, setting, and participants Tumor specimens were collected from Baptist Cancer Center (Memphis, Tennessee) over the course of 9 years (January 2004-December 2012). Genomic analysis by massively parallel sequencing of 504 cancer genes was performed at Dana-Farber Cancer Institute (Boston, Massachusetts). Overall, 509 lung cancer tumors specimens (319 adenocarcinomas; 142 squamous cell carcinomas) were profiled from 245 black patients and 264 white patients. Main outcomes and measures The frequencies of genomic alterations were compared between tumors from black and white populations. Results Overall, 509 lung cancers were collected and analyzed (273 women [129 black patients; 144 white patients] and 236 men [116 black patients; 120 white patients]). Using 313 adenocarcinomas and 138 squamous cell carcinomas with genetically supported ancestry, overall mutational frequencies and copy number changes were not significantly different between black and white populations in either tumor type after correcting for multiple hypothesis testing. Furthermore, specific activating alterations in members of the receptor tyrosine kinase/Ras/Raf pathway including EGFR and KRAS were not significantly different between populations in lung adenocarcinoma. Conclusions and relevance These results demonstrate that lung cancers from black patients are similar to cancers from white patients with respect to clinically actionable genomic alterations and suggest that clinical trials of targeted therapies could significantly benefit patients in both groups.",
+   "genes": [
+    "CD40"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37361213",
+   "pmcid": "PMC10285385",
+   "year": "2023",
+   "title": "Comparison of pharmacogenomic information for drug approvals provided by the national regulatory agencies in Korea, Europe, Japan, and the United States.",
+   "open_access": true,
+   "abstract": "Pharmacogenomics, which is defined as the study of changes in the properties of DNA and RNA associated with drug response, enables the prediction of the efficacy and adverse effects of drugs based on patients' specific genetic mutations. For the safe and effective use of drugs, it is important that pharmacogenomic information is easily accessible to clinical experts and patients. Therefore, we examined the pharmacogenomic information provided on drug labels in Korea, Europe, Japan, and the United States (US). The selection of drugs that include pharmacogenomic information was based on the drug list that includes genetic information from the Korea Ministry of Food and Drug Safety (MFDS) and US Food and Drug Administration (FDA) websites. Drug labels were retrieved from the sites of MFDS, FDA, European Medicines Agency, and Japanese Pharmaceuticals and Medical Devices Agency. Drugs were classified as per the Anatomical Therapeutic Chemical code, and the biomarkers, labeling sections, and necessity of genetic tests were determined. In total, 348 drugs were selected from 380 drugs with available pharmacogenomic information in Korea and the US after applying the inclusion and exclusion criteria. Of these drugs, 137, 324, 169, and 126 were with pharmacogenomics information in Korea, the US, Europe, and Japan, respectively. The most commonly represented drug class was antineoplastic and immunomodulating agents. Regarding the classification as per the mentioned biomarkers, the cytochrome P450 enzyme was the most frequently mentioned information, and the targeted anticancer drugs most commonly required genetic biomarker testing. The reasons for differences in drug labeling information based on country include differences in mutant alleles according to ethnicity, frequencies at which drug lists are updated, and pharmacogenomics-related guidelines. Clinical experts must continuously strive to identify and report mutations that can explain drug efficacy or side effects for safe drug use.",
    "genes": [
     "TNFSF13B"
    ]
@@ -1187,18 +1266,6 @@
    "title": "Comprehensive analysis of the correlation between GSTM1 and tumor immunity in colon cancer.",
    "open_access": true,
    "abstract": "Background Glutathione S-transferase mu 1 ( GSTM1 ) is one of the major glutathione conjugation enzymes. Its expression and activity have been suggested to correlate with the occurrence of colon cancer; however, the role of GSTM1 in tumor immunity remains unclear. Methods Relevant data downloaded from The Cancer Genome Atlas (TCGA), Clinical Proteomic Tumor Analysis Consortium (CPTAC), and Human Protein Atlas (HPA) was used to perform a multi-dimensional expression analysis of GSTM1 in colon adenocarcinoma (COAD). The correlation between GSTM1 and tumor immunity was analyzed with multiple online tools. Then protein-protein interaction (PPI) network and functional enrichment analyses of GSTM1 -associated immunomodulators were performed. Further, we developed the Cox regression model based on the GSTM1 -related immunomodulators. Finally, a GSTM1 -based clinical nomogram and a calibration curve was established to predict the probability and accuracy of long-term survival. Result GSTM1 was significantly downregulated in COAD versus normal tissues. Infiltration levels of B cells, CD8 + T cells, and dendritic cells were closely correlated to GSTM1 gene copy number deletion, and GSTM1 expression levels in COAD positively correlated with dendritic cell, B cell, neutrophil, and macrophage infiltration. Functional enrichment analysis indicated 36 GSTM1 -related immunomodulators are involved in immune-related pathways of regulating T cell activation and lymphocytic activation. A 2-gene prognostic risk signature based on the 36 GSTM1 -related immunomodulators was built using the Cox regression model, and the risk signature in combination with stage had an area under the curve (AUC) value of 0.747 by the receiver operating characteristic method. patients with higher risk scores-calculated based on 2 gene prognostic risk characteristics and further identified as an independent prognostic factor-were associated with worse survival using the Kaplan-Meier analysis. Together, the clinical nomogram and calibration curve based on GSTM1 suggested a good prediction accuracy for long-term survival probability. Conclusions Our study provided evidence supporting the significant role of GSTM1 in COAD immunity and suggests GSTM1 as a potential novel target for COAD immunotherapy.",
-   "genes": [
-    "TNFRSF13C"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "29050337",
-   "pmcid": "PMC5642612",
-   "year": "2017",
-   "title": "Comprehensive immune transcriptomic analysis in bladder cancer reveals subtype specific immune gene expression patterns of prognostic relevance.",
-   "open_access": true,
-   "abstract": "Recent efforts on genome wide profiling of muscle invasive bladder cancer (MIBC) have led to its classification into distinct genomic and transcriptomic molecular subtypes that exhibit variability in prognosis. Evolving evidence from recent immunotherapy trials has demonstrated the significance of pre-existing tumour immune profiles that could guide treatment decisions. To identify immune gene expression patterns associated with the molecular subtypes, we performed a comprehensive in silico immune transcriptomic profiling, utilizing transcriptomic data from 347 MIBC cases from The Cancer Genome Atlas (TCGA). To investigate subtype-associated immune gene expression patterns, we assembled 924 immune response genes and specifically those involved in T-cell cytotoxicity and the Type I/II interferon pathways. A set of 157 ranked genes was able to distinguish the four subtypes in an unsupervised analysis in an original training cohort (n=122) and an expanded, validation cohort (n=225). The most common overrepresented pathways distinguishing the four molecular subtypes, included JAK/STAT signaling, Toll-like receptor signaling, interleukin signaling, and T-cell activation. Some of the most enriched biological processes were responses to IFN-γ, antigen processing and presentation, cytokine mediated signaling, hemopoeisis, cell proliferation and cellular defense response in the TCGA cluster IV. Our novel findings provide further insights into the association between genomic subtypes and immune activation in MIBC and may open novel opportunities for their exploitation towards precise treatment with immunotherapy.",
    "genes": [
     "TNFRSF13C"
    ]
@@ -1217,30 +1284,6 @@
   },
   {
    "era": "pre_2019",
-   "pmid": "29872324",
-   "pmcid": "PMC5975616",
-   "year": "2018",
-   "title": "Construction of a specific SVM classifier and identification of molecular markers for lung adenocarcinoma based on lncRNA-miRNA-mRNA network.",
-   "open_access": true,
-   "abstract": "Background Novel diagnostic predictors and drug targets are needed for LUAD (lung adenocarcinoma). We aimed to build a specific SVM (support vector machine) classifier for diagnosis of LUAD and identify molecular markers with prognostic value for LUAD. Methods The expression differences of miRNAs, lncRNAs and mRNAs between LUAD and normal samples were compared using data from TCGA (The Cancer Genome Atlas) database. A LUAD related miRNA-lncRNA-mRNA network was constructed, based on which feature genes were selected for the construction of LUAD specific SVM classifier. The robustness and transferability of SVM classifier were validated using gene expression profile datasets GSE43458 and GSE10072. Prognostic markers were identified from the network. A set of LUAD-related differentially expressed miRNAs, lncRNAs and miRNAs were identified and a LUAD related miRNA-lncRNA-mRNA network was obtained. The LUAD specific SVM classifier constructed on the basis of the network was robust and efficient for classification of samples from TCGA dataset and two independent validation datasets. Results Eight RNAs with prognostic value were identified, including hsa-miR-96, hsa-miR-204, PGM5P2 (phosphoglucomutase 5 pseudogene 2), SFTA1P (surfactant associated 1), RGS20 (regulator of G protein signaling 20), RGS9BP (RGS9-binding protein), FGB (fibrinogen beta chain) and INA (alpha-internexin). Among them, RGS20 and INA were regulated by hsa-miR-96. RGS20 was also regulated by hsa-miR-204, which was a potential target of SFTA1P. Conclusion The LUAD specific SVM classifier may serve as a novel diagnostic predictor. hsa-miR-96, hsa-miR-204, PGM5P2, SFTA1P, RGS20 , RGS9BP , FGB and INA may serve as prognostic markers in clinical practice.",
-   "genes": [
-    "TNFRSF13C"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "27766950",
-   "pmcid": "PMC5073805",
-   "year": "2016",
-   "title": "Cyclin D1 as a therapeutic target of renal cell carcinoma- a combined transcriptomics, tissue microarray and molecular docking study from the Kingdom of Saudi Arabia.",
-   "open_access": true,
-   "abstract": "Background Renal cell carcinoma (RCC) is a seventh ranked malignancy with poor prognosis. RCC is lethal at metastatic stage as it does not respond to conventional systemic treatments, and there is an urgent need to find out promising novel biomarkers for effective treatment. The goal of this study was to evaluate the biomarkers that can be potential therapeutic target and predict effective inhibitors to treat the metastatic stage of RCC. Methods We conducted transcriptomic profiling to identify differentially expressed genes associated with RCC. Molecular pathway analysis was done to identify the canonical pathways and their role in RCC. Tissue microarrays (TMA) based immunohistochemical stains were used to validate the protein expression of cyclinD1 (CCND1) and were scored semi-quantitatively from 0 to 3+ on the basis of absence or presence of staining intensity in the tumor cell. Statistical analysis determined the association of CCND1 expression with RCC. Molecular docking analyses were performed to check the potential of two natural inhibitors, rutin and curcumin to bind CCND1. Results We detected 1490 significantly expressed genes (1034, upregulated and 456, downregulated) in RCC using cutoff fold change 2 and p value Conclusion CCND1 was one of the important upregulated gene identified in microarray and validated by TMA. Docking study showed that CCND1 may act as a potential therapeutic target and its inhibition could focus on the migratory, invasive, and metastatic potential of RCC. Further in vivo and in vitro molecular studies are needed to investigate the therapeutic target potential of CCND1 for RCC treatment.",
-   "genes": [
-    "TNFSF13B"
-   ]
-  },
-  {
-   "era": "pre_2019",
    "pmid": "23059821",
    "pmcid": "PMC3481129",
    "year": "2012",
@@ -1253,14 +1296,14 @@
   },
   {
    "era": "pre_2019",
-   "pmid": "29565449",
-   "pmcid": "PMC5928763",
+   "pmid": "29782621",
+   "pmcid": "PMC5959014",
    "year": "2018",
-   "title": "DNA damage induced by human CD40 ligand mutant promotes senescence and induces demethylation of GATA4 in lung cancer.",
+   "title": "DARPP-32 and t-DARPP promote non-small cell lung cancer growth through regulation of IKKα-dependent cell migration.",
    "open_access": true,
-   "abstract": "The ligand of CD40, known as CD154 or CD40L, is the key to immunostimulatory and anticancer activity, but how CD40L affects cellular senescence is unclear. Thus, we studied a membrane‑stable mutant form CD40L (CD40L‑M) to explore tumor growth and cellular senescence in CD40‑positive NSCLC cells. We found that CD40L‑M‑expressing cells had senescent characteristics, including reduced cell proliferation and enlargement, increased SA‑β‑gal staining activity, and overexpression of several cell cycle regulators p53 and p21. In addition, expression of GATA4 was restored, and the NF‑κB signaling pathway was activated in the CD40L‑M‑induced senescent cells. Mechanistic analyses revealed that CD40L‑M expression triggered the ATM/Chk2 DNA damage response, which mediated cell senescence and GATA4 activation. Knockdown of GATA4 reversed CD40L‑M‑induced senescence and decreased NF‑κB activity. Thus, CD40L‑M contributes to induction of cell senescence in CD40‑positive NSCLC cells, and GATA4 is a switch to activate the NF‑κB pathway, which is positively regulated by DNA damage response (DDR) signaling kinases. Collectively, CD40L‑M‑induced senescence may be a barrier to the growth of lung cancer cells.",
+   "abstract": "Lung cancer is the leading cause of cancer-related death worldwide. Here we demonstrate that elevated expression of dopamine and cyclic adenosine monophosphate-regulated phosphoprotein, Mr 32000 (DARPP-32) and its truncated splice variant t-DARPP promote lung tumor growth, while abrogation of DARPP-32 expression in human non-small cell lung cancer (NSCLC) cells reduces tumor growth in orthotopic mouse models. We observe a novel physical interaction between DARPP-32 and inhibitory kappa B kinase-α (IKKα) that promotes NSCLC cell migration through non-canonical nuclear factor kappa-light-chain-enhancer of activated B cells 2 (NF-κB2) signaling. Bioinformatics analysis of 513 lung adenocarcinoma patients reveals elevated t-DARPP isoform expression is associated with poor overall survival. Histopathological investigation of 62 human lung adenocarcinoma tissues also shows that t-DARPP expression is elevated with increasing tumor (T) stage. Our data suggest that DARPP-32 isoforms serve as a negative prognostic marker associated with increasing stages of NSCLC and may represent a novel therapeutic target.",
    "genes": [
-    "CD40"
+    "MAP3K14"
    ]
   },
   {
@@ -1276,15 +1319,27 @@
    ]
   },
   {
-   "era": "pre_2019",
-   "pmid": "29867917",
-   "pmcid": "PMC5960671",
-   "year": "2018",
-   "title": "Delayed Diagnosis and Complications of Predominantly Antibody Deficiencies in a Cohort of Australian Adults.",
+   "era": "2019_2023",
+   "pmid": "37251936",
+   "pmcid": "PMC10213889",
+   "year": "2023",
+   "title": "Editorial: Reviews in thoracic oncology.",
    "open_access": true,
-   "abstract": "Background Predominantly antibody deficiencies (PADs) are the most common type of primary immunodeficiency in adults. PADs frequently pass undetected leading to delayed diagnosis, delayed treatment, and the potential for end-organ damage including bronchiectasis. In addition, PADs are frequently accompanied by comorbid autoimmune disease, and an increased risk of malignancy. Objectives To characterize the diagnostic and clinical features of adult PAD patients in Victoria, Australia. Methods We identified adult patients receiving, or having previously received immunoglobulin replacement therapy for a PAD at four hospitals in metropolitan Melbourne, and retrospectively characterized their clinical and diagnostic features. Results 179 patients from The Royal Melbourne, Alfred and Austin Hospitals, and Monash Medical Centre were included in the study with a median age of 49.7 years (range: 16-87 years), of whom 98 (54.7%) were female. The majority of patients (116; 64.8%) met diagnostic criteria for common variable immunodeficiency (CVID), and 21 (11.7%) were diagnosed with X-linked agammaglobulinemia (XLA). Unclassified hypogammaglobulinemia (HGG) was described in 22 patients (12.3%), IgG subclass deficiency (IGSCD) in 12 (6.7%), and specific antibody deficiency (SpAD) in 4 individuals (2.2%). The remaining four patients had a diagnosis of Good syndrome (thymoma with immunodeficiency). There was no significant difference between the age at diagnosis of the disorders, with the exception of XLA, with a median age at diagnosis of less than 1 year. The median age of reported symptom onset was 20 years for those with a diagnosis of CVID, with a median age at diagnosis of 35 years. CVID patients experienced significantly more non-infectious complications, such as autoimmune cytopenias and lymphoproliferative disease, than the other antibody deficiency disorders. The presence of non-infectious complications was associated with significantly reduced survival in the cohort. Conclusion Our data are largely consistent with the experience of other centers internationally, with clear areas for improvement, including reducing diagnostic delay for patients with PADs. It is likely that these challenges will be in part overcome by continued advances in implementation of genomic sequencing for diagnosis of PADs, and with that opportunities for targeted treatment of non-infectious complications.",
+   "abstract": "",
    "genes": [
-    "TNFRSF13B"
+    "MAP3K14"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "24224175",
+   "pmcid": "PMC3810260",
+   "year": "2013",
+   "title": "Effect of adjuvant magnetic fields in radiotherapy on non-small-cell lung cancer cells in vitro.",
+   "open_access": true,
+   "abstract": "Objectives To explore sensitization and possible mechanisms of adjuvant magnetic fields (MFs) in radiotherapy (RT) of non-small-cell lung cancer. Methods Human A549 lung adenocarcinoma cells were treated with MF, RT, and combined MF-RT. Colony-forming efficiency was calculated, cell cycle and apoptosis were measured, and changes in cell cycle- and apoptosis-related gene expression were measured by microarray. Results A 0.5 T, 8 Hz stationary MF showed a duration-dependent inhibitory effect lasting for 1-4 hours. The MF-treated groups had significantly greater cell inhibition than did controls (P Conclusions MF may inhibit A549 cells and can increase their sensitivity to RT, possibly by affecting cell cycle- and apoptosis-related signaling pathways.",
+   "genes": [
+    "TNFSF13B"
    ]
   },
   {
@@ -1300,15 +1355,27 @@
    ]
   },
   {
-   "era": "2019_2023",
-   "pmid": "37954616",
-   "pmcid": "PMC10635421",
-   "year": "2023",
-   "title": "Evaluating distinct KRAS subtypes as potential biomarkers for immune checkpoint inhibitor efficacy in lung adenocarcinoma.",
-   "open_access": true,
-   "abstract": "Background Despite the acknowledged predictive value of KRAS in immune checkpoint inhibitor (ICI) responses, the heterogeneous behavior of its mutations in this sphere remains largely unexplored. As of now, no studies have definitively categorized KRAS subtype variations as independent prognostic indicators for ICI responses in lung cancer patients. Methods We analyzed a cohort of 103 patients, all harboring different KRAS mutation subtypes, and complemented this data with information from TCGA and GEO databases. Our research focused on delineating the relationships between KRAS mutation subtypes and factors like immunotherapy markers and immune cell composition, in addition to examining survival rates, drug sensitivity, and PD-L1 responses corresponding to distinct KRAS subtypes. Results We found that the G12V and G12D subtypes demonstrated elevated expressions of immunotherapy markers, implying a potentially enhanced benefit from immunotherapy. Significant variations were identified in the distribution of naive B cells, activated CD4+ memory T cells, and regulatory T cells (Tregs) across different KRAS mutant subtypes. A notable difference was observed in the Tumor Mutation Burden (TMB) levels across the four KRAS subtypes, with the G12D subtype displaying the lowest TMB level. Furthermore, G12C subtype showcased the worst prognosis in terms of progression-free intervals (PFI), in stark contrast to the more favorable outcomes associated with the G12A subtype. Conclusion Our study reveals that KRAS mutations exhibit considerable variability in predicting outcomes for LUAD patients undergoing ICI treatment. Thus, the evaluation of KRAS as a biomarker for ICIs necessitates recognizing the potential diversity inherent in KRAS mutations.",
+   "era": "pre_2019",
+   "pmid": "23889318",
+   "pmcid": "PMC3753827",
+   "year": "2013",
+   "title": "Emerging therapeutic aspects in oncology.",
+   "open_access": false,
+   "abstract": "Unlabelled Cancer remains a peculiarly stubborn disease to treat. Some forms of cancer have seen tremendous advances in the effectiveness of their treatments, whereas other forms have remained resistant to pharmacological control. This lack of hope for success is in part due to the types of drugs that are used in the clinic, and the targeted biological system being based purely on cellular growth rates. However, recent drugs designed to affect specific signalling pathways or proteins have been showing much success. Thanks to the ingenuity of pharmacologists in understanding and targeting these processes, there have been real improvements in treatment. Here we are presented with some of the research into such critical systems that have to be understood, so that they can be conquered. We will also look at the challenges facing cancer pharmacologists and what the field may present to us all in the future. Linked articles This article is part of a themed section on Emerging Therapeutic Aspects in Oncology. To view the other articles in this section visit http://dx.doi.org/10.1111/bph.2013.169.issue-8.",
    "genes": [
-    "CD40"
+    "TNFSF13B"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "31137630",
+   "pmcid": "PMC6572708",
+   "year": "2019",
+   "title": "Expression of Immune System-Related Membrane Receptors CD40, RANK, BAFFR and LTβR is Associated with Clinical Outcome of Operated Non-Small-Cell Lung Cancer Patients.",
+   "open_access": true,
+   "abstract": "An increasing number of studies implicates the NF-κB (Nuclear Factor of kappa light chain gene enhancer in B cells) alternative pathway in non-small-cell lung cancer (NSCLC). We assessed the clinical significance of CD40 (Tumor necrosis factor receptor superfamily member 5, TNFRSF5), BAFFR (B-cell activating factor receptor), RANK (Receptor activator of NF-κB) and LTβR (lymphotoxin β receptor) receptors, which activate the alternative pathway of NF-κB, in NSCLC. Evaluation of CD40, BAFFR, RANK and LTβR expression was performed based on the Cancer Genome Atlas (TCGA) and the Genotype-Tissue Expression (GTEx) datasets, while protein expression was assessed by immunohistochemistry in specimens from 119 operated NSCLC patients. CD40 gene overexpression was correlated with improved five-year overall survival (OS) ( p BAFFR and LTβR mRNA levels were associated with worse OS in patients with adenocarcinomas ( p p p = 0.021; HR, 4.977 and p = 0.030; HR, 3.358, respectively) as well as between BAFFR protein overexpression in cancer-associated fibroblasts (CAFs) and two-year survival ( p = 0.036; HR, 1.983). Patients with increased LTβR nuclear protein staining or stage II patients with lower cytoplasmic LTβR protein expression had worse five-year OS ( p = 0.039 and p = 0.008, respectively). Moreover, CD40 protein expression in tumor infiltrating lymphocytes (TILs) and CAFs was positively associated with metastatic spread while BAFFR protein expression in CAFs was negatively associated with bone metastasis ( p = 0.041). Our data suggests that CD40, BAFFR, RANK and LTβR play an important role in NSCLC and further supports the role of NF-κB alternative pathway in NSCLC.",
+   "genes": [
+    "TNFRSF13C"
    ]
   },
   {
@@ -1325,62 +1392,26 @@
   },
   {
    "era": "pre_2019",
-   "pmid": "29201179",
-   "pmcid": "PMC5704340",
+   "pmid": "28379620",
+   "pmcid": "PMC5555588",
    "year": "2017",
-   "title": "Gemcitabine treatment causes resistance and malignancy of pancreatic cancer stem-like cells via induction of lncRNA HOTAIR.",
-   "open_access": true,
-   "abstract": "Gemcitabine is the first-line chemotherapeutic agent for advanced adenocarcinoma of the pancreas, despite the high risk of chemoresistance as a major disadvantage. In the past few years, significant advances have been made in the field of pancreatic cancer stem-like cells (CSCs) and their critical roles in drug resistance, invasion and metastasis, which are tightly regulated by long non-coding RNAs (lncRNAs). The present study demonstrated that HOX antisense intergenic RNA (HOTAIR) is not different between the pancreatic cancer cell line PANC-1 and its enriched CSC sub-population. However, after gemcitabine treatment, the expression levels of HOTAIR in CSCs were induced, but not in PANC-1 cells. HOTAIR induced by gemcitabine failed to cause chemoresistance, but promoted the clonogenicity, proliferation and migration of the cells. By introducing HOTAIR using lentivirus, chemoresistance was induced and the self-renewal capacity, proliferation and migration were significantly promoted. By contrast, HOTAIR knockdown in PANC-1 CSCs treated with or without gemcitabine decreased the cell proliferation, altered the cell cycle progression and induced apoptosis, demonstrating its critical roles in regulating the malignant character of PANC-1 CSCs. In conclusion, the present study demonstrated that HOTAIR may be induced by gemcitabine and acts as a tumor promoter by inhibiting the chemosensitivity, and promoting the self-renewal capacity, proliferation and migration of PANC-1 CSCs, which supports its potential application as a novel therapeutic approach for pancreatic cancer.",
-   "genes": [
-    "MAP3K14"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "30050779",
-   "pmcid": "PMC6037976",
-   "year": "2018",
-   "title": "Genome-wide copy number analyses of samples from LACE-Bio project identify novel prognostic and predictive markers in early stage non-small cell lung cancer.",
+   "title": "Genome-wide copy number variation pattern analysis and a classification signature for non-small cell lung cancer.",
    "open_access": false,
-   "abstract": "Background Adjuvant chemotherapy (ACT) provides modest benefit in resected non-small cell lung cancer (NSCLC) patients. Genome-wide studies have identified gene copy number aberrations (CNA), but their prognostic implication is unknown. Methods DNA from 1,013 FFPE tumor samples from three pivotal multicenter randomized trials (ACT vs. control) in the LACE-Bio consortium (median follow-up: 5.2 years) was successfully extracted, profiled using a molecular inversion probe SNP assay, normalized relative to a pool of normal tissues and segmented. Minimally recurrent regions were identified. P values were adjusted to control the false discovery rate (Q values). Results A total of 976 samples successfully profiled, 414 (42%) adenocarcinoma (ADC), 430 (44%) squamous cell carcinoma (SCC) and 132 (14%) other NSCLC; 710 (73%) males. We identified 431 recurrent regions, with on average 51 gains and 43 losses; 253 regions (59%) were ≤3 Mb. Most frequent gains (up to 48%) were on chr1, 3q, 5p, 6p, 8q, 22q; most frequent losses (up to 40%) on chr3p, 8p, 9p. CNA frequency of 195 regions was significantly different (Q≤0.05) between ADC and SCC. Fourteen regions (7p11-12, 9p21, 18q12, and 19p11-13) were associated with disease-free survival (DFS) (univariate P≤0.005, Q CDKN2A/B [hazard ratio (HR) for 2-fold lower CN: 1.5 (95% CI: 1.2-1.9), P STK11 [HR =2.4 (1.3-4.3), P=0.005, Q=0.15]. Chromosomal instability was associated with poorer DFS (HR =1.5, P=0.015), OS (HR =1.2, P=0.189) and lung-cancer specific survival (HR =1.7, P=0.003). Conclusions These large-scale genome-wide analyses of gene CNA provide new candidate prognostic markers for stage I-III NSCLC.",
-   "genes": [
-    "TNFRSF17"
-   ]
-  },
-  {
-   "era": "2019_2023",
-   "pmid": "37024582",
-   "pmcid": "PMC10181943",
-   "year": "2023",
-   "title": "Genomic and transcriptomic analysis of checkpoint blockade response in advanced non-small cell lung cancer.",
-   "open_access": true,
-   "abstract": "Anti-PD-1/PD-L1 agents have transformed the treatment landscape of advanced non-small cell lung cancer (NSCLC). To expand our understanding of the molecular features underlying response to checkpoint inhibitors in NSCLC, we describe here the first joint analysis of the Stand Up To Cancer-Mark Foundation cohort, a resource of whole exome and/or RNA sequencing from 393 patients with NSCLC treated with anti-PD-(L)1 therapy, along with matched clinical response annotation. We identify a number of associations between molecular features and outcome, including (1) favorable (for example, ATM altered) and unfavorable (for example, TERT amplified) genomic subgroups, (2) a prominent association between expression of inducible components of the immunoproteasome and response and (3) a dedifferentiated tumor-intrinsic subtype with enhanced response to checkpoint blockade. Taken together, results from this cohort demonstrate the complexity of biological determinants underlying immunotherapy outcomes and reinforce the discovery potential of integrative analysis within large, well-curated, cancer-specific cohorts.",
+   "abstract": "The accurate classification of non-small cell lung carcinoma (NSCLC) into lung adenocarcinoma (LUAD) and lung squamous cell carcinoma (LUSC) is essential for both clinical practice and lung cancer research. Although the standard WHO diagnosis of NSCLC on biopsy material is rapid and economic, more than 13% of NSCLC tumors in the USA are not further classified. The purpose of this study was to analyze the genome-wide pattern differences in copy number variations (CNVs) and to develop a CNV signature as an adjunct test for the routine histopathologic classification of NSCLCs. We investigated the genome-wide CNV differences between these two tumor types using three independent patient datasets. Approximately half of the genes examined exhibited significant differences between LUAD and LUSC tumors and the corresponding non-malignant tissues. A new classifier was developed to identify signature genes out of 20 000 genes. Thirty-three genes were identified as a CNV signature of NSCLC. Using only their CNV values, the classification model separated the LUADs from the LUSCs with an accuracy of 0.88 and 0.84, respectively, in the training and validation datasets. The same signature also classified NSCLC tumors from their corresponding non-malignant samples with an accuracy of 0.96 and 0.98, respectively. We also compared the CNV patterns of NSCLC tumors with those of histologically similar tumors arising at other sites, such as the breast, head, and neck, and four additional tumors. Of greater importance, the significant differences between these tumors may offer the possibility of identifying the origin of tumors whose origin is unknown.",
    "genes": [
     "CD40"
    ]
   },
   {
-   "era": "pre_2019",
-   "pmid": "27689529",
-   "pmcid": "PMC5076460",
-   "year": "2016",
-   "title": "Global gene profiling of aging lungs in Atp8b1 mutant mice.",
-   "open_access": true,
-   "abstract": "Objective Recent studies implicate cardiolipin oxidation in several age-related diseases. Atp8b1 encoding Type 4 P-type ATPases is a cardiolipin transporter. Mutation in Atp8b1 gene or inflammation of the lungs impairs the capacity of Atp8b1 to clear cardiolipin from lung fluid. However, the link between Atp8b1 mutation and age-related gene alteration is unknown. Therefore, we investigated how Atp8b1 mutation alters age-related genes. Methods We performed Affymetrix gene profiling of lungs isolated from young (7-9 wks, n=6) and aged (14 months, 14 M, n=6) C57BL/6 and Atp8b1 mutant mice. In addition, Ingenuity Pathway Analysis (IPA) was performed. Differentially expressed genes were validated by quantitative real-time PCR (qRT-PCR). Results Global transcriptome analysis revealed 532 differentially expressed genes in Atp8b1 lungs, 157 differentially expressed genes in C57BL/6 lungs, and 37 overlapping genes. IPA of age-related genes in Atp8b1 lungs showed enrichment of Xenobiotic metabolism and Nrf2-mediated signaling pathways. The increase in Adamts2 and Mmp13 transcripts in aged Atp8b1 lungs was validated by qRT-PCR. Similarly, the decrease in Col1a1 and increase in Cxcr6 transcripts was confirmed in both Atp8b1 mutant and C57BL/6 lungs. Conclusion Based on transcriptome profiling, our study indicates that Atp8b1 mutant mice may be susceptible to age-related lung diseases.",
-   "genes": [
-    "TNFRSF13B"
-   ]
-  },
-  {
    "era": "2019_2023",
-   "pmid": "34409029",
-   "pmcid": "PMC8366777",
-   "year": "2021",
-   "title": "Identification of CDK2-Related Immune Forecast Model and ceRNA in Lung Adenocarcinoma, a Pan-Cancer Analysis.",
+   "pmid": "33457102",
+   "pmcid": "PMC7781839",
+   "year": "2020",
+   "title": "Identification of a costimulatory molecule-based signature for predicting prognosis risk and immunotherapy response in patients with lung adenocarcinoma.",
    "open_access": true,
-   "abstract": "Background Tumor microenvironment (TME) plays important roles in different cancers. Our study aimed to identify molecules with significant prognostic values and construct a relevant Nomogram, immune model, competing endogenous RNA (ceRNA) in lung adenocarcinoma (LUAD). Methods \"GEO2R,\" \"limma\" R packages were used to identify all differentially expressed mRNAs from Gene Expression Omnibus (GEO) and The Cancer Genome Atlas (TCGA) databases. Genes with P -value 2 or Results A total of 250 differentially expressed genes (DEGs) were identified to participate in many cancer-related pathways, such as activation of immune response, cell adhesion, migration, P13K-AKT signaling pathway. The target molecule CDK2 had prognostic value for the survival of patients in LUAD ( P = 5.8e-15). Through Oncomine, TIMER, UALCAN, PrognoScan databases, the expression level of CDK2 in LUAD was higher than normal tissues. Pan-cancer analysis revealed that the expression, stage and survival of CDK2 in 33 cancers, which were statistically significant. Through TISIDB database, we selected 13 immunodepressants, 21 immunostimulants associated with CDK2 and explored 48 genes related to these 34 immunomodulators in cBioProtal database ( P P = 0, FDR = 0), SIGNAL TRANSDUCTION (ES = -0.459, P = 0, FDR = 0), immune system process, cell proliferation. Forest map and Nomogram model showed the prognosis of patients with LUAD (Log-Rank = 1.399e-08, Concordance Index = 0.7). Cox regression showed that four mRNAs (SIT1, SNAI3, ASB2, and CDK2) were used to construct the forecast model to predict the prognosis of patients ( P P = 6.223e-04). By \"survival ROC\" R package, the total risk score of this prognostic model was AUC = 0.729 (SIT1 = 0.484, SNAI3 = 0.485, ASB2 = 0.267, CDK2 = 0.579). CytoHubba selected ceRNA mechanism medicated by potential biomarkers, 6 lncRNAs-7miRNAs-CDK2. The expression of CDK2 was associated with IC50 of 89 antitumor drugs, and we showed the top 20 drugs with P Conclusion In conclusion, our study identified CDK2 related immune forecast model, Nomogram model, forest map, ceRNA network, IC50 of anti-tumor drugs, to predict the prognosis and guide targeted therapy for LUAD patients.",
+   "abstract": "Background Costimulatory molecules play significant roles in mounting anti-tumor immune responses, and antibodies targeting these molecules are recognized as promising adjunctive cancer immunotherapies. Here, we aim to conduct a first full-scale exploration of costimulatory molecules from the B7-CD28 and TNF families in patients with lung adenocarcinoma (LUAD) and generated a costimulatory molecule-based signature (CMS) to predict survival and response to immunotherapy. Methods We enrolled 1549 LUAD cases across 10 different cohorts and included 502 samples from TCGA for discovery. The validation set included 970 cases from eight different Gene Expression Omnibus (GEO) datasets and 77 frozen tumor tissues with qPCR data. The underlying mechanisms and predictive immunotherapy capabilities of the CMS were also explored. Results A five gene-based CMS (CD40LG, TNFRSF6B, TNFSF13, TNFRSF13C, and TNFRSF19) was initially constructed using the bioinformatics method from TCGA that classifies cases as high- vs. low-risk groups per OS. Multivariable Cox regression analysis confirmed that the CMS was an independent prognostic factor. As expected, CMS exhibited prognostic significance in the stratified cohorts and different validation cohorts. Additionally, the prognostic meta-analysis revealed that CMS was superior to the previous signature. Samples in high- and low-risk groups exhibited significantly different tumor-infiltrating leukocytes and inflammatory activities. Importantly, we found that the CMS scores were closely related to multiple immunotherapy biomarkers. Conclusion We conducted the first and most comprehensive costimulatory molecule landscape analysis of patients with LUAD and built a clinically feasible CMS for prognosis and immunotherapy response prediction, which will be helpful for further optimize immunotherapies for cancer.",
    "genes": [
-    "MAP3K14"
+    "TNFRSF13C"
    ]
   },
   {
@@ -1409,36 +1440,12 @@
   },
   {
    "era": "pre_2019",
-   "pmid": "30134863",
-   "pmcid": "PMC6106745",
-   "year": "2018",
-   "title": "Impact of viral presence in tumor on gene expression in non-small cell lung cancer.",
-   "open_access": true,
-   "abstract": "Background In our recent study, most non-small-lung cancer (NSCLC) tumor specimens harbored viral DNA but it was absent in non-neoplastic lung. However, their targets and roles in the tumor cells remain poorly understood. We analyzed gene expression microarrays to identify genes and pathways differentially altered between virus-infected and uninfected NSCLC tumors. Methods Gene expression microarrays of 30 primary and 9 metastatic NSCLC patients were preprocessed through a series of quality control analyses. Linear Models for Microarray Analysis and Gene Set Enrichment Analysis were used to assess differential expression. Results Various genes and gene sets had significantly altered expressions between virus-infected and uninfected NSCLC tumors. Notably, 22 genes on the viral carcinogenesis pathway were significantly overexpressed in virus-infected primary tumors, along with three oncogenic gene sets. A total of 12 genes, as well as seven oncogenic and 133 immunologic gene sets, were differentially altered in squamous cell carcinomas, depending on the virus. In adenocarcinoma, 14 differentially expressed genes (DEGs) were identified, but no oncogenic and immunogenic gene sets were significantly altered. In bronchioloalveolar carcinoma, several genes were highly overexpressed in virus-infected specimens, but not statistically significant. Only five of 69 DEGs (7.2%) from metastatic tumor analysis overlapped with 1527 DEGs from the primary tumor analysis, indicating differences in host cellular targets and the viral impact between primary and metastatic NSCLC. Conclusions The differentially expressed genes and gene sets were distinctive among infected viral types, histological subtypes, and metastatic disease status of NSCLC. These results support the hypothesis that tumor viruses play a role in NSCLC by regulating host genes in tumor cells during NSCLC differentiation and progression.",
-   "genes": [
-    "CD40"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "27716417",
-   "pmcid": "PMC5046221",
+   "pmid": "27047662",
+   "pmcid": "PMC4819280",
    "year": "2016",
-   "title": "Importance of rare gene copy number alterations for personalized tumor characterization and survival analysis.",
+   "title": "Increased expression of A Proliferation-inducing Ligand (APRIL) in lung leukocytes and alveolar epithelial cells in COPD patients with non small cell lung cancer: a possible link between COPD and lung cancer?",
    "open_access": true,
-   "abstract": "It has proven exceedingly difficult to ascertain rare copy number alterations (CNAs) that may have strong effects in individual tumors. We show that a regulatory network inferred from gene expression and gene copy number data of 768 human cancer cell lines can be used to quantify the impact of patient-specific CNAs on survival signature genes. A focused analysis of tumors from six tissues reveals that rare patient-specific gene CNAs often have stronger effects on signature genes than frequent gene CNAs. Further comparison to a related network-based approach shows that the integration of indirectly acting gene CNAs significantly improves the survival analysis.",
-   "genes": [
-    "TNFRSF17"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "18492722",
-   "pmcid": "PMC2441806",
-   "year": "2008",
-   "title": "In vivo identification of novel STAT5 target genes.",
-   "open_access": true,
-   "abstract": "STAT5A and STAT5B proteins belong to the family of signal transducers and activators of transcription. They are encoded by two separate genes with 91% identity in their amino acid sequences. Despite their high degree of conservation, STAT5A and STAT5B exert non-redundant functions, resulting at least in part from differences in target gene activation. To better characterize the differential contribution of STAT5A and STAT5B in gene regulation, we performed single or double knockdown of STAT5A and STAT5B using small interfering RNA. Subsequent gene expression profiling and RT-qPCR analyses of IL-3-stimulated Ba/F3-beta cells led to the identification of putative novel STAT5 target genes. Chromatin immunoprecipitation assays analyzing the corresponding gene loci identified unusual STAT5 binding sites compared to conventional STAT5 responsive elements. Some of the STAT5 targets identified are upregulated in several human cancers, suggesting that they might represent potential oncogenes in STAT5-associated malignancies.",
+   "abstract": "Background Chronic Obstructive Pulmonary Disease (COPD) is characterized by an excessive activation of the adaptive immune system and, in particular, uncontrolled expansion of the B-cell pool. One of the key promoters of B cell expansion is A PRoliferation-Inducing Ligand (APRIL). APRIL has been strongly linked to non small cell lung cancer (NSCLC) onset and progression previously. However, little is known about the expression of APRIL in the lungs of COPD patients. Methods Using immuno-fluorescence staining, the expression of APRIL was assessed in sections of lungs from 4 subjects with primary diagnosis of COPD (FEV1 33 ± 20 % predicted), 4 subjects with primary diagnosis of NSCLC, 4 subjects diagnosed with both COPD and NSCLC, smokers without COPD or NSCLC and 3 healthy never-smokers. The percentage of B cells, alveolar macrophages (AMs) and polymorphonuclear neutrophils (PMNs) in the lung and alveolar epithelial cells (AECs) that stained positively for APRIL was quantified using epi-fluorescence microscopy and image analysis software. Results The percentage of APRIL-expressing B cells, AMs, PMNs and alveolar epithelial cells (AECs) was higher in patients having both COPD and NSCLC than in patients with either COPD or NSCLC alone, SC or NSC (p Conclusion The percentage of APRIL-expressing B cells, AMs and AECs is higher in the lungs of patients with both COPD and NSCLC than in patients with COPD or NSCLC alone or control subjects. These findings suggest that APRIL may contribute to the pathogenesis of both COPD and NSCLC, and possibly to the development of NSCLC in patients with established COPD.",
    "genes": [
     "TNFRSF13B"
    ]
@@ -1468,6 +1475,18 @@
    ]
   },
   {
+   "era": "pre_2019",
+   "pmid": "30365077",
+   "pmcid": "PMC6236314",
+   "year": "2018",
+   "title": "LASSO‑based Cox‑PH model identifies an 11‑lncRNA signature for prognosis prediction in gastric cancer.",
+   "open_access": true,
+   "abstract": "The present study aimed to identify a long non‑coding (lnc) RNAs‑based signature for prognosis assessment in gastric cancer (GC) patients. By integrating gene expression data of GC and normal samples from the National Center for Biotechnology Information Gene Expression Omnibus, the EBI ArrayExpress and The Cancer Genome Atlas (TCGA) repositories, the common RNAs in Genomic Spatial Event (GSE) 65801, GSE29998, E‑MTAB‑1338, and TCGA set were screened and used to construct a weighted correlation network analysis (WGCNA) network for mining GC‑related modules. Consensus differentially expressed RNAs (DERs) between GC and normal samples in the four datasets were screened using the MetaDE method. From the overlapped lncRNAs shared by preserved WGCNA modules and the consensus DERs, an lncRNAs signature was obtained using L1‑penalized (lasso) Cox‑proportional hazard (PH) model. LncRNA‑mRNA networks were constructed for these signature lncRNAs, followed by functional annotation. A total of 14,824 common mRNAs and 2,869 common lncRNAs were identified in the 4 sets and 5 GC‑associated WGCNA modules were preserved across all sets. MetaDE method identified 1,121 consensus DERs. A total of 50 lncRNAs were shared by preserved WGCNA modules and the consensus DERs. Subsequently, an 11‑lncRNA signature was identified by LASSO‑based Cox‑PH model. The lncRNAs signature‑based risk score could divide patients into 2 risk groups with significantly different overall survival and recurrence‑free survival times. The predictive capability of this signature was verified in an independent set. These signature lncRNAs were implicated in several biological processes and pathways associated with the immune response, the inflammatory response and cell cycle control. The present study identified an 11‑lncRNA signature that could predict the survival rate for GC.",
+   "genes": [
+    "TNFSF13B"
+   ]
+  },
+  {
    "era": "2019_2023",
    "pmid": "36798137",
    "pmcid": "PMC9928207",
@@ -1480,15 +1499,15 @@
    ]
   },
   {
-   "era": "2019_2023",
-   "pmid": "35251966",
-   "pmcid": "PMC8892383",
-   "year": "2022",
-   "title": "Long Non-Coding RNA AL513318.2 as ceRNA Binding to hsa-miR-26a-5p Upregulates SLC6A8 Expression and Predicts Poor Prognosis in Non-Small Lung Cancer.",
-   "open_access": true,
-   "abstract": "Background Studies have demonstrated that the regulatory role of competitive endogenous RNA (ceRNA) networks is closely related to tumorigenesis, which provides new targets for tumor therapy. In this study, the focus was to explore the ceRNA networks that regulate SLC6A8 expression and their prognosis in non-small cell lung cancer (NSCLC). Methods Firstly, the Cancer Genome Atlas (TCGA) data combined with immunohistochemical staining was used to compare SLC6A8 expression in NSCLC tissues and normal tissues. Thereafter, samples from the immunohistochemical staining of NSCLC were integrated with clinical follow-up data for prognostic analysis. The Starbase database was employed to search for SLC6A8 -targeted miRNAs and lncRNAs, and survival analysis was performed using clinical data from TCGA to obtain SLC6A8 expression and prognosis-related ceRNA networks. Finally, the prognostic and therapeutic prospects of SLC6A8 in NSCLC were further analyzed from methylation sites and the immune microenvironment. Results The study results revealed that SLC6A8 was significantly overexpressed in NSCLC tissues compared to normal tissues, and clinical follow-up data showed that the overexpression group was associated with poor prognosis. In addition, the Starbase data combined with TCGA clinical data analysis demonstrated that the AL513318.2/hsa-miR-26a-5p/ SLC6A8 network regulates SLC6A8 overexpression in NSCLC and is associated with poor prognosis. Methylation analysis revealed that 11 methylation sites were closely associated with the prognosis of NSCLC. In addition, the immune prognostic risk model showed that the high-risk group was associated with a poorer prognosis than the low-risk group, despite showing a better immunotherapy outcome. Conclusion In summary, the AL513318.2/hsa-miR-26a-5p/ SLC6A8 network upregulates SLC6A8 expression in NSCLC and is associated with poor prognosis. Therefore it may be a prognostic biomarker of NSCLC and a potential therapeutic target.",
+   "era": "pre_2019",
+   "pmid": "25610727",
+   "pmcid": "PMC4292586",
+   "year": "2014",
+   "title": "Leveraging chemotherapy-induced lymphopenia to potentiate cancer immunotherapy.",
+   "open_access": false,
+   "abstract": "First-line chemotherapy to combat primary malignant brain cancer is often accompanied by lymphopenic immunologic deficiency. Although counterintuitive, chemotherapy-induced lymphopenia can provide excellent host conditioning that may actually be leveraged to potentiate antitumor immunotherapy. We discuss here our preclinical and clinical experiences applying immunotherapy against glioblastoma, the most common and lethal primary malignant brain tumor, as well as the use of immunotherapeutics in the setting of standard-of-care temozolomide chemotherapy.",
    "genes": [
-    "TNFRSF13C"
+    "TNFSF13B"
    ]
   },
   {
@@ -1516,6 +1535,30 @@
    ]
   },
   {
+   "era": "pre_2019",
+   "pmid": "29588475",
+   "pmcid": "PMC5869671",
+   "year": "2018",
+   "title": "NF-kB2 Genetic Variations are Significantly Associated with Non-Small Cell Lung Cancer Risk and Overall Survival.",
+   "open_access": true,
+   "abstract": "During the last decade, a growing number of publications implicate NF-kB2 in NSCLC pathogenesis. Here, we investigated the clinical relevance of NF-kB2 single nucleotide polymorphisms (SNPs) rs7897947, rs11574852 and rs12769316 in NSCLC and their association with NF-kB2 protein and mRNA levels. Our data show that TT (rs7897947T >G) and AA (rs12769316G >A) genotypes were strongly associated with an increased risk for NSCLC (P = 0.019 and P = 0.003, respectively). Additionally, in multivariate analysis, TT (rs7897947T >G) homozygosity was associated with worse 2- and 3-year survival rates (P = 0.030 and P = 0.028, respectively), especially among patients with stages III/IV, who had worse 2, 3 and 5-year survival (P = 0.001, P = 0.022 and P = 0.035, respectively). In chemotherapy-treated patients, TT (rs12769316G >A) homozygosity was also associated with worse 2- and 3-year survival compared to G allele carriers (P = 0.006 and P = 0.014, respectively). Furthermore, rs12769316 was correlated with survival outcome of stage I and II patients (P = 0.031 and P = 0.006, respectively). Interestingly, amongst the patients who developed metastases, A allele carriers had better 5-year survival (P = 0.020). In addition, rs12769316 was associated with NF-kB2 protein (P = 0.001) and mRNA expression (P = 0.017) as well as with tumor maximum diameter (P = 0.025). Overall, this study suggests that rs7897947 and rs12769316 are involved in NSCLC susceptibility, in treatment response and in clinical outcome.",
+   "genes": [
+    "TNFRSF13C"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30020193",
+   "pmcid": "PMC6128753",
+   "year": "2018",
+   "title": "Nivolumab Treatment for Cancers in the HIV-infected Population.",
+   "open_access": false,
+   "abstract": "Nivolumab is a standard treatment option in several advanced malignancies, but safety and efficacy are still unknown in patients with human immunodeficiency virus (HIV) infection. We describe a case series of people living with HIV (PLWH) receiving nivolumab in the Veterans Health Administration (VA) and report responses and toxicities. We identified all PLWH who received nivolumab at any VA facility since 2000 in the Corporate Data Warehouse (CDW), which provides nationwide research access to VA electronic medical records. We identified 16 HIV-infected nivolumab recipients. The median number of nivolumab doses received was 6 (range, 1-32). Changes in CD4 count during therapy were variable, with 70% (7/10) of patients experiencing increases. Half of PLWH were treated for non-small-cell lung cancer; 2 for Hodgkin lymphoma (HL), 2 for renal cell carcinoma, and 4 for off-label cancers. For non-small-cell lung cancer, 7 patients had evaluable responses. Although 5 of 7 patients immediately progressed, 1 had a partial response and 1 had stable disease, which were both durable. Two of 16 (14%) PLWH had complete responses; both with HL (2/2 HL, 100%). The prevalence of immune-related adverse effects was 40% overall (6/15); 27% (4/15) had pneumonitis. To our knowledge, this is the largest case series reporting outcomes with nivolumab in PLWH. Outcomes were comparable with those seen in studies of HIV-uninfected patients, and particularly interesting for HL. The reason for the high proportions of immune-related adverse effects is unclear, but needs to be confirmed in larger studies.",
+   "genes": [
+    "TNFRSF17"
+   ]
+  },
+  {
    "era": "2019_2023",
    "pmid": "35280415",
    "pmcid": "PMC8908131",
@@ -1528,15 +1571,51 @@
    ]
   },
   {
-   "era": "2019_2023",
-   "pmid": "33869740",
-   "pmcid": "PMC8039531",
-   "year": "2021",
-   "title": "Nuclear export protein CSE1L interacts with P65 and promotes NSCLC growth via NF-κB/MAPK pathway.",
+   "era": "pre_2019",
+   "pmid": "26094954",
+   "pmcid": "PMC4582982",
+   "year": "2015",
+   "title": "Oncogenic activity of BIRC2 and BIRC3 mutants independent of nuclear factor-κB-activating potential.",
    "open_access": true,
-   "abstract": "Non-small cell lung cancer (NSCLC) is characterized with high morbidity and mortality, mainly due to frequent recurrence and metastasis. However, the underlying molecular mechanisms of NSCLC tumorigenesis are largely unclear. Through data mining in the ONCOMINE and Gene Expression Omnibus (GEO) databases, the expression of CSE1L (chromosome segregation like 1 protein/CAS), an exportin, was identified to be significantly upregulated in NSCLC and positively associated with poor prognosis of patients. By use of in vitro and in vivo gain- and loss-of-function experiments, we found that CSE1L can promote NSCLC cell proliferation while inhibiting cell apoptosis. Through immunoprecipitation and mass spectrometry experiments, we demonstrated that CSE1L interacted with RELA (named as P65) and affected its location in the nucleus. Moreover, we found that one of the mechanisms by which CSE1L promotes proliferation and inhibits apoptosis is through activating the nuclear factor-κB (NF-κB)/mitogen-activated protein kinase (MAPK) signaling pathway. In summary, our findings indicated an oncogenic role of CSE1L in NSCLC tumorigenesis.",
+   "abstract": "BIRC2 and BIRC3 are closely related members of the inhibitor of apoptosis (IAP) family of proteins and play pivotal roles in regulation of nuclear factor-κB (NF-κB) signaling and apoptosis. Copy number loss for and somatic mutation of BIRC2 and BIRC3 have been frequently detected in lymphoid malignancies, with such genetic alterations being thought to contribute to carcinogenesis through activation of the noncanonical NF-κB signaling pathway. Here we show that BIRC2 and BIRC3 mutations are also present in a wide range of epithelial tumors and that most such nonsense or frameshift mutations confer direct transforming potential. This oncogenic function of BIRC2/3 mutants is largely independent of their ability to activate NF-κB signaling. Rather, all of the transforming mutants lack an intact RING finger domain, with loss of ubiquitin ligase activity being essential for transformation irrespective of NF-κB regulation. The serine-threonine kinase NIK was found to be an important, but not exclusive, mediator of BIRC2/3-driven carcinogenesis, although this function was independent of NF-κB activation. Our data thus suggest that, in addition to the BIRC2/3-NIK-NF-κB signaling pathway, BIRC2/3-NIK signaling targets effectors other than NF-κB and thereby contributes directly to carcinogenesis. Identification of these effectors may provide a basis for the development of targeted agents for the treatment of lymphoid malignancies and other cancers with BIRC2/3 alterations.",
    "genes": [
     "MAP3K14"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "26345426",
+   "pmcid": "PMC4539431",
+   "year": "2015",
+   "title": "Optimal Use of Biomarkers in Oncology.",
+   "open_access": true,
+   "abstract": "",
+   "genes": [
+    "TNFRSF13C"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37916122",
+   "pmcid": "PMC10616353",
+   "year": "2023",
+   "title": "Plasma exosomal miR-1290 and miR-29c-3p as diagnostic biomarkers for lung cancer.",
+   "open_access": true,
+   "abstract": "Background Enhancing the diagnostic efficacy of early-stage lung cancer is crucial for improving prognosis. The objective of this study was to ascertain dependable exosomal miRNAs as biomarkers for the diagnosis of lung cancer. Methods Exosomal miRNA candidates were identified through miRNA sequencing and subsequently validated in various case-control sets using real-time quantitative reverse transcription-polymerase chain reaction (RT-qPCR). The correlation between the expression of exosomal miRNAs and the clinicopathological features of lung cancer was investigated. To assess the diagnostic efficacy of exosomal miRNAs for lung cancer, the receiver operating characteristic (ROC) curve analysis was conducted. The optimal cutoff value of exosomal miRNAs was determined in the testing cohort and subsequently confirmed in the validation cohort. Results The results showed that the expression of exosomal miR-1290 was significantly elevated, while that of miR-29c-3p was significantly decreased in the plasma of lung cancer patients, especially in those with early-stage lung cancer, compared to individuals with benign lung conditions (P Conclusions The findings of this study provided evidence that exosomal miR-1290 and miR-29c-3p hold significant potential as biomarkers for the early detection of lung cancer, as well as for differentiating between NSCLC and SCLC.",
+   "genes": [
+    "CD40"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "27527408",
+   "pmcid": "PMC4990706",
+   "year": "2016",
+   "title": "Predicting non-small cell lung cancer prognosis by fully automated microscopic pathology image features.",
+   "open_access": true,
+   "abstract": "Lung cancer is the most prevalent cancer worldwide, and histopathological assessment is indispensable for its diagnosis. However, human evaluation of pathology slides cannot accurately predict patients' prognoses. In this study, we obtain 2,186 haematoxylin and eosin stained histopathology whole-slide images of lung adenocarcinoma and squamous cell carcinoma patients from The Cancer Genome Atlas (TCGA), and 294 additional images from Stanford Tissue Microarray (TMA) Database. We extract 9,879 quantitative image features and use regularized machine-learning methods to select the top features and to distinguish shorter-term survivors from longer-term survivors with stage I adenocarcinoma (P<0.003) or squamous cell carcinoma (P=0.023) in the TCGA data set. We validate the survival prediction framework with the TMA cohort (P<0.036 for both tumour types). Our results suggest that automatically derived image features can predict the prognosis of lung cancer patients and thereby contribute to precision oncology. Our methods are extensible to histopathology images of other organs.",
+   "genes": [
+    "CD40"
    ]
   },
   {
@@ -1552,15 +1631,39 @@
    ]
   },
   {
-   "era": "2019_2023",
-   "pmid": "37430270",
-   "pmcid": "PMC10332015",
-   "year": "2023",
-   "title": "Single-cell RNA sequencing reveals enhanced antitumor immunity after combined application of PD-1 inhibitor and Shenmai injection in non-small cell lung cancer.",
+   "era": "pre_2019",
+   "pmid": "29813121",
+   "pmcid": "PMC5973575",
+   "year": "2018",
+   "title": "Prognostic significance of NF-κB expression in non-small cell lung cancer: A meta-analysis.",
    "open_access": true,
-   "abstract": "Background Immune checkpoint inhibitors (ICIs) have altered the clinical management of non-small cell lung cancer (NSCLC). However, the low response rate, severe immune-related adverse events (irAEs), and hyperprogressive disease following ICIs monotherapy require attention. Combination therapy may overcome these limitations and traditional Chinese medicine with immunomodulatory effects provides a promising approach. Shenmai injection (SMI) is a clinically effective adjuvant treatment for cancer with chemotherapy and radiotherapy. Therefore, the combined effects and mechanisms of SMI and programmed death-1 (PD-1) inhibitor against NSCLC was focused on this study. Methods A Lewis lung carcinoma mouse model and a lung squamous cell carcinoma humanized mouse model were used to investigate the combined efficacy and safety of SMI and PD-1 inhibitor. The synergistic mechanisms of the combination therapy against NSCLC were explored using single-cell RNA sequencing. Validation experiments were performed using immunofluorescence analysis, in vitro experiment, and bulk transcriptomic datasets. Results In both models, combination therapy alleviated tumor growth and prolonged survival without increasing irAEs. The GZMA high and XCL1 high natural killer (NK) cell subclusters with cytotoxic and chemokine signatures increased in the combination therapy, while malignant cells from combination therapy were mainly in the apoptotic state, suggesting that mediating tumor cell apoptosis through NK cells is the main synergistic mechanisms of combination therapy. In vitro experiment confirmed that combination therapy increased secretion of Granzyme A by NK cells. Moreover, we discovered that PD-1 inhibitor and SMI combination blocked inhibitory receptors on NK and T cells and restores their antitumoral activity in NSCLC better than PD-1 inhibitor monotherapy, and immune and stromal cells exhibited a decrease of angiogenic features and attenuated cancer metabolism reprogramming in microenvironment of combination therapy. Conclusions This study demonstrated that SMI reprograms tumor immune microenvironment mainly by inducing NK cells infiltration and synergizes with PD-1 inhibitor against NSCLC, suggested that targeting NK cells may be an important strategy for combining with ICIs. Video Abstract.",
+   "abstract": "Nuclear factor kappa B (NF-κB), a key nuclear transcription factor, is associated with prognosis in a variety of human cancers. However, the clinical value of NF-κB in non-small cell lung cancer (NSCLC) is still controversial. Therefore, the aim of this meta-analysis was to obtain an accurate evaluation of the relationship between NF-κB expression and survival prognosis of NSCLC patients based on published articles. PubMed, EMBASE and Web of Science databases were systematically searched for potential articles. A total of 1159 patients from 7 eligible studies comparing prognostic significance of NF-κB expression levels in NSCLC were included in our meta-analysis. I2 statistic and P value were performed to evaluate heterogeneity. The results of analysis were presented as hazard ratio (HR) or odds ratios (OR) with 95% confidence interval (95% CI). Subgroup analysis based on ethnicity of NSCLC patients and NF-kB cellular localization within cancer cells were conducted to illustrate the potential discrepancy. Significant heterogeneity was considered at I2>50% and P<0.05, and random-effects model was used. The combined results indicated that higher NF-κB expression was associated with shorter overall survival (OS) of NSCLC patients (HR = 2.78, 95% CI = 1.51-5.12, P = 0.001). Moreover, NF-κB expression was closely associated with tumor stage (HR = 0.32, 95% CI = 0.18-0.57, P<0.0001), lymph node metastasis (HR = 0.56, 95% CI = 0.38-0.83, P = 0.004) and 5-year OS for NSCLC patients (OR = 1.83, 95% CI = 1.02-3.31, P = 0.04). We conclude that NF-κB expression may be a potential unfavorable prognostic marker for NSCLC patients.",
    "genes": [
-    "TNFSF13B"
+    "CD40"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "36960400",
+   "pmcid": "PMC10029762",
+   "year": "2023",
+   "title": "Quantitative, Spatially Defined Expression of Leukocyte-associated Immunoglobulin-like Receptor in Non-small Cell Lung Cancer.",
+   "open_access": true,
+   "abstract": "Targeting the interaction of leukocyte-associated immunoglobulin-like receptor-1 (LAIR-1) and its ligands has been shown to reinstate antitumor immunity. In addition, the introduction of the LAIR-1 decoy protein, LAIR-2, sensitizes previously resistant lung tumors to programmed death-1 (PD-1) blockade, indicating the potential of LAIR-1 as an alternative marker for anti-PD-1 resistance in lung cancer. Here, we assessed LAIR-1 as compared with programmed death-ligand 1 (PD-L1) expression in various tumors, with a focus on non-small cell lung cancer (NSCLC) and its histologic subtypes using multiplexed quantitative immunofluorescence (mQIF) in 287 (discovery cohort) and 144 (validation cohort) patients with NSCLC. In addition, using multispectral imaging technology on mQIF images, we evaluated the localization of LAIR-1 on various cell types. We observed that CD14 + , CD68 + , and CD163 + monocytes and CK + tumor cells predominantly expressed LAIR-1 more than other cell types. Furthermore, LAIR-1 expression in the tumor compartment was significantly higher in patients with lung adenocarcinoma (LUAD) than those with lung squamous cell carcinoma subtype (**, P = 0.003). Our results indicated that high tumor LAIR-1 expression in patients with LUAD is negatively associated with OS (overall survival, HR = 2.4; *, P = 0.02) highlighting its prognostic value in LUAD but not in other subtypes. The Pearson correlation between LAIR-1 and PD-L1 is 0.31; however, mutual exclusive staining pattern (i.e., several cases were positive for LAIR-1 and negative for PD-L1) was observed. Altogether, our data suggest that the combination therapy of anti-PD-1/PD-L1 with anti-LAIR-1 or the anti-LAIR-1 monotherapy alone may be promising cancer immunotherapeutic strategies. Significance The spatial, quantitative assessment of LAIR-1 in NSCLC shows positive association of OS with high LAIR-1 + /CD68 + cell densities and negative association of OS with high LAIR-1 expression in LUAD tumor subtype.",
+   "genes": [
+    "CD40"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "31555381",
+   "pmcid": "PMC6755425",
+   "year": "2019",
+   "title": "RBAK is upregulated in non-small cell lung cancer and promotes cell migration and invasion.",
+   "open_access": true,
+   "abstract": "Non-small cell lung cancer (NSCLC) is a leading cause of cancer-associated mortality worldwide, NCSCLC includes lung adenocarcinoma and lung squamous cell carcinoma. Tumor metastasis is the major cause of mortality of patients with NSCLC. However, the mechanisms underlying NSCLC metastasis remain largely elusive. In present study, the authors focused on exploring the roles of RBAK in NSCLC. The present study demonstrated that RB-associated KRAB zinc finger (RBAK) was upregulated in NSCLC compared with non-tumorous tissues by analyzing Gene Expression Omnibus (GEO) datasets and The Cancer Genome Atlas (TCGA) dataset. High expression of RBAK was associated with poor disease-free survival of patients with NSCLC by analyzing TCGA dataset. Furthermore, an RBAK-mediated protein-protein interaction network was constructed to reveal the potential underlying mechanisms by which RBAK drives NSCLC progression. The authors found that RBAK was involved in regulating a number of transcription factors, including androgen receptor, forkhead box A1, tumor protein 53, and E2F transcription factor 1, 2 and 4, suggesting that RBAK may have a role in regulating gene transcription. GO and KEGG enrichment analyses of the genes co-expressed with RBAK revealed that RBAK is involved in regulating a number of biological functions, including the Wnt signaling pathway, mRNA splicing, protein polyubiquitination, cell-cell adhesion and focal adhesion. Transwell and wound healing assays demonstrated that knockdown of RBAK suppressed NSCLC cell migration and invasion. The present study enhances the current understanding of the important roles of RBAK in NSCLC metastasis and may provide useful information for the development of novel treatment approaches.",
+   "genes": [
+    "MAP3K14"
    ]
   },
   {
@@ -1577,54 +1680,6 @@
   },
   {
    "era": "pre_2019",
-   "pmid": "29055036",
-   "pmcid": "PMC5650661",
-   "year": "2017",
-   "title": "THE CONCISE GUIDE TO PHARMACOLOGY 2017/18: Catalytic receptors.",
-   "open_access": true,
-   "abstract": "The Concise Guide to PHARMACOLOGY 2017/18 provides concise overviews of the key properties of nearly 1800 human drug targets with an emphasis on selective pharmacology (where available), plus links to an open access knowledgebase of drug targets and their ligands (www.guidetopharmacology.org), which provides more detailed views of target and ligand properties. Although the Concise Guide represents approximately 400 pages, the material presented is substantially reduced compared to information and links presented on the website. It provides a permanent, citable, point-in-time record that will survive database updates. The full contents of this section can be found at http://onlinelibrary.wiley.com/doi/10.1111/bph.13876/full. Catalytic receptors are one of the eight major pharmacological targets into which the Guide is divided, with the others being: G protein-coupled receptors, ligand-gated ion channels, voltage-gated ion channels, other ion channels, nuclear hormone receptors, enzymes and transporters. These are presented with nomenclature guidance and summary information on the best available pharmacological tools, alongside key references and suggestions for further reading. The landscape format of the Concise Guide is designed to facilitate comparison of related targets from material contemporary to mid-2017, and supersedes data presented in the 2015/16 and 2013/14 Concise Guides and previous Guides to Receptors and Channels. It is produced in close conjunction with the Nomenclature Committee of the Union of Basic and Clinical Pharmacology (NC-IUPHAR), therefore, providing official IUPHAR classification and nomenclature for human drug targets, where appropriate.",
-   "genes": [
-    "TNFRSF13C"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "28851689",
-   "pmcid": "PMC5769875",
-   "year": "2017",
-   "title": "The Second-Generation PGI2 Analogue Treprostinil Fails to Chemoprevent Tumors in a Murine Lung Adenocarcinoma Model.",
-   "open_access": false,
-   "abstract": "Prostacyclin (prostaglandin I 2 , PGI 2 ) overproduction in FVB/N mice prevents the formation of carcinogen and tobacco smoke-induced adenomas, and administration of the oral prostacyclin analogue iloprost to wild-type mice also prevented carcinogen-induced mouse lung adenoma formation. Former smokers taking oral iloprost showed improved bronchial dysplasia histology compared with placebo. Next-generation oral prostacyclin analogues, like treprostinil, were developed for the treatment of pulmonary arterial hypertension (PAH). On the basis of our prior studies with iloprost, we performed preclinical studies examining the ability of treprostinil to chemoprevent urethane-induced murine lung adenocarcinoma. We determined the MTD in chow (prior studies had delivered treprostinil by gavage), and this dose produced serum levels in the experimental animals similar to those found in PAH patients treated with treprostinil. We then examined the chemopreventive efficacy of treprostinil exposure initiated both before (1 week) and after (6 weeks) urethane exposure to better model chemoprevention studies conducted in former smokers. Neither of these dosing strategies prevented murine lung cancer; however, we did detect changes in pulmonary inflammatory cell infiltrate and expression of CXCR4 (a chemokine receptor previously shown to increase in response to treprostinil exposure) in tumor-bearing, treprostinil-treated animals, indicating that the drug was bioavailable. One potential explanation stems from iloprost and treprostinil differentially activating cell surface prostaglandin receptors and intracellular peroxisome proliferator-activated receptors. When murine lung tumor cells were treated with treprostinil, their proliferation rate increased; in contrast, iloprost had no effect on proliferation. Future investigations comparing these two agents will provide insight into iloprost's chemopreventive mechanisms. Cancer Prev Res; 10(11); 671-9. ©2017 AACR .",
-   "genes": [
-    "CD40"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "29296238",
-   "pmcid": "PMC5746140",
-   "year": "2017",
-   "title": "The implication from RAS/RAF/ERK signaling pathway increased activation in epirubicin treated triple negative breast cancer.",
-   "open_access": true,
-   "abstract": "Background Triple negative breast cancer (TNBC) is not sensitive to RAS/RAF/ERK signaling pathway (ERK pathway) targeting therapy, due to the absence of excessive activation of ERK pathway. However, the kinase cascades might be activated after chemotherapy in TNBC. Here we aimed to predict whether ERK pathway targeting therapy could be used as an adjuvant therapy in TNBC. Methods Within online GEO datasets (GSE43816 and GSE54326), gene set enrichment analysis (GSEA) was performed to detect molecular changes in epirubicin treated TNBC samples and cells, ERK pathway components and regulation genes changes were included. Results In epirubicin treated TNBC samples and cells, we found ERK pathway components (eg. MAPK13, MAP3K1, MAPK12, MAPK11 and MAPKAPK3) were obviously enriched, also, expression of ERK pathway positive regulation genes significantly increased ( P P Conclusion ERK signaling pathway was more activated in epirubicin treated TNBC, possibly contributing to the epirubicin resistance in TNBC, it implicated that ERK pathway could be used as an novel candidate for targeting therapy in refractory and relapse TNBC.",
-   "genes": [
-    "MAP3K14"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "27013928",
-   "pmcid": "PMC4806509",
-   "year": "2016",
-   "title": "Time course analysis based on gene expression profile and identification of target molecules for colorectal cancer.",
-   "open_access": true,
-   "abstract": "Background The study aimed to investigate the expression changes of genes in colorectal cancer (CRC) and screen the potential molecular targets. Methods The GSE37178 of mRNA expression profile including the CRC samples extracted by surgical resection and the paired normal samples was downloaded from Gene Expression Omnibus database. The genes whose expressions were changed at four different time points were screened and clustered using Mfuzz package. Then DAVID was used to perform the functional and pathway enrichment analysis for genes in different clusters. The protein-protein interaction (PPI) networks were constructed for genes in the clusters according to the STRING database. Furthermore, the related-transcription factors (TFs) and microRNAs (miRNAs) were obtained based on the resources in databases and then were combined with the PPI networks in each cluster to construct the integrated network containing genes, TFs and miRNAs. Results As a result, 314 genes were clustered into four groups. Genes in cluster 1 and cluster 2 showed a decreasing trend, while genes in cluster 3 and cluster 4 presented an increasing trend. Then 18 TFs (e.g., TCF4, MEF2C and FOS) and 18 miRNAs (e.g., miR-382, miR-217, miR-1184, miR-326 and miR-330-5p) were identified and three integrated networks for cluster 1, 3, and 4 were constructed. Conclusions The results implied that expression of PITX2, VSNL1, TCF4, MEF2C and FOS are time-related and associated with CRC development, accompanied by several miRNAs including miR-382, miR-217, miR-21, miR-1184, miR-326 and miR-330-5p. All of them might be used as potential diagnostic or therapeutic target molecules for CRC.",
-   "genes": [
-    "TNFSF13B"
-   ]
-  },
-  {
-   "era": "pre_2019",
    "pmid": "29303984",
    "pmcid": "PMC5793165",
    "year": "2018",
@@ -1637,24 +1692,36 @@
   },
   {
    "era": "2019_2023",
-   "pmid": "32793704",
-   "pmcid": "PMC7396744",
-   "year": "2020",
-   "title": "Tumor mutation burden in Chinese cancer patients and the underlying driving pathways of high tumor mutation burden across different cancer types.",
+   "pmid": "36878491",
+   "pmcid": "PMC10042611",
+   "year": "2023",
+   "title": "Tumor MK2 transcript levels are associated with improved response to chemotherapy and patient survival in non-small cell lung cancer.",
    "open_access": false,
-   "abstract": "Background Tumor mutation burden (TMB) has an important association with immunotherapy responses. TMB in the Chinese population has not been well established. Finding differences between the Chinese and Caucasian populations and elucidating the underlying biological mechanisms of high TMB might help develop more precise and effective means for TMB and immunotherapy response prediction. Methods Chinese cancer patients fresh tissue (n=2,177), formalin-fixed, paraffin-embed (FFPE) specimens (n=3,294), and pleural fluid (n=189) were profiled using a 295- or 520-gene next-generation sequencing (NGS) panel. The association of the TMB status with a series of molecular features and biological pathways was determined using bootstrapping. Results TMB, measured by 295- or 520-cancer-related gene panels, was correlated with whole-exome sequencing (WES) TMB based on the in silico simulation in The Cancer Genome Atlas cohort. The median TMB of our data was slightly higher than that from the Foundation Medicine Inc. (FMI) dataset. TMB was also slightly different within the same cancer type between the Chinese and Caucasian population. We discovered that the underlying pathways of TMB status varied greatly and sometimes had an opposite association with TMB across different cancer types. Moreover, we developed a 23-gene and a 16-gene signature to predict TMB prediction for lung adenocarcinoma (LUAD) and lung squamous cell carcinoma (LUSC), respectively, indicating a histology-specific mechanism for driving high-TMB in lung cancer. Conclusions TMB varies among different ethnic populations. Our findings extend the knowledge of the underlying biological mechanisms for high TMB and might be helpful for developing more precise and accessible TMB assessment panels and algorithms in more cancer types.",
+   "abstract": "Non-small cell lung cancers (NSCLCs) demonstrate intrinsic resistance to cell death, even after chemotherapy. Previous work suggested defective nuclear translocation of active caspase-3 in observed resistance to cell death. We have identified mitogen-activated protein kinase-activated protein kinase 2 (MK2; encoded by the gene MAPKAPK2 ) is required for caspase-3 nuclear translocation in the execution of apoptosis in endothelial cells. The objective was to determine MK2 expression in NSCLCs and the association between MK2 and clinical outcomes in patients with NSCLC. Clinical and MK2 mRNA data were extracted from two demographically distinct NSCLC clinical cohorts, North American (The Cancer Genome Atlas, TCGA) and East Asian (EA). Tumor responses following first round of chemotherapy were dichotomized as clinical response (complete response, partial response, and stable disease) or progression of disease. Multivariable survival analyses were performed using Cox proportional hazard ratios and Kaplan-Meier curves. NSCLC exhibited lower MK2 expression than SCLC cell lines. In patients, lower tumor MK2 transcript levels were observed in those presenting with late-stage NSCLC. Higher MK2 expression was associated with clinical response following initial chemotherapy and independently associated with improved 2-yr survival in two distinct cohorts, 0.52 (0.28-0.98) and 0.1 (0.01-0.81), TCGA and EA, respectively, even after adjusting for common oncogenic driver mutations. Survival benefit of higher MK2 expression was unique to lung adenocarcinoma when comparing across various cancers. This study implicates MK2 in apoptosis resistance in NSCLC and suggests prognostic value of MK2 transcript levels in patients with lung adenocarcinoma.",
    "genes": [
-    "MAP3K14"
+    "CD40"
    ]
   },
   {
    "era": "pre_2019",
-   "pmid": "30280037",
-   "pmcid": "PMC6163034",
+   "pmid": "29593943",
+   "pmcid": "PMC5868477",
    "year": "2018",
-   "title": "Tumor-preventing activity of aspirin in multiple cancers based on bioinformatic analyses.",
+   "title": "Tumor immunity landscape in non-small cell lung cancer.",
    "open_access": true,
-   "abstract": "Background Acetylsalicylic acid was renamed aspirin in 1899, and it has been widely used for its multiple biological actions. Because of the diversity of the cellular processes and diseases that aspirin reportedly affects and benefits, uncertainty remains regarding its mechanism in different biological systems. Methods The Drugbank and STITCH databases were used to find direct protein targets (DPTs) of aspirin. The Mentha database was used to analyze protein-protein interactions (PPIs) to find DPT-associated genes. DAVID was used for the GO and KEGG enrichment analyses. The cBio Cancer Genomics Portal database was used to mine genetic alterations and networks of aspirin-associated genes in cancer. Results Eighteen direct protein targets (DPT) and 961 DPT-associated genes were identified for aspirin. This enrichment analysis resulted in eight identified KEGG pathways that were associated with cancers. Analysis using the cBio portal indicated that aspirin might have effects on multiple tumor suppressors, such as TP53, PTEN, and RB1 and that TP53 might play a central role in aspirin-associated genes. Discussion The results not only suggest that aspirin might have anti-tumor actions against multiple cancers but could also provide new directions for further research on aspirin using a bioinformatics analysis approach.",
+   "abstract": "Even with the great advances in immunotherapy in recent years, the response rate to immune checkpoint inhibitor therapy for non-small cell lung cancer is only about 20%. We aimed to identify new features that would better predict which patients can benefit from an immune checkpoint blocker. This study is based on the publicly available gene expression data from The Cancer Genome Atlas lung cancer samples and the newly released mutation annotation data. We performed a comprehensive analysis by correlating patient cytolytic activity index, mutational signatures, and other immune characteristics in four stratified patient groups. The results cytolytic activity index are highly correlated with immune infiltration scores, T cell infiltration scores and TCR clonality scores in lung cancer. In addition, we observed that the mutational event signatures might play a more important role in predicting immunotherapy response in squamous cell carcinoma and two subgroups of adenocarcinomas. Our analysis illustrates the utility of integrating both tumor immune and genomic landscape for a better understanding of immune response in lung cancer.",
+   "genes": [
+    "CD40"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37291189",
+   "pmcid": "PMC10250384",
+   "year": "2023",
+   "title": "Tumor-educated platelet blood tests for Non-Small Cell Lung Cancer detection and management.",
+   "open_access": true,
+   "abstract": "Liquid biopsy approaches offer a promising technology for early and minimally invasive cancer detection. Tumor-educated platelets (TEPs) have emerged as a promising liquid biopsy biosource for the detection of various cancer types. In this study, we processed and analyzed the TEPs collected from 466 Non-small Cell Lung Carcinoma (NSCLC) patients and 410 asymptomatic individuals (controls) using the previously established thromboSeq protocol. We developed a novel particle-swarm optimization machine learning algorithm which enabled the selection of an 881 RNA biomarker panel (AUC 0.88). Herein we propose and validate in an independent cohort of samples (n = 558) two approaches for blood samples testing: one with high sensitivity (95% NSCLC detected) and another with high specificity (94% controls detected). Our data explain how TEP-derived spliced RNAs may serve as a biomarker for minimally-invasive clinical blood tests, complement existing imaging tests, and assist the detection and management of lung cancer patients.",
    "genes": [
     "MAP3K14"
    ]
@@ -1669,6 +1736,18 @@
    "abstract": "Background WD repeat domain 6 (WDR6), a novel human WD-repeat gene, encodes a member of the WD repeat protein family, and its tumorigenic effect has rarely been reported so far. Methods Our study used Oncomine, TIMER2.0, GEPIA2, Kaplan-Meier plotter, PrognoScan, and TISIDB tools to analyze the differential expression between pan-cancer, especially lung cancer, and corresponding normal tissue, and further explore the prognostic and immunological role of WDR6 expression. Results Our results showed WDR6 was lower expressed in lung squamous cell carcinoma than in normal tissue, but WDR6 expression was correlated obviously with clinical stage in Lung adenocarcinoma. The overall survival, first progression, postprogression survival, and Relapse-free survival of lung cancer patients were longer in the WDR6 high-expression group than in the low-expression group. We found the expression of WDR6 significantly correlated with immune molecules, including immunomodulators, lymphocytes, and chemokines in lung cancer. Conclusion WDR6 can be used as a prognostic marker for lung cancer and is significantly associated with immune cell infiltration.",
    "genes": [
     "TNFSF13B"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "28962123",
+   "pmcid": "PMC5609175",
+   "year": "2017",
+   "title": "Whole genome gene expression changes and hematological effects of rikkunshito in patients with advanced non-small cell lung cancer receiving first line chemotherapy.",
+   "open_access": true,
+   "abstract": "It has been demonstrated that the traditional Chinese medicine rikkunshito, ameliorates anorexia in several types of human cancer and attenuates lung injury by inhibiting neutrophil infiltration. The current study investigated the clinical and hematological effects of rikkunshito and its underlying mechanisms of action in the treatment of advanced non-small cell lung cancer (NSCLC). The Illumina microarray BeadChip was used to analyze the whole-genome expression profiles of peripheral blood mononuclear cells in 17 patients with advanced NSCLC. These patients were randomized to receive combination chemotherapy (cisplatin and gemcitabine) with (n=9, CTH+R group) or without (n=8, CTH group) rikkunshito. The primary endpoint was the treatment response and the categories of the scales of anorexia, nausea, vomiting and fatigue; secondary endpoints included the hematological effect and whole genome gene expression changes. The results of the current study indicated that there were no significant differences in clinical outcomes, including treatment response and toxicity events, between the two groups. Median one-year overall survival (OS) was 12 months in the CTH group and 11 months in the CTH+R group (P=0.058 by log-rank test), while old age (>60 years old) was the only independent factor associated with one-year OS (hazard ratio 1.095, 95% confidence interval, 1.09-1.189, P=0.030). Patients in the CTH+R group experienced significantly greater maximum decreases in both white cell count (P=0.034) and absolute neutrophil count (P=0.030) from the baseline. A total of 111 genes associated with neutrophil apoptosis, the cell-killing ability of neutrophils, natural killer cell activation and B cell proliferation were up-regulated following rikkunshito treatment. A total of 48 genes associated with neutrophil migration, coagulation, thrombosis and type I interferon signaling were down-regulated following rikkunshito treatment. Rikkunshito may therefore affect the blood neutrophil count when used with combination chemotherapy in patients with NSCLC, potentially by down-regulating prostaglandin-endoperoxidase synthase 1, MPL , AMICA1 and junctional adhesion molecule 3, while up-regulating elastase, neutrophil expressed, proteinase 3, cathepsin G and cluster of differentiation 24.",
+   "genes": [
+    "TNFRSF13B"
    ]
   }
  ],
@@ -1740,17 +1819,6 @@
    "retrieval_depth": "full_text_xml",
    "sentences": [
     "The risk scores of this model are formulated as follows: Risk score = −0.01996 * expression level of CR2 + 0.07140 * expression level of INSL4 + 0.03141 * expression level of FGF5 + 0.12065 * expression level of RAET1L + (−0.00451) * expression level of AGER + (−0.00301) * expression level of TNFRSF13B."
-   ]
-  },
-  {
-   "pmid": "35090416",
-   "pmcid": "PMC8796579",
-   "year": "2022",
-   "title": "Identification of a ZC3H12D-regulated competing endogenous RNA network for prognosis of lung adenocarcinoma at single-cell level.",
-   "era": "2019_2023",
-   "retrieval_depth": "full_text_xml",
-   "sentences": [
-    "Relationship between ZC3H12D gene expression and immunity. a The immune cell score heat map showed the relationship between ZC3H12D gene expression and immune cells. b Immunostimulators related gene expression heat map, uncovering the 10 immunostimulators (CD27, CD28, CD40LG, CD48, CXCR4, ICOS, KLRK1, LTA, TNFRSF13B, TNFRSF13C) with statistical significance. c The heatmap of the correlation between 10 immunoinhibitors (BTLA, CD274, CD96, CTLA4, HAVCR2, LAG3, PDCD1, PDCD1LG2, TIGIT, SIGLEC15) and ZC3H12D expression. *p < 0.05, **p < 0.01, ***p < 0.001"
    ]
   }
  ],
