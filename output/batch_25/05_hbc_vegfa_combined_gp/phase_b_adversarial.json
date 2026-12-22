@@ -1,0 +1,227 @@
+{
+ "adversarial_challenges": [
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "A live ClinicalTrials.gov v2 sweep of the programme's own drug classes returns a safety signal that no Phase A claim records: SABRE-B (NCT00434356), a randomised phase II of bevacizumab (anti-VEGFA) plus the VEGFR1-3 inhibitor sunitinib (KDR, FLT1) with paclitaxel in previously untreated metastatic breast cancer, was terminated after 46 patients because the combination was poorly tolerated. Combined blockade of the ligand and the receptor arms of this very axis, which is what a programme-level intervention on VEGFA to KDR/FLT1 implies, has already been tried in this indication and stopped on tolerability, not on futility alone. The Open Targets claims in Phase A count 75 and 48 clinical candidates for KDR and FLT1 and read that as precedence, without recording that dual blockade of the axis failed on safety.",
+   "severity": "MAJOR",
+   "source_id": "NCT00434356",
+   "verbatim_quote": "the combination appeared to be poorly tolearated",
+   "source_passage": "Based on data collected, the combination appeared to be poorly tolearated.",
+   "suggested_revision": "Reframe any therapeutic inference from this programme as single-node, not combined ligand-plus-receptor blockade, and state the SABRE-B tolerability outcome explicitly. The informative counter-experiment is a tolerability-aware, biomarker-selected trial in which VEGFA-high EMT neighbourhood burden measured on the Xenium panel is the pre-specified selection marker, with vascular toxicity (hypertension, proteinuria) as a co-primary endpoint.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_015",
+     "target_source_id": "OpenTargets:ENSG00000128052",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The claim lists 75 KDR clinical candidates as precedence and notes only that absence of safety records is not clearance. It does not record that combining VEGFR inhibition with anti-VEGFA in breast cancer was terminated for poor tolerability, which is a present rather than absent safety record."
+    },
+    {
+     "target_claim_id": "deep_causal_016",
+     "target_source_id": "OpenTargets:ENSG00000102755",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "Same defect for FLT1: candidate counts are target-level and say nothing about the tolerability of blocking this axis at two nodes at once in this indication."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "A second live registry finding extends the toxicity picture into the early-disease setting where a cell-state-resolved niche programme would most plausibly be applied. NCT00824538, a phase II of sunitinib in stage I to III breast cancer with occult tumour cells in bone marrow, closed after only 13 of its planned patients because of emerging toxicity data; a related phase I/II of sunitinib with metronomic cyclophosphamide and methotrexate in metastatic disease (NCT00616122, 32 patients) was terminated because the risk to benefit ratio was judged unacceptable. Phase A records the efficacy failures of this axis (E2100, E5103, ROSE/TRIO-12, the 2011 bevacizumab withdrawal) and the bevacizumab adverse-event meta-analysis, but no Phase A claim reaches the non-metastatic setting, where a programme defined on primary invasive breast carcinoma tissue would actually be acted upon.",
+   "severity": "MAJOR",
+   "source_id": "NCT00824538",
+   "verbatim_quote": "emerging data on toxicity",
+   "source_passage": "Closed prematurely due to emerging data on toxicity and competing trials.",
+   "suggested_revision": "State plainly that VEGF-axis inhibition has no demonstrated benefit and a documented toxicity burden in non-metastatic breast cancer, so this programme should be advanced as a prognostic or microenvironment-stratification hypothesis rather than as a therapeutic target nomination. Any forward test should be a window-of-opportunity design with paired pre- and post-treatment spatial profiling, not a treatment trial.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_007",
+     "target_source_id": "PMID:42376666",
+     "weakness_type": "surrogate_endpoint_to_clinical_conclusion",
+     "critique_summary": "The 2026 meta-analysis is cited as functional dependence on the VEGF to VEGFR path, but its benefits are clinical benefit rate, disease control rate and progression-free survival in advanced disease, none of which transfers to the primary-tumour setting this programme was derived from, and the registry shows stopped trials on toxicity grounds in that setting."
+    },
+    {
+     "target_claim_id": "deep_causal_017",
+     "target_source_id": "OpenTargets:ENSG00000112715",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "Bevacizumab and aflibercept are listed as clinical candidates flagged in this indication without noting that the indication flag for bevacizumab in breast cancer was revoked, so the record overstates precedence."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligands",
+   "description": "NRP2, one of the eleven mediating receptors, is not a VEGFA-dedicated receptor and its best-characterised ligand in breast cancer carries the opposite functional sign. In a 2025 allograft and cell-line study, semaphorin 3F binds NRP2 and, through plexin A complexes, inactivates RhoA and the PI3K-Akt-mTOR pathway, reducing both endothelial and tumour cell migration and inhibiting metastasis. Assigning NRP2 to a pro-angiogenic VEGFA programme therefore ignores a competing secreted ligand that occupies the same receptor with an anti-migratory, anti-angiogenic effect, and the balance between the two ligands, not VEGFA abundance, determines the sign of NRP2 signalling in a given niche.",
+   "severity": "MAJOR",
+   "source_id": "PMID:40033046",
+   "verbatim_quote": "SEMA3F binds to NRP2 receptor, and subsequently forming complexes with the plexin A family receptors on the cell surface.",
+   "source_passage": "F and NRP2 in several cell types, including glioblastoma cell, EC, and T cell. SEMA3F binds to NRP2 receptor, and subsequently forming complexes with the plexin A family receptors on the cell surface. SEMA3F inactivates RhoA, a small GTPase, leading to depolymerization of F-actin, loss of stress fibers and diminished EC and tumor cell migration20. In addition, SEMA3F inhibits PI3K-Akt-mTOR signaling via interactions with NRP2-Plexin A1 receptors21. Therefore, SEMA3F is a secreted physiological mTOR inhibitor for diverse human cell types expressing NRP2, indicating that it has broad biological effects and therapeutic potential for cancer treatment. However, the functional roles of SEMA3F and NRP2 in breast cancer are not fully understood.",
+   "suggested_revision": "Score the SEMA3 family (SEMA3F, SEMA3B, SEMA3C) alongside VEGFA in the same spatial neighbourhoods and report the ligand ratio per niche. If the Xenium panel lacks SEMA3 probes, say so as a measurement gap and withhold NRP1 and NRP2 from the supported membership of the programme rather than counting them as VEGFA receptors.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OmniPath:interactions/VEGFA",
+     "weakness_type": "prior_recovery_with_unresolved_sign",
+     "critique_summary": "The OmniPath edge VEGFA to NRP2 is recorded as stimulatory, but the receptor is shared with an anti-migratory semaphorin ligand, so a stimulatory sign cannot be carried into a cell-state-resolved programme without measuring the competing ligand."
+    },
+    {
+     "target_claim_id": "deep_orth_010",
+     "target_source_id": "HPA:ENSG00000118257",
+     "weakness_type": "non_specific_module_member",
+     "critique_summary": "The claim already notes low cell-type specificity for NRP2 at RNA level; the competing SEMA3F ligand compounds this by making NRP2 functionally ambiguous as well as anatomically non-specific."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligands",
+   "description": "The receptor set is ligand-promiscuous beyond NRP2. A 2025 full-text account of neuropilin-2 biology states that the b1b2 domain binds VEGF and raises its affinity for VEGFR1, VEGFR2 and VEGFR3 alike, and that the VEGF family comprises VEGF-A, VEGF-B, VEGF-C, VEGF-D, VEGF-E and placental growth factor. FLT1 in particular is shared with PlGF and VEGF-B, and Phase A's own deep_causal_011 shows PlGF-1 rather than VEGFA driving FLT1 in breast cancer cells. A programme that nominates VEGFA as the single mediating ligand for eleven receptors, six of which carry no sign in the prior at all, is therefore under-identified: the observed receptor expression in the endothelial niche is compatible with VEGFC, VEGFD, VEGFB or PlGF as the operative ligand.",
+   "severity": "MAJOR",
+   "source_id": "PMID:41019940",
+   "verbatim_quote": "The b1b2 domain binds VEGF, enhancing its affinity for VEGFR1, VEGFR2, and VEGFR3 and further promoting angiogenesis.",
+   "source_passage": "have also identified NRP2 as a growth factor receptor with dual roles in angiogenesis and lymphangiogenesis.19 NRP2 is a transmembrane glycoprotein characterized by three extracellular subunits: two CUB subunits (a1a2), two Factor V/VIII homology subunits (b1b2), and an MAM subunit (c).12 The a1a2 subunit binds SEMA3, which inhibits angiogenesis. NRP2 promotes angiogenesis by competitively binding VEGF ligands with SEMA3, thus counteracting SEMA3’s negative regulation. The b1b2 domain binds VEGF, enhancing its affinity for VEGFR1, VEGFR2, and VEGFR3 and further promoting angiogenesis. The c domain facilitates homodimer or oligomer formation, essential for protein stability and receptor-ligand signaling.",
+   "suggested_revision": "Re-run the niche inference with PGF, VEGFB, VEGFC and VEGFD included as candidate senders and report whether the EMT to endothelial edge survives when VEGFA competes against them. Report the six unsigned OmniPath edges (CD44, EPHB2, FLT1_KDR, GPC1, ITGA9, ITGB1) as unsigned in the programme summary rather than absorbing them into a pro-angiogenic reading.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OmniPath:interactions/VEGFA",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "Twelve directed VEGFA edges are recovered from the prior mask, but the same receptors accept several other VEGF-family ligands, so recovering the edges does not identify VEGFA as the ligand acting in this niche."
+    },
+    {
+     "target_claim_id": "deep_orth_005",
+     "target_source_id": "PMID:42342510",
+     "weakness_type": "competing_ligand_not_tested",
+     "critique_summary": "The pan-cancer atlas claim already reports PGF and ANGPT2 tracking angiogenesis better than VEGFA, yet it is left as an isolated observation rather than as grounds to test the alternative ligands directly in this dataset."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "The sender assignment rests on a confound that no Phase A claim controls for. Hypoxia independently induces VEGFA in every cell type in a breast carcinoma and independently induces EMT programmes through HIF stabilisation. A human immunohistochemistry and in situ hybridisation study of 24 invasive breast carcinomas states directly that hypoxia up-regulates VEGF in tumour cells, and finds macrophages and tumour cells co-expressing VEGF in the same avascular regions, concluding that the two cell types are probably regulated by the same microenvironmental stimulus. A spatial co-occurrence of a high EMT score and high VEGFA in a Xenium neighbourhood is therefore equally well explained by shared hypoxic exposure as by an EMT cell state causing VEGFA expression, and the programme's mouse EMT evidence does not separate the two.",
+   "severity": "MAJOR",
+   "source_id": "PMID:11004690",
+   "verbatim_quote": "The low oxygen tensions (hypoxia) present in these tumours are known to up-regulate the expression of VEGF by tumour cells.",
+   "source_passage": "Angiogenesis is essential to the growth and metastasis of solid tumours. Vascular endothelial growth factor (VEGF) is a potent pro-angiogenic cytokine that is overexpressed in malignant tumours such as invasive carcinoma of the breast. The low oxygen tensions (hypoxia) present in these tumours are known to up-regulate the expression of VEGF by tumour cells. Human macrophages also respond to hypoxia by increasing their release of VEGF in vitro, although the effect of hypoxia on VEGF expression by macrophages in vivo has yet to be demonstrated. The present study compared the expression of VEGF by macrophages in areas of low and high vascularity in 24 invasive breast carcinomas (12 lobular, 12 ductal).",
+   "suggested_revision": "Condition the EMT to VEGFA association on a hypoxia score computed from the same cells (CA9, NDRG1, VEGFA-independent HIF targets on the panel) and report the partial association. If hypoxia explains the signal, relabel the programme as a hypoxic-niche programme rather than an EMT-sender programme. Absent a hypoxia covariate, the sender attribution should be downgraded to a hypothesis.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_001",
+     "target_source_id": "PMID:24413534",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "Murine cell lines in which EMT was induced raise VEGF-A, but neither the experiment nor the claim excludes hypoxia or the shared HIF axis as the common upstream driver of both the EMT state and VEGFA in human tumours, and there is no receptor-level test."
+    },
+    {
+     "target_claim_id": "deep_orth_007",
+     "target_source_id": "PMID:24413534",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The same mouse abstract is reused as the only orthogonal support for the sender assignment, so the module-level sender claim rests entirely on an uncontrolled, non-human observation."
+    },
+    {
+     "target_claim_id": "deep_causal_001",
+     "target_source_id": "PMID:32541667",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "Snail overexpression in MCF-7 cells is an artificial upstream perturbation that also induces hypoxic and stemness programmes, so VEGF-dependence of the resulting angiogenesis does not establish that an endogenous EMT cell state is the VEGFA sender in human tissue."
+    }
+   ]
+  },
+  {
+   "category": "functional_contradiction",
+   "description": "The very meta-analysis Phase A cites as functional support for the axis documents the reverse direction and an adverse functional consequence. Its discussion states that anti-angiogenic therapy induced hypoxia stabilises HIF-1 alpha and HIF-2 alpha and thereby upregulates EMT genes including Snail and Twist, increasing tumour cell invasion and intravasation, and that chronic VEGF blockade may select more aggressive clones using alternative angiogenic routes. This makes the endothelial compartment an upstream regulator of the EMT state rather than only its receiver, so the directionality that the programme specifies, EMT sender to endothelial receiver, is not identifiable from co-expression and may be the wrong way round. It also means that acting on the programme could increase the EMT population it is defined by.",
+   "severity": "MAJOR",
+   "source_id": "PMID:42376666",
+   "verbatim_quote": "anti-angiogenic therapy-induced hypoxia can stabilize HIF-1α and HIF-2α (53), leading to upregulation of EMT-related genes (e.g., Snail, Twist, MMPs) and enhanced tumor cell invasion and intravasation",
+   "source_passage": "Potential pro-metastatic effects of angiogenesis inhibitors have been described in preclinical and clinical studies. Mechanistically, anti-angiogenic therapy-induced hypoxia can stabilize HIF-1α and HIF-2α (53), leading to upregulation of EMT-related genes (e.g., Snail, Twist, MMPs) and enhanced tumor cell invasion and intravasation. Additionally, chronic VEGF blockade may select more aggressive tumor clones that utilize alternative pro angiogenic pathways associated with aggressive phenotypes (54).",
+   "suggested_revision": "Test directionality rather than assuming it: paired pre- and post-anti-angiogenic spatial profiling, or a perturbation in which endothelial VEGFR signalling is blocked and the EMT neighbourhood fraction is the readout. Until then, state the EMT to endothelial edge as an undirected association and record the pro-metastatic risk of intervening on it.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_007",
+     "target_source_id": "PMID:42376666",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "The claim extracts the surrogate-endpoint benefit sentence from this meta-analysis as support while the same paper's discussion describes anti-angiogenic therapy inducing the EMT programme, absence of overall-survival benefit and early increases in distant metastases; the source is used selectively."
+    },
+    {
+     "target_claim_id": "deep_lit_012",
+     "target_source_id": "PMID:18160686",
+     "weakness_type": "surrogate_endpoint_to_clinical_conclusion",
+     "critique_summary": "E2100 is treated as showing real VEGF-A dependence on the strength of a progression-free survival gain with no overall-survival gain, which is the pattern the meta-analysis attributes in part to therapy-induced EMT and clonal selection."
+    }
+   ]
+  },
+  {
+   "category": "spatial_contradiction",
+   "description": "The spatial premise of a sender-to-receiver niche programme is adjacency, and the one Phase A claim drawn from a cell-resolved imaging platform of breast tumour tissue reports the opposite arrangement. In that study the tumour epithelium occupies spatially segregated regions apart from the stromal, immune and vascular populations, a separation the authors invoke to argue against transcript spillover. If tumour epithelium and vasculature are spatially segregated in this tissue, an EMT tumour cell to endothelial cell paracrine edge has limited physical opportunity, and the claim that FLT1 marks endothelium (deep_orth_002) supports only the receiver half while its own source undercuts the pairing. The finding also rests on a single discovery specimen, which the authors state.",
+   "severity": "MAJOR",
+   "source_id": "PMID:42863323",
+   "verbatim_quote": "Tumor epithelium occupied spatially segregated regions, apart from stromal, immune, and vascular populations",
+   "source_passage": "Tumor epithelium occupied spatially segregated regions, apart from stromal, immune, and vascular populations (Supplementary Fig. S3). Together with the neighborhood control, this pattern makes simple transcript spillover an unlikely explanation for the B7-H3 and PSMA findings.",
+   "suggested_revision": "Report the measured distance distribution between EMT-state malignant cells and CDH5 or FLT1 positive endothelial cells, against a permuted-label null, and restrict the programme to neighbourhoods where that distance is within a plausible paracrine range for VEGFA. If adjacency is not demonstrated, the programme should be described as a tissue-level co-occurrence, not a niche interaction.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_orth_002",
+     "target_source_id": "PMID:42863323",
+     "weakness_type": "spatial_premise_unsupported",
+     "critique_summary": "The claim concedes the paper does not examine VEGFA, EMT cells or the sender-receiver pairing, yet it is counted as programme-level orthogonal recurrence; the same paper's compartment segregation argues against the adjacency the programme needs."
+    },
+    {
+     "target_claim_id": "deep_orth_006",
+     "target_source_id": "PMID:39478111",
+     "weakness_type": "spatial_premise_unsupported",
+     "critique_summary": "The metastatic breast atlas places high EMT and high angiogenesis scores in different samples, so neither atlas supplies the co-localisation the programme asserts."
+    }
+   ]
+  },
+  {
+   "category": "functional_contradiction",
+   "description": "The sign carried on one of the programme's prior edges is wrong in the direction that matters most. OmniPath records VEGFA to CDH5 as stimulatory, and Phase A's registry claim repeats that six of twelve edges are stimulatory, CDH5 among them. The mechanistic literature describes the opposite: VEGF-A secreted onto an endothelial cell opens the vessel by disrupting adherens and tight junctions, that is, by dismantling VE-cadherin-based junctions rather than stimulating them. A VEGFA to CDH5 edge scored as stimulatory therefore mis-signs the only junctional member of the receptor set, and a programme summary built on those signs will read vessel destabilisation as endothelial activation.",
+   "severity": "MAJOR",
+   "source_id": "PMID:40646332",
+   "verbatim_quote": "secretion of VEGF-A to mediate blood vessel opening by disrupting endothelial cell adherens and tight junctions at TMEM doorways",
+   "source_passage": "TMEM doorway-associated vascular opening (TAVO) requires vascular endothelial growth factor-A (VEGF-A) produced by the TMEM doorway macrophage [10]. In particular, a Tie2hi/VEGF-Ahi/CD206+/CD11b+/F4/80+ TMEM doorway-associated macrophage interacts with its associated endothelial cell through secretion of VEGF-A to mediate blood vessel opening by disrupting endothelial cell adherens and tight junctions at TMEM doorways [10].",
+   "suggested_revision": "Re-sign the VEGFA to CDH5 edge as junction-destabilising, or drop CDH5 from the signed membership and retain it only as an endothelial identity marker. Then test whether CDH5 transcript or protein is reduced, not raised, in the VEGFA-high endothelial neighbourhoods of the Xenium data, which is the discriminating prediction.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OmniPath:interactions/VEGFA",
+     "weakness_type": "mis_signed_prior_edge",
+     "critique_summary": "The claim reports six stimulatory VEGFA edges including CDH5 without noting that VEGF-A acts on VE-cadherin junctions by disassembling them, so the recovered sign contradicts the mechanism."
+    },
+    {
+     "target_claim_id": "deep_orth_009",
+     "target_source_id": "HPA:ENSG00000128052",
+     "weakness_type": "marker_versus_effector_conflation",
+     "critique_summary": "CDH5 endothelial enrichment in normal breast is read as receiver-side support, but endothelial enrichment of a junction protein is an identity marker and says nothing about the sign of VEGFA's effect on it."
+    }
+   ]
+  }
+ ],
+ "direction_corrections": {
+  "deep_lit_002": "Its own text states that the Snail-induced VEGFA and VEGFR1/VEGFR2 expression indicates tumour-cell endothelial mimicry and autocrine signalling rather than paracrine signalling to host endothelium, which contradicts the specified endothelial receiver, yet the claim was left as support.",
+  "deep_causal_001": "The same study is offered as the main causal support while the claim text itself concedes that VEGF acts partly on the tumour cells themselves in an MCF-7 overexpression model, so the receiver is the tumour cell rather than the specified endothelium.",
+  "deep_causal_018": "Its own text reports that nine of the eleven mediating receptors (CD44, CDH5, EPHB2, GPC1, ITGA9, ITGB1, NOS3, NRP1, NRP2) have no clinical candidate recorded in Open Targets and that there is therefore no clinical precedence for them in this indication, which is null evidence left marked as support."
+ },
+ "status": "complete",
+ "agent_audit_trail": {
+  "agent_role": "adversarial_cross_examiner",
+  "conversation_id": "05_hbc_vegfa_combined_gp_B",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+  "queries_executed": [
+   "ClinicalTrials.gov v2 /studies query.intr=ramucirumab|aflibercept|sunitinib|apatinib|cediranib|icrucumab|olinvacimab, query.cond=breast cancer, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 /studies/NCT00824538, /studies/NCT00616122, /studies/NCT00434356, /studies/NCT04986852 (full records)",
+   "passages.py search: VE-cadherin internalization VEGF junction disassembly permeability",
+   "passages.py search: hypoxia HIF-1alpha induces VEGFA expression tumour cells",
+   "passages.py search: placental growth factor VEGFB compete VEGFR1 binding",
+   "passages.py search: vasculogenic mimicry tumour cells express VE-cadherin CD31",
+   "passages.py search: anti-VEGF therapy induces hypoxia EMT invasion metastasis",
+   "passages.py search: EMT cells located perinecrotic hypoxic region distant from vessels spatial",
+   "passages.py search: SEMA3F inhibits breast cancer metastasis neuropilin-2 NRP2 Akt mTOR",
+   "passages.py search: NRP2 promotes angiogenesis competitively binding VEGF ligands with SEMA3 b1b2 domain binds VEGF",
+   "passages.py search: TMEM doorway-associated vascular opening TAVO requires VEGF-A produced by the TMEM doorway macrophage",
+   "passages.py search: Tumor epithelium occupied spatially segregated regions apart from stromal immune vascular"
+  ],
+  "era_strata": {
+   "2024_2026": 4,
+   "2019_2023": 1,
+   "pre_2019": 3
+  },
+  "claims_returned": 8,
+  "claims_rejected_by_self": 3,
+  "notes": "Eight challenges, all with quotes verified as byte-for-byte substrings of their passages by script. Two clinical challenges come from a live ClinicalTrials.gov v2 sweep that is not in prefetch_digest.md: NCT00434356 (SABRE-B, bevacizumab plus sunitinib plus paclitaxel, terminated for poor tolerability), NCT00824538 (sunitinib in stage I-III disease, closed on emerging toxicity) and NCT00616122 (risk to benefit ratio not acceptable); the digest's matched-trial list held only bevacizumab accrual failures, one pazopanib trial with no stated reason and lucitanib NCT02202746. Ramucirumab, aflibercept and icrucumab returned no terminated, withdrawn or suspended breast cancer trials; olinvacimab NCT04986852 stopped for recruitment, not safety, so it is not used. Rejected by self: three candidate challenges were dropped for want of a usable primary passage, namely a vasculogenic-mimicry challenge arguing CDH5 is not endothelium-exclusive (the index returned only figure titles from PMID:37121177, no sentence stating tumour-cell VE-cadherin expression), a challenge on the Xenium targeted panel being unable to define an EMT cell state independently of hypoxia (no source in the index states this), and a challenge on PlGF competing at FLT1, which duplicates Phase A deep_causal_011. The deepest unaddressed gap is that no retrieved source, in Phase A or in my own sweep, measures the physical distance between EMT-state malignant cells and endothelial cells in human invasive breast carcinoma, so the central spatial premise of the programme remains untested rather than refuted; for that reason no challenge is marked CRITICAL. CPTAC and PaxDb are refused by the network policy and were not attempted. No tool call was refused by permissions."
+ }
+}
