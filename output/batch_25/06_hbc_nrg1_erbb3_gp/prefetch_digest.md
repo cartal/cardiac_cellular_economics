@@ -17,7 +17,6 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-26878 NRG1 -> ERBB3: up-regulates [BTO:0000150], PMID 7514177
 - SIGNOR SIGNOR-26061 NRG1 -> ERBB3: up-regulates, PMID 7477375
 - SIGNOR SIGNOR-122053 NRG1 -> ERBB4: up-regulates, PMID 14967450
-- SIGNOR SIGNOR-167646 EGFR -> PTK2: up-regulates, PMID 20802513
 - SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-147838 ERBB2 -> EGFR: up-regulates, PMID 8816440
@@ -38,6 +37,8 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-236531 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-167650 EGFR -> PTK2: up-regulates, PMID 20802513
+- SIGNOR SIGNOR-167646 EGFR -> PTK2: up-regulates, PMID 20802513
+- SIGNOR SIGNOR-21203 ERBB2 -> ERBB2: up-regulates, PMID 1706616
 - SIGNOR SIGNOR-99569 ERBB2 -> ERBB3: up-regulates, PMID 12648465
 - SIGNOR SIGNOR-251127 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
 - SIGNOR SIGNOR-278475 ERBB2 -> PTK2: up-regulates activity, PMID 27638858
@@ -51,7 +52,6 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-21199 ERBB2 -> ERBB2: up-regulates, PMID 1706616
 - SIGNOR SIGNOR-251129 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
 - SIGNOR SIGNOR-43841 ERBB2 -> ERBB3: up-regulates, PMID 8816440
-- SIGNOR SIGNOR-21203 ERBB2 -> ERBB2: up-regulates, PMID 1706616
 - SIGNOR SIGNOR-257718 ITGB3 -> PTK2: up-regulates activity, PMID 15688067
 - ... 8 more SIGNOR edges in prefetch.json
 
@@ -223,29 +223,39 @@ Many match a receptor through an established class of drug (for example HER2 the
 
 ## Exact full-text sentences (copy a sentence verbatim to use it as a quote)
 ### PMC5750199 PMID:28653173 2017 Human Metaplastic Breast Carcinoma and Decorin.
-- Immunohistochemical analyses have shown that >90% of MBCs are negative for estrogen receptor (ER), progesterone receptor (PR) and human epidermal growth factor receptor 2 (HER2/neu), and that they have a consistent expression of basal markers such as cytokeratin 5/6 (CK 5/6) and/or epidermal growth factor receptor (EGFR) [ 4 ].
+- Immunohistochemical analyses have shown that >90% of MBCs are negative for estrogen receptor (ER), progesterone receptor (PR) and human epidermal growth factor receptor 2 (HER2/neu), and that they have a consistent expression of basal markers such as cytokeratin 5/6 (CK 5/6) and/or epidermal growth factor receptor (EGFR) [4].
 - Finally, the effect of Ad-DCN transduction on the expression of the ErbB family members, EGFR (ErbB1), ErbB2 (HER-2, c-Neu), ErbB3 and ErbB4 was also analyzed.
-- The sections were stained with antibodies against ER (clone SP1; rabbit), PR (clone 1E2; rabbit), HER2 (clone 4B5; rabbit), EGFR (clone 5B7; rabbit), cytokeratin Pan (CkPan, clone AE1/AE3&PCK26; mouse), cytokeratin 7 (clone SP52; rabbit), p63 (clone 4A4; mouse), CD10 (clone SP67; rabbit), vimentin (clone V9; mouse), epithelial membrane antigen (EMA, clone E29; mouse), CK5/6 (clone D5/16B4; mouse) and Ki-67 (clone 30–9; rabbit) using Ventana Medical Systems/Roche Diagnostics with BenchMark XT immunostainer and ultra VIEW Universal DAB Detection Kit (Ventana/Roche; Tucson, Arizona, USA).
-- Quantitative Real-Time PCR Real-Time PCR (RT-qPCR) analyses of EGFR, ErbB2, ErbB3 and ErbB4 (JM-a) isoform expression was performed as previously described [ 58 ].
-- The results indicated that the MBC tissue expressed roughly similar levels of both EGFR and ErbB2 in all the samples; decorin cDNA and LacZ transduced, and negative controls (Fig. 1 , Online Resource 2 ).
+- The sections were stained with antibodies against ER (clone SP1; rabbit), PR (clone 1E2; rabbit), HER2 (clone 4B5; rabbit), EGFR (clone 5B7; rabbit), cytokeratin Pan (CkPan, clone AE1/AE3&PCK26; mouse), cytokeratin 7 (clone SP52; rabbit), p63 (clone 4A4; mouse), CD10 (clone SP67; rabbit), vimentin (clone V9; mouse), epithelial membrane antigen (EMA, clone E29; mouse), CK5/6 (clone D5/16B4; mouse) and Ki-67 (clone 30–9; rabbit) using Ventana Medical Systems/Roche Diagnostics with BenchMark XT immunostainer and ultraVIEW Universal DAB Detection Kit (Ventana/Roche; Tucson, Arizona, USA).
+- Real-Time PCR (RT-qPCR) analyses of EGFR, ErbB2, ErbB3 and ErbB4 (JM-a) isoform expression was performed as previously described [58].
+- The results indicated that the MBC tissue expressed roughly similar levels of both EGFR and ErbB2 in all the samples; decorin cDNA and LacZ transduced, and negative controls (Fig. 1, Online Resource 2).
 - The results showed that the MBC tissue expressed both EGFR and ErbB2, but the Ad-DCN transduction was not able to decrease their expression.
+### PMC10778229 PMID:38201434 2023 Intragenic EGFR::EGFR .E1E8 Fusion (EGFRvIII) in 4331 Solid Tumors.
+- EGFR amplification and EGFR over-expression are observed in many cancer types, including glioblastoma [10,11,12], non-small-cell lung cancer [13], and breast cancer [14].
+- EGFR amplification strongly correlates with increased EGFR expression and EGFR immunohistochemistry staining on tumor cells in glioblastoma [15,16].
+- EGFRvIII is constitutively activated and confers dysregulated intracellular EGFR signaling, leading to uncontrolled tumor cell growth and proliferation resistance to wild-type EGFR therapeutics [18].
+- EGFRvIII is associated with EGFR amplification in 30–40% of glioblastoma cases [19], and the expression of EGFRvIII is a negative prognostic marker for the overall survival in patients with glioblastoma surviving at least 1 year long [20,21].
+- Immunohistochemical staining for EGFR was performed in two cases, with both showing a diffuse strong expression of EGFR (Figure 3).
+- Shinojima et al. analyzed the prognostic value of EGFR gene amplification and mutation in 87 patients with newly diagnosed glioblastoma and demonstrated that EGFRvIII expression in the presence of EGFR gene amplification is an independent indicator and is the strongest indicator of a poor survival prognosis [34].
 ### PMC13679307 PMID:42863323 2026 Cell-resolved spatial mapping of antibody-drug conjugate targets in breast cancer.
-- Breast single-cell atlases have examined heterogeneity in ERBB2 and TACSTD2, but primarily within the malignant epithelial compartment [ 21 ].
-- Cross-platform single-target detection comparison To describe cross-platform differences in single-target detection, we compared ERBB2 and TACSTD2 between the whole-transcriptome CosMx dataset and a 313-gene Xenium breast panel [ 23 ].
-- The receptor phenotype was inferred from tumor-cell expression of ESR1, PGR, and ERBB2 , with GATA3 and MKI67 as context.
-- Four ADC targets were represented in the Xenium panel: ERBB2, TACSTD2, MUC1, and EGFR .
-- MUC1 (mean log-normalized expression 0.82), HER2/ ERBB2 (0.68), NECTIN4 (0.60), TROP2/ TACSTD2 (0.52) and HER3/ ERBB3 (0.39) were highest in tumor epithelium.
+- Breast single-cell atlases have examined heterogeneity in ERBB2 and TACSTD2, but primarily within the malignant epithelial compartment [21].
+- To describe cross-platform differences in single-target detection, we compared ERBB2 and TACSTD2 between the whole-transcriptome CosMx dataset and a 313-gene Xenium breast panel [23].
+- The receptor phenotype was inferred from tumor-cell expression of ESR1, PGR, and ERBB2, with GATA3 and MKI67 as context.
+- Four ADC targets were represented in the Xenium panel: ERBB2, TACSTD2, MUC1, and EGFR.
+- MUC1 (mean log-normalized expression 0.82), HER2/ERBB2 (0.68), NECTIN4 (0.60), TROP2/TACSTD2 (0.52) and HER3/ERBB3 (0.39) were highest in tumor epithelium.
 - Per-cell expression of HER2 (ERBB2, upper left), TROP2 (TACSTD2, upper right), PSMA (FOLH1, lower left) and B7-H3 (CD276, lower right) in the CosMx discovery specimen.
 ### PMC13702652 PMID:42938825 2026 Defined Extracellular Matrix Contexts Rewire 3D Breast Cancer Cell Models: Effects of Sulfated Hyalu
-- Kaplan–Meier survival analysis was used to assess the association of ITGB1 , ITGAV , ITGB3 , CD44, and RHAMM expression with patient outcome in Luminal A and TNBC cohorts.
+- Kaplan–Meier survival analysis was used to assess the association of ITGB1, ITGAV, ITGB3, CD44, and RHAMM expression with patient outcome in Luminal A and TNBC cohorts.
 - Additional exploratory Kaplan–Meier analyses of overall survival suggested that high ITGB1 expression was associated with poorer prognosis in TNBC patients (HR = 3.26, p = 0.015), whereas ITGAV and ITGB3 showed no significant associations.
 ### PMC13330678 PMID:42248463 2026 Differential ErbB receptor dimerization modulates the ability of EGF receptor ligands to regulate me
 - In MCF-7 cells that express similar, low levels of EGF receptors and ErbB4, a mixture of EGF receptor homodimers or EGFR/ErbB4 heterodimers would form in response to agonists that bind only to the EGF receptor.
-- Distinct effects of EGFR ligands on human mammary epithelial cell differentiation.
+### PMC13337381 PMID:42416488 2026 Evaluation of HER2 status and characteristics by next-generation sequencing in breast cancer.
+- To further support classification into broad (polysomic) status, the estimated ERBB2 gene copy number (GCN) in tumor cells was evaluated.
+- To examine the interplay between ERBB2 amplification and concurrent mutations, we compared HER2 protein expression levels and ERBB2 copy numbers between the amplification-only group and the amplification-plus-mutation group.
+- The results showed that the presence of co-occurring ERBB2 mutations did not significantly affect HER2 expression (Supplementary Figure S1).
 ### PMC13522128 PMID:42666385 2026 MicroRNA cluster 7/17/155 as a potential driver for high-grade breast tumors transformation through 
-- Activation of the EGF receptor (EGFR) in breast carcinoma cells has been shown to trigger downstream signaling pathways, including mitogen-activated protein kinase (MAPK), Ak strain transforming (AKT), and signal transducer and activator of transcription (STAT), thereby facilitating EMT induction in epithelial cells ( Ali and Wendt, 2017 ).
-- Furthermore, the FunRich software version 3.1.3 was used to analyze the biological process enrichment of the EGFR-interacted mRNAs. 2.10 Survival analysis The survival and prognostic value of microRNAs 7, 17, and 155 and EGFR expression levels for breast cancer patients were determined using the Kaplan-Meier Plotter database ( http://kmplot.com/analysis ).
+- Spatial mRNA–miRNA interactions in each breast cancer grade were identified, and a series of q-PCR, immunohistochemical analysis of epidermal growth factor receptor (EGFR) expression, and Single-cell RNA sequencing were used to validate findings.
+- These tu-mors also showed marked activation of EGFR-mediated epithelial-mesenchymal transition (EMT) and elevated histological EGFR levels. scRNA-seq revealed a stem cell-like and undifferentiated cellular pop-ulation characterized by miRNAs 7, 17, and 155, as well as EGFR-associated EMT activation.
+- Activation of the EGF receptor (EGFR) in breast carcinoma cells has been shown to trigger downstream signaling pathways, including mitogen-activated protein kinase (MAPK), Ak strain transforming (AKT), and signal transducer and activator of transcription (STAT), thereby facilitating EMT induction in epithelial cells (Ali and Wendt, 2017).
+- To achieve this, we integrate high-throughput transcriptomic analyses (microarray and single-cell RNA sequencing) with experimental validation to test the central hypothesis that a specific miRNA cluster—miR-7/17/155—functions as a driver of breast tumor dedifferentiation by augmenting EGFR-mediated EMT, thereby promoting the emergence of aggressive, high-grade disease.
+- The survival and prognostic value of microRNAs 7, 17, and 155 and EGFR expression levels for breast cancer patients were determined using the Kaplan-Meier Plotter database (http://kmplot.com/analysis).
 - A semiquantitative scoring system was applied to determine the proportion of EGFR-positive tumor cells, categorized as follows: 0 = 0%, 1 = <1%, 2 = 1–10%, 3 = 11–33%, 4 = 34–66%, and 5 = >67%.
-- IHC expression of EGFR was performed using a nonparametric Kruskal–Wallis One-Way analysis between groups.
-- To establish this, we evaluated the expression levels of 165 genes involved in the EGFR-mediated EMT gene set.
-- The correlation analysis of the expression results of 14 genes in 21 GIII tumor samples showed a significant positive correlation between the expression levels of EGFR and BIRC5 (r = 0.60, p < 0.05), CCNB1 (r = 0.69, p < 0.01), CCNB2 (r = 0.61, p < 0.05), and STMN1 (r = 0.52, p < 0.05).

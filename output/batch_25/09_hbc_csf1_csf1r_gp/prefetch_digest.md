@@ -11,12 +11,12 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-144737 CSF1 -> CSF3R: up-regulates, PMID 16492764
 - SIGNOR SIGNOR-72455 CSF1 -> CSF2RA: up-regulates, PMID 10572088
 - SIGNOR SIGNOR-255568 CSF1 -> CSF1R: up-regulates activity [BTO:0000876], PMID 24890514
-- SIGNOR SIGNOR-127540 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127536 CSF1R -> CSF1R: up-regulates, PMID 15297464
 - SIGNOR SIGNOR-127626 CSF1R -> CSF1R: down-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127614 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127622 CSF1R -> CSF1R: down-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127618 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
+- SIGNOR SIGNOR-127540 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
 
 ## Tractability and clinical precedence (Open Targets)
 - CSF1: SM none; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 2 in breast (MCS-110, PD-360324); safety: regulation of gene expression
@@ -102,37 +102,37 @@ Many match a receptor through an established class of drug (for example HER2 the
 
 ## Exact full-text sentences (copy a sentence verbatim to use it as a quote)
 ### PMC13812539 PMID:43105308 2026 Single-Cell Transcriptomic Profiling Identifies TBC1D24-Associated Stem-Like Malignant Cells Linked 
-- Canonical marker-based annotation supported these assignments: malignant and epithelial compartments expressed EPCAM, MUC1 and keratin genes, T cells expressed CD3E and CD3D, B cells expressed MS4A1, CD79A and CD79B, myeloid cells expressed CD68, CD163 and CSF3R, fibroblasts expressed COL1A1, DCN and ACTA2, and endothelial cells expressed VWF, CDH5 and CLDN5 ( Figure 1B ).
+- Canonical marker-based annotation supported these assignments: malignant and epithelial compartments expressed EPCAM, MUC1 and keratin genes, T cells expressed CD3E and CD3D, B cells expressed MS4A1, CD79A and CD79B, myeloid cells expressed CD68, CD163 and CSF3R, fibroblasts expressed COL1A1, DCN and ACTA2, and endothelial cells expressed VWF, CDH5 and CLDN5 (Figure 1B).
 ### PMC13802366 PMID:43091835 2026 Suppression-Associated Immune Programs in Triple-Negative Breast Cancer Beyond Effector Enrichment: 
 - Correlations were numerically higher for the selected monocyte/macrophage-associated markers FCGR3A (ρ = 0.67), CD14 (ρ = 0.60), CSF1R (ρ = 0.57), and MRC1 (ρ = 0.57).
-- Spearman correlations between the six-gene score and selected monocyte/macrophage markers ( FCGR3A, CD14, CSF1R, MRC1 ) and granulocyte markers ( MPO, CEACAM8, ELANE, FCGR3B ), with bootstrap 95% confidence intervals (1000 resamples). 2.4.
-- The panel included genes reflecting granulocytic/myeloid expansion and differentiation ( CSF3R ), OLR1 for pathologically activated PMN-MDSC-like neutrophil states [ 24 ], complement-mediated inflammatory myeloid recruitment and activation ( C5AR1 ), innate danger-sensing and inflammatory myeloid activation ( CLEC4E ), arginine-catabolic metabolic potential associated with immune-regulatory myeloid states ( ARG2 ), and inflammatory alarmin-associated myeloid recruitment ( S100A8 ).
-- Lineage alignment was evaluated using Spearman rank correlations between the suppressive myeloid-associated transcriptional score and canonical granulocyte markers ( MPO , CEACAM8 , ELANE , FCGR3B ) and monocyte/macrophage markers ( CD14 , FCGR3A , CSF1R , MRC1 ).
+- Spearman correlations between the six-gene score and selected monocyte/macrophage markers (FCGR3A, CD14, CSF1R, MRC1) and granulocyte markers (MPO, CEACAM8, ELANE, FCGR3B), with bootstrap 95% confidence intervals (1000 resamples).
+- The panel included genes reflecting granulocytic/myeloid expansion and differentiation (CSF3R), OLR1 for pathologically activated PMN-MDSC-like neutrophil states [24], complement-mediated inflammatory myeloid recruitment and activation (C5AR1), innate danger-sensing and inflammatory myeloid activation (CLEC4E), arginine-catabolic metabolic potential associated with immune-regulatory myeloid states (ARG2), and inflammatory alarmin-associated myeloid recruitment (S100A8).
+- Lineage alignment was evaluated using Spearman rank correlations between the suppressive myeloid-associated transcriptional score and canonical granulocyte markers (MPO, CEACAM8, ELANE, FCGR3B) and monocyte/macrophage markers (CD14, FCGR3A, CSF1R, MRC1).
 ### PMC8607246 PMID:34729943 2021 Discovery of a novel potentially transforming somatic mutation in CSF2RB gene in breast cancer.
-- Upon ligand binding, granulocyte‐macrophage colony‐stimulating factor receptor (GM‐CSFR), a heterodimer of alpha (CSF2RA) and beta ( CSF2RB ) subunits, initiates a signaling process that not only induces proliferation, differentiation, and functional activation of hematopoietic cells but also perform surfactant uptake by alveolar macrophage and its degradation.
-- Oncogenic CSF3R mutations in chronic neutrophilic leukemia and atypical CML.
+- Upon ligand binding, granulocyte‐macrophage colony‐stimulating factor receptor (GM‐CSFR), a heterodimer of alpha (CSF2RA) and beta (CSF2RB) subunits, initiates a signaling process that not only induces proliferation, differentiation, and functional activation of hematopoietic cells but also perform surfactant uptake by alveolar macrophage and its degradation.
 ### PMC5761880 PMID:29320557 2018 High AHR expression in breast tumors correlates with expression of genes from several signaling path
-- High AHR expression correlates with expression of genes involved in inflammation IL1B , IL6 , TNF , IL8 and CXCR4 mRNA levels were significantly increased in the high AHR -expressing ERα-negative breast tumor subpopulation, while these associations were only observed for IL6 and CSF1 in the ERα-positive tumor subgroup.
+- IL1B, IL6, TNF, IL8 and CXCR4 mRNA levels were significantly increased in the high AHR-expressing ERα-negative breast tumor subpopulation, while these associations were only observed for IL6 and CSF1 in the ERα-positive tumor subgroup.
 ### PMC13471439 PMID:42587291 2026 Acetoacetate-GPR43 axis epigenetically silences IL-6/CSF1 to restrict TAMs-driven metastatic lung ca
-- A GPR43-dependent metabolic signaling axis connects acetoacetate to the repression of IL-6 and CSF1 To clarify the molecular mechanism underlying acetoacetate’s suppression of TAM infiltration and metastatic lung cancer, we examined GPR43 expression across immune cell populations using the Cell-omics Data Coordination Platform (CDCP).
+- Consistently, immunofluorescence staining revealed clear colocalization of GPR43 with monocyte markers in lung tissues from metastatic mice, confirming its myeloid-specific expression pattern in the metastatic microenvironment (Fig. 4B).Fig. 4A GPR43-dependent metabolic signaling axis connects acetoacetate to the repression of IL-6 and CSF1. (A).
 - Next, we examined the effects of acetoacetate on IL-6 and CSF1 expression in both in vivo and in vitro settings.
-- Consistently, acetoacetate markedly suppressed IL-6 and CSF1 expression in RAW264.7 or THP1 monocytes, as well as in primary peritoneal macrophages (PM), reinforcing its direct regulatory effect on pro-metastatic cytokines (Fig. 4 K, S3B-C).
-- In contrast, acetoacetate treatment did not change IL-6 or CSF1 expression in tumor cells (LLC and CMT167), indicating that its inhibitory effects are specific to monocyte-derived cytokine production rather than tumor cell (Fig. 4 L, S3D).
+- Consistently, acetoacetate markedly suppressed IL-6 and CSF1 expression in RAW264.7 or THP1 monocytes, as well as in primary peritoneal macrophages (PM), reinforcing its direct regulatory effect on pro-metastatic cytokines (Fig. 4K, S3B-C).
+- In contrast, acetoacetate treatment did not change IL-6 or CSF1 expression in tumor cells (LLC and CMT167), indicating that its inhibitory effects are specific to monocyte-derived cytokine production rather than tumor cell (Fig. 4L, S3D).
 - Collectively, these findings demonstrate that acetoacetate selectively downregulates IL-6 and CSF1 expression in monocytes.
-- Pharmacological inhibition of GPR43 significantly restored IL-6 and CSF1 expression compared to acetoacetate treatment alone (Fig. 4 M).
+- Pharmacological inhibition of GPR43 significantly restored IL-6 and CSF1 expression compared to acetoacetate treatment alone (Fig. 4M).
 ### PMC12522275 PMID:41088408 2025 Carcinomas exhibiting epithelial-mesenchymal transition manifest an M2 macrophage-enriched tumor imm
-- Additionally, the SPS components exhibited CD14 , CD68 , CD163 , and CSF1R upregulation—markers indicative of an M2 macrophage phenotype [ 24 , 25 , 26 , 27 , 28 ]—as well as increased expression of M2 macrophage-associated genes ( C1QA , C1QB , DAB2 , MS4A4A and OLFML28 ; Fig. 3 B).
-- Using RNA sequencing, we explored M2 macrophage-promoting cytokines in HM and HE cells and found CSF1 expression to be substantially higher in HM cells than in HE cells (Fig. 5 E).
-- Additionally, CSF1 knockdown in HM cells reduced CD163 expression in THP-1-derived M0 macrophages, indicating a reversion of HM-induced M2 macrophage polarization and supporting CSF1’s role in this process (Fig. 5 H) [ 31 ].
-- S5 A–I, ZEB1 knockdown in all three cell types suppressed mesenchymal characteristics, as indicated by reduced vimentin expression, along with a concomitant decrease in CSF1 expression.
-- In addition, TGF-β treatment of MCF10A breast epithelial cells induced EMT and upregulated CSF1, which in turn enhanced M2 polarization of THP1-derived M0 macrophages (Fig.
-- These in vitro findings align with the EMT-driven M2 macrophage enrichment observed in vivo and underscore CSF1’s role in promoting EMT-driven M2 macrophage polarization.
+- The in vivo findings were supported by in vitro analysis, which revealed that primary breast cancer cells undergoing spontaneous EMT exhibit enhanced induction of M2 macrophage polarization, with CSF1 contributing to this effect.
+- Despite some heterogeneity, the upregulation of CSF1 and CCL2 likely contributed to the increased presence of M2 macrophages in the SPS components in MpBC cases.
+- Additionally, the SPS components exhibited CD14, CD68, CD163, and CSF1R upregulation—markers indicative of an M2 macrophage phenotype [24, 25, 26, 27, 28]—as well as increased expression of M2 macrophage-associated genes (C1QA, C1QB, DAB2, MS4A4A and OLFML28; Fig. 3B).
+- Using RNA sequencing, we explored M2 macrophage-promoting cytokines in HM and HE cells and found CSF1 expression to be substantially higher in HM cells than in HE cells (Fig. 5E).
+- Additionally, CSF1 knockdown in HM cells reduced CD163 expression in THP-1-derived M0 macrophages, indicating a reversion of HM-induced M2 macrophage polarization and supporting CSF1’s role in this process (Fig. 5H) [31].
+- S5A–I, ZEB1 knockdown in all three cell types suppressed mesenchymal characteristics, as indicated by reduced vimentin expression, along with a concomitant decrease in CSF1 expression.
 ### PMC13407180 PMID:42373805 2026 DNA methylation-mediated silencing of STAT5A drives breast cancer metastasis via dual regulation of 
-- LIF stimulation increased tumor cell epithelial markers (E-Cadherin, EPCAM), decreased mesenchymal markers (N-Cadherin, VIM), reduced macrophage chemokines (CCL2, CCL5, CSF1), elevated T cell chemokine CXCL10, and lowered PD-L1 (Fig. 5C–F ).
+- LIF stimulation increased tumor cell epithelial markers (E-Cadherin, EPCAM), decreased mesenchymal markers (N-Cadherin, VIM), reduced macrophage chemokines (CCL2, CCL5, CSF1), elevated T cell chemokine CXCL10, and lowered PD-L1 (Fig. 5C–F).
 ### PMC13388867 PMID:42154046 2026 Decoding circulating neutrophil phenotypes in triple-negative breast cancer via optimized single-cel
-- Five neutrophil-related genes ( S100A8 , S100A9 , IL10 , CSF3R , VCAN , CD74 ) were predominantly expressed in TNBC neutrophils.
-- We observed higher expression of MALAT1 and CSF3R, transcripts previously linked to NET formation [ 5 ].
-- The higher expression of MALAT1 [ 33 ] and CSF3R [ 34 ] in these cells has previously been associated with neutrophil extracellular trap (NET) formation; the cancer-promoting effects of NETs, specifically the aiding in pre-metastatic niche formation, angiogenesis induction and protection of circulating tumor cells through a direct interaction are well-described [ 11 ].
+- These groups were: canonical neutrophil markers (CD177, CEACAM8, DEFA1, DEFA3, ELANE, MPO, FCGR3B, S100A8, S100A9, PTPRC, CXCR1, CXCR2); genes reported in literature to be expressed by neutrophils (SPP1, S100A8, S100A9, IL1B, FCER1G, CSF3R, CCL20, CXCL1, CXCL2, CXCL3, CXCL5, CXCL8, FAP, COL1A1, COL10A1, COL3A1, MMP11, MMP14, ITGA1, LUM, CXCL14, VCAN, MMP8, S100A12, ELL2, ISG15, TXNIP, SPI1, PTGS2, NFE2L2, APOA2, CD74, IFIT1, CCL4, CREM, MAFG, BHLHE40, HES4 [16], ITGAM, ITGAL, ITGA4, ITGB1, ITGB2, IL1B, IL6); anti-tumor markers (CCL3, TNF, ICAM1); pro-tumor markers (ARG1, MRC1, CCL17, CXCR4).
+- Five neutrophil-related genes (S100A8, S100A9, IL10, CSF3R, VCAN, CD74) were predominantly expressed in TNBC neutrophils.
+- We observed higher expression of MALAT1 and CSF3R, transcripts previously linked to NET formation [5].
+- The higher expression of MALAT1 [33] and CSF3R [34] in these cells has previously been associated with neutrophil extracellular trap (NET) formation; the cancer-promoting effects of NETs, specifically the aiding in pre-metastatic niche formation, angiogenesis induction and protection of circulating tumor cells through a direct interaction are well-described [11].
 ### PMC13593905 PMID:42774475 2026 Editorial: Integrative single-cell and spatial multiomics: charting cellular architecture and diseas
 - Single-cell analysis showed that the hub gene JAK1 was predominantly expressed in NK cells, whereas CSF1R was predominantly expressed by monocytes in gout and by macrophages in metabolic syndrome; the VISFATIN signaling pathway was highly active in both diseases.
-- In vitro experiments further confirmed elevated expression of JAK1 , CSF1R , and NAMPT , together with activation of the JAK–STAT pathway, in cell models of both diseases.
+- In vitro experiments further confirmed elevated expression of JAK1, CSF1R, and NAMPT, together with activation of the JAK–STAT pathway, in cell models of both diseases.

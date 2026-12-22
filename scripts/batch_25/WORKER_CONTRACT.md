@@ -43,6 +43,48 @@ floors your evidence has to clear.
    programme is thin, say so and return fewer claims. An invented claim is far
    worse than a missing one.
 
+## Inputs already prepared for you (read these first, do not repeat them)
+
+Python has already done the mechanical lookups for your programme, at no model
+cost. In your programme directory:
+
+* `prefetch_digest.md` is the starting point: curated OmniPath and SIGNOR edges
+  (all `PRIOR_RECOVERY`), Open Targets tractability and clinical candidates per
+  gene, terminated, withdrawn or suspended breast cancer trials matched to your
+  genes or their drugs, primary-study candidates by era, and exact full-text
+  sentences. Do not re-run those queries. Open `prefetch.json` only for a record
+  the digest points at. Many matched trials test a drug class (for example HER2
+  therapy) rather than this axis; judge relevance, never count trials as
+  evidence by number.
+* `undermind.json` names an Undermind deep search for this programme. Undermind
+  is a high-recall literature search that reads full texts. It found most of
+  the key papers and the counter-evidence that a keyword search missed, so use
+  it. A1 loads its tools with ToolSearch
+  (`select:mcp__Undermind__inspect_deep_searches,mcp__Undermind__ask_references,mcp__Undermind__get_reference_info`),
+  reads the finished search (`detail_level` standard, up to 40 papers), picks
+  the primary papers that bear on this axis, including those that argue
+  against it, and uses `ask_references` (four papers per call, at most three
+  calls) to obtain exact sentences. Undermind answers are a lead, not evidence.
+  Before a quote enters a claim, confirm it:
+  `python3 -I scripts/batch_25/fulltext.py <PMCID or PMID> "<quote>"`.
+  If it answers `found: true`, copy `verbatim_quote` and `source_passage` from
+  its output, because those are the paper's own characters, and keep
+  `retrieval_depth` `full_text_xml`. If it answers `found: false`, the quote is
+  not usable. A paper with no PMC full text can only be cited at `abstract`
+  depth, from the abstract text itself.
+
+## Cost discipline
+
+* Claim budget: A1 at most 14 claims, A2 at most 12, A3 at most 10, B at most 8
+  challenges. The depth floors need 6 unique primary sources in total, so spend
+  the budget on distinct sources and on counter-evidence, not on near
+  duplicates of the same finding.
+* Do not read a whole paper to find one sentence. Use the digest sentences,
+  `fulltext.py`, or `ask_references`.
+* Report progress with one short call at each stage:
+  `python3 -I scripts/batch_25/heartbeat.py <programme dir> <A1|A2|A3|B> <searching|reading|extracting|writing> <claims so far> "<a few words>"`.
+  The dashboard shows it. Finishing is detected from your output file.
+
 ## Direction, scratch files and the audit record
 
 * Every claim entry may carry `"supports_mechanism": false`. Set it on any claim
@@ -64,7 +106,7 @@ floors your evidence has to clear.
 
 ## Your tools
 
-`mcp__PubMed__*` for PubMed and PubMed Central full text, `mcp__bioRxiv__*`
+`mcp__Undermind__*` (see above), `mcp__PubMed__*` for PubMed and PubMed Central full text, `mcp__bioRxiv__*`
 for preprints, `mcp__Clinical_Trials__*` for ClinicalTrials.gov v2,
 `mcp__ChEMBL__*` for mechanism and bioactivity, `WebSearch` and `WebFetch`.
 Europe PMC is at `https://www.ebi.ac.uk/europepmc/webservices/rest/search`

@@ -42,6 +42,9 @@ from typing import Any
 
 import httpx
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fulltext import paragraphs  # noqa: E402
+
 OT = "https://api.platform.opentargets.org/api/v4/graphql"
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 CTGOV = "https://clinicaltrials.gov/api/v2/studies"
@@ -341,22 +344,16 @@ def passages(candidates: list[dict[str, Any]], brief: dict[str, Any]) -> list[di
     chosen = chosen[:MAX_FULLTEXT_PAPERS]
 
     def one(cand: dict[str, Any]) -> dict[str, Any] | None:
-        response = get(f"{EPMC}/{cand['pmcid']}/fullTextXML")
-        if response is None or not response.text.strip():
+        paragraph_list = paragraphs(cand["pmcid"])
+        if not paragraph_list:
             return None
-        try:
-            root = ET.fromstring(response.text)
-        except ET.ParseError:
-            return None
-        body = root.find(".//body")
-        if body is None:
-            return None
-        text = re.sub(r"\s+", " ", " ".join(body.itertext()))
-        sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", text)
         picked = []
-        for sentence in sentences:
-            if 60 <= len(sentence) <= 600 and pattern.search(sentence) and CELL_WORDS.search(sentence):
-                picked.append(sentence.strip())
+        for paragraph in paragraph_list:
+            for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])", paragraph):
+                if 60 <= len(sentence) <= 600 and pattern.search(sentence) and CELL_WORDS.search(sentence):
+                    picked.append(sentence.strip())
+                if len(picked) >= MAX_PASSAGES_PER_PAPER:
+                    break
             if len(picked) >= MAX_PASSAGES_PER_PAPER:
                 break
         if not picked:
