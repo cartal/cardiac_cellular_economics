@@ -248,6 +248,17 @@ class ProgrammeLiveRow(BaseModel):
     note: str = ""
 
 
+class SubagentRow(BaseModel):
+    """One research worker's latest reported state."""
+
+    programme_id: str
+    role: str
+    state: str = "queued"
+    claims: int | None = None
+    note: str = ""
+    updated: str = ""
+
+
 class BatchLiveStatus(BaseModel):
     """Canonical typed payload for the portable batch dashboard."""
 
@@ -256,6 +267,7 @@ class BatchLiveStatus(BaseModel):
     completed: int = 0
     active_batch_label: str = ""
     active_subagents: list[str] = Field(default_factory=list)
+    subagents: list[SubagentRow] = Field(default_factory=list)
     promote: int = 0
     revise: int = 0
     reject: int = 0
@@ -316,10 +328,22 @@ def render_batch_portfolio_status_html(status: BatchLiveStatus) -> str:
             '</tr>'
         )
 
-    subagents = (
-        "".join(f'<span class="agent">{_esc(a)}</span>' for a in status.active_subagents)
-        or '<span class="agent agent-idle">none running</span>'
-    )
+    def agent_chip(row: SubagentRow) -> str:
+        cls = {"done": "agent-done", "queued": "agent-idle"}.get(row.state, "agent-run")
+        count = f" {row.claims}" if row.claims is not None else ""
+        title = _esc(f"{row.note} {row.updated}".strip())
+        return (
+            f'<span class="agent {cls}" title="{title}">'
+            f"{_esc(row.programme_id)} {_esc(row.role)} {_esc(row.state)}{count}</span>"
+        )
+
+    if status.subagents:
+        subagents = "".join(agent_chip(r) for r in status.subagents)
+    else:
+        subagents = (
+            "".join(f'<span class="agent">{_esc(a)}</span>' for a in status.active_subagents)
+            or '<span class="agent agent-idle">none running</span>'
+        )
 
     wealth_pct = 0.0
     if status.initial_alpha > 0:
@@ -398,6 +422,8 @@ def render_batch_portfolio_status_html(status: BatchLiveStatus) -> str:
     padding: 2px 7px; margin: 0 5px 5px 0; border: 1px solid var(--hair);
     color: var(--ink2); }}
   .agent-idle {{ color: var(--faint); border-style: dashed; }}
+  .agent-run {{ border-color: var(--accent); color: var(--ink); }}
+  .agent-done {{ color: var(--dim); background: var(--sunk); }}
   table {{ width: 100%; border-collapse: collapse; }}
   th {{ font-size: 10px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
     color: var(--faint); text-align: left; padding: 0 8px 6px 0;

@@ -19,6 +19,7 @@ from pathlib import Path
 from nichecompass_agent.ui_templates import (
     BatchLiveStatus,
     ProgrammeLiveRow,
+    SubagentRow,
     render_batch_portfolio_status_html,
 )
 
@@ -112,6 +113,41 @@ def main() -> None:
             )
         )
 
+    # Per-subagent state: the latest heartbeat per role, else the output file.
+    roles = {
+        "A1": "phase_a_literature.json",
+        "A2": "phase_a_causal.json",
+        "A3": "phase_a_orthogonal.json",
+        "B": "phase_b_adversarial.json",
+    }
+    subagents: list[SubagentRow] = []
+    for programme_dir in sorted(p for p in batch_dir.iterdir() if p.is_dir()):
+        beats: dict[str, dict] = {}
+        progress = programme_dir / "progress.jsonl"
+        if progress.exists():
+            for line in progress.read_text(encoding="utf-8").splitlines():
+                try:
+                    beat = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                beats[beat["role"]] = beat
+        for role, filename in roles.items():
+            beat = beats.get(role)
+            done = (programme_dir / filename).exists()
+            if beat is None and not done:
+                continue
+            subagents.append(SubagentRow(
+                programme_id=programme_dir.name.split("_")[0],
+                role=role,
+                state="done" if done else beat["state"],
+                claims=(beat or {}).get("claims"),
+                note=(beat or {}).get("note", ""),
+                updated=(beat or {}).get("t", ""),
+            ))
+    # Only show finished workers while others are still running.
+    if any(r.state != "done" for r in subagents):
+        subagents = [r for r in subagents if r.state != "done"] + [r for r in subagents if r.state == "done"][:6]
+
     ledger_path = batch_dir / "online_fdr_ledger.json"
     alpha_wealth, initial_alpha, tests = 0.025, 0.05, 0
     if ledger_path.exists():
@@ -126,6 +162,7 @@ def main() -> None:
         completed=promote + revise + reject,
         active_batch_label=args.active,
         active_subagents=args.subagent,
+        subagents=subagents,
         promote=promote,
         revise=revise,
         reject=reject,
