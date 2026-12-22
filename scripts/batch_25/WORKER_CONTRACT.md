@@ -43,6 +43,25 @@ floors your evidence has to clear.
    programme is thin, say so and return fewer claims. An invented claim is far
    worse than a missing one.
 
+## Direction, scratch files and the audit record
+
+* Every claim entry may carry `"supports_mechanism": false`. Set it on any claim
+  whose own text reports opposite, null, negative or attribution-contradicting
+  evidence for this programme. The runner counts every claim as support unless
+  you say otherwise, so an unmarked adverse claim inflates the programme's
+  independent-support and source counts. Keep adverse material you also want
+  Phase B to see in a top-level `counter_evidence_for_phase_b` list as well.
+* Put scratch scripts and downloads under `/tmp/<your conversation_id>`, never
+  in the repository. Only your one output JSON is written there.
+* `agent_audit_trail` is normalised by the assembler. Keep to the fields shown
+  below; anything extra is preserved under notes, not lost.
+* The Open Targets v4 schema no longer has `Target.knownDrugs`; use
+  `drugAndClinicalCandidates`. Reactome's REST API and CPTAC/PDC and PaxDb are
+  refused by the network policy: use the `sci-bio-pathways` skill for Reactome,
+  and report CPTAC/PaxDb as a gap, not a negative result. The PubMed MCP
+  rate-limits parallel calls, so Europe PMC and NCBI E-utilities by `curl` are
+  more reliable for era-stratified passes.
+
 ## Your tools
 
 `mcp__PubMed__*` for PubMed and PubMed Central full text, `mcp__bioRxiv__*`
