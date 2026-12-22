@@ -1,0 +1,218 @@
+{
+ "adversarial_challenges": [
+  {
+   "category": "competing_ligand_or_signal",
+   "description": "The programme names HCAR1 as a sensor of D-lactic acid, but the direct pharmacology of HCAR1 is L-selective at the receptor's canonical Gi/o-coupled readout. In HeLa cells expressing HCAR1, L-lactate inhibited forskolin-stimulated cAMP formation more actively than D-lactate, and the same passage calls D-lactate's inhibition of cAMP accumulation weak. The sensor arm of the programme is therefore assigned to a receptor whose measured preference is for the stereoisomer the programme does not nominate, while the tumour's abundant glycolytic L-lactate remains an uncontrolled competing agonist at the same receptor.",
+   "severity": "MAJOR",
+   "source_id": "PMID:26208712",
+   "verbatim_quote": "We observed dose-dependent inhibition of cAMP formation by lactate treatment in forskolin-stimulated cells and found L-lactate to be a more active agonist than D-lactate (Fig. 5c).",
+   "source_passage": "tein level observed via Western blot (Fig. 5b). We confirmed the functionality of HCAR1 expressed in HeLa cells by assessing cAMP formation and Erk phosphorylation [22]. Because HCAR1 is a Gi/o-coupled receptor that inhibits adenylate cyclase, we measured the inhibition of cAMP accumulation by lactate (10–20 mM) in forskolin-stimulated HeLa cells. We observed dose-dependent inhibition of cAMP formation by lactate treatment in forskolin-stimulated cells and found L-lactate to be a more active agonist than D-lactate (Fig. 5c). Stimulating the cells with L-lactate also triggered MAPK signalling (Fig. 5d) within 5 min, as described previously [22]. In contrast to its weak inhibition of cAMP accumulation, D-lactate strongly stimulated Erk phosphorylation compared to L-lactate, which showed moderate Erk pathway activation. These observations suggest that L- and D-lactate ma",
+   "suggested_revision": "Re-specify the sensor arm with a stereoisomer-resolved potency comparison: measure HCAR1-dependent cAMP and ERK responses in primary human tumour-associated macrophages to D- and L-lactate across the concentration range actually present in breast tumour interstitium, and show that D-lactate contributes a response that L-lactate at its own far higher local concentration does not already saturate.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_007",
+     "target_source_id": "10.1101/2025.10.28.685091",
+     "weakness_type": "weak_agonist_treated_as_sensor",
+     "critique_summary": "The claim rests on an unrefereed preprint in a colonic epithelial line and concedes that L-lactate is more potent and faster, yet it is entered as support for a D-lactate sensor. Independent peer-reviewed pharmacology in the same receptor shows the same rank order, so the programme's nominated agonist is the weaker one at the canonical pathway."
+    },
+    {
+     "target_claim_id": "deep_causal_004",
+     "target_source_id": "PMID:36239154",
+     "weakness_type": "stereoisomer_and_dose_gap",
+     "critique_summary": "Dietary D-lactate acting through GPR81 in a global knockout at pharmacological oral doses does not establish that the far smaller glyoxalase-derived D-lactate pool in a tumour niche reaches HCAR1 occupancy, especially where L-lactate competes at tens of millimolar."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand_or_signal",
+   "description": "The signal the programme attributes to EMT-cell HAGH or HAGHL is a metabolite with a large and well-described competing source. The glycolytic lactate that dominates the tumour microenvironment is the L isomer, whereas D-lactate is characteristically bacterial, and circulating D-lactate in humans is also raised in diabetic ketoacidosis and after small bowel resection. Spatial transcriptomics cannot distinguish D-lactate arising locally from a glyoxalase reaction in an EMT cell from D-lactate of systemic or microbial origin that perfuses the whole niche, so the sender assignment is not identified by the data.",
+   "severity": "MAJOR",
+   "source_id": "PMID:36615018",
+   "verbatim_quote": "The lactate produced here is the L-lactate isomer, whereas bacterial cells typically produce D-Lactate [2].",
+   "source_passage": "n what can be met through aerobic glycolysis alone. Hence, rather than pyruvate being converted to acetyl CoA and transported into the mitochondrion to enter the Krebs Cycle, pyruvate is reduced to lactate [1]. This results in a faster rate of production of nicotinamide adenine dinucleotide (NAD+) and adenosine triphosphate ATP in mammalian cells. The lactate produced here is the L-lactate isomer, whereas bacterial cells typically produce D-Lactate [2]. In humans, blood lactate concentrations are assessed routinely in sports sciences to establish the relative intensity of effort. Circulating lactate levels range from 0.2 to 2.3 mmol/L at rest in healthy individuals, and potentially rise to >25 mmol/L during maximal exercise [3,4].",
+   "suggested_revision": "Measure D-lactate directly and spatially: chiral mass spectrometry or chiral NMR on matched tumour interstitial fluid, plasma and adjacent normal breast, with a stereoisomer-resolved gradient around HAGH-high or HAGHL-high regions. Without a local D-lactate gradient that exceeds the systemic concentration, the programme should be reformulated as an enzyme co-expression module rather than a paracrine metabolite-sensor axis.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_008",
+     "target_source_id": "PMID:28916747",
+     "weakness_type": "signal_source_not_isolated",
+     "critique_summary": "Cultured MDA-MB-231 cells making D-lactate under imposed methylglyoxal stress show the pathway exists, but say nothing about whether tumour cells are the dominant D-lactate source in vivo against systemic and microbial D-lactate."
+    },
+    {
+     "target_claim_id": "deep_causal_001",
+     "target_source_id": "PMID:28916747",
+     "weakness_type": "signal_source_not_isolated",
+     "critique_summary": "The same high-glucose culture result is re-entered as the causal enzyme-to-metabolite step without any in vivo measurement of the D-lactate pool in breast tissue."
+    }
+   ]
+  },
+  {
+   "category": "upstream_collinearity",
+   "description": "The rate-determining node for cellular D-lactate output is GLO1 (glyoxalase 1), not the programme's HAGH or HAGHL. Chiral NMR in cancer cells shows that deleting GLO1 abolishes glucose-derived D-lactate altogether and that re-expressing GLO1 restores it, so D-lactate flux tracks the upstream enzyme. HAGH and HAGHL were selected by the MEBOCOST prior as the annotated producers, but their expression is collinear with the whole glyoxalase and glycolytic programme; neither Phase A claim shows that varying HAGH or HAGHL while holding GLO1 and glycolytic rate fixed changes extracellular D-lactate.",
+   "severity": "MAJOR",
+   "source_id": "PMID:34742347",
+   "verbatim_quote": "A GLO1-deleted parental cell line (3553T3) showed no production of d-lactate from glucose while re-expression of GLO1 resulted in higher production of d-lactate.",
+   "source_passage": "A suspension of freshly isolated red blood cells exposed to 5mM glucose produced l-lactate as expected but very little d-lactate. To evaluate the utility of the chiral NMR shift reagent, methylglyoxal was then added to red cells along with glucose to stimulate the production of d-lactate via the glyoxalate pathway. In this case, both d-lactate and l-lactate were produced and their NMR chemical shifts assigned. NSCLC cell lines with different expression levels of GLO1 produced both l- and d-lactate after incubation with glucose and glutamine alone. A GLO1-deleted parental cell line (3553T3) showed no production of d-lactate from glucose while re-expression of GLO1 resulted in higher production of d-lactate.",
+   "suggested_revision": "Run a double-perturbation design in breast cancer cells: knock down HAGH and HAGHL separately on a fixed GLO1 background, and knock down GLO1 on a fixed HAGH background, with chiral measurement of intracellular and secreted D-lactate in each arm. Also test whether HAGHL has glyoxalase II catalytic activity at all, since no Phase A claim demonstrates it.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_002",
+     "target_source_id": "PMID:41750552",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "Glo2 silencing and overexpression move intracellular D-lactate in prostate cells, but GLO1 and glycolytic flux were not held fixed and the D-lactate measured is intracellular, so this does not establish HAGH as the node that sets an extracellular paracrine signal."
+    },
+    {
+     "target_claim_id": "deep_orth_008",
+     "target_source_id": "PMID:28916747",
+     "weakness_type": "prior_mask_enzyme_not_isolated",
+     "critique_summary": "The claim itself concedes that HAGH and HAGHL were not identified specifically; the glyoxalase system as a whole, with GLO1 as its determining step, is what was measured."
+    },
+    {
+     "target_claim_id": "deep_lit_002",
+     "target_source_id": "PMID:41972161",
+     "weakness_type": "activity_not_demonstrated",
+     "critique_summary": "HAGHL is called oncogenic from proliferation and invasion assays, with no measurement of glyoxalase II activity or D-lactate output, so the sender enzyme of a metabolite programme is supported only as a generic growth gene."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "In breast cancer the documented site of HCAR1 function is the tumour cell, not the macrophage. GPR81 is highly expressed in breast cancer lines but not in normal breast epithelium, and knocking it down in the tumour cell reduces proliferation, tumour growth, migration and invasion, an autocrine tumour-cell-autonomous loop. Phase A's own protein-level claim places GPR81 in tumour cells and adipocytes with only weak stromal signal, and HPA records no HCAR1 antibody and no monocyte or macrophage transcript. The receiver assignment of the programme is therefore carried by one non-tumour mouse study and a prognostic correlation, against direct breast evidence that the receptor acts in the sender compartment.",
+   "severity": "MAJOR",
+   "source_id": "PMID:35428832",
+   "verbatim_quote": "We found that GPR81 is highly expressed in breast cancer cell lines but not in normal breast epithelial cells. Knockdown of GPR81 decreased breast cancer cell proliferation, and tumor growth.",
+   "source_passage": "ed receptor 81 (GPR81) under physiological conditions. However, the pathological role of GPR81 in cancer remains unclear. Here, we show that GPR81 regulates the malignant phenotype of breast cancer cell by reprogramming energy metabolism. We found that GPR81 is highly expressed in breast cancer cell lines but not in normal breast epithelial cells. Knockdown of GPR81 decreased breast cancer cell proliferation, and tumor growth. Mechanistically, glycolysis and lactate-dependent ATP production were impaired in GPR81-silenced breast cancer cells. RNA sequencing accompanied by Gene Ontology enrichment analysis further demonstrated a significant decrease in genes associated with cell motility and silencing of GPR81 suppressed cell migration and invasion. Notably, histological",
+   "suggested_revision": "Attribute the sensor by cell type before the axis is accepted: macrophage-conditional Hcar1 deletion in a syngeneic breast tumour model, with the tumour-cell-autonomous arm preserved, plus HCAR1 protein detection in CD68-positive or CD163-positive cells in human breast tissue. If the phenotype is lost only when the tumour-cell receptor is removed, the programme should be re-specified as autocrine rather than EMT-to-macrophage.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_009",
+     "target_source_id": "PMID:36239154",
+     "weakness_type": "observational_misattribution_of_receiver",
+     "critique_summary": "Peritoneal macrophages in a global GPR81 knockout under endotoxic shock are the only direct support for a macrophage HCAR1 response; the setting is non-tumour, the knockout is not cell-restricted, and breast evidence puts the receptor on the tumour cell."
+    },
+    {
+     "target_claim_id": "deep_orth_004",
+     "target_source_id": "PMID:33178603",
+     "weakness_type": "correlative_attribution",
+     "critique_summary": "MCT1-positive CD163-positive macrophages at the invasive margin is a co-stain and a survival association; it neither measures lactate uptake by those macrophages nor distinguishes the stereoisomer, so it cannot stand in for receiver-side sensing of D-lactate."
+    }
+   ]
+  },
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "The direction of the EMT-to-macrophage axis is inverted in the best-matched breast experiment. Lactate-activated human macrophages secrete CCL5 through Notch signalling and, in co-culture, drive loss of E-cadherin and gain of vimentin and N-cadherin in breast cancer cells, with anti-CCL5 antibody abolishing the transition. In that model the macrophage is upstream and the EMT state is the response, and the mediator is a protein chemokine acting on CCR5, not a metabolite acting on HCAR1 or SLC16A1. A spatial co-occurrence of an EMT state and macrophages at the invasive margin is therefore equally consistent with the opposite direction of causation.",
+   "severity": "MAJOR",
+   "source_id": "PMID:29299159",
+   "verbatim_quote": "These results indicated that CCL5 was the cytokine responsible for breast cancer EMT induced by lactate-activated THP-1 macrophages.",
+   "source_passage": "metastasis is the epithelial-mesenchymal transition (EMT). We next assessed the impact of lactate-activated macrophages on breast cancer cell EMT. After co-cultured with lactate-activated THP-1 macrophages for 72 h, most luminal MCF-7 cells lost their epithelial honeycomb-like morphology and obtained a spindle-like shape (Supplementary Figure 11). Along with the morphological changes, the expression of epithelial marker E-cadherin was decreased, whereas the expression of mesenchymal markers (vimentin and N-cadherin) were greatly increased (Figure 3B). Addition of anti-CCL5 neutralizing antibody to the co-culture system inhibited MCF-7 cell EMT. These results indicated that CCL5 was the cytokine responsible for breast cancer EMT induced by lactate-activated THP-1 macrophages.",
+   "suggested_revision": "Break the loop directionally: compare tumours in which HAGH or HAGHL is deleted in the EMT compartment against tumours in which macrophage CCL5 or CCR5 is blocked, and ask which perturbation removes the spatial co-localisation. The programme as written should carry an explicit statement that the EMT state may be downstream of, rather than upstream of, the macrophage.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_005",
+     "target_source_id": "PMID:41750552",
+     "weakness_type": "opposite_functional_direction",
+     "critique_summary": "The claim's own text calls the D-lactate effect on EMT tumour-cell-autonomous, which makes EMT the receiver of the metabolite rather than its sender, and no macrophage is present in the study."
+    },
+    {
+     "target_claim_id": "deep_causal_003",
+     "target_source_id": "PMID:42150332",
+     "weakness_type": "no_direction_evidence",
+     "critique_summary": "Enrichment of HAGHL in malignant over stromal cells in a prognostic signature paper establishes neither an EMT subset nor any direction of signalling towards macrophages."
+    },
+    {
+     "target_claim_id": "deep_orth_002",
+     "target_source_id": "PMID:41972161",
+     "weakness_type": "mediator_substitution",
+     "critique_summary": "The one atlas in which the HAGHL-high to macrophage direction recurs resolves the mediator as MIF-CD74 and other protein ligand-receptor pairs, which is the same substitution of a protein mediator for the metabolite seen here."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "A live sweep of ClinicalTrials.gov v2 for terminated, withdrawn and suspended studies of these targets returns one human study of GPR81 (HCAR1) expression, and it was terminated after enrolling 180 participants with the stated reason that results were not as hypothesized. It is a cervical biomarker study in healthy volunteers rather than breast cancer, so it does not refute the axis, but it is the only human registry precedent for GPR81 as a measurable biomarker and its outcome was negative. No registry study tests HAGH, HAGHL or D-lactate in breast cancer in any status.",
+   "severity": "MINOR",
+   "source_id": "NCT03039868",
+   "verbatim_quote": "\"overallStatus\":\"TERMINATED\",\"whyStopped\":\"results were not as hypothesized\"",
+   "source_passage": "{\"protocolSection\":{\"identificationModule\":{\"nctId\":\"NCT03039868\",\"briefTitle\":\"Use of Pap Smear Derived Cells to Analyze the Expression of SLC6A14 and GPR81 Genes\"},\"statusModule\":{\"overallStatus\":\"TERMINATED\",\"whyStopped\":\"results were not as hypothesized\"},\"descriptionModule\":{\"briefSummary\":\"SLC6A14 may serve as a biomarker for cervical dysplasia or cervical cancer.\"},\"conditionsModule\":{\"conditions\":[\"Healthy Volunteer\"]},\"designModule\":{\"enrollmentInfo\":{\"count\":180}}}}",
+   "suggested_revision": "State the clinical precedence honestly as empty for this axis, and treat the single negative GPR81 biomarker study as a caution against biomarker-grade claims for HCAR1 expression. Any translational framing should be limited to the receiver-side transporter, which is the only node with a clinical agent.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OpenTargets:ENSG00000063854+ENSG00000103253+ENSG00000196917",
+     "weakness_type": "absence_of_records_counted_as_support",
+     "critique_summary": "The claim is marked as supporting the mechanism while its own text says there is no clinical precedence for these targets; a registry record of no candidate supports nothing, and the live sweep adds a terminated GPR81 biomarker study that the Open Targets view does not show."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "The only node of this programme with a clinical agent is SLC16A1, and that programme neither reached breast cancer nor cleared safety. The first-in-human MCT1 inhibitor AZD3965 ran a single phase I study whose expansion was confined to diffuse large B-cell lymphoma and Burkitt lymphoma, with no breast cohort in any registry record, and Phase A's own entry records dose-limiting ocular toxicity, a grade 3 cardiac troponin rise and grade 3 acidosis. Because MCT1 in macrophages is reported to serve a mitochondrial lactate shuttle whose loss drives M1-like polarisation, pharmacological MCT1 blockade would also act on the receiver cell in the direction opposite to the one the programme implies, on top of an unrelated systemic toxicity profile.",
+   "severity": "MAJOR",
+   "source_id": "NCT01791595",
+   "verbatim_quote": "In Part 2, the dose found to be safe in Part 1 is given to patients with diffuse large B-cell lymphoma (DLBCL) and Burkitt's lymphoma (BL).",
+   "source_passage": "The main aims of this clinical study are to find out the maximum dose that can be given safely to patients, the potential side effects of the drug and how they can be managed and what happens to AZD3965 inside the body.\n\nAZD3965 is a type of drug called a monocarboxylate transporter 1 inhibitor which is being used to stop the growth of cancer cells and kill cancer cells by blocking the action of one of the proteins involved in moving chemical compounds in and out of the cells of the body. This will be the first time that this type of drug has been given to patients.\n\nThe drug is a capsule and is taken daily. The study is in two parts. In Part 1 of the study, small groups of patients are treated at increasing doses to find the highest safe dose and best dose to give to patients in Part 2 of the study. It is planned that 40 patients will be entered into Part 1 of the trial.\n\nIn Part 2, the dose found to be safe in Part 1 is given to patients with diffuse large B-cell lymphoma (DLBCL) and Burkitt's lymphoma (BL). It is planned that 20 patients will be entered into Part 2 of the trial.",
+   "suggested_revision": "Do not present SLC16A1 as the tractable handle on this axis. If a receiver-side intervention is to be proposed, it must be stereoisomer-selective and macrophage-restricted, and it must be tested against the documented pro-inflammatory consequence of macrophage MCT1 loss rather than assuming an immunosuppressive switch.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_005",
+     "target_source_id": "PMID:33178603",
+     "weakness_type": "correlation_to_clinical_target_gap",
+     "critique_summary": "A survival association of MCT1-positive macrophages is used to place SLC16A1 on the receiver, but the only clinical test of MCT1 inhibition never entered breast cancer and stopped at dose-limiting ocular, cardiac and acidosis events."
+    },
+    {
+     "target_claim_id": "deep_causal_006",
+     "target_source_id": "PMID:40660708",
+     "weakness_type": "opposite_functional_direction",
+     "critique_summary": "This claim is marked as support although its own passage reports that blocking MCT1 exacerbates M1-like polarisation and that MCT1 is mainly mitochondrial rather than on the plasma membrane, which contradicts a plasma-membrane sensor of extracellular D-lactate on the receiver cell."
+    }
+   ]
+  }
+ ],
+ "direction_corrections": {
+  "deep_causal_006": "Marked as support although its own passage reports that MCT1 is mainly localised in mitochondria and that blocking MCT1 exacerbates LPS-induced M1-like polarisation, the opposite of the receiver-side response the programme implies; the same source is marked as not supporting the mechanism at deep_lit_004.",
+  "deep_lit_002": "Marked as support although its own quote calls HAGHL 'the key Macrophage gene', assigning the sender enzyme to the receiver cell type rather than to the specified EMT sender, and describes hydrolysis to 'lactate' without any stereospecificity or D-lactate measurement.",
+  "deep_lit_005": "Marked as support although its own text states that Glo2-derived D-lactate acts tumour-cell-autonomously to drive EMT with no macrophage present, which makes the EMT state the receiver of the metabolite and inverts the specified EMT-sender to macrophage-receiver direction.",
+  "deep_causal_013": "Marked as support although its own text states that HAGH, HAGHL, HCAR1 and SLC16A1 have no clinical candidate recorded and that absence of records is not clearance, so the claim establishes no support for the mechanism."
+ },
+ "counter_evidence_for_phase_b": [],
+ "status": "complete",
+ "agent_audit_trail": {
+  "agent_role": "adversarial_cross_examiner",
+  "conversation_id": "14_hbc_d_lactate_mebocost_gp_B",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+  "queries_executed": [
+   "passages.py search: D-lactate stereoselectivity MCT1 transport",
+   "passages.py search: GPR81 agonist potency L-lactate D-lactate EC50",
+   "passages.py search: L-lactate more active agonist than D-lactate GPR81 cAMP",
+   "passages.py search: bacterial cells typically produce D-lactate L-lactate isomer",
+   "passages.py search: D-lactate plasma bacterial origin short bowel",
+   "passages.py search: D-lactate much lower concentration than L-lactate cancer cells",
+   "passages.py search: HAGHL lacks glyoxalase II activity",
+   "passages.py search: HAGHL catalytic activity substrate unknown",
+   "passages.py search: HCAR1 knockdown breast cancer cells proliferation autocrine",
+   "passages.py search: lactate activated macrophages promoted EMT migration invasion co-culture",
+   "passages.py search: lactate activated THP-1 macrophages MCF-7 mesenchymal markers vimentin increased",
+   "passages.py search: EMT mesenchymal cells glyoxalase expression",
+   "passages.py search: MCT1 L-lactate transporter inhibitor AZD3965 efficacy",
+   "passages.py search: AZD3965 dose-limiting toxicity",
+   "passages.py read PMID:29299159",
+   "ClinicalTrials.gov v2 query.term=AZD3965 filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=MCT1 inhibitor filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=GPR81 filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=lactate breast cancer filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=syrosingopine filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.intr=AZD3965 all statuses",
+   "ClinicalTrials.gov v2 record NCT03039868",
+   "ClinicalTrials.gov v2 record NCT01791595"
+  ],
+  "era_strata": {
+   "2024_2026": 0,
+   "2019_2023": 3,
+   "pre_2019": 2,
+   "registry_records": 2
+  },
+  "claims_returned": 7,
+  "claims_rejected_by_self": 3,
+  "notes": "Seven challenges, each quote verified as a byte-for-byte substring of its source passage by script. Live ClinicalTrials.gov v2 sweep of AZD3965, MCT1 inhibitor, GPR81, syrosingopine and lactate in breast cancer, filtered to TERMINATED, WITHDRAWN and SUSPENDED, returned no trial of HAGH, HAGHL, HCAR1 or D-lactate in breast cancer; the prefetch digest's matched-trial section was likewise empty. The only relevant registry hits are NCT03039868, a GPR81 expression study terminated because results were not as hypothesized (cervical, healthy volunteers, so not a refutation of this axis), and NCT01791595, the single first-in-human MCT1 inhibitor study, whose expansion cohorts were lymphoma and not breast cancer. Three further lines of attack were dropped for want of a defensible primary passage: that HAGHL may not have glyoxalase II catalytic activity at all (no paper in the index measures it, which is itself a gap rather than a negative result); a quantitative ratio of D- to L-lactate in breast tumour interstitium (no measurement found); and whether the 10x Xenium targeted breast panel carries HAGH, HAGHL and HCAR1 probes at all, which could not be checked from permitted sources. No CRITICAL severity is assigned: the evidence assembled undercuts the sender enzyme, the stereochemistry of the sensors, the receiver attribution and the direction of causation, but none of it directly refutes the existence of a D-lactate signal from tumour cells to macrophages in breast carcinoma. Era split of the sources I cite: none from 2024 to 2026 (the recent papers in the index were already used by Phase A and the recent counter-evidence they found is cited through direction_corrections instead), three from 2019 to 2023, two before 2019, and two live registry records. No tool was refused by permissions."
+ }
+}

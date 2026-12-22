@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: CXCL13_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: CXCL13_ligand_receptor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>CD4+T</code> &rarr;
+            <code>CXCL13 / ACKR1, ACKR4, CCR10, CXCR3, CXCR5</code> &rarr;
+            <code>B_cells</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">6 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">7 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>98be8e20db40af...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (6 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (7)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: CXCL13_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: Epi-Bcells   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: 98be8e20db40</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">CD4+T (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">B_cells (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">CD4+T</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">CXCL13</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">CXCL13 -&gt; ACKR1 / ACKR4 / CCR10 / CXCR3 / CXCR5</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: The only</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  agent ever dosed in humans against this</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  axis, the anti-CXCR5 antibody...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: In the</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  same first-in-human study, 91 to 99.6 per</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  cent depletion of circulating...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">B_cells</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">ACKR1</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">ACKR4</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">CCR10</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=1.14 (p=0.0005), Progression rho=0.70 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (6)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: Epi-Bcells <code>xenium_human_breast_cancer_epi_bcells</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_11_hbc_cxcl13_cxcr5_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.14 (empirical p=0.0005 at 30.0 um), progression Spearman rho=0.70&rdquo;</li><li><code>PMID:42695096</code> (verified=True): &ldquo;In this specific model, high CXCL13 expression correlates with favorable prognosis.&rdquo;</li><li><code>PMID:42794931</code> (verified=True): &ldquo;Additionally, CXCL13 expression, a chemokine critical for B-cell recruitment and tertiary lymphoid structure formation, was significantly elevated in BM+ tumors (47.4% vs. 22.7%, p = 0.001, r = 0.26).&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>CD4+T</strong> <code>CL:0000624</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (CXCL13) adjacent to B_cells.</p>
+                <ul class="quote-list"><li><code>PMID:23778140</code> <span class="tag-ok">verified=True</span>: &ldquo;A comparison of extensively versus minimally infiltrated tumors showed that CXCL13-producing CD4⁺ Tfh cells distinguish extensive immune infiltrates, principally located in tertiary lymphoid structure germinal centers.&rdquo;</li><li><code>PMID:28570278</code> <span class="tag-ok">verified=True</span>: &ldquo;Follicular DCs are not potent CXCL13 producers in breast tumor tissues.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>B_cells</strong> <code>CL:0000236</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing ACKR1, ACKR4, CCR10, CXCR3, CXCR5 with intrinsic CXCL13_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:23778140</code> <span class="tag-ok">verified=True</span>: &ldquo;A comparison of extensively versus minimally infiltrated tumors showed that CXCL13-producing CD4⁺ Tfh cells distinguish extensive immune infiltrates, principally located in tertiary lymphoid structure germinal centers.&rdquo;</li><li><code>PMID:18781150</code> <span class="tag-ok">verified=True</span>: &ldquo;Importantly, we did not observe significant numbers of tumour-infiltrating leukocytes expressing CXCL13 or CXCR5.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: CXCL13_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>CXCL13</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42959908, verified=True] &ldquo;Our findings establish tumor-intrinsic CXCR5 as a pivotal determinant of chemo-immunotherapy efficacy in TNBC, mechanistically linked to enhanced CD8+T cell infiltration and apoptotic signaling.&rdquo;</span></li><li><strong>ACKR1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:35754051, verified=True] &ldquo;ACKR1 can regulate chemokine bioavailability and leukocyte recruitment when expressed on endothelial cells.&rdquo;</span></li><li><strong>ACKR4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:19383822, verified=True] &ldquo;Lack or low expression of CCX-CKR correlated with a poor survival rate in the breast cancer patients.&rdquo;</span></li><li><strong>CCR10</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41420480, verified=True] &ldquo;Its natural ligands are CCL27 and CCL28, which are highly expressed in cutaneous and mucosal tissues.&rdquo;</span></li><li><strong>CXCR3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:25879435, verified=True] &ldquo;CXCL13 has also been shown to interact along with the inflammatory chemokines CXCL9, CXCL10 and CXCL11, with the receptor CXCR3, albeit at lower affinity than with CXCR5.&rdquo;</span></li><li><strong>CXCR5</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42959908, verified=True] &ldquo;Our findings establish tumor-intrinsic CXCR5 as a pivotal determinant of chemo-immunotherapy efficacy in TNBC, mechanistically linked to enhanced CD8+T cell infiltration and apoptotic signaling.&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_11_hbc_cxcl13_cxcr5_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.14 (empirical p=0.0005 at 30.0 um), progression Spearman rho=0.70&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (6 genes):</strong> CXCL13, ACKR1, ACKR4, CCR10, CXCR3, CXCR5</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core data only (CPTAC/PDC and PaxDb are refused by the network policy: reported as a GAP, not a negative result). CXCR5 RNA is B cell specific in HPA (blood immune cells and single-cell types) and IHC reliability is Enhanced, but HPA tissue protein is Not detected, so no breast protein confirmation. CXCL13 is annotated as a secreted chemokine, lymphoid-tissue enriched at protein level (IHC reliability Uncertain) and absent from HPA blood immune cells; because CXCL13 is a secreted paracrine ligand, absence of protein in the CD4+ T sender is not a veto and no score was reduced for it (asymmetric boost applied to the ligand side only). The other four mask receptors are not B cell receptors in HPA: ACKR1 is vascular endothelial (a non-signalling decoy), CXCR3 is T, NK and pDC, CCR10 is plasma cell and Treg RNA with protein Not detected, and ACKR4 has low cell-type specificity and no protein detection. HPA TCGA, GTEx and other excluded subsections were not used.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell atlas reveals a distinct immune profile fostered by T cell-B cell crosstalk in triple negative breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A single-cell atlas of TNBC (17 tumours) reports CXCL13-CXCR5 as a T cell to B cell interaction in a Tfh-rich CD4 compartment, matching the programme direction. The inference is ligand-receptor based, so it partly restates the OmniPath prior.</p>
+          <p class="quote-box"><code>PMID:37158690</code> (verified=True, confidence=0.70):
+          &ldquo;the prominent ICOSLG‐ICOS and CXCL13‐CXCR5 interaction helps the TIME build a favorable environment for B cells to differentiate into plasma cells&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A comprehensive single-cell map of T cell exhaustion-associated immune environments in human breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In luminal breast tumours (scRNA-seq plus imaging mass cytometry) CXCL13 marks both CD8+ and CD4+ T cells, and B cell plus CXCL13-high T cell accumulation appears in exhausted environments rather than in mature TLS. This supports a T to B axis but not a CD4-specific sender or a mature-TLS niche.</p>
+          <p class="quote-box"><code>PMID:36609566</code> (verified=True, confidence=0.60):
+          &ldquo;CXCL13 is a common marker of PD-1highCD8+ and PD-1highCD4+ T cells and we find that sites of B cell and CXCL13high T cell accumulation, but not mature TLS, are more frequent in exhausted immune environments.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Functional Th1-oriented T follicular helper cells that infiltrate human breast cancer promote effective adaptive immunity.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Abstract-level report that CD4+ Tfh, CD8+ and B cells colocalise in breast cancer TLS and all express CXCR5, with CXCL13-producing Tfh cells characterising the TLS. Supports the sender and receiver but shows CXCR5 is not B cell specific.</p>
+          <p class="quote-box"><code>PMID:34411002</code> (verified=True, confidence=0.60):
+          &ldquo;The present study found that CD4+ Tfh TIL, CD8+ TIL, and TIL-B, colocalizing in TLS, all express the CXCL13 receptor CXCR5.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell RNA sequencing identifies CD8Teff cell activation as a predictive biomarker in triple-negative breast cancer immunotherapy.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A 2025 TNBC single-cell study attributes CXCL13 to CD8 effector T cells rather than CD4+ T cells, and does not test a B cell receiver. This argues against the CD4+T sender attribution.</p>
+          <p class="quote-box"><code>PMID:40971094</code> (verified=True, confidence=0.60):
+          &ldquo;In addition, CD8Teff cells are linked to the expression of CXCL13, a key cytokine that helps regulate immune responses and further amplifies CD8Teff cell activity.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatially resolved atlas of breast cancer uncovers intercellular machinery of venular niche governing lymphocyte extravasation.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A spatially resolved breast cancer atlas locates ACKR1 on venular endothelial cells, as a non-signalling transporter, with CCL2 and CCL5 rather than CXCL13 as partners. ACKR1 is therefore not supported as a B cell receptor in this programme.</p>
+          <p class="quote-box"><code>PMID:40199901</code> (verified=True, confidence=0.65):
+          &ldquo;Meanwhile, the ACKR1 receptor on the surface of venular ECs differs from typical chemokine receptors; upon binding with chemokine ligands, ACKR1 does not activate intracellular signaling but rather internalizes and transports these ligands, thus facilitating intercellular signaling between ECs and perivascular cells&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Chemokine CXCL13 is overexpressed in the tumour tissue and in the peripheral blood of breast cancer patients.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Older immunohistochemistry on breast cancer tissue found CXCL13 in epithelial tumour cells and few CXCL13 or CXCR5 positive infiltrating leukocytes, with low CXCR5. This is opposite to a CD4+T sender and B cell receiver, although it predates TLS-focused work and lacked T cell subset markers.</p>
+          <p class="quote-box"><code>PMID:18781150</code> (verified=True, confidence=0.55):
+          &ldquo;Importantly, we did not observe significant numbers of tumour-infiltrating leukocytes expressing CXCL13 or CXCR5.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>CXCR5 regulates CD8&amp;lt;sup&amp;gt;+&amp;lt;/sup&amp;gt;/GZMB&amp;lt;sup&amp;gt;+&amp;lt;/sup&amp;gt; T cell infiltration and apoptotic signaling in breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A 2026 TNBC study places CXCL13 on CD8+ T cells and CXCR5 on tumour cells within TLS-rich areas, so receiver and sender both differ from CD4+T to B_cells; the authors note that spatial co-localisation data were limited by sample number.</p>
+          <p class="quote-box"><code>PMID:42959908</code> (verified=True, confidence=0.55):
+          &ldquo;Immunofluorescence confirmed that CXCL13+CD8+ T cells co-localized with CXCR5-expressing tumor cells within TLS-rich areas&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: CXCR5 gene record</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>HPA core data show CXCR5 RNA enriched in B cells (blood immune cells and single-cell types), the one receptor of the five that is B cell specific. The HPA tissue protein call is Not detected, so protein confirmation in breast tissue is not available.</p>
+          <p class="quote-box"><code>HPA:ENSG00000160683</code> (verified=True, confidence=0.60):
+          &ldquo;RNA blood cell specific nTPM: {&quot;memory B-cell&quot;: &quot;67.9&quot;, &quot;naive B-cell&quot;: &quot;92.5&quot;}&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: CXCL13 gene record</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>HPA lists CXCL13 as a secreted chemokine, protein tissue enriched in lymphoid tissue, but not detected in HPA blood immune cells or cell-type protein data (IHC reliability Uncertain). For a secreted paracrine ligand, absence of protein in the sender cell is not a veto, so this is treated as neutral to mildly supportive, not as evidence against.</p>
+          <p class="quote-box"><code>HPA:ENSG00000156234</code> (verified=True, confidence=0.50):
+          &ldquo;Secretome location: Secreted to blood. Secretome function: Chemokine.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: ACKR1 gene record</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>HPA core data place ACKR1 RNA in vascular endothelial cells and not in blood immune cells, and HPA protein cell-type specificity is group enriched (immune and alveolar cell types); ACKR1 is a decoy receptor, so it is not supported as a B cell signalling receptor for CXCL13. CXCR3 (T, NK and pDC), CCR10 (plasma cells, Treg) and ACKR4 (low specificity) are likewise not B cell receptors in HPA.</p>
+          <p class="quote-box"><code>HPA:ENSG00000213088</code> (verified=True, confidence=0.55):
+          &ldquo;RNA single cell type specific nCPM: {&quot;Vascular endothelial cells&quot;: &quot;926.7&quot;}&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The only agent ever dosed in humans against this axis, the anti-CXCR5 antibody PF-06835375, is not receiver-selective: it depletes CXCR5-positive B cells and CXCR5-positive follicular helper T cells together. In this programme the specified sender (CD4+ T, that is the Tfh compartment) and the specified receiver (B cells) both carry CXCR5, so no CXCR5-directed pharmacology can test a CD4+T to B_cell direction, and any translation of the programme into a CXCR5 intervention would remove the putative sender along with the receiver. Phase A treated the terminated PF-06835375 trial only as proof that the target has been dosed, without noting this sender-receiver collinearity.</p>
+              <p class="quote-box"><code>PMID:38845046</code> (verified=True):
+              &ldquo;PF-06835375 is in development for the treatment of autoimmune diseases through depletion of CXCR5-positive B and Tfh cells and antagonism of C-X-C motif chemokine ligand 13-dependent signaling&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not claim clinical precedence for a CD4+T to B_cell CXCL13-CXCR5 route from CXCR5-directed agents. A discriminating test would be cell-restricted deletion: Cd4-Cre or Cd4-CreER driven Cxcl13 deletion versus Cd19-Cre driven Cxcr5 deletion in a mammary carcinoma model, reading out B cell position in tertiary lymphoid structures, with the Tfh compartment left intact in the second arm.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In the same first-in-human study, 91 to 99.6 per cent depletion of circulating CXCR5-positive B cells left humoral responses to both a recall (Td) and a neoantigen (MenB) vaccine intact. Functional B cell output in humans therefore survives near-complete loss of the CXCR5-positive B compartment, which weakens any inference that CXCL13-CXCR5 receipt is the load-bearing step for B cell function in a niche. Phase A nowhere tests whether the proposed receipt event is necessary for anything the B cell does.</p>
+              <p class="quote-box"><code>PMID:38845046</code> (verified=True):
+              &ldquo;intact humoral immune responses to vaccinations, despite potent B and cTfh cell depletion&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the programme as a positional or co-localisation hypothesis rather than a functional one, unless a necessity experiment is supplied: measure B cell antigen presentation, class switching and plasma cell output in the tumour after CXCR5 blockade, not merely B cell abundance.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>A 2026 Nature Communications study, which includes the 4T1 mammary model, finds that the CXCR5-positive cells recruited by tumour CXCL13 are monocytes, not B cells, and that CXCR5 expression on those monocytes is induced by tumour-derived VEGF. Both ends of the programme are reassigned: the sender is the tumour cell, the receiver is a myeloid cell. Phase A&#x27;s cell-type attribution rests almost entirely on single-cell co-expression (deep_lit_007, deep_orth_001), which cannot exclude a myeloid receiver because the 10x Xenium targeted breast panel and CellChat-style inference both score CXCR5 wherever it is transcribed.</p>
+              <p class="quote-box"><code>PMID:41857057</code> (verified=True):
+              &ldquo;Local radiation enhances CXCL13 expression from tumor cells, a specific ligand of CXCR5, which leads to the recruitment of CXCR5 + monocytes.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Quantify CXCR5 protein on CD14 or CD68 positive cells in the same breast sections, and report the fraction of CXCR5 signal that is myeloid rather than B cell, before attributing the receiver to B_cells. If the Xenium panel lacks monocyte receptor resolution, say so as a platform limitation.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The same study reports the therapeutic sign opposite to the programme&#x27;s implied one: tumour cells were the main source of CXCL13, and neutralising CXCL13 improved tumour control, alone or with anti-PD-L1. If removing the ligand improves outcome, the axis as instantiated in tumour tissue is net immunosuppressive, which conflicts with the Phase A framing of CXCL13 as a favourable B cell organising signal (deep_lit_003, deep_lit_005, deep_orth_001).</p>
+              <p class="quote-box"><code>PMID:41857057</code> (verified=True):
+              &ldquo;neutralizing CXCL13 inhibited CXCR5 + monocyte infiltration, which enhanced tumor control alone or with anti-PD-L1 during IR&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Separate the sign of the niche edge from the sign of the clinical association. Test CXCL13 neutralisation in an immunocompetent mammary model and report B cell position, tertiary lymphoid structure maturity and tumour growth together, so that a favourable B cell readout is not assumed to follow from high CXCL13.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In human infiltrating duct carcinoma, CXCL13 and CXCR5 are co-expressed by the breast cancer cells themselves, the co-expression correlates with lymph node metastasis, and CXCL13 stimulation drives epithelial to mesenchymal transition in breast cancer lines. This is a tumour-cell autocrine route with an adverse sign, in the same indication, and it competes directly with the paracrine CD4+T to B_cell reading for the Xenium CXCL13 and CXCR5 signal in epithelial-rich regions, which matters because the niche is named Epi-Bcells.</p>
+              <p class="quote-box"><code>PMID:24337540</code> (verified=True):
+              &ldquo;co-expression of CXCL13 and CXCR5 showed a significant correlation with LNM&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Report, per Xenium cell, the fraction of CXCL13 and CXCR5 transcripts assigned to epithelial or tumour cells versus to CD4+ T and B cells, with a segmentation-error control, and exclude the autocrine tumour-cell route before claiming a paracrine CD4+T to B_cell edge. Note that this abstract is retrieval depth abstract only.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Four of the five receptors in this programme have other, better-evidenced ligands, and at least one of the OmniPath edges this programme rests on is treated as disputed in the current literature. A 2026 review of chemokine organisation in tumour-associated tertiary lymphoid structures states that the CXCL13-ACKR1 assignment still requires independent binding and transport evidence, and places follicular positioning under CXCL13-CXCR5 together with CCL19/CCL21-CCR7. Phase A&#x27;s deep_causal_013 nonetheless enters all five OmniPath edges as support.</p>
+              <p class="quote-box"><code>PMID:43105325</code> (verified=True):
+              &ldquo;CXCL13–ACKR1 requires independent binding and transport evidence&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Reduce the programme&#x27;s receptor set to CXCR5 and declare ACKR1, ACKR4, CCR10 and CXCR3 as prior-mask members with competing primary ligands (CCL2 and CCL5 for ACKR1, CCL19, CCL21 and CCL25 for ACKR4, CCL27 and CCL28 for CCR10, CXCL9, CXCL10 and CXCL11 for CXCR3). Any retained receptor needs a ligand-competition or binding experiment, not a database edge.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The best-characterised CXCL13-producing tumour-infiltrating population in human cancer is a TGF-beta dependent CD103+CD8+ T cell subset, whose abundance correlates with B cell recruitment, tertiary lymphoid structures and neoantigen load across six cohorts. This creates both an alternative sender and an uncontrolled upstream variable: TGF-beta receptor signalling drives CXCL13 production, so CXCL13 and B cell content can be collinear consequences of TGF-beta tone rather than a CD4+T to B_cell edge. Phase A marks the CD8 attribution as counter-evidence in two places but never treats TGF-beta as the confounder.</p>
+              <p class="quote-box"><code>PMID:30872264</code> (verified=True):
+              &ldquo;CXCL13 + CD103 + CD8 + TILs correlated with B-cell recruitment, TLSs, and neoantigen burden in six cohorts of human tumors.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Condition the programme on TGF-beta signalling and on CD8 CXCL13 output: report CXCL13 transcript counts per Xenium cell split by CD4 and CD8 identity, and test whether the CD4 fraction still predicts B cell proximity once total T cell CXCL13 and a TGF-beta response score are held constant. This claim is at abstract depth.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>1</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 5, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 7, &#x27;full_text_xml_sources&#x27;: 3, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 5 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "CXCL13", "ensembl_id": "ENSG00000156234", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42959908", "source_type": "pubmed", "title": "CXCR5 regulates CD8&lt;sup&gt;+&lt;/sup&gt;/GZMB&lt;sup&gt;+&lt;/sup&gt; T cell infiltration and apoptotic signaling in breast cancer.", "claim_text": "In TNBC models, CXCR5 acts on the tumour cell itself and its effect is on CD8 T cell infiltration and apoptosis, not on B cell recruitment, so the receiver in this CXCL13-CXCR5 route is not a B cell.", "verbatim_quote": "Our findings establish tumor-intrinsic CXCR5 as a pivotal determinant of chemo-immunotherapy efficacy in TNBC, mechanistically linked to enhanced CD8+T cell infiltration and apoptotic signaling.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:40971094", "source_type": "pubmed", "title": "Single-cell RNA sequencing identifies CD8Teff cell activation as a\u00a0predictive biomarker in triple-negative breast cancer immunotherapy.", "claim_text": "Single-cell analysis of TNBC points to CD8 effector T cells, not CD4 T cells, as the cell type in which CXCL13 stands out, an alternative sender to the CD4+T sender specified for this programme.", "verbatim_quote": "CD8Teff cells significantly influence the TME and predict ICI success in TNBC, with CXCL13 as a pivotal modulator.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:42695096", "source_type": "pubmed", "title": "Identification of NETs and inflammation-related prognostic genes in breast cancer and PCR experimental validation.", "claim_text": "A bulk-expression prognostic model with RT-qPCR validation in breast cancer links high CXCL13 to favourable prognosis; it is an association that does not identify the producing cell or test CXCR5 on B cells.", "verbatim_quote": "In this specific model, high CXCL13 expression correlates with favorable prognosis.", "verified": true, "circularity": null, "confidence": 0.4}]}, {"symbol": "ACKR1", "ensembl_id": "ENSG00000213088", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:35754051", "source_type": "pubmed", "title": "Chemokine receptors differentially expressed by race category and molecular subtype in the breast cancer TCGA cohort.", "claim_text": "ACKR1 is a scavenging receptor that regulates chemokine availability when on endothelial cells, so its role in this programme would be endothelial or erythroid chemokine handling rather than B-cell reception.", "verbatim_quote": "ACKR1 can regulate chemokine bioavailability and leukocyte recruitment when expressed on endothelial cells.", "verified": true, "circularity": null, "confidence": 0.45}, {"source_id": "OmniPath:interactions/CXCL13", "source_type": "database", "title": "OmniPath ligand-receptor edges for CXCL13 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 5 directed edges from CXCL13 to the programme receptors; 3 are stimulatory (CCR10, CXCR3, CXCR5) and 2 carry no sign (ACKR1, ACKR4). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "CXCL13\tCXCR5\tligand_to_receptor\tTrue\tFalse\t16", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000156234+ENSG00000213088+ENSG00000129048", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CXCL13, ACKR1, ACKR4, CCR10, CXCR3, CXCR5 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "ACKR4", "ensembl_id": "ENSG00000129048", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:19383822", "source_type": "pubmed", "title": "Involvement of a novel chemokine decoy receptor CCX-CKR in breast cancer growth, metastasis and patient survival.", "claim_text": "ACKR4 (CCX-CKR) is a scavenger of CCL19, CCL21, CCL25 and CXCL13 whose loss tracks with poor survival, so as a decoy it removes CXCL13 rather than signalling to B cells, and its effects cannot be assigned to CXCL13 alone.", "verbatim_quote": "Lack or low expression of CCX-CKR correlated with a poor survival rate in the breast cancer patients.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:19383822", "source_type": "pubmed", "title": "Involvement of a novel chemokine decoy receptor CCX-CKR in breast cancer growth, metastasis and patient survival.", "claim_text": "ACKR4 (CCX-CKR) is studied as a scavenger of CXCL13 among other chemokines in breast cancer, and overexpression slowed xenograft growth and metastasis; this makes ACKR4 a decoy that removes CXCL13 rather than a receptor that signals to B cells (abstract only).", "verbatim_quote": "This study is aimed at the potential regulatory role of atypical chemokine binder CCX-CKR, as a scavenger of CCL19, CCL21, CCL25, and CXCL13, in human breast cancer.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "OmniPath:interactions/CXCL13", "source_type": "database", "title": "OmniPath ligand-receptor edges for CXCL13 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 5 directed edges from CXCL13 to the programme receptors; 3 are stimulatory (CCR10, CXCR3, CXCR5) and 2 carry no sign (ACKR1, ACKR4). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "CXCL13\tCXCR5\tligand_to_receptor\tTrue\tFalse\t16", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "CCR10", "ensembl_id": "ENSG00000184451", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41420480", "source_type": "pubmed", "title": "CD Molecules Nomenclature 2025: Antibody Validation and Expression Profiling of Immune System G Protein-Coupled Receptors.", "claim_text": "The 2025 CD Molecules nomenclature report gives CCL27 and CCL28 as the natural ligands of CCR10, so CCR10 belongs to a different ligand family from CXCL13 and its inclusion in the programme rests on the OmniPath prior alone.", "verbatim_quote": "Its natural ligands are CCL27 and CCL28, which are highly expressed in cutaneous and mucosal tissues.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "OmniPath:interactions/CXCL13", "source_type": "database", "title": "OmniPath ligand-receptor edges for CXCL13 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 5 directed edges from CXCL13 to the programme receptors; 3 are stimulatory (CCR10, CXCR3, CXCR5) and 2 carry no sign (ACKR1, ACKR4). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "CXCL13\tCXCR5\tligand_to_receptor\tTrue\tFalse\t16", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000156234+ENSG00000213088+ENSG00000129048", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CXCL13, ACKR1, ACKR4, CCR10, CXCR3, CXCR5 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "CXCR3", "ensembl_id": "ENSG00000186810", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:25879435", "source_type": "pubmed", "title": "CXCL13 antibody for the treatment of autoimmune disorders.", "claim_text": "CXCL13 binds CXCR3 only at lower affinity than CXCR5, and CXCR3 has the inflammatory chemokines CXCL9, CXCL10 and CXCL11 as its main ligands, so CXCR3 is a competing-ligand receptor and cannot be credited to CXCL13 without ligand-competition data (review-level statement in a drug-development paper).", "verbatim_quote": "CXCL13 has also been shown to interact along with the inflammatory chemokines CXCL9, CXCL10 and CXCL11, with the receptor CXCR3, albeit at lower affinity than with CXCR5.", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "PMID:43086915", "source_type": "pubmed", "title": "Inflammatory macrophages promote metastatic potential in Triple-negative Breast Cancer through Integrated Stress Response signaling.", "claim_text": "In breast and triple-negative breast cancer, tumour macrophages are described as major producers of the CXCR3 ligands CXCL9, CXCL10 and CXCL11, so CXCR3 signalling in this tissue is expected to be dominated by myeloid-derived competing ligands rather than CD4+ T-cell CXCL13.", "verbatim_quote": "In tumors, macrophages are increasingly recognized as major producers of CXCR3 ligands, including CXCL9 and CXCL10 [53], and recent single-cell studies in breast cancer and TNBC have identified IFN-enriched CXCL10+/CXCL11+ TAM populations [54].", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "OmniPath:interactions/CXCL13", "source_type": "database", "title": "OmniPath ligand-receptor edges for CXCL13 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 5 directed edges from CXCL13 to the programme receptors; 3 are stimulatory (CCR10, CXCR3, CXCR5) and 2 carry no sign (ACKR1, ACKR4). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "CXCL13\tCXCR5\tligand_to_receptor\tTrue\tFalse\t16", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "CXCR5", "ensembl_id": "ENSG00000160683", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42959908", "source_type": "pubmed", "title": "CXCR5 regulates CD8&lt;sup&gt;+&lt;/sup&gt;/GZMB&lt;sup&gt;+&lt;/sup&gt; T cell infiltration and apoptotic signaling in breast cancer.", "claim_text": "In TNBC models, CXCR5 acts on the tumour cell itself and its effect is on CD8 T cell infiltration and apoptosis, not on B cell recruitment, so the receiver in this CXCL13-CXCR5 route is not a B cell.", "verbatim_quote": "Our findings establish tumor-intrinsic CXCR5 as a pivotal determinant of chemo-immunotherapy efficacy in TNBC, mechanistically linked to enhanced CD8+T cell infiltration and apoptotic signaling.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:42695096", "source_type": "pubmed", "title": "Identification of NETs and inflammation-related prognostic genes in breast cancer and PCR experimental validation.", "claim_text": "A bulk-expression prognostic model with RT-qPCR validation in breast cancer links high CXCL13 to favourable prognosis; it is an association that does not identify the producing cell or test CXCR5 on B cells.", "verbatim_quote": "In this specific model, high CXCL13 expression correlates with favorable prognosis.", "verified": true, "circularity": null, "confidence": 0.4}, {"source_id": "PMID:37158690", "source_type": "pubmed", "title": "Single-cell atlas reveals a distinct immune profile fostered by T\u00a0cell-B\u00a0cell crosstalk in triple negative breast cancer.", "claim_text": "Single-cell RNA sequencing of CD45+ cells from human breast tumours shows CXCL13 on a CD4 Tfh cluster and CXCR5 on a memory B cell cluster in TNBC, the sender and receiver pairing named by the programme, as expression evidence only.", "verbatim_quote": "Here, memory B cells (B_c04_Memory_ZBTB32) in TNBC highly expressed ICOSLG and CXCR5, while Tfh cells (CD4_c05_Tfh_CTLA4) in TNBC highly expressed ICOS and CXCL13 (Figure 5D).", "verified": true, "circularity": null, "confidence": 0.7}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

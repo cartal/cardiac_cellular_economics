@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: KITLG_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: KITLG_ligand_receptor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Fibroblast</code> &rarr;
+            <code>KITLG / EPOR, KIT, STAT3</code> &rarr;
+            <code>Mast</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">4 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">12 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>28b0cb2ab35109...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (4 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (12)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: KITLG_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: Mast-Stromal   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: 28b0cb2ab351</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Fibroblast (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Mast (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Endothelial (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Fibroblast</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">KITLG</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">KITLG -&gt; EPOR / KIT / STAT3</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: Open</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  Targets tractability for KIT is carried into</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  Phase A as clinical preceden...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: EPOR is</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  kept in the programme as a receiver-side</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  node partly because Open Targ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Mast</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">EPOR</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">KIT</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">STAT3</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=0.64 (p=0.0042), Progression rho=0.46 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (4)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: Mast-Stromal <code>xenium_human_breast_cancer_mast_stromal</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_13_hbc_kitlg_kit_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=0.64 (empirical p=0.0042 at 30.0 um), progression Spearman rho=0.46&rdquo;</li><li><code>PMID:42868199</code> (verified=True): &ldquo;As shown in Figure 7A, ER+ breast cancers exhibited a significantly higher number of mast cells and significantly elevated SCF levels than adjacent normal breast tissues (Figure 7B).&rdquo;</li><li><code>PMID:26992445</code> (verified=True): &ldquo;We found that mammary growth and metastasis are reduced in PyMT/KitW‐sh/W‐sh mice compared with PyMT mice, suggesting that mast cells play a positive role in mammary development and metastasis.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (KITLG) adjacent to Mast.</p>
+                <ul class="quote-list"><li><code>PMID:42868199</code> <span class="tag-ok">verified=True</span>: &ldquo;As shown in Figure 7A, ER+ breast cancers exhibited a significantly higher number of mast cells and significantly elevated SCF levels than adjacent normal breast tissues (Figure 7B).&rdquo;</li><li><code>PMID:18445266</code> <span class="tag-ok">verified=True</span>: &ldquo;Some of these functions appear to occur via the interaction between the tyrosine kinase c-kit receptor present in the mast cells and its ligand SCF produced by cells such as endothelial cells, fibroblasts, melanocytes, etc.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Mast</strong> <code>CL:0000097</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing EPOR, KIT, STAT3 with intrinsic KITLG_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:42868199</code> <span class="tag-ok">verified=True</span>: &ldquo;As shown in Figure 7A, ER+ breast cancers exhibited a significantly higher number of mast cells and significantly elevated SCF levels than adjacent normal breast tissues (Figure 7B).&rdquo;</li><li><code>PMID:38556106</code> <span class="tag-ok">verified=True</span>: &ldquo;Mechanistically, in HR(+) BC, the KIT ligand (KITLG), a major mast cell growth factor in recruiting and activating MCs, could be transcriptionally upregulated by the progesterone receptor (PGR), and elevate the production of MC-derived granulin (GRN).&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: KITLG_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>KITLG</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42868199, verified=True] &ldquo;As shown in Figure 7A, ER+ breast cancers exhibited a significantly higher number of mast cells and significantly elevated SCF levels than adjacent normal breast tissues (Figure 7B).&rdquo;</span></li><li><strong>EPOR</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41824808, verified=True] &ldquo;estrogen receptor-positive breast cancer (OR = 1.02, 95% CI: 0.97–1.07, P = .48)&rdquo;</span></li><li><strong>KIT</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42868199, verified=True] &ldquo;As shown in Figure 7A, ER+ breast cancers exhibited a significantly higher number of mast cells and significantly elevated SCF levels than adjacent normal breast tissues (Figure 7B).&rdquo;</span></li><li><strong>STAT3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/KITLG, verified=True] &ldquo;KITLG	KIT	ligand_to_receptor	True	False	43&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Endothelial</strong> <code>CL:0000115</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>PMID:29487702</code> <span class="tag-ok">verified=True</span>: &ldquo;A significant correlation between MVD and MCs-c-KitR (r = 0.77, p = 0.001), MVD and MCDPT (r = 0.83, p = 0.000), and MCs-c-KitR and MCDPT (r = 0.94; p = 0.000) is found by Pearson correlation (Figure 3A).&rdquo;</li><li><code>PMID:24711955</code> <span class="tag-ok">verified=True</span>: &ldquo;mbKITL is expressed by proliferating ECs,2 tumor-associated ECs (TECs),3,4 as well as by malignant cells of different origin.4&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (4 genes):</strong> KITLG, EPOR, KIT, STAT3</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core data (registry_record): KIT is protein-evidenced, enhanced-reliability immunohistochemistry, and mast-cell enhanced at single-cell RNA level (1757.5 nCPM), corroborating the receiver; KITLG is protein-evidenced with ductal and stromal single-cell enhancement but is a secreted paracrine ligand, so absence of fibroblast-specific protein evidence is not a veto and was not scored down; EPOR is not mast-cell enriched (erythroid progenitors, Hofbauer cells, platelets), which argues against EPOR as a receiver member; STAT3 is ubiquitous (neutrophil-enhanced) and uninformative. Tissue-level protein support from literature: microdialysis proteomics showed raised extracellular SCF in ER+ tumours (PMID:42868199). CPTAC and PaxDb could not be queried and are reported as a gap, not a negative. The HPA single-cell sets are not breast-tumour specific.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>BTG2-deficient mast cells remodel the tumor and tumor-draining lymph node microenvironment leading to chemotherapy resistance in breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a scRNA-seq study of paired tumour and draining lymph node samples (two patients per arm), mast cells were a resolvable population and were more abundant in tumours of neoadjuvant chemotherapy-resistant patients, so the receiver cell type recurs in single-cell breast data; the study says nothing about KITLG or fibroblast supply, and the cohort is very small.</p>
+          <p class="quote-box"><code>PMID:40313959</code> (verified=True, confidence=0.60):
+          &ldquo;The scRNA-seq analysis revealed a significantly higher abundance of mast cells in both the tumors and draining lymph nodes of the neoadjuvant chemotherapy-resistant group compared to the neoadjuvant chemotherapy-sensitive group ( Figures 1A–C ).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Estradiol-associated extracellular signaling in the human breast &amp;lt;i&amp;gt;in vivo&amp;lt;/i&amp;gt; identifies mast cells as tumor-supportive stromal mediators.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Direct in situ microdialysis with proximity-extension proteomics found higher extracellular SCF (KITLG protein) and higher mast cell density in human ER+ breast tumours than in adjacent normal tissue, giving protein-level support for the ligand and receiver cell together; the cellular source of SCF was not assigned to fibroblasts.</p>
+          <p class="quote-box"><code>PMID:42868199</code> (verified=True, confidence=0.70):
+          &ldquo;Human ER+ breast tumors exhibited increased extracellular SCF levels and higher mast cell density, which was associated with poorer overall survival.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Immune- and Stromal-Associated Tissue-Context Profiles in Pretreatment Triple-Negative Breast Cancer: An Exploratory Institutional Cohort Study.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a 24-case pretreatment triple-negative breast cancer cohort, dual CD117/tryptase immunostaining detected stromal mast cells in 20 cases and no separate CD117-positive/tryptase-negative non-epithelial population, supporting the presence of KIT-bearing mast cells in the tumour stroma at protein level (small exploratory single-centre cohort).</p>
+          <p class="quote-box"><code>PMID:42929994</code> (verified=True, confidence=0.55):
+          &ldquo;CD117-positive/tryptase-positive stromal mast cells were detected in 20 cases and not detected in four.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: KIT (ENSG00000157404)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core data list KIT protein as evidenced at protein level, with enhanced-reliability immunohistochemistry, plasma-membrane location and a single-cell RNA profile enhanced in mast cells (1757.5 nCPM), consistent with KIT as the receiver-cell receptor. The atlas single-cell set is not specific to breast tumour, and CPTAC and PaxDb could not be queried (gap).</p>
+          <p class="quote-box"><code>HPA:ENSG00000157404</code> (verified=True, confidence=0.70):
+          &ldquo;&quot;RNA single cell type specific nCPM&quot;:{&quot;Mast cells&quot;:&quot;1757.5&quot;}&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: KITLG (ENSG00000049130)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core data show KITLG with evidence at protein level, a single-cell group profile enhanced in ductal and stromal cells (533.1 and 463.2 nCPM), and a secretome annotation of intracellular and membrane forms, so stromal origin is compatible but not fibroblast-specific. KITLG is a secreted paracrine ligand, so the lack of sender-cell protein specificity is not counted against the programme (asymmetric weighting).</p>
+          <p class="quote-box"><code>HPA:ENSG00000049130</code> (verified=True, confidence=0.55):
+          &ldquo;&quot;RNA single cell type group specific nCPM&quot;:{&quot;Ductal cells&quot;:&quot;533.1&quot;,&quot;Stromal cells&quot;:&quot;463.2&quot;}&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: EPOR (ENSG00000187266)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core single-cell data place EPOR in erythrocyte progenitors, Hofbauer cells and platelets, with no mast-cell enrichment and low nCPM, so EPOR does not appear to be a mast-cell receptor in this atlas; this argues against EPOR as a receiver-side member of the module.</p>
+          <p class="quote-box"><code>HPA:ENSG00000187266</code> (verified=True, confidence=0.60):
+          &ldquo;&quot;RNA single cell type specific nCPM&quot;:{&quot;Erythrocyte progenitors&quot;:&quot;114.9&quot;,&quot;Hofbauer cells&quot;:&quot;106.2&quot;,&quot;Platelets&quot;:&quot;89.9&quot;}&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A single-cell and spatially resolved atlas of human breast cancers.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>The principal single-cell and spatial breast cancer atlas reports that dissociation and droplet scRNA-seq under-represent mast cells, and its text contains no KITLG, KIT or tryptase mention; atlas recurrence of a fibroblast to mast cell KITLG axis therefore cannot be shown from it (a limitation of the atlas, not a refutation).</p>
+          <p class="quote-box"><code>PMID:34493872</code> (verified=True, confidence=0.60):
+          &ldquo;First is the use of tissue dissociation and droplet encapsulation for scRNA-Seq, causing certain cell types including adipocytes, mast cells and granulocytes to be under-represented.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Comparison of Mast Cell Density and Prognostic Factors in Invasive Breast Carcinoma: A Single-Centre Study in Malaysia.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In 160 invasive breast carcinomas stained for CD117, stromal mast cell density did not differ significantly across demographic or prognostic groups, a null result for any prognostic or subtype structure of the mast cell compartment (single-centre, immunohistochemistry only).</p>
+          <p class="quote-box"><code>PMID:37928785</code> (verified=True, confidence=0.50):
+          &ldquo;However, no significant difference was observed in stromal mast cell density among the various demographic and prognostic factor groups associated with invasive breast carcinoma, as shown in Table 2.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>The prognostic value of stem cell markers in triple-negative breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>CD117 (KIT) is also expressed in breast progenitor and luminal epithelial cells, so KIT is not mast-cell restricted in breast tissue; receiver attribution of KITLG to KIT on mast cells is confounded by epithelial KIT (narrative statement in a review-style passage citing an earlier source).</p>
+          <p class="quote-box"><code>PMID:38188613</code> (verified=True, confidence=0.45):
+          &ldquo;CD117 is expressed in progenitor cells, for example, in the breast, in the hemopoietic system, in the myocardium, in the lung, in the testis and it is also expressed in luminal epithelial cells in adult normal breast tissue [10].&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Membrane-bound KIT ligand-targeting DNA vaccination inhibits mammary tumor growth.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Membrane-bound KIT ligand is described as expressed by proliferating and tumour-associated endothelial cells and by malignant cells, not only by fibroblasts, so competing KITLG sources exist beside the stated fibroblast sender (introductory statement in a mouse vaccination study, not a primary measurement).</p>
+          <p class="quote-box"><code>PMID:24711955</code> (verified=True, confidence=0.40):
+          &ldquo;mbKITL is expressed by proliferating ECs,2 tumor-associated ECs (TECs),3,4 as well as by malignant cells of different origin.4&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Open Targets tractability for KIT is carried into Phase A as clinical precedence for this axis, but a live ClinicalTrials.gov v2 sweep shows that every KIT-active agent taken into breast cancer has failed there. The phase 3 randomised trial of single-agent sunitinib versus capecitabine in advanced breast cancer (NCT00373113) was stopped by its Data Monitoring Committee for futility on progression-free survival; NCT00616122 (sunitinib with metronomic cyclophosphamide and methotrexate in metastatic disease) was terminated with the reason &#x27;Risk to benefit ratio not acceptable&#x27;; NCT00824538 was &#x27;Closed prematurely due to emerging data on toxicity and competing trials&#x27;; and the neoadjuvant dasatinib trial in locally advanced triple-negative disease (NCT00817531) was &#x27;terminated due to futility after interim analysis&#x27;. None of these agents is KIT-selective and none stratified on mast cells, so they do not refute the axis, but a count of 38 clinical candidates is not precedence for benefit in invasive breast carcinoma: the directional clinical record for pharmacological KIT blockade in this indication is uniformly negative.</p>
+              <p class="quote-box"><code>NCT00373113</code> (verified=True):
+              &ldquo;An independent Data Monitoring Committee found that even if the trial had been allowed to continue, treatment with single agent sunitinib would be unable to demonstrate a statistically significant improvement in the primary endpoint of progression-free survival compared with single agent capecitabine in the study population.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Reframe the clinical section as negative precedence and test the axis with a KIT-selective, mast-cell-directed agent (for example avapritinib or an anti-KITLG antibody) in a biomarker-selected window-of-opportunity trial in hormone-receptor-positive disease, with pre-treatment and post-treatment tryptase/CD117 mast cell density and stromal KITLG in situ as the primary pharmacodynamic endpoint, rather than citing multikinase-inhibitor candidate counts.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>EPOR is kept in the programme as a receiver-side node partly because Open Targets records eleven clinical candidates, two of them flagged in breast cancer (epoetin alfa, darbepoetin alfa). Those are EPOR agonists given as supportive care, not probes of a KITLG to EPOR signal, and their breast cancer record is a harm signal. In a SEER-Medicare cohort of 2,266 women with metastatic breast cancer receiving chemotherapy, erythropoiesis-stimulating agents raised thromboembolic event rates with a dose-dependent effect, and a live registry sweep found the one EPOR-directed phase 3 trial in breast cancer (NCT00246597) terminated to avoid exceeding labelled haemoglobin ceilings. Preclinically, recombinant human EPO increased lung metastases in chemotherapy-treated xenograft mice (PMID:21856770). Listing agonist candidates as tractability support for an axis whose therapeutic logic is blockade inverts the sign of the intervention and hides a documented safety ceiling.</p>
+              <p class="quote-box"><code>PMID:21656514</code> (verified=True):
+              &ldquo;In this cohort of patients, the use of ESAs increased the risk of TEEs, with a dose-dependent effect for stroke, DVT, other TEE, and any clot.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Drop EPOR from the receiver set unless mast-cell EPOR protein is demonstrated in breast tumour tissue, and state explicitly that the only EPOR agents with breast cancer exposure are agonists carrying a thromboembolic and survival warning, so they are not precedence for modulating this programme.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The KITLG to EPOR edge that puts EPOR in this programme is a database artefact. Queried live with license=commercial, OmniPath returns the KITLG (P21583) to EPOR (P19235) edge with is_stimulation False, is_inhibition False and consensus_direction False, a curation effort of 4 drawn from four resources (Cellinker, LRdb, CellTalkDB, HPRD) that all cite one and the same primary reference, PMID 11124255. That paper is a 2001 study of minimal erythropoietin receptor forms in FDCER erythroid progenitor cell lines, reporting that EPO receptor and c-Kit signalling integrate downstream in late erythroid progenitors; it reports no binding of KITLG to EPOR and no breast or mast cell work at all. Four resource names on one erythroid paper give a false impression of independent curation, and EPOR&#x27;s actual ligand, erythropoietin, is the competing and far better evidenced input.</p>
+              <p class="quote-box"><code>OmniPath:interactions/KITLG</code> (verified=True):
+              &ldquo;P21583	P19235	True	False	False	False	False	False&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Remove EPOR from the mediating receptors, or re-specify the edge as downstream co-signalling rather than ligand to receptor, and require at least one breast-tissue or mast-cell measurement of EPOR protein before it is retained. More generally, collapse multi-resource OmniPath support to unique primary references before counting curation effort.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme names Fibroblast as the sender, yet the only fibroblast-sender statement in the whole of Phase A is one background sentence in a rat carcinogenesis paper (PMID:18445266), reused as both deep_lit_009 and deep_causal_006, which itself lists endothelial cells, fibroblasts and melanocytes as sources and cites someone else&#x27;s work. Reading further into the same paper&#x27;s discussion shows it explicitly disclaims the knowledge the programme leans on: it states that the role of epithelial c-kit and fibroblast-produced SCF in mammary stroma-epithelium communication remains unknown, and frames the receiver as epithelial c-kit rather than mast-cell c-kit. Against this, every perturbation study retrieved assigns the ligand to the tumour cell: KITLG is transcriptionally driven by the progesterone receptor in hormone-receptor-positive tumour cells (PMID:38556106), tumour-derived SCF mediates mast cell infiltration (PMID:32722549), 4T1 and PyMT tumour cells supply the SCF that anti-SCF antibody neutralises (PMID:23577751), and the Human Protein Atlas single-cell group profile in deep_orth_005 puts KITLG higher in ductal cells (533.1 nCPM) than in stromal cells (463.2 nCPM). The sender assignment is therefore unsupported in breast tissue and actively contradicted by the perturbation evidence.</p>
+              <p class="quote-box"><code>PMID:18445266</code> (verified=True):
+              &ldquo;Finally, the role played by epithelial c-kit receptor and its SCF ligand produced by fibroblasts in stroma-epithelium communication in the mammary gland remains unknown.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-specify the sender as tumour epithelium unless fibroblast KITLG is shown directly, and settle it with the Xenium data in hand: test whether KITLG transcript counts in this cohort segregate to fibroblast-annotated cells rather than to ductal carcinoma cells, and whether mast cell KIT counts covary with fibroblast KITLG after conditioning on neighbouring epithelial KITLG. Pair this with RNAscope or immunofluorescence for SCF in FAP-positive or PDGFRB-positive fibroblasts in the same tissue.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The niche is called Mast-Stromal and the edge is drawn from fibroblast to mast cell, but the published spatial observations place breast tumour mast cells against epithelium and immune cells, not against fibroblasts. A 95-case study of mast cell density and nodal metastasis reports mast cells sitting next to tumour cells and not around blood vessels, and a spatial analysis in inflammatory breast cancer found mast cells in close proximity to CD8-positive T cells, CD163-positive monocytes and macrophages and tumour cells, with no fibroblast adjacency reported. The same observation cuts against deep_lit_007, which infers a pro-angiogenic mast cell from a correlation between c-KIT-positive mast cell counts and microvessel density: a correlation of two densities across tumours is not perivascular localisation, and the direct morphological observation is that these cells are not perivascular.</p>
+              <p class="quote-box"><code>PMID:36074676</code> (verified=True):
+              &ldquo;This could be an explanation for the location of MCs in the tumor area in the proximity of tumor cells but not around blood vessels.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Make the spatial prediction explicit and falsifiable in the Xenium cohort: compute the nearest-neighbour distance distribution from KIT-high mast cells to fibroblast-annotated cells against KITLG-high ductal carcinoma cells, with a permutation null, and require mast cells to be enriched within a defined radius of fibroblasts before the Mast-Stromal niche label is retained.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The sign the programme assigns to KIT activity in breast cancer is contradicted by an independent immunohistochemical series not retrieved by Phase A. Among 217 invasive ductal carcinomas, loss of c-kit protein, not its presence, was associated with lymph node metastasis and advanced stage, the incidence of loss rising with the number of involved nodes. Placed beside the Phase A findings that stromal mast cells track with good prognosis in 4,444 cases (deep_causal_009), that mast cell tryptase reduces breast cancer cell proliferation (deep_lit_011), and that a mast cell signature predicts improved survival, the balance of human evidence is that a higher KIT-positive mast cell and epithelial compartment is a favourable rather than an adverse feature. The programme therefore needs to state which effect direction it predicts; the two mouse results it rests on (KitW-sh Sash and arthritis-conditioned 4T1) both use alleles or antibodies that are not mast-cell restricted.</p>
+              <p class="quote-box"><code>PMID:16721362</code> (verified=True):
+              &ldquo;The prognostic implications of the c-kit expression therefore seem to be due that a loss of the c-kit expression is associated with an advanced stage of breast cancer.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the predicted sign of the programme score against outcome before testing it, and stratify by hormone-receptor status, since the mast cell association reverses between hormone-receptor-positive and hormone-receptor-negative disease. Replace the non-specific Sash and antibody models with a mast-cell-restricted conditional depletion, for example Cpa3-Cre or Mcpt5-Cre driven, on a PyMT background.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>KITLG is treated as the mediating ligand that brings mast cells into the niche, but the one study that measured its chemotactic sufficiency in breast cancer reports that it is not sufficient. Secreted SCF from breast cancer cell lines was chemotactic for LAD-2 and HMC1 mast cells only in combination with MCP1 or other chemokines, and did not account for the chemotactic capacity of the conditioned media, so additional attractants are required; the same paper attributes the tumour SCF to the cancer cell. Mast cell position and state in breast tumours are further shaped by CCL15, CXCL12 and IL-33 and, in the hormone-receptor-positive setting, by progesterone receptor activity upstream of KITLG itself, which makes the fibroblast-KITLG term collinear with tumour hormone signalling. A programme score built on KITLG with KIT, EPOR and STAT3 cannot separate the KITLG contribution from these co-varying inputs.</p>
+              <p class="quote-box"><code>PMID:32722549</code> (verified=True):
+              &ldquo;Although we observed that all BrCC secrete SCF, and it was chemotactic for both LAD-2 and HMC1 cells, particularly in combination with MCP1 or with other chemokines, these data did not explain the chemotactic capacity of BrCC, arguing for the existence of additional chemoattracting factors.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Include competing mast-cell attractants (CCL2, CCL15, CXCL12, IL33) and a progesterone-receptor activity score as covariates when testing whether the KITLG programme explains mast cell abundance or position, and report the partial effect of KITLG rather than its marginal association.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>Receiver attribution rests on KIT being read as a mast cell marker, but in breast tissue CD117 is also carried by luminal progenitor and luminal epithelial cells, and the Xenium targeted panel measures transcript counts rather than cell-surface receptor occupancy. Phase A marks this confound as arguing against the programme (deep_orth_009) yet keeps KIT as the receiver receptor without a stain or a co-detection that separates mast-cell KIT from epithelial KIT. The one orthogonal check that did attempt this (deep_orth_003) is a 24-case exploratory single-centre cohort in triple-negative disease, a subtype in which the Phase A evidence says the mast cell association runs in the opposite direction, so it cannot carry the receiver assignment for invasive carcinoma generally.</p>
+              <p class="quote-box"><code>PMID:38188613</code> (verified=True):
+              &ldquo;CD117 is expressed in progenitor cells, for example, in the breast, in the hemopoietic system, in the myocardium, in the lung, in the testis and it is also expressed in luminal epithelial cells in adult normal breast tissue [10].&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Require that KIT counts attributed to the receiver be co-localised with TPSAB1 or CPA3 in the same Xenium cells, and report what fraction of panel KIT signal falls in epithelial-annotated cells, so that the receiver term is not an epithelial KIT proxy. Repeat the programme test separately in hormone-receptor-positive and hormone-receptor-negative disease.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT00005993: Biological Therapies Following Peripheral Stem Cell Transplantation in Treating Patients With Non-Hodgkin&#x27;s Lymphoma, Hodgkin&#x27;s Disease, or Advanced Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT00005993</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Reason not specified in registry.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT00005993 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT03199040: Neoantigen DNA Vaccine Alone vs. Neoantigen DNA Vaccine Plus Durvalumab in Triple Negative Breast Cancer Patients Following Standard of Care Therapy</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT03199040</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Drugs/equipment unavailable and insufficient funding&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT03199040 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT02696759: Gut Microbiome &amp; Gastrointestinal Toxicities as Determinants of Response to Neoadjuvant Chemo for Advanced Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT02696759</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: PI left institution in 2019. Study was placed on hold at that time and will not be resuming. No data analysis was performed.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT02696759 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT00869674: GeneSearch™ Breast Lymph Node (BLN) Assay China Registration Study</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT00869674</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Investigational products has been suspended from the US market&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT00869674 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>2</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 3, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 12, &#x27;full_text_xml_sources&#x27;: 3, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 3 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "KITLG", "ensembl_id": "ENSG00000049130", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42868199", "source_type": "pubmed", "title": "Estradiol-associated extracellular signaling in the human breast &lt;i&gt;in vivo&lt;/i&gt; identifies mast cells as tumor-supportive stromal mediators.", "claim_text": "In human ER-positive breast cancers, extracellular SCF (KITLG) and mast cell density were both higher than in adjacent normal tissue, but the study does not identify the SCF-producing cell or test fibroblasts, KIT activation or perturbation.", "verbatim_quote": "As shown in Figure 7A, ER+ breast cancers exhibited a significantly higher number of mast cells and significantly elevated SCF levels than adjacent normal breast tissues (Figure 7B).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:38556106", "source_type": "pubmed", "title": "PGR-KITLG signaling drives a tumor-mast cell regulatory feedback to modulate apoptosis of breast cancer cells.", "claim_text": "In hormone-receptor-positive breast cancer, KITLG is reported as upregulated transcriptionally by the progesterone receptor in tumour cells, so the ligand source is the cancer cell, not a fibroblast (abstract only).", "verbatim_quote": "Mechanistically, in HR(+) BC, the KIT ligand (KITLG), a major mast cell growth factor in recruiting and activating MCs, could be transcriptionally upregulated by the progesterone receptor (PGR), and elevate the production of MC-derived granulin (GRN).", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "PMID:23577751", "source_type": "pubmed", "title": "Arthritis augments breast cancer metastasis: role of mast cells and SCF/c-Kit signaling.", "claim_text": "In arthritic mouse models, mast cell c-Kit is described as interacting with SCF expressed on tumour cells; blocking SCF or c-Kit reduced metastasis, so the ligand source is tumour cells and the blockade was not mast-cell-specific.", "verbatim_quote": "MCs express the receptor, c-Kit, and interact with its ligand SCF expressed on tumor cells.", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "EPOR", "ensembl_id": "ENSG00000187266", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41824808", "source_type": "pubmed", "title": "Erythropoietin drug targets and cancer risk: A two-sample Mendelian randomization study.", "claim_text": "A drug-target Mendelian randomisation of genetically proxied EPO-EPOR signalling found no association with oestrogen receptor positive breast cancer (and none with oestrogen receptor negative); only prostate cancer was significant. EPOR is therefore not supported as a causal risk node in breast cancer, and the study says nothing on KITLG to EPOR. Instruments were blood cis-eQTLs, not tumour or mast cells.", "verbatim_quote": "estrogen receptor-positive breast cancer (OR = 1.02, 95% CI: 0.97\u20131.07, P = .48)", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:28418910", "source_type": "pubmed", "title": "Erythropoietin drives breast cancer progression by activation of its receptor EPOR.", "claim_text": "EPOR in breast cancer is described in the context of its cognate ligand erythropoietin, with tumour cells as the EPOR-expressing cells. This is a competing ligand for EPOR and suggests the OmniPath KITLG to EPOR edge (sign unknown, curation 4) is not the route by which EPOR matters here.", "verbatim_quote": "A coherent picture has emerged, firmly linking the EPO-EPOR axis to breast cancer progression.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "OmniPath:interactions/KITLG", "source_type": "database", "title": "OmniPath ligand-receptor edges for KITLG (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 3 directed edges from KITLG to the programme receptors; 2 are stimulatory (KIT, STAT3) and 1 carry no sign (EPOR). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "KITLG\tKIT\tligand_to_receptor\tTrue\tFalse\t43", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "KIT", "ensembl_id": "ENSG00000157404", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42868199", "source_type": "pubmed", "title": "Estradiol-associated extracellular signaling in the human breast &lt;i&gt;in vivo&lt;/i&gt; identifies mast cells as tumor-supportive stromal mediators.", "claim_text": "In human ER-positive breast cancers, extracellular SCF (KITLG) and mast cell density were both higher than in adjacent normal tissue, but the study does not identify the SCF-producing cell or test fibroblasts, KIT activation or perturbation.", "verbatim_quote": "As shown in Figure 7A, ER+ breast cancers exhibited a significantly higher number of mast cells and significantly elevated SCF levels than adjacent normal breast tissues (Figure 7B).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:38556106", "source_type": "pubmed", "title": "PGR-KITLG signaling drives a tumor-mast cell regulatory feedback to modulate apoptosis of breast cancer cells.", "claim_text": "In hormone-receptor-positive breast cancer, KITLG is reported as upregulated transcriptionally by the progesterone receptor in tumour cells, so the ligand source is the cancer cell, not a fibroblast (abstract only).", "verbatim_quote": "Mechanistically, in HR(+) BC, the KIT ligand (KITLG), a major mast cell growth factor in recruiting and activating MCs, could be transcriptionally upregulated by the progesterone receptor (PGR), and elevate the production of MC-derived granulin (GRN).", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "PMID:23577751", "source_type": "pubmed", "title": "Arthritis augments breast cancer metastasis: role of mast cells and SCF/c-Kit signaling.", "claim_text": "In arthritic mouse models, mast cell c-Kit is described as interacting with SCF expressed on tumour cells; blocking SCF or c-Kit reduced metastasis, so the ligand source is tumour cells and the blockade was not mast-cell-specific.", "verbatim_quote": "MCs express the receptor, c-Kit, and interact with its ligand SCF expressed on tumor cells.", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "STAT3", "ensembl_id": "ENSG00000168610", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/KITLG", "source_type": "database", "title": "OmniPath ligand-receptor edges for KITLG (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 3 directed edges from KITLG to the programme receptors; 2 are stimulatory (KIT, STAT3) and 1 carry no sign (EPOR). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "KITLG\tKIT\tligand_to_receptor\tTrue\tFalse\t43", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000168610", "source_type": "opentargets", "title": "Open Targets Platform: STAT3 tractability and clinical candidates", "claim_text": "STAT3 has 1 clinical candidates (no candidate flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC med conf]; PR [Literature, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=1", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_13_hbc_kitlg_kit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "KITLG_ligand_receptor_GP persists after compositional conditioning and correlates with stromal_mast_cell_density across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=0.64 (empirical p=0.0042 at 30.0 um), progression Spearman rho=0.46", "verified": true, "circularity": null, "confidence": 0.92}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

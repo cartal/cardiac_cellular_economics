@@ -1,0 +1,194 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The only agent ever dosed in humans against this axis, the anti-CXCR5 antibody PF-06835375, is not receiver-selective: it depletes CXCR5-positive B cells and CXCR5-positive follicular helper T cells together. In this programme the specified sender (CD4+ T, that is the Tfh compartment) and the specified receiver (B cells) both carry CXCR5, so no CXCR5-directed pharmacology can test a CD4+T to B_cell direction, and any translation of the programme into a CXCR5 intervention would remove the putative sender along with the receiver. Phase A treated the terminated PF-06835375 trial only as proof that the target has been dosed, without noting this sender-receiver collinearity.",
+      "severity": "MAJOR",
+      "source_id": "PMID:38845046",
+      "verbatim_quote": "PF-06835375 is in development for the treatment of autoimmune diseases through depletion of CXCR5-positive B and Tfh cells and antagonism of C-X-C motif chemokine ligand 13-dependent signaling",
+      "source_passage": "The dysregulation of these immune cell types, and their involvement in the pathogenesis of SLE and RA, suggests therapeutic potential for targeting B and Tfh cells together in autoimmune diseases in order to inhibit the production of autoantibodies targeting self-antigens. PF-06835375 is a humanized, afucosyl immunoglobulin G1 antibody selective against C-X-C chemokine receptor type 5 (CXCR5) expressed on B cells, Tfh cells, and circulating Tfh-like (cTfh) cells. PF-06835375 is in development for the treatment of autoimmune diseases through depletion of CXCR5-positive B and Tfh cells and antagonism of C-X-C motif chemokine ligand 13-dependent signaling, thereby representing a new strategy for treating SLE and RA.",
+      "suggested_revision": "Do not claim clinical precedence for a CD4+T to B_cell CXCL13-CXCR5 route from CXCR5-directed agents. A discriminating test would be cell-restricted deletion: Cd4-Cre or Cd4-CreER driven Cxcl13 deletion versus Cd19-Cre driven Cxcr5 deletion in a mammary carcinoma model, reading out B cell position in tertiary lymphoid structures, with the Tfh compartment left intact in the second arm.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "NCT05070845",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim reads the terminated phase 2 as neutral evidence that CXCR5 can be dosed, but omits that the agent's declared mechanism depletes the programme's sender (CXCR5+ Tfh) as well as its receiver (CXCR5+ B cells), so the axis is pharmacologically inseparable. It also omits that depletion of CXCR5+ B cells is sustained for roughly two to three months, a relevant hazard if the same axis is engaged in a tumour whose B cell content tracks with benefit."
+        },
+        {
+          "target_claim_id": "deep_causal_014",
+          "target_source_id": "OpenTargets:ENSG00000156234+ENSG00000213088+ENSG00000129048",
+          "weakness_type": "absence_of_records_read_as_clearance",
+          "critique_summary": "Open Targets records no clinical candidate for any of the six genes, yet the claim is left as support. A clinically dosed CXCR5 antibody does exist outside Open Targets' candidate listing, and it carries a B cell depletion liability; the Open Targets entry therefore understates rather than clears the safety picture."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "In the same first-in-human study, 91 to 99.6 per cent depletion of circulating CXCR5-positive B cells left humoral responses to both a recall (Td) and a neoantigen (MenB) vaccine intact. Functional B cell output in humans therefore survives near-complete loss of the CXCR5-positive B compartment, which weakens any inference that CXCL13-CXCR5 receipt is the load-bearing step for B cell function in a niche. Phase A nowhere tests whether the proposed receipt event is necessary for anything the B cell does.",
+      "severity": "MAJOR",
+      "source_id": "PMID:38845046",
+      "verbatim_quote": "intact humoral immune responses to vaccinations, despite potent B and cTfh cell depletion",
+      "source_passage": "The recall immune response of patients receiving PF-06835375 were assessed by Td vaccination, while MenB vaccination was used to assess neoantigen immune responses. These data demonstrate that patients receiving PF-0683575 exhibited intact humoral immune responses to vaccinations, despite potent B and cTfh cell depletion, and low post- versus pre-vaccination cTfh cell ratios, demonstrating patients receiving standard of care immunosuppressive agents were still able to mount a protective antibody response. Our data, regarding functional vaccine recall responses, are consistent with previous findings in belimumab-treated patients with SLE, among whom antibody responses to pneumococcal, tetanus, and influenza antigens were not reduced, indicating preservation of the memory B cell compartment [ 36 ].",
+      "suggested_revision": "State the programme as a positional or co-localisation hypothesis rather than a functional one, unless a necessity experiment is supplied: measure B cell antigen presentation, class switching and plasma cell output in the tumour after CXCR5 blockade, not merely B cell abundance.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_008",
+          "target_source_id": "HPA:ENSG00000160683",
+          "weakness_type": "expression_treated_as_function",
+          "critique_summary": "HPA RNA enrichment of CXCR5 in memory and naive B cells shows where the receptor is, not that signalling through it is required; the human depletion data show B cell function persisting when that population is removed. The claim also concedes the HPA protein call is Not detected, so there is no protein-level receptor evidence in breast tissue at all."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "A 2026 Nature Communications study, which includes the 4T1 mammary model, finds that the CXCR5-positive cells recruited by tumour CXCL13 are monocytes, not B cells, and that CXCR5 expression on those monocytes is induced by tumour-derived VEGF. Both ends of the programme are reassigned: the sender is the tumour cell, the receiver is a myeloid cell. Phase A's cell-type attribution rests almost entirely on single-cell co-expression (deep_lit_007, deep_orth_001), which cannot exclude a myeloid receiver because the 10x Xenium targeted breast panel and CellChat-style inference both score CXCR5 wherever it is transcribed.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41857057",
+      "verbatim_quote": "Local radiation enhances CXCL13 expression from tumor cells, a specific ligand of CXCR5, which leads to the recruitment of CXCR5 + monocytes.",
+      "source_passage": "In this study, we observe CXCR5 + monocytes are enriched in tumor upon radiation. CXCR5 expression on monocytes in host is induced by tumor-derived VEGF through PI3K/mTOR/HIF-1α axis. Local radiation enhances CXCL13 expression from tumor cells, a specific ligand of CXCR5, which leads to the recruitment of CXCR5 + monocytes. Tumor-infiltrating CXCR5 + monocytes induce radioresistance by inhibiting CD8 + T cells through PD-1/PD-L1 interaction. Moreover, radiation-induced GM-CSF promotes the differentiation of CXCR5 + monocytes toward M2-like macrophages. In contrast, inhibiting VEGFR signaling, neutralizing CXCL13 and GM-CSF, or blocking PD-L1 facilitates radiation-induced tumor control by abrogating CXCR5 + monocyte-mediated immunosuppression.",
+      "suggested_revision": "Quantify CXCR5 protein on CD14 or CD68 positive cells in the same breast sections, and report the fraction of CXCR5 signal that is myeloid rather than B cell, before attributing the receiver to B_cells. If the Xenium panel lacks monocyte receptor resolution, say so as a platform limitation.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:37158690",
+          "weakness_type": "observational_misattribution_of_receiver",
+          "critique_summary": "The claim is a ligand-receptor inference over a single-cell atlas, which the worker itself notes partly restates the OmniPath prior; such inference assigns the edge to whichever annotated cluster carries the transcript and cannot exclude CXCR5-positive monocytes or macrophages as the recipient population."
+        },
+        {
+          "target_claim_id": "deep_lit_007",
+          "target_source_id": "PMID:37158690",
+          "weakness_type": "expression_treated_as_interaction",
+          "critique_summary": "Co-expression of CXCL13 on a Tfh cluster and CXCR5 on a memory B cluster is compatible with a myeloid or tumour-cell recipient consuming the same ligand; no spatial proximity or perturbation is reported."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The same study reports the therapeutic sign opposite to the programme's implied one: tumour cells were the main source of CXCL13, and neutralising CXCL13 improved tumour control, alone or with anti-PD-L1. If removing the ligand improves outcome, the axis as instantiated in tumour tissue is net immunosuppressive, which conflicts with the Phase A framing of CXCL13 as a favourable B cell organising signal (deep_lit_003, deep_lit_005, deep_orth_001).",
+      "severity": "MAJOR",
+      "source_id": "PMID:41857057",
+      "verbatim_quote": "neutralizing CXCL13 inhibited CXCR5 + monocyte infiltration, which enhanced tumor control alone or with anti-PD-L1 during IR",
+      "source_passage": "A recent study demonstrated that plasma CXCL13 was higher in tumor-bearing mice than in naïve mice 55 . This finding is consistent with our results that CXCR5 + monocytes were increased in the PB of tumor-bearing mice compared with those in the PB of naïve mice. We found that tumor cells were the main source of radiation-induced CXCL13, and neutralizing CXCL13 inhibited CXCR5 + monocyte infiltration, which enhanced tumor control alone or with anti-PD-L1 during IR. These results suggest that developing a CXCL13 monoclonal antibody or exploring therapeutic targets to inhibit CXCL13 production in tumor cells is expected to improve the effect of IR.",
+      "suggested_revision": "Separate the sign of the niche edge from the sign of the clinical association. Test CXCL13 neutralisation in an immunocompetent mammary model and report B cell position, tertiary lymphoid structure maturity and tumour growth together, so that a favourable B cell readout is not assumed to follow from high CXCL13.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:42695096",
+          "weakness_type": "bulk_association_without_cell_attribution",
+          "critique_summary": "A bulk prognostic model cannot distinguish favourable B cell organisation from an immunosuppressive myeloid or tumour-intrinsic CXCL13 programme, and the direction of the association is not reproduced in cohorts where high CXCR5 tracks with poor overall survival. It is left as support despite its own text conceding that it identifies neither the producing cell nor B cell receipt."
+        },
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:42794931",
+          "weakness_type": "cross_sectional_association",
+          "critique_summary": "CXCL13 staining frequency in basal-marker positive tumours is reported alongside raised CD68 macrophage infiltration in the same passage, so the association is as consistent with a myeloid-linked CXCL13 programme as with a Tfh to B cell route."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "In human infiltrating duct carcinoma, CXCL13 and CXCR5 are co-expressed by the breast cancer cells themselves, the co-expression correlates with lymph node metastasis, and CXCL13 stimulation drives epithelial to mesenchymal transition in breast cancer lines. This is a tumour-cell autocrine route with an adverse sign, in the same indication, and it competes directly with the paracrine CD4+T to B_cell reading for the Xenium CXCL13 and CXCR5 signal in epithelial-rich regions, which matters because the niche is named Epi-Bcells.",
+      "severity": "MAJOR",
+      "source_id": "PMID:24337540",
+      "verbatim_quote": "co-expression of CXCL13 and CXCR5 showed a significant correlation with LNM",
+      "source_passage": "We investigated the expression of -CXC chemokine ligand 13 (CXCL13) and its receptor -CXC chemokine receptor 5 (CXCR5) in 98 breast cancer (BC) patients with infiltrating duct carcinoma, out of which 56 were found lymph node metastasis (LNM) positive. Interestingly, co-expression of CXCL13 and CXCR5 showed a significant correlation with LNM. Since, epithelial to mesenchymal transition (EMT) is highly associated with metastasis we investigated EMT-inducing potential of CXCL13 in BC cell lines. In CXCL13-stimulated BC cells, expression of various mesenchymal markers (Vimentin, N-cadherin), EMT regulators (Snail, Slug), and matrix metalloproteinase-9 (MMP9) was increased, whereas the expression of epithelial marker E-cadherin was found to be decreased. In addition, expression of receptor activator of nuclear factor kappa-B ligand (RANKL),",
+      "suggested_revision": "Report, per Xenium cell, the fraction of CXCL13 and CXCR5 transcripts assigned to epithelial or tumour cells versus to CD4+ T and B cells, with a segmentation-error control, and exclude the autocrine tumour-cell route before claiming a paracrine CD4+T to B_cell edge. Note that this abstract is retrieval depth abstract only.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:42695096",
+          "weakness_type": "opposite_direction_evidence",
+          "critique_summary": "The favourable-prognosis direction asserted for CXCL13 is contradicted in the same disease by cohorts in which CXCL13 and CXCR5 co-expression tracks with lymph node metastasis, and the Phase A claim gives no reason to prefer one direction."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:42959908",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "The 2026 MDA-MB-231 overexpression and shRNA work places CXCR5 on tumour cells and assigns it a favourable chemo-immunotherapy effect, whereas the 2014 clinical cohort places the same tumour-cell co-expression with metastasis; both are tumour-intrinsic, they disagree on sign, and neither supports a B cell receiver."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "Four of the five receptors in this programme have other, better-evidenced ligands, and at least one of the OmniPath edges this programme rests on is treated as disputed in the current literature. A 2026 review of chemokine organisation in tumour-associated tertiary lymphoid structures states that the CXCL13-ACKR1 assignment still requires independent binding and transport evidence, and places follicular positioning under CXCL13-CXCR5 together with CCL19/CCL21-CCR7. Phase A's deep_causal_013 nonetheless enters all five OmniPath edges as support.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43105325",
+      "verbatim_quote": "CXCL13–ACKR1 requires independent binding and transport evidence",
+      "source_passage": "sal surrogate for handling. A failed or missing test limits that mechanistic attribution rather than invalidating every observation in a study. (B) Two disputed assignments illustrate the separation: CXCL13–ACKR1 requires independent binding and transport evidence, and CCL19–CCRL2 requires binding and receptor-specific function with CCR7 controls. Their human spatial or downstream tumor findings remain distinct evidence claims. (C) Chemerin capture/presentation by CCRL2 is established source-system pharmacology (E1); a chemerin-mediated tumor-TLS role remains E0 (16, 60, 94, 95, 107–110).",
+      "suggested_revision": "Reduce the programme's receptor set to CXCR5 and declare ACKR1, ACKR4, CCR10 and CXCR3 as prior-mask members with competing primary ligands (CCL2 and CCL5 for ACKR1, CCL19, CCL21 and CCL25 for ACKR4, CCL27 and CCL28 for CCR10, CXCL9, CXCL10 and CXCL11 for CXCR3). Any retained receptor needs a ligand-competition or binding experiment, not a database edge.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/CXCL13",
+          "weakness_type": "prior_recovery_counted_as_support",
+          "critique_summary": "The five OmniPath edges are entered as supports_mechanism true while the claim text itself says they restate the prior mask and carry no cell-type resolution; one of them, CXCL13 to ACKR1, is moreover named in the 2026 literature as an assignment still awaiting independent binding and transport evidence, and it rests on only three curation sources."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:41420480",
+          "weakness_type": "competing_ligand_not_excluded",
+          "critique_summary": "CCR10's natural ligands are CCL27 and CCL28, so its inclusion is prior-driven; the same argument applies with equal force to ACKR4 and CXCR3, which Phase A marks against but which the programme definition still carries."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The best-characterised CXCL13-producing tumour-infiltrating population in human cancer is a TGF-beta dependent CD103+CD8+ T cell subset, whose abundance correlates with B cell recruitment, tertiary lymphoid structures and neoantigen load across six cohorts. This creates both an alternative sender and an uncontrolled upstream variable: TGF-beta receptor signalling drives CXCL13 production, so CXCL13 and B cell content can be collinear consequences of TGF-beta tone rather than a CD4+T to B_cell edge. Phase A marks the CD8 attribution as counter-evidence in two places but never treats TGF-beta as the confounder.",
+      "severity": "MAJOR",
+      "source_id": "PMID:30872264",
+      "verbatim_quote": "CXCL13 + CD103 + CD8 + TILs correlated with B-cell recruitment, TLSs, and neoantigen burden in six cohorts of human tumors.",
+      "source_passage": "ty. We here report on the finding that the TGFβ-dependent CD103 + CD8 + tumor-infiltrating T-cell (TIL) subpopulation expressed and produced CXCL13. Accordingly, CD8 + T cells from peripheral blood activated in the presence of TGFβ upregulated CD103 and secreted CXCL13. Conversely, inhibition of TGFβ receptor signaling abrogated CXCL13 production. CXCL13 + CD103 + CD8 + TILs correlated with B-cell recruitment, TLSs, and neoantigen burden in six cohorts of human tumors. Altogether, our findings indicated that TGFβ plays a noncanonical role in coordinating immune responses against human tumors and suggest a potential role for CXCL13 + CD103 + CD8 + TILs in mediating B-cell recruitment and TLS formation in human tumors.",
+      "suggested_revision": "Condition the programme on TGF-beta signalling and on CD8 CXCL13 output: report CXCL13 transcript counts per Xenium cell split by CD4 and CD8 identity, and test whether the CD4 fraction still predicts B cell proximity once total T cell CXCL13 and a TGF-beta response score are held constant. This claim is at abstract depth.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "PMID:23778140",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The observation that CXCL13-producing CD4+ Tfh cells mark extensively infiltrated tumours is confounded by overall lymphocytic infiltration and by TGF-beta driven CD8 CXCL13 output; extensive infiltration brings CD4 Tfh and B cells in together, so the association cannot isolate a CD4 sender."
+        },
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:34411002",
+          "weakness_type": "receiver_not_specific",
+          "critique_summary": "CD4+ Tfh, CD8+ T cells and B cells in breast tertiary lymphoid structures all express CXCR5, so co-localisation plus shared receptor expression identifies neither a unique sender nor a unique receiver, yet the claim is entered as support."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_lit_009": "Its own text states that CXCR5 is carried by CD4+ Tfh and CD8+ T cells as well as B cells, so it contradicts the specified B_cells receiver rather than supporting it, and no perturbation was performed.",
+    "deep_orth_003": "The claim concedes in its own text that CXCR5 is not B cell specific in breast tertiary lymphoid structures, so it cannot support the specified receiver while being counted as support.",
+    "deep_causal_014": "The claim reports that none of the six genes has any recorded clinical candidate in this or any indication, which is an absence of clinical precedence rather than evidence for the directed CD4+T to B_cell edge, yet it is left as support."
+  },
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "11_hbc_cxcl13_cxcr5_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "ClinicalTrials.gov v2 query.term=CXCR5 filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "ClinicalTrials.gov v2 query.term=CXCL13 filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "ClinicalTrials.gov v2 query.term=CXCR3 filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "ClinicalTrials.gov v2 query.term=ACKR1 filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "ClinicalTrials.gov v2 query.term=PF-06835375 (all statuses) and AMG+487",
+      "ClinicalTrials.gov v2 full record NCT03979508",
+      "Europe PMC search \"PF-06835375\"",
+      "Europe PMC fullTextXML PMC11155132, PMC13168305",
+      "passages.py search: CXCL12 CXCR4 B cell recruitment tertiary lymphoid structure",
+      "passages.py search: CCL19 CCL21 chemokines TLS formation breast B cell",
+      "passages.py search: stromal cells fibroblasts produce CXCL13 tumour",
+      "passages.py search: CXCL13 promotes metastasis proliferation breast cancer cells autocrine",
+      "passages.py search: CXCL13 is not sufficient TLS formation requires multiple chemokines",
+      "passages.py search: B cell positioning depends on CXCL12 CXCL13 redundancy",
+      "passages.py search: ACKR scavenging shapes CXCL13 gradient TLS",
+      "passages.py search: evidence in human tumours remains correlative causal inference limited",
+      "passages.py search: CXCL13 CXCR5 co-expression epithelial mesenchymal transition lymph node metastasis breast cancer cells",
+      "passages.py search: CXCL13 CD103 CD8 T-cell population associated with B-cell recruitment neoantigen"
+    ],
+    "era_strata": {"2024_2026": 3, "2019_2023": 2, "pre_2019": 2},
+    "claims_returned": 7,
+    "claims_rejected_by_self": 2,
+    "notes": "Every verbatim_quote was checked by script as a substring of its source_passage (7 of 7 pass). Live ClinicalTrials.gov v2 sweep found no terminated, withdrawn or suspended trial of CXCL13, CXCR5, CXCR3, ACKR1, ACKR4 or CCR10 in breast carcinoma; the only axis-specific stopped trial is NCT05070845 (PF-06835375, immune thrombocytopenia, business decision), already in Phase A. NCT03979508 (abemaciclib in chemotherapy-resistant TNBC) was terminated because the CD8/FOXP3 immune stratum was rarely found, which was rejected as a challenge because it does not test this axis."
+  }
+}

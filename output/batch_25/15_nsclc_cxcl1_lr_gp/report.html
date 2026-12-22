@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: CXCL1_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: CXCL1_ligand_receptor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 4 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Tumour</code> &rarr;
+            <code>CXCL1 / ACKR1, CXCR1, CXCR2</code> &rarr;
+            <code>Neutrophil</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> non-small cell lung carcinoma (<code>EFO:0003060</code>, <code>MONDO:0005233</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">4 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">8 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>d368db84232bc8...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (4 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (8)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: CXCL1_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: 7- Neutrophil expansion   |   Indication: non-small cell lung carcinoma (EFO:0003060 | MONDO:0005233)   |   Spec SHA-256: d368db84232b</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Tumour (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Neutrophil (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Tumour</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">CXCL1</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">CXCL1 -&gt; ACKR1 / CXCR1 / CXCR2</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  programme's only clinical precedence is</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  CXCR1/CXCR2 antagonism, and the lo...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MINOR] clinical failure or safety: A live</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  sweep of ClinicalTrials.gov v2 for the four</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  drugs Open Targets flags in...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Neutrophil</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">ACKR1</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">CXCR1</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">CXCR2</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (5_to_10 donors): Niche-DE=1.21 (p=0.0003), Progression rho=0.73 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (4)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: 7- Neutrophil expansion <code>nanostring_cosmx_human_nsclc_7_neutrophil_expansion</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_15_nsclc_cxcl1_lr_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.21 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.73&rdquo;</li><li><code>PMID:33953163</code> (verified=True): &ldquo;Cancer cells expressed high levels of ligands CXCL1, CXCL2, CXCL3, and CXCL8, signaling to the receptors CXCR1 and CXCR2 expressed by neutrophils (Fig. 6c).&rdquo;</li><li><code>PMID:27446967</code> (verified=True): &ldquo;Knocking down CXCL1 expression in 3LL cells significantly inhibited neutrophils infiltration, resulting in reducing tumor growth in vivo.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Tumour</strong> <code>CL:0001063</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (CXCL1) adjacent to Neutrophil.</p>
+                <ul class="quote-list"><li><code>PMID:33953163</code> <span class="tag-ok">verified=True</span>: &ldquo;Cancer cells expressed high levels of ligands CXCL1, CXCL2, CXCL3, and CXCL8, signaling to the receptors CXCR1 and CXCR2 expressed by neutrophils (Fig. 6c).&rdquo;</li><li><code>PMID:27446967</code> <span class="tag-ok">verified=True</span>: &ldquo;Knocking down CXCL1 expression in 3LL cells significantly inhibited neutrophils infiltration, resulting in reducing tumor growth in vivo.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Neutrophil</strong> <code>CL:0000775</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing ACKR1, CXCR1, CXCR2 with intrinsic CXCL1_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:33953163</code> <span class="tag-ok">verified=True</span>: &ldquo;Cancer cells expressed high levels of ligands CXCL1, CXCL2, CXCL3, and CXCL8, signaling to the receptors CXCR1 and CXCR2 expressed by neutrophils (Fig. 6c).&rdquo;</li><li><code>PMID:27446967</code> <span class="tag-ok">verified=True</span>: &ldquo;Knocking down CXCL1 expression in 3LL cells significantly inhibited neutrophils infiltration, resulting in reducing tumor growth in vivo.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: CXCL1_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 4 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>CXCL1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:33953163, verified=True] &ldquo;Cancer cells expressed high levels of ligands CXCL1, CXCL2, CXCL3, and CXCL8, signaling to the receptors CXCR1 and CXCR2 expressed by neutrophils (Fig. 6c).&rdquo;</span></li><li><strong>ACKR1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:15214968, verified=True] &ldquo;Taken together these data indicate an interference in the chemotactic gradients required for the recruitment of immune cells into tissue and further support the notion that expression of DARC by tumor cells results in sequestration of chemokines and modulation of chemokine responses in vivo.&rdquo;</span></li><li><strong>CXCR1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:33953163, verified=True] &ldquo;Cancer cells expressed high levels of ligands CXCL1, CXCL2, CXCL3, and CXCL8, signaling to the receptors CXCR1 and CXCR2 expressed by neutrophils (Fig. 6c).&rdquo;</span></li><li><strong>CXCR2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:33953163, verified=True] &ldquo;Cancer cells expressed high levels of ligands CXCL1, CXCL2, CXCL3, and CXCL8, signaling to the receptors CXCR1 and CXCR2 expressed by neutrophils (Fig. 6c).&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_15_nsclc_cxcl1_lr_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.21 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.73&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (4 genes):</strong> CXCL1, ACKR1, CXCR1, CXCR2</p>
+        <p><strong>Protein Asymmetric Boost:</strong> False &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core records (registry_record, accessed 2026-12-22): CXCR2 and CXCR1 are neutrophil-enriched at single-cell RNA level (1020.5 and 310.4 nCPM) and CXCR2 has an IHC antibody rated Enhanced; ACKR1 is endothelial and not detected in blood immune cells. CXCL1 is annotated as a secreted chemokine (secreted to blood) with RNA enriched in blood neutrophils (47.5 nTPM) and in secretory epithelial cells, but HPA lists no tissue antibody for it and reports no tissue protein. Published IHC (PMID:35116406) shows CXCL1 protein in about half of 232 resected NSCLC tumours. Absent protein evidence for the secreted ligand CXCL1 in a tumour sender cell is not a veto and was not scored down. The asymmetric boost is not claimed because tissue-protein support for the receptors is also absent. CPTAC and PaxDb are unreachable and are reported as a gap, not a negative result. HPA TCGA-derived prognostic and cancer RNA fields were not used.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatial Architecture of Myeloid and T Cells Orchestrates Immune Evasion and Clinical Outcome in Lung Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Multiregion imaging mass cytometry of treatment-naive early NSCLC (TRACERx, protein-level) finds a recurrent neutrophil-high niche in 28% of tumours, so the receiver-side niche recurs in an independent spatial atlas; the study reports no CXCL1 or CXCR2 measurement, so it supports the niche but not the CXCL1 axis itself.</p>
+          <p class="quote-box"><code>PMID:38581685</code> (verified=True, confidence=0.60):
+          &ldquo;Immune classification revealed a distinct TME class with high neutrophil cell densities and sparse TIL infiltration in the tumor nest and stroma, TS:Neutrophil high, which was detected in at least one core in 28% of NSCLCs&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>HIF1A&amp;lt;sup&amp;gt;+&amp;lt;/sup&amp;gt;CSF3R&amp;lt;sup&amp;gt;+&amp;lt;/sup&amp;gt; neutrophils-dominated hypoxic niche induced metabolic reprogramming for neoadjuvant therapy resistance in NSCLC.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A 2026 multicohort NSCLC spatial and single-cell study describes a neutrophil-centred niche in the tumour region linked to non-response; it recurs a neutrophil-dominated niche but does not test CXCL1 as the sender signal.</p>
+          <p class="quote-box"><code>PMID:42711068</code> (verified=True, confidence=0.50):
+          &ldquo;Centered on HIF1A+ CSF3R+ neutrophils, recruited exhausted T cells and stromal cells form a hypoxic niche within the tumor region, which was enriched in non-response patients.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Neutrophils Recruited by NKX2-1 Suppression via Activation of CXCLs/CXCR2 Axis Promote Lung Adenocarcinoma Progression.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a mouse orthotopic LUAD model, scRNA-seq and Visium spatial capture show neutrophil infiltration with CXCLs/CXCR2 communication driven by tumour-cell NKX2-1 loss (CXCL1, CXCL2, CXCL3, CXCL5 all induced), so the tumour-to-neutrophil direction is spatially supported but the signal is a multi-chemokine one in a mouse model, not CXCL1 alone in human tissue.</p>
+          <p class="quote-box"><code>PMID:39113226</code> (verified=True, confidence=0.65):
+          &ldquo;Meanwhile, single‐cell RNA sequencing and Visium in situ capturing profiling revealed the recruitment and infiltration of neutrophils in orthotopic syngeneic tumors exhibiting strong cell‐cell communication through the activation of CXCLs/CXCR2 signaling.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>High-resolution single-cell atlas reveals diversity and plasticity of tissue-resident neutrophils in non-small cell lung cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A high-resolution NSCLC single-cell atlas defines its neutrophil cluster by CXCR2 among other markers, supporting CXCR2 as a receiver-neutrophil identity gene in an independent atlas; it says nothing about CXCL1 sender cells, and neutrophils are low-RNA cells, so detection of CXCR1 and ACKR1 is limited.</p>
+          <p class="quote-box"><code>PMID:36368318</code> (verified=True, confidence=0.60):
+          &ldquo;In both tumor and normal lung tissue of all core atlas samples, the neutrophil cluster (FCGR3B, CSF3R, CXCR2, and G0S2) comprised 8,468 cells with overt low mRNA counts.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>An inter-correlation among chemokine (C-X-C motif) ligand (CXCL) 1, CXCL2 and CXCL8, and their diversified potential as biomarkers for tumor features and survival profiles in non-small cell lung cancer patients.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Protein-level evidence: CXCL1 was measured by immunohistochemistry in 232 resected NSCLC tumours, with about half scored high and high CXCL1 independently predicting shorter disease-free survival; the cell of origin of the stain is not resolved here, so it supports tumour-tissue CXCL1 protein without proving a tumour-cell sender.</p>
+          <p class="quote-box"><code>PMID:35116406</code> (verified=True, confidence=0.55):
+          &ldquo;The tumor tissue specimens from 232 primary NSCLC patients with TNM stage I-IIIA underwent resection were obtained and the expressions of CXCL1, CXCL2 and CXCL8 were measured by immunohistochemical assay.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-Cell Profiling of Tumor-Associated Neutrophils in Advanced Non-Small Cell Lung Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In nine advanced NSCLC biopsies the CXCL1-CXCR2 and CXCL1-CXCR1 axes recur, but the inferred ligand source is macrophage subtypes, not tumour cells, so the atlas recovers the receptor side and contradicts the specified Tumour sender; the study also reports neutrophils depleted in LUAD.</p>
+          <p class="quote-box"><code>PMID:38025400</code> (verified=True, confidence=0.70):
+          &ldquo;The results indicated that all TAN subtypes, except N2, could be recruited by macrophages, such as CCL13_Macrophage, CCL3_Macrophage, CXCL9_Macrophage, MARCO_CXCL5_Macrophage, and MMP12_Macrophage (Figure 5B), through CXCL8-CXCR2, CXCL3-CXCR2, CXCL2-CXCR2, CXCL1-CXCR2, CXCL8-CXCR1, CXCL1-CXCR1, and CCL3-CCR1 axes (Figure 5C).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Tumor-Derived CXCL1 Promotes Lung Cancer Growth via Recruitment of Tumor-Associated Neutrophils.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>The paper that reports tumour-derived CXCL1 in mouse lung cancer also notes that activated neutrophils make CXCL1 themselves, so a CXCL1 signal in a neutrophil-rich niche may be autocrine or neutrophil-sourced rather than tumour-sourced; this is a cited statement, not a new measurement.</p>
+          <p class="quote-box"><code>PMID:27446967</code> (verified=True, confidence=0.45):
+          &ldquo;It has been reported that neutrophils are also able to express and produce significant amounts of CXCL1 when activated [24, 25].&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>CXCR1/2 antagonism inhibits neutrophil function and not recruitment in cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Functional counter-evidence from 2024: blocking CXCR1/2 did not stop neutrophil recruitment into tumours, so CXCL1-CXCR2 chemotaxis is not necessary for the neutrophil expansion this programme describes; the work is preclinical (animal dosing in mg/kg) and I did not confirm an NSCLC-specific model.</p>
+          <p class="quote-box"><code>PMID:39076249</code> (verified=True, confidence=0.65):
+          &ldquo;Here, we show that while CXCR2 antagonism does slow tumor growth, it does not preclude neutrophil recruitment into tumor.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core record for CXCR2 (proteinatlas.org/ENSG00000180871.json)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core single-cell RNA data class CXCR2 as neutrophil-enriched (1020.5 nCPM; the CXCR1 record is the same, at 310.4 nCPM, and the IHC antibody reliability for CXCR2 is Enhanced); this supports the receiver identity at transcript level, and the HPA tissue protein section reports no detected protein, so protein-level support for the receptor is thin.</p>
+          <p class="quote-box"><code>HPA:ENSG00000180871</code> (verified=True, confidence=0.60):
+          &ldquo;&quot;RNA single cell type specific nCPM&quot;:{&quot;Neutrophils&quot;:&quot;1020.5&quot;}&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core record for ACKR1 (proteinatlas.org/ENSG00000213088.json)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core data show ACKR1 not detected in blood immune cells and its single-cell class is vascular endothelial (926.7 nCPM), so ACKR1 is unlikely to be a neutrophil-intrinsic receptor in this programme; it fits a decoy role on endothelium instead.</p>
+          <p class="quote-box"><code>HPA:ENSG00000213088</code> (verified=True, confidence=0.65):
+          &ldquo;&quot;RNA blood cell specificity&quot;:&quot;Not detected in immune cells&quot;&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme&#x27;s only clinical precedence is CXCR1/CXCR2 antagonism, and the longest controlled exposure to that class carries an on-target neutropenia liability that the Phase A tractability claims do not mention. The two-year navarixin study in moderate to severe COPD, a neutrophil-driven lung disease, was terminated, and its co-primary safety endpoint was an adverse event of absolute neutrophil count below 1.5x10^9/L, which occurred in 3.3%, 12.8% and 20.4% of the 10 mg, 30 mg and 50 mg arms against 0.6% on placebo, with no gain in post-bronchodilator FEV1 (-0.009, -0.068 and +0.028 L versus -0.039 L). Dose-dependent neutropenia with no functional benefit in the lung is precisely the outcome expected if blocking this axis removes circulating neutrophils without changing disease biology, and it bounds any therapeutic window for targeting the CXCL1 to CXCR1/CXCR2 route in NSCLC.</p>
+              <p class="quote-box"><code>NCT01006616</code> (verified=True):
+              &ldquo;an AE related to an ANC of less than 1.5x10\^9 cells/L&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Reframe the tractability claims so that CXCR1/CXCR2 clinical candidates are recorded as a class with a documented, dose-dependent neutropenia liability rather than as neutral precedence, and require any proposed intervention study to pre-specify ANC monitoring and an on-treatment tumour biopsy showing reduced intratumoural neutrophil density, so that target engagement is separated from systemic neutrophil depletion.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>A live sweep of ClinicalTrials.gov v2 for the four drugs Open Targets flags in this indication (navarixin, reparixin, ladarixin, SX-682) returns no completed trial that supports efficacy of this axis in NSCLC, and the only NSCLC-specific phase II record for ladarixin plus sotorasib was withdrawn. NCT03473925 completed but reported 0% objective response in PD-(L)1-resistant NSCLC, NCT05815186 is withdrawn, and the remaining NSCLC records (NCT05815173, NCT05570825, NCT07322341) have no posted results. The withdrawal of NCT05815186 is administrative, which matters: it means the apparent breadth of the NSCLC clinical pipeline for this class is smaller than a count of registry records implies.</p>
+              <p class="quote-box"><code>NCT05815186</code> (verified=True):
+              &ldquo;Study record has been combined with NCT05815173&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State explicitly that no clinical trial of CXCR1/CXCR2 blockade has reported a positive efficacy result in NSCLC, and do not let the Open Targets clinical-candidate count stand as clinical support; treat the open NSCLC trials as pending rather than as precedence.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In humans the dominant neutrophil-recruiting CXCR1/CXCR2 ligand is CXCL8, not CXCL1, and it is produced by tumour cells, cancer-associated fibroblasts and tumour-associated macrophages alike. The programme nominates CXCL1 as the single mediating ligand of a tumour-to-neutrophil edge, but every human transcriptomic claim in Phase A reports CXCL1 alongside CXCL2, CXCL3 and CXCL8 in the same cancer cells. With four co-expressed ligands converging on the same two receptors, nothing in the Phase A evidence attributes neutrophil expansion to CXCL1 in particular, and the collinearity is upstream and uncontrolled.</p>
+              <p class="quote-box"><code>PMID:42714875</code> (verified=True):
+              &ldquo;CXCL8, which can be produced by multiple cell types within the tumor microenvironment, including tumor cells, cancer-associated fibroblasts, and TAMs, is a major neutrophil-recruiting chemokine in humans (40).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Restate the programme as a tumour-to-neutrophil CXCR1/CXCR2 ligand module rather than a CXCL1-specific edge, or test specificity directly: single-ligand knockdown of CXCL1 in human NSCLC cells with CXCL2, CXCL3, CXCL5 and CXCL8 measured and held constant, read out as neutrophil transmigration, with a CXCL8 add-back arm.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Three of the strongest Phase A claims are mouse loss-of-function experiments on Cxcl1, but the mouse genome has no CXCL8 orthologue, so murine CXCL1 carries chemotactic work that in humans is shared with, and largely performed by, CXCL8. A mouse Cxcl1 knockdown therefore removes the principal murine CXCR1 and CXCR2 agonist, and its effect size cannot be transferred to a human tumour in which CXCL8 is present and dominant. This is a species-level reason why the mouse evidence over-states the necessity of CXCL1 in human NSCLC, and it is not noted in any Phase A claim. The passage comes from PMID:33814009, which Phase A itself relies on as deep_lit_005 and deep_causal_004.</p>
+              <p class="quote-box"><code>PMID:33814009</code> (verified=True):
+              &ldquo;However, CXCR1 only binds to CXCL6 and CXCL8 in human and an ortholog of CXCL8 is missing in mouse, instead, CXCR1 is activated by CXCL1 and CXCL6&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Require at least one human-system perturbation (human NSCLC organoid or cell line with CXCL1 deleted, autologous human neutrophil transmigration read-out) before the mouse Cxcl1 results are treated as supporting a human tumour-to-neutrophil CXCL1 edge, and record the missing CXCL8 orthologue as a stated limitation on every murine claim.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The sender attribution to tumour cells is not established and has a named competitor beyond the macrophage attribution Phase A already records. Carcinoma-associated fibroblasts are reported as major sources of the chemokines that recruit granulocytes to tumours, and in that work blocking CSF1R on tumour-associated macrophages released CAF chemokine production and increased granulocyte recruitment, which was then reversible with a CXCR2 antagonist. Combined with the macrophage sender in PMID:38025400, at least three stromal compartments can occupy the sender slot of this programme. A CosMx 960-plex panel assigns a transcript to the segmented cell it falls in, and chemokine transcripts in densely packed tumour-stroma interfaces are exactly where segmentation spillover is worst, so the observed tumour-cell assignment of CXCL1 is weak evidence of the sender.</p>
+              <p class="quote-box"><code>PMID:29136508</code> (verified=True):
+              &ldquo;We demonstrated that carcinoma-associated fibroblasts (CAF) are major sources of chemokines that recruit granulocytes to tumors.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Resolve the sender with a method that does not depend on cell segmentation: RNAscope or single-molecule FISH for CXCL1 with simultaneous pan-cytokeratin, alpha-SMA and CD68 protein staining in the same NSCLC sections, reporting the proportion of CXCL1 transcripts per compartment, and re-run the CosMx attribution under a stricter segmentation and a negative-control probe set.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>One of the three receptors the programme names cannot transduce a signal at all. ACKR1 (DARC) lacks the DRY motif and does not couple to G proteins on ligand binding, so a CXCL1 to ACKR1 edge is sequestration, not reception, and cannot deliver the neutrophil-activating signal the programme posits. Phase A&#x27;s registry claim deep_causal_013 nonetheless records the OmniPath CXCL1 to ACKR1 edge with sign positive and is left as support, and Human Protein Atlas core data place ACKR1 on vascular endothelium and not in immune cells. The functional sign of this edge is plausibly inverted: endothelial ACKR1 flattens the CXCL1 gradient that neutrophils would follow, which is the opposite of a receiver-side activating receptor.</p>
+              <p class="quote-box"><code>PMID:15214968</code> (verified=True):
+              &ldquo;ligand binding by DARC does not induce G-protein coupled signal transduction nor a Ca2+-flux [11]&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Remove ACKR1 from the receiver receptor set, or re-specify it as an endothelial decoy with a negative sign on neutrophil recruitment, and test the two readings apart: measure neutrophil density against endothelial ACKR1 protein in the same NSCLC sections, predicting an inverse relationship if ACKR1 is a sink.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The one treatment-naive human spatial study of neutrophil-rich NSCLC niches ties those niches to tumour-intrinsic CXCL8 and to activating PIK3CA mutations, not to CXCL1, which the study does not measure. Phase A uses this single paper on both sides of the question: deep_lit_012 reads it as evidence that the route runs through a different ligand and marks it as not supporting, while deep_orth_001 reads the same study as recurrence of the receiver niche and marks it as supporting. A niche defined by neutrophil density alone recurs in any inflamed tumour and is not specific to this programme, so the orthogonal recurrence claim adds no independent support for the CXCL1 axis while the same paper&#x27;s actual finding points away from it. The PIK3CA association also raises an upstream driver as a confounder of any CXCL1 to neutrophil correlation.</p>
+              <p class="quote-box"><code>PMID:38581685</code> (verified=True):
+              &ldquo;Neutrophil-rich TMEs are associated with activating mutations in PI3K and tumor-intrinsic CXCL8 upregulation.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Score the TRACERx spatial study once, as ligand-discordant evidence, and require the programme&#x27;s own CosMx data to show that CXCL1 transcript density, conditioned on CXCL8 density and on PIK3CA status, still predicts local neutrophil density; without that conditioning the spatial recurrence is an inflamed-niche observation rather than support for this axis.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The prognostic CXCL1 claims rest on bulk tumour measurements in a disease whose principal risk factor independently raises CXCL1. In advanced NSCLC serum, current smokers had significantly higher CXCL1 (Gro-a) than former smokers, so smoking status is an upstream cause of both high CXCL1 and neutrophilic lung inflammation. A CXCL1-high group that predicts shorter disease-free and overall survival may therefore be a smoking-exposure group, and neither Phase A prognostic claim reports adjustment for smoking or for neutrophil count. The same confounder undermines reading the immunohistochemistry result as protein-level corroboration of a tumour-cell sender.</p>
+              <p class="quote-box"><code>PMID:27990285</code> (verified=True):
+              &ldquo;current smokers had a significantly higher level of cytokines CCL11 (P=0.001), Gro-a (CXCL1) (P=0.001)&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-run the CXCL1 survival analysis with smoking status, pack-years, histology and blood neutrophil-to-lymphocyte ratio as covariates, and report whether CXCL1 remains independently prognostic; absent that, drop the prognostic claims from the support set for the tumour-to-neutrophil edge.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>2</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 4, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 8, &#x27;full_text_xml_sources&#x27;: 4, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 4 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "CXCL1", "ensembl_id": "ENSG00000163739", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:33953163", "source_type": "pubmed", "title": "Single-cell profiling of tumor heterogeneity and the microenvironment in advanced non-small cell lung cancer.", "claim_text": "In a single-cell atlas of advanced NSCLC, cancer cells expressed CXCL1 together with CXCL2, CXCL3 and CXCL8, and neutrophils expressed CXCR1 and CXCR2; the tumour-to-neutrophil route is inferred from transcripts and is not CXCL1-specific or functionally tested.", "verbatim_quote": "Cancer cells expressed high levels of ligands CXCL1, CXCL2, CXCL3, and CXCL8, signaling to the receptors CXCR1 and CXCR2 expressed by neutrophils (Fig. 6c).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:27446967", "source_type": "pubmed", "title": "Tumor-Derived CXCL1 Promotes Lung Cancer Growth via Recruitment of Tumor-Associated Neutrophils.", "claim_text": "In a mouse Lewis lung carcinoma model, tumour-cell CXCL1 knockdown reduced neutrophil infiltration and tumour growth; the study did not block CXCR2 or exclude other tumour-derived attractants, and mouse tumour cells are not human NSCLC.", "verbatim_quote": "Knocking down CXCL1 expression in 3LL cells significantly inhibited neutrophils infiltration, resulting in reducing tumor growth in vivo.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "PMID:39113226", "source_type": "pubmed", "title": "Neutrophils Recruited by NKX2-1 Suppression via Activation of CXCLs/CXCR2 Axis Promote Lung Adenocarcinoma Progression.", "claim_text": "Loss of NKX2-1 in lung adenocarcinoma cells raised secretion of several CXCR2 ligands (CXCL1, CXCL2, CXCL3, CXCL5), and CXCR2 blockade reduced neutrophil-driven tumour growth in models, so the evidence supports a multi-ligand tumour-to-neutrophil CXCR2 axis, not a CXCL1-specific one.", "verbatim_quote": "The depletion of NKX2\u20101 triggered the expression and secretion of CXCL1, CXCL2, CXCL3, and CXCL5 in LUAD cells.", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "ACKR1", "ensembl_id": "ENSG00000213088", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:15214968", "source_type": "pubmed", "title": "Overexpression of the duffy antigen receptor for chemokines (DARC) by NSCLC tumor cells results in increased tumor necrosis.", "claim_text": "Engineered A549 tumours expressing DARC (ACKR1) held fewer neutrophils and less ELR+ chemokine, consistent with ACKR1 acting as a chemokine sink that disrupts gradients rather than as a CXCL1 signalling receptor on neutrophils.", "verbatim_quote": "Taken together these data indicate an interference in the chemotactic gradients required for the recruitment of immune cells into tissue and further support the notion that expression of DARC by tumor cells results in sequestration of chemokines and modulation of chemokine responses in vivo.", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "PMID:43116560", "source_type": "pubmed", "title": "3' RNA modification enzyme, TENT2, mediates VEGF proangiogenic and immunomodulatory effects in tumor endothelial cells.", "claim_text": "ACKR1 is described as an endothelial decoy receptor (high endothelial venules; tumour endothelium in NSCLC), not a neutrophil signalling receptor, so the ACKR1 member of the programme's receiver set is attributed to endothelium and not to neutrophils.", "verbatim_quote": "ACKR1 is a decoy chemokine receptor and a marker of high endothelial venules (78) that is overexpressed in NSCLC IMECs (79).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "OmniPath:interactions/CXCL1", "source_type": "database", "title": "OmniPath ligand-receptor edges for CXCL1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 3 directed edges from CXCL1 to the programme receptors; 3 are stimulatory (ACKR1, CXCR1, CXCR2) and 0 carry no sign (none). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "CXCL1\tCXCR2\tligand_to_receptor\tTrue\tFalse\t54", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "CXCR1", "ensembl_id": "ENSG00000163464", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:33953163", "source_type": "pubmed", "title": "Single-cell profiling of tumor heterogeneity and the microenvironment in advanced non-small cell lung cancer.", "claim_text": "In a single-cell atlas of advanced NSCLC, cancer cells expressed CXCL1 together with CXCL2, CXCL3 and CXCL8, and neutrophils expressed CXCR1 and CXCR2; the tumour-to-neutrophil route is inferred from transcripts and is not CXCL1-specific or functionally tested.", "verbatim_quote": "Cancer cells expressed high levels of ligands CXCL1, CXCL2, CXCL3, and CXCL8, signaling to the receptors CXCR1 and CXCR2 expressed by neutrophils (Fig. 6c).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:39076249", "source_type": "pubmed", "title": "CXCR1/2 antagonism inhibits neutrophil function and not recruitment in cancer.", "claim_text": "In two mouse lung cancer models, CXCR1/2 antagonists slowed tumour growth without lowering tumour neutrophil content, pointing to altered neutrophil function rather than blocked CXCL1-driven recruitment.", "verbatim_quote": "CXCR1/2 antagonists blunt tumor growth without reducing tumor-associated neutrophil content in mice.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:36368318", "source_type": "pubmed", "title": "High-resolution single-cell atlas reveals diversity and plasticity of tissue-resident neutrophils in non-small cell lung cancer.", "claim_text": "In a large human NSCLC single-cell atlas, tumour-derived neutrophils showed lower CXCR1 (CD181) than normal-lung neutrophils, so receptor-bearing neutrophils may be less responsive once inside tumours; the atlas does not test CXCL1 recruitment.", "verbatim_quote": "Of note, the transition to HLA-DR+ neutrophils was accompanied by a shift toward the identified TAN signature (elevated expression of CD83 and LOX-1 and lower expression of CD181 [CXCR1], CD62L [SELL], and CD16) in neutrophils derived from NSCLC tumor tissue (Figure S6E).", "verified": true, "circularity": null, "confidence": 0.55}]}, {"symbol": "CXCR2", "ensembl_id": "ENSG00000180871", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:33953163", "source_type": "pubmed", "title": "Single-cell profiling of tumor heterogeneity and the microenvironment in advanced non-small cell lung cancer.", "claim_text": "In a single-cell atlas of advanced NSCLC, cancer cells expressed CXCL1 together with CXCL2, CXCL3 and CXCL8, and neutrophils expressed CXCR1 and CXCR2; the tumour-to-neutrophil route is inferred from transcripts and is not CXCL1-specific or functionally tested.", "verbatim_quote": "Cancer cells expressed high levels of ligands CXCL1, CXCL2, CXCL3, and CXCL8, signaling to the receptors CXCR1 and CXCR2 expressed by neutrophils (Fig. 6c).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:27446967", "source_type": "pubmed", "title": "Tumor-Derived CXCL1 Promotes Lung Cancer Growth via Recruitment of Tumor-Associated Neutrophils.", "claim_text": "In a mouse Lewis lung carcinoma model, tumour-cell CXCL1 knockdown reduced neutrophil infiltration and tumour growth; the study did not block CXCR2 or exclude other tumour-derived attractants, and mouse tumour cells are not human NSCLC.", "verbatim_quote": "Knocking down CXCL1 expression in 3LL cells significantly inhibited neutrophils infiltration, resulting in reducing tumor growth in vivo.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "PMID:39113226", "source_type": "pubmed", "title": "Neutrophils Recruited by NKX2-1 Suppression via Activation of CXCLs/CXCR2 Axis Promote Lung Adenocarcinoma Progression.", "claim_text": "Loss of NKX2-1 in lung adenocarcinoma cells raised secretion of several CXCR2 ligands (CXCL1, CXCL2, CXCL3, CXCL5), and CXCR2 blockade reduced neutrophil-driven tumour growth in models, so the evidence supports a multi-ligand tumour-to-neutrophil CXCR2 axis, not a CXCL1-specific one.", "verbatim_quote": "The depletion of NKX2\u20101 triggered the expression and secretion of CXCL1, CXCL2, CXCL3, and CXCL5 in LUAD cells.", "verified": true, "circularity": null, "confidence": 0.6}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

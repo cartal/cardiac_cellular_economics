@@ -1,0 +1,233 @@
+{
+ "adversarial_challenges": [
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "Open Targets tractability for KIT is carried into Phase A as clinical precedence for this axis, but a live ClinicalTrials.gov v2 sweep shows that every KIT-active agent taken into breast cancer has failed there. The phase 3 randomised trial of single-agent sunitinib versus capecitabine in advanced breast cancer (NCT00373113) was stopped by its Data Monitoring Committee for futility on progression-free survival; NCT00616122 (sunitinib with metronomic cyclophosphamide and methotrexate in metastatic disease) was terminated with the reason 'Risk to benefit ratio not acceptable'; NCT00824538 was 'Closed prematurely due to emerging data on toxicity and competing trials'; and the neoadjuvant dasatinib trial in locally advanced triple-negative disease (NCT00817531) was 'terminated due to futility after interim analysis'. None of these agents is KIT-selective and none stratified on mast cells, so they do not refute the axis, but a count of 38 clinical candidates is not precedence for benefit in invasive breast carcinoma: the directional clinical record for pharmacological KIT blockade in this indication is uniformly negative.",
+   "severity": "MAJOR",
+   "source_id": "NCT00373113",
+   "verbatim_quote": "An independent Data Monitoring Committee found that even if the trial had been allowed to continue, treatment with single agent sunitinib would be unable to demonstrate a statistically significant improvement in the primary endpoint of progression-free survival compared with single agent capecitabine in the study population.",
+   "source_passage": "Patient enrollment in this trial was discontinued based on statistical assessment for futility. An independent Data Monitoring Committee found that even if the trial had been allowed to continue, treatment with single agent sunitinib would be unable to demonstrate a statistically significant improvement in the primary endpoint of progression-free survival compared with single agent capecitabine in the study population. Pfizer notified clinical trial investigators involved in the study and regulatory agencies of these findings on 25Mar2009. Patients receiving sunitinib will be allowed to receive capecitabine or enter an extension trial if they are receiving clinical benefit from continued sunitinib therapy. There were no safety concerns leading to the decision to terminate the study.",
+   "suggested_revision": "Reframe the clinical section as negative precedence and test the axis with a KIT-selective, mast-cell-directed agent (for example avapritinib or an anti-KITLG antibody) in a biomarker-selected window-of-opportunity trial in hormone-receptor-positive disease, with pre-treatment and post-treatment tryptase/CD117 mast cell density and stromal KITLG in situ as the primary pharmacodynamic endpoint, rather than citing multikinase-inhibitor candidate counts.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_015",
+     "target_source_id": "OpenTargets:ENSG00000157404",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "A candidate count is treated as clinical precedence while the actual breast cancer record for those same agents is phase 3 futility and two terminations for unacceptable toxicity or risk-benefit. The claim also omits the Open Targets safety liabilities for KIT (anaemia, carcinogenicity, cardiac disorder, haematotoxicity) that the prefetch digest lists."
+    },
+    {
+     "target_claim_id": "deep_causal_010",
+     "target_source_id": "PMID:18515258",
+     "weakness_type": "underpowered_single_trial",
+     "critique_summary": "Phase A rests the negative clinical case on one 13-patient imatinib study; the far stronger evidence is a randomised phase 3 futility termination and two safety terminations that Phase A did not retrieve."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "EPOR is kept in the programme as a receiver-side node partly because Open Targets records eleven clinical candidates, two of them flagged in breast cancer (epoetin alfa, darbepoetin alfa). Those are EPOR agonists given as supportive care, not probes of a KITLG to EPOR signal, and their breast cancer record is a harm signal. In a SEER-Medicare cohort of 2,266 women with metastatic breast cancer receiving chemotherapy, erythropoiesis-stimulating agents raised thromboembolic event rates with a dose-dependent effect, and a live registry sweep found the one EPOR-directed phase 3 trial in breast cancer (NCT00246597) terminated to avoid exceeding labelled haemoglobin ceilings. Preclinically, recombinant human EPO increased lung metastases in chemotherapy-treated xenograft mice (PMID:21856770). Listing agonist candidates as tractability support for an axis whose therapeutic logic is blockade inverts the sign of the intervention and hides a documented safety ceiling.",
+   "severity": "MAJOR",
+   "source_id": "PMID:21656514",
+   "verbatim_quote": "In this cohort of patients, the use of ESAs increased the risk of TEEs, with a dose-dependent effect for stroke, DVT, other TEE, and any clot.",
+   "source_passage": "Background: The authors evaluated the patterns of use and the risk of thromboembolic events (TEE) associated with erythropoietin-stimulating agents (ESAs) in older patients with metastatic breast cancer who were receiving chemotherapy.Methods: The study was retrospective and used the SEER-Medicare linked database. Stage IV breast cancer patients diagnosed from 1995-2005, treated with chemotherapy, ≥66 years old, with full coverage of Medicare A and B were included. The World Health Organization's International Classification of Diseases (ICD-9) and the Healthcare Common Procedure Coding System (HCPCS) were used to identify the use of ESAs, chemotherapy, and complications of therapy. Analyses included descriptive statistics and logistic regression.Results: Of 2266 women, 980 (43.3%) received ESAs, and 1286 (56.7%) did not. Patients diagnosed after 1999 or who received treatment with taxanes, anthracyclines, or vinorelbine were more likely to receive ESAs. Patients receiving ESAs had higher rates of stroke (18.5% vs 15.1%, P = .031); deep-vein thrombosis (DVT; 21.3% vs 14.4%, P<.001), other/unspecified thromboembolic event (TEE; 19.8% vs 14.7%, P = .001), and any clot (31.3% vs 23.4%, P<.0001). In multivariate analysis, patients receiving ESAs had increased risk for DVT (odds ratio [OR], 1.36; 95% confidence interval [CI], 1.05-1.75), and any clot (OR, 1.26; 95% CI, 1.02-1.57). A dose-dependent effect was evident for stroke, DVT, other TEE, and any clot.Conclusions: In this cohort of patients, the use of ESAs increased the risk of TEEs, with a dose-dependent effect for stroke, DVT, other TEE, and any clot. The data show that among patients treated with chemotherapy and ESAs for metastatic breast cancer, TEEs are a common event. Therefore, caution is recommended when using these agents.",
+   "suggested_revision": "Drop EPOR from the receiver set unless mast-cell EPOR protein is demonstrated in breast tumour tissue, and state explicitly that the only EPOR agents with breast cancer exposure are agonists carrying a thromboembolic and survival warning, so they are not precedence for modulating this programme.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_016",
+     "target_source_id": "OpenTargets:ENSG00000187266",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The two candidates flagged in breast cancer are EPOR agonists with a dose-dependent thromboembolic signal and a terminated phase 3 trial in this indication, yet the claim is left supporting the mechanism and records no safety liability."
+    },
+    {
+     "target_claim_id": "deep_causal_004",
+     "target_source_id": "PMID:41824808",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The Mendelian randomisation null is read as EPOR not mattering, but its instruments are blood cis-eQTLs for EPOR expression, which cannot speak to paracrine EPOR signalling in tumour mast cells either way; it is an uninformative test rather than a negative one."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand",
+   "description": "The KITLG to EPOR edge that puts EPOR in this programme is a database artefact. Queried live with license=commercial, OmniPath returns the KITLG (P21583) to EPOR (P19235) edge with is_stimulation False, is_inhibition False and consensus_direction False, a curation effort of 4 drawn from four resources (Cellinker, LRdb, CellTalkDB, HPRD) that all cite one and the same primary reference, PMID 11124255. That paper is a 2001 study of minimal erythropoietin receptor forms in FDCER erythroid progenitor cell lines, reporting that EPO receptor and c-Kit signalling integrate downstream in late erythroid progenitors; it reports no binding of KITLG to EPOR and no breast or mast cell work at all. Four resource names on one erythroid paper give a false impression of independent curation, and EPOR's actual ligand, erythropoietin, is the competing and far better evidenced input.",
+   "severity": "MAJOR",
+   "source_id": "OmniPath:interactions/KITLG",
+   "verbatim_quote": "P21583\tP19235\tTrue\tFalse\tFalse\tFalse\tFalse\tFalse",
+   "source_passage": "source\ttarget\tis_directed\tis_stimulation\tis_inhibition\tconsensus_direction\tconsensus_stimulation\tconsensus_inhibition\tsources\treferences\ttype\tcuration_effort\nP21583\tP19235\tTrue\tFalse\tFalse\tFalse\tFalse\tFalse\tHPRD_LRdb;Cellinker;Fantom5_LRdb;Wang;EMBRACE;STRING_talklr;HPRD;LRdb;iTALK;talklr;Ramilowski2015;HPRD_talklr;CellTalkDB\tCellinker:11124255;LRdb:11124255;CellTalkDB:11124255;HPRD:11124255\tpost_translational\t4",
+   "suggested_revision": "Remove EPOR from the mediating receptors, or re-specify the edge as downstream co-signalling rather than ligand to receptor, and require at least one breast-tissue or mast-cell measurement of EPOR protein before it is retained. More generally, collapse multi-resource OmniPath support to unique primary references before counting curation effort.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OmniPath:interactions/KITLG",
+     "weakness_type": "prior_recovery_pseudo_independence",
+     "critique_summary": "The claim reports three directed edges and notes the EPOR edge is unsigned, but still supports the mechanism; OmniPath's own record sets consensus_direction to False for that edge and all four citing resources trace to the single erythroid paper PMID 11124255."
+    },
+    {
+     "target_claim_id": "deep_orth_006",
+     "target_source_id": "HPA:ENSG00000187266",
+     "weakness_type": "cell_type_misattribution",
+     "critique_summary": "Phase A correctly marks the Human Protein Atlas result as arguing against mast-cell EPOR, which together with the single-reference erythroid provenance of the edge leaves no evidential basis at all for EPOR as a receiver-side member."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "The programme names Fibroblast as the sender, yet the only fibroblast-sender statement in the whole of Phase A is one background sentence in a rat carcinogenesis paper (PMID:18445266), reused as both deep_lit_009 and deep_causal_006, which itself lists endothelial cells, fibroblasts and melanocytes as sources and cites someone else's work. Reading further into the same paper's discussion shows it explicitly disclaims the knowledge the programme leans on: it states that the role of epithelial c-kit and fibroblast-produced SCF in mammary stroma-epithelium communication remains unknown, and frames the receiver as epithelial c-kit rather than mast-cell c-kit. Against this, every perturbation study retrieved assigns the ligand to the tumour cell: KITLG is transcriptionally driven by the progesterone receptor in hormone-receptor-positive tumour cells (PMID:38556106), tumour-derived SCF mediates mast cell infiltration (PMID:32722549), 4T1 and PyMT tumour cells supply the SCF that anti-SCF antibody neutralises (PMID:23577751), and the Human Protein Atlas single-cell group profile in deep_orth_005 puts KITLG higher in ductal cells (533.1 nCPM) than in stromal cells (463.2 nCPM). The sender assignment is therefore unsupported in breast tissue and actively contradicted by the perturbation evidence.",
+   "severity": "MAJOR",
+   "source_id": "PMID:18445266",
+   "verbatim_quote": "Finally, the role played by epithelial c-kit receptor and its SCF ligand produced by fibroblasts in stroma-epithelium communication in the mammary gland remains unknown.",
+   "source_passage": "lagen to collagen fibers in vitro [30]. Also, mast cells are in close contact or attached to fibroblasts and they enhance fibroblast-mediated contraction of collagen via direct cell-cell contact due in part by the c-kit/SCF interactions [31]. Depletion of mast cells also reduced proteases and protease-activators involved in tissue remodeling [32]. Finally, the role played by epithelial c-kit receptor and its SCF ligand produced by fibroblasts in stroma-epithelium communication in the mammary gland remains unknown.",
+   "suggested_revision": "Re-specify the sender as tumour epithelium unless fibroblast KITLG is shown directly, and settle it with the Xenium data in hand: test whether KITLG transcript counts in this cohort segregate to fibroblast-annotated cells rather than to ductal carcinoma cells, and whether mast cell KIT counts covary with fibroblast KITLG after conditioning on neighbouring epithelial KITLG. Pair this with RNAscope or immunofluorescence for SCF in FAP-positive or PDGFRB-positive fibroblasts in the same tissue.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_009",
+     "target_source_id": "PMID:18445266",
+     "weakness_type": "observational_sender_misattribution",
+     "critique_summary": "The quoted sentence is a secondary citation about physiological tissue and names three candidate source cell types; the same paper's discussion states that the fibroblast SCF role in the mammary gland remains unknown and assigns the receptor to epithelium, so the claim should not support a fibroblast-to-mast sender."
+    },
+    {
+     "target_claim_id": "deep_causal_006",
+     "target_source_id": "PMID:18445266",
+     "weakness_type": "observational_sender_misattribution",
+     "critique_summary": "Same passage reused as causal evidence for the sender; it is not new data, not breast-tumour specific, and is contradicted within its own source."
+    },
+    {
+     "target_claim_id": "deep_orth_005",
+     "target_source_id": "HPA:ENSG00000049130",
+     "weakness_type": "cell_type_misattribution",
+     "critique_summary": "The quoted nCPM values put KITLG higher in ductal cells than stromal cells, which favours an epithelial sender; the asymmetric-weighting rule for secreted ligands justifies not penalising missing sender protein, but not treating epithelium-dominant expression as support for a fibroblast sender."
+    }
+   ]
+  },
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "The niche is called Mast-Stromal and the edge is drawn from fibroblast to mast cell, but the published spatial observations place breast tumour mast cells against epithelium and immune cells, not against fibroblasts. A 95-case study of mast cell density and nodal metastasis reports mast cells sitting next to tumour cells and not around blood vessels, and a spatial analysis in inflammatory breast cancer found mast cells in close proximity to CD8-positive T cells, CD163-positive monocytes and macrophages and tumour cells, with no fibroblast adjacency reported. The same observation cuts against deep_lit_007, which infers a pro-angiogenic mast cell from a correlation between c-KIT-positive mast cell counts and microvessel density: a correlation of two densities across tumours is not perivascular localisation, and the direct morphological observation is that these cells are not perivascular.",
+   "severity": "MAJOR",
+   "source_id": "PMID:36074676",
+   "verbatim_quote": "This could be an explanation for the location of MCs in the tumor area in the proximity of tumor cells but not around blood vessels.",
+   "source_passage": "The role of MCs in the tumor microenvironment is still elusive. The association between MCs and tumor cells has been reported by many authors [34,35,36]. The close apposition of MCs to tumor cells could be the morphological expression of a very important step in the evolution of neoplasia: the release of growth factors that MCs is able to secrete. This could be an explanation for the location of MCs in the tumor area in the proximity of tumor cells but not around blood vessels. This is supported by the lack of degranulation in the tumor area because growth factors, like VEGF, are released usually by diffusion. MCs are known for their pivotal role in tumor-associated angiogenesis, as they sec",
+   "suggested_revision": "Make the spatial prediction explicit and falsifiable in the Xenium cohort: compute the nearest-neighbour distance distribution from KIT-high mast cells to fibroblast-annotated cells against KITLG-high ductal carcinoma cells, with a permutation null, and require mast cells to be enriched within a defined radius of fibroblasts before the Mast-Stromal niche label is retained.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_007",
+     "target_source_id": "PMID:29487702",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "A cross-tumour correlation between mast cell count and microvessel density is used to infer a pro-angiogenic perivascular role, but direct morphological observation places these cells next to tumour cells and not around blood vessels, and no KITLG or sender measurement was made."
+    },
+    {
+     "target_claim_id": "deep_orth_001",
+     "target_source_id": "PMID:40313959",
+     "weakness_type": "insufficient_spatial_resolution",
+     "critique_summary": "Dissociated scRNA-seq from two patients per arm shows only that mast cells exist and are more abundant in chemotherapy-resistant tumours; it carries no neighbourhood information and so cannot corroborate a fibroblast-to-mast niche."
+    }
+   ]
+  },
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "The sign the programme assigns to KIT activity in breast cancer is contradicted by an independent immunohistochemical series not retrieved by Phase A. Among 217 invasive ductal carcinomas, loss of c-kit protein, not its presence, was associated with lymph node metastasis and advanced stage, the incidence of loss rising with the number of involved nodes. Placed beside the Phase A findings that stromal mast cells track with good prognosis in 4,444 cases (deep_causal_009), that mast cell tryptase reduces breast cancer cell proliferation (deep_lit_011), and that a mast cell signature predicts improved survival, the balance of human evidence is that a higher KIT-positive mast cell and epithelial compartment is a favourable rather than an adverse feature. The programme therefore needs to state which effect direction it predicts; the two mouse results it rests on (KitW-sh Sash and arthritis-conditioned 4T1) both use alleles or antibodies that are not mast-cell restricted.",
+   "severity": "MAJOR",
+   "source_id": "PMID:16721362",
+   "verbatim_quote": "The prognostic implications of the c-kit expression therefore seem to be due that a loss of the c-kit expression is associated with an advanced stage of breast cancer.",
+   "source_passage": "about three-fourths of all breast cancers. A loss of the c-kit expression correlated with lymph node metastasis and the incidence in the loss of the c-kit expression increased as a number of metastatic lymph nodes increased. The prognostic value of the c-kit expression was demonstrated by a univariate analysis, but not by a multivariate analysis. The prognostic implications of the c-kit expression therefore seem to be due that a loss of the c-kit expression is associated with an advanced stage of breast cancer.",
+   "suggested_revision": "State the predicted sign of the programme score against outcome before testing it, and stratify by hormone-receptor status, since the mast cell association reverses between hormone-receptor-positive and hormone-receptor-negative disease. Replace the non-specific Sash and antibody models with a mast-cell-restricted conditional depletion, for example Cpa3-Cre or Mcpt5-Cre driven, on a PyMT background.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_006",
+     "target_source_id": "PMID:26992445",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "The KitW-sh allele removes mast cells, interstitial cells of Cajal, melanocytes and some haematopoietic populations and lowers epithelial KIT, so reduced PyMT growth cannot be read as a mast-cell effect; human series point the other way."
+    },
+    {
+     "target_claim_id": "deep_causal_008",
+     "target_source_id": "PMID:26992445",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "Same model reused for the causal direction, with KITLG untested; the human prognostic evidence, including this 217-case series, favours loss of c-kit as the adverse feature."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand",
+   "description": "KITLG is treated as the mediating ligand that brings mast cells into the niche, but the one study that measured its chemotactic sufficiency in breast cancer reports that it is not sufficient. Secreted SCF from breast cancer cell lines was chemotactic for LAD-2 and HMC1 mast cells only in combination with MCP1 or other chemokines, and did not account for the chemotactic capacity of the conditioned media, so additional attractants are required; the same paper attributes the tumour SCF to the cancer cell. Mast cell position and state in breast tumours are further shaped by CCL15, CXCL12 and IL-33 and, in the hormone-receptor-positive setting, by progesterone receptor activity upstream of KITLG itself, which makes the fibroblast-KITLG term collinear with tumour hormone signalling. A programme score built on KITLG with KIT, EPOR and STAT3 cannot separate the KITLG contribution from these co-varying inputs.",
+   "severity": "MINOR",
+   "source_id": "PMID:32722549",
+   "verbatim_quote": "Although we observed that all BrCC secrete SCF, and it was chemotactic for both LAD-2 and HMC1 cells, particularly in combination with MCP1 or with other chemokines, these data did not explain the chemotactic capacity of BrCC, arguing for the existence of additional chemoattracting factors.",
+   "source_passage": "SCF is the best characterized chemotactic factor for MC recruitment to healthy tissue [7,36]. Similarly, tumor-derived SCF mediates MC infiltration in tumors [11,43]. Although we observed that all BrCC secrete SCF, and it was chemotactic for both LAD-2 and HMC1 cells, particularly in combination with MCP1 or with other chemokines, these data did not explain the chemotactic capacity of BrCC, arguing for the existence of additional chemoattracting factors. CCL15 has been suggested to mediate MC infiltration in co",
+   "suggested_revision": "Include competing mast-cell attractants (CCL2, CCL15, CXCL12, IL33) and a progesterone-receptor activity score as covariates when testing whether the KITLG programme explains mast cell abundance or position, and report the partial effect of KITLG rather than its marginal association.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_001",
+     "target_source_id": "PMID:42868199",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "Raised extracellular SCF and raised mast cell density in the same tumours is a two-variable association with no competing attractant measured, no source cell identified and no perturbation, and the study's own framing is oestradiol-driven, so the SCF term is collinear with hormone signalling."
+    },
+    {
+     "target_claim_id": "deep_causal_001",
+     "target_source_id": "PMID:42868199",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The same microdialysis association is reused as causal evidence; it establishes co-occurrence of ligand and receiver cell, not a directed fibroblast-to-mast edge."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "Receiver attribution rests on KIT being read as a mast cell marker, but in breast tissue CD117 is also carried by luminal progenitor and luminal epithelial cells, and the Xenium targeted panel measures transcript counts rather than cell-surface receptor occupancy. Phase A marks this confound as arguing against the programme (deep_orth_009) yet keeps KIT as the receiver receptor without a stain or a co-detection that separates mast-cell KIT from epithelial KIT. The one orthogonal check that did attempt this (deep_orth_003) is a 24-case exploratory single-centre cohort in triple-negative disease, a subtype in which the Phase A evidence says the mast cell association runs in the opposite direction, so it cannot carry the receiver assignment for invasive carcinoma generally.",
+   "severity": "MINOR",
+   "source_id": "PMID:38188613",
+   "verbatim_quote": "CD117 is expressed in progenitor cells, for example, in the breast, in the hemopoietic system, in the myocardium, in the lung, in the testis and it is also expressed in luminal epithelial cells in adult normal breast tissue [10].",
+   "source_passage": "Cluster of differentiation 117 (CD117) also known as c-Kit, is a proto-oncogene or stem cell factor receptor; it is a transmembrane receptor tyrosine kinase, and as a ligand, stem cell factor (SCF) can bind to it [10]. CD117 is expressed in progenitor cells, for example, in the breast, in the hemopoietic system, in the myocardium, in the lung, in the testis and it is also expressed in luminal epithelial cells in adult normal breast tissue [10]. CD117 can become oncogenic either by being overactivated or by constitutive mutations leading to CD117 being activated without a ligand, and as a consequence, cell proliferation, differentiation and migration will be upregulated [11].",
+   "suggested_revision": "Require that KIT counts attributed to the receiver be co-localised with TPSAB1 or CPA3 in the same Xenium cells, and report what fraction of panel KIT signal falls in epithelial-annotated cells, so that the receiver term is not an epithelial KIT proxy. Repeat the programme test separately in hormone-receptor-positive and hormone-receptor-negative disease.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_orth_003",
+     "target_source_id": "PMID:42929994",
+     "weakness_type": "small_exploratory_cohort",
+     "critique_summary": "Twenty-four pretreatment triple-negative cases from one centre, with no KITLG measurement and no sender attribution, in the subtype where the mast cell association is reported to reverse."
+    },
+    {
+     "target_claim_id": "deep_orth_004",
+     "target_source_id": "HPA:ENSG00000157404",
+     "weakness_type": "cell_type_misattribution",
+     "critique_summary": "Mast-cell-enhanced KIT in a pan-tissue single-cell atlas does not establish that KIT signal in breast tumour tissue is mast-cell derived, given documented luminal epithelial CD117."
+    }
+   ]
+  }
+ ],
+ "direction_corrections": {
+  "deep_lit_009": "Its own source states that the role of fibroblast-produced SCF in mammary stroma-epithelium communication remains unknown and frames the receptor as epithelial c-kit, so the passage cannot support a fibroblast-to-mast-cell sender.",
+  "deep_causal_006": "The same background sentence reused for the causal path names endothelial cells and melanocytes alongside fibroblasts and is contradicted by the discussion of the paper it comes from, so it does not support the specified sender.",
+  "deep_orth_005": "The claim's own quoted values put KITLG nCPM higher in ductal cells (533.1) than stromal cells (463.2), which favours an epithelial rather than a fibroblast sender.",
+  "deep_causal_013": "The claim's own text concedes that the KITLG to EPOR edge carries no sign, and the live OmniPath record returns consensus_direction False for it with all four citing resources tracing to one erythroid paper, so the edge does not support the specified direction.",
+  "deep_causal_016": "The claim's own text names epoetin alfa and darbepoetin alfa, EPOR agonists carrying a dose-dependent thromboembolic signal in metastatic breast cancer, which is the opposite intervention sign to blocking this axis, and EPOR is not mast-cell expressed in the same worker's deep_orth_006.",
+  "deep_causal_017": "The claim's own text records that STAT3 has no clinical candidate flagged in this indication, which is a null result rather than support.",
+  "deep_causal_018": "The claim's own text states that KITLG has no clinical candidate recorded and that there is therefore no clinical precedence in this indication, which is a null result rather than support."
+ },
+ "status": "complete",
+ "agent_audit_trail": {
+  "agent_role": "adversarial_cross_examiner",
+  "conversation_id": "13_hbc_kitlg_kit_gp_B",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+  "queries_executed": [
+   "ClinicalTrials.gov v2 query.cond=breast cancer x query.intr in {imatinib, sunitinib, dasatinib, epoetin alfa, darbepoetin alfa, masitinib, avapritinib, erythropoietin, stem cell factor, cromolyn}, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 /studies/{NCT00373113,NCT00616122,NCT00824538,NCT00817531,NCT00246597} full records",
+   "OmniPath interactions partners=KITLG license=commercial fields=sources,references,curation_effort,type",
+   "Europe PMC EXT_ID:11124255 (provenance of the KITLG to EPOR edge)",
+   "Europe PMC TITLE:erythropoietin AND TITLE:breast cancer AND (epoetin OR survival)",
+   "Europe PMC EXT_ID:21856770 OR EXT_ID:21656514",
+   "passages.py search: cancer-associated fibroblasts do not express stem cell factor",
+   "passages.py search: mast cells located adjacent to tumour cells spatial proximity",
+   "passages.py search: fibroblast derived SCF breast tumour stroma",
+   "passages.py search: KIT inhibitor no effect mast cell density tumour",
+   "passages.py search: loss of c-kit expression advanced stage poor prognosis",
+   "passages.py search: mast cells anti-tumoral response breast cancer cells in vitro",
+   "passages.py search: mast cell proximity blood vessels angiogenesis not"
+  ],
+  "era_strata": {
+   "2024_2026": 0,
+   "2019_2023": 2,
+   "pre_2019": 3,
+   "registry_record": 3
+  },
+  "claims_returned": 8,
+  "claims_rejected_by_self": 3,
+  "notes": "Challenges span clinical efficacy and safety (C1 KIT-active tyrosine kinase inhibitors terminated for futility and unacceptable risk-benefit in breast cancer; C2 EPOR agonists with a dose-dependent thromboembolic signal and a terminated phase 3), competing ligands (C3 the KITLG to EPOR edge traced to a single 2001 erythroid-progenitor paper counted four times, with OmniPath's own consensus_direction False; C7 SCF insufficient for mast cell chemotaxis without MCP1 and other chemokines), cellular attribution (C4 the sole fibroblast-sender sentence is self-negated by its own source's discussion, against four studies attributing KITLG to tumour cells; C8 CD117 also on luminal epithelium) and spatial or functional contradiction (C5 mast cells sited next to tumour cells and not around blood vessels; C6 loss of c-kit, not its presence, marks advanced stage in 217 invasive ductal carcinomas). No CRITICAL was issued: the sender assignment is unsupported and contradicted, and the effect sign in human cohorts runs the other way, but no single retrieved source refutes the existence of a KITLG to KIT signal onto mast cells in breast tissue, so these are substantive weaknesses rather than refutation. The prefetch digest's terminated-trial section was empty for this programme, so the trial evidence here comes from a live ClinicalTrials.gov v2 sweep. Three further candidate challenges were dropped for want of an exact quote or for duplicating a weakness already marked against by Phase A. No KITLG-directed or mast-cell-directed breast cancer trial exists in the registry; no 2024 to 2026 primary source was used for a challenge because the recent literature retrieved was either already claimed by Phase A or did not bear on these weaknesses. No tool was refused by permissions."
+ }
+}

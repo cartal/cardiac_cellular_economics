@@ -1,0 +1,228 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The programme's only clinical precedence is CXCR1/CXCR2 antagonism, and the longest controlled exposure to that class carries an on-target neutropenia liability that the Phase A tractability claims do not mention. The two-year navarixin study in moderate to severe COPD, a neutrophil-driven lung disease, was terminated, and its co-primary safety endpoint was an adverse event of absolute neutrophil count below 1.5x10^9/L, which occurred in 3.3%, 12.8% and 20.4% of the 10 mg, 30 mg and 50 mg arms against 0.6% on placebo, with no gain in post-bronchodilator FEV1 (-0.009, -0.068 and +0.028 L versus -0.039 L). Dose-dependent neutropenia with no functional benefit in the lung is precisely the outcome expected if blocking this axis removes circulating neutrophils without changing disease biology, and it bounds any therapeutic window for targeting the CXCL1 to CXCR1/CXCR2 route in NSCLC.",
+      "severity": "MAJOR",
+      "source_id": "NCT01006616",
+      "verbatim_quote": "an AE related to an ANC of less than 1.5x10\\^9 cells/L",
+      "source_passage": "The percentage of participants who experienced an AE related to an ANC of less than 1.5x10\\^9 cells/L at one or more visits during the first 26 weeks, the first 52 weeks and the first 104 weeks was to be calculated.",
+      "suggested_revision": "Reframe the tractability claims so that CXCR1/CXCR2 clinical candidates are recorded as a class with a documented, dose-dependent neutropenia liability rather than as neutral precedence, and require any proposed intervention study to pre-specify ANC monitoring and an on-treatment tumour biopsy showing reduced intratumoural neutrophil density, so that target engagement is separated from systemic neutrophil depletion.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_015",
+          "target_source_id": "OpenTargets:ENSG00000180871",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim counts seven CXCR2 clinical candidates as precedence and states only that Open Targets holds no safety liability records. The navarixin COPD record shows a dose-dependent neutropenia adverse event rate rising to 20.4% against 0.6% on placebo, so the absence of a record in Open Targets is not an absence of a known liability."
+        },
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "OpenTargets:ENSG00000163464",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The same reasoning applies to the five CXCR1 candidates, which are the same dual CXCR1/CXCR2 antagonists; the shared safety signal is not independent across the two target records."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "A live sweep of ClinicalTrials.gov v2 for the four drugs Open Targets flags in this indication (navarixin, reparixin, ladarixin, SX-682) returns no completed trial that supports efficacy of this axis in NSCLC, and the only NSCLC-specific phase II record for ladarixin plus sotorasib was withdrawn. NCT03473925 completed but reported 0% objective response in PD-(L)1-resistant NSCLC, NCT05815186 is withdrawn, and the remaining NSCLC records (NCT05815173, NCT05570825, NCT07322341) have no posted results. The withdrawal of NCT05815186 is administrative, which matters: it means the apparent breadth of the NSCLC clinical pipeline for this class is smaller than a count of registry records implies.",
+      "severity": "MINOR",
+      "source_id": "NCT05815186",
+      "verbatim_quote": "Study record has been combined with NCT05815173",
+      "source_passage": "Study record has been combined with NCT05815173 (Phase I/II study).",
+      "suggested_revision": "State explicitly that no clinical trial of CXCR1/CXCR2 blockade has reported a positive efficacy result in NSCLC, and do not let the Open Targets clinical-candidate count stand as clinical support; treat the open NSCLC trials as pending rather than as precedence.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_015",
+          "target_source_id": "OpenTargets:ENSG00000180871",
+          "weakness_type": "registry_count_as_evidence",
+          "critique_summary": "Clinical-candidate counts are target-level registry facts and are being read as indication-level precedence; the live registry shows no positive NSCLC result for any of the four drugs and one withdrawn NSCLC record."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "In humans the dominant neutrophil-recruiting CXCR1/CXCR2 ligand is CXCL8, not CXCL1, and it is produced by tumour cells, cancer-associated fibroblasts and tumour-associated macrophages alike. The programme nominates CXCL1 as the single mediating ligand of a tumour-to-neutrophil edge, but every human transcriptomic claim in Phase A reports CXCL1 alongside CXCL2, CXCL3 and CXCL8 in the same cancer cells. With four co-expressed ligands converging on the same two receptors, nothing in the Phase A evidence attributes neutrophil expansion to CXCL1 in particular, and the collinearity is upstream and uncontrolled.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42714875",
+      "verbatim_quote": "CXCL8, which can be produced by multiple cell types within the tumor microenvironment, including tumor cells, cancer-associated fibroblasts, and TAMs, is a major neutrophil-recruiting chemokine in humans (40).",
+      "source_passage": "(35–38). In the high-NLR group, CCL20, CXCL8, IL17C, and OSM were also elevated alongside IL6. CCL20 can act downstream of IL6–STAT3 signaling and recruit CCR6-expressing immune cells, including TAMs and Th17 cells, as well as enhance the expression of PD-L1 in neutrophils, thereby contributing to an immunosuppressive tumor microenvironment (39). CXCL8, which can be produced by multiple cell types within the tumor microenvironment, including tumor cells, cancer-associated fibroblasts, and TAMs, is a major neutrophil-recruiting chemokine in humans (40). By signaling through CXCR1 and CXCR2, CXCL8 promotes neutrophil recruitment and tumor-promoting neutrophil activity (40). In addition, IL6 has been reported to promote CXCL8 production (41). Potential cross-talk between these pathways may amplify neutrophilic inflammation. IL17C, which is predominantly produced by epithelial and tumor cells, has b",
+      "suggested_revision": "Restate the programme as a tumour-to-neutrophil CXCR1/CXCR2 ligand module rather than a CXCL1-specific edge, or test specificity directly: single-ligand knockdown of CXCL1 in human NSCLC cells with CXCL2, CXCL3, CXCL5 and CXCL8 measured and held constant, read out as neutrophil transmigration, with a CXCL8 add-back arm.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:33953163",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The quoted sentence itself lists CXCL1, CXCL2, CXCL3 and CXCL8 as co-expressed cancer-cell ligands signalling to CXCR1 and CXCR2, so it cannot support a CXCL1-specific edge; the claim text concedes this but the claim is still counted as support."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:33953163",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The same single-cell inference is re-used in the causal file as directed-path evidence; ligand-receptor inference over a curated pair list cannot separate four co-expressed ligands and is not a perturbation."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "Three of the strongest Phase A claims are mouse loss-of-function experiments on Cxcl1, but the mouse genome has no CXCL8 orthologue, so murine CXCL1 carries chemotactic work that in humans is shared with, and largely performed by, CXCL8. A mouse Cxcl1 knockdown therefore removes the principal murine CXCR1 and CXCR2 agonist, and its effect size cannot be transferred to a human tumour in which CXCL8 is present and dominant. This is a species-level reason why the mouse evidence over-states the necessity of CXCL1 in human NSCLC, and it is not noted in any Phase A claim. The passage comes from PMID:33814009, which Phase A itself relies on as deep_lit_005 and deep_causal_004.",
+      "severity": "MAJOR",
+      "source_id": "PMID:33814009",
+      "verbatim_quote": "However, CXCR1 only binds to CXCL6 and CXCL8 in human and an ortholog of CXCL8 is missing in mouse, instead, CXCR1 is activated by CXCL1 and CXCL6",
+      "source_passage": "Since the first CXC chemokine, IL-8, was identified in 1980s, there have been many studies on IL-8 and its receptors [16]. Two IL-8 receptors were found: IL-8 RA and IL-8 RB, also known as CXCR1 and CXCR2 [17]. CXCR2 shares 77% sequence homology with CXCR1, and they both bind to IL-8 with similar affinity (Kd of approximately 4 nM) [18, 19]. However, CXCR1 only binds to CXCL6 and CXCL8 in human and an ortholog of CXCL8 is missing in mouse, instead, CXCR1 is activated by CXCL1 and CXCL6, which indicates CXCR2 interacts with more ELR+ chemokines with higher affinity and plays a more vital role in chemotaxis of cells [20, 21]. CXCR2 is a typical G-protein-coupled receptor, which is responsible for human CXC chemokines including CXCL1, CXCL2, CXCL3, CXCL5, CXCL6, CXCL7 and CXCL8. CXCR2 with its ligands shows powerful chemotaxis of neutrophils or myeloid-derived suppressor cell (MDSC) and is related to tumor angiogenesis, progression and chemoresistance [22–26]. The expre",
+      "suggested_revision": "Require at least one human-system perturbation (human NSCLC organoid or cell line with CXCL1 deleted, autologous human neutrophil transmigration read-out) before the mouse Cxcl1 results are treated as supporting a human tumour-to-neutrophil CXCL1 edge, and record the missing CXCL8 orthologue as a stated limitation on every murine claim.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:27446967",
+          "weakness_type": "cross_species_extrapolation",
+          "critique_summary": "3LL is a mouse Lewis lung carcinoma line in a subcutaneous host that lacks CXCL8 entirely, so knocking down Cxcl1 removes a larger share of total CXCR1/CXCR2 agonist tone than deleting CXCL1 would in a human tumour."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:27446967",
+          "weakness_type": "cross_species_extrapolation",
+          "critique_summary": "The same experiment is the programme's only direct ligand loss-of-function evidence; its directed-path value is therefore bounded by the species difference rather than by the quality of the knockdown."
+        },
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "PMID:39113226",
+          "weakness_type": "cross_species_extrapolation",
+          "critique_summary": "NKX2-1 depletion co-induces CXCL1, CXCL2, CXCL3 and CXCL5 and the rescue is a CXCR2 antagonist in mice, so the experiment tests a murine multi-ligand receptor axis and cannot isolate human CXCL1."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The sender attribution to tumour cells is not established and has a named competitor beyond the macrophage attribution Phase A already records. Carcinoma-associated fibroblasts are reported as major sources of the chemokines that recruit granulocytes to tumours, and in that work blocking CSF1R on tumour-associated macrophages released CAF chemokine production and increased granulocyte recruitment, which was then reversible with a CXCR2 antagonist. Combined with the macrophage sender in PMID:38025400, at least three stromal compartments can occupy the sender slot of this programme. A CosMx 960-plex panel assigns a transcript to the segmented cell it falls in, and chemokine transcripts in densely packed tumour-stroma interfaces are exactly where segmentation spillover is worst, so the observed tumour-cell assignment of CXCL1 is weak evidence of the sender.",
+      "severity": "MAJOR",
+      "source_id": "PMID:29136508",
+      "verbatim_quote": "We demonstrated that carcinoma-associated fibroblasts (CAF) are major sources of chemokines that recruit granulocytes to tumors.",
+      "source_passage": "Tumor-associated macrophages (TAM) contribute to all aspects of tumor progression. Use of CSF1R inhibitors to target TAM is therapeutically appealing, but has had very limited anti-tumor effects. Here, we have identified the mechanism that limited the effect of CSF1R targeted therapy. We demonstrated that carcinoma-associated fibroblasts (CAF) are major sources of chemokines that recruit granulocytes to tumors. CSF1 produced by tumor cells caused HDAC2-mediated downregulation of granulocyte-specific chemokine expression in CAF, which limited migration of these cells to tumors. Treatment with CSF1R inhibitors disrupted this crosstalk and triggered a profound increase in granulocyte recruitment to tumors. Combining CSF1R inhibitor with a CXCR2 antagonist b",
+      "suggested_revision": "Resolve the sender with a method that does not depend on cell segmentation: RNAscope or single-molecule FISH for CXCL1 with simultaneous pan-cytokeratin, alpha-SMA and CD68 protein staining in the same NSCLC sections, reporting the proportion of CXCL1 transcripts per compartment, and re-run the CosMx attribution under a stricter segmentation and a negative-control probe set.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:33953163",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The cancer-cell assignment of CXCL1 comes from clustering plus ligand-receptor inference, with no orthogonal confirmation that the CXCL1 protein in tissue comes from epithelial tumour cells rather than CAFs or macrophages."
+        },
+        {
+          "target_claim_id": "deep_orth_005",
+          "target_source_id": "PMID:35116406",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The claim offers CXCL1 immunohistochemistry on 232 resected tumours as protein-level support but concedes the cell of origin of the stain is unresolved, so it corroborates tissue CXCL1 and not a tumour-cell sender."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "One of the three receptors the programme names cannot transduce a signal at all. ACKR1 (DARC) lacks the DRY motif and does not couple to G proteins on ligand binding, so a CXCL1 to ACKR1 edge is sequestration, not reception, and cannot deliver the neutrophil-activating signal the programme posits. Phase A's registry claim deep_causal_013 nonetheless records the OmniPath CXCL1 to ACKR1 edge with sign positive and is left as support, and Human Protein Atlas core data place ACKR1 on vascular endothelium and not in immune cells. The functional sign of this edge is plausibly inverted: endothelial ACKR1 flattens the CXCL1 gradient that neutrophils would follow, which is the opposite of a receiver-side activating receptor.",
+      "severity": "MAJOR",
+      "source_id": "PMID:15214968",
+      "verbatim_quote": "ligand binding by DARC does not induce G-protein coupled signal transduction nor a Ca2+-flux [11]",
+      "source_passage": "Similar to other receptors identified to date that are known to bind chemokines, DARC is a seven-transmembrane receptor, however, unlike other chemokine receptors, ligand binding by DARC does not induce G-protein coupled signal transduction nor a Ca2+-flux [11]. Amino acid alignment with other seven-transmembrane G-protein coupled receptors indicates that DARC lacks a highly conserved DRY motif in the second intracellular loop of the protein that is known to be associated with G-protein signaling [12]. Despite the lack of evidence for DARC signal transduction, it has been shown in DARC-transfected cells t",
+      "suggested_revision": "Remove ACKR1 from the receiver receptor set, or re-specify it as an endothelial decoy with a negative sign on neutrophil recruitment, and test the two readings apart: measure neutrophil density against endothelial ACKR1 protein in the same NSCLC sections, predicting an inverse relationship if ACKR1 is a sink.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/CXCL1",
+          "weakness_type": "mis_signed_edge",
+          "critique_summary": "The OmniPath record gives CXCL1 to ACKR1 a stimulatory sign, which is a database convention for ligand binding and not a functional sign; ACKR1 does not signal through G proteins, so this edge cannot be stimulatory on neutrophils."
+        },
+        {
+          "target_claim_id": "deep_causal_017",
+          "target_source_id": "OpenTargets:ENSG00000163739+ENSG00000213088",
+          "weakness_type": "registry_count_as_evidence",
+          "critique_summary": "The claim reports that CXCL1 and ACKR1 have no clinical candidate in this indication, which is an absence of precedence, yet it is left marked as supporting the mechanism."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The one treatment-naive human spatial study of neutrophil-rich NSCLC niches ties those niches to tumour-intrinsic CXCL8 and to activating PIK3CA mutations, not to CXCL1, which the study does not measure. Phase A uses this single paper on both sides of the question: deep_lit_012 reads it as evidence that the route runs through a different ligand and marks it as not supporting, while deep_orth_001 reads the same study as recurrence of the receiver niche and marks it as supporting. A niche defined by neutrophil density alone recurs in any inflamed tumour and is not specific to this programme, so the orthogonal recurrence claim adds no independent support for the CXCL1 axis while the same paper's actual finding points away from it. The PIK3CA association also raises an upstream driver as a confounder of any CXCL1 to neutrophil correlation.",
+      "severity": "MAJOR",
+      "source_id": "PMID:38581685",
+      "verbatim_quote": "Neutrophil-rich TMEs are associated with activating mutations in PI3K and tumor-intrinsic CXCL8 upregulation.",
+      "source_passage": "Neutrophil-rich TMEs are associated with activating mutations in PI3K and tumor-intrinsic CXCL8 upregulation. A, Representative crops of tumor-level H&E images with low TAN scores in the tumor nest and stroma (left) and high TAN scores in the tumor nest and stroma (right), inferred as the proportion of the neutrophil area in tumor/stroma from the total tumor/stroma tissue area. Scale bar, 50 μm; 400× magnification. B, Neutrophil cell density as defined by",
+      "suggested_revision": "Score the TRACERx spatial study once, as ligand-discordant evidence, and require the programme's own CosMx data to show that CXCL1 transcript density, conditioned on CXCL8 density and on PIK3CA status, still predicts local neutrophil density; without that conditioning the spatial recurrence is an inflamed-niche observation rather than support for this axis.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:38581685",
+          "weakness_type": "opposite_direction_evidence",
+          "critique_summary": "The claim counts a neutrophil-high TME class as programme recurrence although the paper measures neither CXCL1 nor CXCR2, and the same source is marked as not supporting in deep_lit_012; one source cannot be independent support and counter-evidence at once."
+        },
+        {
+          "target_claim_id": "deep_lit_012",
+          "target_source_id": "PMID:38581685",
+          "weakness_type": "opposite_direction_evidence",
+          "critique_summary": "Correctly marked as not supporting, but its force is understated: the ligand implicated is CXCL8 and the upstream correlate is a PIK3CA driver, so the study offers a complete alternative account of the neutrophil-rich niche."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The prognostic CXCL1 claims rest on bulk tumour measurements in a disease whose principal risk factor independently raises CXCL1. In advanced NSCLC serum, current smokers had significantly higher CXCL1 (Gro-a) than former smokers, so smoking status is an upstream cause of both high CXCL1 and neutrophilic lung inflammation. A CXCL1-high group that predicts shorter disease-free and overall survival may therefore be a smoking-exposure group, and neither Phase A prognostic claim reports adjustment for smoking or for neutrophil count. The same confounder undermines reading the immunohistochemistry result as protein-level corroboration of a tumour-cell sender.",
+      "severity": "MAJOR",
+      "source_id": "PMID:27990285",
+      "verbatim_quote": "current smokers had a significantly higher level of cytokines CCL11 (P=0.001), Gro-a (CXCL1) (P=0.001)",
+      "source_passage": "Cytokine/MMP levels in other clinical subsets of NSCLC are presented in Supplementary Table S3. Of note, current smokers had a significantly higher level of cytokines CCL11 (P=0.001), Gro-a (CXCL1) (P=0.001), stromal-derived factor 1 alpha+beta (SDF-1a+b; CXCL12) (P=0.003) and IL-4 (P<0.001) compared with former smokers. Increased C-reactive protein (CRP) levels correlated with higher levels of multiple pro-inflammatory cytokines. The association between CRP, Gro-b (CXCL2) and IL-6 remained statistically significant after correction for multiple testing (P=0.001 and P<0.001, respectively). No significant differences were seen after correction for false discovery r",
+      "suggested_revision": "Re-run the CXCL1 survival analysis with smoking status, pack-years, histology and blood neutrophil-to-lymphocyte ratio as covariates, and report whether CXCL1 remains independently prognostic; absent that, drop the prognostic claims from the support set for the tumour-to-neutrophil edge.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_004",
+          "target_source_id": "PMID:35116406",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "High tumour CXCL1 predicting worse disease-free and overall survival is reported without adjustment for smoking exposure, which independently raises CXCL1, and the claim itself notes that neutrophils were not measured."
+        },
+        {
+          "target_claim_id": "deep_orth_005",
+          "target_source_id": "PMID:35116406",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The orthogonal file re-uses the same cohort as protein corroboration, so a single unadjusted immunohistochemistry series is counted twice across two Phase A files."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_lit_005": "Its own text states that CXCR2 was also found on tumour and stromal cells and that CXCL1 was not the ligand tested, so the effect is not attributable to CXCL1 or to neutrophil receptors, which contradicts the specified ligand and receiver yet it is left as support.",
+    "deep_lit_014": "Its own text places the CXCL1 to CXCR2 signal autocrine on tumour cells rather than on neutrophils, contradicting the specified receiver, yet it is left as support.",
+    "deep_causal_003": "Its own text says the recruited cells are MDSCs and not strictly neutrophils, contradicting the specified receiver cell type, yet it is left as support.",
+    "deep_causal_005": "Its own text says the Cxcl1 (KC) source in the CC-LR model is COPD-like inflammation and is not shown to be tumour cells, contradicting the specified Tumour sender, yet it is left as support.",
+    "deep_causal_017": "Its own text reports that CXCL1 and ACKR1 have no clinical candidate and therefore no clinical precedence in this indication, which is an absence of support, yet it is left as support.",
+    "deep_orth_001": "The same source is marked as not supporting in deep_lit_012 because the implicated ligand is CXCL8 rather than CXCL1, and this entry's own text concedes that no CXCL1 or CXCR2 measurement is reported, so it cannot count as support for the axis."
+  },
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "15_nsclc_cxcl1_lr_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "ClinicalTrials.gov v2 query.intr=navarixin (all statuses, WhyStopped)",
+      "ClinicalTrials.gov v2 query.intr=reparixin (all statuses, WhyStopped)",
+      "ClinicalTrials.gov v2 query.intr=ladarixin (all statuses, WhyStopped)",
+      "ClinicalTrials.gov v2 query.intr=SX-682 (all statuses, WhyStopped)",
+      "ClinicalTrials.gov v2 full record NCT01006616 (results section, outcome measures)",
+      "ClinicalTrials.gov v2 full record NCT03473925 (results section, outcome measures)",
+      "passages.py search: mice lack CXCL8 CXCR1 ortholog species difference",
+      "passages.py search: ACKR1 does not signal G protein coupling decoy",
+      "passages.py search: CXCL8 is the dominant neutrophil chemoattractant in human tumours",
+      "passages.py search: CXCR2 downregulated on neutrophils entering tumour desensitization",
+      "passages.py search: cancer associated fibroblasts secrete CXCL1 source of chemokine",
+      "passages.py search: neutrophils located in stroma not tumour nest spatial distribution",
+      "passages.py search: CXCL1 expression higher in stromal cells than tumour cells",
+      "passages.py search: Neutrophil-rich TMEs associated activating mutations PI3K tumor-intrinsic CXCL8",
+      "passages.py search: current smokers higher Gro-a CXCL1 former smokers serum"
+    ],
+    "era_strata": {
+      "2024_2026": 2,
+      "2019_2023": 2,
+      "pre_2019": 2,
+      "registry_record": 2
+    },
+    "claims_returned": 8,
+    "claims_rejected_by_self": 2,
+    "notes": "No CRITICAL challenge is raised: nothing retrieved refutes the existence of a tumour-to-neutrophil CXCR1/CXCR2 chemokine route in NSCLC, only its attribution to CXCL1 specifically, to a tumour-cell sender, and to ACKR1 as a receiver receptor. The prefetch digest listed no terminated, withdrawn or suspended NSCLC trial matched to these genes; my own live sweep of ClinicalTrials.gov v2 found NCT05815186 (withdrawn, NSCLC phase II, administratively merged into NCT05815173), NCT07667400 (suspended, head and neck, not this indication) and the terminated COPD navarixin studies NCT01006616 and NCT00441701, of which only NCT01006616 has posted results. NCT00441701 posts no WhyStopped text and no usable safety quote, so it is mentioned but not used as a challenge source. Two further challenges were dropped by self-review: a CXCR1 versus CXCR2 signalling-divergence argument from PMID:37686093, because its passage is a review-style synthesis of other work rather than a finding, and a neutrophil-maturation argument from PMID:38025400, because Phase A already carries that source as counter-evidence in three places. CPTAC and PaxDb are refused by the network policy, so no protein-level mass-spectrometry cross-check of CXCL1 sender attribution was possible; that is a gap, not a negative result. No tool was refused by permissions during this run."
+  }
+}
