@@ -76,9 +76,19 @@ def run_programme(fixture_path: Path, out_dir: Path, ledger_path: Path) -> dict:
     if review_path.exists():
         adverse = json.loads(review_path.read_text(encoding="utf-8")).get("adverse_claim_ids", {})
 
+    # Registry claims (OmniPath, SIGNOR, Open Targets) are built from the prefetch by
+    # registry_claims.py when that file exists. They are appended after the worker's
+    # own causal claims so the worker's claim ids do not move. Programmes adjudicated
+    # before this existed have no such file and are assembled exactly as before.
+    registry_path = out_dir / "registry_claims.json"
+    registry_claims = (
+        json.loads(registry_path.read_text(encoding="utf-8")).get("causal_claims", [])
+        if registry_path.exists()
+        else []
+    )
     bundle = {
         "literature_claims": read(out_dir / "phase_a_literature.json", "literature_claims"),
-        "causal_claims": read(out_dir / "phase_a_causal.json", "causal_claims"),
+        "causal_claims": read(out_dir / "phase_a_causal.json", "causal_claims") + registry_claims,
         "orthogonal_claims": read(out_dir / "phase_a_orthogonal.json", "orthogonal_claims"),
         "adversarial_challenges": read(
             out_dir / "phase_b_adversarial.json", "adversarial_challenges"

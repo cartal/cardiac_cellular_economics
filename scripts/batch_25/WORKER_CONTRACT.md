@@ -146,11 +146,15 @@ claim give the genes and cell types it speaks to, so the adjudicator can match
 it to the programme's members.
 
 ### A2, Causal and Tractability Researcher
-Write `phase_a_causal.json`. Establish the directed causal path with SIGNOR
-4.0, commercial OmniPath and Reactome, flagging anything that only recovers
-the prior mask as `PRIOR_RECOVERY`. Then give the Open Targets Platform
-picture for each mediating receptor and downstream target: modality
-tractability buckets, known drugs, and clinical precedence in this indication.
+Write `phase_a_causal.json`. Establish the directed causal path from
+independent literature and, where relevant, matched registry trials, and say
+plainly where the path only recovers the prior mask. The OmniPath edges, the
+SIGNOR edges and the Open Targets tractability and clinical-candidate records
+are already written for you as scripted claims in `registry_claims.json`
+(flagged `PRIOR_RECOVERY` where they restate the prior). Do not retype them and
+do not count them in your claim budget. Spend your budget on independent
+evidence: perturbation or functional studies of the directed path, competing
+ligands, cell-type attribution, and clinical or safety precedence.
 
 ### A3, Orthogonal Programme-as-Unit Researcher
 Write `phase_a_orthogonal.json`. Judge the programme as a module, not gene by
@@ -161,8 +165,10 @@ paracrine ligands: absent protein evidence for a secreted ligand in the sender
 cell is not a veto, and you must say so rather than scoring it down.
 
 ### B, Adversarial Cross-Examiner
-Write `phase_b_adversarial.json`. You receive the three Phase A files. Audit
-them. For each weak claim, name it in `targeted_weak_claims` with its claim id,
+Write `phase_b_adversarial.json`. Start from `phase_a_claim_table.md`, a compact
+table of every Phase A claim with its id, source, depth, direction and claim
+text; open the Phase A JSON files only for the full passage of a claim you mean
+to attack. Audit the claims. For each weak claim, name it in `targeted_weak_claims` with its claim id,
 its source id, the weakness type and your critique. Weaknesses worth finding:
 clinical safety blind spots, in vitro results carried to a clinical conclusion,
 uncontrolled upstream collinearity, observational misattribution of the sender

@@ -12,8 +12,10 @@ import pytest
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts" / "batch_25"
 sys.path.insert(0, str(SCRIPTS))
 
+import claim_table  # noqa: E402
 import fulltext  # noqa: E402
 import passages  # noqa: E402
+import registry_claims  # noqa: E402
 
 JATS = """<article><front><article-meta>
 <article-id pub-id-type="pmcid">PMC123</article-id>
@@ -127,3 +129,79 @@ def test_british_query_finds_american_text_and_read_returns_the_paper_in_order(t
     paper = passages.read(tmp_path, "PMID:9", 10000)
     assert paper["found"] and paper["paragraphs_total"] == 2 and paper["text"][0].startswith("Tumor cells")
     assert passages.read(tmp_path, "PMID:404", 100)["found"] is False
+
+
+def _registry_programme(tmp_path: Path) -> Path:
+    programme = tmp_path / "99_test_gp"
+    programme.mkdir()
+    (programme / "research_brief.json").write_text(
+        json.dumps(
+            {
+                "mediating_ligands": ["CCL5"],
+                "disease_label": "invasive breast carcinoma",
+                "disease_efo_id": "EFO:0000305",
+            }
+        ),
+        encoding="utf-8",
+    )
+    candidate = {"drug": "MARAVIROC", "stage": "PHASE_4", "in_indication": False}
+    (programme / "prefetch.json").write_text(
+        json.dumps(
+            {
+                "omnipath_edges": [
+                    {"source": "CCL5", "target": "CCR5", "kind": "ligand_to_receptor",
+                     "is_stimulation": True, "is_inhibition": False, "curation_effort": 62},
+                    {"source": "CCL5", "target": "ACKR1", "kind": "ligand_to_receptor",
+                     "is_stimulation": False, "is_inhibition": False, "curation_effort": 19},
+                ],
+                "signor_edges": [
+                    {"source": "CCL5", "target": "CCR5", "effect": "up-regulates activity",
+                     "mechanism": "binding", "cell": "", "pmid": "38339310", "signor_id": "SIGNOR-1",
+                     "sentence": "Among these receptors, CCL5 has the highest affinity for CCR5. "},
+                ],
+                "opentargets": {
+                    "CCR5": {"ensembl_id": "ENSG1", "approved_name": "C-C motif chemokine receptor 5",
+                             "tractability_true": {"SM": ["Approved Drug"]},
+                             "n_clinical_candidates": 1, "clinical_candidates": [candidate],
+                             "safety_liabilities": []},
+                    "CCL5": {"ensembl_id": "ENSG2", "approved_name": "C-C motif chemokine ligand 5",
+                             "tractability_true": {}, "n_clinical_candidates": 0,
+                             "clinical_candidates": [], "safety_liabilities": []},
+                    "ACKR1": {"error": "Open Targets returned nothing"},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    return programme
+
+
+def test_registry_claims_quote_their_own_passage_and_flag_the_prior(tmp_path: Path) -> None:
+    claims = registry_claims.build_registry_claims(_registry_programme(tmp_path))
+    by_type = {c["source_type"]: c for c in claims}
+    assert set(by_type) == {"database", "signor", "opentargets"}
+    for claim in claims:
+        assert claim["verbatim_quote"] in claim["source_passage"]
+        assert claim["retrieval_depth"] == "registry_record"
+    assert by_type["database"]["circularity_flag"] == "PRIOR_RECOVERY"
+    assert by_type["signor"]["circularity_flag"] == "PRIOR_RECOVERY"
+    assert "circularity_flag" not in by_type["opentargets"]
+    assert len([c for c in claims if c["source_type"] == "opentargets"]) == 2
+    assert "ACKR1" not in json.dumps(claims[-1]["target_genes"])
+
+
+def test_claim_table_numbers_registry_claims_after_the_workers_own(tmp_path: Path) -> None:
+    programme = _registry_programme(tmp_path)
+    worker = {"source_id": "PMID:1", "retrieval_depth": "full_text_xml", "claim_text": "A | B",
+              "verbatim_quote": "q", "target_genes": ["CCL5"], "supports_mechanism": False}
+    (programme / "phase_a_causal.json").write_text(
+        json.dumps({"causal_claims": [worker], "counter_evidence_for_phase_b": ["x"]}), encoding="utf-8"
+    )
+    (programme / "registry_claims.json").write_text(
+        json.dumps({"causal_claims": registry_claims.build_registry_claims(programme)}), encoding="utf-8"
+    )
+    table = claim_table.build_table(programme)
+    assert "| deep_causal_001 | PMID:1 | full_text_xml | no |" in table
+    assert "| deep_causal_002 | OmniPath:interactions/CCL5 |" in table
+    assert "A / B" in table
+    assert "Counter-evidence" in table
