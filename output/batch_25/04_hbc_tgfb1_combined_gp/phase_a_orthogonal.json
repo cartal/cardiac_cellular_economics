@@ -1,0 +1,237 @@
+{
+ "status": "complete",
+ "protein_asymmetric_boost": true,
+ "protein_corroboration_summary": "Human Protein Atlas core data (registry_record only; TCGA, GTEx, DepMap, OpenCell and BioPlex subsections not used). TGFB1 is a predicted secreted protein with evidence at transcript level and a platelet-enhanced single-cell RNA signal; there is no protein-level localisation in macrophages. Because TGFB1 is a secreted paracrine ligand, absent or non-macrophage protein evidence in the sender cell is not scored down and is not a veto, so the asymmetric boost applies only to the receiver side. On the receiver side DCN (and PDGFRA, retrieved but not claimed) RNA is enriched in breast fibroblasts (HPA single-cell data), which supports a fibroblast compartment for part of the receptor list, but TGFBR2 has low cell-type specificity and ITGB8, TGFBR1 and EGFR are also broadly expressed, so the receptors do not single out fibroblasts. CPTAC/PDC and PaxDb are unreachable under network policy: reported as a gap, not a negative result. Net: weak, partial protein-level corroboration of the receiver compartment, none for the macrophage sender.",
+ "orthogonal_claims": [
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:39846260",
+   "title": "Extracellular matrix cancer-associated fibroblasts promote stromal fibrosis and immune exclusion in triple-negative breast cancer.",
+   "claim_text": "An 18-patient single-cell study of triple-negative breast cancer places TGFB1-producing SPP1-positive macrophages next to ecmCAFs, so the macrophage-sender and fibroblast-receiver module recurs in a published human single-cell atlas; the abstract does not identify the receptor or show latent-ligand activation.",
+   "verbatim_quote": "Secreted phosphoprotein 1 (SPP1) positive macrophages (SPP1 + Mφs) were closely localized to ecmCAFs and produced more transforming growth factor beta (TGFB1), interleukin 1 beta (IL1B), and SPP1 under hypoxic conditions.",
+   "source_passage": "analyzed fibroblast subpopulations. Extracellular matrix CAFs (ecmCAFs) were identified as a fibroblast subpopulation with distinct ECM-associated characteristics. The ecmCAFs were significantly enriched in TNBC patients with residual disease after neoadjuvant immunotherapy and contributed to a fibrotic tumor microenvironment and T-cell exclusion. Secreted phosphoprotein 1 (SPP1) positive macrophages (SPP1 + Mφs) were closely localized to ecmCAFs and produced more transforming growth factor beta (TGFB1), interleukin 1 beta (IL1B), and SPP1 under hypoxic conditions. SPP1 + Mφs were found to facilitate the differentiation of normal breast fibroblasts to ecmCAFs, thus promoting ECM remodeling and stromal fibrosis. Our work revealed the critical role of ecmCAFs in generating a desmoplastic architecture and driving immunosuppression in TNBC. © 2025 The Pathological Society of Great Britain and Ireland.",
+   "retrieval_depth": "abstract",
+   "confidence": 0.6,
+   "target_genes": [
+    "TGFB1",
+    "SPP1"
+   ],
+   "target_cell_types": [
+    "Macrophage",
+    "Fibroblast",
+    "ecmCAF"
+   ],
+   "supports_mechanism": true
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:38561380",
+   "title": "Deciphering the spatial landscape and plasticity of immunosuppressive fibroblasts in breast cancer.",
+   "claim_text": "A spatial transcriptomics and single-cell breast cancer study finds SPP1+ and TREM2+ tumour-associated macrophages enriched in ECM-myCAF and TGFβ-myCAF territories, supporting a macrophage-fibroblast niche; co-location is shown, not macrophage TGFB1 signalling to fibroblast receptors.",
+   "verbatim_quote": "While FOLR2+ TAM are close to Detox-iCAF, TREM2+ and SPP1+ TAM are enriched in ECM-myCAF, IFNαβ-myCAF and TGFβ-myCAF-enriched niches.",
+   "source_passage": "ECM-myCAF in presence of cancer cells, either directly or indirectly through the Wound-myCAF cluster, by DPP4- and YAP1/TEAD-dependent mechanisms. ECM-myCAF localize close to tumor cells, where they can reach a TGFβ-myCAF phenotype in presence of T lymphocytes. In addition, specific TAM are found in different FAP+ CAF cluster-enriched territories. While FOLR2+ TAM are close to Detox-iCAF, TREM2+ and SPP1+ TAM are enriched in ECM-myCAF, IFNαβ-myCAF and TGFβ-myCAF-enriched niches. Our data show that spatial organization in BC tumors is related to reciprocal interactions of FAP+ CAF clusters with cancer and immune cells in specific spatial domains. Importantly, we identify that the content in Detox-iCAF and TGFβ-myCAF at DCIS diagnosis is a predictive factor for the recurrence of DCIS into invasive breast cancer. The figure",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.65,
+   "target_genes": [
+    "SPP1",
+    "TGFB1"
+   ],
+   "target_cell_types": [
+    "Macrophage",
+    "Fibroblast",
+    "myCAF"
+   ],
+   "supports_mechanism": true
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:38561380",
+   "title": "Deciphering the spatial landscape and plasticity of immunosuppressive fibroblasts in breast cancer.",
+   "claim_text": "In the same spatial atlas the inferred TGF-β signal reaching fibroblasts at the invasive margin comes from tumour cells through TGFB2 and TGFBR2, not from macrophage TGFB1, which argues for another sender and another isoform in this niche.",
+   "verbatim_quote": "Importantly, tumor cells at the invasive margin, communicated with Detox-iCAF through the TGFβ2/TGFBR2 ligand-receptor pair (Fig. 6E).",
+   "source_passage": "tial Ligand-Receptor analysis using the SpaTalk method76. We identified TGFBR2 among the top-10 receptors expressed by Detox-iCAF which can drive key interactions with cancer cells, consistent with the functional assays shown above and recent data showing that the TGFβ2/TGFBR2 axis acts in the emergence of LRRC15+ ECM-myCAF in PDAC mouse models42. Importantly, tumor cells at the invasive margin, communicated with Detox-iCAF through the TGFβ2/TGFBR2 ligand-receptor pair (Fig. 6E). In turn, upon TGFBR2 stimulation, Detox-iCAF increased YAP1 activity, as identified by the ligand-receptor transcription-factor knowledge-graph-based approach implemented in SpaTalk (Fig. 6F) (see also “Methods”, #“Ligand-receptor analysis”), consistent with the role of YAP1/TEAD in FAP+ CAF plasticity we described above. To provide insights on th",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.7,
+   "target_genes": [
+    "TGFB2",
+    "TGFBR2"
+   ],
+   "target_cell_types": [
+    "Tumour cell",
+    "Fibroblast",
+    "Detox-iCAF"
+   ],
+   "supports_mechanism": false
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:38505604",
+   "title": "Cancer-associated fibroblast spatial heterogeneity and EMILIN1 expression in the tumor microenvironment modulate TGF-β activity and CD8+ T-cell infiltration in breast cancer.",
+   "claim_text": "Spatial transcriptomics of human breast tumours links myCAF territories to higher TGF-β signalling scores, supporting a fibroblast receiver state for the programme, but the study does not assign the ligand to macrophages and states that TGF-β activity is modulated by other CAF subsets (for example EMILIN1).",
+   "verbatim_quote": "In the present study, spatial differences were mainly observed between the broad myCAF and iCAF subtypes, and myCAF were frequently spatially associated with higher TGF-β signaling.",
+   "source_passage": "type with specific features: they are major TGF-β producers in the tumor and among the largest modulators of its activity by expressing soluble matrix proteins that can efficiently inhibit this cytokine 44, 45. Therefore, it is not surprising that recent studies highlighted CAFs and some CAF subpopulations as key modulators of T-cell exclusion 46. In the present study, spatial differences were mainly observed between the broad myCAF and iCAF subtypes, and myCAF were frequently spatially associated with higher TGF-β signaling. This is in agreement with previous studies in pancreatic cancer where such spatial heterogeneity was first reported 46, 47. Previous spatial transcriptomic analysis of breast cancer 23 showed that CD8+/CD4+ T-cell tumor infiltration was more frequently associated with iCAF populations than myCAF. Despite the effort to further spatially deconvolute",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.5,
+   "target_genes": [
+    "TGFB1",
+    "TGFBR1",
+    "TGFBR2"
+   ],
+   "target_cell_types": [
+    "Fibroblast",
+    "myCAF"
+   ],
+   "supports_mechanism": true
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:42972597",
+   "title": "Spatially resolved GR-TGFβ co-activation underlies cell-type-specific signalling in triple-negative breast cancer.",
+   "claim_text": "In spatial transcriptomics of triple-negative breast cancer, TGFBR2 (with GR) is most prominent in tumour cells and tumour-infiltrating immune cells, so the core receptor of the programme is not fibroblast-restricted and the receiver attribution is not unique.",
+   "verbatim_quote": "Spatial co-localisation of GR and TGFBR2 – most prominent in tumour cells and tumour-infiltrating immune cells – was confirmed by confocal microscopy and supported by spatial gene correlation analyses.",
+   "source_passage": "Single-cell and spatial transcriptomic analyses identified EMT and TGFβ signalling among the most consistently altered pathways shared between tumour and stromal compartments in TNBC. Spatial co-localisation of GR and TGFBR2 – most prominent in tumour cells and tumour-infiltrating immune cells – was confirmed by confocal microscopy and supported by spatial gene correlation analyses.",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.55,
+   "target_genes": [
+    "TGFBR2",
+    "TGFB1"
+   ],
+   "target_cell_types": [
+    "Tumour cell",
+    "Immune cell",
+    "Fibroblast"
+   ],
+   "supports_mechanism": false
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:43116110",
+   "title": "Conservation of the transition of breast stroma into CAFs.",
+   "claim_text": "A cross-species single-cell comparison of breast stroma and CAFs infers that TGF-β ligands from microenvironment cells act on receptor-expressing CAFs (PDGFRA, DCN and ACTA2 among CAF programme genes), consistent with the receiver side of the module; the sender is not resolved to macrophages and the inference is transcript-based.",
+   "verbatim_quote": "Computational ligand-receptor analyses suggested a common mechanism for CAF education involving overexpression of TGF-β, PDGF, TNF, and NOTCH ligands in tumor microenvironment cells with reciprocal receptor expression in CAFs.",
+   "source_passage": "ile Contractile CAFs exhibited transcriptional features consistent with a pericyte origin. Human and mouse CAFs displayed upregulation of matrix organization, oxidative phosphorylation, antioxidant responses, and cell migration programs. Trajectory inference revealed that the fibroblast-to-CAF transition is regulated by AP-1 transcription factors. Computational ligand-receptor analyses suggested a common mechanism for CAF education involving overexpression of TGF-β, PDGF, TNF, and NOTCH ligands in tumor microenvironment cells with reciprocal receptor expression in CAFs. These findings broaden current models of CAF development by integrating cross-species conservation, metabolic reprogramming, and multi-cohort robustness.",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.5,
+   "target_genes": [
+    "TGFB1",
+    "PDGFRA",
+    "DCN"
+   ],
+   "target_cell_types": [
+    "Fibroblast",
+    "CAF"
+   ],
+   "supports_mechanism": true
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:25959051",
+   "title": "Human breast cancer invasion and aggression correlates with ECM stiffening and immune cell infiltration.",
+   "claim_text": "Human breast tumour tissue analysis shows macrophage numbers, cellular TGF-β signalling and stromal stiffness covarying at the invasive front, which is module-level co-occurrence consistent with the hypothesis but not source tracing.",
+   "verbatim_quote": "We also established that stroma stiffness and the level of cellular TGF beta signaling positively correlated with each other and with the number of infiltrating tumor-activated macrophages, which was highest in the more aggressive tumor subtypes.",
+   "source_passage": "sive front of the tumor where the stiffness of the stroma and cellular mechanosignaling were the highest. Amongst breast cancer subtypes we found that the stroma at the invasive region of the more aggressive Basal-like and Her2 tumor subtypes was the most heterogeneous and the stiffest when compared to the less aggressive luminal A and B subtypes. Intriguingly, we quantified the greatest number of infiltrating macrophages and the highest level of TGF beta signaling within the cells at the invasive front. We also established that stroma stiffness and the level of cellular TGF beta signaling positively correlated with each other and with the number of infiltrating tumor-activated macrophages, which was highest in the more aggressive tumor subtypes. These findings indicate that human breast cancer progression and aggression, collagen linearization an",
+   "retrieval_depth": "abstract",
+   "confidence": 0.4,
+   "target_genes": [
+    "TGFB1"
+   ],
+   "target_cell_types": [
+    "Macrophage",
+    "Fibroblast"
+   ],
+   "supports_mechanism": true
+  },
+  {
+   "source_type": "database",
+   "source_id": "HPA:ENSG00000105329",
+   "title": "Human Protein Atlas core data: TGFB1 gene record",
+   "claim_text": "In Human Protein Atlas core data TGFB1 is a predicted secreted protein with evidence at transcript level only and its enhanced single-cell RNA signal is in platelets, not macrophages; absent protein-level support for a secreted ligand in the sender cell is not a veto and is not scored down, but it does not corroborate macrophages as the source.",
+   "verbatim_quote": "RNA single cell type specific nCPM: {\"Platelets\": \"2773.7\"}",
+   "source_passage": "Human Protein Atlas core record for TGFB1 (ENSG00000105329), proteinatlas.org/ENSG00000105329.json, retrieved 2026-12-22:\nGene: \"TGFB1\"\nProtein class: [\"Human disease related genes\", \"Predicted secreted proteins\"]\nHPA evidence: \"Evidence at transcript level\"\nReliability (IH): \"Approved\"\nRNA single cell type specificity: \"Cell type enhanced\"\nRNA single cell type specific nCPM: {\"Platelets\": \"2773.7\"}\nSecretome location: \"Secreted to blood\"\nBlood concentration - Conc. blood IM [pg/L]: 1290000",
+   "retrieval_depth": "registry_record",
+   "confidence": 0.45,
+   "target_genes": [
+    "TGFB1"
+   ],
+   "target_cell_types": [
+    "Macrophage",
+    "Platelet"
+   ],
+   "supports_mechanism": false
+  },
+  {
+   "source_type": "database",
+   "source_id": "HPA:ENSG00000011465",
+   "title": "Human Protein Atlas core data: DCN gene record",
+   "claim_text": "Human Protein Atlas core data place DCN, a programme receptor-list member, in breast fibroblasts by RNA and as a protein secreted to the extracellular matrix with enhanced IHC reliability, supporting a fibroblast receiver compartment in normal breast; this is RNA cell-type enrichment, not protein localisation in tumour tissue.",
+   "verbatim_quote": "RNA tissue cell type enrichment: [\"Adrenal gland - Fibroblasts\", \"Breast - Fibroblasts\", \"Colon - Fibroblasts\", \"Heart muscle - Fibroblasts\", \"Kidney - Fibroblasts\", \"Liver - Hepatic stellate cells\", \"Pancreas - Fibroblasts\", \"Pituitary gland - Fibroblasts\", \"Prostate - Fibroblasts\", \"Skin - Fibroblasts_2\", \"Spleen - Smooth muscle cells\", \"Stomach - Fibroblasts\", \"Thyroid gland - Fibroblasts\"]",
+   "source_passage": "Human Protein Atlas core record for DCN (ENSG00000011465), proteinatlas.org/ENSG00000011465.json, retrieved 2026-12-22:\nGene: \"DCN\"\nHPA evidence: \"Evidence at protein level\"\nReliability (IH): \"Enhanced\"\nRNA single cell type specificity: \"Cell type enhanced\"\nRNA tissue cell type enrichment: [\"Adrenal gland - Fibroblasts\", \"Breast - Fibroblasts\", \"Colon - Fibroblasts\", \"Heart muscle - Fibroblasts\", \"Kidney - Fibroblasts\", \"Liver - Hepatic stellate cells\", \"Pancreas - Fibroblasts\", \"Pituitary gland - Fibroblasts\", \"Prostate - Fibroblasts\", \"Skin - Fibroblasts_2\", \"Spleen - Smooth muscle cells\", \"Stomach - Fibroblasts\", \"Thyroid gland - Fibroblasts\"]\nSecretome location: \"Secreted to extracellular matrix\"",
+   "retrieval_depth": "registry_record",
+   "confidence": 0.55,
+   "target_genes": [
+    "DCN"
+   ],
+   "target_cell_types": [
+    "Fibroblast"
+   ],
+   "supports_mechanism": true
+  },
+  {
+   "source_type": "database",
+   "source_id": "HPA:ENSG00000163513",
+   "title": "Human Protein Atlas core data: TGFBR2 gene record",
+   "claim_text": "Human Protein Atlas core data show TGFBR2 protein evidence but low single-cell RNA cell-type specificity, with tissue cell-type enrichment in macrophages and endothelial cells and none in fibroblasts, so the central receptor is broadly expressed and does not mark fibroblasts as the unique receiver.",
+   "verbatim_quote": "RNA tissue cell type enrichment: [\"Heart muscle - Macrophages\", \"Kidney - Endothelial cells\", \"Pancreas - Endothelial cells\", \"Pituitary gland - Endothelial cells\", \"Stomach - Endothelial cells\", \"Testis - Endothelial cells\", \"Thyroid gland - Endothelial cells\"]",
+   "source_passage": "Human Protein Atlas core record for TGFBR2 (ENSG00000163513), proteinatlas.org/ENSG00000163513.json, retrieved 2026-12-22:\nGene: \"TGFBR2\"\nHPA evidence: \"Evidence at protein level\"\nRNA single cell type specificity: \"Low cell type specificity\"\nRNA tissue cell type enrichment: [\"Heart muscle - Macrophages\", \"Kidney - Endothelial cells\", \"Pancreas - Endothelial cells\", \"Pituitary gland - Endothelial cells\", \"Stomach - Endothelial cells\", \"Testis - Endothelial cells\", \"Thyroid gland - Endothelial cells\"]\nProtein cell type specificity: \"Cell type enhanced\"\nProtein cell type specific Intensity: {\"Alveolar cell types\": \"1668045.3\", \"Glomeruli\": \"2396242.7\"}",
+   "retrieval_depth": "registry_record",
+   "confidence": 0.5,
+   "target_genes": [
+    "TGFBR2"
+   ],
+   "target_cell_types": [
+    "Fibroblast",
+    "Macrophage",
+    "Endothelial cell"
+   ],
+   "supports_mechanism": false
+  }
+ ],
+ "counter_evidence_for_phase_b": [
+  "PMID:38561380: tumour cells at the invasive margin signal to Detox-iCAF through TGFB2/TGFBR2 (alternative sender and isoform).",
+  "PMID:42972597: TGFBR2 most prominent in tumour cells and tumour-infiltrating immune cells (receptor not fibroblast-specific).",
+  "HPA ENSG00000105329: TGFB1 single-cell RNA enhanced in platelets; transcript-level evidence only.",
+  "HPA ENSG00000163513: TGFBR2 low single-cell specificity; no fibroblast enrichment.",
+  "Seen via Undermind and the index but not claimed (budget): mouse 4T1 TGFB ligands predominantly in Acta2+ CAF subsets (PMID:33298926); Treg avb8 and platelet GARP latent-TGF-beta activation (PMID:34711823)."
+ ],
+ "agent_audit_trail": {
+  "agent_role": "orthogonal_programme_researcher",
+  "conversation_id": "04_hbc_tgfb1_combined_gp_A3",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#a3-orthogonal-programme-as-unit-researcher",
+  "queries_executed": [
+   "single-cell atlas breast cancer macrophages fibroblasts TGFB1 TGFBR2 cell-cell communication (2024+)",
+   "spatial transcriptomics CAF TGF-beta macrophage niche breast cancer (2019+)",
+   "SPP1 macrophages TGFB1 ecmCAF triple-negative breast cancer (2024+)",
+   "TGFB1 expressed by macrophages TGFBR2 fibroblasts interaction inferred (2019+)",
+   "myCAF TGFB1 TGFBR1 myeloid interaction predicted",
+   "TGFB1 TGFB3 TGFBR2 T cells iCAF interaction atlas",
+   "stromal cell diversity triple-negative breast cancer myCAF iCAF TGFB1 TGFBR1 myeloid",
+   "Xenium breast cancer fibroblast macrophage spatial",
+   "macrophage abundance stiffness pSMAD invasive front",
+   "transition breast stroma CAF PDGFRA DCN matrix CAF TGFB",
+   "OPPOSED: TGF-beta ligand tumour cells rather than macrophages source",
+   "OPPOSED: TGF-beta expressed predominantly by CAF subsets 4T1 blockade",
+   "OPPOSED: TGF-β1 immunoreactivity tumour cells rather than stromal macrophage infiltration",
+   "OPPOSED: TGFBR3 reduced in breast cancer stroma",
+   "OPPOSED: TGFB1 immune evasion Treg integrin avb8 / platelet GARP latent activation (Undermind leads, indexed by DOI)",
+   "Human Protein Atlas core JSON records (proteinatlas.org/<ENSG>.json) for TGFB1, TGFBR1, TGFBR2, TGFBR3, ITGB8, ITGAV, ITGB6, ITGB1, PDGFRA, DCN, EGFR, ACVRL1"
+  ],
+  "era_strata": {
+   "2024_2026": 9,
+   "2019_2023": 0,
+   "pre_2019": 1
+  },
+  "claims_returned": 10,
+  "claims_rejected_by_self": 0,
+  "notes": "Fresh independent run; no earlier orthogonal file existed. All literature quotes were taken from passages.py search hits and asserted as substrings of their passage; HPA quotes are lines from a passage I assembled from the downloaded HPA JSON record (registry_record). 2019-2023 stratum: searched, and Wu 2020 TNBC stromal atlas (PMID:32790115, abstract) and Wu 2021 breast atlas (PMID:34493872, abstract only in the index) were reviewed but not claimed, because their abstracts do not mention TGF-beta or a macrophage-to-fibroblast axis; Gra 2020 (PMID:33298926) was left out for budget. Atlas support for a macrophage TGFB1 to fibroblast receptor axis in human tumours is indirect: atlases show macrophage-myCAF niches and TGF-beta signalling in myCAF regions but none resolves macrophage TGFB1 to a named fibroblast receptor. Only 3 of 10 claims are HPA records; HPA has no protein-level macrophage TGFB1 data. CPTAC/PDC and PaxDb not reachable: a gap, not a negative result. One non-programme paper (PMID:34198641) was added to the index by a mistyped PMCID and is not used. No tool was refused by permissions."
+ }
+}
