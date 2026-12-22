@@ -1,0 +1,300 @@
+{
+ "causal_claims": [
+  {
+   "source_type": "signor",
+   "source_id": "SIGNOR-277726",
+   "title": "SIGNOR 4.0 causal interaction CCL5 -> CCR5 (PMID:38339310)",
+   "claim_text": "SIGNOR 4.0 records a curated, directed binding edge CCL5 -> CCR5 (up-regulates activity), plus CCL5 -> CCR1 and CCL5 -> CCR3 (SIGNOR-254367, SIGNOR-254370); this only restates the prior mask, with no cell-type resolution (no CD8+ T sender or CD4+ T receiver is encoded) and no evidence for ACKR1, ACKR2, ACKR4, CCR4, CXCR3, DPP4, GPR75 or SDC1.",
+   "verbatim_quote": "Among these receptors, CCL5 has the highest affinity for CCR5.",
+   "source_passage": "SIGNOR 4.0 record SIGNOR-277726 | regulator: CCL5 | target: CCR5 | mechanism: binding | effect: up-regulates activity | cell: BTO:0000584 | PMID 38339310 | curated sentence: CCL5, also known RANTES (regulated on activation, normal T cell expressed and secreted), is a potent chemoattractant for a variety of leukocytes, including T cells, mono- cytes, NK cells, and basophils, signaling via the CCR1, CCR3, and CCR5 cell surface receptors [59]. Among these receptors, CCL5 has the highest affinity for CCR5. ",
+   "retrieval_depth": "registry_record",
+   "confidence": 0.3,
+   "target_genes": [
+    "CCL5",
+    "CCR5",
+    "CCR1",
+    "CCR3"
+   ],
+   "target_cell_types": [],
+   "circularity_flag": "PRIOR_RECOVERY"
+  },
+  {
+   "source_type": "database",
+   "source_id": "OmniPath:interactions/CCL5",
+   "title": "OmniPath ligand-receptor edges for CCL5 (license=commercial)",
+   "claim_text": "OmniPath holds directed CCL5 edges to all 11 mediating receptors; CCR5, CCR1, CCR3, CCR4, CXCR3 and GPR75 are stimulatory, but ACKR1, ACKR2, ACKR4, SDC1 and DPP4 are directed with no sign (neither stimulation nor inhibition), and ACKR1, ACKR2 and ACKR4 are atypical scavenging receptors that do not signal through G proteins. This is the prior mask restated and carries no T-cell sender or receiver resolution.",
+   "verbatim_quote": "CCL5\tCCR5\tligand_to_receptor\tTrue\tFalse\t62",
+   "source_passage": "OmniPath interactions (license=commercial), ligand-receptor edges from CCL5 to the programme receptors (prefetch.json omnipath_edges):\nsource_genesymbol\ttarget_genesymbol\tkind\tis_stimulation\tis_inhibition\tcuration_effort\nCCL5\tCCR5\tligand_to_receptor\tTrue\tFalse\t62\nCCL5\tCCR1\tligand_to_receptor\tTrue\tFalse\t44\nCCL5\tCCR3\tligand_to_receptor\tTrue\tFalse\t19\nCCL5\tCXCR3\tligand_to_receptor\tTrue\tFalse\t6\nCCL5\tGPR75\tligand_to_receptor\tTrue\tFalse\t8\nCCL5\tACKR1\tligand_to_receptor\tFalse\tFalse\t19\nCCL5\tACKR2\tligand_to_receptor\tFalse\tFalse\t10\nCCL5\tCCR4\tligand_to_receptor\tTrue\tFalse\t12\nCCL5\tSDC1\tligand_to_receptor\tFalse\tFalse\t10\nCCL5\tDPP4\tligand_to_receptor\tFalse\tFalse\t7\nCCL5\tACKR4\tligand_to_receptor\tFalse\tFalse\t5",
+   "retrieval_depth": "registry_record",
+   "confidence": 0.3,
+   "target_genes": [
+    "CCL5",
+    "CCR5",
+    "CCR1",
+    "CCR3",
+    "CCR4",
+    "CXCR3",
+    "GPR75",
+    "ACKR1",
+    "ACKR2",
+    "ACKR4",
+    "SDC1",
+    "DPP4"
+   ],
+   "target_cell_types": [],
+   "circularity_flag": "PRIOR_RECOVERY"
+  },
+  {
+   "source_type": "opentargets",
+   "source_id": "OpenTargets:ENSG00000160791",
+   "title": "Open Targets Platform: CCR5 tractability and clinical candidates",
+   "claim_text": "CCR5 is the most tractable mediating receptor: small-molecule Approved Drug (maraviroc, HIV) and antibody Advanced Clinical buckets, with 13 clinical candidates, of which only leronlimab is flagged in this indication; no safety liability records are held (absence of records, not clearance), and the record does not say CCR5 on CD4+ T cells is the relevant cell.",
+   "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, Druggable Family]",
+   "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context invasive breast carcinoma EFO:0000305). CCR5 (C-C motif chemokine receptor 5, ENSG00000160791): tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]; clinical candidates n=13: MARAVIROC (PHASE_4; in this indication: False), PF-232798 (PHASE_2; in this indication: False), BMS-813160 (PHASE_2; in this indication: False), HGS-1025 (PHASE_1; in this indication: False), AZD5672 (PHASE_2; in this indication: False), PF-04634817 (PHASE_2; in this indication: False), INCB-9471 (PHASE_2; in this indication: False), CCR5MAB004 (PHASE_1; in this indication: False), APLAVIROC (PHASE_3; in this indication: False), CENICRIVIROC (PHASE_3; in this indication: False), APLAVIROC HYDROCHLORIDE (PHASE_3; in this indication: False), VICRIVIROC (PHASE_3; in this indication: False), LERONLIMAB (PHASE_3; in this indication: True); safety liabilities recorded: 0",
+   "retrieval_depth": "registry_record",
+   "confidence": 0.6,
+   "target_genes": [
+    "CCR5"
+   ],
+   "target_cell_types": []
+  },
+  {
+   "source_type": "opentargets",
+   "source_id": "OpenTargets:ENSG00000183813",
+   "title": "Open Targets Platform: CCR4 and the other CCL5 receptors, tractability and clinical candidates",
+   "claim_text": "Beyond CCR5, only CCR4 has an approved antibody (mogamulizumab, T-cell lymphomas, not breast), CCR1 has three phase 2 candidates in non-cancer indications, DPP4 has 21 candidates (diabetes), and CCL5, CCR3, CXCR3, the three ACKRs, GPR75 and SDC1 have no breast cancer candidate; no safety liabilities are recorded for any (absence of records, not clearance). Tractability exists for several receptors but clinical precedence in invasive breast carcinoma is essentially absent apart from leronlimab.",
+   "verbatim_quote": "AB [Approved Drug, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Small Molecule Binder]; clinical candidates n=1: MOGAMULIZUMAB (PHASE_4; in this indication: False)",
+   "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context invasive breast carcinoma EFO:0000305). CCL5 (C-C motif chemokine ligand 5, ENSG00000271503): tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0\nCCR4 (C-C motif chemokine receptor 4, ENSG00000183813): tractability SM [High-Quality Ligand, Druggable Family]; AB [Approved Drug, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Small Molecule Binder]; clinical candidates n=1: MOGAMULIZUMAB (PHASE_4; in this indication: False); safety liabilities recorded: 0\nCCR1 (C-C motif chemokine receptor 1, ENSG00000163823): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=3: AZD4818 (PHASE_2; in this indication: False), BMS-817399 (PHASE_2; in this indication: False), CCX354 (PHASE_2; in this indication: False); safety liabilities recorded: 0\nCCR3 (C-C motif chemokine receptor 3, ENSG00000183625): tractability SM [High-Quality Ligand, Druggable Family]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0\nCXCR3 (C-X-C motif chemokine receptor 3, ENSG00000186810): tractability SM [Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0\nACKR1 (atypical chemokine receptor 1 (Duffy blood group), ENSG00000213088): tractability SM [Druggable Family]; AB [GO CC high conf, UniProt SigP or TMHMM]; PR []; clinical candidates n=0: none; safety liabilities recorded: 0\nACKR2 (atypical chemokine receptor 2, ENSG00000144648): tractability SM [Druggable Family]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR []; clinical candidates n=0: none; safety liabilities recorded: 0\nACKR4 (atypical chemokine receptor 4, ENSG00000129048): tractability SM [Druggable Family]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR []; clinical candidates n=0: none; safety liabilities recorded: 0\nDPP4 (dipeptidyl peptidase 4, ENSG00000197635): tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Half-life Data, Small Molecule Binder]; clinical candidates n=21: OMARIGLIPTIN (PHASE_4; in this indication: False), VILDAGLIPTIN (PHASE_4; in this indication: False), TRELAGLIPTIN SUCCINATE (APPROVAL; in this indication: False), GEMIGLIPTIN (APPROVAL; in this indication: False), SITAGLIPTIN FUMARATE (APPROVAL; in this indication: False), EVOGLIPTIN (APPROVAL; in this indication: False), ALOGLIPTIN BENZOATE (PHASE_4; in this indication: False), DBPR-108 (PHASE_3; in this indication: False), SITAGLIPTIN HYDROCHLORIDE MONOHYDRATE (APPROVAL; in this indication: False), TRELAGLIPTIN (PHASE_3; in this indication: False), SITAGLIPTIN PHOSPHATE (PHASE_4; in this indication: False), ALOGLIPTIN (PHASE_4; in this indication: False), BEGELOMAB (PHASE_3; in this indication: False), BISEGLIPTIN (PHASE_2; in this indication: False), GOSOGLIPTIN (PHASE_3; in this indication: False), LINAGLIPTIN (PHASE_4; in this indication: False), TENELIGLIPTIN (APPROVAL; in this indication: False), SAXAGLIPTIN HYDROCHLORIDE (APPROVAL; in this indication: False), ANAGLIPTIN (PHASE_4; in this indication: False), DUTOGLIPTIN (PHASE_3; in this indication: False), SITAGLIPTIN (WITHDRAWAL; in this indication: False); safety liabilities recorded: 0\nGPR75 (G protein-coupled receptor 75, ENSG00000119737): tractability SM [Druggable Family]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM]; PR []; clinical candidates n=0: none; safety liabilities recorded: 0\nSDC1 (syndecan 1, ENSG00000115884): tractability SM [Structure with Ligand]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data]; clinical candidates n=1: INDATUXIMAB RAVTANSINE (PHASE_2; in this indication: False); safety liabilities recorded: 0",
+   "retrieval_depth": "registry_record",
+   "confidence": 0.55,
+   "target_genes": [
+    "CCR4",
+    "CCR1",
+    "CCR3",
+    "CXCR3",
+    "DPP4",
+    "CCL5",
+    "ACKR1",
+    "ACKR2",
+    "ACKR4",
+    "GPR75",
+    "SDC1"
+   ],
+   "target_cell_types": [
+    "CD4+T"
+   ]
+  },
+  {
+   "source_type": "clinicaltrials",
+   "source_id": "NCT03838367",
+   "title": "Leronlimab (PRO 140) Combined With Carboplatin in Patients With Cytokine Chemokine Receptor 5 Positive (CCR5+) mTNBC",
+   "claim_text": "The only matched CCR5 trial in breast cancer, leronlimab plus carboplatin in CCR5-positive metastatic TNBC (10 participants enrolled), was terminated for business reasons, so it gives no efficacy or safety verdict on CCR5 blockade in this indication and no clinical validation of the axis.",
+   "verbatim_quote": "overallStatus=TERMINATED. whyStopped: Study terminated prematurely due to business reasons. Participants are no longer examined or receiving intervention.",
+   "source_passage": "ClinicalTrials.gov registry record NCT03838367 (Leronlimab (PRO 140) Combined With Carboplatin in Patients With Cytokine Chemokine Receptor 5 Positive (CCR5+) mTNBC): overallStatus=TERMINATED. whyStopped: Study terminated prematurely due to business reasons. Participants are no longer examined or receiving intervention.",
+   "retrieval_depth": "registry_record",
+   "confidence": 0.5,
+   "target_genes": [
+    "CCR5"
+   ],
+   "target_cell_types": [],
+   "supports_mechanism": false
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:26249173",
+   "title": "CCL5-Mediated Th2 Immune Polarization Promotes Metastasis in Luminal Breast Cancer.",
+   "claim_text": "In the MMTV-PyMT luminal breast cancer mouse model, CCL5 deletion reduced primary tumour burden and lung metastasis with a deficit of Th2 (IL4+CD4+) cells, and CCL5 acted on CD4+ T cells through CCR3; this is the strongest causal (deletion) support for a CCL5 to CD4+ T cell step, but it uses whole-animal CCL5 deficiency (the CCL5 source is not shown to be CD8+ T cells), is abstract-level, and implicates CCR3 rather than CCR5.",
+   "verbatim_quote": "Thus, our findings showed that CCL5/CCR3 signaling promotes metastasis by inducing Th2 polarization of CD4⁺ T cells, with implications for prognosis and immunotherapy of luminal breast cancer.",
+   "source_passage": "CCR3, a highly expressed chemokine receptor on CD4⁺ T cells, and also boosts Gfi1 expression to promote the differentiation of Th2 cells, which enhance the prometastatic activity of tumor-associated myeloid cells. Clinically, polarization toward this immunosuppressive Th2 phenotype was also evident in patients with advanced luminal breast cancer. Thus, our findings showed that CCL5/CCR3 signaling promotes metastasis by inducing Th2 polarization of CD4⁺ T cells, with implications for prognosis and immunotherapy of luminal breast cancer.",
+   "retrieval_depth": "abstract",
+   "confidence": 0.6,
+   "target_genes": [
+    "CCL5",
+    "CCR3"
+   ],
+   "target_cell_types": [
+    "CD4+T",
+    "Th2"
+   ]
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:32324594",
+   "title": "CCL5 mediates CD40-driven CD4+ T cell tumor infiltration and immunity.",
+   "claim_text": "In a mouse pancreatic cancer model treated with CD40 agonist, genetic or pharmacological CCL5 disruption reduced CD4+ but not CD8+ T cell tumour influx and blunted immunotherapy; this is perturbation evidence that CCL5 recruits CD4+ T cells, but the source is intratumoral myeloid cells, not CD8+ T cells, and the tumour is not breast (abstract only).",
+   "verbatim_quote": "Disruption of CCL5 genetically or pharmacologically mitigates the influx of CD4+ but not CD8+ T cells into tumors and blunts the therapeutic efficacy of immunotherapy.",
+   "source_passage": "ckade. We show that intratumor myeloid cells produce the chemokine CCL5 in response to CD40 agonist and that CCL5 mediates an influx of CD4+ T cells into the tumor microenvironment. Disruption of CCL5 genetically or pharmacologically mitigates the influx of CD4+ but not CD8+ T cells into tumors and blunts the therapeutic efficacy of immunotherapy. These findings highlight a previously unappreciated role for CCL5 in selectively mediating CD4+ T cell tumor infiltration in response to effective immunotherapy.",
+   "retrieval_depth": "abstract",
+   "confidence": 0.5,
+   "target_genes": [
+    "CCL5"
+   ],
+   "target_cell_types": [
+    "CD4+T",
+    "Myeloid"
+   ]
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:36033472",
+   "title": "CCL5 mediates breast cancer metastasis and prognosis through CCR5/Treg cells.",
+   "claim_text": "In 164 West China Hospital breast cancer patients, CCL5 and CCR5 immunofluorescence lay mainly in CD4+ T cells and rarely in CD8+ T cells, so CD8+ T cells are not shown to be the CCL5 sender (observational, no perturbation); the same paper links CCL5 to a higher Treg/CCR5+ ratio and lymph node metastasis, which supports the CD4+ T receiver but contradicts the CD8+T sender attribution.",
+   "verbatim_quote": "We performed immunofluorescence staining of breast cancer tissues and found that CCL5 and CCR5 were mainly expressed in CD4+ T cells but rarely expressed in CD8+ T cells ( Figure 7 ).",
+   "source_passage": "d signaling pathways, such as the T-cell receptor signaling pathway, immune response, T-cell costimulation, and T-cell activation. ( Figure 6 ). We can conclude that T-cell-related immune pathways are significantly enriched in CCL5/CCR5-related genes. According to different surface markers, T cells can be divided into CD4+ and CD8+ subpopulations. We performed immunofluorescence staining of breast cancer tissues and found that CCL5 and CCR5 were mainly expressed in CD4+ T cells but rarely expressed in CD8+ T cells ( Figure 7 ).",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.5,
+   "target_genes": [
+    "CCL5",
+    "CCR5"
+   ],
+   "target_cell_types": [
+    "CD4+T",
+    "CD8+T",
+    "Treg"
+   ],
+   "supports_mechanism": false
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:42470222",
+   "title": "Revealing the Interactions of Regulatory Factors in the Immune Microenvironment of Breast Cancer Based on Two-Way Orthogonal Partial Least Square Model and Cell Communication.",
+   "claim_text": "A 2026 breast cancer study (O2PLS on bulk transcriptomes, single-cell communication inference and transwell migration assays) found that ACKR1 on endothelial cells scavenges CCL5 and reduces CD8+ T cell migration, so ACKR1 acts as a decoy that opposes CCL5 effects rather than a signalling receptor on CD4+ T cells; this argues against ACKR1 as a productive receptor in the mediating set.",
+   "verbatim_quote": "Conversely, high ACKR1 expression counteracts the prognostic improvements and immune cell enrichment effects of CCL5.",
+   "source_passage": "pattern of receptors‐ligands signaling pathways on cellular chemotaxis and cytotoxicity in breast cancer. CXCL9 and CXCR3 cooperatively enhance the accumulation of immune cells, including CD8+ T cells, in BC and are pivotal in shaping the overall immune microenvironment. CXCL9 and CXCR3 exhibit positive interactions that enhance patient prognosis. Conversely, high ACKR1 expression counteracts the prognostic improvements and immune cell enrichment effects of CCL5. Similarly, high F2R expression inhibits the prognostic benefits of GZMA. This study constructed the ICI score to quantitatively characterize the immune microenvironment, thereby assisting in the formulation of immunotherapeutic strategies. We emphasize the synergistic effects of receptors and ligands (CXCL9‐CXCR3, CCL5‐ACKR1, and GZMA‐F2R) on the",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.6,
+   "target_genes": [
+    "CCL5",
+    "ACKR1"
+   ],
+   "target_cell_types": [
+    "Endothelial",
+    "CD8+T"
+   ],
+   "supports_mechanism": false
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:41329394",
+   "title": "CCR5 expression and conformational stability as potential cooperative modulators of immune phenotypes and therapy response in breast cancer.",
+   "claim_text": "In a 66-patient neoadjuvant cohort with immunohistochemistry, high tumour CCR5 predicted lower pCR with chemotherapy alone (multivariable OR 0.06) but higher pCR with chemo-immunotherapy, so the direction of CCR5 effect is treatment-context dependent; this is observational, small, and tumour-level, not CD4+ T cell specific, and cautions that CCR5 blockade may have opposite effects under immunotherapy.",
+   "verbatim_quote": "Interestingly, while high CCR5 expression was previously associated with poor outcomes in patients receiving neoadjuvant chemotherapy alone (Table 2), our findings revealed the opposite in the immunotherapy-enhanced context",
+   "source_passage": "investigated its potential as a predictive biomarker in the context of neoadjuvant chemo-immunotherapy. To this end, we analyzed a HER2-negative cohort treated with durvalumab and olaparib in combination with chemotherapy [33]. We aimed to determine whether CCR5 expression could stratify responses to immunotherapy-augmented neoadjuvant treatment. Interestingly, while high CCR5 expression was previously associated with poor outcomes in patients receiving neoadjuvant chemotherapy alone (Table 2), our findings revealed the opposite in the immunotherapy-enhanced context: patients with CCR5-high tumors showed significantly improved pathological complete response (pCR) rates (Table 3). This suggests that CCR5 may identify an immunologically “hot but suppressed” tumor microenvironment—characterized by immune cell infiltration but restrained by immunosuppressive signals—rendering such tumors less responsive to chemotherapy yet potentially more sensitive to immunomodulatory therapy. This hypothesis is supported by the I-SPY2 trial",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.45,
+   "target_genes": [
+    "CCR5"
+   ],
+   "target_cell_types": [
+    "Tumour cell",
+    "CD4+T"
+   ],
+   "supports_mechanism": false
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:37890164",
+   "title": "HSF1 Inhibits Antitumor Immune Activity in Breast Cancer by Suppressing CCL5 to Block CD8+ T-cell Recruitment.",
+   "claim_text": "In 4T1 mouse breast cancer cells, CCL5 knockdown in conditioned media was necessary for the extra CD8+ T cell migration after HSF1 loss and forced CCL5 was sufficient (in vitro transwell, with in vivo CD8 depletion in the same paper); the source is the tumour cell and the responder is CD8+ T cells, so this supports CCL5 chemotaxis of T cells but contradicts a CD8+T sender and CD4+T receiver attribution.",
+   "verbatim_quote": "Knockdown of both HSF1 and CCL5 significantly reduced the CD8+ T-cell migration observed with only HSF1 knockdown (Fig. 8H), suggesting the increased expression and secretion of CCL5 after HSF1 knockdown is necessary to attract CD8+ T-cells.",
+   "source_passage": "chamber, indicating the assay is responding to a positive control (Supplementary Fig. S10E). To test the effect of HSF1 knockdown, conditioned media from 4T1 cells with control or HSF1 siRNA were added the bottom chamber of the T-cell migration assay, which resulted in a significant increase in CD8+ T-cell migration with HSF1 knockdown (Fig. 8H). Knockdown of both HSF1 and CCL5 significantly reduced the CD8+ T-cell migration observed with only HSF1 knockdown (Fig. 8H), suggesting the increased expression and secretion of CCL5 after HSF1 knockdown is necessary to attract CD8+ T-cells. In addition, conditioned media used in this assay from 4T1 cells with forced expression of CCL5 also led to a significant increase in CD8+ T-cell migration (Fig. 8I) without any alteration in HSF1, indicating CCL5 is both necessary and sufficient in this system to attract CD8+ T cells. Taken together, these data suggest a model whereby tumors with",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.55,
+   "target_genes": [
+    "CCL5"
+   ],
+   "target_cell_types": [
+    "Tumour cell",
+    "CD8+T"
+   ],
+   "supports_mechanism": false
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:21715565",
+   "title": "Maximal T cell-mediated antitumor responses rely upon CCR5 expression in both CD4(+) and CD8(+) T cells.",
+   "claim_text": "In mouse adoptive transfer studies, tumour rejection needed CCR5 on both CD4+ and CD8+ T cells and CCR5 activation in CD4+ cells upregulated CD40L; this is direct evidence of an opposite functional direction (CCR5 on CD4+ T cells helps antitumour immunity) and warns that systemic CCR5 blockade could impair T cell immunity (abstract only, mouse).",
+   "verbatim_quote": "In adoptive transfer studies, efficient tumor rejection required CCR5 expression by both CD4(+) and CD8(+) T cells.",
+   "source_passage": "at are coordinated by chemokines. CCR5, the receptor for chemotactic chemokines MIP1alpha, MIP1beta, and RANTES (CCL3, CCL4, CCL5), exerts major regulatory effects on CD4(+)- and CD8(+) T cell-mediated immunity. Although CCR5 and its ligands participate in the response to various pathogens, its relevance to tumoral immune control has been debated. Here, we report that CCR5 has a specific, ligand-dependent role in optimizing antitumor responses. In adoptive transfer studies, efficient tumor rejection required CCR5 expression by both CD4(+) and CD8(+) T cells. CCR5 activation in CD4(+) cells resulted in CD40L upregulation, leading to full maturation of antigen-presenting cells and enhanced CD8(+) T-cell crosspriming and tumor infiltration. CCR5 reduced chemical-induced fibrosarcoma inciden",
+   "retrieval_depth": "abstract",
+   "confidence": 0.55,
+   "target_genes": [
+    "CCR5",
+    "CCL5"
+   ],
+   "target_cell_types": [
+    "CD4+T",
+    "CD8+T"
+   ],
+   "supports_mechanism": false
+  }
+ ],
+ "counter_evidence_for_phase_b": [
+  {
+   "source_id": "NCT03838367",
+   "summary": "The only matched CCR5 trial in breast cancer, leronlimab plus carboplatin in CCR5-positive metastatic TNBC (10 participants enrolled), was terminated for business reasons, so it gives no efficacy or safety verdict on CCR5 blockade in this indication and no clinical validation of the axis."
+  },
+  {
+   "source_id": "PMID:36033472",
+   "summary": "In 164 West China Hospital breast cancer patients, CCL5 and CCR5 immunofluorescence lay mainly in CD4+ T cells and rarely in CD8+ T cells, so CD8+ T cells are not shown to be the CCL5 sender (observational, no perturbation); the same paper links CCL5 to a higher Treg/CCR5+ ratio and lymph node metastasis, which supports the CD4+ T receiver but contradicts the CD8+T sender attribution."
+  },
+  {
+   "source_id": "PMID:42470222",
+   "summary": "A 2026 breast cancer study (O2PLS on bulk transcriptomes, single-cell communication inference and transwell migration assays) found that ACKR1 on endothelial cells scavenges CCL5 and reduces CD8+ T cell migration, so ACKR1 acts as a decoy that opposes CCL5 effects rather than a signalling receptor on CD4+ T cells; this argues against ACKR1 as a productive receptor in the mediating set."
+  },
+  {
+   "source_id": "PMID:41329394",
+   "summary": "In a 66-patient neoadjuvant cohort with immunohistochemistry, high tumour CCR5 predicted lower pCR with chemotherapy alone (multivariable OR 0.06) but higher pCR with chemo-immunotherapy, so the direction of CCR5 effect is treatment-context dependent; this is observational, small, and tumour-level, not CD4+ T cell specific, and cautions that CCR5 blockade may have opposite effects under immunotherapy."
+  },
+  {
+   "source_id": "PMID:37890164",
+   "summary": "In 4T1 mouse breast cancer cells, CCL5 knockdown in conditioned media was necessary for the extra CD8+ T cell migration after HSF1 loss and forced CCL5 was sufficient (in vitro transwell, with in vivo CD8 depletion in the same paper); the source is the tumour cell and the responder is CD8+ T cells, so this supports CCL5 chemotaxis of T cells but contradicts a CD8+T sender and CD4+T receiver attribution."
+  },
+  {
+   "source_id": "PMID:21715565",
+   "summary": "In mouse adoptive transfer studies, tumour rejection needed CCR5 on both CD4+ and CD8+ T cells and CCR5 activation in CD4+ cells upregulated CD40L; this is direct evidence of an opposite functional direction (CCR5 on CD4+ T cells helps antitumour immunity) and warns that systemic CCR5 blockade could impair T cell immunity (abstract only, mouse)."
+  }
+ ],
+ "agent_audit_trail": {
+  "agent_role": "causal_tractability_researcher",
+  "conversation_id": "07_hbc_ccl5_ccr5_gp_A2",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#a2-causal-and-tractability-researcher",
+  "queries_executed": [
+   "CD8 T cells produce CCL5 recruit CD4 T cells",
+   "CCR5 expressed on CD4 T cells Treg breast tumour",
+   "CCL5 recruits regulatory T cells to tumour",
+   "CCR5 blockade maraviroc leronlimab breast cancer",
+   "CD26 DPP4 truncates CCL5 cleavage chemokine activity",
+   "CCL5 CCR5 knockout mice tumour growth no difference (direction-opposed)",
+   "CCR5 deficiency enhances tumor growth impaired T cell (direction-opposed)",
+   "maraviroc phase trial hepatotoxicity adverse events cancer",
+   "mogamulizumab CCR4 regulatory T cells depletion",
+   "ACKR1 scavenges CCL5 decoy receptor (direction-opposed)",
+   "high tumor CCR5 expression lower pathological complete response",
+   "CCR5 inhibition clinical trial patients response",
+   "CCL5 expressed by CD8 T cells single-cell breast cancer",
+   "CCL5 CXCL9 CD8 T cell recruitment improved survival breast",
+   "CCR5 antagonist impairs T cell antitumour immunity (direction-opposed)",
+   "CCR5 CCL5 signalling in T cells downstream PI3K AKT",
+   "CCL5 mediates CD40-driven CD4 T cell tumor infiltration",
+   "NK cell CCL5 source immunotherapy response (competing sender)",
+   "CCL5 Th2 polarization CD4 T cells metastasis luminal B",
+   "CCR5 expression influences progression human breast cancer",
+   "leronlimab triple negative circulating tumor cells patients",
+   "CCL22 CCR4 regulatory T cells recruited breast tumours",
+   "D6 decoy receptor chemokine scavenging breast cancer (direction-opposed)",
+   "CCR5 delta32 polymorphism breast cancer risk survival (direction-opposed)",
+   "CCL5 CCR5 Treg suppress CD8 T cell apoptosis",
+   "high ACKR1 expression counteracts the prognostic improvements and immune cell enrichment effects of CCL5 (since 2024)",
+   "Knockdown of both HSF1 and CCL5 reduced CD8 T-cell migration (since 2024)"
+  ],
+  "era_strata": {
+   "2024_2026": 3,
+   "2019_2023": 2,
+   "pre_2019": 2
+  },
+  "claims_returned": 12,
+  "claims_rejected_by_self": 0,
+  "notes": "Seven literature claims (era split above counts these only) plus five registry or database claims (SIGNOR-277726, OmniPath CCL5 edges, two Open Targets records, NCT03838367). The draft from the cut-off first attempt was not reused as written: every quote was re-retrieved with passages.py and checked as a substring of its source_passage; the four full-text PMC quotes also pass fulltext.py, and the three abstract-only quotes (PMID 26249173, 32324594, 21715565) were confirmed against the PubMed abstract (fulltext.py cannot check abstract-only papers and returned found:false for those). PRIOR_RECOVERY: the SIGNOR and OmniPath claims only restate the prior mask and carry no CD8+T sender or CD4+T receiver resolution; OmniPath gives no sign for ACKR1, ACKR2, ACKR4, SDC1 and DPP4, and the ACKRs are scavenging receptors. Reactome REST is refused by network policy, and CPTAC/PDC and PaxDb are unavailable: reported as gaps, not negatives. Not established: no independent perturbation-level evidence that CD8+ T cells are the CCL5 source for CD4+ T cells in breast carcinoma (observational immunofluorescence in PMID 36033472 puts CCL5/CCR5 mainly in CD4+ T cells and rarely in CD8+ T cells); CCL5 to CD4+ T cell evidence is mouse only (PMID 26249173 via CCR3, breast, abstract only; PMID 32324594 pancreatic, myeloid source, abstract only). No clinical validation: the only CCR5 breast trial (NCT03838367, 10 participants) was terminated for business reasons; Open Targets flags leronlimab as in-indication but its listed diseases do not name breast cancer, and safety records are empty (absence of records, not clearance). A maraviroc hepatotoxicity boxed-warning statement appears in the background text of PMID 33485378 but was not used as a claim because of the claim budget; Phase B may check it against the label. No tool was refused by permissions. Claims marked supports_mechanism false: NCT03838367 (no validation), PMIDs 36033472, 42470222, 41329394, 37890164, 21715565."
+ }
+}

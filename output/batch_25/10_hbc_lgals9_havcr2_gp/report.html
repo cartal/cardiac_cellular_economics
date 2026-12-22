@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: LGALS9_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: LGALS9_ligand_receptor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 4 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>EMT</code> &rarr;
+            <code>LGALS9 / CD44, HAVCR2, PTPRC</code> &rarr;
+            <code>CD8+T</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">4 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">9 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>8770a3b888b523...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (4 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (9)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: LGALS9_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: EMT-Immune   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: 8770a3b888b5</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">EMT (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">CD8+T (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">EMT</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">LGALS9</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">LGALS9 -&gt; CD44 / HAVCR2 / PTPRC</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  receptor arm of this programme has now</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  failed in the clinic as a drug targ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: Every</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  other member of the receptor set is</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  clinically unsupported in invasive b...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">CD8+T</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">CD44</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">HAVCR2</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">PTPRC</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=0.81 (p=0.0024), Progression rho=0.58 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (4)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: EMT-Immune <code>xenium_human_breast_cancer_emt_immune</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_10_hbc_lgals9_havcr2_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=0.81 (empirical p=0.0024 at 30.0 um), progression Spearman rho=0.58&rdquo;</li><li><code>PMID:31354733</code> (verified=True): &ldquo;It was further significantly increased when the cells were co-cultured in the presence of galectin-9 neutralizing antibody, suggesting that the ability of TALL-104 cells to attack MCF-7 cells is increased when galectin-9 activity is disabled (Figure 5B).&rdquo;</li><li><code>PMID:33547304</code> (verified=True): &ldquo;Here we show that PD-1 contributes to the persistence of PD-1+TIM-3+ T cells by binding to the TIM-3 ligand galectin-9 (Gal-9) and attenuates Gal-9/TIM-3-induced cell death.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>EMT</strong> <code>CL:0001063</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (LGALS9) adjacent to CD8+T.</p>
+                <ul class="quote-list"><li><code>PMID:31354733</code> <span class="tag-ok">verified=True</span>: &ldquo;Breast cancer cells were unable to secrete galectin-9, but were capable of maintaining its cell surface expression.&rdquo;</li><li><code>OmniPath:LGALS9-HAVCR2;LGALS9-CD44;LGALS9-PTPRC</code> <span class="tag-ok">verified=True</span>: &ldquo;OmniPath LGALS9 -&gt; HAVCR2 (ligand_to_receptor, sign ?, curation 11, refs InnateDB:23967307, Cellinker:27192565, ConnectomeDB2025:16286920)&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>CD8+T</strong> <code>CL:0000625</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing CD44, HAVCR2, PTPRC with intrinsic LGALS9_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:31354733</code> <span class="tag-ok">verified=True</span>: &ldquo;It was further significantly increased when the cells were co-cultured in the presence of galectin-9 neutralizing antibody, suggesting that the ability of TALL-104 cells to attack MCF-7 cells is increased when galectin-9 activity is disabled (Figure 5B).&rdquo;</li><li><code>PMID:33547304</code> <span class="tag-ok">verified=True</span>: &ldquo;Here we show that PD-1 contributes to the persistence of PD-1+TIM-3+ T cells by binding to the TIM-3 ligand galectin-9 (Gal-9) and attenuates Gal-9/TIM-3-induced cell death.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: LGALS9_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 4 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>LGALS9</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:31354733, verified=True] &ldquo;It was further significantly increased when the cells were co-cultured in the presence of galectin-9 neutralizing antibody, suggesting that the ability of TALL-104 cells to attack MCF-7 cells is increased when galectin-9 activity is disabled (Figure 5B).&rdquo;</span></li><li><strong>CD44</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42758782, verified=True] &ldquo;Moreover, B7-H4 and Gal-9 double-knockout mice showed no additive phenotype compared with Gal-9 single-knockout mice, and tumor growth following tumor cell challenge was unaffected in all three knockout models.&rdquo;</span></li><li><strong>HAVCR2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:31354733, verified=True] &ldquo;It was further significantly increased when the cells were co-cultured in the presence of galectin-9 neutralizing antibody, suggesting that the ability of TALL-104 cells to attack MCF-7 cells is increased when galectin-9 activity is disabled (Figure 5B).&rdquo;</span></li><li><strong>PTPRC</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:43087710, verified=True] &ldquo;Second, the T-cell immunoglobulin and mucin-domain containing-3 (TIM-3) pair (LGALS9–HAVCR2) is present in CellChatDB but was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8+ T cells, below the 25% expression threshold (Figure 6C); the Galectin-9–TIM-3 mechanism described in murine T helper 1 (Th1) cells [42] therefore cannot be assumed for the pairs predicted here.&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_10_hbc_lgals9_havcr2_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=0.81 (empirical p=0.0024 at 30.0 um), progression Spearman rho=0.58&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (4 genes):</strong> LGALS9, CD44, HAVCR2, PTPRC</p>
+        <p><strong>Protein Asymmetric Boost:</strong> False &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">HPA core data give protein-level evidence for all four genes (LGALS9 secreted to blood with macrophage-enhanced protein; PTPRC highest in T cells; CD44 not retrieved as a claim because it is ubiquitous; HAVCR2 protein only in lymphoid tissue and not detected in cell-type proteomics). Absence of LGALS9 protein in an EMT sender cell is not a veto for a secreted paracrine ligand and has not been scored down. No boost is applied because the receiver-side HAVCR2 protein is unsupported and atlas attribution places LGALS9 and HAVCR2 mainly in macrophages. CPTAC and PaxDb are inaccessible and are a gap, not a negative result.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Tumour-Derived sEVs Promote Triple-Negative Breast Cancer Progression Associated with HAVCR2 Upregulation in Macrophages.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In scRNA-seq of four breast cancer subtypes, LGALS9 sits mainly in macrophages (and endothelium in TNBC) and HAVCR2 mainly in macrophages, so the atlas does not place the ligand in an EMT tumour sender or the receptor chiefly on CD8+ T cells.</p>
+          <p class="quote-box"><code>PMID:42500577</code> (verified=True, confidence=0.70):
+          &ldquo;LGALS9 is expressed mainly in the macrophages of four breast cancer subtypes and is also expressed in the endothelial cells of TNBC patients.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Pan-cancer analysis of immune checkpoint receptors and ligands in various cells in the tumor immune microenvironment.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A pan-cancer scRNA-seq survey of immune checkpoint ligands and receptors reports the highest breast cancer LGALS9 in macrophages, with other subsets lower; it does not single out epithelial or EMT cells as the breast source.</p>
+          <p class="quote-box"><code>PMID:39120585</code> (verified=True, confidence=0.60):
+          &ldquo;The expression of LGALS9 cell subsets in the three tumors was quite different, with macrophages being the highest in breast cancer and lower in the rest of the cell subsets, and macrophages, epithelial cells, endothelial cells, and monocytes were all expressed more in colorectal cancer, while macrophages were only moderately expressed in lung cancer, and epithelial cells, endothelial cells, cDCs, CD8+ T cells, CD4+ T cells, and pDCs were all expressed higher (Figures 8E, 9E, 10E).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell profiling reveals peripheral blood immune landscape remodelling in breast cancer lymph node metastasis.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Single-cell profiling of breast cancer patient blood (validated on 14 breast tumour datasets and by co-culture) finds an elevated LGALS9-HAVCR2 axis towards T and NK cells, which supports the module at the ligand-receptor-receiver level but with neutrophils and mononuclear phagocytes as senders, not EMT cells.</p>
+          <p class="quote-box"><code>PMID:42261224</code> (verified=True, confidence=0.55):
+          &ldquo;LGALS9‒HAVCR2 checkpoint interactions were elevated in Pos group through the neutrophil/mononuclear phagocyte (MP)‒MP/TandNK axis, which was associated with an immunosuppressive microenvironment and metastatic status.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A Reproducible CD36-Enriched Lipid-Associated Macrophage State in Lung Adenocarcinoma and Its Spatial Relationship to Exhausted CD8&amp;lt;sup&amp;gt;+&amp;lt;/sup&amp;gt; T Cells.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a lung adenocarcinoma single-cell and Xenium/Visium HD study (not breast), LGALS9-HAVCR2 was not inferred from macrophages to exhausted CD8+ T cells because HAVCR2 was found in few of them, while LGALS9-CD45 and LGALS9-CD44 were predicted; this is a cross-tissue null for the HAVCR2 arm of the module.</p>
+          <p class="quote-box"><code>PMID:43087710</code> (verified=True, confidence=0.50):
+          &ldquo;Second, the T-cell immunoglobulin and mucin-domain containing-3 (TIM-3) pair (LGALS9–HAVCR2) is present in CellChatDB but was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8+ T cells, below the 25% expression threshold (Figure 6C); the Galectin-9–TIM-3 mechanism described in murine T helper 1 (Th1) cells [42] therefore cannot be assumed for the pairs predicted here.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>The Tim-3-Galectin-9 Pathway and Its Regulatory Mechanisms in Human Breast Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Confocal microscopy of primary human breast tumours shows higher galectin-9 and Tim-3 protein than paired healthy tissue with co-localisation in tumour cells (cis, surface galectin-9), which supports protein-level presence of the axis but not a tumour-to-CD8+ T-cell trans interaction.</p>
+          <p class="quote-box"><code>PMID:31354733</code> (verified=True, confidence=0.55):
+          &ldquo;We found that studied breast tumors expressed significantly higher levels of both galectin-9 and Tim-3 compared to healthy breast tissues of the same patients and that these proteins were co-localized.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Prognostic significance of the expression levels of T-cell immunoglobulin mucin-3 and its ligand galectin-9 for relapse-free survival in triple-negative breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a TNBC tissue microarray (n=62) tumour cell galectin-9 and TIM-3 on TILs were each associated with a more favourable prognosis, which runs opposite to a purely immunosuppressive reading of the LGALS9-HAVCR2 module.</p>
+          <p class="quote-box"><code>PMID:35572493</code> (verified=True, confidence=0.60):
+          &ldquo;Tumour cell galectin-9 expression was associated with a more favourable prognosis (P=0.027) as was TIM-3 expression on tumour-infiltrating lymphocytes (P=0.007).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>TIM-3 does not act as a receptor for galectin-9.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A 2013 binding study reports that galectin-9 is not a ligand of human or murine TIM-3 and that PD-1, not TIM-3, marks exhausted T cells, which disputes the HAVCR2 arm of the programme at the receptor-binding level (in vitro, old, T cells from HIV patients).</p>
+          <p class="quote-box"><code>PMID:23555261</code> (verified=True, confidence=0.50):
+          &ldquo;Furthermore, we demonstrate that galectin-9 does not serve as a ligand of human or murine TIM-3.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas gene record: LGALS9 (ENSG00000168961)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HUMAN_PROTEIN_ATLAS</span>
+          </div>
+          <p>HPA lists LGALS9 as protein-level evidence, secreted to blood, with antibody-validated (IH Approved, IF Supported) expression and cell-type enhancement in macrophages; protein absence in an EMT sender is not testable here and is not a veto for a secreted paracrine ligand.</p>
+          <p class="quote-box"><code>HPA:ENSG00000168961</code> (verified=True, confidence=0.60):
+          &ldquo;Secretome location: Secreted to blood&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas gene record: PTPRC (ENSG00000081237)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HUMAN_PROTEIN_ATLAS</span>
+          </div>
+          <p>HPA protein data show PTPRC (CD45) at its highest cell-type intensity in T cells, so the CD45 arm of the receptor set has protein-level presence on the receiver lineage; CD45 is pan-leukocyte and not specific to CD8+ T cells.</p>
+          <p class="quote-box"><code>HPA:ENSG00000081237</code> (verified=True, confidence=0.55):
+          &ldquo;T-cells 139781255.6&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas gene record: HAVCR2 (ENSG00000135077)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HUMAN_PROTEIN_ATLAS</span>
+          </div>
+          <p>HPA reports TIM-3 protein in lymphoid tissue only, no protein detected in its cell-type proteomics, and single-cell RNA enrichment in myeloid and NK cells rather than T cells; this gives no receiver-side protein support for HAVCR2 on CD8+ T cells, though mass-spectrometry sensitivity for a low-abundance receptor limits the inference.</p>
+          <p class="quote-box"><code>HPA:ENSG00000135077</code> (verified=True, confidence=0.40):
+          &ldquo;Protein cell type specificity: Not detected&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The receptor arm of this programme has now failed in the clinic as a drug target. ClinicalTrials.gov v2 returns fifteen terminated, withdrawn or suspended trials of anti-TIM-3 agents, and the registry record for the pivotal phase III STIMULUS-MDS2 study states that the whole sabatolimab development programme was stopped in December 2023 after phase II and phase III studies missed their primary endpoints. The phase I/II solid tumour study of the same antibody (NCT02608268, 252 participants) is also TERMINATED, with why_stopped recorded as business reasons, and its record contains no breast cancer cohort. The Phase A tractability claim reads HAVCR2 as antibody tractability at Advanced Clinical with three clinical candidates, which overstates the position: the modality has advanced far and then failed, and never in this indication.</p>
+              <p class="quote-box"><code>NCT04266301</code> (verified=True):
+              &ldquo;In December 2023, Novartis decided to terminate the sabatolimab clinical development program early after Phase II (MDS1) and Phase III (MDS2) studies failed to meet their primary objectives.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Reframe the programme as a tumour-microenvironment biomarker hypothesis rather than a tractable intervention point, and if an intervention is still intended, test ligand-side neutralisation of galectin-9 (which most anti-TIM-3 antibodies do not achieve) in a breast model, with a pre-specified read-out of intratumoral CD8 granzyme B, rather than relying on the TIM-3 antibody precedent.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Every other member of the receptor set is clinically unsupported in invasive breast carcinoma. The single CD44 clinical candidate that Open Targets records in this indication, bivatuzumab mertansine, is a phase I CD44v6 antibody-drug conjugate in CD44v6-positive recurrent or metastatic breast cancer that was terminated after eight participants and never reported results; its sister study in head and neck and oesophageal carcinoma (NCT02254044) was also terminated. A registry sweep for galectin-9 and anti-CD44 agents returns only these two terminated studies and no galectin-9 trial of any kind, and the PTPRC candidates are leukaemia-only against a pan-leukocyte phosphatase with a recorded safety liability. The prefetch digest&#x27;s terminated-trial section for this programme was in fact empty, so this sweep is the first registry evidence on the point.</p>
+              <p class="quote-box"><code>NCT02254031</code> (verified=True):
+              &ldquo;conditions Breast Neoplasms | phase PHASE1 | status TERMINATED | enrollment 8 ACTUAL&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Drop clinical precedence from the promotion argument for CD44 and PTPRC, and state explicitly that no agent against LGALS9, CD44 or PTPRC has produced reported efficacy in breast carcinoma. If CD44 is retained, specify which isoform the programme means, since the breast trial selected CD44v6-positive tumours while the Xenium probe is isoform-agnostic.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>HAVCR2 is a promiscuous receptor, so a spatial co-occurrence of LGALS9 and HAVCR2 transcripts cannot be read as LGALS9-driven. Phosphatidylserine, CEACAM-1 and HMGB1 are all established TIM-3 ligands, the first of which is abundant on apoptotic and stressed cells throughout a carcinoma and is not on any targeted Xenium panel. The Phase A support for the LGALS9 to HAVCR2 to CD8 route rests on experiments in which galectin-9 was supplied or neutralised, with no competition against these alternative ligands, so the attribution of a TIM-3-dependent exhaustion phenotype in this niche to galectin-9 is uncontrolled.</p>
+              <p class="quote-box"><code>PMID:30377566</code> (verified=True):
+              &ldquo;TIM-3 mediates its suppressive activity on immune cells via its ligands that include phosphatidylserine, CEACAM-1 and the widely expressed ligand galectin-9 23,24.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Require a ligand-competition control: in a breast model, compare galectin-9 neutralisation with phosphatidylserine and CEACAM-1 blockade for their effect on CD8 TIM-3 signalling, and in the spatial data test whether CD8 HAVCR2 tracks neighbourhood LGALS9 after conditioning on apoptotic and CEACAM1-high neighbours.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The reciprocal problem is as serious: galectin-9 engages a wide receptor network, and at least one genetic epistasis experiment routes its T-cell effect through a myeloid receptor rather than T-cell TIM-3. In pancreatic carcinoma, galectin-9 neutralisation improved intratumoral T-cell activation only in Dectin-1 wild-type hosts and had no further effect in Dectin-1 null hosts, and the same paper records that the galectin-9 and TIM-3 relationship had been called into question. Other partners reported in the index include CD137, B7-H4, PD-1, CD44, DR3, VISTA, TLR-4, Dectin-2 and ERMAP. A programme that reads an LGALS9 niche signal as CD8 TIM-3 engagement therefore has to exclude an indirect myeloid route.</p>
+              <p class="quote-box"><code>PMID:28394331</code> (verified=True):
+              &ldquo;However, we found that Galectin-9 neutralization only enhanced T cell activation in Dectin-1+/+ hosts suggesting that Galectin-9 exerts primary immune-suppressive effects specific to Dectin-1 signaling.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add a receptor-dependence test: repeat galectin-9 neutralisation in a breast model with HAVCR2 deleted on T cells and, separately, with myeloid Dectin-1 or CD44 deleted, and treat the programme as supported only if the CD8 phenotype depends on the T-cell receptor arm.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>For the CD44 and PTPRC arms the collinearity is explicit in the one Xenium-based study in the index. In the same macrophage to CD8+ T cell comparison, CellChat predicted LGALS9-CD45, LGALS9-CD44 and LGALS9-P4HB alongside MIF-(CD74 + CD44), SPP1-CD44 and FN1-CD44, and the authors class the galectin-9 signals as non-specific candidates. SPP1, FN1 and MIF are standard members of breast carcinoma niche programmes, so a NicheCompass programme that contains LGALS9 with CD44 and PTPRC may simply be recovering a promiscuous adhesion receptor shared with stronger ligands, compounded by the fact that OmniPath supplies the very LGALS9-CD44 and LGALS9-PTPRC edges the programme is scored against (PRIOR_RECOVERY).</p>
+              <p class="quote-box"><code>PMID:43087710</code> (verified=True):
+              &ldquo;CellChat analysis of the dissociated discovery data predicted interactions from CD36-enriched LAM to CD8+ T cells that included LGALS9–CD45 (PTPRC), LGALS9–CD44, LGALS9–P4HB, MIF–(CD74 + CXCR4), MIF–(CD74 + CD44), SPP1–CD44, FN1–CD44 and CXCL16–CXCR6 (Figure 6A).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Refit the niche model with SPP1, FN1 and MIF included as competing senders for CD44, and report the partial contribution of LGALS9 to the CD44 and PTPRC arms. If the LGALS9 weight collapses when those ligands are admitted, restrict the programme to the HAVCR2 arm or withdraw the receptor set.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The sender in the programme specification is the EMT cell, and no study in the index places LGALS9 in an EMT-typed tumour cell in breast carcinoma. Every breast attribution found points elsewhere: interferon-stimulated neutrophils in lymph node metastasis, macrophages in four breast cancer subtypes and in a pan-cancer single-cell survey, endothelium in triple-negative disease, and macrophage-enhanced protein in the Human Protein Atlas. The Phase A workers nonetheless left three of these entries marked as supporting the mechanism while their own claim text attributes the ligand to another cell, which inflates the independent-support count for an EMT to CD8+ T cell programme. Direction-opposed searches for an EMT or mesenchymal tumour-cell source returned nothing.</p>
+              <p class="quote-box"><code>PMID:42261224</code> (verified=True):
+              &ldquo;Interferon‐stimulated neutrophils secrete LGALS9, drives T/NK cell exhaustion via HAVCR2.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-score deep_causal_003, deep_orth_003 and deep_orth_008 with supports_mechanism false, and before promotion require a breast single-cell or spatial dataset in which LGALS9 transcript or galectin-9 protein is present in cells carrying an EMT signature at a level above the myeloid compartment in the same section. Failing that, restate the programme with a myeloid sender, which the evidence does support.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The only spatially resolved test of this exact edge in the index is negative, and it was run on the same platform family as this programme. In a 10x Xenium section, among CD8+ T cells within 30 micrometres of a galectin-9-high macrophage the HAVCR2-positive fraction was indistinguishable from that next to LGALS9-negative macrophages (14.2 versus 14.9 per cent, depth-adjusted odds ratio 0.86, p = 0.59), and neighbourhood LGALS9 did not correlate with CD8 HAVCR2 at all. The same paper reports HAVCR2 in only 16.7 per cent of exhausted CD8+ T cells and notes that of the relevant genes only LGALS9, HAVCR2, CD44, CXCR4 and P4HB are on the Xenium panel, so a targeted panel both misses the competing ligands and barely detects the receptor. The study is lung adenocarcinoma with a macrophage sender, so it complicates rather than refutes the breast hypothesis, but it shows that proximity of LGALS9 to HAVCR2 transcripts in Xenium data has already failed to predict receptor engagement once.</p>
+              <p class="quote-box"><code>PMID:43087710</code> (verified=True):
+              &ldquo;In the Xenium section, LGALS9 was detected in 62.0% of CD36-enriched LAM and 23.6% of CD36-negative macrophages, but among CD8+ T cells within 30 μm of a CD36-enriched LAM (n = 470), the HAVCR2+ fraction did not differ according to whether the nearest LAM expressed LGALS9 (14.2% vs. 14.9%; depth-adjusted odds ratio 0.86; p = 0.59) (Figure 6D), and LGALS9 in CD36-enriched LAM was not correlated with HAVCR2 in neighboring CD8+ T cells (Spearman ρ = 0.009; n = 376).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Run the equivalent neighbourhood test in the breast Xenium section before promotion: for CD8+ T cells within a fixed radius of LGALS9-positive and LGALS9-negative EMT cells, compare HAVCR2-positive fractions with a depth or transcript-count adjustment, and report the detection rate of HAVCR2 in CD8+ T cells so that a dropout-driven programme can be distinguished from a signalling one.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The functional sign of this axis in breast carcinoma is the opposite of the one the programme assumes. In a triple-negative tissue microarray of 62 patients, tumour-cell galectin-9 and TIM-3 on tumour-infiltrating lymphocytes were each associated with better relapse-free survival, and double positivity was the best prognostic group; the authors attribute this to galectin-9 strengthening cell-cell adhesion and so restraining metastasis. Mechanistically the same direction is implied by the paper the Phase A files use as their breast anchor, which found that breast cancer cells did not secrete galectin-9 but held it on the surface, that is a cis, contact-restricted molecule rather than the diffusible paracrine ligand a sender to receiver niche programme posits. An older murine report also has anti-TIM-3 accelerating breast tumour growth and liver metastasis. Taken together the sign of the programme is unresolved, not established.</p>
+              <p class="quote-box"><code>PMID:35572493</code> (verified=True):
+              &ldquo;Tumour cell galectin-9 expression was associated with a more favourable prognosis (P=0.027) as was TIM-3 expression on tumour-infiltrating lymphocytes (P=0.007).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the programme&#x27;s expected sign as a hypothesis to be tested rather than an assumption, and pre-register the direction: in the breast cohort, test whether EMT-neighbouring CD8+ T cells carry a lower cytotoxic score and whether patients whose sections are rich in this programme have worse outcome. A programme whose spatial enrichment predicts better survival should be reinterpreted as an adhesion or immune-engagement module.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 WITHDRAWN trial NCT01265225: Prognostic Value of Stem Cell Related Markers</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT01265225</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN. whyStopped: no finance&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT01265225 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>1</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 4, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 9, &#x27;full_text_xml_sources&#x27;: 2, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 4 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "LGALS9", "ensembl_id": "ENSG00000168961", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:31354733", "source_type": "pubmed", "title": "The Tim-3-Galectin-9 Pathway and Its Regulatory Mechanisms in Human Breast Cancer.", "claim_text": "In MCF-7 breast cancer cells co-cultured with the TALL-104 cytotoxic T-cell line, neutralising galectin-9 increased the T-cell attack on tumour cells; this is a leukaemia-derived T-cell line, tumour cells were not EMT-typed and TIM-3 dependence was not shown.", "verbatim_quote": "It was further significantly increased when the cells were co-cultured in the presence of galectin-9 neutralizing antibody, suggesting that the ability of TALL-104 cells to attack MCF-7 cells is increased when galectin-9 activity is disabled (Figure 5B).", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "PMID:33547304", "source_type": "pubmed", "title": "Galectin-9 interacts with PD-1 and TIM-3 to regulate T cell death and is a target for cancer immunotherapy.", "claim_text": "Galectin-9 induces TIM-3 dependent death of T cells and PD-1 binding to galectin-9 attenuates this, so TIM-3 is one of several galectin-9 partners on T cells; the work is not breast specific and uses cell lines and mouse models.", "verbatim_quote": "Here we show that PD-1 contributes to the persistence of PD-1+TIM-3+ T cells by binding to the TIM-3 ligand galectin-9 (Gal-9) and attenuates Gal-9/TIM-3-induced cell death.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:23555261", "source_type": "pubmed", "title": "TIM-3 does not act as a receptor for galectin-9.", "claim_text": "An older biochemical study found no specific binding of human or murine galectin-9 to TIM-3, challenging the ligand-receptor premise of the axis (later work reports binding, so the point is contested).", "verbatim_quote": "Furthermore, extensive studies on the interaction of galectin-9 with human and murine TIM-3 did not yield evidence for specific binding between these molecules.", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "CD44", "ensembl_id": "ENSG00000026508", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42758782", "source_type": "pubmed", "title": "Identification of Galectin-9 (Gal-9) as a B7-H4 binding partner and characterization of their glycosylation-dependent interaction that modulates T cell signaling within a multi-ligand/receptor network.", "claim_text": "In mice Gal-9 knockout, alone or with B7-H4 knockout, left tumour growth unaffected after challenge, so Gal-9 is not shown to be a dominant brake on anti-tumour T cells in vivo (non-breast EG7 model; Gal-9 binds a multi-receptor network).", "verbatim_quote": "Moreover, B7-H4 and Gal-9 double-knockout mice showed no additive phenotype compared with Gal-9 single-knockout mice, and tumor growth following tumor cell challenge was unaffected in all three knockout models.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:40293603", "source_type": "pubmed", "title": "Mapping immune cell dynamics and macrophage plasticity in breast cancer tumor microenvironment through single-cell analysis.", "claim_text": "Breast cancer single-cell analysis nominates LGALS9-CD44 signalling between macrophages and tumour cells, a myeloid source and a tumour-cell (not CD8) CD44 target; computational prediction only.", "verbatim_quote": "Specifically, we identified five macrophage subclusters and elucidated key signaling networks, such as SPP1-CD44 and LGALS9-CD44, that mediate crosstalk between macrophages and tumor cells.", "verified": true, "circularity": null, "confidence": 0.45}, {"source_id": "PMID:43087710", "source_type": "pubmed", "title": "A Reproducible CD36-Enriched Lipid-Associated Macrophage State in Lung Adenocarcinoma and Its Spatial Relationship to Exhausted CD8&lt;sup&gt;+&lt;/sup&gt; T Cells.", "claim_text": "In a lung adenocarcinoma Xenium and CellChat study, LGALS9 to CD8+ T cell signalling via PTPRC and CD44 was predicted from lipid-associated macrophages while HAVCR2 was low on exhausted CD8+ T cells; non-breast, but it argues that TIM-3 cannot be assumed as the receptor and that the sender is myeloid.", "verbatim_quote": "Second, the T-cell immunoglobulin and mucin-domain containing-3 (TIM-3) pair (LGALS9\u2013HAVCR2) is present in CellChatDB but was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8+ T cells, below the 25% expression threshold (Figure 6C); the Galectin-9\u2013TIM-3 mechanism described in murine T helper 1 (Th1) cells [42] therefore cannot be assumed for the pairs predicted here.", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "HAVCR2", "ensembl_id": "ENSG00000135077", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:31354733", "source_type": "pubmed", "title": "The Tim-3-Galectin-9 Pathway and Its Regulatory Mechanisms in Human Breast Cancer.", "claim_text": "In MCF-7 breast cancer cells co-cultured with the TALL-104 cytotoxic T-cell line, neutralising galectin-9 increased the T-cell attack on tumour cells; this is a leukaemia-derived T-cell line, tumour cells were not EMT-typed and TIM-3 dependence was not shown.", "verbatim_quote": "It was further significantly increased when the cells were co-cultured in the presence of galectin-9 neutralizing antibody, suggesting that the ability of TALL-104 cells to attack MCF-7 cells is increased when galectin-9 activity is disabled (Figure 5B).", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "PMID:33547304", "source_type": "pubmed", "title": "Galectin-9 interacts with PD-1 and TIM-3 to regulate T cell death and is a target for cancer immunotherapy.", "claim_text": "Galectin-9 induces TIM-3 dependent death of T cells and PD-1 binding to galectin-9 attenuates this, so TIM-3 is one of several galectin-9 partners on T cells; the work is not breast specific and uses cell lines and mouse models.", "verbatim_quote": "Here we show that PD-1 contributes to the persistence of PD-1+TIM-3+ T cells by binding to the TIM-3 ligand galectin-9 (Gal-9) and attenuates Gal-9/TIM-3-induced cell death.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:23555261", "source_type": "pubmed", "title": "TIM-3 does not act as a receptor for galectin-9.", "claim_text": "An older biochemical study found no specific binding of human or murine galectin-9 to TIM-3, challenging the ligand-receptor premise of the axis (later work reports binding, so the point is contested).", "verbatim_quote": "Furthermore, extensive studies on the interaction of galectin-9 with human and murine TIM-3 did not yield evidence for specific binding between these molecules.", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "PTPRC", "ensembl_id": "ENSG00000081237", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:43087710", "source_type": "pubmed", "title": "A Reproducible CD36-Enriched Lipid-Associated Macrophage State in Lung Adenocarcinoma and Its Spatial Relationship to Exhausted CD8&lt;sup&gt;+&lt;/sup&gt; T Cells.", "claim_text": "In a lung adenocarcinoma Xenium and CellChat study, LGALS9 to CD8+ T cell signalling via PTPRC and CD44 was predicted from lipid-associated macrophages while HAVCR2 was low on exhausted CD8+ T cells; non-breast, but it argues that TIM-3 cannot be assumed as the receptor and that the sender is myeloid.", "verbatim_quote": "Second, the T-cell immunoglobulin and mucin-domain containing-3 (TIM-3) pair (LGALS9\u2013HAVCR2) is present in CellChatDB but was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8+ T cells, below the 25% expression threshold (Figure 6C); the Galectin-9\u2013TIM-3 mechanism described in murine T helper 1 (Th1) cells [42] therefore cannot be assumed for the pairs predicted here.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:24337741", "source_type": "pubmed", "title": "T cell Ig and mucin domain-containing protein 3 is recruited to the immune synapse, disrupts stable synapse formation, and associates with receptor phosphatases.", "claim_text": "In T cells Tim-3 colocalises with CD45 (PTPRC) at the immune synapse and this is enhanced by galectin-9, giving a mechanistic link between HAVCR2 and PTPRC (abstract only; not breast, and no tumour sender identified).", "verbatim_quote": "Finally, Tim-3 colocalizes with receptor phosphatases CD45 and CD148, an interaction that is enhanced in the presence of the Tim-3 ligand, galectin-9.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:43087710", "source_type": "pubmed", "title": "A Reproducible CD36-Enriched Lipid-Associated Macrophage State in Lung Adenocarcinoma and Its Spatial Relationship to Exhausted CD8&lt;sup&gt;+&lt;/sup&gt; T Cells.", "claim_text": "In a lung adenocarcinoma single-cell and Xenium study, LGALS9 to HAVCR2 toward exhausted CD8 T cells was not inferred because HAVCR2 was detected in only 16.7 percent of those cells, and the authors state the mechanism cannot be assumed; the study's LGALS9 to CD44 and CD45 (PTPRC) predictions come from CellChatDB and only restate the prior mask (different tumour type, macrophage sender).", "verbatim_quote": "Second, the T-cell immunoglobulin and mucin-domain containing-3 (TIM-3) pair (LGALS9\u2013HAVCR2) is present in CellChatDB but was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8+ T cells, below the 25% expression threshold (Figure 6C); the Galectin-9\u2013TIM-3 mechanism described in murine T helper 1 (Th1) cells [42] therefore cannot be assumed for the pairs predicted here.", "verified": true, "circularity": null, "confidence": 0.6}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

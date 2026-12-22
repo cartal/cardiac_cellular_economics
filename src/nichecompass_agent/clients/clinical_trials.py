@@ -8,6 +8,7 @@ clinical trial publication bias documented in biomedical literature.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from nichecompass_agent.clients.http_cache import CachedAsyncHTTPClient
@@ -15,6 +16,28 @@ from nichecompass_agent.research_swarm.verifier import verify_challenge
 from nichecompass_agent.schemas import AdversarialChallenge, Severity
 
 CT_GOV_V2_STUDIES = "https://clinicaltrials.gov/api/v2/studies"
+
+_SAFETY_WORDS = re.compile(r"toxic|safety|death|died|adverse|fatal", re.IGNORECASE)
+_NEGATION_CUES = re.compile(
+    r"\b(no|not|without|nor|neither|unrelated|never|none)\b|n't", re.IGNORECASE
+)
+
+
+def reports_safety_signal(why_stopped: str) -> bool:
+    """True when a stop reason names a safety problem that actually occurred.
+
+    A sentence counts when it contains a safety word and no negation cue, so
+    "There were no safety concerns that contributed to this decision" does not
+    count, while "Stopped for toxicity" does. The check is deliberately blunt:
+    a sentence that mixes a real signal with a negation ("no deaths, but
+    grade 4 toxicity") is read as negated, which errs towards MAJOR rather
+    than a forced REJECT. The Phase B cross-examiner reads such records in
+    context and can still raise a CRITICAL.
+    """
+    for sentence in re.split(r"(?<=[.;!?])\s+", why_stopped):
+        if _SAFETY_WORDS.search(sentence) and not _NEGATION_CUES.search(sentence):
+            return True
+    return False
 
 
 async def search_terminated_trials_v2(
@@ -59,7 +82,7 @@ async def search_terminated_trials_v2(
         quote = f"overallStatus={overall_status}. whyStopped: {why_stopped}"
         severity = (
             Severity.CRITICAL
-            if any(k in why_stopped.lower() for k in ("toxic", "safety", "death", "adverse", "fatal"))
+            if reports_safety_signal(why_stopped)
             else Severity.MAJOR
         )
         challenges.append(

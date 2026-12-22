@@ -1,0 +1,1269 @@
+{
+  "dossier_id": "dossier__xenium_human_breast_cancer_fb_myeloid__CSF1_ligand_receptor_GP__rev0",
+  "generated_utc": "2026-12-22T12:12:06+00:00",
+  "pre_registration_sha256": "a5ec05be83e0d57f2861d538e2b6f02b38907684ab94be545125fc5cdba55a94",
+  "revision_count": 0,
+  "overall_verdict": "REVISE",
+  "overall_reason": "Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 < 6); routed to revision cycle 1.",
+  "quadruple": {
+    "quadruple_id": "xenium_human_breast_cancer_fb_myeloid__CSF1_ligand_receptor_GP__rev0",
+    "niche_name": "FB-Myeloid",
+    "programme_name": "CSF1_ligand_receptor_GP",
+    "sender_cell_type": "Fibroblast",
+    "mediating_ligands": [
+      "CSF1"
+    ],
+    "mediating_receptors": [
+      "CSF1R",
+      "CSF2RA",
+      "CSF3R"
+    ],
+    "receiver_cell_type": "Macrophage",
+    "downstream_prior_targets": [],
+    "downstream_de_novo_targets": [],
+    "disease_label": "invasive breast carcinoma",
+    "disease_efo_id": "EFO:0000305",
+    "disease_mondo_id": "MONDO:0007254",
+    "revision_number": 0,
+    "revision_notes": ""
+  },
+  "niche": {
+    "niche_id": "xenium_human_breast_cancer_fb_myeloid",
+    "niche_name": "FB-Myeloid",
+    "disease_label": "invasive breast carcinoma",
+    "disease_efo_id": "EFO:0000305",
+    "disease_mondo_id": "MONDO:0007254",
+    "verdict": "REVISE",
+    "verdict_reason": "Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 < 6); routed to revision cycle 1.",
+    "evidence_claims": [
+      {
+        "claim_id": "cohort_agg_001",
+        "source_type": "cohort_aggregate",
+        "source_id": "Fixture:nc_09_hbc_csf1_csf1r_gp_v2",
+        "title": "SDC-cleared spatial cohort enrichment and progression summary",
+        "claim_text": "CSF1_ligand_receptor_GP persists after compositional conditioning and correlates with tam_infiltration_grade across leave-one-donor-out checks.",
+        "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69",
+        "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): CSF1_ligand_receptor_GP shows niche enrichment log2FC=1.79, receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69 (p=0.0094, LODO sign consistent=True, min rho=0.59), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.92,
+        "retrieval_depth": "abstract",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1",
+          "CSF1R",
+          "CSF2RA",
+          "CSF3R"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_lit_001",
+        "source_type": "pubmed",
+        "source_id": "PMID:35930670",
+        "title": "Microenvironmental sensing by fibroblasts controls macrophage population size.",
+        "claim_text": "In mice, deleting Csf1 in PDGFRα+ fibroblast populations lowered macrophage frequency in liver, so fibroblasts can be a physiological CSF1 source for macrophages; this is a non-tumour tissue and not breast carcinoma.",
+        "verbatim_quote": "These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+        "source_passage": "evant source of CSF1 for macrophages in vivo, we used a genetic model of CSF1-deficiency in PDGFRα+ cells, including various fibroblast populations such as hepatic stellate cells. In the livers of PDGFRαCreCsf1fl/fl mice, we observed a decrease in macrophage frequency both by flow cytometry and histological analysis (SI Appendix, Fig. S4 E and F). These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.6,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1",
+          "CSF1R"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_lit_002",
+        "source_type": "pubmed",
+        "source_id": "PMID:37726308",
+        "title": "The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.",
+        "claim_text": "A network and co-culture study placed CAFs at the top of the interaction hierarchy towards TAMs in human breast tumour scRNA-seq; Csf1 is named only as a known CAF-TAM mediator in the mouse co-culture circuit, so the CSF1 link is indirect.",
+        "verbatim_quote": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.",
+        "source_passage": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232. It also included Retinoic Acid Receptor Responder (Rarres2; also known as Chemerin), a chemokine known to regulate inflammation, adipogenesis, and metabolism through activation of the chemokine-like receptor 1 (CMKLR1)33,34. RARRES2 was recently found to be expressed by CAFs in colorectal cancer35. However, its role in the TME was not elucidated.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.4,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1",
+          "CSF1R"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Macrophage"
+        ]
+      }
+    ],
+    "cell_types": [
+      {
+        "cell_type": "Fibroblast",
+        "cell_ontology_id": "CL:0000057",
+        "role_in_mechanism": "Sender Cell Type",
+        "proportion_in_niche": 0.33,
+        "verdict": "REVISE",
+        "verdict_reason": "Confirmed ligand-producing sender (CSF1) adjacent to Macrophage.",
+        "evidence_claims": [
+          {
+            "claim_id": "deep_lit_001",
+            "source_type": "pubmed",
+            "source_id": "PMID:35930670",
+            "title": "Microenvironmental sensing by fibroblasts controls macrophage population size.",
+            "claim_text": "In mice, deleting Csf1 in PDGFRα+ fibroblast populations lowered macrophage frequency in liver, so fibroblasts can be a physiological CSF1 source for macrophages; this is a non-tumour tissue and not breast carcinoma.",
+            "verbatim_quote": "These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+            "source_passage": "evant source of CSF1 for macrophages in vivo, we used a genetic model of CSF1-deficiency in PDGFRα+ cells, including various fibroblast populations such as hepatic stellate cells. In the livers of PDGFRαCreCsf1fl/fl mice, we observed a decrease in macrophage frequency both by flow cytometry and histological analysis (SI Appendix, Fig. S4 E and F). These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.6,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "CSF1",
+              "CSF1R"
+            ],
+            "target_cell_types": [
+              "Fibroblast",
+              "Macrophage"
+            ]
+          },
+          {
+            "claim_id": "deep_lit_002",
+            "source_type": "pubmed",
+            "source_id": "PMID:37726308",
+            "title": "The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.",
+            "claim_text": "A network and co-culture study placed CAFs at the top of the interaction hierarchy towards TAMs in human breast tumour scRNA-seq; Csf1 is named only as a known CAF-TAM mediator in the mouse co-culture circuit, so the CSF1 link is indirect.",
+            "verbatim_quote": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.",
+            "source_passage": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232. It also included Retinoic Acid Receptor Responder (Rarres2; also known as Chemerin), a chemokine known to regulate inflammation, adipogenesis, and metabolism through activation of the chemokine-like receptor 1 (CMKLR1)33,34. RARRES2 was recently found to be expressed by CAFs in colorectal cancer35. However, its role in the TME was not elucidated.",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.4,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "CSF1",
+              "CSF1R"
+            ],
+            "target_cell_types": [
+              "Fibroblast",
+              "Macrophage"
+            ]
+          }
+        ],
+        "programmes": []
+      },
+      {
+        "cell_type": "Macrophage",
+        "cell_ontology_id": "CL:0000235",
+        "role_in_mechanism": "Receiver Cell Type",
+        "proportion_in_niche": 0.33,
+        "verdict": "REVISE",
+        "verdict_reason": "Confirmed receiver cell type expressing CSF1R, CSF2RA, CSF3R with intrinsic CSF1_ligand_receptor_GP activation.",
+        "evidence_claims": [
+          {
+            "claim_id": "deep_lit_001",
+            "source_type": "pubmed",
+            "source_id": "PMID:35930670",
+            "title": "Microenvironmental sensing by fibroblasts controls macrophage population size.",
+            "claim_text": "In mice, deleting Csf1 in PDGFRα+ fibroblast populations lowered macrophage frequency in liver, so fibroblasts can be a physiological CSF1 source for macrophages; this is a non-tumour tissue and not breast carcinoma.",
+            "verbatim_quote": "These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+            "source_passage": "evant source of CSF1 for macrophages in vivo, we used a genetic model of CSF1-deficiency in PDGFRα+ cells, including various fibroblast populations such as hepatic stellate cells. In the livers of PDGFRαCreCsf1fl/fl mice, we observed a decrease in macrophage frequency both by flow cytometry and histological analysis (SI Appendix, Fig. S4 E and F). These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.6,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "CSF1",
+              "CSF1R"
+            ],
+            "target_cell_types": [
+              "Fibroblast",
+              "Macrophage"
+            ]
+          },
+          {
+            "claim_id": "deep_lit_002",
+            "source_type": "pubmed",
+            "source_id": "PMID:37726308",
+            "title": "The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.",
+            "claim_text": "A network and co-culture study placed CAFs at the top of the interaction hierarchy towards TAMs in human breast tumour scRNA-seq; Csf1 is named only as a known CAF-TAM mediator in the mouse co-culture circuit, so the CSF1 link is indirect.",
+            "verbatim_quote": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.",
+            "source_passage": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232. It also included Retinoic Acid Receptor Responder (Rarres2; also known as Chemerin), a chemokine known to regulate inflammation, adipogenesis, and metabolism through activation of the chemokine-like receptor 1 (CMKLR1)33,34. RARRES2 was recently found to be expressed by CAFs in colorectal cancer35. However, its role in the TME was not elucidated.",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.4,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "CSF1",
+              "CSF1R"
+            ],
+            "target_cell_types": [
+              "Fibroblast",
+              "Macrophage"
+            ]
+          }
+        ],
+        "programmes": [
+          {
+            "programme_name": "CSF1_ligand_receptor_GP",
+            "programme_type": "combined_interaction_gp",
+            "verdict": "REVISE",
+            "verdict_reason": "Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 < 6); routed to revision cycle 1.",
+            "evidence_claims": [
+              {
+                "claim_id": "cohort_agg_001",
+                "source_type": "cohort_aggregate",
+                "source_id": "Fixture:nc_09_hbc_csf1_csf1r_gp_v2",
+                "title": "SDC-cleared spatial cohort enrichment and progression summary",
+                "claim_text": "CSF1_ligand_receptor_GP persists after compositional conditioning and correlates with tam_infiltration_grade across leave-one-donor-out checks.",
+                "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69",
+                "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): CSF1_ligand_receptor_GP shows niche enrichment log2FC=1.79, receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69 (p=0.0094, LODO sign consistent=True, min rho=0.59), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.92,
+                "retrieval_depth": "abstract",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "CSF1",
+                  "CSF1R",
+                  "CSF2RA",
+                  "CSF3R"
+                ],
+                "target_cell_types": [
+                  "Fibroblast",
+                  "Macrophage"
+                ]
+              },
+              {
+                "claim_id": "deep_orth_001",
+                "source_type": "pubmed",
+                "source_id": "PMID:37726308",
+                "title": "The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.",
+                "claim_text": "Breast cancer single-cell data place cancer-associated fibroblasts as the dominant senders to macrophages, which supports a fibroblast to macrophage module in general. The paper functionally validated RARRES2 to CMKLR1, not CSF1 to CSF1R, so recurrence is at module level only.",
+                "verbatim_quote": "We find, using female breast cancer single-cell-RNA-sequencing data, a hierarchical network of interactions, with cancer-associated fibroblasts (CAFs) at the top secreting factors primarily to tumor-associated macrophages (TAMs).",
+                "source_passage": "umor microenvironment (TME) is comprised of non-malignant cells that interact with each other and with cancer cells, critically impacting cancer biology. The TME is complex, and understanding it requires simplifying approaches. Here we provide an experimental-mathematical approach to decompose the TME into small circuits of interacting cell types. We find, using female breast cancer single-cell-RNA-sequencing data, a hierarchical network of interactions, with cancer-associated fibroblasts (CAFs) at the top secreting factors primarily to tumor-associated macrophages (TAMs). This network is composed of repeating circuit motifs. We isolate the strongest two-cell circuit motif by culturing fibroblasts and macrophages in-vitro, and analyze their dynamics and transcriptomes. This isolated circuit recapitulates the hierarchy of in-vivo interactions, and enables testing the effect of ligand-receptor interactions on cell dyn",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.5,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "CSF1",
+                  "CSF1R"
+                ],
+                "target_cell_types": [
+                  "Fibroblast",
+                  "Macrophage"
+                ]
+              },
+              {
+                "claim_id": "deep_orth_002",
+                "source_type": "pubmed",
+                "source_id": "PMID:38561380",
+                "title": "Deciphering the spatial landscape and plasticity of immunosuppressive fibroblasts in breast cancer.",
+                "claim_text": "A spatial atlas of FAP+ fibroblast states in human breast cancer places TREM2+ and SPP1+ macrophages in fibroblast-defined niches, so a fibroblast to myeloid niche recurs spatially. The paper does not analyse CSF1 or CSF1R, and co-localisation is inferred from spot deconvolution.",
+                "verbatim_quote": "While FOLR2+ TAM are close to Detox-iCAF, TREM2+ and SPP1+ TAM are enriched in ECM-myCAF, IFNαβ-myCAF and TGFβ-myCAF-enriched niches.",
+                "source_passage": "ECM-myCAF in presence of cancer cells, either directly or indirectly through the Wound-myCAF cluster, by DPP4- and YAP1/TEAD-dependent mechanisms. ECM-myCAF localize close to tumor cells, where they can reach a TGFβ-myCAF phenotype in presence of T lymphocytes. In addition, specific TAM are found in different FAP+ CAF cluster-enriched territories. While FOLR2+ TAM are close to Detox-iCAF, TREM2+ and SPP1+ TAM are enriched in ECM-myCAF, IFNαβ-myCAF and TGFβ-myCAF-enriched niches. Our data show that spatial organization in BC tumors is related to reciprocal interactions of FAP+ CAF clusters with cancer and immune cells in specific spatial domains. Importantly, we identify that the content in Detox-iCAF and TGFβ-myCAF at DCIS diagnosis is a predictive factor for the recurrence of DCIS into invasive breast cancer. The figure",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.55,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "CSF1",
+                  "CSF1R"
+                ],
+                "target_cell_types": [
+                  "Fibroblast",
+                  "Macrophage"
+                ]
+              },
+              {
+                "claim_id": "deep_lit_001",
+                "source_type": "pubmed",
+                "source_id": "PMID:35930670",
+                "title": "Microenvironmental sensing by fibroblasts controls macrophage population size.",
+                "claim_text": "In mice, deleting Csf1 in PDGFRα+ fibroblast populations lowered macrophage frequency in liver, so fibroblasts can be a physiological CSF1 source for macrophages; this is a non-tumour tissue and not breast carcinoma.",
+                "verbatim_quote": "These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+                "source_passage": "evant source of CSF1 for macrophages in vivo, we used a genetic model of CSF1-deficiency in PDGFRα+ cells, including various fibroblast populations such as hepatic stellate cells. In the livers of PDGFRαCreCsf1fl/fl mice, we observed a decrease in macrophage frequency both by flow cytometry and histological analysis (SI Appendix, Fig. S4 E and F). These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.6,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "CSF1",
+                  "CSF1R"
+                ],
+                "target_cell_types": [
+                  "Fibroblast",
+                  "Macrophage"
+                ]
+              },
+              {
+                "claim_id": "deep_lit_002",
+                "source_type": "pubmed",
+                "source_id": "PMID:37726308",
+                "title": "The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.",
+                "claim_text": "A network and co-culture study placed CAFs at the top of the interaction hierarchy towards TAMs in human breast tumour scRNA-seq; Csf1 is named only as a known CAF-TAM mediator in the mouse co-culture circuit, so the CSF1 link is indirect.",
+                "verbatim_quote": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.",
+                "source_passage": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232. It also included Retinoic Acid Receptor Responder (Rarres2; also known as Chemerin), a chemokine known to regulate inflammation, adipogenesis, and metabolism through activation of the chemokine-like receptor 1 (CMKLR1)33,34. RARRES2 was recently found to be expressed by CAFs in colorectal cancer35. However, its role in the TME was not elucidated.",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.4,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "CSF1",
+                  "CSF1R"
+                ],
+                "target_cell_types": [
+                  "Fibroblast",
+                  "Macrophage"
+                ]
+              }
+            ],
+            "genes": [
+              {
+                "symbol": "CSF1",
+                "ensembl_id": "ENSG00000184371",
+                "nichecompass_role": "neighbourhood_source_ligand",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_001",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:35930670",
+                    "title": "Microenvironmental sensing by fibroblasts controls macrophage population size.",
+                    "claim_text": "In mice, deleting Csf1 in PDGFRα+ fibroblast populations lowered macrophage frequency in liver, so fibroblasts can be a physiological CSF1 source for macrophages; this is a non-tumour tissue and not breast carcinoma.",
+                    "verbatim_quote": "These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+                    "source_passage": "evant source of CSF1 for macrophages in vivo, we used a genetic model of CSF1-deficiency in PDGFRα+ cells, including various fibroblast populations such as hepatic stellate cells. In the livers of PDGFRαCreCsf1fl/fl mice, we observed a decrease in macrophage frequency both by flow cytometry and histological analysis (SI Appendix, Fig. S4 E and F). These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.6,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF1",
+                      "CSF1R"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Macrophage"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_002",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:37726308",
+                    "title": "The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.",
+                    "claim_text": "A network and co-culture study placed CAFs at the top of the interaction hierarchy towards TAMs in human breast tumour scRNA-seq; Csf1 is named only as a known CAF-TAM mediator in the mouse co-culture circuit, so the CSF1 link is indirect.",
+                    "verbatim_quote": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.",
+                    "source_passage": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232. It also included Retinoic Acid Receptor Responder (Rarres2; also known as Chemerin), a chemokine known to regulate inflammation, adipogenesis, and metabolism through activation of the chemokine-like receptor 1 (CMKLR1)33,34. RARRES2 was recently found to be expressed by CAFs in colorectal cancer35. However, its role in the TME was not elucidated.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.4,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF1",
+                      "CSF1R"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Macrophage"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_003",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:41894563",
+                    "title": "CSF1R Inhibition with Chemotherapy Relieves Systemic Immune Suppression in Patients with Metastatic Triple-Negative Breast Cancer and Boosts Anti-PD-1 Efficacy in Transgenic Mammary Tumors.",
+                    "claim_text": "In patients with metastatic TNBC, the CSF1R inhibitor pexidartinib engaged its target on the monocyte lineage; this supports the receptor leg in human disease but says nothing about fibroblasts as the CSF1 source.",
+                    "verbatim_quote": "Based on phase I PLX data (16) and CSF1’s role in monocyte maturation and circulating CSF1 levels (33), monotherapy rapidly reduced CD14dimCD16hi nonclassical monocytes in 95% of evaluable patients at C1D1 (P < 0.001), confirming target engagement.",
+                    "source_passage": "Correlative studies of serial blood from 39 patients with mTNBC (phase II) examined soluble mediators and peripheral immune cells (secondary endpoints; Fig. 2; Supplementary Fig. S2A–S2V). Based on phase I PLX data (16) and CSF1’s role in monocyte maturation and circulating CSF1 levels (33), monotherapy rapidly reduced CD14dimCD16hi nonclassical monocytes in 95% of evaluable patients at C1D1 (P < 0.001), confirming target engagement. In combination with eribulin, nonclassical monocytes remained similar to the initial proportions of 94% at C2D1 and 88% at C4D1 (Fig. 2A; Supplementary Fig. S2B and S2E). Plasma CSF1 varied across patients, and CCL2 increased significantly with PLX monotherapy (Fig. 2B and C). Additional soluble indicators of leukocyte activation—including IFNγ, C",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.5,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF1R",
+                      "CSF1"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "Monocyte"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "CSF1R",
+                "ensembl_id": "ENSG00000182578",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_001",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:35930670",
+                    "title": "Microenvironmental sensing by fibroblasts controls macrophage population size.",
+                    "claim_text": "In mice, deleting Csf1 in PDGFRα+ fibroblast populations lowered macrophage frequency in liver, so fibroblasts can be a physiological CSF1 source for macrophages; this is a non-tumour tissue and not breast carcinoma.",
+                    "verbatim_quote": "These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+                    "source_passage": "evant source of CSF1 for macrophages in vivo, we used a genetic model of CSF1-deficiency in PDGFRα+ cells, including various fibroblast populations such as hepatic stellate cells. In the livers of PDGFRαCreCsf1fl/fl mice, we observed a decrease in macrophage frequency both by flow cytometry and histological analysis (SI Appendix, Fig. S4 E and F). These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.6,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF1",
+                      "CSF1R"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Macrophage"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_002",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:37726308",
+                    "title": "The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.",
+                    "claim_text": "A network and co-culture study placed CAFs at the top of the interaction hierarchy towards TAMs in human breast tumour scRNA-seq; Csf1 is named only as a known CAF-TAM mediator in the mouse co-culture circuit, so the CSF1 link is indirect.",
+                    "verbatim_quote": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.",
+                    "source_passage": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232. It also included Retinoic Acid Receptor Responder (Rarres2; also known as Chemerin), a chemokine known to regulate inflammation, adipogenesis, and metabolism through activation of the chemokine-like receptor 1 (CMKLR1)33,34. RARRES2 was recently found to be expressed by CAFs in colorectal cancer35. However, its role in the TME was not elucidated.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.4,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF1",
+                      "CSF1R"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Macrophage"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_003",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:41894563",
+                    "title": "CSF1R Inhibition with Chemotherapy Relieves Systemic Immune Suppression in Patients with Metastatic Triple-Negative Breast Cancer and Boosts Anti-PD-1 Efficacy in Transgenic Mammary Tumors.",
+                    "claim_text": "In patients with metastatic TNBC, the CSF1R inhibitor pexidartinib engaged its target on the monocyte lineage; this supports the receptor leg in human disease but says nothing about fibroblasts as the CSF1 source.",
+                    "verbatim_quote": "Based on phase I PLX data (16) and CSF1’s role in monocyte maturation and circulating CSF1 levels (33), monotherapy rapidly reduced CD14dimCD16hi nonclassical monocytes in 95% of evaluable patients at C1D1 (P < 0.001), confirming target engagement.",
+                    "source_passage": "Correlative studies of serial blood from 39 patients with mTNBC (phase II) examined soluble mediators and peripheral immune cells (secondary endpoints; Fig. 2; Supplementary Fig. S2A–S2V). Based on phase I PLX data (16) and CSF1’s role in monocyte maturation and circulating CSF1 levels (33), monotherapy rapidly reduced CD14dimCD16hi nonclassical monocytes in 95% of evaluable patients at C1D1 (P < 0.001), confirming target engagement. In combination with eribulin, nonclassical monocytes remained similar to the initial proportions of 94% at C2D1 and 88% at C4D1 (Fig. 2A; Supplementary Fig. S2B and S2E). Plasma CSF1 varied across patients, and CCL2 increased significantly with PLX monotherapy (Fig. 2B and C). Additional soluble indicators of leukocyte activation—including IFNγ, C",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.5,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF1R",
+                      "CSF1"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "Monocyte"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "CSF2RA",
+                "ensembl_id": "ENSG00000198223",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_009",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:40833415",
+                    "title": "Macrophage TBK1 signaling drives the development and outgrowth of breast cancer brain metastasis.",
+                    "claim_text": "In mouse breast-to-brain metastasis models, GM-CSF comes from TAMs and CSF2RA acts on cancer cells, the reverse of the macrophage-receiver direction; no CSF1 binding to CSF2RA is shown.",
+                    "verbatim_quote": "The results showed that depletion of CSF2R in breast cancer cells reduced brain metastasis (Fig. 5J) and extended the survival (Fig. 5K).",
+                    "source_passage": "than that in healthy controls (Fig. 5I). However, the plasma GM-CSF levels were not related to patient age, or ER, HER2, and PR status (SI Appendix, Fig. S5 M–P). Finally, we investigated the role of CSF2 receptor (CSF2RA) in BCBM development by intracardiacally implanted control and CSF2R-depleted 4T1 cells (SI Appendix, Fig. S5Q) into the mice. The results showed that depletion of CSF2R in breast cancer cells reduced brain metastasis (Fig. 5J) and extended the survival (Fig. 5K). Altogether, these findings suggest that TBK1-regulated GM-CSF is responsible for TAM-induced BCBM development.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.6,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": true,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF2RA",
+                      "CSF2"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "Tumour cell"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_orth_010",
+                    "source_type": "registry",
+                    "source_id": "HPA:ENSG00000119535",
+                    "title": "Human Protein Atlas gene record: CSF3R",
+                    "claim_text": "In Human Protein Atlas single-cell RNA data CSF3R is neutrophil-enriched (CSF2RA is dendritic cell, mononuclear phagocyte and neutrophil group-enriched), so two of the three listed receptors are not macrophage-specific and the macrophage receiver attribution rests on CSF1R alone.",
+                    "verbatim_quote": "\"RNA single cell type specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Syncytiotrophoblasts\": \"3368.2\"}",
+                    "source_passage": "Human Protein Atlas record CSF3R (ENSG00000119535), retrieved 2026-12-22: \"Gene\": \"CSF3R\", \"Evidence\": \"Evidence at protein level\", \"RNA single cell type specificity\": \"Group enriched\", \"RNA single cell type specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Syncytiotrophoblasts\": \"3368.2\"}, \"RNA single cell type group specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Trophoblast cells\": \"3368.2\"}",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.55,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF3R",
+                      "CSF2RA"
+                    ],
+                    "target_cell_types": [
+                      "Neutrophil",
+                      "Macrophage"
+                    ]
+                  },
+                  {
+                    "claim_id": "cohort_agg_001",
+                    "source_type": "cohort_aggregate",
+                    "source_id": "Fixture:nc_09_hbc_csf1_csf1r_gp_v2",
+                    "title": "SDC-cleared spatial cohort enrichment and progression summary",
+                    "claim_text": "CSF1_ligand_receptor_GP persists after compositional conditioning and correlates with tam_infiltration_grade across leave-one-donor-out checks.",
+                    "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69",
+                    "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): CSF1_ligand_receptor_GP shows niche enrichment log2FC=1.79, receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69 (p=0.0094, LODO sign consistent=True, min rho=0.59), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.92,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF1",
+                      "CSF1R",
+                      "CSF2RA",
+                      "CSF3R"
+                    ],
+                    "target_cell_types": [
+                      "Fibroblast",
+                      "Macrophage"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "CSF3R",
+                "ensembl_id": "ENSG00000119535",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_007",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:25005824",
+                    "title": "The promotion of breast cancer metastasis caused by inhibition of CSF-1R/CSF-1 signaling is blocked by targeting the G-CSF receptor.",
+                    "claim_text": "Abstract only: in mouse mammary tumours CSF-1R or CSF-1 blockade raised G-CSF and neutrophils and enhanced metastasis, reversed by anti-G-CSFR; the CSF3R arm behaves as a compensatory neutrophil axis, not as a receptor for fibroblast CSF1.",
+                    "verbatim_quote": "Neutralizing antibody against the G-CSF receptor, which regulates neutrophil development and function, reduced the enhanced metastasis and neutrophil numbers that resulted from CSF-1R blockade.",
+                    "source_passage": "ut altering primary tumor growth in mice bearing two independently derived mammary tumors. The blockade of CSF-1R or CSF-1 led to increased levels of serum G-CSF, increased frequency of neutrophils in the primary tumor and in the metastasis-associated lung, as well as increased numbers of neutrophils and Ly6C(hi) monocytes in the peripheral blood. Neutralizing antibody against the G-CSF receptor, which regulates neutrophil development and function, reduced the enhanced metastasis and neutrophil numbers that resulted from CSF-1R blockade. These results indicate that the role of the CSF-1R/CSF-1 system in breast cancer is far more complex than originally proposed, and requires further investigation as a therapeutic target.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.6,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF1",
+                      "CSF1R",
+                      "CSF3R"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "Neutrophil"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_causal_006",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:25005824",
+                    "title": "The promotion of breast cancer metastasis caused by inhibition of CSF-1R/CSF-1 signaling is blocked by targeting the G-CSF receptor.",
+                    "claim_text": "Blocking CSF-1R or CSF-1 in mouse breast cancer raised G-CSF and neutrophils and enhanced metastasis, and G-CSF receptor blockade reversed it: a compensatory CSF3R-dependent route that argues against CSF1R blockade as a stand-alone intervention.",
+                    "verbatim_quote": "The blockade of CSF-1R or CSF-1 led to increased levels of serum G-CSF, increased frequency of neutrophils in the primary tumor and in the metastasis-associated lung, as well as increased numbers of neutrophils and Ly6C(hi) monocytes in the peripheral blood.",
+                    "source_passage": "these treatments are now in clinical trials. Here, we report that, surprisingly, treatment with neutralizing anti-CSF-1R and anti-CSF-1 antibodies, or with two different small-molecule inhibitors of CSF-1R, could actually increase spontaneous metastasis without altering primary tumor growth in mice bearing two independently derived mammary tumors. The blockade of CSF-1R or CSF-1 led to increased levels of serum G-CSF, increased frequency of neutrophils in the primary tumor and in the metastasis-associated lung, as well as increased numbers of neutrophils and Ly6C(hi) monocytes in the peripheral blood. Neutralizing antibody against the G-CSF receptor, which regulates neutrophil development and function, reduced the enhanced metastasis and neutrophil numbers that resulted from CSF-1R blockade. These results indicate that the role of the CSF-1R/CSF-1 system in breast cancer is far more complex than originally proposed, and requires further investi",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.7,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF1R",
+                      "CSF1",
+                      "CSF3R"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "Neutrophil"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_orth_010",
+                    "source_type": "registry",
+                    "source_id": "HPA:ENSG00000119535",
+                    "title": "Human Protein Atlas gene record: CSF3R",
+                    "claim_text": "In Human Protein Atlas single-cell RNA data CSF3R is neutrophil-enriched (CSF2RA is dendritic cell, mononuclear phagocyte and neutrophil group-enriched), so two of the three listed receptors are not macrophage-specific and the macrophage receiver attribution rests on CSF1R alone.",
+                    "verbatim_quote": "\"RNA single cell type specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Syncytiotrophoblasts\": \"3368.2\"}",
+                    "source_passage": "Human Protein Atlas record CSF3R (ENSG00000119535), retrieved 2026-12-22: \"Gene\": \"CSF3R\", \"Evidence\": \"Evidence at protein level\", \"RNA single cell type specificity\": \"Group enriched\", \"RNA single cell type specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Syncytiotrophoblasts\": \"3368.2\"}, \"RNA single cell type group specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Trophoblast cells\": \"3368.2\"}",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.55,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CSF3R",
+                      "CSF2RA"
+                    ],
+                    "target_cell_types": [
+                      "Neutrophil",
+                      "Macrophage"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cell_type": "Endothelial",
+        "cell_ontology_id": "CL:0000115",
+        "role_in_mechanism": "Niche Context / Bystander Comparator",
+        "proportion_in_niche": 0.33,
+        "verdict": "PROMOTE",
+        "verdict_reason": "Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.",
+        "evidence_claims": [
+          {
+            "claim_id": "cohort_agg_001",
+            "source_type": "cohort_aggregate",
+            "source_id": "Fixture:nc_09_hbc_csf1_csf1r_gp_v2",
+            "title": "SDC-cleared spatial cohort enrichment and progression summary",
+            "claim_text": "CSF1_ligand_receptor_GP persists after compositional conditioning and correlates with tam_infiltration_grade across leave-one-donor-out checks.",
+            "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69",
+            "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): CSF1_ligand_receptor_GP shows niche enrichment log2FC=1.79, receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69 (p=0.0094, LODO sign consistent=True, min rho=0.59), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.92,
+            "retrieval_depth": "abstract",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "CSF1",
+              "CSF1R",
+              "CSF2RA",
+              "CSF3R"
+            ],
+            "target_cell_types": [
+              "Fibroblast",
+              "Macrophage"
+            ]
+          }
+        ],
+        "programmes": []
+      }
+    ]
+  },
+  "orthogonal_evaluation": {
+    "programme_name": "CSF1_ligand_receptor_GP",
+    "evaluated_genes": [
+      "CSF1",
+      "CSF1R",
+      "CSF2RA",
+      "CSF3R"
+    ],
+    "de_novo_genes_evaluated": [],
+    "rummagene_hits": [],
+    "rummageo_hits": [],
+    "l2s2_hits": [],
+    "humanbase_coexpression_score": null,
+    "hpa_protein_corroboration": {},
+    "paxdb_protein_abundance": {},
+    "protein_asymmetric_boost": true,
+    "protein_absence_caveat": "Human Protein Atlas core data: CSF1R has protein-level evidence with macrophage-enriched protein detection (IHC reliability Approved), supporting the macrophage receiver. CSF1 is a secreted cytokine with no cell-type protein detection; for a secreted paracrine ligand this absence is not a veto and was not scored down, so the asymmetric boost is applied on the receiver side only. CSF3R and CSF2RA are neutrophil or dendritic-cell biased, so they are weak receiver support for macrophages. No tumour-specific or spatial protein evidence was found. CPTAC and PaxDb were not reachable and are reported as a gap, not a negative result.",
+    "orthogonal_claims": [
+      {
+        "claim_id": "deep_orth_001",
+        "source_type": "pubmed",
+        "source_id": "PMID:37726308",
+        "title": "The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.",
+        "claim_text": "Breast cancer single-cell data place cancer-associated fibroblasts as the dominant senders to macrophages, which supports a fibroblast to macrophage module in general. The paper functionally validated RARRES2 to CMKLR1, not CSF1 to CSF1R, so recurrence is at module level only.",
+        "verbatim_quote": "We find, using female breast cancer single-cell-RNA-sequencing data, a hierarchical network of interactions, with cancer-associated fibroblasts (CAFs) at the top secreting factors primarily to tumor-associated macrophages (TAMs).",
+        "source_passage": "umor microenvironment (TME) is comprised of non-malignant cells that interact with each other and with cancer cells, critically impacting cancer biology. The TME is complex, and understanding it requires simplifying approaches. Here we provide an experimental-mathematical approach to decompose the TME into small circuits of interacting cell types. We find, using female breast cancer single-cell-RNA-sequencing data, a hierarchical network of interactions, with cancer-associated fibroblasts (CAFs) at the top secreting factors primarily to tumor-associated macrophages (TAMs). This network is composed of repeating circuit motifs. We isolate the strongest two-cell circuit motif by culturing fibroblasts and macrophages in-vitro, and analyze their dynamics and transcriptomes. This isolated circuit recapitulates the hierarchy of in-vivo interactions, and enables testing the effect of ligand-receptor interactions on cell dyn",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.5,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1",
+          "CSF1R"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_002",
+        "source_type": "pubmed",
+        "source_id": "PMID:38561380",
+        "title": "Deciphering the spatial landscape and plasticity of immunosuppressive fibroblasts in breast cancer.",
+        "claim_text": "A spatial atlas of FAP+ fibroblast states in human breast cancer places TREM2+ and SPP1+ macrophages in fibroblast-defined niches, so a fibroblast to myeloid niche recurs spatially. The paper does not analyse CSF1 or CSF1R, and co-localisation is inferred from spot deconvolution.",
+        "verbatim_quote": "While FOLR2+ TAM are close to Detox-iCAF, TREM2+ and SPP1+ TAM are enriched in ECM-myCAF, IFNαβ-myCAF and TGFβ-myCAF-enriched niches.",
+        "source_passage": "ECM-myCAF in presence of cancer cells, either directly or indirectly through the Wound-myCAF cluster, by DPP4- and YAP1/TEAD-dependent mechanisms. ECM-myCAF localize close to tumor cells, where they can reach a TGFβ-myCAF phenotype in presence of T lymphocytes. In addition, specific TAM are found in different FAP+ CAF cluster-enriched territories. While FOLR2+ TAM are close to Detox-iCAF, TREM2+ and SPP1+ TAM are enriched in ECM-myCAF, IFNαβ-myCAF and TGFβ-myCAF-enriched niches. Our data show that spatial organization in BC tumors is related to reciprocal interactions of FAP+ CAF clusters with cancer and immune cells in specific spatial domains. Importantly, we identify that the content in Detox-iCAF and TGFβ-myCAF at DCIS diagnosis is a predictive factor for the recurrence of DCIS into invasive breast cancer. The figure",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.55,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1",
+          "CSF1R"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_003",
+        "source_type": "pubmed",
+        "source_id": "PMID:39448199",
+        "title": "AKAP12 positive fibroblast determines immunosuppressive contexture and immunotherapy response in patients with TNBC by promoting macrophage M2 polarization.",
+        "claim_text": "In TNBC spatial and single-cell data a fibroblast subset co-localises with CSF1R+ macrophages, supporting the niche, but the fibroblast ligand is IL-34 acting on CSF1R, not CSF1. This attributes the sender signal to a competing ligand and so argues against CSF1 as the mediator.",
+        "verbatim_quote": "Spatial transcriptome (ST) data analysis and in vitro co-culture experiments found that AKAP12+ fibroblast co-localized with CSF1R+ macrophage in TNBC tissues and promoted macrophage M2 polarization through the interleukin-34 (IL-34)-macrophage-colony stimulating factor receptor (CSF1R) signaling axis.",
+        "source_passage": "patients with TNBC. Applying cytometry by time-off light (CyTOF) to further study, we found that the TNBC microenvironment with AKAP12+ fibroblast enrichment exhibited an immunosuppressive landscape characterized by a decreased population of antitumor immune cells and an increased population of pro-tumor immune cells, particularly M2 macrophages. Spatial transcriptome (ST) data analysis and in vitro co-culture experiments found that AKAP12+ fibroblast co-localized with CSF1R+ macrophage in TNBC tissues and promoted macrophage M2 polarization through the interleukin-34 (IL-34)-macrophage-colony stimulating factor receptor (CSF1R) signaling axis. In vivo, pharmacological blockade of IL-34 signaling increased the efficacy of anti-programmed cell death protein-1 (PD-1) therapy in TNBC. Collectively, this study reveals the great impact of AKAP12+ fibroblast on the immune microenvironment of TNBC, which facilitates a deeper understanding of heterogeneous immunotherapeutic reactions among patie",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.6,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1R",
+          "IL34"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_004",
+        "source_type": "pubmed",
+        "source_id": "PMID:30930117",
+        "title": "Human Tumor-Associated Macrophage and Monocyte Transcriptional Landscapes Reveal Cancer-Specific Reprogramming, Biomarkers, and Therapeutic Targets.",
+        "claim_text": "Human breast TAM profiling indicates that CSF1 in the cancer cell to TAM loop is driven from cancer cells, with macrophage CCL8 initiating it. This is the opposite initial direction and a non-fibroblast CSF1 source.",
+        "verbatim_quote": "Breast cancer TAMs express CCL8, which is chemotactic for monocytes and drives a positive regulatory loop between cancer cells and TAMs through CSF1 and TNF-α, which upregulates SIGLEC1.",
+        "source_passage": "cer was determined. Cancer locally educates tumor-associated macrophages (TAMs) such that they are different from monocytes, from tissue-resident macrophages, and from each other. A “cancer-specific immune signature” derived from breast cancer TAMs is prognostic for poor disease-specific survival in publically available datasets from whole tumors. Breast cancer TAMs express CCL8, which is chemotactic for monocytes and drives a positive regulatory loop between cancer cells and TAMs through CSF1 and TNF-α, which upregulates SIGLEC1. SIGLEC1 and CCL8 expression together are independent prognostic markers for poor survival. These data suggest that cancer-specific targeting of TAMs could be of therapeutic benefit.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.55,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1",
+          "CCL8",
+          "SIGLEC1"
+        ],
+        "target_cell_types": [
+          "Macrophage",
+          "Cancer cell"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_005",
+        "source_type": "pubmed",
+        "source_id": "PMID:34830923",
+        "title": "Prognostic Significance of CSF-1R Expression in Early Invasive Breast Cancer.",
+        "claim_text": "In a large human invasive breast cancer cohort CSF-1R was detected on carcinoma cells as well as macrophages, and macrophage CSF-1R was not prognostic. Receptor expression is therefore not macrophage-exclusive, and the study measured neither CSF1 nor its source.",
+        "verbatim_quote": "CSF-1R+ macrophages were not prognostic.",
+        "source_passage": "rade 3 tumors >2 cm, hormone receptor negativity, high Ki67, immune checkpoint biomarkers, and macrophages expressing CSF-1R and CD163. High carcinoma CSF-1R was significantly associated with poor survival in univariate and multivariate analyses. Adverse prognostic associations were retained in ER+ cases regardless of the presence of CD8+ T cells. CSF-1R+ macrophages were not prognostic. High carcinoma CSF-1R is associated with aggressive breast cancer biology and poor prognosis, particularly in ER+ cases, and identifies patients in whom biomarker-directed CSF-1R therapies may yield superior therapeutic responses.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.5,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1R"
+        ],
+        "target_cell_types": [
+          "Macrophage",
+          "Cancer cell"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_006",
+        "source_type": "pubmed",
+        "source_id": "PMID:35930670",
+        "title": "Microenvironmental sensing by fibroblasts controls macrophage population size.",
+        "claim_text": "Fibroblast Csf1 controls macrophage numbers in a fibroblast to macrophage co-culture, supporting the sender to receiver logic. The system is mouse, non-tumour tissue, so it does not show the circuit in human breast carcinoma.",
+        "verbatim_quote": "YAP1-dependent regulation of Csf1 in fibroblasts controls macrophage numbers.",
+        "source_passage": "YAP1-dependent regulation of Csf1 in fibroblasts controls macrophage numbers. (A) Csf1 expression in MEFs carrying YapCA (Left), or treated with recombinant TGF-β (Center) or WNT3A (Right). MEFs were isolated from YapKIfl/fl mice and then transduced with lentivirus carrying GFP or Cre-GFP (constitutively-active, YAPCA). (B) Csf1 expression in MEFs 3 d after transfection with siRNAs targeting Yap1, Smad4, or scrambled contro",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.5,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1",
+          "CSF1R"
+        ],
+        "target_cell_types": [
+          "Fibroblast",
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_007",
+        "source_type": "pubmed",
+        "source_id": "PMID:39625569",
+        "title": "Pexidartinib and standard neoadjuvant therapy in the adaptively randomized I-SPY2 trial for early breast cancer.",
+        "claim_text": "Pharmacological targeting of the CSF1R node in early breast cancer was stopped early (pexidartinib arm closed) with serious liver injury, so the module has no clinical confirmation and carries a safety liability.",
+        "verbatim_quote": "Due to closure of the pexidartinib arm, we did not perform the standard I-SPY2 primary efficacy analysis comparing the pexidartinib arm against controls.",
+        "source_passage": "Subjects receiving experimental therapy at the time of arm closure were considered non-evaluable. Due to closure of the pexidartinib arm, we did not perform the standard I-SPY2 primary efficacy analysis comparing the pexidartinib arm against controls. Instead, we provide a summary of response rates and event-free survival (EFS) of pexidartinib-treated patients. Of the 9 patients on pexidartinib (2 TN and 7 HR-positive/HER2-negative), one switched to carboplatin with continued paclitaxel, 3 switched to paclitaxel, one to nab-paclitaxel, and 2 patients withdrew consent prior to surgery and were c",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.55,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1R"
+        ],
+        "target_cell_types": [
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_008",
+        "source_type": "registry",
+        "source_id": "HPA:ENSG00000182578",
+        "title": "Human Protein Atlas gene record: CSF1R",
+        "claim_text": "Human Protein Atlas core data give protein-level evidence that CSF1R is macrophage-enriched, which supports the receiver cell assignment (tissue-wide, not breast-tumour-specific).",
+        "verbatim_quote": "\"Protein cell type specificity\": \"Cell type enriched\", \"Protein cell type specific Intensity\": {\"Macrophages\": \"3127989.4\"}",
+        "source_passage": "Human Protein Atlas record CSF1R (ENSG00000182578), retrieved 2026-12-22: \"Gene\": \"CSF1R\", \"Evidence\": \"Evidence at protein level\", \"Protein cell type specificity\": \"Cell type enriched\", \"Protein cell type specific Intensity\": {\"Macrophages\": \"3127989.4\"}, \"Reliability (IH)\": \"Approved\", \"RNA single cell type group specificity\": \"Group enriched\", \"RNA single cell type group specific nCPM\": {\"Glial cells\": \"718.4\", \"Mononuclear phagocytes\": \"665.0\", \"Trophoblast cells\": \"232.7\"}",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.7,
+        "retrieval_depth": "registry_record",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1R"
+        ],
+        "target_cell_types": [
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_009",
+        "source_type": "registry",
+        "source_id": "HPA:ENSG00000184371",
+        "title": "Human Protein Atlas gene record: CSF1",
+        "claim_text": "CSF1 is annotated by Human Protein Atlas as a secreted cytokine at protein-evidence level, and its stromal single-cell RNA enrichment is compatible with a stromal sender. Absent cell-level protein detection for a secreted ligand is not a veto and is not scored down. The record is not specific to fibroblasts in breast tumour.",
+        "verbatim_quote": "\"Secretome location\": \"Secreted to blood\", \"Secretome function\": \"Cytokine\"",
+        "source_passage": "Human Protein Atlas record CSF1 (ENSG00000184371), retrieved 2026-12-22: \"Gene\": \"CSF1\", \"Evidence\": \"Evidence at protein level\", \"Protein cell type specificity\": \"Not detected\", \"Secretome location\": \"Secreted to blood\", \"Secretome function\": \"Cytokine\", \"RNA single cell type group specificity\": \"Cell type enhanced\", \"RNA single cell type group specific nCPM\": {\"Mast cells\": \"331.7\", \"Stromal cells\": \"499.2\"}",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.4,
+        "retrieval_depth": "registry_record",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF1"
+        ],
+        "target_cell_types": [
+          "Fibroblast"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_010",
+        "source_type": "registry",
+        "source_id": "HPA:ENSG00000119535",
+        "title": "Human Protein Atlas gene record: CSF3R",
+        "claim_text": "In Human Protein Atlas single-cell RNA data CSF3R is neutrophil-enriched (CSF2RA is dendritic cell, mononuclear phagocyte and neutrophil group-enriched), so two of the three listed receptors are not macrophage-specific and the macrophage receiver attribution rests on CSF1R alone.",
+        "verbatim_quote": "\"RNA single cell type specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Syncytiotrophoblasts\": \"3368.2\"}",
+        "source_passage": "Human Protein Atlas record CSF3R (ENSG00000119535), retrieved 2026-12-22: \"Gene\": \"CSF3R\", \"Evidence\": \"Evidence at protein level\", \"RNA single cell type specificity\": \"Group enriched\", \"RNA single cell type specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Syncytiotrophoblasts\": \"3368.2\"}, \"RNA single cell type group specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Trophoblast cells\": \"3368.2\"}",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.55,
+        "retrieval_depth": "registry_record",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CSF3R",
+          "CSF2RA"
+        ],
+        "target_cell_types": [
+          "Neutrophil",
+          "Macrophage"
+        ]
+      }
+    ],
+    "overall_programme_corroborated": true
+  },
+  "adversarial_challenges": [
+    {
+      "challenge_id": "deep_adv_001",
+      "category": "clinical_failure_or_safety",
+      "description": "The prefetch digest returned an empty list of terminated, withdrawn or suspended breast cancer trials for this axis, so Phase A treated the clinical record as a single I-SPY2 safety event. A direct ClinicalTrials.gov v2 sweep of the ligand and of CSF1R across TERMINATED, WITHDRAWN and SUSPENDED statuses returns five breast cancer studies that actually interrogate this axis and not one that completed it: NCT04331067 (cabiralizumab plus nivolumab, neoadjuvant TNBC, terminated, cabiralizumab arm dropped by protocol amendment, three of six participants in that arm with serious adverse events against one of six on the control arm), NCT03285607 (the anti-CSF1 antibody MCS110 in neoadjuvant HR-positive disease, withdrawn with zero enrolment, why_stopped 'Drug provider decided not to move forward with the study.'), NCT03742349 (Novartis TNBC platform containing MCS110, terminated), NCT02554812 (the anti-CSF1 antibody PD 0360324 in advanced malignancies, terminated) and NCT06959537 (axatilimab plus retifanlimab in metastatic TNBC, suspended, why_stopped 'PI Request'). The pattern is a whole-axis attrition record in this indication that spans the ligand and the receptor and both the antibody and the kinase-inhibitor modality, not a single idiosyncratic hepatotoxicity.",
+      "severity": "MAJOR",
+      "source_id": "NCT04331067",
+      "verbatim_quote": "The study will no longer enroll to Arm B. Cabiralizumab will no longer be given.",
+      "source_passage": "As of Amendment #7 IRB approved 10/13/2022: The study will no longer enroll to Arm B. Cabiralizumab will no longer be given.",
+      "verified_substring": true,
+      "suggested_revision": "Rewrite the tractability section of the programme card so that it reports the whole registry picture rather than one trial: five breast cancer studies touching CSF1 or CSF1R stopped early, with no completed efficacy comparison in this indication. The axis should be carried forward as a biology hypothesis with an explicit note that it has no surviving clinical programme in invasive breast carcinoma, and any prioritisation should be justified on the spatial biology alone, not on clinical precedence.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "PMID:41484081",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim carries the authors' reading that the antibody modality may avoid the hepatotoxicity of the kinase inhibitors, which Phase A itself labels as the authors' reading. The registry contradicts the inference that the antibody route is clinically viable here: the cabiralizumab arm of NCT04331067 was dropped by amendment with three of six participants reporting serious adverse events, the two anti-CSF1 antibody studies NCT03285607 and NCT02554812 were withdrawn and terminated, and the axatilimab study NCT06959537 is suspended."
+        },
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "PMID:31258629",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "A 16 per cent objective response rate in a single-arm phase Ib of mixed refractory solid tumours is read as clinical activity of CSF1R inhibition, but the cohort is not breast cancer and there is no comparator. Set against five stopped breast cancer studies of the same axis, this is not clinical support for the programme in invasive breast carcinoma."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_002",
+      "category": "clinical_failure_or_safety",
+      "description": "Phase A records the I-SPY2 hepatotoxicity event and the AMG 820 response rate as separate items, but does not state the summary position of the current breast-specific literature, which is that broad targeting of this axis has no established clinical benefit in this disease at all. A 2026 review of macrophage targeting in breast cancer states this directly and draws the therapeutic conclusion that reducing total macrophage abundance should not be assumed to help patients. This matters for a programme whose claimed value is that a fibroblast to macrophage CSF1 edge nominates a target: the receiver-side intervention has already been tried across modalities without benefit, so recovering the edge does not by itself nominate anything actionable. The source is a review and not a primary study, so it is cited here for its synthesis of the clinical record and not as new primary evidence.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42907869",
+      "verbatim_quote": "Small and heterogeneous clinical studies have not established a benefit from broad CSF1/CSF1R-axis targeting in breast cancer, despite encouraging preclinical findings.",
+      "source_passage": "ancer-associated fibroblasts, extracellular matrix, vasculature, adipose tissue, and lymphoid populations. In defined breast-tumor contexts, TAM programs have been implicated in immune exclusion, invasion, metastatic dissemination, and adaptation to systemic treatment, although evidence strength varies across mechanisms and therapeutic modalities. Small and heterogeneous clinical studies have not established a benefit from broad CSF1/CSF1R-axis targeting in breast cancer, despite encouraging preclinical findings. Accordingly, we highlight a shift toward state-selective, spatially resolved, and temporally coordinated targeting. Emerging approaches include restoring phagocytosis, disrupting chemokine and fibrotic circuits, metabolic reprogramming, and converting suppressive TAMs into inflammatory, antigen-presenting effectors. A major focus is chimeric antig",
+      "verified_substring": true,
+      "suggested_revision": "State in the programme card that pharmacological interruption of this axis has no established benefit in breast cancer across both modalities, and reframe the programme's value proposition as a descriptive niche marker rather than a therapeutic nomination. If the programme is to support a therapeutic claim, it must specify which macrophage state the fibroblast CSF1 edge sustains and predict a state-selective readout, because abundance-level depletion has already been tested and did not help.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:41894563",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Pharmacodynamic depletion of nonclassical monocytes is target engagement, not evidence that the axis matters clinically. Phase A is careful to say so, but the claim still counts as support for the programme; given that no study of this axis in breast cancer has shown benefit, engagement without benefit is weak support and arguably neutral."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:33046621",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Correctly marked adverse by Phase A. I confirm it complicates rather than refutes: a 3 per cent response rate in mixed solid tumours with pembrolizumab speaks to therapeutic value, not to whether fibroblasts send CSF1 to macrophages in breast tissue."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_003",
+      "category": "competing_ligands",
+      "description": "Two of the three mediating receptors in this programme are prior-mask artefacts rather than CSF1 receptors. The programme lists CSF1R, CSF2RA and CSF3R as receivers of CSF1, and the digest shows that the CSF1 to CSF2RA and CSF1 to CSF3R edges rest only on OmniPath and SIGNOR entries, that is PRIOR_RECOVERY. The primary literature states that CSF1R has exactly two ligands, CSF1 and IL-34, and that CSF2RA is the alpha subunit of the GM-CSF receptor heterodimer with CSF2RB, whose ligands are GM-CSF, IL-3 and IL-5, while CSF3R is the G-CSF receptor. No retrieved source shows CSF1 binding or activating CSF2RA or CSF3R. The consequence is that the programme's apparent receptor breadth is illusory and all of the receiver-side weight falls on CSF1R alone, a point Phase A's orthogonal worker reached from Human Protein Atlas cell-type bias but which can be made directly from ligand pharmacology. A spatial co-expression programme that groups CSF1 with CSF2RA and CSF3R is therefore capturing a shared myeloid expression module, not three parallel CSF1 receptor legs.",
+      "severity": "MAJOR",
+      "source_id": "PMID:31258629",
+      "verbatim_quote": "The receptor has two known ligands: colony stimulating factor 1 (CSF-1) and interleukin 34 (IL-34).",
+      "source_passage": "CSF-1R, also known as macrophage colony-stimulating factor receptor (M-CSFR) and CD115, is a transmembrane receptor tyrosine kinase that is widely expressed by monocytes, macrophages, granulocytes, and some tumor cells.1,2 The receptor has two known ligands: colony stimulating factor 1 (CSF-1) and interleukin 34 (IL-34).",
+      "verified_substring": true,
+      "suggested_revision": "Drop CSF2RA and CSF3R from the mediating-receptor list for this programme, or re-label them as co-expressed myeloid markers rather than CSF1 receptors, and re-score the programme on CSF1 to CSF1R alone. If the co-expression of CSF2RA and CSF3R with CSF1R in the Xenium data is to be retained as a feature, test it against the alternative explanation that it marks a mixed mononuclear-phagocyte and neutrophil compartment, by checking whether CSF3R-positive objects in the niche also carry neutrophil markers such as S100A8 or FCGR3B rather than CD68 and CD163.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_010",
+          "target_source_id": "HPA:ENSG00000119535",
+          "weakness_type": "observational_misattribution_of_receiver",
+          "critique_summary": "Phase A reached the right conclusion from Human Protein Atlas cell-type enrichment, but the argument is stronger and less circular at the pharmacology level: CSF2RA and CSF3R are not CSF1 receptors at all, so their inclusion is a prior-mask artefact rather than a question of how macrophage-specific they are."
+        },
+        {
+          "target_claim_id": "deep_lit_009",
+          "target_source_id": "PMID:40833415",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Correctly marked adverse. It confirms that the operative ligand at CSF2RA is GM-CSF and that in this model the signalling runs from macrophages to cancer cells, the reverse of the programme's direction, which supports removing CSF2RA from the receptor list rather than treating it as a weakly supported receiver."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_004",
+      "category": "cellular_attribution",
+      "description": "The strongest unaddressed attribution problem is not the tumour cell but the macrophage itself. In breast cancer metastasis models, CSF1 is produced by macrophages and acts on macrophages through an autocrine loop downstream of FLT1, so the receiver compartment is also a sender. Phase A catalogued tumour-cell CSF1 sources (PMID:40646332, PMID:30930117, PMID:41088408) but recorded no macrophage-autocrine source, which is the attribution alternative that a spatial co-expression method is least able to exclude: in a Xenium section, a CSF1 transcript in or on a macrophage sitting beside a fibroblast will tend to be read as a fibroblast-to-macrophage edge whenever fibroblasts are the abundant neighbour. A further collinear source is documented in human patients, where CSF1 and CSF1R are co-expressed in the tumour cells themselves, supporting an autocrine tumour-cell loop (PMID:25088194, 'Interestingly, in humans, CSF1 and CSF1R are co-expressed in the tumor cells of patients 12, 23, raising the hypothesis that autocrine CSF1R signaling to tumor cells is also important in breast cancer progression.'). With three plausible CSF1 sources in the same tissue, none of which Phase A can exclude, the fibroblast sender assignment rests on segmentation and neighbourhood statistics rather than on any source-resolving measurement.",
+      "severity": "MAJOR",
+      "source_id": "PMID:26261265",
+      "verbatim_quote": "This response includes the important macrophage survival and differentiation factor CSF1 that, through an autocrine action in macrophages, promotes metastasis.",
+      "source_passage": "ich inflammatory responses influence metastasis. In this study, FLT1 blockade inhibits spontaneous metastasis after primary tumor removal and metastatic seeding and prolonged survival. Importantly, we define a novel coupling of FLT1 signaling in macrophages to the regulation of an inflammatory response at the site of metastatic seeding and growth. This response includes the important macrophage survival and differentiation factor CSF1 that, through an autocrine action in macrophages, promotes metastasis. These data provided a strong rationale for jointly targeting VEGF and CSF1R in patients to break this positively reinforcing autocrine loop and curb metastatic disease.",
+      "verified_substring": true,
+      "suggested_revision": "Require a source-resolving test before the fibroblast sender assignment is accepted: quantify CSF1 transcripts per segmented cell by annotated cell type in the same Xenium sections, and report the fraction of CSF1-positive objects that are fibroblasts against macrophages and carcinoma cells, with a segmentation-error control such as a negative-probe or cell-boundary-shift permutation. A conditional deletion comparison (fibroblast-specific against myeloid-specific Csf1 loss in a mammary carcinoma model) would settle the attribution directly; the existing fibroblast deletion result is from non-tumour liver.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:35930670",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The one piece of direct causal evidence for a fibroblast CSF1 source is a mouse conditional deletion in non-tumour liver, a tissue where fibroblast-derived CSF1 has no competing carcinoma or metastasis-associated macrophage source. In breast carcinoma the same measurement has not been made, and at least three competing sources are documented, so the cross-tissue transfer is the load-bearing and untested step."
+        },
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "PMID:35930670",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Same source as deep_lit_001 and deep_orth_006, so the programme's sender leg is supported by one study counted three times across the Phase A files. The adjudicator should treat these as one source, not three independent lines."
+        },
+        {
+          "target_claim_id": "deep_orth_009",
+          "target_source_id": "HPA:ENSG00000184371",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The record is read as compatible with a stromal sender, but tissue-wide Human Protein Atlas annotation of CSF1 as a secreted cytokine does not discriminate fibroblast from macrophage or carcinoma-cell production in breast tumour. The asymmetric boost is appropriate for not penalising a secreted ligand, but it should not be converted into positive support for the fibroblast assignment."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_005",
+      "category": "spatial_or_functional_contradiction",
+      "description": "The programme's spatial premise, a single Fibroblast sender adjacent to a Macrophage receiver, is contradicted by the one 2026 study in the index that resolves CAF substates spatially in breast cancer. In mouse mammary tumours and human spatial transcriptomics, immunomodulatory CAFs co-localise with immune cells while myofibroblastic CAFs form a barrier around the tumour core and prevent immune infiltration, and the mCAF2 and immune-enriched neighbourhoods do not share borders with tumour-enriched neighbourhoods at either stage. Fibroblast to myeloid adjacency is therefore a property of one CAF substate, not of fibroblasts as a class, and the fibroblast compartment also contains a substate that actively excludes the receiver cell. A targeted Xenium panel that annotates one Fibroblast label averages over substates with opposite spatial relations to macrophages, so the niche-level co-occurrence the programme rests on can be produced by the immunomodulatory minority while the myofibroblastic majority does the opposite.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41521297",
+      "verbatim_quote": "Immunomodulatory CAFs co-localized with immune cells while myofibroblastic CAFs formed a shield around the tumor core, thus preventing immune infiltration.",
+      "source_passage": "Here, by single cell RNA-sequencing and multiplex immunostaining, we identify six CAF substates. Spatial analysis on immunostained murine mammary tumors and human spatial transcriptomics data outlined temporal changes in stromal composition and the existence of distinct functional niches enriched with different CAF substates. Immunomodulatory CAFs co-localized with immune cells while myofibroblastic CAFs formed a shield around the tumor core, thus preventing immune infiltration.",
+      "verified_substring": true,
+      "suggested_revision": "Re-run the niche assignment with the fibroblast compartment split into at least myofibroblastic and immunomodulatory substates using the markers available on the panel, and report whether the CSF1 to CSF1R neighbourhood enrichment survives within each substate separately. If the edge is carried only by the immunomodulatory substate, rename the programme accordingly; if it is uniform across substates, that is itself evidence that the signal is driven by abundance rather than by a specific sender state.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:38561380",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The claim reads FAP-positive fibroblast states and TREM2 or SPP1 macrophages in shared niches as recurrence of the module, but Phase A itself notes that the paper analyses neither CSF1 nor CSF1R and that co-localisation comes from spot deconvolution, which cannot resolve adjacency at cell scale. Substate-resolved work shows the direction of the fibroblast to myeloid relation flips between CAF states, so an undifferentiated fibroblast niche claim is not module-level support."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:37726308",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "CAFs are placed at the top of an interaction hierarchy by a method whose ranking is sensitive to the number of expressed ligands and to cell abundance, and the only functional validation in the paper is RARRES2 to CMKLR1. A hierarchy in which fibroblasts dominate every receiver cannot be used as specific support for one fibroblast edge."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:37726308",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Duplicate of deep_orth_001 on the same source and with Csf1 named only as a previously reported mediator in a mouse co-culture circuit, not measured here. Phase A assigns it a confidence of 0.4 and should not count it towards independent support at all."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_006",
+      "category": "spatial_or_functional_contradiction",
+      "description": "Interrupting the axis produces the opposite of the predicted functional effect in the model system closest to this indication. In mouse triple-negative mammary carcinoma, blocking G-CSF and CSF-1R together failed to reduce primary tumour growth, and the surrounding passage records that the combination significantly increased metastasis to the tumour-draining inguinal and axillary lymph nodes relative to the other treatments. Taken with the compensatory neutrophil route Phase A already logged at abstract depth (PMID:25005824), there are now two independent reports in mouse mammary carcinoma in which blocking this axis increases metastatic spread. This does not refute the existence of a fibroblast to macrophage CSF1 edge, but it refutes the directional reading that the programme is a pro-tumour module whose interruption is beneficial, and it should prevent the programme from being promoted on the strength of a therapeutic rationale.",
+      "severity": "MAJOR",
+      "source_id": "PMID:27141367",
+      "verbatim_quote": "Blockade of both G-CSF and CSF-1R did not reduce primary tumor growth (Fig. 7A) but partly reduced lung metastasis incidence (Fig. 7B).",
+      "source_passage": "en CSF-1R was inhibited. We increased the dose of anti-G-CSF to 1 mg/kg since anti-CSF-1R treatment has been reported to increase G-CSF levels in the 4T1 model.34 Anti-G-CSF as a single agent significantly reduced tumor growth (Fig. 7A; p = 0.0007), lung metastasis incidence (p = 0.01) and burden (p = 0.048) compared to IgG control mice (Fig. 7B). Blockade of both G-CSF and CSF-1R did not reduce primary tumor growth (Fig. 7A) but partly reduced lung metastasis incidence (Fig. 7B). Unexpectedly, the mice that received the combination treatment demonstrated significantly increased metastasis to the tumor-draining LNs compared to the other treatments (Fig. 7B; inguinal lymph nodes p = 0.027, axillary lymph nodes p = 0.0075). Figure 7.Combination treatment of blocking both CSF-1R and G-CSF reduces lung metastasis but promotes l",
+      "verified_substring": true,
+      "suggested_revision": "Record the programme's expected direction of effect explicitly and separately from its expected existence, and state that interruption of the axis increased lymph-node metastasis in 4T1 and increased neutrophil-driven metastasis in the model of PMID:25005824. Any follow-up perturbation should read out metastatic burden at more than one site, including draining lymph nodes, and should measure G-CSF and neutrophil infiltration as a compensation control rather than only macrophage abundance.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_007",
+          "target_source_id": "PMID:25005824",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Correctly marked adverse and at abstract depth. I have now confirmed the same compensatory direction in an independent full-text mouse mammary carcinoma study (PMID:27141367), so this is a replicated finding rather than a single abstract, and it should carry more weight against the programme's directional reading than its abstract tag suggests."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:25005824",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Duplicate of deep_lit_007 on the same abstract. Noted so the adjudicator does not count the compensatory-neutrophil finding twice as a distinct source."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_007",
+      "category": "clinical_failure_or_safety",
+      "description": "One of the three claims Phase A still counts as support contains, in its own full text, a result that contradicts the use being made of it. The 2026 anti-CSF1R study cited in deep_causal_012 for the proposition that the antibody modality avoids kinase-inhibitor hepatotoxicity also reports that the antibody depleted tumour-associated macrophages without halting tumour growth, matching the earlier pexidartinib result. Macrophage depletion by this axis therefore separates cleanly from tumour control in the same paper, and the paper's positive outcome depends on adding low-dose cyclophosphamide and checkpoint blockade. This is the pattern the contract warns about, where a sentence hides the result in the next sentences: Phase A read the safety sentence and not the efficacy sentence. It also means the receiver-side functional consequence of removing CSF1R signalling is loss of macrophages with no change in the phenotype the programme is meant to explain.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41484081",
+      "verbatim_quote": "While SNDX-ms6352 depleted F4/80+ TAMs it did not halt tumor growth, similar to what was observed with PLX-3397.",
+      "source_passage": "Therefore, to efficiently target TAMs and limit toxicities we tested the CSF-1R antibody SNDX-ms6352 (Axatilimab-csfr)22. While SNDX-ms6352 depleted F4/80+ TAMs it did not halt tumor growth, similar to what was observed with PLX-3397. In this study we combined SNDX-ms6352 with a low-dose of CTX which has been shown to be immunomodulatory in both murine models and patients77–79. Preliminary studies from our laboratory revealed that that CTX reshapes the myeloid compartment of the bone marrow, ablating neutrophils and increasing monocytes locally and systemically. Further, low-do",
+      "verified_substring": true,
+      "suggested_revision": "Re-mark deep_causal_012 as supports_mechanism false, or withdraw it, since the source's own efficacy result is that interrupting the receptor leg depletes macrophages without a tumour-growth consequence. If the programme wants a receiver-side functional prediction, it should predict a specific macrophage state or function, not macrophage abundance, and test it in a setting where abundance and function can be separated.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "PMID:41484081",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "The claim extracts a safety inference that the paper's authors offer about patients from a preclinical study, and omits the efficacy sentence two lines earlier in which the same antibody depletes macrophages without halting tumour growth. The claim is marked supports_mechanism true and so inflates the programme's independent-support count on the strength of the weaker half of the source."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:41894563",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Duplicate in substance of deep_lit_003 on the same source and the same pharmacodynamic observation, counted once in each Phase A file. Target engagement in monocytes also speaks to the circulating compartment rather than to the intratumoural fibroblast to macrophage niche the programme describes."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_008",
+      "category": "competing_ligands",
+      "description": "On the ligand question Phase A has the right facts and, in my reading, the right severity. The only human breast study in the evidence set that resolves a fibroblast subset signalling to CSF1R-positive macrophages attributes the signal to IL-34 rather than CSF1 (PMID:39448199), and in the metastatic setting IL-34 from cancer cells is the required CSF1R ligand (PMID:42166785). Because CSF1R has two ligands and the retrieved spatial evidence in this tissue favours the other one, the fibroblast to CSF1R path is better supported than the fibroblast to CSF1 to CSF1R path specifically. I judge this to complicate rather than refute: IL-34 and CSF1 are not mutually exclusive, no retrieved study measured both in the same human breast sections and found CSF1 absent from fibroblasts, and the Xenium panel may not carry IL34 at all, which would make the programme's CSF1 assignment a panel artefact rather than a refuted claim. That distinction is why no challenge in this file is marked CRITICAL.",
+      "severity": "MINOR",
+      "source_id": "PMID:42166785",
+      "verbatim_quote": "Spatial transcriptomics on these brain metastases revealed that breast cancer cells produce interleukin-34 (IL34), which induces ARG1+ macrophages at the invading edge of metastases.",
+      "source_passage": "Brain metastases occur in up to 40% of patients with stage IV breast cancer, and the cerebellum is a common site for metastases in HER2-positive breast cancer. We developed a syngeneic, immunocompetent mouse model of breast cancer brain metastases (BCBM) by stereotactically injecting murine breast cancer organoids into the cerebellum. Spatial transcriptomics on these brain metastases revealed that breast cancer cells produce interleukin-34 (IL34), which induces ARG1+ macrophages at the invading edge of metastases. IL34 expression in human brain metastasis samples was measured in two independent datasets, and IL34 was expressed widely in both HER2+ and HER2− human BCBM. Remarkably, IL34-deficient breast cancer cells failed to establish tumors in the mouse cerebellum. Furthermore, treatment with a blocking antibody against the IL34 receptor, CSF1R, led to tum",
+      "verified_substring": true,
+      "suggested_revision": "Check whether IL34 is on the 10x Xenium human breast carcinoma targeted panel used here. If it is absent, state in the programme card that CSF1 is the only CSF1R ligand the assay could have detected, so the attribution of the fibroblast to CSF1R edge to CSF1 is unfalsifiable on this platform and must be confirmed with an untargeted or IL34-containing assay before the ligand is named. If IL34 is present, report its fibroblast expression beside CSF1 and compare the two edges directly.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_004",
+          "target_source_id": "PMID:39448199",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Correctly marked adverse. My judgement is that it complicates rather than refutes: it establishes a fibroblast to CSF1R path in human TNBC and identifies a competing ligand, but it does not show that fibroblast CSF1 is absent, and ligand coverage in the originating assay has not been checked."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:39448199",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Duplicate of deep_lit_004 and deep_orth_003 on one source, appearing once in each Phase A file. The adjudicator should count PMID:39448199 as a single source, which matters because it is simultaneously the best spatial support for the fibroblast to macrophage niche and the main competing-ligand objection."
+        },
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:40646332",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "Correctly marked adverse. It complicates rather than refutes: showing that tumour-cell CSF-1 drives dissemination at TMEM doorways does not exclude a concurrent fibroblast source elsewhere in the same tumour, and TMEM doorways are a perivascular structure rather than the fibroblast-rich stroma this programme describes."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ctgov_v2_001",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 TERMINATED trial NCT00095862: Vaccine Therapy in Treating Patients With HER2/Neu Positive or Negative Stage IV Breast Cancer or Other HER2/Neu Positive Cancers",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT00095862",
+      "verbatim_quote": "overallStatus=TERMINATED. whyStopped: Reason not specified in registry.",
+      "source_passage": "ClinicalTrials.gov registry record NCT00095862 (Vaccine Therapy in Treating Patients With HER2/Neu Positive or Negative Stage IV Breast Cancer or Other HER2/Neu Positive Cancers): overallStatus=TERMINATED. whyStopped: Reason not specified in registry.",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT00095862 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    },
+    {
+      "challenge_id": "ctgov_v2_002",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 TERMINATED trial NCT03498716: A Study Comparing Atezolizumab (Anti PD-L1 Antibody) In Combination With Adjuvant Anthracycline/Taxane-Based Chemotherapy Versus Chemotherapy Alone In Patients With Operable Triple-Negative Breast Cancer",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT03498716",
+      "verbatim_quote": "overallStatus=TERMINATED. whyStopped: The study was terminated by the sponsor following interim analysis as the primary endpoint of iDFS crossed the pre-specified futility boundary of hazard ratio \\> 1 in the Intent-to-Treat (ITT) population.",
+      "source_passage": "ClinicalTrials.gov registry record NCT03498716 (A Study Comparing Atezolizumab (Anti PD-L1 Antibody) In Combination With Adjuvant Anthracycline/Taxane-Based Chemotherapy Versus Chemotherapy Alone In Patients With Operable Triple-Negative Breast Cancer): overallStatus=TERMINATED. whyStopped: The study was terminated by the sponsor following interim analysis as the primary endpoint of iDFS crossed the pre-specified futility boundary of hazard ratio \\> 1 in the Intent-to-Treat (ITT) population.",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT03498716 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    },
+    {
+      "challenge_id": "ctgov_v2_003",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 WITHDRAWN trial NCT03285607: MCS110 Combined With Neoadjuvant Doxorubicin, Cyclophosphamide, and Weekly Paclitaxel in Patients With Hormone-Receptor Positive and HER2- Breast Cancer",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT03285607",
+      "verbatim_quote": "overallStatus=WITHDRAWN. whyStopped: Drug provider decided not to move forward with the study.",
+      "source_passage": "ClinicalTrials.gov registry record NCT03285607 (MCS110 Combined With Neoadjuvant Doxorubicin, Cyclophosphamide, and Weekly Paclitaxel in Patients With Hormone-Receptor Positive and HER2- Breast Cancer): overallStatus=WITHDRAWN. whyStopped: Drug provider decided not to move forward with the study.",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT03285607 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    }
+  ],
+  "compliance_audit": {
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "omnipath_licence_enforced": "commercial",
+    "blocked_sources_used": [],
+    "unverified_quotes_rejected": 0,
+    "prior_recovery_claims_flagged": 0,
+    "depth_audit": {
+      "tier2_depth_floors_enforced": true,
+      "unique_primary_sources": 3,
+      "de_novo_gene_coverage_ratio": null,
+      "adversarial_challenges_audited": 11,
+      "full_text_xml_sources": 3,
+      "depth_deficits": [
+        "primary literature sources 3 < 6"
+      ]
+    }
+  }
+}

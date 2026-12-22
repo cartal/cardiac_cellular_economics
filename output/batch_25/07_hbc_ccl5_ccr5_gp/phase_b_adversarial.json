@@ -1,0 +1,238 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The whole registered clinical footprint of this axis in invasive breast carcinoma consists of trials that stopped before generating any efficacy data, so there is no clinical precedence to inherit. NCT03838367 (leronlimab, an anti-CCR5 antibody, plus carboplatin in CCR5-positive metastatic triple-negative breast cancer) enrolled 10 patients in the phase Ib dose-escalation and was terminated for business reasons; the registry's own results section states that no efficacy data were collected, and 2 of the 10 participants had serious adverse events. My own sweep of ClinicalTrials.gov v2 beyond the digest's first pass found two further records that reinforce this: NCT05940844 (OB-002, a CCR5-directed agent whose exploratory endpoints measured CCR5 receptor occupancy in blood and tumour, in refractory metastatic colorectal, pancreatic, gastric, breast or urothelial cancer) was withdrawn with 0 participants actually enrolled, stopped because of changes in the drug development plan, and NCT05730673 (leronlimab plus regorafenib in CCR5-positive microsatellite-stable metastatic colorectal cancer) was withdrawn with the reason 'No participants enrolled'. Open Targets records 13 clinical candidates for CCR5 and 1 in breast cancer, but that single breast cancer entry is NCT03838367 itself, so the tractability record restates a terminated study rather than evidence that the axis is clinically actionable.",
+      "severity": "MAJOR",
+      "source_id": "NCT03838367",
+      "verbatim_quote": "Trial was terminated prematurely and no efficacy data was collected from the Phase II portion.",
+      "source_passage": "Phase II: Progression Free Survival (PFS) according to RECIST v1.1 in participants with Detectable Programmed Death-Ligand 1 (PD-L1)\n\nTrial was terminated prematurely and no efficacy data was collected from the Phase II portion.",
+      "suggested_revision": "Restate the tractability claims so that 'clinical candidate in this indication' is explicitly distinguished from 'clinical evidence in this indication', and record that the count is 1 terminated phase Ib/II with no efficacy read-out plus two withdrawn studies at 0 enrolment. If the programme is to be promoted on tractability, the supporting experiment should be a prospective CCR5-positive cohort with paired CD4 and CD8 immunophenotyping as a pre-specified endpoint, not a drug-availability count.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "OpenTargets:ENSG00000160791",
+          "weakness_type": "clinical_precedence_overstated",
+          "critique_summary": "The claim presents CCR5 as 'the most tractable mediating receptor' with 13 clinical candidates and leronlimab flagged in this indication, which reads as partial clinical validation. The sole breast cancer entry is a terminated phase Ib/II whose registry record states no efficacy data were collected, so the candidate count carries no information about whether blocking this axis changes outcomes in invasive breast carcinoma."
+        },
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "OpenTargets:ENSG00000183813",
+          "weakness_type": "clinical_precedence_overstated",
+          "critique_summary": "Mogamulizumab (CCR4) and the DPP4 inhibitor class are approved for other indications, and the claim already concedes there is no breast cancer precedence, but it does not record that a Pfizer phase Ib of mogamulizumab with utomilumab in advanced solid tumours (NCT02444793, 24 enrolled) was itself terminated, which is the nearest solid-tumour test of a programme receptor."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "No safety liability is recorded for any of the eleven receptors in Open Targets, but the Phase A files treat that absence as neutral, when the pharmacology of the only drugged node argues otherwise. The small-molecule CCR5 antagonist maraviroc carries a black box warning for hepatotoxicity, which is why the breast cancer programme moved to an antibody; and the same axis is required for antitumour T-cell immunity, so systemic blockade risks removing a helper arm rather than only an immunosuppressive one. Phase A's own PMID:41329394 claim reports that high tumour CCR5 predicted lower pathological complete response with chemotherapy alone but higher pathological complete response with chemo-immunotherapy, which means the sign of a CCR5 intervention depends on the immunotherapy context. A hypothesis that frames CD8-derived CCL5 acting on CD4 T cells as a therapeutic target therefore needs an explicit statement of which direction of intervention is intended and in which treatment context, because agonising and antagonising the axis are predicted to help in different settings.",
+      "severity": "MAJOR",
+      "source_id": "PMID:33485378",
+      "verbatim_quote": "Unfortunately, maraviroc carries a “black box” warning due to the associated serious adverse including hepatotoxicity.",
+      "source_passage": "molecule inhibitor maraviroc and the humanized monoclonal antibody leronlimab achieved their primary endpoints in phase 3 HIV clinical trials [19–21]. CCR5-specific small molecular inhibitors prevented metastasis of isogenic oncogene-transformed breast cancer cells in NOD/SCID mice [12] and prostate cancer metastasis in immune-competent mice [22]. Unfortunately, maraviroc carries a “black box” warning due to the associated serious adverse including hepatotoxicity.",
+      "suggested_revision": "State the intended direction of intervention for the programme and pre-register the context. The counter-experiment is a factorial preclinical design in an immunocompetent breast model: CCR5 blockade with and without checkpoint blockade, with CD4-specific and CD8-specific conditional Ccr5 deletion, reading out hepatic toxicity, CD4 helper function and CD40L induction alongside tumour burden. Replace 'no safety liability records' with 'no liability records held; known class hepatotoxicity for the small-molecule antagonist'.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "OpenTargets:ENSG00000160791",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim correctly flags that no liability records exist, but then presents CCR5 as the best-tractable node without recording the class hepatotoxicity of the marketed small-molecule antagonist or the possibility that blocking the axis removes CD4 helper signalling."
+        },
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "PMID:41329394",
+          "weakness_type": "direction_depends_on_treatment_context",
+          "critique_summary": "This adverse claim is correctly marked, and I agree it complicates rather than refutes; but its consequence has not been carried into the hypothesis, which still has no stated direction of effect. A 66-patient observational cohort in which the sign of the CCR5 association flips with treatment makes any single-direction mechanistic statement untestable as written."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "The programme assigns all eleven receptors to CCL5 alone, but CCR5 is a promiscuous receptor and in breast cancer the competing CC chemokines are co-expressed in the same tumours. CCL3 and CCL4 bind CCR5 and, in the leronlimab study, each produced a calcium flux in CCR5-expressing breast cancer cells that the antibody abrogated, so receptor engagement in situ cannot be attributed to CCL5 without measuring the competitors. The 2026 HDAC inhibitor study found CCL8 to be the chemokine driving CCR5-dependent recruitment in a mammary model, and CCR4's selective ligands are CCL17 and CCL22 rather than CCL5, while CCR3 is principally an eotaxin receptor. Because the Xenium targeted breast panel reports only a limited gene set, a CCL5 to receptor edge inferred in these data has no competitor channel to be compared against, so the programme's correlation structure is collinear with any co-expressed CC chemokine in the same niche.",
+      "severity": "MAJOR",
+      "source_id": "PMID:33485378",
+      "verbatim_quote": "Other ligands such as CCL3 and CCL4 can also bind to CCR5.",
+      "source_passage": "Other ligands such as CCL3 and CCL4 can also bind to CCR5. Leronlimab abrogated CCL3 (Fig. 3a, b) and CCL4 (Fig. 3c, d) induced Ca+ 2 flux in MDA-MB-231-CCR5 cells (Fig. 3).",
+      "suggested_revision": "Before promotion, refit the programme with CCL3, CCL4, CCL8, CCL17 and CCL22 entered as competing senders in the same spatial model, and report whether the CCL5 to receptor coefficients survive. If the panel does not carry those genes, say so as a platform limitation and downgrade the ligand attribution to 'a CC chemokine of the CCL3/4/5/8 group'. The decisive experiment is a competition assay or selective ligand neutralisation in primary CD4 T cells from breast tumours.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "OmniPath:interactions/CCL5",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The OmniPath edge set is directed from CCL5 only because CCL5 was the query; it is marked PRIOR_RECOVERY, which is right, but the claim should also record that the same receptors carry edges from CCL3, CCL4, CCL8, CCL17 and CCL22, so the eleven-receptor fan-out is not specific to this ligand."
+        },
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:26249173",
+          "weakness_type": "receptor_specificity_unsupported",
+          "critique_summary": "The Th2 polarisation result is cited for CCR3 as a functional CCL5 receptor on CD4 T cells, at abstract depth, in a mouse model. CCR3 is principally an eotaxin (CCL11, CCL24, CCL26) receptor, so attributing the Th2 phenotype to CCL5 engagement of CCR3 requires a competition control the abstract does not report."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "Five of the eleven mediating receptors cannot transduce the proposed signal at all, so the programme's apparent breadth is an artefact of the prior mask. ACKR1, ACKR2 and ACKR4 are atypical chemokine receptors that bind and internalise CC chemokines without G-protein coupling; the ACKR2 literature states this explicitly, and Phase A's own orthogonal claim reports that in Human Protein Atlas core data ACKR1 is restricted to vascular endothelium and ACKR2, ACKR4 and GPR75 have no cell-type support at all. DPP4 is a membrane exopeptidase that cleaves chemokines rather than responding to them, and the clearest documented effect of that cleavage is to convert a chemokine into a receptor antagonist. SDC1 is a proteoglycan co-receptor. OmniPath itself gives no sign for ACKR1, ACKR2, ACKR4, SDC1 and DPP4. A receiver set that counts decoys and proteases as signalling receptors inflates the apparent redundancy of the axis and should not be read as eleven independent routes from CD8 T cells to CD4 T cells.",
+      "severity": "MINOR",
+      "source_id": "PMID:26798651",
+      "verbatim_quote": "The atypical chemokine receptor ACKR2 is a chemokine scavenger receptor which binds and sequesters many inflammatory CC chemokines but does not transduce typical G-protein mediated signaling events.",
+      "source_passage": "In diabetic nephropathy (DN) proinflammatory chemokines and leukocyte infiltration correlate with tubulointerstitial injury and declining renal function. The atypical chemokine receptor ACKR2 is a chemokine scavenger receptor which binds and sequesters many inflammatory CC chemokines but does not transduce typical G-protein mediated signaling events. ACKR2 is known to regulate diverse inflammatory diseases but its role in DN has not been tested. In this study, we utilized ACKR2(-/-) mice to test whether ACKR2 elimination alters progression of diabetic kidney disease. Elimination of ACKR2 greatly reduced DN in OVE26 mice, an established DN model. Albuminuria was significantly lower at 2, 4, and",
+      "suggested_revision": "Split the receptor list into signalling receptors (CCR1, CCR3, CCR4, CCR5, CXCR3), scavengers that remove the ligand (ACKR1, ACKR2, ACKR4), a protease that modifies it (DPP4) and co-receptors or unresolved nodes (SDC1, GPR75), and score only the first group as receiver evidence. The scavengers should be modelled as a sink term that opposes the hypothesised signal, which is also how Phase A's PMID:42470222 claim describes endothelial ACKR1.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "SIGNOR-277726",
+          "weakness_type": "prior_recovery_only",
+          "critique_summary": "Correctly flagged PRIOR_RECOVERY, but it is worth stating that SIGNOR covers only CCR5, CCR1 and CCR3 of the eleven, so eight of the receivers have no curated causal edge at all and rest on OmniPath aggregation."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "OmniPath:interactions/CCL5",
+          "weakness_type": "prior_recovery_only",
+          "critique_summary": "The claim notes that five edges carry no sign and that the ACKRs are scavengers, which is the right reading; the residual weakness is that the programme still counts these as mediating receptors, so the independent-support count should not treat the eleven-member set as eleven testable receiver hypotheses."
+        },
+        {
+          "target_claim_id": "deep_orth_010",
+          "target_source_id": "HPA:ENSG00000213088",
+          "weakness_type": "receptor_not_expressed_in_receiver",
+          "critique_summary": "Correctly marked adverse. It is the strongest single piece of evidence that ACKR1, ACKR2, ACKR4, CCR1 and GPR75 are not CD4 T cell proteins, and in my judgement it refutes those five receiver assignments specifically without refuting the CCL5 to CD4 step as a whole."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The sender leg of the hypothesis has no positive cell-resolved support anywhere in the three Phase A files, and the one human breast carcinoma study that stained for the ligand and the T-cell markers together found the opposite. In 164 patients, immunofluorescence placed CCL5 and CCR5 mainly in CD4-positive T cells and rarely in CD8-positive T cells, and the authors suggested tumour tissue as the main CCL5 source. Every other sender identified in the Phase A set is a different cell: tumour cells, intratumoral myeloid cells, CCL7/IL1B macrophages and NK cells. The single claim that is still counted as support for a CD8 sender, deep_orth_002, is a CellChat inference that the 'CCL signalling pathway' is initiated by CD8 T cells, which is pathway-level and not CCL5-specific, and it comes from the same paper whose CCL5-specific inference runs from macrophages to CD8 T cells via CCR1. A supporting claim and an adverse claim drawn from the same figure set cannot both stand.",
+      "severity": "MAJOR",
+      "source_id": "PMID:36033472",
+      "verbatim_quote": "We performed immunofluorescence staining of breast cancer tissues and found that CCL5 and CCR5 were mainly expressed in CD4+ T cells but rarely expressed in CD8+ T cells ( Figure 7 ).",
+      "source_passage": "d signaling pathways, such as the T-cell receptor signaling pathway, immune response, T-cell costimulation, and T-cell activation. ( Figure 6 ). We can conclude that T-cell-related immune pathways are significantly enriched in CCL5/CCR5-related genes. According to different surface markers, T cells can be divided into CD4+ and CD8+ subpopulations. We performed immunofluorescence staining of breast cancer tissues and found that CCL5 and CCR5 were mainly expressed in CD4+ T cells but rarely expressed in CD8+ T cells ( Figure 7 ).",
+      "suggested_revision": "Reformulate the programme as a CD4-intrinsic or autocrine CCL5 to CCR5 module, or as a tumour-and-myeloid to CD4 module, and test the CD8 sender directly: paired CD8A and CCL5 protein co-detection, or RNAscope with CD8A, CD4 and CCL5, in the same Xenium sections, quantifying the fraction of CCL5-positive transcripts assigned to CD8A-positive cells against a segmentation-shuffled null. Until that is done, the sender attribution should be reported as unresolved, and deep_orth_002 should be re-marked as not supporting, because the paper's CCL5-specific inference contradicts it.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:42455473",
+          "weakness_type": "pathway_level_not_ligand_specific",
+          "critique_summary": "This is the only claim in the three files still counted as support for CD8 T cells as the sender, and it rests on a CellChat statement about the aggregate CCL pathway, not about CCL5. The same paper's CCL5-resolved inference assigns the ligand to CCL7/IL1B macrophages signalling to exhausted CD8 T cells through CCR1, which is the opposite assignment on both ends."
+        },
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:36033472",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The supporting half of this source is Luminex, flow cytometry and public expression correlation with a Treg to CD4 CCR5 ratio; the same cohort's imaging places the ligand in the receiver cell rather than in CD8 T cells. Counting the correlative half as support while the imaging half is counted as counter-evidence lets one source argue both ways."
+        },
+        {
+          "target_claim_id": "deep_causal_007",
+          "target_source_id": "PMID:32324594",
+          "weakness_type": "sender_and_indication_mismatch",
+          "critique_summary": "A1 marked this source as not supporting the mechanism and A2 marked the same source as supporting it, which is an internal inconsistency the adjudicator should resolve. On its merits it is abstract-depth, in a mouse pancreatic model under CD40 agonism, and its CCL5 producers are intratumoral myeloid cells, so it supports a CCL5 to CD4 step with the wrong sender, wrong tissue and wrong disease."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The receiver leg is attributed to CD4 T cells, but the breast cancer CCR5 literature that has been taken to the clinic measures CCR5 in the tumour epithelial compartment. The review of CCR5 targeting in breast cancer records that trial eligibility was defined as more than 10 per cent CCR5 staining in breast tumour cells, and the leronlimab study showed that the antibody bound CCR5 on human breast cancer cells and blocked ligand-induced calcium flux and Matrigel invasion, with ectopic CCR5 in cancer epithelium sufficient to drive metastasis. Phase A's own single-cell reanalysis (deep_orth_004) places CCR5 predominantly in CD8 T cell and monocyte or macrophage clusters with some malignant epithelial expression, not in conventional CD4 T cells. The Human Protein Atlas claim cannot separate CD4 from CD8. So the receiver assignment is supported only by one correlative cohort, while the better-resolved and clinically used measurements point to tumour cells, CD8 T cells and myeloid cells.",
+      "severity": "MAJOR",
+      "source_id": "PMID:37759462",
+      "verbatim_quote": "Immunohistochemistry for CCR5 was defined as >10% CCR5 staining in breast tumor cells (primary or metastatic).",
+      "source_passage": "metastatic triple-negative breast cancer (TNBC). The study assessed safety and tolerability. As a phase 1b/2 study, the intent was to determine the maximum tolerated dose in order to define the phase 2 recommended dose (RP2D). The study received a fast-track designation in 2019 and showed promising results. CCR5 positivity was an entry criterion. Immunohistochemistry for CCR5 was defined as >10% CCR5 staining in breast tumor cells (primary or metastatic). CCR5+ cells also included CCR5+ tumor-infiltrating leukocytes (TIL). Patients were treated with a fixed dose of carboplatin (AUC 5 on day 1 with a 21-day dose-limiting toxicity window). To this regimen was added weekly subcutaneous leronlimab. Three dose levels of leronlimab were given using a 3 + 3 dose escalation regimen. Ten patients were enrol",
+      "suggested_revision": "Quantify what fraction of CCR5 signal in the Xenium sections falls in CD4-positive, CD8-positive, myeloid and keratin-positive epithelial segments, and report the epithelial fraction explicitly rather than only the T-cell fraction. If malignant epithelium carries most of the receptor, the programme should be reformulated as CD8 or myeloid CCL5 to tumour CCR5, which is the form that the clinical programme actually tested.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_005",
+          "target_source_id": "PMID:36033472",
+          "weakness_type": "observational_misattribution_of_receiver",
+          "critique_summary": "CCR5-positive CD4 and Treg ratios being higher in node-positive cases is a between-patient correlation with no spatial or single-cell resolution; it cannot distinguish CD4 T cells receiving CCL5 from CD4 T cells being recruited by other ligands into tumours that happen to be CCL5-high."
+        },
+        {
+          "target_claim_id": "deep_lit_007",
+          "target_source_id": "PMID:41329394",
+          "weakness_type": "deconvolution_cannot_attribute_cells",
+          "critique_summary": "Bulk deconvolution correlating CCR5 with CD8 T cells, activated memory CD4 T cells and Tregs at once is exactly the signature of a receptor expressed across several compartments, including malignant epithelium; the claim itself concedes the picture is mixed and non-directional, so it should not be counted as receiver support."
+        },
+        {
+          "target_claim_id": "deep_orth_009",
+          "target_source_id": "HPA:ENSG00000271503",
+          "weakness_type": "registry_cannot_resolve_sender_from_receiver",
+          "critique_summary": "The claim says so itself: the Human Protein Atlas core data cannot separate CD8 from CD4, and the protein cell type for CCL5 points to neutrophils. T-cell-lineage enrichment is consistent with the programme but is equally consistent with the competing CD4-autocrine, NK and myeloid attributions, so it carries no discriminating weight."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The best spatially resolved CCR5 result in a mammary model in the Phase A era runs in the opposite functional direction and with different cells at both ends. In the 2026 HDAC inhibitor study, spatial transcriptomics showed overlap between CCL8-positive macrophages and CCR5-positive CD8 T cells, CCL8 was chemotactic for those CD8 T cells and the effect was blocked by an anti-CCR5 antibody, and in MMTV-PyMT mice the CCR5 inhibitor maraviroc partially reversed the antitumour efficacy of HDAC inhibition and abrogated CD8 T cell activation. That is macrophage to CD8 signalling by a competing ligand, with CCR5 engagement being protective rather than pathogenic. Phase A also holds a serum study in which high CCL5 associated with better disease-free survival and a TNBC analysis in which high CCR5 associated with better overall survival. Taken together the axis is not of a settled sign in this disease, so a programme stated without a direction of effect cannot be falsified.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42907426",
+      "verbatim_quote": "These data establish that the antitumor efficacy of HDACi is largely dependent on the CCL8+ inflammatory macrophage and the recruitment of cytotoxic CCR5+CD8+ T cells.",
+      "source_passage": "CCL8, exhibited potent chemotactic activity toward CCR5+CD8+ T cells in vitro, and this effect was completely blocked by anti-CCR5 antibody (Fig. 6m and Supplementary Fig. 8l). In MMTV-PyMT models, co-administration of the CCR5 inhibitor Maraviroc partially reversed the antitumor efficacy of HDACi and abrogated CD8+ T cell activation (Fig. 6n–p). These data establish that the antitumor efficacy of HDACi is largely dependent on the CCL8+ inflammatory macrophage and the recruitment of cytotoxic CCR5+CD8+ T cells.",
+      "suggested_revision": "Add a sign to the hypothesis and test it spatially: in the same Xenium sections, ask whether CD4 T cells nearest to CCL5-high CD8 T cells are enriched for regulatory or for effector helper states, using an independent marker set, and compare against CCL8-high macrophage neighbourhoods as a competing niche. A programme that is agnostic about whether the module is immunosuppressive or effector-supporting should be returned as REVISE rather than promoted.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:36033472",
+          "weakness_type": "evidence_of_opposite_functional_direction",
+          "critique_summary": "The claim reads the axis as pro-metastatic and immunosuppressive through Tregs; the 2026 mammary spatial and pharmacological data read CCR5 engagement as required for cytotoxic CD8 recruitment and antitumour efficacy. Both cannot be the programme's interpretation, and the second is supported by perturbation rather than correlation."
+        },
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:41329394",
+          "weakness_type": "receiver_cell_contradicted",
+          "critique_summary": "Correctly marked adverse. Together with the HDAC inhibitor study it makes CCR5-positive CD8 T cells, not CD4 T cells, the consistently observed receiver in breast tissue, which in my judgement complicates rather than refutes the programme only because no study has yet quantified CD4 CCR5 in situ against a null."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The perturbation evidence that the axis matters in T cells was obtained in models in which it did not translate to breast tumours. The adoptive transfer study that is Phase A's clearest demonstration that CCR5 is needed on CD4 T cells reports in the same abstract that CCR5 reduced chemically induced fibrosarcoma incidence and growth but did not affect the onset or progression of spontaneous breast cancers in tolerogenic MMTV-neu mice. This is a null result for the receptor in the very disease the programme concerns, obtained by genetic deletion, and it sits alongside Phase A's PMID:30990165 claim that tumour CCL5 knockout did not delay recurrence in a Her2 breast model. The CCL5 deletion result that supports the CD4 step (PMID:26249173) uses whole-animal deficiency in a luminal model, so it cannot separate the hypothesised CD8 to CD4 route from the tumour-cell and myeloid routes that the same literature documents.",
+      "severity": "MAJOR",
+      "source_id": "PMID:21715565",
+      "verbatim_quote": "CCR5 reduced chemical-induced fibrosarcoma incidence and growth, but did not affect the onset or progression of spontaneous breast cancers in tolerogenic Tg(MMTV-neu) mice.",
+      "source_passage": "-dependent role in optimizing antitumor responses. In adoptive transfer studies, efficient tumor rejection required CCR5 expression by both CD4(+) and CD8(+) T cells. CCR5 activation in CD4(+) cells resulted in CD40L upregulation, leading to full maturation of antigen-presenting cells and enhanced CD8(+) T-cell crosspriming and tumor infiltration. CCR5 reduced chemical-induced fibrosarcoma incidence and growth, but did not affect the onset or progression of spontaneous breast cancers in tolerogenic Tg(MMTV-neu) mice. However, CCR5 was required for TLR9-mediated reactivation of antineu responses in these mice. Our results indicate that CCR5 boosts T-cell responses to tumors by modulating helper-dependent CD8(+) T-cell activation.",
+      "suggested_revision": "Replace whole-animal CCL5 or CCR5 deletion with cell-restricted perturbation in an immunocompetent breast model: Cd8a-Cre conditional Ccl5 deletion as the sender test and Cd4-Cre conditional Ccr5 deletion as the receiver test, in the same cohort, reading out CD4 state, metastasis and response to checkpoint blockade. Report the MMTV-neu null result alongside any positive finding rather than only in the counter-evidence list.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:26249173",
+          "weakness_type": "whole_animal_deletion_cannot_attribute_sender",
+          "critique_summary": "This is called the strongest causal support for a CCL5 to CD4 step, but whole-animal CCL5 deficiency removes tumour-cell, myeloid, NK and T-cell CCL5 at once, so it cannot show that the CD8 T cell is the sender. It is also abstract depth and implicates CCR3 rather than CCR5, so it does not support the receptor the rest of the programme rests on."
+        },
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:26249173",
+          "weakness_type": "in_vivo_model_to_human_gap",
+          "critique_summary": "The same source is counted twice across the literature and causal files, once as a receptor claim and once as a deletion claim, which inflates the independent-source count for a single abstract-depth mouse study in a luminal model that was not replicated in the human cohorts in this set."
+        }
+      ]
+    }
+  ],
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "07_hbc_ccl5_ccr5_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "ClinicalTrials.gov v2: breast cancer + leronlimab OR maraviroc OR PRO 140 OR cenicriviroc OR vicriviroc OR mogamulizumab OR indatuximab ravtansine OR BT062, status TERMINATED/WITHDRAWN/SUSPENDED",
+      "ClinicalTrials.gov v2: solid tumour OR carcinoma OR cancer + leronlimab OR maraviroc OR mogamulizumab OR indatuximab ravtansine, status TERMINATED/WITHDRAWN/SUSPENDED",
+      "ClinicalTrials.gov v2: breast cancer OR breast neoplasms + CCR5 OR CCL5 OR RANTES OR CCR1 OR CXCR3 OR CD138 OR syndecan-1 OR CCR4, status TERMINATED/WITHDRAWN/SUSPENDED",
+      "ClinicalTrials.gov v2 get_trial_details: NCT03838367, NCT05940844, NCT05730673",
+      "passages search: CD8 T cells are the predominant source of CCL5 in breast tumours (direction-opposed)",
+      "passages search: CCL3 CCL4 compete with CCL5 for binding to CCR5 shared ligands (direction-opposed)",
+      "passages search: CD26 DPP4 cleaves truncates CCL5 RANTES altering receptor preference (direction-opposed)",
+      "passages search: CCR5 antagonist maraviroc hepatotoxicity adverse events safety",
+      "passages search: spatial transcriptomics segmentation cell boundaries misassignment neighbouring cells",
+      "passages search: leronlimab blocks CCR5 signalling in breast cancer cells tumour cell expression",
+      "passages search: CCL8 macrophages CCR5 CD8 T cells spatial overlap antitumor (competing ligand)",
+      "passages search: CCR4 ligands CCL17 CCL22 recruit regulatory T cells to breast tumour (competing ligand)",
+      "passages search: ACKR2 D6 scavenging receptor degrades CCL5 inflammatory chemokines (direction-opposed)",
+      "passages search: CCR5 expression in breast cancer cells epithelial not immune cells immunohistochemistry",
+      "passages search: CCL5 and CCR5 were mainly expressed in CD4 T cells and rarely in CD8 T cells immunofluorescence",
+      "passages search: CXCL10 cleaved by dipeptidyl peptidase 4 CD26 acts as antagonist without inducing chemotactic signaling",
+      "passages search: CCR5 did not affect onset or progression of spontaneous breast cancers MMTV-neu (direction-opposed)"
+    ],
+    "era_strata": {
+      "2024_2026": 2,
+      "2019_2023": 3,
+      "pre_2019": 2
+    },
+    "claims_returned": 8,
+    "claims_rejected_by_self": 3,
+    "notes": "Eight challenges: two clinical safety or efficacy (NCT03838367, PMID:33485378), two competing ligand or receptor set (PMID:33485378, PMID:26798651), two cellular attribution (PMID:36033472, PMID:37759462), two spatial or functional contradiction (PMID:42907426, PMID:21715565). Seven are MAJOR and one MINOR. No challenge is CRITICAL, and that is a deliberate judgement rather than a shortfall: the adverse material shows that the CD8 to CD4 attribution is unproven, not that the CCL5 axis is absent from breast carcinoma. The clearest single contradiction is PMID:36033472, whose immunofluorescence in 164 patients places CCL5 and CCR5 mainly in CD4 T cells and rarely in CD8 T cells, but it is one correlative cohort and T and NK cell CCL5 production is well attested elsewhere, so it refutes the sender attribution as stated rather than the ligand to receiver step. Judgement on the Phase A counter-evidence lists: genuinely refuting for a part of the programme are deep_orth_010 (ACKR1, ACKR2, ACKR4, CCR1 and GPR75 are not CD4 T cell proteins in Human Protein Atlas core data) and deep_causal_009 and deep_lit_006 (endothelial ACKR1 scavenges CCL5), which together remove the three ACKRs from the mediating receptor set; merely complicating are deep_lit_012 (serum versus tissue CCL5 and survival), deep_lit_014 (CCR5 as a possible tumour suppressor in TP53-mutant TNBC), deep_causal_010 (treatment-context dependence) and deep_causal_005 (NCT03838367 terminated for business reasons, which is an absence of evidence, not evidence of failure). New trials found beyond the digest: NCT05940844 (OB-002, CCR5-directed, metastatic breast cancer among others, WITHDRAWN, 0 enrolled, 'study terminated due to changes in the drug development plan'), NCT05730673 (leronlimab plus regorafenib, CCR5-positive MSS mCRC, WITHDRAWN, 'No participants enrolled') and NCT02444793 (mogamulizumab, anti-CCR4, with utomilumab in advanced solid tumours, TERMINATED, 24 enrolled). No terminated, withdrawn or suspended breast carcinoma trial was found for CCL5, CCR1, CCR3, CXCR3, DPP4, SDC1, GPR75 or any ACKR; the registry footprint for those targets in this indication is empty rather than negative. Audit inconsistency for the adjudicator: PMID:32324594 is marked supports_mechanism false by A1 (deep_lit_004) and true by A2 (deep_causal_007), and PMID:26249173 and PMID:36033472 are each counted in two files, so the independent-source count is smaller than the claim count suggests. Three further challenges were drafted and dropped for want of a verbatim quote that I could retrieve: a Xenium segmentation and transcript-spillover challenge (the index holds no breast Xenium methods paper that states the limitation), a DPP4 or CD26 CCL5 truncation challenge (the index documents DPP4 cleavage of CXCL10 only, PMID:37218983, so the point is folded into the receptor-set challenge in prose), and a challenge on CCL5 production by NK cells as a competing sender, which duplicates deep_lit_009. Every quote in this file was copied from a passages.py search result or from a ClinicalTrials.gov v2 record I retrieved in this session, and each was checked as a byte-for-byte substring of its source_passage before writing. Scratch files are under /tmp/07_hbc_ccl5_ccr5_gp_B. No tool was refused by permissions; git was not run and nothing else in the repository was edited."
+  }
+}

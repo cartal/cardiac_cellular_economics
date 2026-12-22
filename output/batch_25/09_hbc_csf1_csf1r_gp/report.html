@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: CSF1_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: CSF1_ligand_receptor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Fibroblast</code> &rarr;
+            <code>CSF1 / CSF1R, CSF2RA, CSF3R</code> &rarr;
+            <code>Macrophage</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">4 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">11 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>a5ec05be83e0d5...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (4 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (11)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: CSF1_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: FB-Myeloid   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: a5ec05be83e0</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Fibroblast (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Macrophage (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Endothelial (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Fibroblast</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">CSF1</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">CSF1 -&gt; CSF1R / CSF2RA / CSF3R</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  prefetch digest returned an empty list of</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  terminated, withdrawn or suspend...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: Phase A</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  records the I-SPY2 hepatotoxicity event and</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  the AMG 820 response rate ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Macrophage</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">CSF1R</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">CSF2RA</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">CSF3R</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=1.07 (p=0.0006), Progression rho=0.69 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (4)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: FB-Myeloid <code>xenium_human_breast_cancer_fb_myeloid</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_09_hbc_csf1_csf1r_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69&rdquo;</li><li><code>PMID:35930670</code> (verified=True): &ldquo;These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.&rdquo;</li><li><code>PMID:37726308</code> (verified=True): &ldquo;This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (CSF1) adjacent to Macrophage.</p>
+                <ul class="quote-list"><li><code>PMID:35930670</code> <span class="tag-ok">verified=True</span>: &ldquo;These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.&rdquo;</li><li><code>PMID:37726308</code> <span class="tag-ok">verified=True</span>: &ldquo;This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Macrophage</strong> <code>CL:0000235</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing CSF1R, CSF2RA, CSF3R with intrinsic CSF1_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:35930670</code> <span class="tag-ok">verified=True</span>: &ldquo;These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.&rdquo;</li><li><code>PMID:37726308</code> <span class="tag-ok">verified=True</span>: &ldquo;This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: CSF1_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>CSF1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:35930670, verified=True] &ldquo;These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.&rdquo;</span></li><li><strong>CSF1R</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:35930670, verified=True] &ldquo;These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.&rdquo;</span></li><li><strong>CSF2RA</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:40833415, verified=True] &ldquo;The results showed that depletion of CSF2R in breast cancer cells reduced brain metastasis (Fig. 5J) and extended the survival (Fig. 5K).&rdquo;</span></li><li><strong>CSF3R</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:25005824, verified=True] &ldquo;Neutralizing antibody against the G-CSF receptor, which regulates neutrophil development and function, reduced the enhanced metastasis and neutrophil numbers that resulted from CSF-1R blockade.&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Endothelial</strong> <code>CL:0000115</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_09_hbc_csf1_csf1r_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (4 genes):</strong> CSF1, CSF1R, CSF2RA, CSF3R</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core data: CSF1R has protein-level evidence with macrophage-enriched protein detection (IHC reliability Approved), supporting the macrophage receiver. CSF1 is a secreted cytokine with no cell-type protein detection; for a secreted paracrine ligand this absence is not a veto and was not scored down, so the asymmetric boost is applied on the receiver side only. CSF3R and CSF2RA are neutrophil or dendritic-cell biased, so they are weak receiver support for macrophages. No tumour-specific or spatial protein evidence was found. CPTAC and PaxDb were not reachable and are reported as a gap, not a negative result.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Breast cancer single-cell data place cancer-associated fibroblasts as the dominant senders to macrophages, which supports a fibroblast to macrophage module in general. The paper functionally validated RARRES2 to CMKLR1, not CSF1 to CSF1R, so recurrence is at module level only.</p>
+          <p class="quote-box"><code>PMID:37726308</code> (verified=True, confidence=0.50):
+          &ldquo;We find, using female breast cancer single-cell-RNA-sequencing data, a hierarchical network of interactions, with cancer-associated fibroblasts (CAFs) at the top secreting factors primarily to tumor-associated macrophages (TAMs).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Deciphering the spatial landscape and plasticity of immunosuppressive fibroblasts in breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A spatial atlas of FAP+ fibroblast states in human breast cancer places TREM2+ and SPP1+ macrophages in fibroblast-defined niches, so a fibroblast to myeloid niche recurs spatially. The paper does not analyse CSF1 or CSF1R, and co-localisation is inferred from spot deconvolution.</p>
+          <p class="quote-box"><code>PMID:38561380</code> (verified=True, confidence=0.55):
+          &ldquo;While FOLR2+ TAM are close to Detox-iCAF, TREM2+ and SPP1+ TAM are enriched in ECM-myCAF, IFNαβ-myCAF and TGFβ-myCAF-enriched niches.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>AKAP12 positive fibroblast determines immunosuppressive contexture and immunotherapy response in patients with TNBC by promoting macrophage M2 polarization.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In TNBC spatial and single-cell data a fibroblast subset co-localises with CSF1R+ macrophages, supporting the niche, but the fibroblast ligand is IL-34 acting on CSF1R, not CSF1. This attributes the sender signal to a competing ligand and so argues against CSF1 as the mediator.</p>
+          <p class="quote-box"><code>PMID:39448199</code> (verified=True, confidence=0.60):
+          &ldquo;Spatial transcriptome (ST) data analysis and in vitro co-culture experiments found that AKAP12+ fibroblast co-localized with CSF1R+ macrophage in TNBC tissues and promoted macrophage M2 polarization through the interleukin-34 (IL-34)-macrophage-colony stimulating factor receptor (CSF1R) signaling axis.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Tumor-Associated Macrophage and Monocyte Transcriptional Landscapes Reveal Cancer-Specific Reprogramming, Biomarkers, and Therapeutic Targets.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Human breast TAM profiling indicates that CSF1 in the cancer cell to TAM loop is driven from cancer cells, with macrophage CCL8 initiating it. This is the opposite initial direction and a non-fibroblast CSF1 source.</p>
+          <p class="quote-box"><code>PMID:30930117</code> (verified=True, confidence=0.55):
+          &ldquo;Breast cancer TAMs express CCL8, which is chemotactic for monocytes and drives a positive regulatory loop between cancer cells and TAMs through CSF1 and TNF-α, which upregulates SIGLEC1.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Prognostic Significance of CSF-1R Expression in Early Invasive Breast Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a large human invasive breast cancer cohort CSF-1R was detected on carcinoma cells as well as macrophages, and macrophage CSF-1R was not prognostic. Receptor expression is therefore not macrophage-exclusive, and the study measured neither CSF1 nor its source.</p>
+          <p class="quote-box"><code>PMID:34830923</code> (verified=True, confidence=0.50):
+          &ldquo;CSF-1R+ macrophages were not prognostic.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Microenvironmental sensing by fibroblasts controls macrophage population size.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Fibroblast Csf1 controls macrophage numbers in a fibroblast to macrophage co-culture, supporting the sender to receiver logic. The system is mouse, non-tumour tissue, so it does not show the circuit in human breast carcinoma.</p>
+          <p class="quote-box"><code>PMID:35930670</code> (verified=True, confidence=0.50):
+          &ldquo;YAP1-dependent regulation of Csf1 in fibroblasts controls macrophage numbers.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Pexidartinib and standard neoadjuvant therapy in the adaptively randomized I-SPY2 trial for early breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Pharmacological targeting of the CSF1R node in early breast cancer was stopped early (pexidartinib arm closed) with serious liver injury, so the module has no clinical confirmation and carries a safety liability.</p>
+          <p class="quote-box"><code>PMID:39625569</code> (verified=True, confidence=0.55):
+          &ldquo;Due to closure of the pexidartinib arm, we did not perform the standard I-SPY2 primary efficacy analysis comparing the pexidartinib arm against controls.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas gene record: CSF1R</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core data give protein-level evidence that CSF1R is macrophage-enriched, which supports the receiver cell assignment (tissue-wide, not breast-tumour-specific).</p>
+          <p class="quote-box"><code>HPA:ENSG00000182578</code> (verified=True, confidence=0.70):
+          &ldquo;&quot;Protein cell type specificity&quot;: &quot;Cell type enriched&quot;, &quot;Protein cell type specific Intensity&quot;: {&quot;Macrophages&quot;: &quot;3127989.4&quot;}&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas gene record: CSF1</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>CSF1 is annotated by Human Protein Atlas as a secreted cytokine at protein-evidence level, and its stromal single-cell RNA enrichment is compatible with a stromal sender. Absent cell-level protein detection for a secreted ligand is not a veto and is not scored down. The record is not specific to fibroblasts in breast tumour.</p>
+          <p class="quote-box"><code>HPA:ENSG00000184371</code> (verified=True, confidence=0.40):
+          &ldquo;&quot;Secretome location&quot;: &quot;Secreted to blood&quot;, &quot;Secretome function&quot;: &quot;Cytokine&quot;&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas gene record: CSF3R</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>In Human Protein Atlas single-cell RNA data CSF3R is neutrophil-enriched (CSF2RA is dendritic cell, mononuclear phagocyte and neutrophil group-enriched), so two of the three listed receptors are not macrophage-specific and the macrophage receiver attribution rests on CSF1R alone.</p>
+          <p class="quote-box"><code>HPA:ENSG00000119535</code> (verified=True, confidence=0.55):
+          &ldquo;&quot;RNA single cell type specific nCPM&quot;: {&quot;Neutrophils&quot;: &quot;4994.3&quot;, &quot;Syncytiotrophoblasts&quot;: &quot;3368.2&quot;}&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The prefetch digest returned an empty list of terminated, withdrawn or suspended breast cancer trials for this axis, so Phase A treated the clinical record as a single I-SPY2 safety event. A direct ClinicalTrials.gov v2 sweep of the ligand and of CSF1R across TERMINATED, WITHDRAWN and SUSPENDED statuses returns five breast cancer studies that actually interrogate this axis and not one that completed it: NCT04331067 (cabiralizumab plus nivolumab, neoadjuvant TNBC, terminated, cabiralizumab arm dropped by protocol amendment, three of six participants in that arm with serious adverse events against one of six on the control arm), NCT03285607 (the anti-CSF1 antibody MCS110 in neoadjuvant HR-positive disease, withdrawn with zero enrolment, why_stopped &#x27;Drug provider decided not to move forward with the study.&#x27;), NCT03742349 (Novartis TNBC platform containing MCS110, terminated), NCT02554812 (the anti-CSF1 antibody PD 0360324 in advanced malignancies, terminated) and NCT06959537 (axatilimab plus retifanlimab in metastatic TNBC, suspended, why_stopped &#x27;PI Request&#x27;). The pattern is a whole-axis attrition record in this indication that spans the ligand and the receptor and both the antibody and the kinase-inhibitor modality, not a single idiosyncratic hepatotoxicity.</p>
+              <p class="quote-box"><code>NCT04331067</code> (verified=True):
+              &ldquo;The study will no longer enroll to Arm B. Cabiralizumab will no longer be given.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Rewrite the tractability section of the programme card so that it reports the whole registry picture rather than one trial: five breast cancer studies touching CSF1 or CSF1R stopped early, with no completed efficacy comparison in this indication. The axis should be carried forward as a biology hypothesis with an explicit note that it has no surviving clinical programme in invasive breast carcinoma, and any prioritisation should be justified on the spatial biology alone, not on clinical precedence.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Phase A records the I-SPY2 hepatotoxicity event and the AMG 820 response rate as separate items, but does not state the summary position of the current breast-specific literature, which is that broad targeting of this axis has no established clinical benefit in this disease at all. A 2026 review of macrophage targeting in breast cancer states this directly and draws the therapeutic conclusion that reducing total macrophage abundance should not be assumed to help patients. This matters for a programme whose claimed value is that a fibroblast to macrophage CSF1 edge nominates a target: the receiver-side intervention has already been tried across modalities without benefit, so recovering the edge does not by itself nominate anything actionable. The source is a review and not a primary study, so it is cited here for its synthesis of the clinical record and not as new primary evidence.</p>
+              <p class="quote-box"><code>PMID:42907869</code> (verified=True):
+              &ldquo;Small and heterogeneous clinical studies have not established a benefit from broad CSF1/CSF1R-axis targeting in breast cancer, despite encouraging preclinical findings.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State in the programme card that pharmacological interruption of this axis has no established benefit in breast cancer across both modalities, and reframe the programme&#x27;s value proposition as a descriptive niche marker rather than a therapeutic nomination. If the programme is to support a therapeutic claim, it must specify which macrophage state the fibroblast CSF1 edge sustains and predict a state-selective readout, because abundance-level depletion has already been tested and did not help.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Two of the three mediating receptors in this programme are prior-mask artefacts rather than CSF1 receptors. The programme lists CSF1R, CSF2RA and CSF3R as receivers of CSF1, and the digest shows that the CSF1 to CSF2RA and CSF1 to CSF3R edges rest only on OmniPath and SIGNOR entries, that is PRIOR_RECOVERY. The primary literature states that CSF1R has exactly two ligands, CSF1 and IL-34, and that CSF2RA is the alpha subunit of the GM-CSF receptor heterodimer with CSF2RB, whose ligands are GM-CSF, IL-3 and IL-5, while CSF3R is the G-CSF receptor. No retrieved source shows CSF1 binding or activating CSF2RA or CSF3R. The consequence is that the programme&#x27;s apparent receptor breadth is illusory and all of the receiver-side weight falls on CSF1R alone, a point Phase A&#x27;s orthogonal worker reached from Human Protein Atlas cell-type bias but which can be made directly from ligand pharmacology. A spatial co-expression programme that groups CSF1 with CSF2RA and CSF3R is therefore capturing a shared myeloid expression module, not three parallel CSF1 receptor legs.</p>
+              <p class="quote-box"><code>PMID:31258629</code> (verified=True):
+              &ldquo;The receptor has two known ligands: colony stimulating factor 1 (CSF-1) and interleukin 34 (IL-34).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Drop CSF2RA and CSF3R from the mediating-receptor list for this programme, or re-label them as co-expressed myeloid markers rather than CSF1 receptors, and re-score the programme on CSF1 to CSF1R alone. If the co-expression of CSF2RA and CSF3R with CSF1R in the Xenium data is to be retained as a feature, test it against the alternative explanation that it marks a mixed mononuclear-phagocyte and neutrophil compartment, by checking whether CSF3R-positive objects in the niche also carry neutrophil markers such as S100A8 or FCGR3B rather than CD68 and CD163.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The strongest unaddressed attribution problem is not the tumour cell but the macrophage itself. In breast cancer metastasis models, CSF1 is produced by macrophages and acts on macrophages through an autocrine loop downstream of FLT1, so the receiver compartment is also a sender. Phase A catalogued tumour-cell CSF1 sources (PMID:40646332, PMID:30930117, PMID:41088408) but recorded no macrophage-autocrine source, which is the attribution alternative that a spatial co-expression method is least able to exclude: in a Xenium section, a CSF1 transcript in or on a macrophage sitting beside a fibroblast will tend to be read as a fibroblast-to-macrophage edge whenever fibroblasts are the abundant neighbour. A further collinear source is documented in human patients, where CSF1 and CSF1R are co-expressed in the tumour cells themselves, supporting an autocrine tumour-cell loop (PMID:25088194, &#x27;Interestingly, in humans, CSF1 and CSF1R are co-expressed in the tumor cells of patients 12, 23, raising the hypothesis that autocrine CSF1R signaling to tumor cells is also important in breast cancer progression.&#x27;). With three plausible CSF1 sources in the same tissue, none of which Phase A can exclude, the fibroblast sender assignment rests on segmentation and neighbourhood statistics rather than on any source-resolving measurement.</p>
+              <p class="quote-box"><code>PMID:26261265</code> (verified=True):
+              &ldquo;This response includes the important macrophage survival and differentiation factor CSF1 that, through an autocrine action in macrophages, promotes metastasis.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Require a source-resolving test before the fibroblast sender assignment is accepted: quantify CSF1 transcripts per segmented cell by annotated cell type in the same Xenium sections, and report the fraction of CSF1-positive objects that are fibroblasts against macrophages and carcinoma cells, with a segmentation-error control such as a negative-probe or cell-boundary-shift permutation. A conditional deletion comparison (fibroblast-specific against myeloid-specific Csf1 loss in a mammary carcinoma model) would settle the attribution directly; the existing fibroblast deletion result is from non-tumour liver.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme&#x27;s spatial premise, a single Fibroblast sender adjacent to a Macrophage receiver, is contradicted by the one 2026 study in the index that resolves CAF substates spatially in breast cancer. In mouse mammary tumours and human spatial transcriptomics, immunomodulatory CAFs co-localise with immune cells while myofibroblastic CAFs form a barrier around the tumour core and prevent immune infiltration, and the mCAF2 and immune-enriched neighbourhoods do not share borders with tumour-enriched neighbourhoods at either stage. Fibroblast to myeloid adjacency is therefore a property of one CAF substate, not of fibroblasts as a class, and the fibroblast compartment also contains a substate that actively excludes the receiver cell. A targeted Xenium panel that annotates one Fibroblast label averages over substates with opposite spatial relations to macrophages, so the niche-level co-occurrence the programme rests on can be produced by the immunomodulatory minority while the myofibroblastic majority does the opposite.</p>
+              <p class="quote-box"><code>PMID:41521297</code> (verified=True):
+              &ldquo;Immunomodulatory CAFs co-localized with immune cells while myofibroblastic CAFs formed a shield around the tumor core, thus preventing immune infiltration.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-run the niche assignment with the fibroblast compartment split into at least myofibroblastic and immunomodulatory substates using the markers available on the panel, and report whether the CSF1 to CSF1R neighbourhood enrichment survives within each substate separately. If the edge is carried only by the immunomodulatory substate, rename the programme accordingly; if it is uniform across substates, that is itself evidence that the signal is driven by abundance rather than by a specific sender state.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Interrupting the axis produces the opposite of the predicted functional effect in the model system closest to this indication. In mouse triple-negative mammary carcinoma, blocking G-CSF and CSF-1R together failed to reduce primary tumour growth, and the surrounding passage records that the combination significantly increased metastasis to the tumour-draining inguinal and axillary lymph nodes relative to the other treatments. Taken with the compensatory neutrophil route Phase A already logged at abstract depth (PMID:25005824), there are now two independent reports in mouse mammary carcinoma in which blocking this axis increases metastatic spread. This does not refute the existence of a fibroblast to macrophage CSF1 edge, but it refutes the directional reading that the programme is a pro-tumour module whose interruption is beneficial, and it should prevent the programme from being promoted on the strength of a therapeutic rationale.</p>
+              <p class="quote-box"><code>PMID:27141367</code> (verified=True):
+              &ldquo;Blockade of both G-CSF and CSF-1R did not reduce primary tumor growth (Fig. 7A) but partly reduced lung metastasis incidence (Fig. 7B).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Record the programme&#x27;s expected direction of effect explicitly and separately from its expected existence, and state that interruption of the axis increased lymph-node metastasis in 4T1 and increased neutrophil-driven metastasis in the model of PMID:25005824. Any follow-up perturbation should read out metastatic burden at more than one site, including draining lymph nodes, and should measure G-CSF and neutrophil infiltration as a compensation control rather than only macrophage abundance.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>One of the three claims Phase A still counts as support contains, in its own full text, a result that contradicts the use being made of it. The 2026 anti-CSF1R study cited in deep_causal_012 for the proposition that the antibody modality avoids kinase-inhibitor hepatotoxicity also reports that the antibody depleted tumour-associated macrophages without halting tumour growth, matching the earlier pexidartinib result. Macrophage depletion by this axis therefore separates cleanly from tumour control in the same paper, and the paper&#x27;s positive outcome depends on adding low-dose cyclophosphamide and checkpoint blockade. This is the pattern the contract warns about, where a sentence hides the result in the next sentences: Phase A read the safety sentence and not the efficacy sentence. It also means the receiver-side functional consequence of removing CSF1R signalling is loss of macrophages with no change in the phenotype the programme is meant to explain.</p>
+              <p class="quote-box"><code>PMID:41484081</code> (verified=True):
+              &ldquo;While SNDX-ms6352 depleted F4/80+ TAMs it did not halt tumor growth, similar to what was observed with PLX-3397.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-mark deep_causal_012 as supports_mechanism false, or withdraw it, since the source&#x27;s own efficacy result is that interrupting the receptor leg depletes macrophages without a tumour-growth consequence. If the programme wants a receiver-side functional prediction, it should predict a specific macrophage state or function, not macrophage abundance, and test it in a setting where abundance and function can be separated.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>On the ligand question Phase A has the right facts and, in my reading, the right severity. The only human breast study in the evidence set that resolves a fibroblast subset signalling to CSF1R-positive macrophages attributes the signal to IL-34 rather than CSF1 (PMID:39448199), and in the metastatic setting IL-34 from cancer cells is the required CSF1R ligand (PMID:42166785). Because CSF1R has two ligands and the retrieved spatial evidence in this tissue favours the other one, the fibroblast to CSF1R path is better supported than the fibroblast to CSF1 to CSF1R path specifically. I judge this to complicate rather than refute: IL-34 and CSF1 are not mutually exclusive, no retrieved study measured both in the same human breast sections and found CSF1 absent from fibroblasts, and the Xenium panel may not carry IL34 at all, which would make the programme&#x27;s CSF1 assignment a panel artefact rather than a refuted claim. That distinction is why no challenge in this file is marked CRITICAL.</p>
+              <p class="quote-box"><code>PMID:42166785</code> (verified=True):
+              &ldquo;Spatial transcriptomics on these brain metastases revealed that breast cancer cells produce interleukin-34 (IL34), which induces ARG1+ macrophages at the invading edge of metastases.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Check whether IL34 is on the 10x Xenium human breast carcinoma targeted panel used here. If it is absent, state in the programme card that CSF1 is the only CSF1R ligand the assay could have detected, so the attribution of the fibroblast to CSF1R edge to CSF1 is unfalsifiable on this platform and must be confirmed with an untargeted or IL34-containing assay before the ligand is named. If IL34 is present, report its fibroblast expression beside CSF1 and compare the two edges directly.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT00095862: Vaccine Therapy in Treating Patients With HER2/Neu Positive or Negative Stage IV Breast Cancer or Other HER2/Neu Positive Cancers</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT00095862</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Reason not specified in registry.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT00095862 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT03498716: A Study Comparing Atezolizumab (Anti PD-L1 Antibody) In Combination With Adjuvant Anthracycline/Taxane-Based Chemotherapy Versus Chemotherapy Alone In Patients With Operable Triple-Negative Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT03498716</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: The study was terminated by the sponsor following interim analysis as the primary endpoint of iDFS crossed the pre-specified futility boundary of hazard ratio \&gt; 1 in the Intent-to-Treat (ITT) population.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT03498716 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 WITHDRAWN trial NCT03285607: MCS110 Combined With Neoadjuvant Doxorubicin, Cyclophosphamide, and Weekly Paclitaxel in Patients With Hormone-Receptor Positive and HER2- Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT03285607</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN. whyStopped: Drug provider decided not to move forward with the study.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT03285607 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>0</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 3, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 11, &#x27;full_text_xml_sources&#x27;: 3, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 3 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "CSF1", "ensembl_id": "ENSG00000184371", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:35930670", "source_type": "pubmed", "title": "Microenvironmental sensing by fibroblasts controls macrophage population size.", "claim_text": "In mice, deleting Csf1 in PDGFR\u03b1+ fibroblast populations lowered macrophage frequency in liver, so fibroblasts can be a physiological CSF1 source for macrophages; this is a non-tumour tissue and not breast carcinoma.", "verbatim_quote": "These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:37726308", "source_type": "pubmed", "title": "The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.", "claim_text": "A network and co-culture study placed CAFs at the top of the interaction hierarchy towards TAMs in human breast tumour scRNA-seq; Csf1 is named only as a known CAF-TAM mediator in the mouse co-culture circuit, so the CSF1 link is indirect.", "verbatim_quote": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.", "verified": true, "circularity": null, "confidence": 0.4}, {"source_id": "PMID:41894563", "source_type": "pubmed", "title": "CSF1R Inhibition with Chemotherapy Relieves Systemic Immune Suppression in Patients with Metastatic Triple-Negative Breast Cancer and Boosts Anti-PD-1 Efficacy in Transgenic Mammary Tumors.", "claim_text": "In patients with metastatic TNBC, the CSF1R inhibitor pexidartinib engaged its target on the monocyte lineage; this supports the receptor leg in human disease but says nothing about fibroblasts as the CSF1 source.", "verbatim_quote": "Based on phase I PLX data (16) and CSF1\u2019s role in monocyte maturation and circulating CSF1 levels (33), monotherapy rapidly reduced CD14dimCD16hi nonclassical monocytes in 95% of evaluable patients at C1D1 (P < 0.001), confirming target engagement.", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "CSF1R", "ensembl_id": "ENSG00000182578", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:35930670", "source_type": "pubmed", "title": "Microenvironmental sensing by fibroblasts controls macrophage population size.", "claim_text": "In mice, deleting Csf1 in PDGFR\u03b1+ fibroblast populations lowered macrophage frequency in liver, so fibroblasts can be a physiological CSF1 source for macrophages; this is a non-tumour tissue and not breast carcinoma.", "verbatim_quote": "These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:37726308", "source_type": "pubmed", "title": "The tumor microenvironment shows a hierarchy of cell-cell interactions dominated by fibroblasts.", "claim_text": "A network and co-culture study placed CAFs at the top of the interaction hierarchy towards TAMs in human breast tumour scRNA-seq; Csf1 is named only as a known CAF-TAM mediator in the mouse co-culture circuit, so the CSF1 link is indirect.", "verbatim_quote": "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232.", "verified": true, "circularity": null, "confidence": 0.4}, {"source_id": "PMID:41894563", "source_type": "pubmed", "title": "CSF1R Inhibition with Chemotherapy Relieves Systemic Immune Suppression in Patients with Metastatic Triple-Negative Breast Cancer and Boosts Anti-PD-1 Efficacy in Transgenic Mammary Tumors.", "claim_text": "In patients with metastatic TNBC, the CSF1R inhibitor pexidartinib engaged its target on the monocyte lineage; this supports the receptor leg in human disease but says nothing about fibroblasts as the CSF1 source.", "verbatim_quote": "Based on phase I PLX data (16) and CSF1\u2019s role in monocyte maturation and circulating CSF1 levels (33), monotherapy rapidly reduced CD14dimCD16hi nonclassical monocytes in 95% of evaluable patients at C1D1 (P < 0.001), confirming target engagement.", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "CSF2RA", "ensembl_id": "ENSG00000198223", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:40833415", "source_type": "pubmed", "title": "Macrophage TBK1 signaling drives the development and outgrowth of breast cancer brain metastasis.", "claim_text": "In mouse breast-to-brain metastasis models, GM-CSF comes from TAMs and CSF2RA acts on cancer cells, the reverse of the macrophage-receiver direction; no CSF1 binding to CSF2RA is shown.", "verbatim_quote": "The results showed that depletion of CSF2R in breast cancer cells reduced brain metastasis (Fig. 5J) and extended the survival (Fig. 5K).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "HPA:ENSG00000119535", "source_type": "registry", "title": "Human Protein Atlas gene record: CSF3R", "claim_text": "In Human Protein Atlas single-cell RNA data CSF3R is neutrophil-enriched (CSF2RA is dendritic cell, mononuclear phagocyte and neutrophil group-enriched), so two of the three listed receptors are not macrophage-specific and the macrophage receiver attribution rests on CSF1R alone.", "verbatim_quote": "\"RNA single cell type specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Syncytiotrophoblasts\": \"3368.2\"}", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "Fixture:nc_09_hbc_csf1_csf1r_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CSF1_ligand_receptor_GP persists after compositional conditioning and correlates with tam_infiltration_grade across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "CSF3R", "ensembl_id": "ENSG00000119535", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:25005824", "source_type": "pubmed", "title": "The promotion of breast cancer metastasis caused by inhibition of CSF-1R/CSF-1 signaling is blocked by targeting the G-CSF receptor.", "claim_text": "Abstract only: in mouse mammary tumours CSF-1R or CSF-1 blockade raised G-CSF and neutrophils and enhanced metastasis, reversed by anti-G-CSFR; the CSF3R arm behaves as a compensatory neutrophil axis, not as a receptor for fibroblast CSF1.", "verbatim_quote": "Neutralizing antibody against the G-CSF receptor, which regulates neutrophil development and function, reduced the enhanced metastasis and neutrophil numbers that resulted from CSF-1R blockade.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:25005824", "source_type": "pubmed", "title": "The promotion of breast cancer metastasis caused by inhibition of CSF-1R/CSF-1 signaling is blocked by targeting the G-CSF receptor.", "claim_text": "Blocking CSF-1R or CSF-1 in mouse breast cancer raised G-CSF and neutrophils and enhanced metastasis, and G-CSF receptor blockade reversed it: a compensatory CSF3R-dependent route that argues against CSF1R blockade as a stand-alone intervention.", "verbatim_quote": "The blockade of CSF-1R or CSF-1 led to increased levels of serum G-CSF, increased frequency of neutrophils in the primary tumor and in the metastasis-associated lung, as well as increased numbers of neutrophils and Ly6C(hi) monocytes in the peripheral blood.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "HPA:ENSG00000119535", "source_type": "registry", "title": "Human Protein Atlas gene record: CSF3R", "claim_text": "In Human Protein Atlas single-cell RNA data CSF3R is neutrophil-enriched (CSF2RA is dendritic cell, mononuclear phagocyte and neutrophil group-enriched), so two of the three listed receptors are not macrophage-specific and the macrophage receiver attribution rests on CSF1R alone.", "verbatim_quote": "\"RNA single cell type specific nCPM\": {\"Neutrophils\": \"4994.3\", \"Syncytiotrophoblasts\": \"3368.2\"}", "verified": true, "circularity": null, "confidence": 0.55}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
