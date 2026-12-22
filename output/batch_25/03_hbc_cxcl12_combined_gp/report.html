@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: CXCL12_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: CXCL12_ligand_receptor_GP</h1>
+          <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 14 MAJOR adversarial findings.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Fibroblast</code> &rarr;
+            <code>CXCL12 / ACKR3, CD4, CXCR3, CXCR4, DPP4, ITGA4, ITGA5, ITGAV, ITGB1, ITGB3</code> &rarr;
+            <code>CD4+T</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">11 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">28 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>ccf414eec0bb75...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (11 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (28)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: CXCL12_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: FB-Lymphoid   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: ccf414eec0bb</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Fibroblast (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">CD4+T (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Endothelial (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Fibroblast</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">CXCL12</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">CXCL12 -&gt; ACKR3 / CD4 / CXCR3 / CXCR4 / DPP4 / ITGA4 / ITGA5 / ITGAV / ITGB1 / ITGB3</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: The only</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  randomised Phase 3 test of CXCR4 antagonism</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  in HER2-negative locally ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MINOR] clinical failure or safety: The same</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  registry record is the only human</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  tolerability data for a CXCR4 antag...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">CD4+T</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">ACKR3</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">CD4</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">CXCR3</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=1.04 (p=0.0007), Progression rho=0.68 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (11)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: FB-Lymphoid <code>xenium_human_breast_cancer_fb_lymphoid</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_03_hbc_cxcl12_combined_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.04 (empirical p=0.0007 at 30.0 um), progression Spearman rho=0.68&rdquo;</li><li><code>PMID:39545420</code> (verified=True): &ldquo;CXCL12-rich CAFs can impede CXCR4-expressing T cells from accessing tumor cells, hindering T cell infiltration.&rdquo;</li><li><code>PMID:42935956</code> (verified=True): &ldquo;the correlation between CXCL12 and ITGAV, FAP, and ITGB1 remained positive&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (CXCL12) adjacent to CD4+T.</p>
+                <ul class="quote-list"><li><code>PMID:39545420</code> <span class="tag-ok">verified=True</span>: &ldquo;CXCL12-rich CAFs can impede CXCR4-expressing T cells from accessing tumor cells, hindering T cell infiltration.&rdquo;</li><li><code>PMID:42935956</code> <span class="tag-ok">verified=True</span>: &ldquo;the correlation between CXCL12 and ITGAV, FAP, and ITGB1 remained positive&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>CD4+T</strong> <code>CL:0000624</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing ACKR3, CD4, CXCR3, CXCR4, DPP4, ITGA4, ITGA5, ITGAV, ITGB1, ITGB3 with intrinsic CXCL12_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:39545420</code> <span class="tag-ok">verified=True</span>: &ldquo;CXCL12-rich CAFs can impede CXCR4-expressing T cells from accessing tumor cells, hindering T cell infiltration.&rdquo;</li><li><code>PMID:41902967</code> <span class="tag-ok">verified=True</span>: &ldquo;CXCL12 inhibited the expression and secretion of CXCL10, further inhibiting T lymphocyte infiltration&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: CXCL12_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 14 MAJOR adversarial findings.</p>
+                  <ul class="quote-list"><li><strong>CXCL12</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:39545420, verified=True] &ldquo;CXCL12-rich CAFs can impede CXCR4-expressing T cells from accessing tumor cells, hindering T cell infiltration.&rdquo;</span></li><li><strong>ACKR3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:39545420, verified=True] &ldquo;CXCL12-rich CAFs can impede CXCR4-expressing T cells from accessing tumor cells, hindering T cell infiltration.&rdquo;</span></li><li><strong>CD4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:25917087, verified=True] &ldquo;CXCL12 signaling cooperates to build the IS and to maintain adhesive contacts between APC and T cells&rdquo;</span></li><li><strong>CXCR3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OMNIPATH:CXCL12-ADRA2A, verified=True] &ldquo;P48061	P08913	CXCL12	ADRA2A	True	False	False&rdquo;</span></li><li><strong>CXCR4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:39545420, verified=True] &ldquo;CXCL12-rich CAFs can impede CXCR4-expressing T cells from accessing tumor cells, hindering T cell infiltration.&rdquo;</span></li><li><strong>DPP4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:31140748, verified=True] &ldquo;stained negative or negligible for CD26 in 118 out of 193 (61.1%) tumors&rdquo;</span></li><li><strong>ITGA4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:15872091, verified=True] &ldquo;The chemokine CXCL12 promotes T lymphocyte adhesion mediated by the integrin alpha4beta1.&rdquo;</span></li><li><strong>ITGA5</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OMNIPATH:CXCL12-CD4, verified=True] &ldquo;P48061	P01730	CXCL12	CD4	True	False	False&rdquo;</span></li><li><strong>ITGAV</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42935956, verified=True] &ldquo;the correlation between CXCL12 and ITGAV, FAP, and ITGB1 remained positive&rdquo;</span></li><li><strong>ITGB1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42935956, verified=True] &ldquo;the correlation between CXCL12 and ITGAV, FAP, and ITGB1 remained positive&rdquo;</span></li><li><strong>ITGB3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OMNIPATH:CXCL12-CD4, verified=True] &ldquo;P48061	P01730	CXCL12	CD4	True	False	False&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Endothelial</strong> <code>CL:0000115</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_03_hbc_cxcl12_combined_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.04 (empirical p=0.0007 at 30.0 um), progression Spearman rho=0.68&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (11 genes):</strong> CXCL12, ACKR3, CD4, CXCR3, CXCR4, DPP4, ITGA4, ITGA5, ITGAV, ITGB1, ITGB3</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Protein-level support for this programme is read asymmetrically, as the contract requires for a secreted paracrine ligand. CXCL12 is a secreted chemokine, and Human Protein Atlas core immunohistochemistry calls its protein cell type enrichment in smooth muscle cells and its protein tissue enrichment in blood vessel and skin, with no breast fibroblast call. That absence is not treated as a veto and the programme is not scored down for it: a chemokine that is secreted to blood is expected to be depleted in the producing cell and enriched where it is immobilised, so antibody staining in the sender cell is a weak instrument. The positive protein-level evidence is therefore taken from the receiving and structural arms. First, quantitative immunohistochemistry in 104 early luminal breast carcinomas (PMID:32665033) stains the CAF-S1 sender state with FAP, alpha smooth muscle actin, CD29 which is the programme member ITGB1, and PDGFR beta, and counts CD4+ T lymphocytes almost entirely at the fibroblastic stromal surface rather than in the epithelium, so the fibroblast to CD4+ T cell adjacency the programme encodes is visible at protein level. Second, Human Protein Atlas core data place CXCR4 protein in lymphoid tissue and call CXCR4 transcript enrichment in breast tissue specifically to T cells. Third, Costa and colleagues (PMID:29455927) resolved the CAF-S1 to CD4+CD25+ T lymphocyte axis by flow cytometry and immunohistochemistry on protein markers including DPP4, another programme member. CPTAC and PDC proteomics could not be queried from this session because the Proteomic Data Commons host is blocked by the session network policy, so mass-spectrometry corroboration of CXCL12 and CXCR4 abundance in breast tumour proteomes is an acknowledged gap rather than a negative result.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Characterizing tertiary lymphoid structures associated single-cell atlas in breast cancer patients.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a breast cancer single-cell atlas of tertiary lymphoid structure associated regions, the whole fibroblast to CXCL12 to CXCR4 to T lymphocyte module is recovered as the dominant CXCL-family interaction, with APOD+ and CCL21+ fibroblasts as the sending compartment and several CD4+ and CD8+ T cell states, including IL7R+ regulatory T cells and CXCL13+ follicular helper T cells, as receivers.</p>
+          <p class="quote-box"><code>PMID:39806382</code> (verified=True, confidence=0.86):
+          &ldquo;the CXCL12-CXCR4 ligand-receptor pair exhibited the stronger signal intensity, which suggests that these two types of fibroblasts primarily recruit KRT86+ CD8+ T cells, IL7R+ regulatory T cells&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Fibroblast Heterogeneity and Immunosuppressive Environment in Human Breast Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>An independent, flow-cytometry-defined fibroblast taxonomy of human breast cancer recovers the same module unit: the CAF-S1 subset secretes CXCL12 and acts on CD4+CD25+ T lymphocytes, and two further receptors carried by this programme, DPP4 and the retention molecules, operate in the same multi-step mechanism, so the ligand and several receptors co-occur in one sender to receiver axis.</p>
+          <p class="quote-box"><code>PMID:29455927</code> (verified=True, confidence=0.84):
+          &ldquo;By secreting CXCL12, CAF-S1 attracts CD4+CD25+ T lymphocytes and retains them by OX40L, PD-L2, and JAM2. Moreover, CAF-S1 increases T lymphocyte survival and promotes their differentiation into CD25HighFOXP3High, through B7H3, CD73, and DPP4.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-Cell Analysis Reveals Fibroblast Clusters Linked to Immunotherapy Resistance in Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>At single-cell resolution the sending compartment of this programme is not one cell type but eight CAF-S1 clusters in breast cancer, so a fibroblast-level programme assignment aggregates transcriptionally distinct fibroblast states, and the module should be read as a state-restricted rather than a pan-fibroblast programme.</p>
+          <p class="quote-box"><code>PMID:32434947</code> (verified=True, confidence=0.72):
+          &ldquo;Here, we identify 8 CAF-S1 clusters by analyzing more than 19,000 single CAF-S1 fibroblasts from breast cancer. We validate the five most abundant clusters by flow cytometry and in silico analyses in other cancer types, highlighting their relevance.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Cancer-associated fibroblast heterogeneity in axillary lymph nodes drives metastases in breast cancer through complementary mechanisms.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>The CXCL12-bearing CAF-S1 state recurs in a second anatomical compartment of the same disease, the metastatic axillary lymph node, which shows that the sender side of the module is a reproducible fibroblast state across breast cancer sites rather than a single-cohort artefact. The functional readout reported here is nevertheless on cancer cells, not on CD4+ T cells.</p>
+          <p class="quote-box"><code>PMID:31964880</code> (verified=True, confidence=0.66):
+          &ldquo;While CAF-S1 stimulate cancer cell migration and initiate an epithelial-to-mesenchymal transition through CXCL12 and TGFβ pathways&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A subset of activated fibroblasts is associated with distant relapse in early luminal breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Protein-level immunohistochemistry in 104 early luminal breast carcinomas places CD4+ T lymphocytes overwhelmingly at the fibroblastic stromal surface rather than in the epithelium, which corroborates the fibroblast to CD4+ T cell adjacency this programme encodes, but in the same cohort CAF-S1 enrichment accompanies fewer, not more, stromal CD4+ T lymphocytes, so the module&#x27;s directionality is not uniform across breast carcinoma subtypes.</p>
+          <p class="quote-box"><code>PMID:32665033</code> (verified=True, confidence=0.78):
+          &ldquo;the proportion of CD4+ T lymphocytes at the surface of the stroma was significantly lower in cases than in controls&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell multi-omics deciphers the myofibro-inflammatory program of cancer-associated fibroblasts in triple-negative breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A 2026 single-cell RNA and ATAC multi-omic dissection of breast cancer fibroblasts independently recovers CXCL12 as a defining marker of the inflammatory and hybrid myofibro-inflammatory fibroblast states, confirming that the ligand side of this programme marks a discrete, reproducible fibroblast module and not diffuse stromal expression.</p>
+          <p class="quote-box"><code>PMID:42436124</code> (verified=True, confidence=0.80):
+          &ldquo;iCAFs were distinguished by high expression of immunomodulatory factors such as IL6 and CXCL12; dCAFs were uniquely characterized by SCRG1 expression; myCAFs exhibited elevated levels of matrix-remodeling and activation markers including FAP and PDPN; whereas the my_iCAF subtype displayed a hybrid signature prominently featuring CXCL12, ACTA2, FAP, and PDGFRB&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>The CXCL12/CXCR4 axis in breast cancer-associated fibroblasts: a transcriptome analysis and systematic literature review.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A 2026 secondary analysis of 101 breast fibroblast transcriptomes finds CXCR4 raised in the fibroblasts themselves and CXCL12 positively co-expressed with ITGAV and ITGB1, two integrin receptors carried by this programme. The module&#x27;s receptor arm is therefore partly resident in the sender cell, so a programme score built from CXCL12 together with CXCR4 and integrin receptors can be satisfied by fibroblast-autonomous signalling without any CD4+ T cell involvement.</p>
+          <p class="quote-box"><code>PMID:42935956</code> (verified=True, confidence=0.70):
+          &ldquo;Elevated levels of CXCR4 were identified exclusively in CAF (22.7%, FDR = 5.98 × 10−4) and were associated with the CAF-S3 and CAF-S4 fibroblast phenotypes. At CXCR4High levels, the correlation between CXCL12 and TGFB1 became negative, while the correlation between CXCL12 and ITGAV, FAP, and ITGB1 remained positive.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data, CXCL12 (ENSG00000107562), tissue and single cell type sections</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">DATABASE</span>
+          </div>
+          <p>Human Protein Atlas core data assign CXCL12 transcript enrichment to fibroblasts in every tissue for which a cell type enrichment is called, and place the gene in the mesenchymal single cell expression cluster, which supports the programme&#x27;s fibroblast sender assignment from a source entirely independent of the OmniPath prior mask.</p>
+          <p class="quote-box"><code>HPA:ENSG00000107562</code> (verified=True, confidence=0.74):
+          &ldquo;&quot;RNA tissue cell type enrichment&quot;: [&quot;Kidney - Fibroblasts&quot;, &quot;Liver - Hepatic stellate cells&quot;, &quot;Lung - Fibroblasts_2&quot;, &quot;Minor Salivary Gland - Fibroblasts&quot;, &quot;Prostate - Fibroblasts&quot;, &quot;Skeletal muscle - Fibroblasts&quot;, &quot;Stomach - Fibroblasts&quot;]&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data, CXCR4 (ENSG00000121966), tissue and single cell type sections</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">DATABASE</span>
+          </div>
+          <p>Human Protein Atlas core data call CXCR4 transcript enrichment in breast tissue specifically to T cells, which is tissue-matched, cell-type-resolved corroboration of the receiving arm of this programme in breast tissue from a source independent of the OmniPath prior mask. The same record reports CXCR4 protein as not detected by immunohistochemistry outside lymphoid tissue, which is a limit of the antibody evidence rather than a contradiction.</p>
+          <p class="quote-box"><code>HPA:ENSG00000121966</code> (verified=True, confidence=0.71):
+          &ldquo;&quot;RNA tissue cell type enrichment&quot;: [&quot;Adipose subcutaneous - T-cells&quot;, &quot;Adipose visceral - T-cells&quot;, &quot;Breast - T-cells&quot;, &quot;Colon - T-cells&quot;, &quot;Kidney - T-cells&quot;, &quot;Prostate - T-cells&quot;, &quot;Skin - T-cells&quot;, &quot;Spleen - B-cells (Spleen)&quot;, &quot;Thyroid gland - T-cells&quot;]&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The only randomised Phase 3 test of CXCR4 antagonism in HER2-negative locally recurrent or metastatic breast cancer (balixafortide plus eribulin against eribulin alone, 432 participants enrolled) was halted early for failing its primary endpoint. The registry results report independently reviewed median progression-free survival in the second-line-plus population of 3.5 months with balixafortide plus eribulin against 4.0 months with eribulin alone (hazard ratio 1.10, 96 per cent confidence interval 0.85 to 1.41, p = 0.445), and a third-line-plus overall survival hazard ratio of 1.08. It removes any claim of clinical validation for the CXCR4 arm of this programme in invasive breast carcinoma. It is graded MAJOR and not CRITICAL because the regimen was a cytotoxic combination with no immune partner and no stratification by CXCL12 or T cell state, so it does not test the fibroblast to CD4+ T cell exclusion mechanism and does not refute the niche itself.</p>
+              <p class="quote-box"><code>NCT03786094</code> (verified=True):
+              &ldquo;&quot;paramType&quot;:&quot;Hazard Ratio (HR)&quot;,&quot;paramValue&quot;:&quot;1.10&quot;,&quot;ciPctValue&quot;:&quot;96&quot;,&quot;ciNumSides&quot;:&quot;TWO_SIDED&quot;,&quot;ciLowerLimit&quot;:&quot;0.85&quot;,&quot;ciUpperLimit&quot;:&quot;1.41&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Withdraw any wording that treats Phase 3 balixafortide as clinical precedence for this programme. Restrict a CXCR4 claim to an immune-combination setting and require a pre-registered test stratified by stromal CXCL12 and intratumoural CD4+ T cell density before any efficacy claim is made.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The same registry record is the only human tolerability data for a CXCR4 antagonist in breast cancer in the evidence set. Infusion related reactions were reported in 95 of 218 participants on balixafortide plus eribulin (group EG000) and none of 204 on eribulin alone (group EG001), with serious infusion related reactions in 5 against 0, and all-cause deaths in 17 of 218 against 13 of 204. Phase A correctly notes that the empty Open Targets safetyLiabilities field is an absence of recorded liabilities and not clearance; this record is the missing human signal. The reactions may be product specific to the cyclic peptide rather than an on-target class effect, so this is a tolerability limit and not evidence against the programme.</p>
+              <p class="quote-box"><code>NCT03786094</code> (verified=True):
+              &ldquo;&quot;stats&quot;:[{&quot;groupId&quot;:&quot;EG000&quot;,&quot;numAffected&quot;:95,&quot;numAtRisk&quot;:218},{&quot;groupId&quot;:&quot;EG001&quot;,&quot;numAffected&quot;:0,&quot;numAtRisk&quot;:204}]&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add infusion-reaction handling and a non-peptide or antibody CXCR4 modality comparison to the experimental plan, and report registry adverse event data alongside Open Targets safety fields.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>NCT05103917 is the one registered human test combining a CXCR4 antagonist (mavorixafor, X4P-001) with PD-1 blockade (toripalimab) in locally advanced or metastatic triple negative breast cancer, which is the clinical form of the immune-exclusion rationale. It was terminated with 12 participants enrolled (reason given only as &#x27;Sponsor decision&#x27;) and no posted results. It is uninformative on efficacy, so it neither supports nor refutes the programme, but it means the immune-combination rationale in breast cancer has no human data.</p>
+              <p class="quote-box"><code>NCT05103917</code> (verified=True):
+              &ldquo;&quot;overallStatus&quot;:&quot;TERMINATED&quot;,&quot;whyStopped&quot;:&quot;Sponsor decision&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State plainly that the preclinical CXCR4 plus anti-PD-1 rationale has no completed human breast cancer test, and design an adequately powered biomarker-selected window or Phase 2 study before claiming tractability.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>NCT04826016 was a Phase Ib/II study to optimise balixafortide (POL6326) with nab-paclitaxel or eribulin in HER2-negative advanced breast cancer. It was withdrawn before enrolment (0 participants, reason &#x27;Funder decision&#x27;). It is the registered follow-on to the balixafortide Phase 3 programme (NCT03786094); the registry gives no reason beyond the funder decision, so no inference about why is drawn. It contains no efficacy or safety data and is graded MINOR.</p>
+              <p class="quote-box"><code>NCT04826016</code> (verified=True):
+              &ldquo;&quot;overallStatus&quot;:&quot;WITHDRAWN&quot;,&quot;whyStopped&quot;:&quot;Funder decision&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite this record as clinical precedence; treat it as an abandoned follow-up with no data.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>NCT05465590 was a Phase 1 pharmacokinetic and safety study of MB1707, a paclitaxel-conjugated CXCR4 antagonist, in advanced solid tumours that lists breast cancer among its conditions. It was withdrawn with 0 participants (reason &#x27;The study was terminated due to Sponsor decision&#x27;), with start and completion dates that were only estimated. It carries no data and adds to the pattern of CXCR4-directed breast cancer studies that did not proceed. Graded MINOR.</p>
+              <p class="quote-box"><code>NCT05465590</code> (verified=True):
+              &ldquo;&quot;overallStatus&quot;:&quot;WITHDRAWN&quot;,&quot;whyStopped&quot;:&quot;The study was terminated due to Sponsor decision&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Record as a non-informative withdrawn study; do not count towards clinical tractability.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>DPP4 is one of the ten programme receptors, and deep_causal_009 infers that an approved DPP4 inhibitor would raise CXCL12 signalling in tissue. The only in-indication human exposure data retrieved are an observational SEER-Medicare analysis of 16,085 breast cancer patients with type 2 diabetes, in which DPP4 inhibitor use showed no survival association (hazard ratio 1.07, 95 per cent confidence interval 0.93 to 1.25). The study is confounded and cannot show mechanism, but it gives no clinical support to the proposed in-tissue consequence of DPP4 inhibition, and Phase A already notes that all 21 DPP4 clinical candidates are metabolic.</p>
+              <p class="quote-box"><code>PMID:32296640</code> (verified=True):
+              &ldquo;in BC cohort, OS did not favor the patients taking DPP4i with HR 1.07 (95% CI: 0.93-1.25,&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Treat DPP4 as a modulator of CXCL12 and CXCL10 truncation, not as a tractable receptor arm, and test tissue CXCL12 integrity directly (for example truncated against intact CXCL12 by mass spectrometry) in DPP4 inhibitor exposed breast tumours.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>deep_lit_010 is the only clinical-grade efficacy source for the CXCL12 to CXCR4 axis, and it describes the first stage of a single-arm trial in 11 patients with metastatic pancreatic cancer, given with PD-1 blockade and chemotherapy and with no comparator (the randomised comparison is described as ongoing). The 64 per cent partial response figure therefore comes from 11 patients, in a different indication, and cannot establish tractability or efficacy in invasive breast carcinoma, where the randomised CXCR4 test was null (NCT03786094).</p>
+              <p class="quote-box"><code>PMID:42811017</code> (verified=True):
+              &ldquo;single-arm phase 2 clinical trial combining CXCR4 inhibition (motixafortide), PD-1 blockade (cemiplimab), and chemotherapy (gemcitabine/nab-paclitaxel [GN]; MCGN) in 11 treatment-naïve patients with metastatic PDA&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Report the denominator (11 patients) and indication with the response rate, and weight this source as pancreatic hypothesis-generating evidence only.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand Or Bystander</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>CXCR3 is a programme receptor, but no primary source retrieved by Phase A shows CXCL12 binding CXCR3. In murine triple negative breast cancer, CXCL10 acting through CXCR3 is the axis that holds tumours in immune-controlled dormancy (silencing Cxcl10 or blocking CXCR3 gave early onset and rapid growth in immunocompetent mice, with reduced CD4+ and CD8+ T cell infiltration reported in the same abstract). PMID:41902967, used for deep_lit_004, itself reports that CXCL12 acts on T lymphocyte infiltration by suppressing CXCL10. A programme score containing CXCR3 and DPP4 can therefore be driven by CXCL10 and related T cell chemokines, and any T cell phenotype attributed to fibroblast CXCL12 may be CXCL10 mediated.</p>
+              <p class="quote-box"><code>PMID:41617729</code> (verified=True):
+              &ldquo;Genetic silencing of Cxcl10 in dormant cells or pharmacological blockade of CXCR3 in vivo led to early tumor onset and rapid growth in immunocompetent mice.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add CXCL9, CXCL10 and CXCL11 expression and CXCR3 occupancy as covariates in the niche model, and run a CXCL10 neutralisation arm alongside CXCL12 blockade; remove CXCR3 from the mediating receptor set unless CXCL12 binding is shown by a primary binding study.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligand Or Bystander</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>ACKR3 (reported here as CXCR7) is described as a specific scavenger of both CXCL12 and CXCL11 that internalises and degrades them, and the same abstract&#x27;s background describes it as failing to couple to G proteins while noting that its function has been controversial. On the evidence of this source it therefore acts as a sink that lowers CXCL12 available to CXCR4 and that competes with CXCL11, rather than as a second activating signalling arm. deep_causal_005 treats the SIGNOR relation as an up-regulating arm, and deep_lit_013 treats ACKR3 as a decoy modifier; the stimulatory sign in the prior is the weaker reading. Graded MINOR because Phase A already records beta-arrestin only recruitment.</p>
+              <p class="quote-box"><code>PMID:20161793</code> (verified=True):
+              &ldquo;CXCR7 acts as specific scavenger for CXCL12 and CXCL11 mediating effective ligand internalization and targeting of the chemokine cargo for degradation.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Model ACKR3 as a CXCL12 and CXCL11 sink with a negative effective sign on CXCR4 signalling, and quantify ACKR3 on receiver and bystander cells before assigning a receptor role.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligand Or Bystander</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>Macrophage migration inhibitory factor (MIF) is reported to be a functional CXCR4 ligand that triggers chemotaxis and arrest of monocytes and T cells and competes with cognate ligands for CXCR4 binding. MIF is not in the programme&#x27;s ligand list, yet CXCR4 is its principal receptor arm. A TNBC single-cell communication analysis (PMID:42870830) also reports MIF acting through CD74 and CXCR4 in tumour to fibroblast signalling. CXCR4 occupancy and T cell movement on CXCR4 cannot therefore be assigned to fibroblast CXCL12 without ligand-specific perturbation. The mechanistic source is atherosclerosis, so MINOR.</p>
+              <p class="quote-box"><code>PMID:17435771</code> (verified=True):
+              &ldquo;MIF competed with cognate ligands for CXCR4 and CXCR2 binding&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Include MIF and CD74 expression in the receiver model and test CXCL12 neutralisation against MIF inhibition separately in a breast carcinoma co-culture with CD4+ T cells.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cell Type Misattribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The full text behind deep_lit_001 and deep_lit_002 states that fibroblast CXCL12 also signals to CXCR4 on tumour cells and monocytes, and the interaction in those receiver populations fell together with the T cell interaction. Its functional T cell readouts (infiltration and cytotoxic activity) are reported mainly for CD8+ T cells, the coculture migration assay in Figure 4K refers to T cells without naming a subset, and the string CD4 occurs in the full text only inside the pan-leukocyte marker CD45, so CD4+ T cells are never resolved as a receiver. The quoted sentence in deep_lit_001 is a Discussion statement about CXCL12-rich CAFs in general, not a measured CD4+ T cell result. The receiver attribution to CD4+ T cells is therefore not supported by this source.</p>
+              <p class="quote-box"><code>PMID:39545420</code> (verified=True):
+              &ldquo;Furthermore, the interaction between fibroblast-derived CXCL12 and CXCR4 on tumor cells and monocytes also decreased notably following IGF2 loss.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Run a swapped-receiver control with CXCR4 conditional deletion in CD4+ T cells, CD8+ T cells, monocytes and tumour cells separately, and report CXCL12 dependent effects per receiver population.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cell Type Misattribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The spatial transcriptomics in PMID:39545420 was run on tumour tissue from patients with colon adenocarcinoma (COAD), and Figure 4E is also a COAD analysis; the breast evidence in the paper is murine EO771 single-cell data plus a TNBC immunohistochemistry cohort. deep_lit_001 describes &#x27;breast and colorectal tumour tissue analysed by paired spatial and single-cell transcriptomics&#x27;, and deep_lit_002 presents the spatial CXCL12 to CXCR4 edge as a dose-responsive read-out. The spatial peripheral positioning and edge are therefore colorectal, and the comparison is between IGF2-high and IGF2-low tumours, not a titration of CXCL12.</p>
+              <p class="quote-box"><code>PMID:39545420</code> (verified=True):
+              &ldquo;we conducted spatially resolved transcriptomics (stRNA-Seq) analysis on the IGF2hi and IGF2lo tumor tissues from patients with COAD.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Replicate the peripheral fibroblast positioning and CXCL12 to CXCR4 edge in human invasive breast carcinoma on an imaging-based platform with CD4 resolved, before assigning the finding to this niche.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Upstream Collinearity</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The manipulated variable in PMID:39545420 is IGF2 (knockout, conditional knockout and IGF1R inhibition), which lowers CXCL12 and PD-L1 together through PI3K/AKT and also changes CAF proliferation and collagen deposition. The CXCL12 contribution is separated from PD-L1 only by neutralising antibodies in a coculture migration assay. deep_lit_002 states that the edge weakens &#x27;when fibroblast CXCL12 output is reduced&#x27;, which misstates the intervention: the dose-response is to IGF2, with CXCL12, PD-L1 and matrix co-varying. CXCL12-specific effects are not isolated in vivo.</p>
+              <p class="quote-box"><code>PMID:39545420</code> (verified=True):
+              &ldquo;we hypothesized that IGF2 might elevate the expression of CXCL12 and PD-L1 on CAFs, consequently hindering the infiltration and activity of T cells&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Test fibroblast-restricted CXCL12 deletion with IGF2, PD-L1 and collagen held constant (for example CXCL12 knockout against IGF2 rescue by CXCL12 re-expression), and include IGF2 and PD-L1 expression as covariates in the programme model.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cell Type Misattribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In triple negative breast cancer, CAF-derived CXCL12 acting on CXCR4 recruits monocytes that become immunosuppressive lipid-associated macrophages, which inhibit T cell activation. Monocytes and macrophages are therefore a documented competing receiver for the same ligand and receptor, and PMID:39939722 likewise attributes the benefit of CXCR4 inhibition mainly to reduced myeloid derived suppressor cell activity. A fibroblast CXCL12 to CXCR4 signal in a breast niche cannot be assigned to CD4+ T cells without excluding the myeloid receiver.</p>
+              <p class="quote-box"><code>PMID:35862581</code> (verified=True):
+              &ldquo;Altogether, these data suggest an inflammation model whereby monocytes recruited to the tumor via the CAF-driven CXCL12-CXCR4 axis acquire protumorigenic LAM capacities to support an immunosuppressive microenvironment.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Deplete or genetically remove CXCR4 in monocytes and macrophages and in CD4+ T cells in separate arms of a breast carcinoma co-culture or orthotopic model, and compare effects on CD4+ T cell positioning and function.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Cell Type Misattribution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>In the source behind deep_lit_006, the immunosuppressive effect depends on CXCR4 signalling in alpha-SMA-positive stromal cells, which include pericytes as well as cancer-associated fibroblasts, and the effect runs through reduced desmoplasia, solid stress and vessel decompression. The receiver is therefore the stromal cell itself and the T cell benefit is downstream of matrix remodelling, not a direct fibroblast CXCL12 to CD4+ T cell chemokine edge. The abstract also reports increased cytotoxic T lymphocyte infiltration, not a CD4+ T cell result.</p>
+              <p class="quote-box"><code>PMID:30700545</code> (verified=True):
+              &ldquo;which include cancer-associated fibroblasts as well as other cells such as pericytes.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Separate stromal-autonomous CXCR4 effects from T cell-intrinsic effects using cell-type-specific CXCR4 deletion in pericytes, fibroblasts and CD4+ T cells.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cell Type Misattribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>This is the one genetic test retrieved in which CXCL12 is removed from fibroblasts only (conditional allele with a fibroblast-specific Cre) in mammary tumour models. Tumour onset was delayed and distant metastasis reduced, and the mechanism reported is recruitment of endothelial precursor cells and increased vascular permeability that aids tumour cell intravasation, and the abstract reports no T cell readout. Fibroblast-derived CXCL12 in breast cancer therefore has an in vivo receiver (endothelial lineage) and a phenotype (metastasis) that the CD4+ T cell hypothesis does not account for, and a CXCL12 targeted at this niche could act through this endothelial arm instead.</p>
+              <p class="quote-box"><code>PMID:29720724</code> (verified=True):
+              &ldquo;Furthermore, our studies revealed CXCL12 enhances permeability by recruiting endothelial precursor cells and decreasing endothelial tight junction and adherence junction proteins.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Repeat fibroblast-restricted CXCL12 deletion in a breast carcinoma model with CD4+ T cell depletion and with endothelial CXCR4 deletion, and read out T cell positioning, vascular permeability and metastasis in the same animals.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Cell Type Misattribution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The authors of PMID:42935956 state that the bulk RNA-seq correlation analysis could not determine whether CXCR4 and CXCL12 are co-expressed in the same cell and that their observations are hypothesis generating. The same source also reports that most of the literature does not separate autocrine from paracrine signalling. It is cited three times (deep_lit_003, deep_causal_015 and deep_orth_008) and is the only retrieved support for ITGAV membership (ITGB1 also has the in vitro adhesion source), yet it counts as one source and cannot place the receptor on a CD4+ T cell. It also permits a fibroblast-autonomous reading of the programme score.</p>
+              <p class="quote-box"><code>PMID:42935956</code> (verified=True):
+              &ldquo;our observations, based on correlations, should be interpreted as generating a hypothesis rather than serving as direct evidence.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Replace bulk correlation with single-cell or spatial co-localisation of CXCL12 and each integrin receptor in fibroblasts and CD4+ T cells, and count this source once in independence tallies.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cell Type Misattribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In the TLS-associated atlas used for deep_orth_001 and deep_orth_002, the fibroblast CXCL12 to CXCR4 signal is attributed mainly to CD8+ T cell states and B cells, with two CD4-lineage states (IL7R+ regulatory T cells and CXCL13+ follicular helper T cells) among the listed receivers. A generic CD4+ T cell receiver is therefore not the dominant attribution, and the sender fibroblasts are APOD+ and CCL21+ states within lymphoid structures. The module recurs, but as a lymphocyte-recruiting TLS circuit in which the main receivers are CD8+ T cells and B cells, not a CD4-specific niche.</p>
+              <p class="quote-box"><code>PMID:39806382</code> (verified=True):
+              &ldquo;primarily recruit KRT86+ CD8+ T cells, IL7R+ regulatory T cells, IGKV3-20+ B cells, IFNG+ CD8+ T cells, CXCL13+ follicular helper (Tfh) T cells and HISTIH4C+ cycling CD8+ T cells through this ligand-receptor interaction&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Report the module separately per receiver state (CD4 naive and memory, regulatory T cell, follicular helper T cell, CD8 and B cell) and test whether a CD4-restricted programme score still recurs in TLS-negative regions.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Cell Type Misattribution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The Xenium validation behind deep_orth_002 assigns cell identity by a fine-tuned Geneformer model that scores similarity to 18 cell types defined in a separate scRNA-seq reference, on a 313-gene panel, not by direct marker annotation. The CD4+ T cell receiver label in that spatial section is therefore model inferred, and the CXCL12 to CXCR4 communication intensity is computed with these inferred identities. The finding rests on one public 10x preview dataset. Graded MINOR because Phase A reported the dependence.</p>
+              <p class="quote-box"><code>PMID:39806382</code> (verified=True):
+              &ldquo;we used this model to predict the similarity of single cells measured by the Xenium platform to the 18 types of TLS region cell types, thereby inferring their identities.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-annotate the Xenium section with marker-based and independent protein or multiplexed immunofluorescence calls for CD4 and CD8, and repeat the communication analysis.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In murine breast cancer models, accumulation of stem-like CD8+ T cells in tumours depends on CXCR4 and tracks with expansion of proliferating CXCL12-positive perivascular CAFs, and a higher stem-like CD8+ T cell programme is associated with better outcome after chemotherapy in human breast cancer. This is evidence that fibroblast CXCL12 can attract and sustain effector-type T cells, the opposite functional direction to the exclusion model of deep_lit_001 and deep_lit_004. The programme therefore does not have a single sign: CXCL12 CAFs attract CD4+CD25+ T cells that are then driven towards a regulatory phenotype (PMID:29455927), exclude T cells at the tumour edge (PMID:39545420), and support stem-like CD8+ T cells (this source). The association with CXCL12-positive CAF expansion is correlative, and the quote chosen for deep_lit_009 does not itself mention CXCL12 or CAFs.</p>
+              <p class="quote-box"><code>PMID:42982040</code> (verified=True):
+              &ldquo;Their tumor accumulation depended on CXCR4 and was associated with a treatment-induced expansion of proliferating CXCL12&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Pre-specify the expected sign of the niche effect per T cell state, and test CXCL12 blockade in the same model while measuring stem-like CD8+, effector CD4+ and regulatory CD4+ T cell positions and counts separately.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In 104 early luminal breast carcinomas (52 relapse cases and 52 matched controls, immunohistochemistry), relapse cases are characterised by significant accumulation of CAF-S1 together with a decrease in CD4+ T lymphocytes, and the full text reports the proportion of CD4+ T lymphocytes at the surface of the stroma as significantly lower in cases (p = 0.01, Wilcoxon test). CAF-S1 is the CXCL12-secreting state said to attract CD4+ T cells (PMID:29455927), so in this cohort fibroblast enrichment goes with fewer, not more, CD4+ T cells, which is a protein-level spatial contradiction of the recruitment direction. The cohort is early luminal disease and the comparison is case against control rather than fibroblast-neighbour counts, so the contradiction is bounded and subtype dependent, but deep_orth_006 is scored as supporting evidence although its direction is opposite.</p>
+              <p class="quote-box"><code>PMID:32665033</code> (verified=True):
+              &ldquo;the proportion of CD4+ T lymphocytes at the surface of the stroma was significantly lower in cases than in controls (Additional File 4: Fig. S2) (p = 0.01, Wilcoxon test)&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Stratify the niche test by breast cancer subtype (luminal against triple negative) and by CAF-S1 abundance, and require the programme to predict CD4+ T cell counts with the correct sign in each stratum before promotion.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>DPP4 inhibition with sitagliptin increased CXCR3-mediated CD8+ T cell trafficking, reduced suppressive cytokines and reduced CD4+ CD25+ Foxp3+ regulatory T cell recruitment in a syngeneic ovarian cancer model. deep_causal_009 infers from CXCL12 truncation that DPP4 inhibitors would raise CXCL12 signalling (which the programme treats as exclusionary or Treg-recruiting), whereas this study shows that DPP4 inhibition improves T cell recruitment through CXCR3 ligands, and the same combination with paclitaxel abolished the effect. DPP4 activity is here tied to CXCR3-mediated T cell infiltration as well as to CXCL12 truncation, so its place as a CXCL12-specific arm is weak, and the functional direction of DPP4 modulation is opposite to the inference. Ovarian murine model, so MINOR.</p>
+              <p class="quote-box"><code>PMID:33513866</code> (verified=True):
+              &ldquo;Sitagliptin increased overall CXCR3-mediated CD8+ T-cell trafficking to the tumour&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Measure intact and truncated CXCL12 and CXCL10 in DPP4 inhibitor exposed breast tumour tissue, and test whether DPP4 inhibition changes CD4+ T cell positioning in a breast model before keeping DPP4 as a programme receptor.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The source for deep_lit_012 reports that CXCR4 blockade on T cells impaired immune synapse formation, shortened T cell and antigen-presenting-cell contact and reduced CD25, CD69 and IL-2 mRNA. If the receiver is CD4+ T cells, CXCR4 antagonism is expected to dampen their activation, which runs against the therapeutic rationale of releasing T cells by blocking CXCL12 to CXCR4, and no measure of this on-target liability is in the evidence set. The work is in vitro (T cell and APC co-culture), as is the Vav1 and Rac adhesion study behind deep_lit_011 (transfected T lymphocytes in flow chamber and binding assays), so both are carried from in vitro systems to a tissue conclusion.</p>
+              <p class="quote-box"><code>PMID:25917087</code> (verified=True):
+              &ldquo;CXCR4 downregulation or blockade on T cells caused defective actin polymerization at the contact site with APC, altered microtubule-organizing center polarization and the IS structure, and reduced T cell/APC contact duration.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Measure CD4+ T cell activation, synapse duration and cytokine output under CXCR4 blockade in a breast tumour co-culture, and include these as safety and efficacy readouts for any CXCR4 or CXCL12 intervention.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Source Integrity Flag</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The strongest source for the sender to receiver axis (PMID:39545420, behind deep_lit_001 and deep_lit_002) has a published corrigendum (J Clin Invest 2026;136(19):e213105, PMID 42820309) correcting errors in the source data for the tumour growth panel of Figure 2D, identified in an institutional post-publication audit. It is a corrigendum, not a retraction, and the affected panel is tumour growth, not the CXCL12 or spatial analyses, so the severity is MINOR; it still means that the paper&#x27;s source data have been audited and corrected once and that dependent claims should be re-checked against the corrected files.</p>
+              <p class="quote-box"><code>PMID:42820309</code> (verified=True):
+              &ldquo;The authors recently alerted the Editors to errors in the source data underlying the tumor growth panel in Figure 2D and the associated supporting data values file that were identified in response to an institutional mandate for a post-publication audit of the data.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-download the corrected Supporting Data Values file and confirm that no CXCL12, CXCR4 or T cell panel changed; keep the integrity gate&#x27;s correction flag attached to deep_lit_001 and deep_lit_002.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 SUSPENDED trial NCT03970382: A Study of Gene Edited Autologous Neoantigen Targeted TCR T Cells With or Without Anti-PD-1 in Patients With Solid Tumors</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT03970382</code> (verified=True):
+              &ldquo;overallStatus=SUSPENDED. whyStopped: Business decision&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT03970382 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 SUSPENDED trial NCT05378464: Adoptive T Cell Therapy Following HER2-Pulsed Dendritic Cell Vaccine &amp; Pepinemab /Trastuzumab in Patients w/ Metastatic HER2+ Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT05378464</code> (verified=True):
+              &ldquo;overallStatus=SUSPENDED. whyStopped: Wait for the DLT period with our current patient and will not be enrolling any more.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT05378464 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT05385705: A Study of Allogenic Natural Killer Cells in Combination With Trastuzumab and Pertuzumab in Adult Patients With Refractory Metastatic Her2 Positive Breast Cancer. NK-ACT-BC_2020</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT05385705</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Slow recruitment rate&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT05385705 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 WITHDRAWN trial NCT05465590: A Phase 1 Study to Evaluate Paclitaxel Conjugated CXC Receptor 4 Antagonist (MB1707) in Patients With Advanced Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT05465590</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN. whyStopped: The study was terminated due to Sponsor decision&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT05465590 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>5</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 12, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 28, &#x27;full_text_xml_sources&#x27;: 4, &#x27;depth_deficits&#x27;: []}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "CXCL12", "ensembl_id": "ENSG00000107562", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:39545420", "source_type": "pubmed", "title": "Insulin-like growth factor 2 drives fibroblast-mediated tumor immunoevasion and confers resistance to immunotherapy.", "claim_text": "In breast and colorectal tumour tissue analysed by paired spatial and single-cell transcriptomics, CXCL12-high cancer-associated fibroblasts positioned at the tumour periphery physically interpose between tumour cells and CXCR4-expressing T cells, restricting T cell access to the tumour compartment.", "verbatim_quote": "CXCL12-rich CAFs can impede CXCR4-expressing T cells from accessing tumor cells, hindering T cell infiltration.", "verified": true, "circularity": null, "confidence": 0.84}, {"source_id": "PMID:42935956", "source_type": "pubmed", "title": "The CXCL12/CXCR4 axis in breast cancer-associated fibroblasts: a transcriptome analysis and systematic literature review.", "claim_text": "A secondary transcriptomic analysis of 101 bulk RNA-seq fibroblast samples from human breast tissue finds CXCR4 elevated specifically in the cancer-associated fibroblast compartment and, within CXCR4-high fibroblasts, CXCL12 expression co-varying positively with the integrin members ITGAV and ITGB1 that the programme also contains.", "verbatim_quote": "the correlation between CXCL12 and ITGAV, FAP, and ITGB1 remained positive", "verified": true, "circularity": null, "confidence": 0.66}, {"source_id": "PMID:41902967", "source_type": "pubmed", "title": "CXCL12-mediated T cell infiltration drives breast cancer metastasis.", "claim_text": "In human breast carcinoma tissue with immunofluorescence validation, CXCL12 abundance is inversely related to CXCL10 and to CD4-positive and CD8-positive T lymphocyte infiltration, and patients in the CXCL12-low, T-cell-high stratum have the better outcome, which supports a lymphocyte-restricting direction for the programme.", "verbatim_quote": "CXCL12 inhibited the expression and secretion of CXCL10, further inhibiting T lymphocyte infiltration", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "ACKR3", "ensembl_id": "ENSG00000144476", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:39545420", "source_type": "pubmed", "title": "Insulin-like growth factor 2 drives fibroblast-mediated tumor immunoevasion and confers resistance to immunotherapy.", "claim_text": "In breast and colorectal tumour tissue analysed by paired spatial and single-cell transcriptomics, CXCL12-high cancer-associated fibroblasts positioned at the tumour periphery physically interpose between tumour cells and CXCR4-expressing T cells, restricting T cell access to the tumour compartment.", "verbatim_quote": "CXCL12-rich CAFs can impede CXCR4-expressing T cells from accessing tumor cells, hindering T cell infiltration.", "verified": true, "circularity": null, "confidence": 0.84}, {"source_id": "PMID:28322746", "source_type": "pubmed", "title": "Truncation of CXCL12 by CD26 reduces its CXC chemokine receptor 4- and atypical chemokine receptor 3-dependent activity on endothelial cells and lymphocytes.", "claim_text": "DPP4 and CD26 cleavage of the two amino-terminal residues of CXCL12 abolishes CXCR4-dependent lymphocyte chemoattraction in vivo while leaving residual beta-arrestin recruitment through ACKR3, which makes DPP4 and ACKR3 post-translational and decoy modifiers of the same programme rather than parallel signalling receptors.", "verbatim_quote": "CD26-cleavage skews CXCL12 towards \u03b2-arrestin dependent recruitment through ACKR3 and destroys the CXCR4-mediated lymphocyte chemoattractant properties of CXCL12 in vivo", "verified": true, "circularity": null, "confidence": 0.76}, {"source_id": "OMNIPATH:CXCL12-ADRA2A", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 partner list (license=commercial)", "claim_text": "OmniPath lists further directed CXCL12 partners that the programme omits, including ADRA2A, AVPR1A, MTNR1A, GRM7, GPR17, CCR4, ACKR1 and SDC4, so the programme's receptor membership is a filtered subset of the same prior rather than an independent discovery.", "verbatim_quote": "P48061\tP08913\tCXCL12\tADRA2A\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.8}]}, {"symbol": "CD4", "ensembl_id": "ENSG00000010610", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:25917087", "source_type": "pubmed", "title": "CXCL12 Regulates through JAK1 and JAK2 Formation of Productive Immunological Synapses.", "claim_text": "CXCL12 and CXCR4 signalling is required for correct immunological synapse assembly and sustained T cell to antigen-presenting-cell contact, so fibroblast-derived CXCL12 reaching CD4-positive T cells can modulate activation state and not only positioning.", "verbatim_quote": "CXCL12 signaling cooperates to build the IS and to maintain adhesive contacts between APC and T cells", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "OMNIPATH:CXCL12-CD4", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 to CD4 (license=commercial)", "claim_text": "In OmniPath the edges from CXCL12 to CD4, DPP4 and the integrin subunits are directed but carry is_stimulation=False, so seven of the programme's ten mediating receptors have no curated activating direction and cannot carry a signed causal path from the fibroblast to the CD4+ T cell.", "verbatim_quote": "P48061\tP01730\tCXCL12\tCD4\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.85}, {"source_id": "OMNIPATH:CXCL12-ADRA2A", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 partner list (license=commercial)", "claim_text": "OmniPath lists further directed CXCL12 partners that the programme omits, including ADRA2A, AVPR1A, MTNR1A, GRM7, GPR17, CCR4, ACKR1 and SDC4, so the programme's receptor membership is a filtered subset of the same prior rather than an independent discovery.", "verbatim_quote": "P48061\tP08913\tCXCL12\tADRA2A\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.8}]}, {"symbol": "CXCR3", "ensembl_id": "ENSG00000186810", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OMNIPATH:CXCL12-ADRA2A", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 partner list (license=commercial)", "claim_text": "OmniPath lists further directed CXCL12 partners that the programme omits, including ADRA2A, AVPR1A, MTNR1A, GRM7, GPR17, CCR4, ACKR1 and SDC4, so the programme's receptor membership is a filtered subset of the same prior rather than an independent discovery.", "verbatim_quote": "P48061\tP08913\tCXCL12\tADRA2A\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.8}, {"source_id": "REACTOME:R-HSA-380108", "source_type": "reactome", "title": "Reactome release 99 gene set membership for the CXCL12 programme members", "claim_text": "Reactome release 99 places CXCL12 together with CXCR4, ACKR3 and CXCR3 in Chemokine receptors bind chemokines and in G alpha (i) signalling events, and places CXCR3 alone in the differentiation of naive CD4+ T cells to Th1 cells, whereas DPP4 sits only in incretin and peptide hormone metabolism and the integrin subunits in no chemokine pathway.", "verbatim_quote": "R-HSA-9942503 Differentiation of naive CD4+ T cells to T helper 1 cells (Th1 cells)", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "OPENTARGETS:tractability-CXCL12-GP", "source_type": "open_targets", "title": "Open Targets Platform tractability and clinical candidates for the programme's mediating receptors", "claim_text": "Tractability is strongly asymmetric across the programme: CXCR4 carries approved small molecule and advanced clinical antibody buckets with three approved agents and a Phase 3 breast cancer candidate, DPP4 carries twenty-one candidates but all in metabolic indications, while ACKR3 and CXCR3 have no clinical candidates at all despite small molecule binders and druggable family status.", "verbatim_quote": "PHASE_3 BALIXAFORTIDE Protein ['C-X-C chemokine receptor type 4 antagonist'] | ['breast cancer', 'HIV infectious disease', 'plasma cell myeloma', 'ST Elevation Myocardial Infarction']", "verified": true, "circularity": null, "confidence": 0.9}]}, {"symbol": "CXCR4", "ensembl_id": "ENSG00000121966", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:39545420", "source_type": "pubmed", "title": "Insulin-like growth factor 2 drives fibroblast-mediated tumor immunoevasion and confers resistance to immunotherapy.", "claim_text": "In breast and colorectal tumour tissue analysed by paired spatial and single-cell transcriptomics, CXCL12-high cancer-associated fibroblasts positioned at the tumour periphery physically interpose between tumour cells and CXCR4-expressing T cells, restricting T cell access to the tumour compartment.", "verbatim_quote": "CXCL12-rich CAFs can impede CXCR4-expressing T cells from accessing tumor cells, hindering T cell infiltration.", "verified": true, "circularity": null, "confidence": 0.84}, {"source_id": "PMID:42935956", "source_type": "pubmed", "title": "The CXCL12/CXCR4 axis in breast cancer-associated fibroblasts: a transcriptome analysis and systematic literature review.", "claim_text": "A secondary transcriptomic analysis of 101 bulk RNA-seq fibroblast samples from human breast tissue finds CXCR4 elevated specifically in the cancer-associated fibroblast compartment and, within CXCR4-high fibroblasts, CXCL12 expression co-varying positively with the integrin members ITGAV and ITGB1 that the programme also contains.", "verbatim_quote": "the correlation between CXCL12 and ITGAV, FAP, and ITGB1 remained positive", "verified": true, "circularity": null, "confidence": 0.66}, {"source_id": "PMID:30700545", "source_type": "pubmed", "title": "Blocking CXCR4 alleviates desmoplasia, increases T-lymphocyte infiltration, and improves immunotherapy in metastatic breast cancer", "claim_text": "Pharmacological CXCR4 blockade with plerixafor in murine metastatic breast cancer reduces desmoplasia and increases cytotoxic T lymphocyte infiltration, and conditional deletion of CXCR4 in alpha-SMA-positive stromal cells shows the immunosuppressive effect is carried by the fibroblast and pericyte compartment rather than by tumour cells.", "verbatim_quote": "plerixafor decreases fibrosis, alleviates solid stress, decompresses blood vessels, increases CTL infiltration, and decreases immunosuppression in murine mBC models", "verified": true, "circularity": null, "confidence": 0.74}]}, {"symbol": "DPP4", "ensembl_id": "ENSG00000197635", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:31140748", "source_type": "pubmed", "title": "CD26 expression is attenuated by TGF-\u03b2 and SDF-1 autocrine signaling on stromal myofibroblasts in human breast cancers.", "claim_text": "Immunohistochemistry across 193 evaluable human breast carcinomas shows that CD26, the DPP4 gene product that inactivates CXCL12, is lost or negligible on alpha-SMA-positive tumour myofibroblasts in the majority of tumours while remaining detectable in non-cancerous breast stroma, so the DPP4 member of this programme is expected to be depleted rather than enriched in the fibroblast sender.", "verbatim_quote": "stained negative or negligible for CD26 in 118 out of 193 (61.1%) tumors", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:28322746", "source_type": "pubmed", "title": "Truncation of CXCL12 by CD26 reduces its CXC chemokine receptor 4- and atypical chemokine receptor 3-dependent activity on endothelial cells and lymphocytes.", "claim_text": "DPP4 and CD26 cleavage of the two amino-terminal residues of CXCL12 abolishes CXCR4-dependent lymphocyte chemoattraction in vivo while leaving residual beta-arrestin recruitment through ACKR3, which makes DPP4 and ACKR3 post-translational and decoy modifiers of the same programme rather than parallel signalling receptors.", "verbatim_quote": "CD26-cleavage skews CXCL12 towards \u03b2-arrestin dependent recruitment through ACKR3 and destroys the CXCR4-mediated lymphocyte chemoattractant properties of CXCL12 in vivo", "verified": true, "circularity": null, "confidence": 0.76}, {"source_id": "OMNIPATH:CXCL12-CD4", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 to CD4 (license=commercial)", "claim_text": "In OmniPath the edges from CXCL12 to CD4, DPP4 and the integrin subunits are directed but carry is_stimulation=False, so seven of the programme's ten mediating receptors have no curated activating direction and cannot carry a signed causal path from the fibroblast to the CD4+ T cell.", "verbatim_quote": "P48061\tP01730\tCXCL12\tCD4\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.85}]}, {"symbol": "ITGA4", "ensembl_id": "ENSG00000115232", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:15872091", "source_type": "pubmed", "title": "Vav1 and Rac control chemokine-promoted T lymphocyte adhesion mediated by the integrin alpha4beta1.", "claim_text": "CXCL12 raises integrin alpha4beta1 dependent adhesion and transendothelial migration of human T lymphocytes through a Vav1 and Rac inside-out pathway, which provides a mechanistic basis for the ITGA4 and ITGB1 members appearing in the same programme as CXCL12 on the receiver side.", "verbatim_quote": "The chemokine CXCL12 promotes T lymphocyte adhesion mediated by the integrin alpha4beta1.", "verified": true, "circularity": null, "confidence": 0.72}, {"source_id": "OMNIPATH:CXCL12-CD4", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 to CD4 (license=commercial)", "claim_text": "In OmniPath the edges from CXCL12 to CD4, DPP4 and the integrin subunits are directed but carry is_stimulation=False, so seven of the programme's ten mediating receptors have no curated activating direction and cannot carry a signed causal path from the fibroblast to the CD4+ T cell.", "verbatim_quote": "P48061\tP01730\tCXCL12\tCD4\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.85}, {"source_id": "OMNIPATH:CXCL12-ADRA2A", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 partner list (license=commercial)", "claim_text": "OmniPath lists further directed CXCL12 partners that the programme omits, including ADRA2A, AVPR1A, MTNR1A, GRM7, GPR17, CCR4, ACKR1 and SDC4, so the programme's receptor membership is a filtered subset of the same prior rather than an independent discovery.", "verbatim_quote": "P48061\tP08913\tCXCL12\tADRA2A\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.8}]}, {"symbol": "ITGA5", "ensembl_id": "ENSG00000161638", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OMNIPATH:CXCL12-CD4", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 to CD4 (license=commercial)", "claim_text": "In OmniPath the edges from CXCL12 to CD4, DPP4 and the integrin subunits are directed but carry is_stimulation=False, so seven of the programme's ten mediating receptors have no curated activating direction and cannot carry a signed causal path from the fibroblast to the CD4+ T cell.", "verbatim_quote": "P48061\tP01730\tCXCL12\tCD4\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.85}, {"source_id": "OMNIPATH:CXCL12-ADRA2A", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 partner list (license=commercial)", "claim_text": "OmniPath lists further directed CXCL12 partners that the programme omits, including ADRA2A, AVPR1A, MTNR1A, GRM7, GPR17, CCR4, ACKR1 and SDC4, so the programme's receptor membership is a filtered subset of the same prior rather than an independent discovery.", "verbatim_quote": "P48061\tP08913\tCXCL12\tADRA2A\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.8}, {"source_id": "OPENTARGETS:tractability-CXCL12-GP", "source_type": "open_targets", "title": "Open Targets Platform tractability and clinical candidates for the programme's mediating receptors", "claim_text": "Tractability is strongly asymmetric across the programme: CXCR4 carries approved small molecule and advanced clinical antibody buckets with three approved agents and a Phase 3 breast cancer candidate, DPP4 carries twenty-one candidates but all in metabolic indications, while ACKR3 and CXCR3 have no clinical candidates at all despite small molecule binders and druggable family status.", "verbatim_quote": "PHASE_3 BALIXAFORTIDE Protein ['C-X-C chemokine receptor type 4 antagonist'] | ['breast cancer', 'HIV infectious disease', 'plasma cell myeloma', 'ST Elevation Myocardial Infarction']", "verified": true, "circularity": null, "confidence": 0.9}]}, {"symbol": "ITGAV", "ensembl_id": "ENSG00000138448", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42935956", "source_type": "pubmed", "title": "The CXCL12/CXCR4 axis in breast cancer-associated fibroblasts: a transcriptome analysis and systematic literature review.", "claim_text": "A secondary transcriptomic analysis of 101 bulk RNA-seq fibroblast samples from human breast tissue finds CXCR4 elevated specifically in the cancer-associated fibroblast compartment and, within CXCR4-high fibroblasts, CXCL12 expression co-varying positively with the integrin members ITGAV and ITGB1 that the programme also contains.", "verbatim_quote": "the correlation between CXCL12 and ITGAV, FAP, and ITGB1 remained positive", "verified": true, "circularity": null, "confidence": 0.66}, {"source_id": "OMNIPATH:CXCL12-CD4", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 to CD4 (license=commercial)", "claim_text": "In OmniPath the edges from CXCL12 to CD4, DPP4 and the integrin subunits are directed but carry is_stimulation=False, so seven of the programme's ten mediating receptors have no curated activating direction and cannot carry a signed causal path from the fibroblast to the CD4+ T cell.", "verbatim_quote": "P48061\tP01730\tCXCL12\tCD4\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.85}, {"source_id": "OMNIPATH:CXCL12-ADRA2A", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 partner list (license=commercial)", "claim_text": "OmniPath lists further directed CXCL12 partners that the programme omits, including ADRA2A, AVPR1A, MTNR1A, GRM7, GPR17, CCR4, ACKR1 and SDC4, so the programme's receptor membership is a filtered subset of the same prior rather than an independent discovery.", "verbatim_quote": "P48061\tP08913\tCXCL12\tADRA2A\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.8}]}, {"symbol": "ITGB1", "ensembl_id": "ENSG00000150093", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42935956", "source_type": "pubmed", "title": "The CXCL12/CXCR4 axis in breast cancer-associated fibroblasts: a transcriptome analysis and systematic literature review.", "claim_text": "A secondary transcriptomic analysis of 101 bulk RNA-seq fibroblast samples from human breast tissue finds CXCR4 elevated specifically in the cancer-associated fibroblast compartment and, within CXCR4-high fibroblasts, CXCL12 expression co-varying positively with the integrin members ITGAV and ITGB1 that the programme also contains.", "verbatim_quote": "the correlation between CXCL12 and ITGAV, FAP, and ITGB1 remained positive", "verified": true, "circularity": null, "confidence": 0.66}, {"source_id": "PMID:15872091", "source_type": "pubmed", "title": "Vav1 and Rac control chemokine-promoted T lymphocyte adhesion mediated by the integrin alpha4beta1.", "claim_text": "CXCL12 raises integrin alpha4beta1 dependent adhesion and transendothelial migration of human T lymphocytes through a Vav1 and Rac inside-out pathway, which provides a mechanistic basis for the ITGA4 and ITGB1 members appearing in the same programme as CXCL12 on the receiver side.", "verbatim_quote": "The chemokine CXCL12 promotes T lymphocyte adhesion mediated by the integrin alpha4beta1.", "verified": true, "circularity": null, "confidence": 0.72}, {"source_id": "OMNIPATH:CXCL12-CD4", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 to CD4 (license=commercial)", "claim_text": "In OmniPath the edges from CXCL12 to CD4, DPP4 and the integrin subunits are directed but carry is_stimulation=False, so seven of the programme's ten mediating receptors have no curated activating direction and cannot carry a signed causal path from the fibroblast to the CD4+ T cell.", "verbatim_quote": "P48061\tP01730\tCXCL12\tCD4\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.85}]}, {"symbol": "ITGB3", "ensembl_id": "ENSG00000259207", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OMNIPATH:CXCL12-CD4", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 to CD4 (license=commercial)", "claim_text": "In OmniPath the edges from CXCL12 to CD4, DPP4 and the integrin subunits are directed but carry is_stimulation=False, so seven of the programme's ten mediating receptors have no curated activating direction and cannot carry a signed causal path from the fibroblast to the CD4+ T cell.", "verbatim_quote": "P48061\tP01730\tCXCL12\tCD4\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.85}, {"source_id": "OMNIPATH:CXCL12-ADRA2A", "source_type": "omnipath", "title": "OmniPath interactions record, CXCL12 partner list (license=commercial)", "claim_text": "OmniPath lists further directed CXCL12 partners that the programme omits, including ADRA2A, AVPR1A, MTNR1A, GRM7, GPR17, CCR4, ACKR1 and SDC4, so the programme's receptor membership is a filtered subset of the same prior rather than an independent discovery.", "verbatim_quote": "P48061\tP08913\tCXCL12\tADRA2A\tTrue\tFalse\tFalse", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.8}, {"source_id": "OPENTARGETS:tractability-CXCL12-GP", "source_type": "open_targets", "title": "Open Targets Platform tractability and clinical candidates for the programme's mediating receptors", "claim_text": "Tractability is strongly asymmetric across the programme: CXCR4 carries approved small molecule and advanced clinical antibody buckets with three approved agents and a Phase 3 breast cancer candidate, DPP4 carries twenty-one candidates but all in metabolic indications, while ACKR3 and CXCR3 have no clinical candidates at all despite small molecule binders and druggable family status.", "verbatim_quote": "PHASE_3 BALIXAFORTIDE Protein ['C-X-C chemokine receptor type 4 antagonist'] | ['breast cancer', 'HIV infectious disease', 'plasma cell myeloma', 'ST Elevation Myocardial Infarction']", "verified": true, "circularity": null, "confidence": 0.9}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

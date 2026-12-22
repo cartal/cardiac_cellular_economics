@@ -70,11 +70,7 @@ def normalise_trace(raw: dict, programme: str, filename: str, n_claims: int) -> 
     }
 
 
-def main() -> None:
-    fixture_path = Path(sys.argv[1])
-    out_dir = Path(sys.argv[2])
-    ledger_path = Path(sys.argv[3])
-
+def run_programme(fixture_path: Path, out_dir: Path, ledger_path: Path) -> dict:
     review_path = out_dir / "claim_direction_review.json"
     adverse: dict[str, str] = {}
     if review_path.exists():
@@ -89,7 +85,7 @@ def main() -> None:
         ),
         "agent_audit_trail": [],
     }
-    for name, path in [
+    for _name, path in [
         ("literature", out_dir / "phase_a_literature.json"),
         ("causal", out_dir / "phase_a_causal.json"),
         ("orthogonal", out_dir / "phase_a_orthogonal.json"),
@@ -158,6 +154,11 @@ def main() -> None:
     (out_dir / "run_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+    return summary
+
+
+def main() -> None:
+    summary = run_programme(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
     print(json.dumps(summary, indent=2, ensure_ascii=False))
 
 

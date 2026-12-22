@@ -255,6 +255,7 @@ class SubagentRow(BaseModel):
     role: str
     state: str = "queued"
     claims: int | None = None
+    total: int | None = None
     note: str = ""
     updated: str = ""
 
@@ -330,7 +331,9 @@ def render_batch_portfolio_status_html(status: BatchLiveStatus) -> str:
 
     def agent_chip(row: SubagentRow) -> str:
         cls = {"done": "agent-done", "queued": "agent-idle"}.get(row.state, "agent-run")
-        count = f" {row.claims}" if row.claims is not None else ""
+        count = ""
+        if row.claims is not None:
+            count = f" {row.claims}/{row.total}" if row.total is not None else f" {row.claims}"
         title = _esc(f"{row.note} {row.updated}".strip())
         return (
             f'<span class="agent {cls}" title="{title}">'

@@ -14,23 +14,23 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath CCL5 -> SDC1 (ligand_to_receptor, sign ?, curation 10, refs SPIKE_LC:16189514, ConnectomeDB2025:14637022, Cellinker:8573157)
 - OmniPath CCL5 -> DPP4 (ligand_to_receptor, sign ?, curation 7, refs HINT:11390394, Cellinker:21314817, HINT:9516414)
 - OmniPath CCL5 -> ACKR4 (ligand_to_receptor, sign ?, curation 5, refs Cellinker:9469451, SPIKE_LC:16189514, LRdb:9469451)
+- SIGNOR SIGNOR-277726 CCL5 -> CCR5: up-regulates activity [BTO:0000584], PMID 38339310
 - SIGNOR SIGNOR-254370 CCL5 -> CCR3: up-regulates, PMID 10734056
 - SIGNOR SIGNOR-254367 CCL5 -> CCR1: up-regulates, PMID 10734056
-- SIGNOR SIGNOR-277726 CCL5 -> CCR5: up-regulates activity [BTO:0000584], PMID 38339310
 
 ## Tractability and clinical precedence (Open Targets)
-- CCL5: SM Structure with Ligand,High-Quality Ligand; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- ACKR1: SM Druggable Family; AB GO CC high conf,UniProt SigP or TMHMM; 0 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- ACKR2: SM Druggable Family; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- ACKR4: SM Druggable Family; AB UniProt loc high conf,GO CC high conf; 0 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- CCR1: SM Advanced Clinical,Structure with Ligand; AB UniProt loc high conf,GO CC high conf; 3 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- CCR3: SM High-Quality Ligand,Druggable Family; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- CCR4: SM High-Quality Ligand,Druggable Family; AB Approved Drug,GO CC high conf; 1 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- CCR5: SM Approved Drug,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 13 clinical candidates, 1 in breast (LERONLIMAB); safety: no liability records (absence of records, not clearance)
-- CXCR3: SM Structure with Ligand,High-Quality Ligand; AB UniProt loc high conf,GO CC high conf; 0 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- DPP4: SM Approved Drug,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 21 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- GPR75: SM Druggable Family; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- SDC1: SM Structure with Ligand; AB UniProt loc high conf,GO CC high conf; 1 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
+- CCL5: SM Structure with Ligand,High-Quality Ligand; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- ACKR1: SM Druggable Family; AB GO CC high conf,UniProt SigP or TMHMM; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- ACKR2: SM Druggable Family; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- ACKR4: SM Druggable Family; AB UniProt loc high conf,GO CC high conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- CCR1: SM Advanced Clinical,Structure with Ligand; AB UniProt loc high conf,GO CC high conf; 3 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- CCR3: SM High-Quality Ligand,Druggable Family; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- CCR4: SM High-Quality Ligand,Druggable Family; AB Approved Drug,GO CC high conf; 1 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- CCR5: SM Approved Drug,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 13 clinical candidates, 1 in breast cancer (LERONLIMAB); safety: no liability records (absence of records, not clearance)
+- CXCR3: SM Structure with Ligand,High-Quality Ligand; AB UniProt loc high conf,GO CC high conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- DPP4: SM Approved Drug,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 21 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- GPR75: SM Druggable Family; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- SDC1: SM Structure with Ligand; AB UniProt loc high conf,GO CC high conf; 1 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
@@ -124,7 +124,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - In addition, the RFS rates for patients with BRCA were lower when the expression of ACKR2 was low, and worse values for DMFS, OS and RFS were found to be highly correlated with higher expression levels of ACKR3.
 - Moreover, the DMFS, OS, RFS and predictive power score values were worse in those patients with low ACKR4 expression, and the RFS values for patients with BRCA were also found to be lower when the expression level of ACKR6 was low.
 - The mRNA expression levels of ACKR1 (Figs. 1A and 2A), ACKR3 (Figs. 1C and 2C) and ACKR4 (Figs. 1D and 2D) were demonstrated to be significantly upregulated in BRCA compared with normal tissues.
-- The UALCAN website was used to determine the mRNA expression levels of ACKR family members in BRCA and normal breast tissue (healthy controls). (A) ACKR1, (B) ACKR2, (C) ACKR3, (D) ACKR4, (E) ACKR5 and (F) ACKR6 mRNA expression levels were significantly decreased in BRCA tissue compared with those in normal breast tissue.
+- Data from the UALCAN database demonstrated that BC stage was markedly negatively correlated with the expression of ACKR1 (Fig. 5A), ACKR2 (Fig. 5B), ACKR3 (Fig. 5C), ACKR4 (Fig. 5D), ACKR5 (Fig. 5E) and ACKR6 (Fig. 5F).
 ### PMC10341373 PMID:37444610 2023 Three-Dimensional Breast Cancer Model to Investigate CCL5/CCR1 Expression Mediated by Direct Contact
 - Direct contact between MDA-MB-231 tumor cells and ASCs or adipocytes in this model promoted the expression of C-C motif chemokine ligand 5 (CCL5) and specifically the corresponding receptor C-C chemokine receptor type 1 (CCR1).
 - We compared the expression of the tumor-promoting chemokine CCL5 and its cognate receptors in these co-spheroids to indirect and direct standard 2D co-cultures.

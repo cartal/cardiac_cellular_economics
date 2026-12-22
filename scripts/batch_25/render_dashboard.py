@@ -148,6 +148,19 @@ def main() -> None:
     if any(r.state != "done" for r in subagents):
         subagents = [r for r in subagents if r.state != "done"] + [r for r in subagents if r.state == "done"][:6]
 
+    # Local pipeline stages (prefetch, index, verify) written by local_pipeline.py.
+    local_path = batch_dir / "local_status.json"
+    local_rows: list[SubagentRow] = []
+    if local_path.exists():
+        for stage, info in json.loads(local_path.read_text(encoding="utf-8")).get("stages", {}).items():
+            finished = info["total"] > 0 and info["done"] >= info["total"]
+            local_rows.append(SubagentRow(
+                programme_id="local", role=stage, state="done" if finished else "running",
+                claims=info["done"], total=info["total"], note=info.get("note", ""),
+                updated=info.get("updated", "")))
+    unfinished_local = [r for r in local_rows if r.state != "done"]
+    subagents = (unfinished_local or []) + subagents if unfinished_local else subagents + local_rows[-2:]
+
     ledger_path = batch_dir / "online_fdr_ledger.json"
     alpha_wealth, initial_alpha, tests = 0.025, 0.05, 0
     if ledger_path.exists():

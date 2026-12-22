@@ -9,10 +9,10 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath LGALS9 -> BCR_CD22_PTPRC (ligand_to_receptor, sign ?, curation 1, refs CellChatDB:30120235)
 
 ## Tractability and clinical precedence (Open Targets)
-- LGALS9: SM Structure with Ligand,High-Quality Ligand; AB UniProt loc high conf,GO CC med conf; 0 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- CD44: SM none; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 1 in breast (BIVATUZUMAB); safety: no liability records (absence of records, not clearance)
-- HAVCR2: SM Structure with Ligand,High-Quality Ligand; AB Advanced Clinical,UniProt loc high conf; 3 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- PTPRC: SM High-Quality Ligand,Med-Quality Pocket; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 0 in breast (); safety: regulation of catalytic activity
+- LGALS9: SM Structure with Ligand,High-Quality Ligand; AB UniProt loc high conf,GO CC med conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- CD44: SM none; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 1 in breast cancer (BIVATUZUMAB); safety: no liability records (absence of records, not clearance)
+- HAVCR2: SM Structure with Ligand,High-Quality Ligand; AB Advanced Clinical,UniProt loc high conf; 3 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- PTPRC: SM High-Quality Ligand,Med-Quality Pocket; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 0 in breast cancer (); safety: regulation of catalytic activity
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
@@ -112,12 +112,12 @@ Many match a receptor through an established class of drug (for example HER2 the
 ### PMC13657826 PMID:42870827 2026 Expression, prognostic association, and immune microenvironment correlates of &lt;i&gt;C4orf50&lt;/i
 - Association of C4orf50 expression with immune-checkpoint gene expression in TCGA-BRCA. (A) Raw Spearman correlations and CPE-adjusted partial Spearman correlations between continuous C4orf50 expression and eight immune-checkpoint genes: TIGIT, BTLA, CTLA4, PDCD1, IDO1, LAG3, HAVCR2, and CD274.
 ### PMC13355034 PMID:42391674 2026 Integrated multi-omics and single-cell analysis of galectins and immune associations in triple-negat
+- Several galectins, including LGALS2, LGALS9, and LGALS10, exhibited positive correlations with immune checkpoint expression and enriched immune infiltration, particularly involving CD8⁺ T cells and tumor-infiltrating lymphocytes.
+- Galectin expression also differed by treatment response: pathological complete response (pCR) to neoadjuvant chemo-immunotherapy was associated with higher LGALS3 and lower LGALS2, LGALS8, and LGALS9, while pCR to chemotherapy was linked to higher LGALS9 and lower LGALS1.
 - We found that in contrast to corresponding normal tissues, the expression of LGALS2 and LGALS9 were significantly elevated in TNBC while the expression of LGALS3, LGALS4, LGALS7 and LGALS12 were significantly downregulated in TNBC in both databases (Fig. 1A and B).
 - Correlation analysis was further performed between two of galectins at the transcriptional level and revealed that the expression of several galectin pairs was highly correlated, including LGALS1 and LGALS3, LGALS2 and LGALS9 (Fig. 1C and D).
 - The expression of LGALS2 and LGALS9 was significantly higher in the IM subtype while the expression of LGALS8 was significantly higher in the LAR subtype, suggesting that galectin expression may partly reflect underlying molecular subtype composition (Figure S1 and S2).Fig. 1Expression of galectins in TNBC. (A-B) Heatmap showing the expression of galectins between TNBC and normal breast tissues in the (A) FUSCC cohort and (B) TCGA cohort. (C-D) Correlation analysis between galectins at the transcriptional level in the (C) FUSCC cohort and (D) TCGA cohort.
 - The heatmaps of the correlation analysis showed that immune checkpoint molecules were significantly associated with LGALS2, LGALS9 and LGALS10 expression in the FUSCC and TCGA cohorts (Fig. 4A and B).
-- We observed that LGALS2, LGALS9 and LGALS10 expression was significantly positively correlated with several known immune checkpoints including PDCD1 (PD-1), CD274 (PD-L1), HAVCR2 (TIM3), CTLA4, LAG3 and TIGIT.
-- Correlation between the expression of galectins and immune checkpoint molecules in TNBC. (A-B) Correlation heatmap showing the association of immune checkpoint molecules with galectins in the (A) FUSCC cohort and (B) TCGA cohort. (C-D) Boxplot for comparison of PD-L1 (C) IC score and (D) TC score between high and low expression of LGALS2, LGALS9 and LGALS10.
 ### PMC13773457 PMID:43024334 2026 KLRB1 (CD161) as a context-dependent prognostic marker in breast cancer: An exploratory analysis of 
 - This co-upregulation of effector (PRF1, FCGR3A) and checkpoint (TIGIT, LAG3, HAVCR2) molecules defines a co-activated functional state in KLRB1 + cells upon CD4 + memory T cell contact, rather than the inhibited state previously inferred (Fig. 5; Table 2).
 - KLRB1+ cells proximal to CD4+ memory T cells (≤30 µm) versus KLRB1+ cells distant from CD4+ memory T cells (>50 µm) show coordinated upregulation of TIGIT (OR = 2.98), PRF1 (OR = 1.99), FCGR3A (OR = 1.36), LAG3 (OR = 1.58), and HAVCR2 (OR = 1.69); all P < .01.

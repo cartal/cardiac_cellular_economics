@@ -19,10 +19,10 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-127540 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
 
 ## Tractability and clinical precedence (Open Targets)
-- CSF1: SM none; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 2 in breast (MCS-110, PD-360324); safety: regulation of gene expression
-- CSF1R: SM Approved Drug,Structure with Ligand; AB Advanced Clinical,GO CC high conf; 21 clinical candidates, 12 in breast (AXATILIMAB, CABIRALIZUMAB, EMACTUZUMAB, ENMD-2076, IMC-CS4, LINIFANIB); safety: regulation of catalytic activity
-- CSF2RA: SM none; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 1 in breast (SARGRAMOSTIM); safety: no liability records (absence of records, not clearance)
-- CSF3R: SM none; AB UniProt loc high conf,GO CC high conf; 10 clinical candidates, 7 in breast (BALUGRASTIM, EFBEMALENOGRASTIM ALFA, EFLAPEGRASTIM, FILGRASTIM, LENOGRASTIM, PEGFILGRASTIM); safety: no liability records (absence of records, not clearance)
+- CSF1: SM none; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 2 in breast cancer (MCS-110, PD-360324); safety: regulation of gene expression
+- CSF1R: SM Approved Drug,Structure with Ligand; AB Advanced Clinical,GO CC high conf; 21 clinical candidates, 12 in breast cancer (AXATILIMAB, CABIRALIZUMAB, EMACTUZUMAB, ENMD-2076, IMC-CS4, LINIFANIB); safety: regulation of catalytic activity
+- CSF2RA: SM none; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 1 in breast cancer (SARGRAMOSTIM); safety: no liability records (absence of records, not clearance)
+- CSF3R: SM none; AB UniProt loc high conf,GO CC high conf; 10 clinical candidates, 7 in breast cancer (BALUGRASTIM, EFBEMALENOGRASTIM ALFA, EFLAPEGRASTIM, FILGRASTIM, LENOGRASTIM, PEGFILGRASTIM); safety: no liability records (absence of records, not clearance)
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
@@ -105,7 +105,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - Canonical marker-based annotation supported these assignments: malignant and epithelial compartments expressed EPCAM, MUC1 and keratin genes, T cells expressed CD3E and CD3D, B cells expressed MS4A1, CD79A and CD79B, myeloid cells expressed CD68, CD163 and CSF3R, fibroblasts expressed COL1A1, DCN and ACTA2, and endothelial cells expressed VWF, CDH5 and CLDN5 (Figure 1B).
 ### PMC13802366 PMID:43091835 2026 Suppression-Associated Immune Programs in Triple-Negative Breast Cancer Beyond Effector Enrichment: 
 - Correlations were numerically higher for the selected monocyte/macrophage-associated markers FCGR3A (ρ = 0.67), CD14 (ρ = 0.60), CSF1R (ρ = 0.57), and MRC1 (ρ = 0.57).
-- Spearman correlations between the six-gene score and selected monocyte/macrophage markers (FCGR3A, CD14, CSF1R, MRC1) and granulocyte markers (MPO, CEACAM8, ELANE, FCGR3B), with bootstrap 95% confidence intervals (1000 resamples).
 - The panel included genes reflecting granulocytic/myeloid expansion and differentiation (CSF3R), OLR1 for pathologically activated PMN-MDSC-like neutrophil states [24], complement-mediated inflammatory myeloid recruitment and activation (C5AR1), innate danger-sensing and inflammatory myeloid activation (CLEC4E), arginine-catabolic metabolic potential associated with immune-regulatory myeloid states (ARG2), and inflammatory alarmin-associated myeloid recruitment (S100A8).
 - Lineage alignment was evaluated using Spearman rank correlations between the suppressive myeloid-associated transcriptional score and canonical granulocyte markers (MPO, CEACAM8, ELANE, FCGR3B) and monocyte/macrophage markers (CD14, FCGR3A, CSF1R, MRC1).
 ### PMC8607246 PMID:34729943 2021 Discovery of a novel potentially transforming somatic mutation in CSF2RB gene in breast cancer.
@@ -129,9 +128,8 @@ Many match a receptor through an established class of drug (for example HER2 the
 ### PMC13407180 PMID:42373805 2026 DNA methylation-mediated silencing of STAT5A drives breast cancer metastasis via dual regulation of 
 - LIF stimulation increased tumor cell epithelial markers (E-Cadherin, EPCAM), decreased mesenchymal markers (N-Cadherin, VIM), reduced macrophage chemokines (CCL2, CCL5, CSF1), elevated T cell chemokine CXCL10, and lowered PD-L1 (Fig. 5C–F).
 ### PMC13388867 PMID:42154046 2026 Decoding circulating neutrophil phenotypes in triple-negative breast cancer via optimized single-cel
-- These groups were: canonical neutrophil markers (CD177, CEACAM8, DEFA1, DEFA3, ELANE, MPO, FCGR3B, S100A8, S100A9, PTPRC, CXCR1, CXCR2); genes reported in literature to be expressed by neutrophils (SPP1, S100A8, S100A9, IL1B, FCER1G, CSF3R, CCL20, CXCL1, CXCL2, CXCL3, CXCL5, CXCL8, FAP, COL1A1, COL10A1, COL3A1, MMP11, MMP14, ITGA1, LUM, CXCL14, VCAN, MMP8, S100A12, ELL2, ISG15, TXNIP, SPI1, PTGS2, NFE2L2, APOA2, CD74, IFIT1, CCL4, CREM, MAFG, BHLHE40, HES4 [16], ITGAM, ITGAL, ITGA4, ITGB1, ITGB2, IL1B, IL6); anti-tumor markers (CCL3, TNF, ICAM1); pro-tumor markers (ARG1, MRC1, CCL17, CXCR4).
 - Five neutrophil-related genes (S100A8, S100A9, IL10, CSF3R, VCAN, CD74) were predominantly expressed in TNBC neutrophils.
-- We observed higher expression of MALAT1 and CSF3R, transcripts previously linked to NET formation [5].
+- We observed higher expression of MALAT1 and CSF3R, transcripts previously linked to NET formation [5].Fig. 5Analysis of top 20 a upregulated and b downregulated genes in TNBC compared to control neutrophils
 - The higher expression of MALAT1 [33] and CSF3R [34] in these cells has previously been associated with neutrophil extracellular trap (NET) formation; the cancer-promoting effects of NETs, specifically the aiding in pre-metastatic niche formation, angiogenesis induction and protection of circulating tumor cells through a direct interaction are well-described [11].
 ### PMC13593905 PMID:42774475 2026 Editorial: Integrative single-cell and spatial multiomics: charting cellular architecture and diseas
 - Single-cell analysis showed that the hub gene JAK1 was predominantly expressed in NK cells, whereas CSF1R was predominantly expressed by monocytes in gout and by macrophages in metabolic syndrome; the VISFATIN signaling pathway was highly active in both diseases.

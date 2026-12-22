@@ -1,0 +1,806 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "cellular_attribution",
+      "description": "Triple negative breast cancer cells take up CD45 protein from T cells by contact-dependent trogocytosis and then change their own PTPRC transcription. PTPRC protein or transcript read in tumour-rich, EMT-like territory beside CD8+ T cells therefore has a non-signalling explanation that uses none of the five mediating receptors. Phase A cannot separate T-cell-derived PTPRC from tumour-cell PTPRC in the receiver compartment. Two Phase A claims that document trogocytosis (deep_lit_005, deep_causal_004) argue against a sender-to-receiver reading, but the runner scores every Phase A claim as supporting the mechanism, so they should not count towards independent support. Evidence is in vitro co-culture plus patient-sample immunofluorescence, so it shows a plausible alternative rather than its prevalence in the Xenium sections.",
+      "severity": "MAJOR",
+      "source_id": "PMID:40183054",
+      "verbatim_quote": "Flow cytometry revealed TNBC cells trogocytose CD45 protein from T cells. We also showed that the acquisition of these lymphoid markers is contact dependent.",
+      "source_passage": "Trogocytosis is the process by which a recipient cell siphons small membrane fragments and proteins from a donor cell and can be utilized by cancer cells to avoid immune detection. We observed lymphocyte specific protein expressed by triple negative breast cancer (TNBC) cells via immunofluorescence imaging of patient samples. Image analysis of Cluster of Differentiation 45RA (CD45RA) expression, a naïve T cell specific protein, revealed that all stages of TNBCs express CD45RA. Flow cytometry revealed TNBC cells trogocytose CD45 protein from T cells. We also showed that the acquisition of these lymphoid markers is contact dependent. Confocal and super-resolution imaging further revealed CD45+ spherical structures containing T cell genomic DNA inside TNBC cells after co-culture. Trogocytosis between T cells and TNBC cells altered tumor cell expression of PTPRC, the gene that encodes for CD45. Our results revealed that CD45 is obtained by TNBC cells from T cells via trogocytosis and that TNBC cells express CD45 intracellularly and on the membrane.",
+      "suggested_revision": "Test PTPRC in segmented EMT-state cells against a trogocytosis null: require tumour-cell PTPRC to exceed what T-cell contact predicts, using T-cell-restricted transcripts (CD3E, TRAC, CD2) as a transfer control and stratifying receiver cells by distance to the nearest T cell at 15, 30 and 50 micrometres.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "observational_misattribution",
+          "critique_summary": "The CD45 pathway call cannot distinguish T-cell PTPRC from tumour-cell PTPRC acquired by trogocytosis."
+        },
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:40183054",
+          "weakness_type": "claim_contradicts_mechanism_scored_as_support",
+          "critique_summary": "This claim documents tumour-cell acquisition of T-cell CD45, an alternative to receptor-mediated signalling, yet is counted as supporting the mechanism."
+        },
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "PMID:40183054",
+          "weakness_type": "claim_contradicts_mechanism_scored_as_support",
+          "critique_summary": "Same paper and same problem: the directed T-cell to tumour route for PTPRC protein bypasses all five mediating receptors."
+        },
+        {
+          "target_claim_id": "deep_lit_008",
+          "target_source_id": "PMID:37388747",
+          "weakness_type": "observational_misattribution",
+          "critique_summary": "Knockdown of intracellular PTPRC in TNBC lines is tumour-intrinsic and is carried to a CD8+ T-cell sender conclusion."
+        },
+        {
+          "target_claim_id": "deep_causal_005",
+          "target_source_id": "PMID:37388747",
+          "weakness_type": "observational_misattribution",
+          "critique_summary": "Bulk correlation plus cell lines; it does not distinguish T-cell PTPRC from tumour-cell PTPRC."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "HPA:ENSG00000081237:PTPRC:protein_cell_type",
+          "weakness_type": "sender_marker_non_discriminating",
+          "critique_summary": "PTPRC is a pan-leukocyte marker, so T-cell protein intensity does not identify a CD8+ T-cell sender."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "Human Protein Atlas core protein cell-type records place four of the five annotated receptors in immune lineages only (CD22 in B-cells and T-cells, MRC1 in alveolar cell types and macrophages, CD247 in T-cells only, CD4 in B-cells, macrophages and T-cells) and place DPP4 in glomeruli and proximal tubules. None has a breast tumour cell record. Receptors absent from the EMT receiver cannot carry a CD8+T to EMT signal. The secreted-ligand exemption does not apply because PTPRC is a transmembrane phosphatase (HPA class: Predicted membrane protein). Caveat: the records come from normal tissue, so absence is not proof of absence in invasive carcinoma, and CPTAC/PDC and PaxDb were unreachable, so tumour proteomics is unassessed. The passage joins the verbatim HPA fragments of the six genes, each prefixed by its gene symbol; the quote is the CD247 fragment.",
+      "severity": "MAJOR",
+      "source_id": "HPA:ENSG00000198821:CD247:protein_cell_type",
+      "verbatim_quote": "\"Protein cell type specific Intensity\":{\"T-cells\":\"7371726.2\"}",
+      "source_passage": "PTPRC (ENSG00000081237) \"Protein class\":[\"Cancer-related genes\",\"CD markers\",\"Disease related genes\",\"Enzymes\",\"Human disease related genes\",\"Plasma proteins\",\"Potential drug targets\",\"Predicted intracellular proteins\",\"Predicted membrane proteins\",\"Transporters\"] ; CD22 (ENSG00000012124) \"Protein cell type specificity\":\"Group enriched\",\"Protein cell type distribution\":\"Detected in some\",\"Protein cell type specificity score\":null,\"Protein cell type specific Intensity\":{\"B-cells\":\"6913378.5\",\"T-cells\":\"2061809.7\"} ; MRC1 (ENSG00000260314) \"Protein cell type specificity\":\"Group enriched\",\"Protein cell type distribution\":\"Detected in many\",\"Protein cell type specificity score\":null,\"Protein cell type specific Intensity\":{\"Alveolar cell types\":\"134109955.1\",\"Macrophages\":\"287379629.5\"} ; DPP4 (ENSG00000197635) \"Protein cell type specificity\":\"Group enriched\",\"Protein cell type distribution\":\"Detected in many\",\"Protein cell type specificity score\":null,\"Protein cell type specific Intensity\":{\"Glomeruli\":\"299591594.8\",\"Proximal tubules\":\"428559154.1\"} ; CD247 (ENSG00000198821) \"Protein cell type specificity\":\"Cell type enriched\",\"Protein cell type distribution\":\"Detected in some\",\"Protein cell type specificity score\":null,\"Protein cell type specific Intensity\":{\"T-cells\":\"7371726.2\"} ; CD4 (ENSG00000010610) \"Protein cell type specificity\":\"Group enriched\",\"Protein cell type distribution\":\"Detected in some\",\"Protein cell type specificity score\":null,\"Protein cell type specific Intensity\":{\"B-cells\":\"737857.2\",\"Macrophages\":\"2406598.8\",\"T-cells\":\"1920840.6\"}",
+      "suggested_revision": "Show receptor transcript and protein in segmented EMT-state tumour cells (CD22, MRC1, DPP4, CD247, CD4) from the Xenium sections or an orthogonal tumour-cell atlas. If none is expressed there, restrict the programme to a cis or immune-compartment reading.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:41618209",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "DPP4 is given an EMT-linked role from public-database correlation and one MCF-7 experiment, but HPA records no breast tumour cell localisation."
+        },
+        {
+          "target_claim_id": "deep_lit_010",
+          "target_source_id": "PMID:38855425",
+          "weakness_type": "claim_contradicts_mechanism_scored_as_support",
+          "critique_summary": "The claim itself states MRC1 is restricted to macrophages, dendritic cells and endothelium, which argues against an EMT receiver."
+        },
+        {
+          "target_claim_id": "deep_lit_004",
+          "target_source_id": "PMID:41507164",
+          "weakness_type": "cis_vs_trans",
+          "critique_summary": "CD45 to CD3 zeta association is an intracellular cis association in one T cell, not a signal to a receiver cell."
+        },
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "OmniPath:PTPRC-CD22",
+          "weakness_type": "receiver_expression_not_shown",
+          "critique_summary": "A database edge to CD22 does not show CD22 in the receiver; CD22 is B-cell restricted."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "OmniPath:PTPRC-MRC1",
+          "weakness_type": "receiver_expression_not_shown",
+          "critique_summary": "A database edge to MRC1 does not show MRC1 in the receiver; MRC1 is macrophage restricted."
+        },
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "OmniPath:PTPRC-DPP4",
+          "weakness_type": "receiver_expression_not_shown",
+          "critique_summary": "The weakest receptor edge (curation effort 3); DPP4 has no breast tumour cell record."
+        },
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:PTPRC-CD247",
+          "weakness_type": "cis_vs_trans",
+          "critique_summary": "Enzyme-substrate edge inside T cells; CD247 is T-cell restricted."
+        },
+        {
+          "target_claim_id": "deep_causal_014",
+          "target_source_id": "OmniPath:PTPRC-CD4",
+          "weakness_type": "receiver_expression_not_shown",
+          "critique_summary": "Single-reference edge; CD4 is restricted to B-cells, macrophages and T-cells."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "In an independent single-cell atlas of human breast tumours, tumour-infiltrating myeloid cells express abundant MRC1 alongside TREM1, CD68 and SIGLEC1. MRC1 therefore reports a myeloid compartment in breast carcinoma, not an EMT tumour receiver. This is a single study and a gene-level expression statement, so it corroborates the HPA restriction and is not a direct test of the programme.",
+      "severity": "MINOR",
+      "source_id": "PMID:33950524",
+      "verbatim_quote": "myeloid cells expressed abundant MRC1, TREM1, CD68, and SIGLEC1",
+      "source_passage": "Interestingly, 50% of patients harboring TNBC or HER2+ tumors comprised obvious plasma cell clusters (Fig 7A and B), but the role of these cells within tumors remains unclear. Numerous tumor‐infiltrating myeloid cells expressed abundant MRC1, TREM1, CD68, and SIGLEC1 (Fig 7A–D), thus sharing features with the breast TAMs recently described through flow cytometry (Cassetta et al, 2019). Conversely, dendritic cells (DCs) appeared to constitute a minor proportion of myeloid cells but could be delineated in TNBCs (Fig 7A).",
+      "suggested_revision": "Re-annotate the receiver compartment by co-expression of MRC1 with myeloid markers (CD68, CD163) to test whether the MRC1 signal in the EMT niche is myeloid admixture.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_010",
+          "target_source_id": "PMID:38855425",
+          "weakness_type": "claim_contradicts_mechanism_scored_as_support",
+          "critique_summary": "Phase A already concedes MRC1 is poorly matched to an EMT receiver; this independent atlas agrees."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "OmniPath:PTPRC-MRC1",
+          "weakness_type": "receiver_expression_not_shown",
+          "critique_summary": "The PTPRC to MRC1 edge restates ligand-receptor databases and places MRC1 on macrophages."
+        },
+        {
+          "target_claim_id": "deep_causal_017",
+          "target_source_id": "PMID:10575006",
+          "weakness_type": "cis_vs_trans",
+          "critique_summary": "The 1999 lectin-binding result involves macrophage and B-cell partners in lysates, not a tumour receiver."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The same atlas reports that discrete subclusters of EMT-expressing tumour cells were not observed and that such cells were interspersed through the broad cancer clusters. An EMT receiver is therefore a graded state within tumour cells, not a separable cell type, which weakens any claim that attaches receptors or targets to an EMT cell type as a unit. The three EMT-module claims from Phase A are context for a state, not evidence that the state receives a PTPRC signal.",
+      "severity": "MINOR",
+      "source_id": "PMID:33950524",
+      "verbatim_quote": "were not observed but instead cells were interspersed throughout the broad cancer clusters",
+      "source_passage": "Variable expression of canonical EMT genes was evident across the different cancer subtypes. Moreover, discrete subclusters of EMT‐expressing tumor cells were not observed but instead cells were interspersed throughout the broad cancer clusters. TNBC expressed abundant VIM and SNAI12, while ER+ tumor cells predominantly displayed VIM and SNAI1 expression, and HER2+ tumor cells expressed low levels of these EMT genes (Fig EV3C).",
+      "suggested_revision": "Define the receiver by a continuous EMT score on tumour cells and test the programme against that score within donor, rather than against a hard EMT cell-type label.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "receiver_state_not_discrete",
+          "critique_summary": "An EMT signature in invasive carcinoma cells does not establish a distinct EMT receiver cell type."
+        },
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:37674077",
+          "weakness_type": "receiver_state_not_discrete",
+          "critique_summary": "Low-cytokeratin mesenchymal-protein cells are a state and say nothing about a PTPRC route."
+        },
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:34493872",
+          "weakness_type": "context_only_not_programme_evidence",
+          "critique_summary": "The GM3 module is an EMT and interferon state; overlap with the programme targets was not testable."
+        },
+        {
+          "target_claim_id": "deep_orth_005",
+          "target_source_id": "PMID:34493872",
+          "weakness_type": "context_only_not_programme_evidence",
+          "critique_summary": "GM3 enrichment in TNBC Visium spots does not place the state beside T cells or link it to any programme gene."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "CD26 (DPP4) marks a tissue-resident fibroblast subset that becomes pro-tumorigenic inflammatory cancer-associated fibroblasts in mouse models of invasive lobular and triple negative breast cancer. DPP4 signal in a Xenium niche that also contains fibroblasts (the fixture lists a Fibroblast fraction of the niche) is more plausibly stromal than EMT-tumour. Mouse models, so the human attribution is not established.",
+      "severity": "MINOR",
+      "source_id": "PMID:36635273",
+      "verbatim_quote": "CD26+ NFs transition into pro-tumorigenic iCAFs which recruit myeloid cells in a CXCL12-dependent manner",
+      "source_passage": "Cancer-associated fibroblasts (CAFs) are abundantly present in the microenvironment of virtually all tumors and strongly impact tumor progression. Despite increasing insight into their function and heterogeneity, little is known regarding the origin of CAFs. Understanding the origin of CAF heterogeneity is needed to develop successful CAF-based targeted therapies. Through various transplantation studies in mice, we show that CAFs in both invasive lobular breast cancer and triple-negative breast cancer originate from mammary tissue-resident normal fibroblasts (NFs). Single-cell transcriptomics, in vivo and in vitro studies reveal the transition of CD26+ and CD26- NF populations into inflammatory CAFs (iCAFs) and myofibroblastic CAFs (myCAFs), respectively. Functional co-culture experiments show that CD26+ NFs transition into pro-tumorigenic iCAFs which recruit myeloid cells in a CXCL12-dependent manner and enhance tumor cell invasion via matrix-metalloproteinase (MMP) activity. Together, our data suggest that CD26+ and CD26- NFs transform into distinct CAF subpopulations in mouse models of breast cancer.",
+      "suggested_revision": "Split the DPP4 signal by fibroblast and EMT-tumour assignment in the niche and report the fraction of DPP4 counts in each.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:41618209",
+          "weakness_type": "observational_misattribution",
+          "critique_summary": "DPP4 expression correlated with EMT-linked networks may reflect CD26-positive fibroblasts, not an EMT tumour receiver."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:41618209",
+          "weakness_type": "observational_misattribution",
+          "critique_summary": "Public-database CD26 correlations plus one MCF-7 experiment do not attribute DPP4 to an EMT receiver."
+        },
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "OmniPath:PTPRC-DPP4",
+          "weakness_type": "receiver_expression_not_shown",
+          "critique_summary": "The PTPRC to DPP4 edge comes from Cellinker, DIP and HPRD and does not locate DPP4 on tumour cells."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "Epithelial colorectal cancer cells can express CD45 themselves and use its phosphatase activity to stabilise beta-catenin, so PTPRC in a receiver epithelial or mesenchymal cell has a receiver-intrinsic explanation that needs no T-cell sender. The tissue is colorectal, not breast, so this is a mechanism precedent and not breast evidence.",
+      "severity": "MINOR",
+      "source_id": "PMID:34522210",
+      "verbatim_quote": "we found for the first time the increase of CD45 expression in CRC (EpCAM+) epithelial cells surviving after CRT",
+      "source_passage": "Methods: Here, we explored gene expression profiling of CRC patient tumors to identify therapy resistance genes and discovered that protein tyrosine phosphatase receptor type C (PTPRC), which encodes CD45, was increased in remnant tumor tissues after CRT and correlated with metastasis. Through multiple validations using patient tumors and CRC cell lines, we found for the first time the increase of CD45 expression in CRC (EpCAM+) epithelial cells surviving after CRT. Thus, we investigated the biological role and downstream events of CD45 were explored in human CRC cells and CRC mouse models.",
+      "suggested_revision": "Check whether PTPRC transcript in EMT-state tumour cells tracks tumour-intrinsic stemness or Wnt markers rather than T-cell proximity.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_008",
+          "target_source_id": "PMID:37388747",
+          "weakness_type": "alternative_explanation_receiver_intrinsic_ptprc",
+          "critique_summary": "Tumour-intrinsic PTPRC effects in TNBC lines fit a receiver-intrinsic reading as well as a T-cell sender reading."
+        },
+        {
+          "target_claim_id": "deep_causal_005",
+          "target_source_id": "PMID:37388747",
+          "weakness_type": "alternative_explanation_receiver_intrinsic_ptprc",
+          "critique_summary": "The study does not distinguish T-cell PTPRC from tumour-cell PTPRC."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "A 2026 Xenium benchmark of breast and lung tumour sections with matched snRNA-seq and immunohistochemistry shows tumour transcripts extending into adjacent CD8+ T cells, sometimes strongly enough to flip the assigned cell type. A CD8+T to EMT interface that pairs T-cell ligand transcripts with receptors read on tumour-adjacent cells is the pattern spillover would generate. The fixture records no computed spillover test (its spatial statistics are declared, not computed), so this gate is unmet rather than passed. PTPRC and the five receptors are not discussed in the paper, so the link is by mechanism and not by gene.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42062553",
+      "verbatim_quote": "Fig. 3a,f,g shows tumor-specific transcripts (small brown dots) extending into adjacent CD8+ T cells, supporting the presence of spillover contamination.",
+      "source_passage": "In particular, the IHC data allowed us to confidently identify CD8+ T cells (stained in pink) and malignant cells (stained in red). Consistent with our hypothesis of physical transcript spillover, Fig. 3a,f,g shows tumor-specific transcripts (small brown dots) extending into adjacent CD8+ T cells, supporting the presence of spillover contamination. In some instances, this contamination is sufficiently strong that RCTD confuses the primary and secondary cell types (Fig. 3f).",
+      "suggested_revision": "Run a spillover control on the Xenium sections: purify counts with a neighbour-aware decomposition (for example SPLIT), recompute the programme score in EMT cells, and report whether the receiver-intrinsic effect survives.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "xenium_transcript_spillover",
+          "critique_summary": "Cell-cell communication calls from imaging-based assays are exposed to molecular admixture across the T-cell and tumour-cell interface."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "xenium_transcript_spillover",
+          "critique_summary": "Reduced co-stimulatory and cytotoxic scores for T cells beside tumour cells may partly reflect tumour transcript admixture."
+        },
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "xenium_transcript_spillover",
+          "critique_summary": "An EMT signature in tumour-rich territory is the signal most likely to leak into adjacent cells."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "A 2026 Nature Genetics re-analysis across tissues and platforms reports that segmentation errors confound most downstream analyses, including neighbour influence and ligand-receptor interactions, and that misassigned molecules frequently dominate the results. Abstract only, and corroborating the spillover challenge, so it is graded MINOR on its own.",
+      "severity": "MINOR",
+      "source_id": "PMID:41559218",
+      "verbatim_quote": "segmentation errors currently confound most downstream analysis of cellular state, including differential expression, neighbor influence and ligand-receptor interactions",
+      "source_passage": "Spatial transcriptomics aims to elucidate how cells coordinate within tissues by connecting cellular states to their native microenvironments. Imaging-based assays are especially promising, capturing molecular and cellular features at subcellular resolution in three dimensions. Interpretation of such data, however, hinges on accurate cell segmentation. Assigning individual molecules to the correct cells remains challenging. Here we re-analyze data from multiple tissues and platforms to find that segmentation errors currently confound most downstream analysis of cellular state, including differential expression, neighbor influence and ligand-receptor interactions. The extent to which misassigned molecules impact the results can be striking, frequently dominating the results. Thus, we show that matrix factorization of local molecular neighborhoods can effectively identify and isolate such molecular admixtures, thereby reducing their impact on downstream analyses, in a manner analogous to doublet filtering in single-cell RNA sequencing. As the applications of spatial transcriptomics assays become more widespread, accounting for segmentation errors will be important for resolving molecular mechanisms of tissue biology.",
+      "suggested_revision": "Apply a molecular-neighbourhood factorisation to the Xenium counts before scoring the programme, and report receiver-intrinsic enrichment before and after correction.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "segmentation_confound",
+          "critique_summary": "Ligand-receptor level inference from the spatial cohort is the analysis class named as most affected."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "segmentation_confound",
+          "critique_summary": "Neighbour-dependent T-cell state changes are the other analysis class named."
+        },
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "segmentation_confound",
+          "critique_summary": "Receiver-state calls depend on correct molecule-to-cell assignment."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The origin paper reports its Ptprc combined interaction programme as enriched in the CD4+T niche, not in the EMT-Immune niche, and cites a cutaneous melanoma study for its prognostic link. The same paper annotates niches by their most abundant cell types, so the label EMT-Immune does not name a CD8+T sender. If the fixture programme is the same programme, its niche and sender assignment conflicts with the source; the paper calls it a combined interaction programme whereas the fixture is a NicheNet ligand-receptor-target programme, so identity is by gene name only and could not be confirmed. The dataset is the same one the fixture comes from, so this is not independent in either direction.",
+      "severity": "MAJOR",
+      "source_id": "PMID:40102688",
+      "verbatim_quote": "the Ptprc combined interaction program, enriched in the CD4+T niche (Fig. 4e), is associated with cancer prognosis",
+      "source_passage": "Despite limited probes, NicheCompass identified niche-specific programs critical for understanding tumor microenvironments. For instance, the Ptprc combined interaction program, enriched in the CD4+T niche (Fig. 4e), is associated with cancer prognosis74. Additionally, de novo programs revealed highly correlated genes (Fig. 4f,g and Supplementary Fig. 26), including two with increased activity in immune and EMT-associated niches (Supplementary Fig. 25c,d), highlighting their potential as pathology biomarkers and drug targets.",
+      "suggested_revision": "Recompute programme enrichment per niche on the fixture's own Xenium data and report CD4+T, EMT-Immune and the remaining niches side by side, with sender-cell identity assigned by marker transcripts (CD8A, CD8B against CD4).",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "niche_assignment_mismatch",
+          "critique_summary": "Spatial support for a PTPRC communication pathway is sample-level and does not place it in an EMT-Immune niche."
+        },
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "niche_assignment_mismatch",
+          "critique_summary": "EMT receiver annotation rests on a different cohort and not on the fixture niche."
+        },
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:37674077",
+          "weakness_type": "context_only_not_programme_evidence",
+          "critique_summary": "T-cell and cancer-cell contact in an independent cohort does not show the programme sits in that interface."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "CD45 is a haematopoietic JAK phosphatase that dampens cytokine and interferon receptor signalling in knockout mice and in vitro. The Phase A causal worker retrieved the same relation from SIGNOR 4.0 (record SIGNOR-248359, PTPRC down-regulates JAK3 activity, mouse evidence; not re-queried here). If the STAT-responsive downstream targets (BCL2L1, BCL3, BCL6, BIRC5) were driven through JAK-STAT, PTPRC activity should lower them, the opposite of the up-regulation the programme implies, and NicheNet regulatory potential is unsigned. The effect is intracellular in CD45-expressing cells, so it bears on sign and not on receiver biology.",
+      "severity": "MINOR",
+      "source_id": "PMID:11201744",
+      "verbatim_quote": "Here we show that CD45 suppresses JAK (Janus kinase) kinases and negatively regulates cytokine receptor signalling.",
+      "source_passage": "The regulation of tyrosine phosphorylation and associated signalling through antigen, growth-factor and cytokine receptors is mediated by the reciprocal activities of protein tyrosine kinases and protein tyrosine phosphatases (PTPases). The transmembrane PTPase CD45 is a key regulator of antigen receptor signalling in T and B cells. Src-family kinases have been identified as primary molecular targets for CD45 (ref. 4). However, CD45 is highly expressed in all haematopoietic lineages at all stages of development, indicating that CD45 could regulate other cell types and might act on additional substrates. Here we show that CD45 suppresses JAK (Janus kinase) kinases and negatively regulates cytokine receptor signalling. Targeted disruption of the cd45 gene leads to enhanced cytokine and interferon-receptor-mediated activation of JAKs and STAT (signal transducer and activators of transcription) proteins. In vitro, CD45 directly dephosphorylates and binds to JAKs. Functionally, CD45 negatively regulates interleukin-3-mediated cellular proliferation, erythropoietin-dependent haematopoieisis and antiviral responses in vitro and in vivo. Our data identify an unexpected and novel function for CD45 as a haematopoietic JAK phosphatase that negatively regulates cytokine receptor signalling.",
+      "suggested_revision": "Sign the programme: test whether downstream target expression in receiver cells rises or falls with sender PTPRC density, and compare with the JAK-STAT prediction.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_015",
+          "target_source_id": "OmniPath:STAT3-BCL2L1",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "TF-to-target edges are unsigned with respect to PTPRC, and PTPRC is a negative regulator of the JAK-STAT axis that feeds them."
+        },
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "SIGNOR:SIGNOR-248351",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "PTPRC to LCK carries a context-dependent sign and is intracellular."
+        },
+        {
+          "target_claim_id": "deep_lit_009",
+          "target_source_id": "PMID:34282330",
+          "weakness_type": "cis_vs_trans",
+          "critique_summary": "BATF induction is a T-cell-intrinsic readout of TCR signalling in the sender, mouse CAR T cells, not a receiver response."
+        }
+      ]
+    },
+    {
+      "category": "uncontrolled_upstream_collinearity",
+      "description": "The only spatial support for a PTPRC-centred pathway is a sample-level contrast between high and low immune infiltration groups (four against five specimens), in which CD45 enriches alongside CCL, CXCL and MHCII signalling. Any leukocyte gene would enrich in the high-infiltration group, so the CD45 call is collinear with immune cell abundance and is not niche-specific. The fixture's own progression covariate is tumour-infiltrating lymphocyte density, so its Spearman rho of 0.64 is also expected for any pan-leukocyte transcript; the conditioning that would separate programme activity from infiltration is not documented.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42393057",
+      "verbatim_quote": "Samples with high immune infiltration showed enhanced signaling through pathways like CCL, CXCL, CD45, and MHCII",
+      "source_passage": "Interestingly, samples with low immune infiltration displayed increased interactions between cancer cells and CAFs but reduced interactions with immune cells (Fig. 6j). Samples with high immune infiltration showed enhanced signaling through pathways like CCL, CXCL, CD45, and MHCII, crucial for immune cell recruitment, exemplified by receptor-ligand interactions such as CXCL12-CXCR4 and CCL2-ACKR2 (Fig. 6k, Suppl. Fig. 11b, c).",
+      "suggested_revision": "Condition the programme score on local leukocyte density (for example PTPRC-independent immune markers per 30 micrometre neighbourhood) and on donor, and require the receiver-intrinsic effect to persist.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "CD45 pathway enrichment tracks overall immune infiltration, shared with CCL, CXCL and MHCII."
+        },
+        {
+          "target_claim_id": "deep_lit_008",
+          "target_source_id": "PMID:37388747",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "PTPRC correlating with CD8+ T-cell infiltration shows PTPRC is a proxy for infiltration."
+        },
+        {
+          "target_claim_id": "deep_causal_005",
+          "target_source_id": "PMID:37388747",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Same bulk correlation with CD8+ T-cell infiltration, without conditioning."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "HPA:ENSG00000081237:PTPRC:protein_cell_type",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "PTPRC protein is high in all leukocyte classes, so it cannot separate programme activity from infiltration."
+        }
+      ]
+    },
+    {
+      "category": "circularity_prior_recovery",
+      "description": "The communication analysis behind the CD45 pathway call used CellChat together with receptor-ligand pairs from NicheNetR. The programme's prior mask is NicheNet v2, so the pathway label restates the prior database applied to spatial data and is PRIOR_RECOVERY, not independent support. Phase A scored it as supporting without the PRIOR_RECOVERY flag, so the runner counts it as one of the independent claims.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42393057",
+      "verbatim_quote": "We incorporated receptor-ligand pairs of CellChat",
+      "source_passage": "Cell communication analysis Cell communication was defined as the interaction of known ligands expressed in sender cells and receptors expressed in receiver cells, which was analyzed by the CellChat v1.6.177 package in R. We incorporated receptor-ligand pairs of CellChat’s public database with receptor-ligand pairs data from NicheNetR78. When comparing the cell communication results of two different regions or two different categories, the two interaction object were initially combined using the “mergeCellChat” function.",
+      "suggested_revision": "Flag deep_lit_001 as PRIOR_RECOVERY and recount independent claims without it.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "prior_database_restatement",
+          "critique_summary": "The CD45 pathway call is built from a ligand-receptor resource that includes NicheNet pairs, the same family as the programme's prior mask."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "The single experimentally demonstrated trans edge among the five receptors is CD22 binding to CD45 glycans, yet CD22 binds alpha2-6 sialic acids on many glycoproteins, is masked by cis ligands on the same B cell, and redistributes to contact sites in CD45-deficient lymphocytes. CD45 is therefore one of several ligands, with a measured affinity of about 130 micromolar (PMID:12115612), and CD22 is B-cell restricted. In the 1995 report CD22 (a B-cell receptor, used there as a soluble fusion protein) acts on CD45-bearing T cells and the readout is in the T cell, so the demonstrated direction is CD22 acting on a CD45-bearing lymphocyte, not T-cell PTPRC acting on a mesenchymal receiver.",
+      "severity": "MAJOR",
+      "source_id": "PMID:15079087",
+      "verbatim_quote": "CD45, proposed as both a cis and trans ligand of CD22, was not required for redistribution to sites of cell contact",
+      "source_passage": "CD22, a negative regulator of B cell signaling, is a member of the siglec family that binds to alpha2-6-linked sialic acids on glycoproteins. Previous reports demonstrated that binding of multivalent sialoside probes to CD22 is blocked, or \"masked,\" by endogenous (cis) ligands, unless they are first destroyed by sialidase treatment. These results suggest that cis ligands on B cells make CD22 functionally unavailable for binding to ligands in trans. Through immunofluorescence microscopy, however, we observed that CD22 on resting B cells redistributes to the site of contact with other B or T lymphocytes. Redistribution is mediated by interaction with trans ligands on the opposing cell because it does not occur with ligand-deficient lymphocytes from ST6GalI-null mice. Surprisingly, CD45, proposed as both a cis and trans ligand of CD22, was not required for redistribution to sites of cell contact, given that redistribution of CD22 was independent of CD45 and was observed with lymphocytes from CD45-deficient mice. Furthermore, CD45 is not required for CD22 masking as similar levels of masking were observed in the WT and null mice. Comparison of the widely used sialoside-polyacrylamide probe with a sialoside-streptavidin probe revealed that the latter bound a subset of B cells without sialidase treatment, suggesting that cis ligands differentially impacted the binding of these two probes in trans. The combined results suggest that equilibrium binding to cis ligands does not preclude binding of CD22 to ligands in trans, and allows for its redistribution to sites of contact between lymphocytes.",
+      "suggested_revision": "Block or remove ST6Gal1-dependent sialylation and test whether the CD22 axis signal in the niche depends on CD45; restrict the claim to a B-cell and T-cell interface unless CD22 is shown on the receiver.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_011",
+          "target_source_id": "PMID:7537381",
+          "weakness_type": "competing_ligand_and_direction",
+          "critique_summary": "The one trans result has soluble CD22 engaging CD45 on T cells, with the readout in the CD45-bearing cell, and CD22 is a B-cell receptor."
+        },
+        {
+          "target_claim_id": "deep_lit_012",
+          "target_source_id": "PMID:12115612",
+          "weakness_type": "low_affinity_non_selective",
+          "critique_summary": "A 130 micromolar, fast-off interaction is avidity-dependent glycan recognition, not a selective ligand-receptor pair."
+        },
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "OmniPath:PTPRC-CD22",
+          "weakness_type": "prior_database_restatement",
+          "critique_summary": "The PTPRC to CD22 edge restates ligand-receptor resources and hides the competing sialylated ligands."
+        },
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "PMID:7537381",
+          "weakness_type": "competing_ligand_and_direction",
+          "critique_summary": "A 1995 lymphocyte lectin-binding result curated into the prior resources."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "In triple negative breast cancer, CD45 acts as a receptor on immune cells for tumour-derived Gal3BP and Gal3 complexes, so the documented breast-cancer signal runs from tumour to CD45-bearing immune cell, the reverse of the programme's sender-to-receiver direction. In vitro PBMC work with tumour-derived vesicles; it does not exclude the opposite direction in vivo.",
+      "severity": "MINOR",
+      "source_id": "PMID:37593677",
+      "verbatim_quote": "Blocking the CD45 receptor in PBMCs cultured with tumor-derived EVs impeded the immunosuppression exerted by the Gal3BP/Gal3 complex.",
+      "source_passage": "A preliminary study investigating immunotherapy strategies for aggressive triple negative breast cancer (TNBC) revealed an overexpression of genes involved in the release of extracellular vesicles (EVs). Proteins expressed by EVs play a role in reprogramming the tumor microenvironment and impeding effective responses to immunotherapy. Galectin 3 (Gal3), found in the extracellular space of breast cancer cells, downregulates T-cell receptor expression. Gal3 binds to several receptors, including CD45, which is required for T-cell receptor activation. Previously, we reported a novel tumor escape mechanism, whereby TNBC cells suppress immune cells through CD45 intracellular signals. The objective of this study was to determine the potential association of Gal3 with TNBC-secreted EVs induction of immunosuppression via the CD45 signaling pathway. EVs were isolated from MDA-MB-231 cells and the plasma of patients with TNBC. Mass spectrometry revealed the presence of Gal3 binding protein (Gal3BP) in the isolated small EVs, which interacted with TNBC secreted Gal3. Gal3BP and Gal3 form a complex that induces a significant increase in T-regulatory cells in peripheral blood mononuclear cells (PBMCs). This increase correlates with a significant increase in suppressive interleukins 10 and 35. Blocking the CD45 receptor in PBMCs cultured with tumor-derived EVs impeded the immunosuppression exerted by the Gal3BP/Gal3 complex. This led to an increase in IFN-γ and the activation of CD4, CD8 and CD56 effector cells. This study suggests a tumor escape mechanism that may contribute to the development of a different immunotherapy strategy that complements current therapies used for TNBC.",
+      "suggested_revision": "Score tumour-derived galectin and Gal3BP transcripts in the EMT niche as competing ligands for CD45 on the T-cell side and test directionality in the spatial data.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:42393057",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "A CD45 signalling signature in a high-infiltration group is as compatible with tumour ligands acting on immune CD45 as with the reverse."
+        },
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "OmniPath:PTPRC-CD22",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "Unsigned, undirected database edges cannot tell which cell receives the signal."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "OmniPath:PTPRC-MRC1",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "Same: the MRC1 edge restates database co-annotation of two glycoproteins."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "The 1999 paper behind the PTPRC to MRC1 edge shows the mannose receptor cysteine-rich domain binding two ligands, macrophage-specific sialoadhesin and only two low molecular weight CD45 isoforms, in a sugar-dependent way, with cell-specific glycoforms deciding binding. Sialoadhesin is a competing, macrophage-restricted ligand, and CD45 binding depends on isoform and glycosylation that the programme does not model. Mouse lysate ligand blots, so no cellular signal is shown.",
+      "severity": "MINOR",
+      "source_id": "PMID:10575006",
+      "verbatim_quote": "CR-Fc bound selectively to Sn purified from spleen and lymph nodes and to two low molecular weight isoforms of CD45 in a sugar-dependent manner.",
+      "source_passage": "We previously reported that CR-Fc, an Fc chimeric protein containing the cysteine-rich (CR) domain of the mannose receptor, binds to marginal zone metallophilic macrophages (Mo) and B cell areas in the spleen and to subcapsular sinus Mo in lymph nodes of naive mice (CR-Fc(+) cells). Several CR-Fc ligands were found in spleen and lymph node tissue lysates using ligand blots. In this paper we report the identification of two of these ligands as sialoadhesin (Sn), an Mo-specific membrane molecule, and the leukocyte common antigen, CD45. CR-Fc bound selectively to Sn purified from spleen and lymph nodes and to two low molecular weight isoforms of CD45 in a sugar-dependent manner. CR-Fc binding and non-binding forms of Sn, probably derived from CR-Fc(+) and CR-Fc(-) cells respectively, were selected from spleen lysates. Analysis of the glycan pool associated with the CR-Fc-binding form revealed the presence of charged structures resistant to sialidase, absent in the non-binding form, that could correspond to sulfated structures. These results confirm the identification of the CR region of the mannose receptor as a lectin. We also demonstrate that the same glycoprotein expressed in different cells of the same organ can display distinct sugar epitopes that determine its binding properties.",
+      "suggested_revision": "Report CD45 isoform usage (RA, RO) in the sender cells and test sialoadhesin (SIGLEC1) as a competing ligand for MRC1 in the niche.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_017",
+          "target_source_id": "PMID:10575006",
+          "weakness_type": "competing_ligand_and_isoform_dependence",
+          "critique_summary": "Binding is restricted to low molecular weight CD45 isoforms and competes with sialoadhesin."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "OmniPath:PTPRC-MRC1",
+          "weakness_type": "prior_database_restatement",
+          "critique_summary": "Edge restates the resources that curated this paper."
+        },
+        {
+          "target_claim_id": "deep_lit_010",
+          "target_source_id": "PMID:38855425",
+          "weakness_type": "claim_contradicts_mechanism_scored_as_support",
+          "critique_summary": "MRC1 sits on macrophages, the compartment that also carries sialoadhesin."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "The cognate extracellular ligand of CD4 is MHC class II, which CD4 binds directly through the HLA-DR beta chain, whereas the PTPRC to CD4 edge rests on one 1991 late-activation cis association between CD4 and CD45 on T cells (curation effort 1, HPRD and Wang only). MHC class II on antigen-presenting cells is a competing and better-supported partner for any CD4 signal in the niche.",
+      "severity": "MINOR",
+      "source_id": "PMID:1574119",
+      "verbatim_quote": "CD4 binds recombinant soluble DR4 heterodimers, as well as the soluble DR4-beta chain alone.",
+      "source_passage": "The CD4 and CD8 molecules are transmembrane glycoproteins expressed by functionally distinct subsets of mature T cells. CD4+ and CD8+ T cells recognize antigens on major histocompatibility complex (MHC) class II-bearing and class I-bearing target cells respectively. The ability of monoclonal antibodies against CD4 and CD8 to block antigen recognition by T cells, as well as cell-cell adhesion assays, indicate that CD4 and CD8 bind to nonpolymorphic determinants of class II or class I MHC. Here we demonstrate that soluble recombinant HLA-DR4 molecules from insect cells and HLA-DR-derived peptides bind to immobilized recombinant soluble CD4. CD4 binds recombinant soluble DR4 heterodimers, as well as the soluble DR4-beta chain alone. Furthermore, two out of twelve DR4-beta peptides could interact specifically with CD4. These findings show that CD4 interacts with a region of MHC class II molecules analogous to a previously identified loop in class I MHC proteins that binds CD8 (refs 8, 9).",
+      "suggested_revision": "Score MHC class II expression on candidate sender and receiver cells (HLA-DR genes) as a competing ligand for CD4 before attributing CD4 signal to PTPRC.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_014",
+          "target_source_id": "OmniPath:PTPRC-CD4",
+          "weakness_type": "competing_ligand_and_cis_only",
+          "critique_summary": "The thinnest of five edges, one reference, and a cis association."
+        },
+        {
+          "target_claim_id": "deep_causal_020",
+          "target_source_id": "PMID:1834739",
+          "weakness_type": "cis_vs_trans",
+          "critique_summary": "The 1991 result is a same-cell surface association on activated T cells."
+        },
+        {
+          "target_claim_id": "deep_lit_004",
+          "target_source_id": "PMID:41507164",
+          "weakness_type": "cis_vs_trans",
+          "critique_summary": "Intracellular cis association within one T cell, not a signal to a receiver."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "DPP4 is the most tractable receptor in the programme (approved small-molecule gliptins), and Phase A cites tumour-suppressive effects of sitagliptin. In human breast cancer cell lines and 4T1 mouse mammary cancer cells, DPP-4 knockdown or inhibition instead raised autophagy and cell survival through a CXCL12, CXCR4, mTOR and HIF-1 alpha axis. Opposing preclinical findings, a mixed in vitro and mouse evidence base, and a single observational human estimate with a wide interval (adjusted HR 1.00, 95% CI 0.49 to 2.02, which cannot exclude a doubling of metastasis risk) leave the net effect of targeting DPP4 in this indication undetermined, and a safety blind spot for repurposing.",
+      "severity": "MAJOR",
+      "source_id": "PMID:37760498",
+      "verbatim_quote": "Our findings identify a novel role for DPP-4 inhibition in the promotion of breast cancer survival by inducing CXCL12/CXCR4/mTOR/HIF-1α axis-dependent autophagy.",
+      "source_passage": "Autophagy plays a complex role in breast cancer cell survival, metastasis, and chemotherapeutic resistance. Dipeptidyl peptidase (DPP)-4, a therapeutic target for type 2 diabetes mellitus, is also involved in autophagic flux. The potential influence of DPP-4 suppression on cancer biology remains unknown. Here, we report that DPP-4 deficiency promotes breast cancer cell survival via the induction of autophagy by the C-X-C motif chemokine 12 (CXCL12)/C-X-C receptor 4 (CXCR4)/mammalian target of rapamycin (mTOR)/hypoxia inducible factor (HIF)-1α axis. DPP-4 knockdown and DPP-4 inhibitor KR62436 (KR) treatment both increased the levels of LC3II and HIF-1α in cultured human breast and mouse mammary cancer cells. The KR-induced autophagic phenotype in cancer cells was inhibited by treatment with the CXCR4 inhibitor AMD3100 and rapamycin. HIF-1α knockdown also suppressed breast cancer autophagy induced by KR. The autophagy inhibitor 3-methyladenine significantly blocked the KR-mediated suppression of cleaved caspase-3 levels and apoptosis in breast cancer cell lines. Finally, we found that the metformin-induced apoptosis of DPP-4-deficient 4T1 mammary cancer cells was associated with the suppression of autophagy. Our findings identify a novel role for DPP-4 inhibition in the promotion of breast cancer survival by inducing CXCL12/CXCR4/mTOR/HIF-1α axis-dependent autophagy. Metformin is a potential drug that counteracts the breast cancer cell survival system.",
+      "suggested_revision": "Before any DPP4 claim is carried forward, run DPP4 knockdown and gliptin treatment in the EMT receiver model with an autophagy readout and a CXCL12 rescue, and require a null for survival promotion.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:41618209",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "An MCF-7 invasion result with alogliptin is carried to an EMT role for DPP4 despite opposing in vitro survival data."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:26267432",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Sitagliptin suppressed tumour development in one 4T1 model while DPP-4 inhibition promoted survival in others."
+        },
+        {
+          "target_claim_id": "deep_causal_007",
+          "target_source_id": "PMID:30778250",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Mouse evidence of improved control through eosinophil recruitment conflicts with autophagy-mediated survival."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:41618209",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Public-database correlation plus one cell-line experiment."
+        },
+        {
+          "target_claim_id": "deep_causal_023",
+          "target_source_id": "OpenTargets:ENSG00000197635-DPP4",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Tractability is scored without noting contradictory safety signals in breast cancer cells."
+        },
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "PMID:28169131",
+          "weakness_type": "observational_confounding_wide_interval",
+          "critique_summary": "A null hazard ratio with a 95% interval of 0.49 to 2.02 does not exclude an increased metastasis risk."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "In MDA-MB-231 triple negative cells, sitagliptin protected the cells from ionising radiation, whereas it improved radiation response in luminal A T47D cells. The effect is context-dependent and in vitro only, but it concerns the subtype closest to the programme and argues against assuming gliptin repurposing is safe in invasive breast carcinoma.",
+      "severity": "MINOR",
+      "source_id": "PMID:42929851",
+      "verbatim_quote": "the specific inhibition of DPP4/CD26 molecules using sitagliptin can protect triple-negative BC cells from cytotoxic ionizing radiation",
+      "source_passage": "All investigated cells were treated with sitagliptin, ionizing radiation, or both. It was found that the specific inhibition of DPP4/CD26 molecules using sitagliptin can protect triple-negative BC cells from cytotoxic ionizing radiation or improve the radiation response in luminal A BC cells independently of their metastatic abilities. The protective and sensitizing effects of sitagliptin do not depend on the level of senescence and/or autophagy initiation after treatment.",
+      "suggested_revision": "Test gliptin and radiation together in the EMT receiver model, stratified by subtype, before any radiotherapy-compatible claim.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:26267432",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Tumour suppression by sitagliptin in one model is opposed by radioprotection in TNBC cells."
+        },
+        {
+          "target_claim_id": "deep_causal_007",
+          "target_source_id": "PMID:30778250",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Immune-mediated benefit in mice does not cover radiation interaction."
+        },
+        {
+          "target_claim_id": "deep_causal_023",
+          "target_source_id": "OpenTargets:ENSG00000197635-DPP4",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "DPP4 tractability rests on gliptins that protect TNBC cells from radiation in vitro."
+        },
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "PMID:28169131",
+          "weakness_type": "observational_confounding_wide_interval",
+          "critique_summary": "The only human datum does not address radiotherapy interaction and has a wide interval."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 sweep, BCL2 (a prior-masked downstream target): randomised Phase II venetoclax plus fulvestrant against fulvestrant in ER-positive, HER2-negative metastatic breast cancer, TERMINATED by the sponsor ('Sponsor's decision, no safety concerns.') after 103 participants. Posted results: primary clinical benefit rate 11.8% against 13.7% (risk difference -1.96, 95% CI -16.86 to 12.94, p=0.7286); progression-free survival HR 0.94 (95% CI 0.61 to 1.45); and, as a secondary endpoint, overall survival HR 1.87 (95% CI 1.02 to 3.43, p=0.0403) against the venetoclax arm, with all-cause deaths 26 of 51 against 18 of 52 in the registry adverse-event module. The trial is stratified by BCL2 status. This is the only randomised clinical test of a downstream programme target in breast cancer and it shows no benefit; the population is ER-positive and the survival signal is an unadjusted, immature secondary analysis, so it informs BCL2 as a drug target and does not test the PTPRC programme. Graded MINOR on that basis: BCL2 is a generic apoptosis gene that is not specific to the PTPRC route, the trial did not select on PTPRC or EMT biology, and OS was an immature secondary endpoint. It would merit MAJOR if BCL2 were nominated as the translational target of this programme.",
+      "severity": "MINOR",
+      "source_id": "NCT03584009",
+      "verbatim_quote": "\"paramType\":\"Hazard Ratio (HR)\",\"paramValue\":\"1.87\",\"ciPctValue\":\"95\",\"ciNumSides\":\"TWO_SIDED\",\"ciLowerLimit\":\"1.02\",\"ciUpperLimit\":\"3.43\"",
+      "source_passage": "\"briefTitle\":\"A Phase II Study Comparing The Efficacy Of Venetoclax + Fulvestrant Vs. Fulvestrant In Women With Estrogen Receptor-Positive, Her2-Negative Locally Advanced Or Metastatic Breast Cancer Who Experienced Disease Recurrence Or Progression During Or After CDK4/6 Inhibitor Therapy\" | \"statusModule\":{\"statusVerifiedDate\":\"2022-06\",\"overallStatus\":\"TERMINATED\",\"whyStopped\":\"Sponsor's decision, no safety concerns.\",\"expandedAccessInfo\":{\"hasExpandedAccess\":false},\"startDateStruct\":{\"date\":\"2018-09-06\",\"type\":\"ACTUAL\"},\"primaryCompletionDateStruct\":{\"date\":\"2020-08-05\",\"type\":\"ACTUAL\"},\"completionDateStruct\":{\"date\":\"2021-05-06\",\"type\":\"ACTUAL\"} | PRIMARY clinical benefit \"analyses\":[{\"groupIds\":[\"OG000\",\"OG001\"],\"nonInferiorityType\":\"SUPERIORITY\",\"pValue\":\"0.7286\",\"pValueComment\":\"P-value is based on Stratified Analysis (Stratified by BCL2 status (High vs Low) and Lines of Therapy (2 vs 1)).\",\"statisticalMethod\":\"Cochran-Mantel-Haenszel\",\"paramType\":\"Risk Difference (RD)\",\"paramValue\":\"-1.96\",\"ciPctValue\":\"95\",\"ciNumSides\":\"TWO_SIDED\",\"ciLowerLimit\":\"-16.86\",\"ciUpperLimit\":\"12.94\"}]} PFS \"analyses\":[{\"groupIds\":[\"OG000\",\"OG001\"],\"nonInferiorityType\":\"SUPERIORITY\",\"pValue\":\"0.7853\",\"pValueComment\":\"P-value is based on Stratified Analysis (Stratified by BCL2 status (High vs Low) and Lines of Therapy (2 vs 1)).\",\"statisticalMethod\":\"Regression, Cox\",\"paramType\":\"Hazard Ratio (HR)\",\"paramValue\":\"0.94\",\"ciPctValue\":\"95\",\"ciNumSides\":\"TWO_SIDED\",\"ciLowerLimit\":\"0.61\",\"ciUpperLimit\":\"1.45\"}]} OS \"analyses\":[{\"groupIds\":[\"OG000\",\"OG001\"],\"nonInferiorityType\":\"SUPERIORITY\",\"pValue\":\"0.0403\",\"pValueComment\":\"P-value is based on Stratified Analysis (Stratified by BCL2 status (High vs Low) and Lines of Therapy (2 vs 1)).\",\"statisticalMethod\":\"Log Rank\",\"paramType\":\"Hazard Ratio (HR)\",\"paramValue\":\"1.87\",\"ciPctValue\":\"95\",\"ciNumSides\":\"TWO_SIDED\",\"ciLowerLimit\":\"1.02\",\"ciUpperLimit\":\"3.43\",\"estimateComment\":\"Hazard ratios were estimated by Cox regression.\"}]} ADVERSE EVENT GROUPS {\"id\":\"EG000\",\"title\":\"Venetoclax + Fulvestrant\",\"description\":\"Participants were administered Venetoclax 800mg orally QD and Fulvestrant 500mg IM on Day 1 and 15 of Cycle 1 and Day 1 of subsequent cycles (Cycle length = 28 days).\",\"deathsNumAffected\":26,\"deathsNumAtRisk\":51 {\"id\":\"EG001\",\"title\":\"Fulvestrant\",\"description\":\"Participants were administered Fulvestrant 500mg only IM on Day 1 and 15 of Cycle 1 and Day 1 of subsequent cycles (Cycle length = 28 days).\",\"deathsNumAffected\":18,\"deathsNumAtRisk\":52",
+      "suggested_revision": "Treat BCL2 as having no clinical validation in breast cancer; do not cite Open Targets stage labels as precedence, and restrict downstream target nomination to genes with orthogonal evidence in the receiver.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_025",
+          "target_source_id": "OpenTargets:ENSG00000171791-BCL2",
+          "weakness_type": "clinical_efficacy_failure",
+          "critique_summary": "Phase A concedes precedence is early; a randomised Phase II shows no benefit and an adverse nominal survival signal."
+        },
+        {
+          "target_claim_id": "deep_lit_007",
+          "target_source_id": "PMID:42444782",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Apoptosis-gene function in TNBC cells (BAX, BCL2) is carried to relevance without clinical support for BCL2 targeting."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 sweep, BCL2: AbbVie Phase 1 venetoclax plus capecitabine in HR-positive, HER2-negative metastatic breast cancer, TERMINATED ('Company Decision') after 4 participants, with no posted results. Uninformative on efficacy, but it adds to the pattern that the downstream apoptosis target has no completed clinical test in this indication.",
+      "severity": "MINOR",
+      "source_id": "NCT04274933",
+      "verbatim_quote": "Company Decision",
+      "source_passage": "\"briefTitle\":\"A Study to Evaluate the Safety and Tolerability of Venetoclax Tablets in Combination With Capecitabine Tablets in Adult Participants With Hormone Receptor-Positive, HER2-Negative Locally Advanced or Metastatic Breast Cancer Who Had Disease Progression During or After CDK4/6 Inhibitor Therapy\" | \"statusModule\":{\"statusVerifiedDate\":\"2020-10\",\"overallStatus\":\"TERMINATED\",\"whyStopped\":\"Company Decision\",\"expandedAccessInfo\":{\"hasExpandedAccess\":false},\"startDateStruct\":{\"date\":\"2020-05-21\",\"type\":\"ACTUAL\"},\"primaryCompletionDateStruct\":{\"date\":\"2020-10-08\",\"type\":\"ACTUAL\"},\"completionDateStruct\":{\"date\":\"2020-10-08\",\"type\":\"ACTUAL\"}",
+      "suggested_revision": "No action beyond recording the absence of clinical validation for BCL2.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_025",
+          "target_source_id": "OpenTargets:ENSG00000171791-BCL2",
+          "weakness_type": "clinical_efficacy_failure",
+          "critique_summary": "One of three terminated venetoclax breast cancer records, with no result."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 sweep, BCL2: Roche Phase 1b/2 venetoclax plus trastuzumab emtansine in previously treated HER2-positive breast cancer, TERMINATED after one participant; the posted results withhold all data for privacy. Uninformative on efficacy or safety.",
+      "severity": "MINOR",
+      "source_id": "NCT04298918",
+      "verbatim_quote": "Decision to discontinue the study based on broader development and strategic prioritisation.",
+      "source_passage": "\"briefTitle\":\"A Study Evaluating the Safety and Efficacy of Venetoclax in Combination With Trastuzumab Emtansine in Patients With Previously Treated HER2-Positive Locally Advanced or Metastatic Breast Cancer\" | \"statusModule\":{\"statusVerifiedDate\":\"2021-10\",\"overallStatus\":\"TERMINATED\",\"whyStopped\":\"Decision to discontinue the study based on broader development and strategic prioritisation. The Sponsor concludes there is no benefit-risk impact on the CO41863 study.\",\"expandedAccessInfo\":{\"hasExpandedAccess\":false},\"startDateStruct\":{\"date\":\"2020-09-23\",\"type\":\"ACTUAL\"},\"primaryCompletionDateStruct\":{\"date\":\"2021-02-04\",\"type\":\"ACTUAL\"},\"completionDateStruct\":{\"date\":\"2021-02-04\",\"type\":\"ACTUAL\"}",
+      "suggested_revision": "No action beyond recording the absence of clinical validation for BCL2.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_025",
+          "target_source_id": "OpenTargets:ENSG00000171791-BCL2",
+          "weakness_type": "clinical_efficacy_failure",
+          "critique_summary": "Third terminated venetoclax breast cancer record, with no usable result."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 sweep, BCL2: NCI Phase 1/2 oblimersen (BCL2 antisense) with doxorubicin and docetaxel in metastatic or locally advanced breast cancer, TERMINATED with no reason recorded after 31 enrolments. Posted results record no pathologic complete response in 30 evaluable participants. Single-arm with no comparator, so it does not establish futility, but it gives no efficacy signal for BCL2 targeting.",
+      "severity": "MINOR",
+      "source_id": "NCT00063934",
+      "verbatim_quote": "\"denoms\":[{\"units\":\"Participants\",\"counts\":[{\"groupId\":\"OG000\",\"value\":\"30\"}]}],\"classes\":[{\"categories\":[{\"measurements\":[{\"groupId\":\"OG000\",\"value\":\"0\"}]}]}]",
+      "source_passage": "\"briefTitle\":\"Oblimersen Plus Doxorubicin and Docetaxel in Treating Patients With Metastatic or Locally Advanced Breast Cancer\" | \"statusModule\":{\"statusVerifiedDate\":\"2019-02\",\"overallStatus\":\"TERMINATED\",\"expandedAccessInfo\":{\"hasExpandedAccess\":false},\"startDateStruct\":{\"date\":\"2003-05\"},\"primaryCompletionDateStruct\":{\"date\":\"2008-02\",\"type\":\"ACTUAL\"},\"completionDateStruct\":{\"date\":\"2008-02\",\"type\":\"ACTUAL\"} | \"title\":\"Number of Participants With Pathologic Complete Response (pCR)\",\"description\":\"Pathologic complete responses (pCR), defined as no evidence of residual invasive tumor, including no residual tumor in the axillary lymph nodes, measured by microscopic evaluation of tissue specimen at time of definitive surgery (after 6 courses of neoadjuvant therapy). Neoadjuvant (preoperative) therapy administered on the first five days of every 3-week cycle. Response Evaluation Criteria in Solid Tumors (RECIST) Committee \\\\[JNCI 92(3):205-216, 2000\\\\]\",\"populationDescription\":\"Intention to treat eligible participants per protocol.\",\"reportingStatus\":\"POSTED\",\"paramType\":\"NUMBER\",\"unitOfMeasure\":\"Participants\",\"timeFrame\":\"At time of definitive surgery (after 6 courses of neoadjuvant therapy in 3 week cycles), approximately 18 weeks\",\"groups\":[{\"id\":\"OG000\",\"title\":\"Oblimersen Plus Doxorubicin + Docetaxel\",\"description\":\"Intravenous Oblimersen 7 mg/kg/day, both Doxorubicin 50 mg/m\\\\^2 and Docetaxel 75 mg/m\\\\^2 infused on Day 6\"}],\"denoms\":[{\"units\":\"Participants\",\"counts\":[{\"groupId\":\"OG000\",\"value\":\"30\"}]}],\"classes\":[{\"categories\":[{\"measurements\":[{\"groupId\":\"OG000\",\"value\":\"0\"}]}]}]},{\"ty",
+      "suggested_revision": "No action beyond recording the absence of clinical validation for BCL2.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_025",
+          "target_source_id": "OpenTargets:ENSG00000171791-BCL2",
+          "weakness_type": "clinical_efficacy_failure",
+          "critique_summary": "Earlier BCL2-directed breast cancer trial that was terminated without an efficacy signal."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 sweep, ADAM17 (a prior-masked downstream target): Incyte Phase 1/2 INCB007839 (aderbasib, an ADAM sheddase inhibitor per the ChEMBL USAN stem record) with trastuzumab and docetaxel in HER2-positive metastatic breast cancer, TERMINATED ('Incyte suspended development of the compound.') after 68 participants. Phase A states that Open Targets shows no breast cancer precedence for ADAM17; this registry record shows a breast cancer trial of an ADAM17-inhibiting compound that was terminated, so the precedence audit was incomplete. Reason is a development decision, not stated efficacy or safety.",
+      "severity": "MINOR",
+      "source_id": "NCT00864175",
+      "verbatim_quote": "Incyte suspended development of the compound.",
+      "source_passage": "\"briefTitle\":\"Open Label Trial of INCB07839 to Determine Effect and Safety of INCB007839 Plus Trastuzumab in HER2 Positive Metastatic Breast Cancer\" | \"statusModule\":{\"statusVerifiedDate\":\"2018-01\",\"overallStatus\":\"TERMINATED\",\"whyStopped\":\"Incyte suspended development of the compound.\",\"expandedAccessInfo\":{\"hasExpandedAccess\":false},\"startDateStruct\":{\"date\":\"2007-07\"},\"primaryCompletionDateStruct\":{\"date\":\"2011-06\",\"type\":\"ACTUAL\"},\"completionDateStruct\":{\"date\":\"2011-10\",\"type\":\"ACTUAL\"}",
+      "suggested_revision": "Correct the ADAM17 precedence statement to record the terminated INCB007839 breast cancer studies.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_029",
+          "target_source_id": "OpenTargets:ENSG00000151694-ADAM17",
+          "weakness_type": "incomplete_clinical_precedence_audit",
+          "critique_summary": "States no breast cancer precedence for ADAM17 although aderbasib was trialled in HER2-positive breast cancer."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 sweep, ADAM17: Incyte Phase 1/2 INCB007839 (aderbasib) with trastuzumab and vinorelbine in HER2-positive metastatic breast cancer, TERMINATED ('Incyte has suspended development of the compound.'); the record lists an estimated enrolment of 20 and no results. Second terminated breast cancer record for the same ADAM17-inhibiting compound.",
+      "severity": "MINOR",
+      "source_id": "NCT01254136",
+      "verbatim_quote": "Incyte has suspended development of the compound.",
+      "source_passage": "\"briefTitle\":\"Safety and Efficacy of INCB007839 With Trastuzumab and Vinorelbine in Patients With Metastatic HER2+ Breast Cancer\" | \"statusModule\":{\"statusVerifiedDate\":\"2012-01\",\"overallStatus\":\"TERMINATED\",\"whyStopped\":\"Incyte has suspended development of the compound.\",\"expandedAccessInfo\":{\"hasExpandedAccess\":false},\"startDateStruct\":{\"date\":\"2010-10\"},\"primaryCompletionDateStruct\":{\"date\":\"2011-09\",\"type\":\"ACTUAL\"},\"completionDateStruct\":{\"date\":\"2011-10\",\"type\":\"ACTUAL\"}",
+      "suggested_revision": "Correct the ADAM17 precedence statement to record the terminated INCB007839 breast cancer studies.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_029",
+          "target_source_id": "OpenTargets:ENSG00000151694-ADAM17",
+          "weakness_type": "incomplete_clinical_precedence_audit",
+          "critique_summary": "Second terminated breast cancer trial of an ADAM17-inhibiting compound not reflected in Phase A."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 sweep, BCL2: OHSU SMMART PRIME Phase 1 precision-oncology drug-combination study, TERMINATED ('Low accrual') with 2 participants; it lists venetoclax among dozens of drug and procedure interventions across many tumour types including metastatic breast carcinoma. Included because venetoclax is a listed intervention; it is not a test of any programme target.",
+      "severity": "MINOR",
+      "source_id": "NCT03878524",
+      "verbatim_quote": "Low accrual",
+      "source_passage": "\"briefTitle\":\"Serial Measurements of Molecular and Architectural Responses to Therapy (SMMART) PRIME Trial\" | \"statusModule\":{\"statusVerifiedDate\":\"2024-02\",\"overallStatus\":\"TERMINATED\",\"whyStopped\":\"Low accrual\",\"expandedAccessInfo\":{\"hasExpandedAccess\":false},\"startDateStruct\":{\"date\":\"2020-04-01\",\"type\":\"ACTUAL\"},\"primaryCompletionDateStruct\":{\"date\":\"2020-12-10\",\"type\":\"ACTUAL\"},\"completionDateStruct\":{\"date\":\"2020-12-10\",\"type\":\"ACTUAL\"}",
+      "suggested_revision": "No action; recorded for completeness.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_025",
+          "target_source_id": "OpenTargets:ENSG00000171791-BCL2",
+          "weakness_type": "clinical_efficacy_failure",
+          "critique_summary": "Listed venetoclax exposure only, with no usable result."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 sweep, BCL2: Dana-Farber pilot of an implantable microdevice releasing microdoses of up to 30 drugs, including venetoclax, in early stage triple negative breast cancer, WITHDRAWN ('On hold') with zero enrolment. Included because venetoclax is a listed intervention; it is not a test of any programme target.",
+      "severity": "MINOR",
+      "source_id": "NCT05774886",
+      "verbatim_quote": "On hold",
+      "source_passage": "\"briefTitle\":\"Implantable Microdevice for TNBC - Pilot Study\" | \"statusModule\":{\"statusVerifiedDate\":\"2023-05\",\"overallStatus\":\"WITHDRAWN\",\"whyStopped\":\"On hold\",\"expandedAccessInfo\":{\"hasExpandedAccess\":false},\"startDateStruct\":{\"date\":\"2023-05\",\"type\":\"ESTIMATED\"},\"primaryCompletionDateStruct\":{\"date\":\"2023-09-01\",\"type\":\"ESTIMATED\"},\"completionDateStruct\":{\"date\":\"2028-09-01\",\"type\":\"ESTIMATED\"}",
+      "suggested_revision": "No action; recorded for completeness.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_025",
+          "target_source_id": "OpenTargets:ENSG00000171791-BCL2",
+          "weakness_type": "clinical_efficacy_failure",
+          "critique_summary": "Withdrawn before enrolment, so no information."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 sweep, MRC1: University Hospital Ghent Phase 4 study of the radiotracer tilmanocept against nanocolloid for sentinel lymph node mapping in early stage breast cancer, WITHDRAWN ('Insufficient patient inclusion') with zero participants. Tilmanocept binds the mannose receptor CD206 (PMID:26202986), so this is the only MRC1-directed breast cancer record; it is a diagnostic imaging study and says nothing about MRC1 as a therapeutic target or about PTPRC signalling.",
+      "severity": "MINOR",
+      "source_id": "NCT04487912",
+      "verbatim_quote": "Insufficient patient inclusion",
+      "source_passage": "\"briefTitle\":\"Dynamics and Tracer Distribution of Tilmanocept in Early Stage Breast Cancer\" | \"statusModule\":{\"statusVerifiedDate\":\"2020-06\",\"overallStatus\":\"WITHDRAWN\",\"whyStopped\":\"Insufficient patient inclusion\",\"expandedAccessInfo\":{\"hasExpandedAccess\":false},\"startDateStruct\":{\"date\":\"2020-11-24\",\"type\":\"ACTUAL\"},\"primaryCompletionDateStruct\":{\"date\":\"2021-05-01\",\"type\":\"ACTUAL\"},\"completionDateStruct\":{\"date\":\"2021-05-01\",\"type\":\"ACTUAL\"}",
+      "suggested_revision": "No action beyond recording that MRC1 has no therapeutic clinical precedence in breast cancer.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "OmniPath:PTPRC-MRC1",
+          "weakness_type": "no_therapeutic_clinical_precedence",
+          "critique_summary": "The only MRC1-directed breast cancer record is a withdrawn diagnostic imaging study."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 sweep, MRC1: Johns Hopkins Phase 4 single-arm study of 99mTc-tilmanocept to identify clipped axillary nodes after neoadjuvant chemotherapy, TERMINATED ('PI left institution') with 14 participants and no results. A CD206-binding diagnostic tracer used for imaging; it says nothing about MRC1 as a therapeutic target.",
+      "severity": "MINOR",
+      "source_id": "NCT05236387",
+      "verbatim_quote": "PI left institution",
+      "source_passage": "\"briefTitle\":\"Evaluating the Ability of 99mTc-Tilmanocept to Identify Clipped Nodes in Breast Cancer Patients Undergoing Neoadjuvant Chemotherapy and Sentinel Lymph Node Dissection\" | \"statusModule\":{\"statusVerifiedDate\":\"2024-02\",\"overallStatus\":\"TERMINATED\",\"whyStopped\":\"PI left institution\",\"expandedAccessInfo\":{\"hasExpandedAccess\":false},\"startDateStruct\":{\"date\":\"2022-03-01\",\"type\":\"ACTUAL\"},\"primaryCompletionDateStruct\":{\"date\":\"2023-05-23\",\"type\":\"ACTUAL\"},\"completionDateStruct\":{\"date\":\"2023-06-30\",\"type\":\"ACTUAL\"}",
+      "suggested_revision": "No action beyond recording that MRC1 has no therapeutic clinical precedence in breast cancer.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "OmniPath:PTPRC-MRC1",
+          "weakness_type": "no_therapeutic_clinical_precedence",
+          "critique_summary": "Second MRC1-directed breast cancer record is again a terminated diagnostic imaging study."
+        }
+      ]
+    }
+  ],
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "02_hbc_ptprc_lrt_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "Phase A files read in full: research_brief.json, phase_a_literature.json (12 claims), phase_a_causal.json (31 claims plus 7 counter_evidence_for_phase_b items), phase_a_orthogonal.json (5 claims plus withheld evidence in agent_audit_trail.notes)",
+      "ClinicalTrials.gov v2 /studies?query.cond={breast cancer|breast carcinoma|breast neoplasm}&query.intr=<term>&filter.overallStatus=TERMINATED|WITHDRAWN, terms: CD45, PTPRC, BC8, apamistamab, Iomab, CD22, inotuzumab, epratuzumab, moxetumomab, CD206, MRC1, mannose receptor, tilmanocept, sitagliptin, vildagliptin, saxagliptin, linagliptin, alogliptin, DPP-4, CD26, talabostat, omarigliptin, CD247, CD3 zeta, CD4, ibalizumab, tregalizumab, zanolimumab, venetoclax, navitoclax, oblimersen, obatoclax, APG-2575, lisaftoclax, sonrotoclax, BCL-XL, survivin, YM155, birinapant, xevinapant, LCL161, adrenomedullin, ADAM17, TACE, INCB7839, aderbasib, BCL6, BRCA1, AIM2",
+      "ClinicalTrials.gov v2 second pass: query.cond in {breast, triple negative breast cancer, metastatic breast cancer, breast neoplasms} with query.term and query.intr over the same drug and gene terms plus ATF3, A2M, BHLHE40, BST2, tetherin",
+      "ClinicalTrials.gov v2 /studies/{NCT} full records for NCT03584009, NCT04274933, NCT04298918, NCT00063934, NCT00864175, NCT01254136, NCT03878524, NCT05774886, NCT04487912, NCT05236387 (registry text and posted results read)",
+      "ChEMBL compound_search: aderbasib (CHEMBL2103790; synonym INCB007839; USAN stem -basib, inhibitors of ADAM sheddases); INCB7839 returned no separate record",
+      "Europe PMC REST search core records (abstracts) for PMID 37593677, 37760498, 42929851, 36635273, 11201744, 10575006, 34522210, 41559218, 42062553, 15079087, 1574119, 26202986, 1834739, 1680916, 40183054, 42393057",
+      "Europe PMC fullTextXML for PMC11985353 (Birk 2025) and PMC13463070 (PMID 42393057); NCBI PMC efetch for PMC13259927 (PMID 42062553) and PMC8167363 (PMID 33950524) because Europe PMC returned HTTP 500 for those two",
+      "Human Protein Atlas gene JSON (proteinatlas.org/<Ensembl>.json), Protein class and Protein cell type fields only, for PTPRC, CD22, MRC1, DPP4, CD247, CD4; no GTEx, TCGA, DepMap, OpenCell or BioPlex field used",
+      "Europe PMC searches for competing-ligand sources: CD22 cis ligands and sialic acid; tilmanocept and CD206; CD4 and MHC class II; INCB7839 and aderbasib"
+    ],
+    "era_strata": {
+      "2024_2026": 6,
+      "2019_2023": 5,
+      "pre_2019": 4
+    },
+    "era_strata_note": "Counts are unique literature sources behind literature-type challenges (2024 to 2026: PMID 40183054, 42062553, 41559218, 40102688, 42393057, 42929851; 2019 to 2023: 37593677, 37760498, 36635273, 34522210, 33950524; before 2019: 11201744, 10575006, 15079087, 1574119). One further challenge rests on an undated HPA record and 10 on ClinicalTrials.gov registry records, which are undated.",
+    "claims_returned": 28,
+    "claims_rejected_by_self": 0,
+    "challenges_by_severity": {
+      "CRITICAL": 0,
+      "MAJOR": 8,
+      "MINOR": 20
+    },
+    "registry_hits_included": 10,
+    "registry_records_screened_and_excluded": 40,
+    "notes": "Returned 28 challenges (8 MAJOR, 20 MINOR, 0 CRITICAL) across clinical safety or efficacy (12, of which 10 are registry hits), cellular attribution (6), spatial or functional contradiction (4), competing ligands (4), uncontrolled upstream collinearity (1) and circularity (1). No challenge is CRITICAL. Taken together the evidence shows that Phase A found no source for PTPRC acting from a CD8+ T cell on an EMT receiver through CD22, MRC1, DPP4, CD247 or CD4, and several sources point to alternative or reverse readings, but absence of supporting evidence and plausible alternatives (trogocytosis, spillover, infiltration collinearity, immune-restricted receptors) do not by themselves refute the hypothesis, and none of these sources tests the programme directly. They are recorded as MAJOR or MINOR caveats and as counter-experiments. MAJOR: trogocytosis (PMID:40183054), receptor immune restriction (HPA), Xenium transcript spillover (PMID:42062553), origin-paper niche mismatch (PMID:40102688), infiltration collinearity and NicheNet circularity of the one spatial support claim (PMID:42393057), CD22 trans-ligand non-selectivity (PMID:15079087) and DPP4 inhibition promoting breast cancer cell survival (PMID:37760498). ClinicalTrials.gov v2 sweep of terminated and withdrawn trials in breast cancer: 10 hits are included as challenges, all with source_id set to the NCT number and passages copied from the registry JSON. They are 3 terminated venetoclax records (NCT03584009, NCT04274933, NCT04298918), 1 oblimersen record (NCT00063934), 2 terminated INCB007839 (aderbasib, ADAM sheddase inhibitor) records (NCT00864175, NCT01254136), 2 tilmanocept (CD206 ligand) diagnostic records (NCT04487912 withdrawn, NCT05236387 terminated), and 2 multi-drug records that list venetoclax (NCT03878524 terminated, NCT05774886 withdrawn). NCT03584009 is graded MINOR although its posted results show no benefit and a nominal overall survival HR of 1.87 (95% CI 1.02 to 3.43) against the venetoclax arm, because BCL2 is a generic downstream gene and not the programme's mediator; see its description. No terminated or withdrawn breast cancer record was found for PTPRC or CD45 antibodies, CD22 (inotuzumab, epratuzumab, moxetumomab), DPP4 or CD26 inhibitors (sitagliptin, vildagliptin, saxagliptin, linagliptin, alogliptin and others), CD4, CD247 or CD3 zeta, BIRC3, BIRC5, ADM, BCL6, AIM2 or navitoclax, so for the five mediating receptors and the ligand the registry sweep returned no efficacy or safety record in this indication apart from the two MRC1 diagnostic tracer studies. 40 other sweep records were screened and excluded as not trials of a programme target: 26 BRCA1-keyword records (PARP, DNA damage response or genotyping studies, where BRCA1 is a patient selector and not a drug target), 14 free-text matches (for example NCT05385705, NCT04639245, NCT03983395, a CD3 epsilon bispecific that does not target CD247). Phase A errors worth correcting: deep_causal_029 says no breast cancer precedence for ADAM17 but two INCB007839 breast cancer trials were terminated; deep_lit_001 is PRIOR_RECOVERY in practice (CellChat plus NicheNetR ligand-receptor pairs) but unflagged; deep_lit_005 and deep_causal_004 (trogocytosis) and deep_lit_010 (MRC1 is macrophage restricted) argue against the mechanism yet are scored as support by the runner. Limits: the Xenium panel contents could not be checked for the five receptors, CPTAC/PDC and PaxDb were unreachable, SIGNOR was not re-queried and SIGNOR-248359 is cited through the Phase A record with the primary paper (PMID:11201744) used as the quoted source, the fixture's spatial statistics are declared and not computed so no spillover or composition gate has been executed, and the Birk 'Ptprc combined interaction program' may not be the same object as the fixture's NicheNet ligand-receptor-target programme. Composite passages (the HPA and NCT03584009 challenges) join verbatim fragments from the same source with plain labels; every verbatim_quote is a contiguous substring of one fragment. Passages from Europe PMC abstracts and full texts have inline markup removed without altering words."
+  }
+}

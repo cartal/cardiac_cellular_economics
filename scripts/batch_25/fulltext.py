@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import threading
 import time
 import xml.etree.ElementTree as ET
 
@@ -51,24 +52,74 @@ def resolve_pmcid(identifier: str) -> tuple[str | None, str | None]:
     return (hits[0].get("pmcid") if hits else None), identifier
 
 
+NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+_ncbi_lock = threading.Lock()
+_ncbi_last = [0.0]
+NCBI_GAP = 0.4  # seconds between requests; NCBI allows three a second without a key
+
+
+def _ncbi_wait() -> None:
+    with _ncbi_lock:
+        gap = NCBI_GAP - (time.monotonic() - _ncbi_last[0])
+        if gap > 0:
+            time.sleep(gap)
+        _ncbi_last[0] = time.monotonic()
+
+
+def parse_jats(xml_text: str) -> list[str]:
+    """Abstract and body paragraphs of one JATS article, each a single clean line."""
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return []
+    out: list[str] = []
+    for parent in list(root.iter("abstract")) + list(root.iter("body")):
+        for p in parent.iter("p"):
+            text = re.sub(r"\s+", " ", "".join(p.itertext())).strip()
+            if text and (not out or out[-1] != text):
+                out.append(text)
+    return out
+
+
+def _pmcid_of(article: ET.Element) -> str | None:
+    for node in article.iter("article-id"):
+        if node.get("pub-id-type") in ("pmcid", "pmc", "pmcaid"):
+            value = (node.text or "").strip()
+            return value if value.upper().startswith("PMC") else f"PMC{value}"
+    return None
+
+
+def paragraphs_many(pmcids: list[str], batch: int = 20) -> dict[str, list[str]]:
+    """Full text for many PMCIDs: NCBI efetch in batches (fast), Europe PMC for any it misses."""
+    found: dict[str, list[str]] = {}
+    for i in range(0, len(pmcids), batch):
+        chunk = pmcids[i:i + batch]
+        _ncbi_wait()
+        response = _get(NCBI, {"db": "pmc", "id": ",".join(c.replace("PMC", "") for c in chunk), "retmode": "xml"})
+        if response is None:
+            continue
+        try:
+            root = ET.fromstring(response.text)
+        except ET.ParseError:
+            continue
+        for article in root.iter("article"):
+            pmcid = _pmcid_of(article)
+            if pmcid:
+                text = parse_jats(ET.tostring(article, encoding="unicode"))
+                if len(text) >= 5:
+                    found[pmcid] = text
+    return found
+
+
 def paragraphs(pmcid: str) -> list[str]:
-    """Body paragraphs and the abstract of a PMC paper, each a single clean line."""
+    """Body paragraphs and the abstract of a PMC paper: NCBI first, Europe PMC as the fallback."""
+    got = paragraphs_many([pmcid]).get(pmcid.upper())
+    if got:
+        return got
     response = _get(f"{EPMC}/{pmcid}/fullTextXML")
     if response is None or not response.text.strip():
         return []
-    try:
-        root = ET.fromstring(response.text)
-    except ET.ParseError:
-        return []
-    out = []
-    for parent in (root.find(".//abstract"), root.find(".//body")):
-        if parent is None:
-            continue
-        for p in parent.iter("p"):
-            text = re.sub(r"\s+", " ", "".join(p.itertext())).strip()
-            if text:
-                out.append(text)
-    return out
+    return parse_jats(response.text)
 
 
 def _normalise(text: str) -> tuple[str, list[int]]:

@@ -9,10 +9,10 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-82604 CD274 -> PDCD1: up-regulates [BTO:0000782], PMID 11015443
 
 ## Tractability and clinical precedence (Open Targets)
-- CD274: SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 13 clinical candidates, 8 in breast (ADEBRELIMAB, ATEZOLIZUMAB, AVELUMAB, BINTRAFUSP ALFA, DURVALUMAB, ENVAFOLIMAB); safety: no liability records (absence of records, not clearance)
-- CD80: SM none; AB Advanced Clinical,UniProt loc high conf; 3 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- PDCD1: SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 26 clinical candidates, 18 in breast (BALSTILIMAB, BUDIGALIMAB, CADONILIMAB, CAMRELIZUMAB, CEMIPLIMAB, DOSTARLIMAB); safety: no liability records (absence of records, not clearance)
-- PDCD1LG2: SM none; AB Phase 1 Clinical,UniProt loc high conf; 1 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
+- CD274: SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 13 clinical candidates, 8 in breast cancer (ADEBRELIMAB, ATEZOLIZUMAB, AVELUMAB, BINTRAFUSP ALFA, DURVALUMAB, ENVAFOLIMAB); safety: no liability records (absence of records, not clearance)
+- CD80: SM none; AB Advanced Clinical,UniProt loc high conf; 3 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- PDCD1: SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 26 clinical candidates, 18 in breast cancer (BALSTILIMAB, BUDIGALIMAB, CADONILIMAB, CAMRELIZUMAB, CEMIPLIMAB, DOSTARLIMAB); safety: no liability records (absence of records, not clearance)
+- PDCD1LG2: SM none; AB Phase 1 Clinical,UniProt loc high conf; 1 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
@@ -130,9 +130,9 @@ Many match a receptor through an established class of drug (for example HER2 the
 - We found that miR-195, miR-497, and CD274 expression levels were inversely correlated in MDA-MB-231 cells, and miR-195 and miR-497 expressions mimic inhibited CD274 expression in vitro.
 - Our data indicated that the level of B7 family members can predict the prognosis of breast cancer patients, and miR-195/miR-497 regulate CD274 expression in triple negative breast cancer.
 - Many studies have shown that the expression of a variety of B7 family members, such as programmed cell death 1 ligand (PD-L1), also referred to as cluster of differentiation 274 (CD274), and cytotoxic T-lymphocyte associated protein 4 (CTLA4) can inhibit the immune response and result in tumor immune escape [6].
-- CD80=cluster of differentiation 80; CD86=cluster of differentiation 86; CD274=cluster of differentiation 274; PD-L1=programmed death-ligand 1; ICOSLG=inducible T-cell costimulator ligand; CD276=cluster of differentiation 276; VTCN1=V-set domain containing T cell activation inhibitor 1; C10orf54=chromosome 10 open reading frame 54; NCR3LG1=natural killer cell cytotoxicity receptor 3 ligand 1; HHLA2=HERV-H LTR-associating 2; PDCD1LG2=programmed cell death 1 ligand 2.
-- CD80=cluster of differentiation 80; CD86=cluster of differentiation 86; CD274=cluster of differentiation 274; ICOSLG=inducible T-cell costimulator ligand; CD276=cluster of differentiation 276; VTCN1=V-set domain containing T cell activation inhibitor 1; C10orf54=chromosome 10 open reading frame 54; NCR3LG1=natural killer cell cytotoxicity receptor 3 ligand 1; HHLA2=HERV-H LTR-associating 2; PDCD1LG2=programmed cell death 1 ligand 2. *p<0.05.
 - Notably, high expression of CD274, HHLA2, and PDCD1LG2 correlated with longer survival, whereas high expression of CD276, ICOSLG, and NCR3LG1 correlated with shorter survival (Figure 2A).
+- In detail, we found that the expression level of CD274 was higher in MDA-MB-231 cells than in MCF-10A.
+- The expression of PDCD1LG2 was low in all three breast cancer cell lines, whereas HHLA2 and ICOSLG were upregulated in all three tumor cell lines (Figure 2B).
 ### PMC13834572 PMID:43140815 2026 &lt;i&gt;RAD51C&lt;/i&gt; as a prognostic and immune-associated biomarker in breast cancer.
 - High RAD51C expression correlated negatively with cytotoxic-cell, CD8⁺ T-cell, and dendritic-cell infiltration, as well as with CCL5 and PDCD1 expression.
 - Scatter-plot analysis (Figure 4E-4L) revealed negative correlations between RAD51C expression and CCL2 (r=−0.107; P=3.67×10⁻⁴), CCL5 (r=−0.127; P=2.57×10⁻⁵), CXCR3 (r=−0.167; P=2.54×10⁻⁸), CCR5 (r=−0.135; P=7.23×10⁻⁶), PDCD1 (r=−0.137; P=5.54×10⁻⁶), CD274 (r=−0.126; P=2.62×10⁻⁵), TGFB1 (r=−0.301; P<2.20×10⁻¹⁶), and TIGIT (r=−0.100; P=8.78×10⁻⁴).

@@ -108,3 +108,23 @@ Segmentation spillover, 3D z-plane overlap and ambient background are the user's
 The specification is compiled and sealed with a SHA-256 digest before the cohort is opened, and `assert_sealed` refuses any specification edited after sealing. The ligand and its receptors are removed from the outcome signature, so the test cannot score the prior it came from. Statistical choices follow the single-cell best practices book (https://www.sc-best-practices.org/); `docs/architecture.md` records which ones and why.
 
 A fixture whose statistics were hand-written is marked `DECLARED` rather than `COMPUTED`, and the adjudicator says so in the evidence passage instead of treating the numbers as measured.
+
+## Batch 25: the local half of the pipeline
+
+Most of a Tier 2 run needs no model. Python does the lookups, downloads and indexes the full text, verifies every quote, adjudicates and renders, so the research workers only judge. The project is a uv project with a committed lockfile.
+
+```bash
+uv sync                      # core install plus the dev group; adds nothing heavy
+uv run pytest                # tests, spread over every core
+uv run python scripts/batch_25/local_pipeline.py all        # prefetch, index, verify, dashboard
+uv run python scripts/batch_25/local_pipeline.py prefetch --only 06,07 --jobs 2
+uv run python scripts/batch_25/local_pipeline.py status
+```
+
+`local_pipeline.py` fans the prefetch and the full-text indexing out over a process pool sized to the machine (`os.process_cpu_count()`), with threads inside each process for the network waits. The verifier stays sequential on purpose, because the online-FDR test order is part of the result, and it refuses to adjudicate a programme twice into the same ledger. Rebuilding the ledger needs `--reverify --fresh-ledger`, which keeps the old ledger as a dated backup.
+
+`prefetch.py` writes `prefetch.json` and a short `prefetch_digest.md` per programme. `passages.py` turns the full text of every candidate paper into a SQLite FTS5 sentence index (`fulltext.sqlite`, ignored by git), searchable with `passages.py search`. Every hit is an exact sentence with its paragraph, so a quote taken from it passes the verbatim verifier for the right reason. Full text comes from NCBI efetch in batches, with Europe PMC as the fallback.
+
+The research workers follow `scripts/batch_25/WORKER_CONTRACT.md`. They report progress with `heartbeat.py`, and the dashboard (`render_dashboard.py`) shows one chip per subagent and one per local stage.
+
+On another machine: install uv, clone the repository, run `uv sync`, and allow outbound HTTPS to the hosts the pipeline calls (omnipathdb.org, www.ebi.ac.uk, eutils.ncbi.nlm.nih.gov, clinicaltrials.gov, api.platform.opentargets.org, signor.uniroma2.it, api.crossref.org). PNG figures use cairosvg, which needs the Cairo library (`brew install cairo` on a Mac). Optional extras: `--extra spatial-lite` for the cohort simulator and Xenium executor, `--extra sourcing` for rebuilding the 25 fixtures, `--extra agents` for the original in-process LLM stack, which nothing imports today.

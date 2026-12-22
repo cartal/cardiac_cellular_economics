@@ -56,22 +56,33 @@ cost. In your programme directory:
   the digest points at. Many matched trials test a drug class (for example HER2
   therapy) rather than this axis; judge relevance, never count trials as
   evidence by number.
-* `undermind.json` names an Undermind deep search for this programme. Undermind
-  is a high-recall literature search that reads full texts. It found most of
-  the key papers and the counter-evidence that a keyword search missed, so use
-  it. A1 loads its tools with ToolSearch
-  (`select:mcp__Undermind__inspect_deep_searches,mcp__Undermind__ask_references,mcp__Undermind__get_reference_info`),
-  reads the finished search (`detail_level` standard, up to 40 papers), picks
+* `fulltext.sqlite` is a local sentence index of the full text (or abstract) of
+  every candidate paper, built on the CPU. Ask it a question in a few words and
+  it returns the best sentences, each with the paragraph around it:
+  `python3 -I scripts/batch_25/passages.py search <programme dir> "words about the finding" --k 8 [--since 2019] [--depth full_text_xml]`.
+  A hit already carries `source_id`, `title`, `year`, `retrieval_depth`,
+  `verbatim_quote` and `source_passage`. Copy those into a claim as they are:
+  the quote is a true substring of the paper by construction. This is how you
+  read papers; do not open whole papers to hunt for a sentence. A hit with
+  `retrieval_depth` `abstract` comes from the abstract only, because no open
+  full text exists, and must keep that tag.
+* `undermind.json` names an Undermind deep search for this programme.
+  Undermind is a high-recall literature search that reads full texts. It found
+  most of the key papers and the counter-evidence that a keyword search missed,
+  so use it, and treat what it returns as leads, not evidence. A1 loads its
+  tools with ToolSearch
+  (`select:mcp__Undermind__inspect_deep_searches,mcp__Undermind__get_reference_info`),
+  reads the finished search (`detail_level` standard, up to 40 papers) and picks
   the primary papers that bear on this axis, including those that argue
-  against it, and uses `ask_references` (four papers per call, at most three
-  calls) to obtain exact sentences. Undermind answers are a lead, not evidence.
-  Before a quote enters a claim, confirm it:
-  `python3 -I scripts/batch_25/fulltext.py <PMCID or PMID> "<quote>"`.
-  If it answers `found: true`, copy `verbatim_quote` and `source_passage` from
-  its output, because those are the paper's own characters, and keep
-  `retrieval_depth` `full_text_xml`. If it answers `found: false`, the quote is
-  not usable. A paper with no PMC full text can only be cited at `abstract`
-  depth, from the abstract text itself.
+  against it. Get their DOIs with `get_reference_info` (`include` links), then
+  put them in the index:
+  `python3 -I scripts/batch_25/passages.py add <programme dir> <DOI or PMID> ...`
+  and search for the exact sentences there. A paper that the `add` command
+  cannot give full text for can only be cited at `abstract` depth. An
+  Undermind answer is never a quote; only an index hit is.
+* To check a quote you already hold against a paper:
+  `python3 -I scripts/batch_25/fulltext.py <PMCID or PMID> "<quote>"` returns the
+  paper's own characters and passage, or `found: false`.
 
 ## Cost discipline
 
@@ -79,8 +90,8 @@ cost. In your programme directory:
   challenges. The depth floors need 6 unique primary sources in total, so spend
   the budget on distinct sources and on counter-evidence, not on near
   duplicates of the same finding.
-* Do not read a whole paper to find one sentence. Use the digest sentences,
-  `fulltext.py`, or `ask_references`.
+* Do not read a whole paper to find one sentence. Use the digest sentences and
+  `passages.py search`.
 * Report progress with one short call at each stage:
   `python3 -I scripts/batch_25/heartbeat.py <programme dir> <A1|A2|A3|B> <searching|reading|extracting|writing> <claims so far> "<a few words>"`.
   The dashboard shows it. Finishing is detected from your output file.

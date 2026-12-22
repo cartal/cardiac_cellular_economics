@@ -13,9 +13,9 @@ Writes <programme_dir>/prefetch.json with six sections:
   signor_edges     SIGNOR 4.0 edges among the programme genes, with the signed
                    effect, PMID, SIGNOR id and its curated sentence
   opentargets      per gene: tractability buckets, clinical candidates (with
-                   the breast cancer ones marked) and safety liabilities
+                   the ones in the programme's indication marked) and safety liabilities
   trials           ClinicalTrials.gov v2 terminated, withdrawn and suspended
-                   breast cancer trials, kept only when a programme gene or one
+                   trials in the programme's indication, kept only when a programme gene or one
                    of its Open Targets drugs appears in the title or
                    interventions; every record carries a ready verbatim quote
   literature       Europe PMC primary-study candidates per gene and era
@@ -35,7 +35,6 @@ import json
 import re
 import sys
 import time
-import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -43,7 +42,7 @@ from typing import Any
 import httpx
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fulltext import paragraphs  # noqa: E402
+from fulltext import paragraphs_many  # noqa: E402
 
 OT = "https://api.platform.opentargets.org/api/v4/graphql"
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
@@ -194,7 +193,32 @@ OT_QUERY = """query($id:String!){target(ensemblId:$id){
   safetyLiabilities{event datasource}}}"""
 
 
+PROFILES = {
+    "breast": {
+        "label": "breast cancer",
+        "europepmc": '("breast cancer" OR "breast carcinoma" OR "breast tumour" OR "breast tumor")',
+        "ct": "breast cancer", "match": ("breast",),
+    },
+    "lung": {
+        "label": "non-small cell lung cancer",
+        "europepmc": ('("non-small cell lung cancer" OR "non-small cell lung carcinoma" OR NSCLC '
+                      'OR "lung adenocarcinoma" OR "lung squamous cell carcinoma")'),
+        "ct": "non-small cell lung cancer", "match": ("lung",),
+    },
+}
+
+
+def profile(brief: dict[str, Any]) -> dict[str, Any]:
+    """The disease the programme is about, from the sealed brief. No silent default."""
+    label = brief["disease_label"].lower()
+    for key, wanted in (("lung", "lung"), ("breast", "breast")):
+        if wanted in label:
+            return PROFILES[key]
+    raise ValueError(f"no prefetch disease profile for {brief['disease_label']!r}")
+
+
 def opentargets(brief: dict[str, Any], ensembl: dict[str, str]) -> dict[str, Any]:
+    prof = profile(brief)
     genes = list(dict.fromkeys(
         brief["mediating_ligands"] + brief["mediating_receptors"]
         + brief["downstream_prior_targets"] + brief["downstream_de_novo_targets"]
@@ -222,7 +246,7 @@ def opentargets(brief: dict[str, Any], ensembl: dict[str, str]) -> dict[str, Any
                 {
                     "drug": (row.get("drug") or {}).get("name"),
                     "stage": row.get("maxClinicalStage"),
-                    "breast": any("breast" in d.lower() for d in diseases),
+                    "in_indication": any(m in d.lower() for m in prof["match"] for d in diseases),
                     "diseases": diseases[:6],
                 }
             )
@@ -240,6 +264,7 @@ def opentargets(brief: dict[str, Any], ensembl: dict[str, str]) -> dict[str, Any
 
 # --------------------------------------------------------------------------- ClinicalTrials.gov
 def trials(brief: dict[str, Any], ot: dict[str, Any]) -> list[dict[str, Any]]:
+    prof = profile(brief)
     genes = list(dict.fromkeys(brief["mediating_ligands"] + brief["mediating_receptors"]
                                + brief["downstream_prior_targets"] + brief["downstream_de_novo_targets"]))
     drugs: dict[str, str] = {}
@@ -250,7 +275,7 @@ def trials(brief: dict[str, Any], ot: dict[str, Any]) -> list[dict[str, Any]]:
 
     def one(symbol: str) -> list[dict[str, Any]]:
         response = get(CTGOV, {
-            "query.cond": "breast cancer", "query.intr": symbol,
+            "query.cond": prof["ct"], "query.intr": symbol,
             "filter.overallStatus": "TERMINATED,WITHDRAWN,SUSPENDED",
             "pageSize": 100, "format": "json"})
         return (response.json().get("studies", []) if response is not None else [])
@@ -299,8 +324,13 @@ def strip_tags(text: str) -> str:
 
 
 def literature(brief: dict[str, Any]) -> list[dict[str, Any]]:
-    genes = list(dict.fromkeys(brief["mediating_ligands"] + brief["mediating_receptors"]))
-    disease = '("breast cancer" OR "breast carcinoma" OR "breast tumour" OR "breast tumor")'
+    extra: list[str] = []
+    if "MEBOCOST" in brief["prior_mask"]:
+        # A metabolite programme: the "ligands" are enzymes, the sensors sit in the downstream list,
+        # and the metabolite itself (the start of the programme name) is what papers actually discuss.
+        extra = [brief["programme_name"].split("_metabolite")[0], *brief["downstream_prior_targets"][:6]]
+    genes = list(dict.fromkeys(brief["mediating_ligands"] + brief["mediating_receptors"] + extra))
+    disease = profile(brief)["europepmc"]
     jobs = [(g, era, lo, hi) for g in genes for era, (lo, hi) in ERAS.items()]
 
     def one(job: tuple[str, str, int, int]) -> list[dict[str, Any]]:
@@ -343,11 +373,11 @@ def passages(candidates: list[dict[str, Any]], brief: dict[str, Any]) -> list[di
     chosen.sort(key=lambda c: (-len(c["genes"]), c["era"] != "2024_2026"))
     chosen = chosen[:MAX_FULLTEXT_PAPERS]
 
-    def one(cand: dict[str, Any]) -> dict[str, Any] | None:
-        paragraph_list = paragraphs(cand["pmcid"])
-        if not paragraph_list:
-            return None
-        picked = []
+    full = paragraphs_many([c["pmcid"] for c in chosen])
+    out = []
+    for cand in chosen:
+        paragraph_list = full.get(cand["pmcid"], [])
+        picked: list[str] = []
         for paragraph in paragraph_list:
             for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])", paragraph):
                 if 60 <= len(sentence) <= 600 and pattern.search(sentence) and CELL_WORDS.search(sentence):
@@ -356,19 +386,17 @@ def passages(candidates: list[dict[str, Any]], brief: dict[str, Any]) -> list[di
                     break
             if len(picked) >= MAX_PASSAGES_PER_PAPER:
                 break
-        if not picked:
-            return None
-        return {"pmid": cand["pmid"], "pmcid": cand["pmcid"], "year": cand["year"],
-                "title": cand["title"], "era": cand["era"], "retrieval_depth": "full_text_xml",
-                "sentences": picked}
-
-    with ThreadPoolExecutor(4) as pool:
-        return [p for p in pool.map(one, chosen) if p]
+        if picked:
+            out.append({"pmid": cand["pmid"], "pmcid": cand["pmcid"], "year": cand["year"],
+                        "title": cand["title"], "era": cand["era"], "retrieval_depth": "full_text_xml",
+                        "sentences": picked})
+    return out
 
 
 # --------------------------------------------------------------------------- digest
 def write_digest(result: dict[str, Any], brief: dict[str, Any], path: Path) -> None:
     """A compact view of prefetch.json that a worker can read in one go."""
+    label = profile(brief)["label"]
     out: list[str] = []
     add = out.append
     add(f"# Prefetch digest: {result['programme']}")
@@ -394,13 +422,13 @@ def write_digest(result: dict[str, Any], brief: dict[str, Any], path: Path) -> N
             add(f"- {gene}: {info['error']}")
             continue
         t = info["tractability_true"]
-        breast = [c for c in info["clinical_candidates"] if c["breast"]]
+        breast = [c for c in info["clinical_candidates"] if c["in_indication"]]
         add(f"- {gene}: SM {','.join(t.get('SM', [])[:2]) or 'none'}; AB {','.join(t.get('AB', [])[:2]) or 'none'}; "
-            f"{info['n_clinical_candidates']} clinical candidates, {len(breast)} in breast "
+            f"{info['n_clinical_candidates']} clinical candidates, {len(breast)} in {label} "
             f"({', '.join(sorted({c['drug'] for c in breast if c['drug']})[:6])}); "
             f"safety: {', '.join(info['safety_liabilities'][:4]) or 'no liability records (absence of records, not clearance)'}")
 
-    add("\n## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs")
+    add(f"\n## Terminated, withdrawn or suspended {label} trials matched to a programme gene or its drugs")
     add("Many match a receptor through an established class of drug (for example HER2 therapy) and "
         "do not test this axis. Judge relevance; do not count them as evidence for or against by number.")
     by_match: dict[str, list[dict[str, Any]]] = {}
@@ -430,8 +458,7 @@ def write_digest(result: dict[str, Any], brief: dict[str, Any], path: Path) -> N
 
 
 # --------------------------------------------------------------------------- main
-def main() -> None:
-    fixture_path, programme_dir, omnipath_tsv = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+def run_prefetch(fixture_path: Path, programme_dir: Path, omnipath_tsv: Path) -> dict[str, Any]:
     brief = json.loads((programme_dir / "research_brief.json").read_text(encoding="utf-8"))
     fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
     ensembl = {g["symbol"]: g["ensembl_id"]
@@ -467,13 +494,17 @@ def main() -> None:
     (programme_dir / "prefetch.json").write_text(
         json.dumps(result, indent=1, ensure_ascii=False), encoding="utf-8")
     write_digest(result, brief, programme_dir / "prefetch_digest.md")
-    print(json.dumps({
+    return {
         "programme": programme_dir.name,
         "seconds": result["built_in_seconds"],
         "omnipath_edges": len(op["edges"]), "signor_edges": len(sig),
         "opentargets_genes": len(ot), "trials": len(tri),
         "literature_candidates": len(lit), "fulltext_papers_with_passages": len(pas),
-    }))
+    }
+
+
+def main() -> None:
+    print(json.dumps(run_prefetch(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))))
 
 
 if __name__ == "__main__":

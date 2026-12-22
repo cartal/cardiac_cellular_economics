@@ -1,0 +1,101 @@
+[
+  {
+    "agent_role": "literature_researcher",
+    "phase": "A1",
+    "conversation_id": "01_hbc_spp1_combined_gp_A1",
+    "model_id": "claude-opus-5",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "PubMed 2024-2026: SPP1 macrophage tumour spatial transcriptomics",
+      "PubMed 2024-2026: SPP1 macrophage breast cancer",
+      "PubMed 2024-2026: SPP1 CD44 epithelial-mesenchymal transition",
+      "PubMed 2024-2026: SPP1 macrophage epithelial mesenchymal transition breast",
+      "PubMed 2024-2026: Xenium breast cancer spatial single cell atlas macrophage",
+      "PubMed 2019-2023: osteopontin SPP1 CD44 epithelial mesenchymal transition breast carcinoma",
+      "PubMed 2019-2023: osteopontin breast cancer macrophage CD44",
+      "PubMed pre-2019: osteopontin integrin alphavbeta3 breast cancer invasion",
+      "PubMed pre-2019: alpha9beta1 integrin osteopontin SVVYGLR binding",
+      "PubMed all years: integrin beta6 breast cancer invasion",
+      "PubMed all years: SPP1 sphingosine-1-phosphate receptor 1",
+      "PMC full text retrieval: PMC11233263 (PMID 38982317)",
+      "PMC full text retrieval: PMC11502809 (PMID 39448577)"
+    ],
+    "claims_emitted": 12,
+    "claims_verified": 12,
+    "claims_rejected": 5,
+    "notes": "Twelve claims across eleven unique primary PubMed records; two claims were read as full text (PMID 38982317 via PMC11233263 and PMID 39448577 via PMC11502809), clearing the min_full_text_sources floor of one, and eleven unique primary identifiers clear the min_unique_primary_pmids floor of six. The 2024 to 2026 stratum supplies seven of twelve claims, above the one third floor. Shortfalls, reported rather than filled. First, no source establishes S1PR1 as an osteopontin receptor: a dedicated PubMed sweep for SPP1 together with sphingosine-1-phosphate receptor 1 returned nine records, none of which reports direct osteopontin binding to S1PR1 or an osteopontin to S1PR1 signalling event in any tissue, so the S1PR1 arm of this programme is unsupported in the literature and is most plausibly a prior-database annotation artefact. Second, ITGA8, ITGB8 and ITGB6 have no demonstrated osteopontin-dependent evidence in breast carcinoma; ITGB6 is supported only indirectly through a fibronectin ligand study, which claim 9 states explicitly, and ITGA8 and ITGB8 returned nothing usable, so no claim is offered for them. Third, the 2019 to 2023 stratum is genuinely thin on this axis: the only two on-topic records were a review and one off-axis primary study, so that stratum contributes a single low-confidence claim which is labelled as off-axis in its own claim text. Fourth, no 10x Xenium human breast carcinoma study was found that reports this programme directly; the one Xenium breast record retrieved concerns tertiary lymphoid structures and CXCL12 to CXCR4, not SPP1, so no spatial platform-matched claim is offered and the spatial support rests on the Cancer Discovery CODEX breast and colon map in claim 5. Fifth, two cited records carry published corrections, not retractions, and should be checked by the retraction gate: PMID 38824268 has a correction at PMID 39514125, and PMID 34976221 has a correction at PMID 36593961. Direction caveats for the adjudicator: PMID 39448577 places the tumour cell rather than the macrophage as the dominant osteopontin source, and PMID 34976221 reports a tumour-suppressive osteopontin-containing secretome, so both bear on sender attribution and on functional direction. The strongest single functional support is PMID 38824268, which is an in vitro co-culture study in breast carcinoma lines, and the strongest spatial and single-cell support is PMID 38982317, whose own limitations section concedes that its key signalling steps lack in vivo and in vitro validation; both carry an in vitro to clinical gap that Phase B should examine. All quotes were verified by a deterministic substring check against the passages as retrieved before this file was written. Five candidate claims were discarded by self-check: three reviews (PMID 11239795, PMID 37190178 and PMID 40959084), one record where the only text available was a search-result snippet, and one pan-cancer record whose relevant statement could not be matched to a retrieved passage.\n\nWorker record: {\"claims_rejected_by_self\": 5, \"claims_returned\": 12, \"delegation_contract\": \"scripts/batch_25/WORKER_CONTRACT.md#a1-literature-researcher\", \"era_strata\": {\"2019_2023\": 1, \"2024_2026\": 7, \"pre_2019\": 4}, \"licence_note\": \"Only PubMed and PubMed Central E-utilities were used. No OmniPath, SemMedDB, Enrichr, ARCHS4, DisGeNET, KEGG, COSMIC, OncoKB, Human Cytokine Dictionary or decoupler.viper query was made, and no Human Protein Atlas GTEx, TCGA, DepMap, OpenCell or BioPlex subsection was accessed.\", \"non_circularity_note\": \"The programme's prior mask is OmniPath. Claims 6, 7 and 8 are primary biochemical and cell-biological studies that pre-date and underlie the OmniPath SPP1 to integrin annotations, so they are the experimental origin of part of the mask rather than independent of it, and the adjudicator may wish to treat them as partial PRIOR_RECOVERY. Claims 1, 2, 3, 5, 10 and 11 derive from expression data in human tissue and from co-culture perturbation, and claim 3 in particular is a perturbation result, so they are independent of the prior mask.\"}"
+  },
+  {
+    "agent_role": "causal_tractability_researcher",
+    "phase": "A2",
+    "conversation_id": "01_hbc_spp1_combined_gp_A2",
+    "model_id": "claude-opus-5",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "SIGNOR 4.0 getData.php?organism=9606&id=P10451 (SPP1)",
+      "SIGNOR 4.0 getData.php?organism=9606&id=P16070 (CD44)",
+      "OmniPath interactions?partners=SPP1&license=commercial&fields=sources,references,curation_effort&genesymbols=1",
+      "Reactome release 99 ReactomePathways.gmt, membership of SPP1, CD44, ITGA4/5/8/9, ITGAV, ITGB1/3/5/6/8, S1PR1",
+      "Open Targets GraphQL v4 target(ensemblId){tractability, drugAndClinicalCandidates} for all 13 programme members",
+      "Europe PMC: (SPP1 AND CD44 AND macrophage AND breast) AND FIRST_PDATE:[2024-01-01 TO 2026-12-31] AND OPEN_ACCESS:Y",
+      "Europe PMC: (osteopontin OR SPP1) AND integrin AND epithelial-mesenchymal transition AND breast, 2024-2026, open access",
+      "Europe PMC fullTextXML PMC13367972 and PMC11502809",
+      "Europe PMC: bivatuzumab mertansine; NCBI efetch abstract PMID 17351401",
+      "Ensembl REST lookup/symbol for the 13 programme members"
+    ],
+    "claims_emitted": 14,
+    "claims_verified": 14,
+    "claims_rejected": 4,
+    "notes": "Reactome's ContentService is not reachable from this container, so Reactome evidence is limited to release 99 pathway membership from the public GMT download and no reaction-level direction could be read. No downstream target genes are declared in the fixture, so the receiver-side arm of the path could not be traced past the receptors; the BMP2 and GREM1 read-outs in SIGNOR-282536 are the nearest curated candidates. Four candidate claims were dropped: two because the only available text was a review rather than a primary source, one because the quote would have had to span an ellipsis, and one Human Cytokine Dictionary style aggregator hit that the licence rules forbid. Three findings run against the hypothesis and are reported as such: both breast-specific full texts put the SPP1 source in the tumour epithelium and the receptors on macrophages, which inverts the declared sender to receiver direction; SNAI2 drives CD44 transcription, so receiver receptor abundance is collinear with the EMT state itself; and the sole breast clinical precedent for CD44 was discontinued after a fatal toxic epidermal necrolysis with no objective responses. ITGB8 has no SPP1 edge in commercial OmniPath and S1PR1 has no curated mechanism, so both should be discounted from the receptor set.\n\nWorker record: {\"claims_rejected_by_self\": 4, \"claims_returned\": 14, \"delegation_contract\": \"scripts/batch_25/WORKER_CONTRACT.md#a2-causal-and-tractability-researcher\", \"era_strata\": {\"2019_2023\": 1, \"2024_2026\": 9, \"pre_2019\": 4}}"
+  },
+  {
+    "agent_role": "orthogonal_programme_as_unit_researcher",
+    "phase": "A3",
+    "conversation_id": "01_hbc_spp1_combined_gp_A3",
+    "model_id": "claude-opus-5",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "PubMed 2024-2026: SPP1 macrophage spatial transcriptomics breast cancer",
+      "PubMed 2024-2026: SPP1 macrophage single-cell atlas breast carcinoma CD44 integrin",
+      "PubMed 2024-2026: SPP1 macrophage epithelial-mesenchymal transition breast cancer cells",
+      "PubMed 2019-2023: single-cell spatial atlas human breast cancer ecosystem Wu Swarbrick",
+      "PubMed pre-2019: osteopontin macrophage breast cancer",
+      "PubMed pre-2019: osteopontin tumour-associated macrophage breast carcinoma invasion CD44 (nil returned)",
+      "PubMed 2019-2023: pan-cancer single-cell atlas tumour-associated macrophage SPP1 conserved program (nil returned)",
+      "Europe PMC: (SPP1 OR osteopontin) AND 'mass spectrometry' AND 'breast cancer' AND macrophage",
+      "Europe PMC fullTextXML: PMC12819957, PMC12581087, PMC11442831, PMC13744304",
+      "PMC full text: PMC12208320, PMC11442831, PMC9044823",
+      "Human Protein Atlas core: ENSG00000118785-SPP1, ENSG00000026508-CD44"
+    ],
+    "claims_emitted": 17,
+    "claims_verified": 17,
+    "claims_rejected": 4,
+    "notes": "Remit was the programme as a module, not gene by gene. The module recurs: three independent human breast carcinoma single-cell plus spatial studies (PMID:40482645, PMID:39349495, PMID:41203997) each recover an SPP1-positive macrophage state, and in the CosMx residual-TNBC atlas that state preferentially co-localises with cancer cells and sits in a stable niche with them, which clears the min_orthogonal_programme_hits floor of 1 several times over. Four findings run the other way and are reported rather than suppressed. First, the reference breast atlas (PMID:34493872) names six macrophage clusters and no SPP1 state at all, so the sender module is not universal across breast atlases. Second, the receiver differs between studies: T cells in HR-positive disease, CA9-positive CAFs in TNBC, endothelial tip cells in the angiogenic niche, and cancer cells in residual TNBC, so EMT cells as the named receiver is the least corroborated element of this programme. Third, CD44 and the integrins are near-ubiquitous, so the receptor arm cannot localise the receiver, and the programme's twelve-receptor membership is far wider than anything any atlas resolves. Fourth, the single study testing the exact sender-ligand-receptor-EMT axis (PMID:38824268) is cell-line in vitro and carries a published correction. Shortfalls: no CPTAC or Proteomic Data Commons quantification was obtained because that host is blocked in this environment; no 10x Xenium human breast carcinoma study was found that reports this programme as a named gene programme, so platform-matched replication rests on CosMx and Visium; and no study was found reporting ITGA4, ITGA8, ITGA9, ITGB6, ITGB8 or S1PR1 as the operative receptor for macrophage-derived SPP1 in breast tissue, which leaves most of the receptor membership uncorroborated at the module level. Rejected by self: two SPP1 review articles with no primary data (PMID:43105783, PMID:42885314), one narrative review of spatial determinants that only restates PMID:40482645 (PMID:42962438), and one hepatocellular-carcinoma framework paper whose own authors describe its SPP1 axis as associative and inference-based (PMID:41736104).\n\nWorker record: {\"claims_rejected_by_self\": 4, \"claims_returned\": 17, \"delegation_contract\": \"scripts/batch_25/WORKER_CONTRACT.md#a3-orthogonal-programme-as-unit-researcher\", \"era_strata\": {\"2019_2023\": 2, \"2024_2026\": 11, \"pre_2019\": 1, \"undated_database_record\": 3}}"
+  },
+  {
+    "agent_role": "adversarial_cross_examiner",
+    "phase": "B",
+    "conversation_id": "01_hbc_spp1_combined_gp_B",
+    "model_id": "claude-opus-5",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "ClinicalTrials.gov v2 /studies?query.cond=breast&query.intr=<term>&filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED for 46 terms (SPP1, osteopontin, CD44, CD44v6, bivatuzumab, RG7356, integrin, cilengitide, intetumumab, volociximab, abituzumab, etaracizumab, ATN-161, natalizumab, vedolizumab, S1PR1 modulators, avb3, avb6, a5b1, RGD and others)",
+      "ClinicalTrials.gov v2 /studies?query.intr=<term>&filter.overallStatus=TERMINATED|WITHDRAWN with no condition filter for 36 terms, then screened by hand for breast or solid-tumour eligibility (179 raw records)",
+      "ClinicalTrials.gov v2 /studies?query.cond=<breast cancer|breast neoplasms|triple negative breast neoplasms>&query.term=<29 terms>&filter.overallStatus=TERMINATED|WITHDRAWN",
+      "ClinicalTrials.gov v2 /studies/{NCT} full record for NCT02254031, NCT04427449, NCT04712721, NCT06978478, NCT00915278, NCT01265225, NCT02331212, NCT01122888, NCT00052403, NCT05977322, NCT03796273, NCT03186937, NCT01861054",
+      "Europe PMC fullTextXML PMC13367972, PMC11502809, PMC11233263",
+      "PubMed metadata PMID 39514125, 39349495, 41511527, 20509143, 26134759, 38824268, 17351401, 34976221, 17548669, 38552005, 40482645, 41203997, 9488656, 42968173, 42839972, 42454487, 39939411, 40217301, 39846260, 39643970, 39062100, 33328637, 31839599, 20521089, 26023734",
+      "PubMed 2024-2026: osteopontin breast cancer macrophage (15 hits, 12 screened)",
+      "PubMed all years: hyaluronan CD44 breast cancer epithelial-mesenchymal transition (166 hits, 4 read)",
+      "OmniPath interactions?partners=SPP1&license=commercial&genesymbols=1&fields=sources,references&datasets=ligrecextra,omnipath,pathwayextra"
+    ],
+    "claims_emitted": 23,
+    "claims_verified": 23,
+    "claims_rejected": 0,
+    "notes": "No CRITICAL challenge is returned. No source found genuinely refutes the hypothesis that SPP1-positive macrophages signal to receptor-bearing malignant cells in human breast carcinoma: the contradictions are about which cell supplies the active ligand in mouse models (challenges 11 and 12), which cell is the receiver in human cohorts (9, 10), shared hypoxia and EMT drivers (17, 18), competing ligands (14, 15, 19, 20) and one spurious receptor (21). Six MAJOR challenges are returned (1, 9, 11, 15, 17, 21); the adjudicator's rule of two or more MAJOR challenges will route the programme to REVISE, which I consider the honest outcome for the evidence as retrieved, and I did not tune severities to a target verdict. ClinicalTrials.gov v2 sweep: seven hits are returned, and in the indication only NCT02254031 (bivatuzumab mertansine, breast cancer, TERMINATED) carries clinical weight; NCT06978478, NCT01265225 and NCT02331212 are administrative withdrawals with zero enrolment, NCT04712721 and NCT04427449 are terminated programmes that only partly name breast cancer, and NCT00915278 is a class-level basket study outside the indication, kept because it concerns a programme receptor pair. Registry challenges quote the registry JSON as served by the v2 API; each source_passage joins exact field slices of that JSON with ' ... ' and the quote lies inside a single slice. Literature passages are exact abstract or full-text sentences. Discrepancy to note: Phase A reported no commercial OmniPath SPP1 edge for ITGB8, but my query with datasets=ligrecextra,omnipath,pathwayextra returned SPP1 to ITGB8 (ELM and Wang) and SPP1 to ITGA8 and ITGB6 (ConnectomeDB2025 and Wang only), so ITGB8 coverage depends on the dataset selection; this does not change the S1PR1 finding. Shortfalls: PMID:38824268 and the other abstract-only sources were not opened as full text, so the cell-line to ligand-receptor mapping in challenge 15 should be confirmed; the correction notice PMID:39514125 has no abstract and its content is unknown; the registry enrolment of 8 for NCT02254031 versus 24 patients in PMID:17351401 was not reconciled; a dedicated three-era PubMed discovery sweep was not run for Phase B, only targeted searches around Phase A claims plus one 2024 to 2026 and one all-years query, so adverse literature outside those queries may exist. Process observation for the assembler: the runner sets supports_mechanism=True for every Phase A claim, so adverse-direction claims (deep_causal_009, deep_causal_011, deep_causal_013, deep_causal_014, deep_orth_005, deep_orth_007, deep_orth_008, deep_orth_009) are counted as independent verified support and toward the primary-source and full-text floors. Their direction is stated in claim_text but not encoded in a field.\n\nWorker record: {\"challenges_returned\": 23, \"claims_rejected_by_self\": 0, \"claims_returned\": 23, \"clinicaltrials_registry_hits\": [\"NCT02254031\", \"NCT04427449\", \"NCT04712721\", \"NCT06978478\", \"NCT00915278\", \"NCT01265225\", \"NCT02331212\"], \"clinicaltrials_screened_out\": {\"NCT00052403\": \"withdrawn anti-alpha-v beta-3 antibody solid-tumour study; breast not named\", \"NCT01122888\": \"cilengitide plus sunitinib solid-tumour and glioblastoma pilot, terminated; no breast term anywhere in the record\", \"NCT01276496\": \"cilengitide with paclitaxel in advanced solid tumours including breast carcinoma is COMPLETED, so outside the terminated and withdrawn scope\", \"NCT01861054\": \"reparixin (CXCR1/2) in early breast cancer, terminated for enrolment; CD44 read-out only, a competing CXCL8 axis not a programme member\", \"NCT02254044\": \"bivatuzumab mertansine in squamous cell carcinoma, terminated, not breast\", \"NCT03186937\": \"methionine deprivation window study; CD44 read-out only\", \"NCT03796273\": \"ketoconazole window study; CD44 appears only as an exploratory read-out, intervention does not target the programme\", \"NCT05977322\": \"177Lu-FF58 terminated, conditions pancreatic, gastroesophageal and glioblastoma only\", \"NCT06181630\": \"withdrawn ozanimod lactation study; the breast hit concerns breast milk, not breast cancer\"}, \"delegation_contract\": \"scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner\", \"era_strata\": {\"2019_2023\": 2, \"2024_2026\": 10, \"pre_2019\": 4, \"registry_records_undated\": 7}, \"licence_note\": \"Used ClinicalTrials.gov v2, PubMed and PubMed Central, Europe PMC and OmniPath with license=commercial only. No SemMedDB, Enrichr, ARCHS4, DisGeNET, KEGG, COSMIC, OncoKB, Human Cytokine Dictionary or decoupler.viper query, and no Human Protein Atlas GTEx, TCGA, DepMap, OpenCell or BioPlex subsection.\", \"severity_counts\": {\"CRITICAL\": 0, \"MAJOR\": 6, \"MINOR\": 17}}"
+  }
+]

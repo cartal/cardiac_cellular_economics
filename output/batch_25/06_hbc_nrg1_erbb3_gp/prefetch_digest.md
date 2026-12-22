@@ -17,7 +17,6 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-26878 NRG1 -> ERBB3: up-regulates [BTO:0000150], PMID 7514177
 - SIGNOR SIGNOR-26061 NRG1 -> ERBB3: up-regulates, PMID 7477375
 - SIGNOR SIGNOR-122053 NRG1 -> ERBB4: up-regulates, PMID 14967450
-- SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-147838 ERBB2 -> EGFR: up-regulates, PMID 8816440
 - SIGNOR SIGNOR-278474 ERBB2 -> EGFR: up-regulates activity, PMID 23027125
@@ -38,10 +37,7 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-167650 EGFR -> PTK2: up-regulates, PMID 20802513
 - SIGNOR SIGNOR-167646 EGFR -> PTK2: up-regulates, PMID 20802513
-- SIGNOR SIGNOR-21203 ERBB2 -> ERBB2: up-regulates, PMID 1706616
-- SIGNOR SIGNOR-99569 ERBB2 -> ERBB3: up-regulates, PMID 12648465
-- SIGNOR SIGNOR-251127 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
-- SIGNOR SIGNOR-278475 ERBB2 -> PTK2: up-regulates activity, PMID 27638858
+- SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-21211 ERBB2 -> ERBB2: down-regulates, PMID 1706616
 - SIGNOR SIGNOR-124856 ERBB2 -> ERBB2: up-regulates [BTO:0000150], PMID 15156151
 - SIGNOR SIGNOR-278200 ERBB2 -> ERBB3: up-regulates activity, PMID 23912457
@@ -52,18 +48,22 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-21199 ERBB2 -> ERBB2: up-regulates, PMID 1706616
 - SIGNOR SIGNOR-251129 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
 - SIGNOR SIGNOR-43841 ERBB2 -> ERBB3: up-regulates, PMID 8816440
+- SIGNOR SIGNOR-21203 ERBB2 -> ERBB2: up-regulates, PMID 1706616
+- SIGNOR SIGNOR-99569 ERBB2 -> ERBB3: up-regulates, PMID 12648465
+- SIGNOR SIGNOR-251127 ERBB2 -> ERBB2: up-regulates activity, PMID 1706616
+- SIGNOR SIGNOR-278475 ERBB2 -> PTK2: up-regulates activity, PMID 27638858
 - SIGNOR SIGNOR-257718 ITGB3 -> PTK2: up-regulates activity, PMID 15688067
 - ... 8 more SIGNOR edges in prefetch.json
 
 ## Tractability and clinical precedence (Open Targets)
-- NRG1: SM none; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- EGFR: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 82 clinical candidates, 17 in breast (AFATINIB, AFATINIB DIMALEATE, BMS-690514, BRIGATINIB, CANERTINIB DIHYDROCHLORIDE, CUDC-101); safety: ALT increase, AST increase, Diarrhea, Hepatotoxicity
-- ERBB2: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 48 clinical candidates, 29 in breast (AFATINIB, ANVATABART OPADOTIN, BMS-690514, CANERTINIB DIHYDROCHLORIDE, CUDC-101, DACOMITINIB ANHYDROUS); safety: cardiotoxicity, heart disease, more sensitive to trastuzamab
-- ERBB3: SM Approved Drug,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 17 clinical candidates, 10 in breast (ELGEMTUMAB, LUMRETUZUMAB, MM-111, PATRITUMAB, PATRITUMAB DERUXTECAN, POZIOTINIB); safety: no liability records (absence of records, not clearance)
-- ERBB4: SM Approved Drug,Structure with Ligand; AB UniProt loc high conf,GO CC high conf; 15 clinical candidates, 9 in breast (AFATINIB, AFATINIB DIMALEATE, BMS-690514, CANERTINIB DIHYDROCHLORIDE, DACOMITINIB ANHYDROUS, NERATINIB); safety: no liability records (absence of records, not clearance)
-- ITGAV: SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,GO CC high conf; 9 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- ITGB3: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 11 clinical candidates, 0 in breast (); safety: no liability records (absence of records, not clearance)
-- PTK2: SM Advanced Clinical,Structure with Ligand; AB UniProt loc med conf,GO CC med conf; 7 clinical candidates, 0 in breast (); safety: Hypertension, QT prolongation, Tumour promotion: increased metabolism and increased cell migration/invasion, abnormal platelet production and function
+- NRG1: SM none; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- EGFR: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 82 clinical candidates, 17 in breast cancer (AFATINIB, AFATINIB DIMALEATE, BMS-690514, BRIGATINIB, CANERTINIB DIHYDROCHLORIDE, CUDC-101); safety: ALT increase, AST increase, Diarrhea, Hepatotoxicity
+- ERBB2: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 48 clinical candidates, 29 in breast cancer (AFATINIB, ANVATABART OPADOTIN, BMS-690514, CANERTINIB DIHYDROCHLORIDE, CUDC-101, DACOMITINIB ANHYDROUS); safety: cardiotoxicity, heart disease, more sensitive to trastuzamab
+- ERBB3: SM Approved Drug,Structure with Ligand; AB Advanced Clinical,UniProt loc high conf; 17 clinical candidates, 10 in breast cancer (ELGEMTUMAB, LUMRETUZUMAB, MM-111, PATRITUMAB, PATRITUMAB DERUXTECAN, POZIOTINIB); safety: no liability records (absence of records, not clearance)
+- ERBB4: SM Approved Drug,Structure with Ligand; AB UniProt loc high conf,GO CC high conf; 15 clinical candidates, 9 in breast cancer (AFATINIB, AFATINIB DIMALEATE, BMS-690514, CANERTINIB DIHYDROCHLORIDE, DACOMITINIB ANHYDROUS, NERATINIB); safety: no liability records (absence of records, not clearance)
+- ITGAV: SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,GO CC high conf; 9 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- ITGB3: SM Approved Drug,Structure with Ligand; AB Approved Drug,UniProt loc high conf; 11 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
+- PTK2: SM Advanced Clinical,Structure with Ligand; AB UniProt loc med conf,GO CC med conf; 7 clinical candidates, 0 in breast cancer (); safety: Hypertension, QT prolongation, Tumour promotion: increased metabolism and increased cell migration/invasion, abnormal platelet production and function
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
@@ -237,12 +237,12 @@ Many match a receptor through an established class of drug (for example HER2 the
 - Immunohistochemical staining for EGFR was performed in two cases, with both showing a diffuse strong expression of EGFR (Figure 3).
 - Shinojima et al. analyzed the prognostic value of EGFR gene amplification and mutation in 87 patients with newly diagnosed glioblastoma and demonstrated that EGFRvIII expression in the presence of EGFR gene amplification is an independent indicator and is the strongest indicator of a poor survival prognosis [34].
 ### PMC13679307 PMID:42863323 2026 Cell-resolved spatial mapping of antibody-drug conjugate targets in breast cancer.
+- HER2 (ERBB2), TROP2 (TACSTD2), HER3 (ERBB3), NECTIN4 and MUC1 were enriched in tumor epithelium.
+- HER2 and TROP2 tumor enrichment recurred in both Xenium specimens, whereas EGFR was not tumor restricted.
 - Breast single-cell atlases have examined heterogeneity in ERBB2 and TACSTD2, but primarily within the malignant epithelial compartment [21].
 - To describe cross-platform differences in single-target detection, we compared ERBB2 and TACSTD2 between the whole-transcriptome CosMx dataset and a 313-gene Xenium breast panel [23].
 - The receptor phenotype was inferred from tumor-cell expression of ESR1, PGR, and ERBB2, with GATA3 and MKI67 as context.
 - Four ADC targets were represented in the Xenium panel: ERBB2, TACSTD2, MUC1, and EGFR.
-- MUC1 (mean log-normalized expression 0.82), HER2/ERBB2 (0.68), NECTIN4 (0.60), TROP2/TACSTD2 (0.52) and HER3/ERBB3 (0.39) were highest in tumor epithelium.
-- Per-cell expression of HER2 (ERBB2, upper left), TROP2 (TACSTD2, upper right), PSMA (FOLH1, lower left) and B7-H3 (CD276, lower right) in the CosMx discovery specimen.
 ### PMC13702652 PMID:42938825 2026 Defined Extracellular Matrix Contexts Rewire 3D Breast Cancer Cell Models: Effects of Sulfated Hyalu
 - Kaplan–Meier survival analysis was used to assess the association of ITGB1, ITGAV, ITGB3, CD44, and RHAMM expression with patient outcome in Luminal A and TNBC cohorts.
 - Additional exploratory Kaplan–Meier analyses of overall survival suggested that high ITGB1 expression was associated with poorer prognosis in TNBC patients (HR = 3.26, p = 0.015), whereas ITGAV and ITGB3 showed no significant associations.
