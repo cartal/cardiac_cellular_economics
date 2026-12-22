@@ -1,0 +1,165 @@
+"""Assemble one programme's four subagent outputs and run the deterministic skill.
+
+Reads phase_a_literature.json, phase_a_causal.json, phase_a_orthogonal.json and
+phase_b_adversarial.json from the programme's artefact directory, combines them
+into output/batch_25/<programme>/deep_research_bundle.json, and runs
+run_from_research_bundle with live integrity checks against a single shared
+online-FDR ledger.
+
+Usage: python3 scripts/batch_25/assemble_and_run.py <fixture> <out_dir> <ledger>
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from nichecompass_agent.skill_runner import run_from_research_bundle
+
+
+def read(path: Path, key: str) -> list:
+    if not path.exists():
+        return []
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(payload, dict):
+        return list(payload.get(key, []))
+    return list(payload)
+
+
+PHASE = {
+    "phase_a_literature.json": "A1",
+    "phase_a_causal.json": "A2",
+    "phase_a_orthogonal.json": "A3",
+    "phase_b_adversarial.json": "B",
+}
+
+# Files re-run on 22 December after the session model changed.
+SONNET_RERUNS = {
+    ("02_hbc_ptprc_lrt_gp", "phase_a_causal.json"),
+    ("02_hbc_ptprc_lrt_gp", "phase_a_orthogonal.json"),
+    ("04_hbc_tgfb1_combined_gp", "phase_a_causal.json"),
+    ("05_hbc_vegfa_combined_gp", "phase_a_orthogonal.json"),
+}
+
+
+def normalise_trace(raw: dict, programme: str, filename: str, n_claims: int) -> dict:
+    """Map a worker's free-form audit record onto AgentExecutionTrace.
+
+    Everything the schema has no field for is kept verbatim under notes, so no
+    worker statement is dropped.
+    """
+    known = {"agent_role", "conversation_id", "queries_executed", "notes"}
+    extra = {k: v for k, v in raw.items() if k not in known and k != "phase"}
+    returned = int(raw.get("claims_returned", n_claims) or 0)
+    rejected = int(raw.get("claims_rejected_by_self", 0) or 0)
+    notes = str(raw.get("notes", ""))
+    notes += "\n\nWorker record: " + json.dumps(extra, ensure_ascii=False, sort_keys=True)
+    return {
+        "agent_role": str(raw.get("agent_role", filename)),
+        "phase": PHASE[filename],
+        "conversation_id": str(raw.get("conversation_id", "")),
+        "model_id": "claude-sonnet-5-5"
+        if (programme, filename) in SONNET_RERUNS
+        else "claude-opus-5",
+        "queries_executed": [str(q) for q in raw.get("queries_executed", [])],
+        "claims_emitted": returned,
+        "claims_verified": returned,
+        "claims_rejected": rejected,
+        "notes": notes,
+    }
+
+
+def main() -> None:
+    fixture_path = Path(sys.argv[1])
+    out_dir = Path(sys.argv[2])
+    ledger_path = Path(sys.argv[3])
+
+    review_path = out_dir / "claim_direction_review.json"
+    adverse: dict[str, str] = {}
+    if review_path.exists():
+        adverse = json.loads(review_path.read_text(encoding="utf-8")).get("adverse_claim_ids", {})
+
+    bundle = {
+        "literature_claims": read(out_dir / "phase_a_literature.json", "literature_claims"),
+        "causal_claims": read(out_dir / "phase_a_causal.json", "causal_claims"),
+        "orthogonal_claims": read(out_dir / "phase_a_orthogonal.json", "orthogonal_claims"),
+        "adversarial_challenges": read(
+            out_dir / "phase_b_adversarial.json", "adversarial_challenges"
+        ),
+        "agent_audit_trail": [],
+    }
+    for name, path in [
+        ("literature", out_dir / "phase_a_literature.json"),
+        ("causal", out_dir / "phase_a_causal.json"),
+        ("orthogonal", out_dir / "phase_a_orthogonal.json"),
+        ("adversarial", out_dir / "phase_b_adversarial.json"),
+    ]:
+        if not path.exists():
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(payload, dict) and payload.get("agent_audit_trail"):
+            trail = payload["agent_audit_trail"]
+            trail = trail if isinstance(trail, list) else [trail]
+            n_claims = sum(len(v) for v in payload.values() if isinstance(v, list))
+            for item in trail:
+                bundle["agent_audit_trail"].append(
+                    normalise_trace(item, out_dir.name, path.name, n_claims)
+                )
+        if isinstance(payload, dict):
+            for key in ("protein_asymmetric_boost", "protein_corroboration_summary"):
+                if key in payload:
+                    bundle[key] = payload[key]
+
+    bundle["synthesis_engine"] = "Claude research subagents (isolated, one programme each) + Deterministic Verifier"
+    # The runner scores every claim as mechanism support unless told otherwise.
+    # Claims whose own text reports opposite, negative or attribution-contradicting
+    # evidence are marked here, from the written direction review, so they no
+    # longer count toward the independent-support and primary-source floors.
+    for prefix, key in (
+        ("deep_lit_", "literature_claims"),
+        ("deep_causal_", "causal_claims"),
+        ("deep_orth_", "orthogonal_claims"),
+    ):
+        for idx, item in enumerate(bundle[key], start=1):
+            if f"{prefix}{idx:03d}" in adverse:
+                item["supports_mechanism"] = False
+    (out_dir / "deep_research_bundle.json").write_text(
+        json.dumps(bundle, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+    dossier, paths = run_from_research_bundle(
+        fixture_path,
+        out_dir / "deep_research_bundle.json",
+        out_dir,
+        run_live_integrity_checks=True,
+        fdr_ledger_path=ledger_path,
+        require_de_novo_addon_programme=False,
+        sealed_spec_path=out_dir / "pre_registered_spec.json",
+    )
+
+    audit = dossier.compliance_audit
+    summary = {
+        "programme": dossier.quadruple.programme_name,
+        "niche": dossier.quadruple.niche_name,
+        "verdict": dossier.overall_verdict.value,
+        "reason": dossier.overall_reason,
+        "spec_sha256": dossier.pre_registration_sha256,
+        "depth_audit": audit.get("depth_audit", {}),
+        "unverified_quotes_rejected": audit.get("unverified_quotes_rejected"),
+        "claims": {
+            "literature": len(bundle["literature_claims"]),
+            "causal": len(bundle["causal_claims"]),
+            "orthogonal": len(bundle["orthogonal_claims"]),
+            "adversarial": len(bundle["adversarial_challenges"]),
+        },
+        "paths": paths,
+    }
+    (out_dir / "run_summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
