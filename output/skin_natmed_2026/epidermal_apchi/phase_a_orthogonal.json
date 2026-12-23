@@ -1,0 +1,227 @@
+{
+ "status": "complete",
+ "orthogonal_claims": [
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:43167388",
+   "title": "Single-cell and spatial transcriptomic atlas of skin pathological niches.",
+   "claim_text": "The source article itself reports that its Xenium 5K validation dataset did not recover the epidermal_APChi niche, although it did recover the other three niches. This is non-replication of the module in the authors' own validation, and it is the decisive adverse finding.",
+   "verbatim_quote": "Although we did not identify the epidermal_APChi niche, overall this suggests robustness of our identified niches across both different datasets and niche identification methodologies.",
+   "source_passage": "both Xenium 5K and multiple protein immunofluorescence (Fig. 5b and Methods). To generate niche embeddings for Xenium data, we used a spatial transcriptomic foundation model that we developed in orthogonal work46 (Methods). We identified both known (T zone-like) and hidden (sebaceous_immune, plasma_cell_rich) disease-associated niches (Fig. 5c,d). Although we did not identify the epidermal_APChi niche, overall this suggests robustness of our identified niches across both different datasets and niche identification methodologies. We aligned tissue sections to correlate RNA and protein expression for marker genes of populations in our atlas (Supplementary Fig. 26a and Methods), and validated key cell types within hidden immune niches (Fig. 5e and Supplementary Fig. 27).",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.95,
+   "target_genes": [
+    "ICAM1",
+    "ITGAM",
+    "ITGAX"
+   ],
+   "target_cell_types": [
+    "cDC2_MMP12hi",
+    "KC_Sebocyte_DuctOuter"
+   ],
+   "supports_mechanism": false,
+   "replication_status": "NON_REPLICATED_IN_VALIDATION"
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:43167388",
+   "title": "Single-cell and spatial transcriptomic atlas of skin pathological niches.",
+   "claim_text": "The article ties cDC2_MMP12hi to a focal myeloid variation within epidermal spongiosis in AD, supported by transcript and protein evidence in the same study. This is the original description of the module and is not independent.",
+   "verbatim_quote": "Our analysis thus identifies a focal myeloid variation (cDC2_MMP12hi) in epidermal spongiosis in AD, thus relating a specific cellular state to a well-defined histopathological feature.",
+   "source_passage": "ically (Fig. 3g and Supplementary Fig. 21b,c). To confirm this difference, we showed an increased expression of cDC2_MMP12hi-associated transcripts within the spongiosis niche, with support at the protein level. In other epidermal niches, gene and protein expression supported an abundance of Langerhans cells (Fig. 3h,i and Supplementary Fig. 21d). Our analysis thus identifies a focal myeloid variation (cDC2_MMP12hi) in epidermal spongiosis in AD, thus relating a specific cellular state to a well-defined histopathological feature.",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.6,
+   "target_genes": [
+    "ITGAM",
+    "ITGAX"
+   ],
+   "target_cell_types": [
+    "cDC2_MMP12hi"
+   ],
+   "supports_mechanism": true,
+   "circularity_flag": "SAME_STUDY_NOT_INDEPENDENT"
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:41741455",
+   "title": "Multi-modal skin atlas identifies a multicellular immune-stromal community associated with disrupted cornification and specific T cell expansion in atopic dermatitis.",
+   "claim_text": "An independent multi-modal AD atlas (280,518 new cells integrated with four earlier datasets) reports MMP12+ DCs, increased in lesional skin, as part of an immune-stromal community. MMP12+ DCs therefore recur as a population, but as a dermal-community member and not as an epidermal-focal niche (no epidermal localisation is stated in the retrieved passages).",
+   "verbatim_quote": "Along with the increased fraction of MMP12+ DCs and mmDCs in lesional skin, this is consistent with a model where a partially activated state arises in non-lesional MMP12+ DCs that becomes a fully activated mmDC state in lesional AD.",
+   "source_passage": "tween healthy, non-lesional, and lesional DCs. Lesional mmDCs had a later DPT compared to healthy and non-lesional counterparts (Kolmogorov–Smirnov (KS) test; FDR—0.0625 and FDR—4.55 × 10−5, respectively), while non-lesional MMP12+ DCs had a later DPT compared to healthy and lesional cells (FDR—0.0120 and FDR—8.88 × 10−16) (Supplementary Fig. 9l). Along with the increased fraction of MMP12+ DCs and mmDCs in lesional skin, this is consistent with a model where a partially activated state arises in non-lesional MMP12+ DCs that becomes a fully activated mmDC state in lesional AD.",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.7,
+   "target_genes": [
+    "MMP12"
+   ],
+   "target_cell_types": [
+    "cDC2_MMP12hi"
+   ],
+   "supports_mechanism": true,
+   "replication_scope": "cell_state_recurs_not_epidermal_niche"
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:41741455",
+   "title": "Multi-modal skin atlas identifies a multicellular immune-stromal community associated with disrupted cornification and specific T cell expansion in atopic dermatitis.",
+   "claim_text": "The same independent atlas used Visium on AD lesional skin and found 55 um spots carrying an IL13/CCL17/CCL19/CCL22/MMP12 signature that matches its immune-stromal community. This is spot-level colocalisation of MMP12 with T and fibroblast markers, with no epidermal APC-rich focus and no ICAM1, ITGAM or ITGAX module reported.",
+   "verbatim_quote": "Second, spatial transcriptomics (10x Visium) of AD lesional skin identified neighboring cells (55 μm tissue spots) with a distinct transcriptional signature of IL13, IL13RA1, IL13RA2, CCL17, CCL19, CCL22, and MMP1263, matching community 1 members in our AD atlas, including IL13+/IL22+/IL26+ T cells, cycling FOShi T cells, CCL19+IL41+ fibroblasts, mmDCs, and MMP12+ DCs (Fig. 6d, e).",
+   "source_passage": ", i), and another (partly overlapping) with neutrophils, IL1B+ DCs, and CREMhi T cell subsets (community 2) (Supplementary Fig. 12h, i). We further validated the presence and structure of these communities using public AD spatial datasets. First, RNA in situ hybridization demonstrated that T cells are the main source of IL13 in AD lesional skin62. Second, spatial transcriptomics (10x Visium) of AD lesional skin identified neighboring cells (55 μm tissue spots) with a distinct transcriptional signature of IL13, IL13RA1, IL13RA2, CCL17, CCL19, CCL22, and MMP1263, matching community 1 members in our AD atlas, including IL13+/IL22+/IL26+ T cells, cycling FOShi T cells, CCL19+IL41+ fibroblasts, mmDCs, and MMP12+ DCs (Fig. 6d, e). Similarly, we observed a separate set of spatially neighboring cells expressing IL17A, CXCL1, CXCL8, CCL20, IL22, and IL2663, matching community 2 members, including IL1B+ DCs and IL13+/IL22+/IL26+ T cells (Supplementary Figs. 12h and 13c).",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.6,
+   "target_genes": [
+    "MMP12",
+    "CCL17",
+    "CCL22"
+   ],
+   "target_cell_types": [
+    "cDC2_MMP12hi",
+    "T cell"
+   ],
+   "supports_mechanism": false,
+   "replication_scope": "spatial_signature_not_epidermal_APC_module"
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:42725707",
+   "title": "Spatial Transcriptomics Identifies Characteristic Immunological Niches in Atopic Dermatitis.",
+   "claim_text": "An independent Visium study (6 AD, 2 psoriasis, 5 control FFPE biopsies, abstract only) places mmDC-T cell niches in superficial dermal aggregates at the dermal-epidermal junction. This recovers an APC-rich focal niche, but dermal and TLS-like rather than epidermal, and is a partial replication at best. Abstract depth only.",
+   "verbatim_quote": "Conclusion AD lesions contain spatially organized TLS-like immune niches at the dermal-epidermal junction, characterized by the close association of T cells and mmDCs and coordinated interactions with surrounding stromal and epithelial compartments.",
+   "source_passage": "lular communication analysis further identified putative signaling within mmDC-T cell niches that may promote pathogenic T cell recruitment and activation. Application of tertiary lymphoid structure (TLS) signatures indicated the presence of TLS-like regions. IMC and IF validated the close spatial proximity between activated T H 2 cells and mmDCs. Conclusion AD lesions contain spatially organized TLS-like immune niches at the dermal-epidermal junction, characterized by the close association of T cells and mmDCs and coordinated interactions with surrounding stromal and epithelial compartments. These mmDC-T cell niches may represent potential targets for future therapeutic strategies aimed at disrupting persistent local inflammatory pathways and improving long-term disease control.",
+   "retrieval_depth": "abstract",
+   "confidence": 0.5,
+   "target_genes": [
+    "ITGAX"
+   ],
+   "target_cell_types": [
+    "mmDC",
+    "T cell"
+   ],
+   "supports_mechanism": false,
+   "replication_scope": "dermal_junction_not_epidermal"
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:40843797",
+   "title": "Immunohistopathological Analysis of Spongiosis Formation in Atopic Dermatitis Compared with Other Skin Diseases.",
+   "claim_text": "Immunostaining of AD skin finds CD11c+ and/or CD206+ inflammatory dendritic epidermal cells (IDECs) infiltrating focal epidermal spongiosis. This is protein-level support for CD11c-positive myeloid cells within spongiotic epidermis.",
+   "verbatim_quote": "Specifically, CD3+ T cells and IDECs (CD206+ and/or CD11c+ cells) infiltrated the focal spongiosis of the acanthotic epidermis.",
+   "source_passage": "In XE (Cases 8 to 13, with the latter three cases partially exhibiting nummular-form eczema), which developed from senile xerosis (SX), spongiosis formation generally resembled that observed in IgE-mediated AD (Figure 5). Specifically, CD3+ T cells and IDECs (CD206+ and/or CD11c+ cells) infiltrated the focal spongiosis of the acanthotic epidermis. Occasional CD56+ NK cells were present within the spongiotic epidermis; IL-12p70+ cells were not detected in the spongiotic epidermis, however, in some cases, IL-12p70+ cells were present focally near blood vessels in the upper dermis. Infiltration of IL-13+ cells was also evident in the upper dermis in some cases. CD68+ cells were primarily locat",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.75,
+   "target_genes": [
+    "ITGAX"
+   ],
+   "target_cell_types": [
+    "IDEC",
+    "cDC2_MMP12hi"
+   ],
+   "supports_mechanism": true
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:40843797",
+   "title": "Immunohistopathological Analysis of Spongiosis Formation in Atopic Dermatitis Compared with Other Skin Diseases.",
+   "claim_text": "The same immunostaining study reports that IDECs did not aggregate within the epidermis in the vesicle-bearing pattern it describes, so a focal CD11c+ cluster is pattern-dependent. This is adverse for a consistent focal epidermal niche.",
+   "verbatim_quote": "Prominent infiltration of IDECs (CD206+ and/or CD11c+ cells), CD3+, and CD4+ cells was also observed in the spongiotic epidermis surrounding the vesicles; however, IDECs did not exhibit aggregation within the epidermis.",
+   "source_passage": "Analysis was performed on one case (Case 25), in which eosinophilic spongiosis was observed in the skin lesions of BP. The notable findings included multiple large and small spongiotic vesicles with abundant eosinophil infiltration within the epidermis. Prominent infiltration of IDECs (CD206+ and/or CD11c+ cells), CD3+, and CD4+ cells was also observed in the spongiotic epidermis surrounding the vesicles; however, IDECs did not exhibit aggregation within the epidermis. Scattered LCs (CD207+ cells) and CD8+ cells were also identified in the spongiotic epidermis. Infiltration of CD68+, CD56+, and IL-13+ cells was minimal, and expression of IL-12p70 was not detected.",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.55,
+   "target_genes": [
+    "ITGAX"
+   ],
+   "target_cell_types": [
+    "IDEC"
+   ],
+   "supports_mechanism": false
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:42935499",
+   "title": "House dust mite drives biphasic immunomodulation of inflammatory dendritic epidermal cells via glucose metabolism in atopic dermatitis.",
+   "claim_text": "A single-cell study of AD epidermis reports expanded IDECs (CD1A, CD1C, FCER1A, MRC1) that highly express CCL17, MMP12 and S100A8, citing earlier work. This independently links MMP12-high epidermal DCs to AD, but it does not use the cDC2_MMP12hi label, does not show ITGAM or ITGAX, and gives no niche architecture.",
+   "verbatim_quote": "They highly expressed multiple pro-inflammatory genes (CCL17, MMP12, S100A8) in AD patients (20).",
+   "source_passage": "bscured in bulk analyses. IDECs—identified through the marker genes CD1A, CD1C, FCER1A, and MRC1—were mainly contained within the DC-1 subpopulation and were significantly increased in the AD group. This selective expansion of the IDECs in AD lesions suggests that this population is specifically recruited in the inflammatory skin microenvironment. They highly expressed multiple pro-inflammatory genes (CCL17, MMP12, S100A8) in AD patients (20). Previous studies have shown that the above pro-inflammatory genes can be used as biomarkers that are strongly associated with the severity and clinical outcome of AD (21). Thus, we suggest that IDECs potentially contribute to the overall transcriptomic differences in AD. The high expression of CD86 means that IDECs in the AD group have a more matu",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.55,
+   "target_genes": [
+    "MMP12"
+   ],
+   "target_cell_types": [
+    "IDEC",
+    "cDC2_MMP12hi"
+   ],
+   "supports_mechanism": true
+  },
+  {
+   "source_type": "pubmed",
+   "source_id": "PMID:42876554",
+   "title": "Integration of bulk and single-cell transcriptomics with spatial analysis identifies candidate hub genes and inferred regulatory programs in atopic dermatitis.",
+   "claim_text": "A 2026 integrative study maps CCR7 and MMP12 expression to dendritic-cell subsets with single-cell reference mapping, a further independent recurrence of MMP12 in DC subsets only, with no epidermal-niche claim.",
+   "verbatim_quote": "Single-cell reference mapping showed cell-type-associated expression of GZMB in cytotoxic T-cell populations and CCR7 and MMP12 in dendritic-cell subsets.",
+   "source_passage": "ploratory candidate hub genes (GZMB, CCR7, GPR183, MMP12, IL7R, RGS1, and KLHDC7B) associated with immune- cell abundance patterns. FDR-adjusted sensitivity analysis supported MMP12 and RGS1 in the lesional-versus-non-lesional comparison, whereas none of the seven genes reached nominal or FDR-adjusted significance in the paired treatment analysis. Single-cell reference mapping showed cell-type-associated expression of GZMB in cytotoxic T-cell populations and CCR7 and MMP12 in dendritic-cell subsets. Computational regulon analysis identified candidate cell-type-associated regulatory signals and differences in inferred regulon activity across treatment-state groups. Spatial deconvolution indicated predominantly dermal distributions of inferred immune-cell populations. Immunohistochemical assessment showed higher relative CCR7 immunoreactivity i",
+   "retrieval_depth": "full_text_xml",
+   "confidence": 0.4,
+   "target_genes": [
+    "MMP12"
+   ],
+   "target_cell_types": [
+    "dendritic cell"
+   ],
+   "supports_mechanism": true
+  },
+  {
+   "source_type": "database",
+   "source_id": "HPA:ENSG00000140678",
+   "title": "Human Protein Atlas v25.1 core data, gene record JSON (single cell type and cluster fields only)",
+   "claim_text": "HPA core single-cell RNA lists ITGAX as cell-type enhanced with cDC nCPM 240.8 beside monocytes, macrophages, mast cells and neutrophils (highest 1292.9). ITGAX RNA is present in cDCs but is not DC-specific. This is RNA, not skin protein.",
+   "verbatim_quote": "'cDCs': '240.8'",
+   "source_passage": "RNA single cell type specific nCPM: {'cDCs': '240.8', 'Macrophages': '205.6', 'Mast cells': '173.0', 'Microglia': '395.4', 'monocytes': '567.7', 'Neutrophils': '1292.9'}",
+   "retrieval_depth": "registry_record",
+   "confidence": 0.4,
+   "target_genes": [
+    "ITGAX"
+   ],
+   "target_cell_types": [
+    "dendritic cell",
+    "monocyte",
+    "neutrophil"
+   ],
+   "supports_mechanism": true
+  }
+ ],
+ "protein_asymmetric_boost": false,
+ "protein_corroboration_summary": "No asymmetric boost: ICAM1, ITGAM and ITGAX are membrane proteins, not secreted paracrine ligands, so absent protein evidence counts against the module. HPA core skin IHC pages (read through a page summariser, so not quote-grade and not recorded as claims) reported ITGAX and ITGAM not detected in Langerhans cells, keratinocytes and fibroblasts, and ICAM1 not detected in epidermal cells or Langerhans cells (low in keratinocytes and endothelium). Those are healthy skin sections, where epidermal myeloid cells are sparse, so they do not test the lesional AD claim, but they give no HPA corroboration. The only protein-level support is CD11c+ IDECs in spongiotic AD epidermis (PMID:40843797). ITGAM protein in epidermal myeloid cells has no independent corroboration found. HPA v25.1 version string not confirmed from the pages. CPTAC/PDC and PaxDb are refused by the network policy: a gap, not a negative result. Human skin proteomics was not searched beyond this.",
+ "replication_summary": "Partial and non-equivalent. The article's own validation did not recover the niche. Independent atlases recover MMP12+ DCs and mmDC-T niches, but dermal or dermal-junction, not a focal epidermal APC-rich niche with ICAM1/ITGAM/ITGAX. No independent report of the cDC2_MMP12hi label as a distinct epidermal population was found. Absence in my search is not proof of absence.",
+ "counter_evidence_for_phase_b": [
+  "PMID:43167388 non-identification in Xenium validation",
+  "PMID:42725707 mmDC niches dermal/junctional",
+  "PMID:40843797 IDECs did not aggregate in vesicle pattern",
+  "HPA skin IHC not detected for ITGAM/ITGAX/ICAM1 in epidermal cells (healthy skin, unquoted)"
+ ],
+ "agent_audit_trail": {
+  "agent_role": "orthogonal_programme_researcher",
+  "conversation_id": "epidermal_apchi_A3",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#a3-orthogonal-programme-as-unit-researcher",
+  "queries_executed": [
+   "did not identify epidermal_APChi niche",
+   "MMP12 cDC2 epidermal",
+   "spongiosis CD11c dendritic cells epidermis",
+   "MMP12+ DCs lesional skin",
+   "no dendritic cells in epidermis spongiosis",
+   "IDECs did not exhibit aggregation",
+   "Europe PMC: AD single-cell/spatial dendritic epidermal 2024-2026",
+   "Europe PMC: AD IDEC/DC3/cDC2/MMP12 2019-2023",
+   "Europe PMC: AD Xenium/CosMx/Visium spatial",
+   "HPA ENSG gene JSON x3 (single cell type fields)",
+   "HPA skin tissue pages x3"
+  ],
+  "era_strata": {
+   "2024_2026": 9,
+   "2019_2023": 0,
+   "pre_2019": 0
+  },
+  "claims_returned": 10,
+  "claims_rejected_by_self": 0,
+  "notes": "Pre-2024 passes returned only reviews and non-atlas papers (He 2020, Rojahn 2020, Reynolds 2021 not indexed or checked); not claimed absent. No Undermind search for this niche. 3 of 10 claims are abstract or registry depth; PMID:42725707 abstract only. HPA skin IHC read via a summariser, so no quote-grade claim. CPTAC/PDC and PaxDb gap. No de novo member exists for this niche (shortfall)."
+ }
+}

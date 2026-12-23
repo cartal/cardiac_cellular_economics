@@ -30,8 +30,10 @@ from pathlib import Path
 from nichecompass_agent.schemas import PreRegisteredTestSpec
 
 ROOT = Path(__file__).resolve().parents[2]
-BATCH = ROOT / "output" / "batch_25"
-DATA = ROOT / "data" / "batch_25"
+import os
+RUN_SET = os.environ.get("NC_RUN_SET", "batch_25")
+BATCH = Path(os.environ.get("NC_BATCH_DIR") or ROOT / "output" / RUN_SET)
+DATA = Path(os.environ.get("NC_DATA_DIR") or ROOT / "data" / RUN_SET)
 LEDGER = BATCH / "online_fdr_ledger.json"
 
 
@@ -122,7 +124,7 @@ def main() -> None:
     args = parser.parse_args()
 
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
-    programmes = sorted(path.name for path in BATCH.glob("[0-9][0-9]_*") if (path / "ro-crate-metadata.json").exists())
+    programmes = sorted(path.name for path in BATCH.iterdir() if path.is_dir() and (path / "ro-crate-metadata.json").exists())
     results = [verify_programme(pid, ledger) for pid in programmes]
     failing = [r["programme"] for r in results if not r["ok"]]
     summary = {

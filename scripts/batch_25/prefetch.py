@@ -205,13 +205,40 @@ PROFILES = {
                       'OR "lung adenocarcinoma" OR "lung squamous cell carcinoma")'),
         "ct": "non-small cell lung cancer", "match": ("lung",),
     },
+    # Steele 2026 skin niches. Two niches are enriched in both diseases, so the
+    # combined profile searches both and matches either.
+    "atopic_dermatitis_and_psoriasis": {
+        "label": "atopic dermatitis and psoriasis",
+        "europepmc": ('("atopic dermatitis" OR "atopic eczema" OR psoriasis OR '
+                      '"psoriasis vulgaris" OR "plaque psoriasis")'),
+        "ct": "atopic dermatitis OR psoriasis",
+        "match": ("atopic", "eczema", "psoria"),
+    },
+    "atopic_dermatitis": {
+        "label": "atopic dermatitis",
+        "europepmc": '("atopic dermatitis" OR "atopic eczema")',
+        "ct": "atopic dermatitis", "match": ("atopic", "eczema"),
+    },
+    "psoriasis": {
+        "label": "psoriasis",
+        "europepmc": '(psoriasis OR "psoriasis vulgaris" OR "plaque psoriasis")',
+        "ct": "psoriasis", "match": ("psoria",),
+    },
 }
 
 
 def profile(brief: dict[str, Any]) -> dict[str, Any]:
     """The disease the programme is about, from the sealed brief. No silent default."""
     label = brief["disease_label"].lower()
-    for key, wanted in (("lung", "lung"), ("breast", "breast")):
+    if ("atopic" in label or "eczema" in label) and "psoria" in label:
+        return PROFILES["atopic_dermatitis_and_psoriasis"]
+    for key, wanted in (
+        ("lung", "lung"),
+        ("breast", "breast"),
+        ("atopic_dermatitis", "atopic"),
+        ("atopic_dermatitis", "eczema"),
+        ("psoriasis", "psoria"),
+    ):
         if wanted in label:
             return PROFILES[key]
     raise ValueError(f"no prefetch disease profile for {brief['disease_label']!r}")
@@ -305,8 +332,19 @@ def trials(brief: dict[str, Any], ot: dict[str, Any]) -> list[dict[str, Any]]:
             haystack = " ".join([title, ident.get("officialTitle", ""), *names]).lower()
             matched_gene = re.search(rf"(?<![A-Za-z0-9]){re.escape(symbol)}(?![A-Za-z0-9])", " ".join([title, *names]), re.IGNORECASE)
             matched_drug = next((d for d in drugs if d in haystack), None)
-            if not matched_gene and not matched_drug:
-                continue
+            # A trial reached this loop because ClinicalTrials.gov's own
+            # intervention index matched it to this gene, which already resolves
+            # drug names to their targets. Dropping it because the gene symbol is
+            # absent from the title discards exactly the mechanism-matched
+            # trials that matter: a CCR4 antagonist trial is titled by its
+            # compound code, not by CCR4. The registry match is therefore kept
+            # and recorded, with the literal title or drug match as a stronger tag.
+            if matched_gene:
+                matched_on = f"gene {symbol} in title or interventions"
+            elif matched_drug:
+                matched_on = f"drug {matched_drug} ({drugs[matched_drug]})"
+            else:
+                matched_on = f"registry intervention index for {symbol}"
             status = proto.get("statusModule", {})
             why = status.get("whyStopped", "Reason not specified in registry.")
             overall = status.get("overallStatus", "")
@@ -318,7 +356,7 @@ def trials(brief: dict[str, Any], ot: dict[str, Any]) -> list[dict[str, Any]]:
                 "start": (status.get("startDateStruct") or {}).get("date"),
                 "enrolment": (proto.get("designModule", {}).get("enrollmentInfo") or {}).get("count"),
                 "interventions": names,
-                "matched_on": f"gene {symbol}" if matched_gene else f"drug {matched_drug} ({drugs[matched_drug]})",
+                "matched_on": matched_on,
                 "source_passage": (f"ClinicalTrials.gov registry record {nct} ({title}): "
                                    f"overallStatus={overall}. whyStopped: {why}"),
                 "quote": f"overallStatus={overall}. whyStopped: {why}",
@@ -498,8 +536,10 @@ def run_prefetch(fixture_path: Path, programme_dir: Path, omnipath_tsv: Path) ->
         "notes": [
             "Reactome REST, CPTAC/PDC and PaxDb are refused by the network policy; "
             "use the sci-bio-pathways skill for Reactome and report the proteomic sources as a gap.",
-            "Trials are kept only when a programme gene or an Open Targets drug name appears in the "
-            "title or interventions. Everything dropped by that filter is not listed.",
+            "Trials come from one ClinicalTrials.gov v2 query per programme gene, restricted to "
+            "TERMINATED, WITHDRAWN and SUSPENDED studies in the indication. Each record states "
+            "whether the gene symbol, an Open Targets drug name, or only the registry intervention "
+            "index matched it.",
         ],
     }
     (programme_dir / "prefetch.json").write_text(

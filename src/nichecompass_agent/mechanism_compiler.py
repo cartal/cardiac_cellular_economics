@@ -30,9 +30,14 @@ def compile_quadruple(
     programme: NicheCompassGeneProgramme = nc_input.gene_programmes[programme_index]
     indication = nc_input.niche_metadata.disease_indication
 
+    # A de novo add-on gene can itself be the sender-side ligand, as happens
+    # when the programme is microenvironment-induced rather than taken from a
+    # prior interaction mask. Such a gene mediates the mechanism and must enter
+    # the quadruple as a ligand; it stays in de_novo_addon_genes, so the de novo
+    # coverage floor still applies to it.
     ligands = [
         g.symbol
-        for g in programme.prior_masked_genes
+        for g in programme.prior_masked_genes + programme.de_novo_addon_genes
         if "ligand" in g.nichecompass_role or "source" in g.nichecompass_role
     ]
     receptors = [

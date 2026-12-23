@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: ICAM1_ITGAM_ITGAX_epidermal_APChi_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: ICAM1_ITGAM_ITGAX_epidermal_APChi_GP</h1>
+          <p class="reason">Rejected owing to 2 verified CRITICAL adversarial finding(s): The specified sender ligand has no positive evidence in this tissue, and the article never names it for this niche. ICAM1 entered the programme only as the OmniPath ligand under which ITGAM and ITGAX are grouped, so the sender leg of the axis is a database artefact rather than an observation. Three independent lines place ICAM1 elsewhere or nowhere: immunohistochemistry of atopic dermatitis biopsies finds ICAM-1 weakly expressed in the basal and suprabasal epidermal layers of healthy and lesional skin alike, with the strong signal confined to dermal vascular endothelium and rising there in disease, which is the opposite compartment to the specified keratinocyte sender; a vascularised human skin assembloid localises induced ICAM1 to CD31 positive vascular structures with mononuclear cells adjacent; and a HaCaT keratinocyte line failed to express ICAM-1 even after TNF-alpha and interferon gamma. The atlas&#x27;s own PhenoCycler validation stained CD11B and CD11C but reported no ICAM1 stain, so the ligand is unverified at protein level in the very section used to support the niche. No source at any retrieval depth shows keratinocyte ICAM1 engaging either integrin on cDC2 cells in atopic dermatitis. On the evidence retrieved, the sender to ligand leg of this programme is not merely unsupported but contradicted in its cellular attribution, which refutes the mechanism as specified.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Epidermal keratinocyte</code> &rarr;
+            <code>ICAM1 / ITGAM, ITGAX</code> &rarr;
+            <code>cDC2_MMP12hi</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> atopic dermatitis (<code>EFO:0000274</code>, <code>MONDO:0004979</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">3 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">8 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>063bf8a2cc4248...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (3 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (8)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: ICAM1_ITGAM_ITGAX_epidermal_APChi_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: epidermal_APChi   |   Indication: atopic dermatitis (EFO:0000274 | MONDO:0004979)   |   Spec SHA-256: 063bf8a2cc42</text>
+  <rect fill="#F0E6E3" height="42" rx="2" ry="2" stroke="#9C5244" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9C5244" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REJECT</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="678.08" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="625.92" x="726.08" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">cDC2_MMP12hi (52%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Epidermal keratinocyte (48%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Epidermal keratinocyte</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">ICAM1</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">ICAM1 -&gt; ITGAM / ITGAX</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: A live</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  sweep of ClinicalTrials.gov API v2 confirms</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  the registry footprint of t...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  class liability does not transfer cleanly to</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  the programme's own receptors...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">cDC2_MMP12hi</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">ITGAM</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">ITGAX</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (5_to_10 donors): Niche-DE=0.71 (p=0.0120), Progression rho=0.41 (LODO consistent=False)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (3)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: epidermal_APChi <code>skin_natmed_2026_epidermal_apchi</code></h2>
+          <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_epidermal_apchi_skin_natmed_2026_v1</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=0.71 (empirical p=0.0120 at 30.0 um), progression Spearman rho=0.41&rdquo;</li><li><code>PMID:43167388</code> (verified=True): &ldquo;Next, we focused on the epidermal_APChi niche, which corresponded to the known histopathological feature of focal spongiosis (epidermal intercellular edema) in AD (Fig. 3b,g–i and Supplementary Fig. 21a).&rdquo;</li><li><code>PMID:40843797</code> (verified=True): &ldquo;Specifically, CD3+ T cells and IDECs (CD206+ and/or CD11c+ cells) infiltrated the focal spongiosis of the acanthotic epidermis.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>cDC2_MMP12hi</strong> <code>CL:0000990</code>
+                (52% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing ITGAM, ITGAX with intrinsic ICAM1_ITGAM_ITGAX_epidermal_APChi_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:43167388</code> <span class="tag-ok">verified=True</span>: &ldquo;Next, we focused on the epidermal_APChi niche, which corresponded to the known histopathological feature of focal spongiosis (epidermal intercellular edema) in AD (Fig. 3b,g–i and Supplementary Fig. 21a).&rdquo;</li><li><code>PMID:40843797</code> <span class="tag-ok">verified=True</span>: &ldquo;Specifically, CD3+ T cells and IDECs (CD206+ and/or CD11c+ cells) infiltrated the focal spongiosis of the acanthotic epidermis.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: ICAM1_ITGAM_ITGAX_epidermal_APChi_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>
+                  </div>
+                  <p class="reason">Rejected owing to 2 verified CRITICAL adversarial finding(s): The specified sender ligand has no positive evidence in this tissue, and the article never names it for this niche. ICAM1 entered the programme only as the OmniPath ligand under which ITGAM and ITGAX are grouped, so the sender leg of the axis is a database artefact rather than an observation. Three independent lines place ICAM1 elsewhere or nowhere: immunohistochemistry of atopic dermatitis biopsies finds ICAM-1 weakly expressed in the basal and suprabasal epidermal layers of healthy and lesional skin alike, with the strong signal confined to dermal vascular endothelium and rising there in disease, which is the opposite compartment to the specified keratinocyte sender; a vascularised human skin assembloid localises induced ICAM1 to CD31 positive vascular structures with mononuclear cells adjacent; and a HaCaT keratinocyte line failed to express ICAM-1 even after TNF-alpha and interferon gamma. The atlas&#x27;s own PhenoCycler validation stained CD11B and CD11C but reported no ICAM1 stain, so the ligand is unverified at protein level in the very section used to support the niche. No source at any retrieval depth shows keratinocyte ICAM1 engaging either integrin on cDC2 cells in atopic dermatitis. On the evidence retrieved, the sender to ligand leg of this programme is not merely unsupported but contradicted in its cellular attribution, which refutes the mechanism as specified.</p>
+                  <ul class="quote-list"><li><strong>ICAM1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:43167388, verified=True] &ldquo;Next, we focused on the epidermal_APChi niche, which corresponded to the known histopathological feature of focal spongiosis (epidermal intercellular edema) in AD (Fig. 3b,g–i and Supplementary Fig. 21a).&rdquo;</span></li><li><strong>ITGAM</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:43167388, verified=True] &ldquo;Next, we focused on the epidermal_APChi niche, which corresponded to the known histopathological feature of focal spongiosis (epidermal intercellular edema) in AD (Fig. 3b,g–i and Supplementary Fig. 21a).&rdquo;</span></li><li><strong>ITGAX</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:43167388, verified=True] &ldquo;Next, we focused on the epidermal_APChi niche, which corresponded to the known histopathological feature of focal spongiosis (epidermal intercellular edema) in AD (Fig. 3b,g–i and Supplementary Fig. 21a).&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Epidermal keratinocyte</strong> <code>CL:0000312</code>
+                (48% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (ICAM1) adjacent to cDC2_MMP12hi.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_epidermal_apchi_skin_natmed_2026_v1</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=0.71 (empirical p=0.0120 at 30.0 um), progression Spearman rho=0.41&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (3 genes):</strong> ICAM1, ITGAM, ITGAX</p>
+        <p><strong>Protein Asymmetric Boost:</strong> False &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">No asymmetric boost: ICAM1, ITGAM and ITGAX are membrane proteins, not secreted paracrine ligands, so absent protein evidence counts against the module. HPA core skin IHC pages (read through a page summariser, so not quote-grade and not recorded as claims) reported ITGAX and ITGAM not detected in Langerhans cells, keratinocytes and fibroblasts, and ICAM1 not detected in epidermal cells or Langerhans cells (low in keratinocytes and endothelium). Those are healthy skin sections, where epidermal myeloid cells are sparse, so they do not test the lesional AD claim, but they give no HPA corroboration. The only protein-level support is CD11c+ IDECs in spongiotic AD epidermis (PMID:40843797). ITGAM protein in epidermal myeloid cells has no independent corroboration found. HPA v25.1 version string not confirmed from the pages. CPTAC/PDC and PaxDb are refused by the network policy: a gap, not a negative result. Human skin proteomics was not searched beyond this.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell and spatial transcriptomic atlas of skin pathological niches.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>The source article itself reports that its Xenium 5K validation dataset did not recover the epidermal_APChi niche, although it did recover the other three niches. This is non-replication of the module in the authors&#x27; own validation, and it is the decisive adverse finding.</p>
+          <p class="quote-box"><code>PMID:43167388</code> (verified=True, confidence=0.95):
+          &ldquo;Although we did not identify the epidermal_APChi niche, overall this suggests robustness of our identified niches across both different datasets and niche identification methodologies.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Multi-modal skin atlas identifies a multicellular immune-stromal community associated with disrupted cornification and specific T cell expansion in atopic dermatitis.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>An independent multi-modal AD atlas (280,518 new cells integrated with four earlier datasets) reports MMP12+ DCs, increased in lesional skin, as part of an immune-stromal community. MMP12+ DCs therefore recur as a population, but as a dermal-community member and not as an epidermal-focal niche (no epidermal localisation is stated in the retrieved passages).</p>
+          <p class="quote-box"><code>PMID:41741455</code> (verified=True, confidence=0.70):
+          &ldquo;Along with the increased fraction of MMP12+ DCs and mmDCs in lesional skin, this is consistent with a model where a partially activated state arises in non-lesional MMP12+ DCs that becomes a fully activated mmDC state in lesional AD.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatial Transcriptomics Identifies Characteristic Immunological Niches in Atopic Dermatitis.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>An independent Visium study (6 AD, 2 psoriasis, 5 control FFPE biopsies, abstract only) places mmDC-T cell niches in superficial dermal aggregates at the dermal-epidermal junction. This recovers an APC-rich focal niche, but dermal and TLS-like rather than epidermal, and is a partial replication at best. Abstract depth only.</p>
+          <p class="quote-box"><code>PMID:42725707</code> (verified=True, confidence=0.50):
+          &ldquo;Conclusion AD lesions contain spatially organized TLS-like immune niches at the dermal-epidermal junction, characterized by the close association of T cells and mmDCs and coordinated interactions with surrounding stromal and epithelial compartments.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Immunohistopathological Analysis of Spongiosis Formation in Atopic Dermatitis Compared with Other Skin Diseases.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Immunostaining of AD skin finds CD11c+ and/or CD206+ inflammatory dendritic epidermal cells (IDECs) infiltrating focal epidermal spongiosis. This is protein-level support for CD11c-positive myeloid cells within spongiotic epidermis.</p>
+          <p class="quote-box"><code>PMID:40843797</code> (verified=True, confidence=0.75):
+          &ldquo;Specifically, CD3+ T cells and IDECs (CD206+ and/or CD11c+ cells) infiltrated the focal spongiosis of the acanthotic epidermis.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>House dust mite drives biphasic immunomodulation of inflammatory dendritic epidermal cells via glucose metabolism in atopic dermatitis.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A single-cell study of AD epidermis reports expanded IDECs (CD1A, CD1C, FCER1A, MRC1) that highly express CCL17, MMP12 and S100A8, citing earlier work. This independently links MMP12-high epidermal DCs to AD, but it does not use the cDC2_MMP12hi label, does not show ITGAM or ITGAX, and gives no niche architecture.</p>
+          <p class="quote-box"><code>PMID:42935499</code> (verified=True, confidence=0.55):
+          &ldquo;They highly expressed multiple pro-inflammatory genes (CCL17, MMP12, S100A8) in AD patients (20).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Integration of bulk and single-cell transcriptomics with spatial analysis identifies candidate hub genes and inferred regulatory programs in atopic dermatitis.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A 2026 integrative study maps CCR7 and MMP12 expression to dendritic-cell subsets with single-cell reference mapping, a further independent recurrence of MMP12 in DC subsets only, with no epidermal-niche claim.</p>
+          <p class="quote-box"><code>PMID:42876554</code> (verified=True, confidence=0.40):
+          &ldquo;Single-cell reference mapping showed cell-type-associated expression of GZMB in cytotoxic T-cell populations and CCR7 and MMP12 in dendritic-cell subsets.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas v25.1 core data, gene record JSON (single cell type and cluster fields only)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">DATABASE</span>
+          </div>
+          <p>HPA core single-cell RNA lists ITGAX as cell-type enhanced with cDC nCPM 240.8 beside monocytes, macrophages, mast cells and neutrophils (highest 1292.9). ITGAX RNA is present in cDCs but is not DC-specific. This is RNA, not skin protein.</p>
+          <p class="quote-box"><code>HPA:ENSG00000140678</code> (verified=True, confidence=0.40):
+          &ldquo;&#x27;cDCs&#x27;: &#x27;240.8&#x27;&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>A live sweep of ClinicalTrials.gov API v2 confirms the registry footprint of the efalizumab withdrawal that Phase A asserted. Filtering intervention &#x27;efalizumab&#x27; to TERMINATED, WITHDRAWN and SUSPENDED returns 17 stopped studies. Five are in plaque psoriasis or chronic plaque psoriasis and were stopped explicitly because the marketing authorisation was suspended or withdrawn (NCT00402818, RESTORE, 294 enrolled; NCT00697593; NCT00739882; NCT00972543; NCT00608777). Two further studies were stopped for the safety signal itself rather than for the market action: NCT00344448 (phase 2, Sjoegren&#x27;s syndrome, 10 enrolled) gives &#x27;Increased risk of PML associated with raptiva in other studies&#x27;, and NCT00746980 (phase 2, alopecia totalis) was withdrawn before enrolment for &#x27;Newly identified safety concerns have changed the risk and benefit considerations&#x27;. Programme-wide collapse follows across unrelated indications (type 1 diabetes NCT00737763 and NCT00672204, renal transplantation NCT00472082 and NCT00729768, graft-versus-host disease NCT00489216, diabetic macular oedema NCT00676559, age-related macular degeneration NCT00726466, discoid lupus NCT00308204, autoimmune disease NCT00777400). An independent 2024 review supplies the documented clinical mortality: three confirmed cases of progressive multifocal leukoencephalopathy on efalizumab monotherapy of three years or more, two of whom died. Two of the three index cases were therefore fatal, and that is the only clinical mortality this worker has sourced anywhere in this programme. The precedent is therefore real and serious, and it is precedent for pharmacological blockade of a leukocyte beta-2 integrin arm in psoriasis, the sister indication to this niche&#x27;s disease.</p>
+              <p class="quote-box"><code>PMID:37556361</code> (verified=True):
+              &ldquo;However, the identification of three confirmed cases of PML [see Box 1] in patients treated with efalizumab for ≥3 years and no other immunosuppressants, two of whom died, led to the withdrawal of efalizumab from the market; it has not been subsequently reintroduced [45].&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Any therapeutic framing of this programme must carry the beta-2 integrin opportunistic-infection liability explicitly, and must state that the phase 3 psoriasis programme for efalizumab reported no safety signal before the three post-marketing cases appeared at three or more years of exposure. The counter-experiment is a JC virus reactivation and T cell surveillance readout under selective CD11b or CD11c blockade in a humanised or ex vivo human system, not a dose-finding efficacy study.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The class liability does not transfer cleanly to the programme&#x27;s own receptors, and the transfer is unresolved in both directions. Efalizumab targets CD11a (ITGAL), which is not in this programme; the programme specifies CD11b (ITGAM) and CD11c (ITGAX). A live ClinicalTrials.gov v2 sweep for TERMINATED, WITHDRAWN and SUSPENDED studies returns a true zero for intervention terms &#x27;rovelizumab&#x27;, &#x27;ITGAM&#x27; and &#x27;ITGAX&#x27;, and the only hits for &#x27;CD11b&#x27; are an unrelated periodontitis study stopped for under-enrolment (NCT01993368) and a CXCR2 antagonist programme in ulcerative colitis discontinued for business reasons (NCT00748410); &#x27;CD11c&#x27; returns one multiple sclerosis study stopped at sponsor decision (NCT05777902). Widening the sweep to the drug class therefore establishes that no CD11b or CD11c directed agent has ever reached a registered trial in atopic dermatitis or psoriasis, let alone failed in one. This is absence of records, not clearance, and it also means there is no clinical evidence that blocking these two integrins is tolerable. Phase A&#x27;s Open Targets claims should be read as establishing the gap, not as neutral background: ITGAX has no clinical candidate at all, and Open Targets lists only rovelizumab for ITGAM with an unknown outcome. Meanwhile the field&#x27;s own response to the efalizumab withdrawal was to abandon adhesion blockade in psoriasis for cytokine targets, which is unfavourable precedent for the therapeutic reading of this niche.</p>
+              <p class="quote-box"><code>PMID:42654034</code> (verified=True):
+              &ldquo;The withdrawal of efalizumab prompted a shift toward alternative biologics with improved safety profiles for psoriasis, such as those targeting IL-17 or IL-23 pathways [92,93].&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the CD11a to CD11b and CD11c transfer as an open question with no clinical data on either side, and drop any implied tractability inherited from efalizumab. Before a CD11b or CD11c hypothesis is advanced in atopic dermatitis it needs a selective-blockade tolerability package in human tissue, because the registry gives neither a precedent of success nor a precedent of failure to reason from.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Niche Drivers</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The niche axis is not separated from the five established drivers of these two diseases. IL-4, IL-13, IL-17, IL-23 and TSLP each carry approved or late-stage agents, and the independent immunoprofiling literature frames IL-4 and IL-13 as the pathway on which atopic dermatitis therapeutics are built, with IL-17 and IL-23 as the psoriasis arm. The programme&#x27;s own ligand is downstream of that cytokine tone rather than independent of it: Phase A&#x27;s only mechanistic statement about keratinocyte ICAM1 induction is that interferon gamma raises it through JAK1/JAK2-STAT3, which makes epidermal ICAM1 a readout of upstream T cell cytokine signalling, and JAK inhibition is itself an approved atopic dermatitis modality. The source atlas sampled lesional and post-treatment skin from patients on dupilumab, an IL-4 receptor alpha blocker, so the presence or absence of a focal myeloid niche is confounded with type 2 cytokine blockade at the level of study design. Nothing in Phase A tests the niche against a type 2 or type 17 covariate, and nothing shows that the ICAM1 to CD11b and CD11c edge carries variance independent of IL-13 tone.</p>
+              <p class="quote-box"><code>PMID:42793832</code> (verified=True):
+              &ldquo;These distinct but partially overlapping inflammatory pathways have provided the rationale for targeted therapeutic strategies directed at IL-17/IL-23 signaling in psoriasis and IL-4/IL-13 or JAK-dependent pathways in atopic dermatitis&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Condition the niche score on lesional type 2 and type 17 cytokine tone, using the atlas&#x27;s own dupilumab-treated, remission and relapse arms as the natural experiment: if the epidermal_APChi assignment tracks IL-13 or TSLP tone and collapses under IL-4 receptor alpha blockade, the niche is a downstream readout rather than a driver. A positive result requires the ICAM1 to integrin edge to retain an effect after adjustment for IL13, IL4R, TSLP, IL17A and IL23A module scores.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Niche Drivers</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Focal spongiosis, the phenotype the niche is anchored to, already has at least three competing mechanistic explanations in the independent literature, none of which requires integrin-mediated dendritic cell retention. The histopathology of human spongiotic dermatoses attributes spongiosis to keratinocyte apoptosis with loss of E-cadherin adhesion caused by infiltrating mononuclear cells; the atopic dermatitis review literature attributes it to interferon gamma induced Fas-driven keratinocyte apoptosis; and the same histopathology study attributes a key role to interferon gamma secreting Th1 cells, a T cell route rather than a dendritic cell route. Phase A logged all three as adverse and then left the niche&#x27;s spongiosis anchor in place. The receiver-side functional story is weaker still: MMP12 is described in the independent literature as an exploratory correlative marker attributed mainly to infiltrating M2 macrophages, and this worker found no study at any depth testing MMP12 in barrier disruption or in intercellular oedema. The programme therefore attaches an untested effector to a phenotype that three better-evidenced mechanisms already explain.</p>
+              <p class="quote-box"><code>PMID:40843797</code> (verified=True):
+              &ldquo;Spongiosis in the epidermis is considered to result from keratinocyte apoptosis caused by the infiltrating mononuclear cells from the dermis and the associated impairment or loss of adhesion between keratinocytes&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Separate the niche from the apoptosis, Fas and Th1 routes before claiming a mechanism: score E-cadherin loss, cleaved caspase 3 and interferon gamma signature per spongiotic focus alongside the cDC2_MMP12hi density, and test whether myeloid density adds explanatory power once keratinocyte apoptosis is in the model. The MMP12 effector claim needs a direct experiment on barrier integrity or oedema, which does not currently exist.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="CRITICAL">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">CRITICAL</span>
+              </div>
+              <p>The specified sender ligand has no positive evidence in this tissue, and the article never names it for this niche. ICAM1 entered the programme only as the OmniPath ligand under which ITGAM and ITGAX are grouped, so the sender leg of the axis is a database artefact rather than an observation. Three independent lines place ICAM1 elsewhere or nowhere: immunohistochemistry of atopic dermatitis biopsies finds ICAM-1 weakly expressed in the basal and suprabasal epidermal layers of healthy and lesional skin alike, with the strong signal confined to dermal vascular endothelium and rising there in disease, which is the opposite compartment to the specified keratinocyte sender; a vascularised human skin assembloid localises induced ICAM1 to CD31 positive vascular structures with mononuclear cells adjacent; and a HaCaT keratinocyte line failed to express ICAM-1 even after TNF-alpha and interferon gamma. The atlas&#x27;s own PhenoCycler validation stained CD11B and CD11C but reported no ICAM1 stain, so the ligand is unverified at protein level in the very section used to support the niche. No source at any retrieval depth shows keratinocyte ICAM1 engaging either integrin on cDC2 cells in atopic dermatitis. On the evidence retrieved, the sender to ligand leg of this programme is not merely unsupported but contradicted in its cellular attribution, which refutes the mechanism as specified.</p>
+              <p class="quote-box"><code>PMID:37109462</code> (verified=True):
+              &ldquo;The vascular endothelium in the dermis showed a strong signal for ICAM-1 in patients with AD and a weak one in controls.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Either re-specify the programme with an endothelial ICAM1 sender and a transmigration readout, or substitute a ligand for which keratinocyte expression in atopic dermatitis is demonstrated. If the keratinocyte sender is to be retained, the minimum test is dual ICAM1 and CD11b or CD11c immunofluorescence with proximity ligation inside spongiotic foci in multiple donors, which has not been done.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Homeostatic Overlap</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>CD11b and CD11c are pan-myeloid, so a CD11b or CD11c directed therapy cannot be targeted to the disease niche, and the healthy comparator niches from the same atlas show exactly what would be hit. MAC-1 (CD11b with CD18) is expressed by neutrophils, monocytes, macrophages and dendritic cells alike, and HPA core single-cell data place ITGAX RNA in conventional dendritic cells at 240.8 nCPM beside monocytes, macrophages, mast cells and neutrophils with a maximum of 1292.9, so the receiver state carries no distinguishing receptor. The healthy perineural niche is built on a CD14 positive, CX3CR1 positive, P2RY12 positive macrophage that the atlas validated in situ around the nerve and that is posited to support axon growth; the healthy small_blood_vessel niche is immune rich, including plasma cells, in contrast to large_blood_vessel. Depleting or blocking the CD11b and CD11c arms would therefore act on resident myeloid populations in normal skin, including a rare perineural macrophage with a putative neurotrophic role, and on Langerhans cells, which the atlas itself reports as the most abundant epidermal myeloid population in atopic dermatitis. No specificity handle has been proposed. MAC-1 also binds ICAM 1 to 4, VCAM-1, JAM-3, RAGE and others, so even the ligand axis is not selective.</p>
+              <p class="quote-box"><code>PMID:43167388</code> (verified=True):
+              &ldquo;Our spatial atlas provides further evidence for this rare perineural macrophage in human skin, showing in situ validation of markers such as CX3CR1, P2RY12 and CD14 around the nerve in Mac_CX3CR1+ cells&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Quantify ITGAM and ITGAX in the healthy perineural and small_blood_vessel comparator niches and in epidermal Langerhans cells from the same atlas, and report the ratio of receptor-positive cells in the disease niche to receptor-positive cells in healthy skin. If no bispecific or niche-restricted delivery handle exists, the programme should be stated as a biomarker of focal spongiosis rather than as a target, and any intervention proposal should include a readout for perineural macrophage loss and for cutaneous nerve integrity.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="CRITICAL">
+              <div class="card-header">
+                <strong>Replication Failure</strong>
+                <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">CRITICAL</span>
+              </div>
+              <p>The niche fails replication in the authors&#x27; own validation, and this is the decisive finding. Having generated niche embeddings for the Xenium 5K validation dataset with an independent spatial foundation model, the article recovered T zone-like, sebaceous_immune and plasma_cell_rich but states plainly that it did not identify the epidermal_APChi niche, and then frames the result as supporting the robustness of the other niches. The fixture encodes this as a failed leave-one-donor-out sign-consistency gate. The niche is thus the single one of four that neither a second dataset nor a second niche-identification methodology reproduced, in the hands of the team that defined it and with no difference in platform or analyst to appeal to. Because the programme&#x27;s entire spatial specification is the existence of a focal epidermal APC-rich niche, non-replication of that niche is not a limitation to be noted but a direct refutation of the entity the programme describes. Every downstream element inherits the failure: a sender, a ligand and two receptors assigned to a niche that does not recur have nothing left to be assigned to. There is no mitigating evidence, because this worker found no independent human skin dataset that recovers an equivalent focal epidermal myeloid niche at all.</p>
+              <p class="quote-box"><code>PMID:43167388</code> (verified=True):
+              &ldquo;Although we did not identify the epidermal_APChi niche, overall this suggests robustness of our identified niches across both different datasets and niche identification methodologies.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Treat epidermal_APChi as unreplicated and reject the programme on that basis. Reinstatement requires recovery of a focal epidermal APC-rich niche, with ICAM1, ITGAM and ITGAX as niche-defining genes, in at least one donor cohort independent of this atlas, with leave-one-donor-out sign consistency reported per donor rather than pooled. The article&#x27;s own framing, that the failure nonetheless suggests robustness of the identified niches, should not be carried forward as if it applied to this niche.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Independent datasets recover the receiver cell state but place it in the wrong compartment and never recover the module. A multimodal atopic dermatitis atlas of 280,518 new cells integrated with four earlier datasets finds MMP12 positive dendritic cells enriched in lesional skin, but as a member of a dermal immune and stromal community, and its Visium analysis identifies 55 micrometre spots carrying an IL13, CCL17, CCL19, CCL22 and MMP12 signature with no epidermal APC-rich focus and no ICAM1, ITGAM or ITGAX module. An independent Visium study of six atopic dermatitis, two psoriasis and five control biopsies places mmDC and T cell niches in superficial dermal aggregates at the dermal-epidermal junction, which is an APC-rich focal niche but a dermal and tertiary-lymphoid-like one. A further spatial analysis infers cDC2-like cells associated with MMP12 while stating that deconvolution does not establish colocalisation or cell-cell interaction. A single-cell study of atopic dermatitis epidermis does report MMP12-high inflammatory dendritic epidermal cells, but without the cDC2_MMP12hi label, without ITGAM or ITGAX and without any niche architecture, and the histopathology study reports that these cells did not aggregate within the epidermis in the vesicle-bearing pattern. No independent source reports cDC2_MMP12hi as a distinct epidermal population. What recurs across datasets is an MMP12-positive dendritic cell state in the dermis, not a focal epidermal integrin-defined niche, and the two are different claims.</p>
+              <p class="quote-box"><code>PMID:42725707</code> (verified=True):
+              &ldquo;AD lesions contain spatially organized TLS-like immune niches at the dermal-epidermal junction, characterized by the close association of T cells and mmDCs and coordinated interactions with surrounding stromal and epithelial compartments.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-specify the recurring entity as a dermal or junctional MMP12-positive dendritic cell state and test whether the epidermal assignment is an artefact of segmentation or of spot size at the dermal-epidermal junction. Concretely, reanalyse the atlas with keratinocyte and basement-membrane segmentation masks and report what fraction of cDC2_MMP12hi cells are strictly suprabasal; a module that survives only at the junction belongs to the dermal community that independent atlases already describe.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>4</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 3, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 8, &#x27;full_text_xml_sources&#x27;: 3, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 3 &lt; 6&#x27;, &#x27;no de novo add-on genes in the programme, so de novo gene coverage cannot be evaluated; a trained NicheCompass model is needed to supply them&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "ICAM1", "ensembl_id": "ENSG00000090339", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:43167388", "source_type": "pubmed", "title": "Single-cell and spatial transcriptomic atlas of skin pathological niches.", "claim_text": "The atlas identifies the epidermal_APChi niche as corresponding to focal epidermal spongiosis in atopic dermatitis, the histological setting for the ICAM1 to ITGAM/ITGAX axis.", "verbatim_quote": "Next, we focused on the epidermal_APChi niche, which corresponded to the known histopathological feature of focal spongiosis (epidermal intercellular edema) in AD (Fig. 3b,g\u2013i and Supplementary Fig. 21a).", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:37109462", "source_type": "pubmed", "title": "Immunohistochemical Analysis of Adhesion Molecules E-Selectin, Intercellular Adhesion Molecule-1, and Vascular Cell Adhesion Molecule-1 in Inflammatory Lesions of Atopic Dermatitis.", "claim_text": "In AD biopsies ICAM-1 is only weakly expressed in basal and suprabasal epidermis, with strong signal in dermal vascular endothelium, which argues against a strong keratinocyte ICAM1 sender and favours endothelial attribution.", "verbatim_quote": "The vascular endothelium in the dermis showed a strong signal for ICAM-1 in patients with AD and a weak one in controls.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:30400334", "source_type": "pubmed", "title": "Inhibitory Effects of Helianthus tuberosus Ethanol Extract on Dermatophagoides farina body-induced Atopic Dermatitis Mouse Model and Human Keratinocytes.", "claim_text": "In an in vitro HaCaT line, ICAM-1 was not detected after TNF-alpha and IFN-gamma, contrary to the expected inducibility of keratinocyte ICAM1 (cell line and mouse AD model; low relevance to human tissue).", "verbatim_quote": "Unexpectedly, ICAM-1 and E-selectin were not detected in TNF-\u03b1 and IFN-\u03b3-stimulated HaCaT keratinocytes.", "verified": true, "circularity": null, "confidence": 0.45}]}, {"symbol": "ITGAM", "ensembl_id": "ENSG00000169896", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:43167388", "source_type": "pubmed", "title": "Single-cell and spatial transcriptomic atlas of skin pathological niches.", "claim_text": "The atlas identifies the epidermal_APChi niche as corresponding to focal epidermal spongiosis in atopic dermatitis, the histological setting for the ICAM1 to ITGAM/ITGAX axis.", "verbatim_quote": "Next, we focused on the epidermal_APChi niche, which corresponded to the known histopathological feature of focal spongiosis (epidermal intercellular edema) in AD (Fig. 3b,g\u2013i and Supplementary Fig. 21a).", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:37240226", "source_type": "pubmed", "title": "Effect of VEGF Stimulation on CD11b Receptor on Peripheral Eosinophils in Asthmatics.", "claim_text": "Background: CD11b (ITGAM) with CD18 forms the alpha-M beta-2 integrin carried by dendritic cells and many other myeloid cells, so receptor expression is not specific to the cDC2_MMP12hi receiver.", "verbatim_quote": "CD11b (cluster of differentiation 11b) encoded by the ITGAM gene is also known as integrin subunit \u03b1-M, CR-3\u03b1 (complement receptor 3\u03b1), \u03b1 subunit of MAC-1 (Macrophage-1 antigen).", "verified": true, "circularity": null, "confidence": 0.4}, {"source_id": "OmniPath:interactions/ICAM1", "source_type": "database", "title": "OmniPath ligand-receptor edges for ICAM1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 4 directed edges from ICAM1 to the programme receptors; 1 are stimulatory (ITGAX) and 3 carry no sign (ITGAM, ITGAM_ITGB2, ITGAX_ITGB2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "ICAM1\tITGAM\tligand_to_receptor\tFalse\tFalse\t8", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "ITGAX", "ensembl_id": "ENSG00000140678", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:43167388", "source_type": "pubmed", "title": "Single-cell and spatial transcriptomic atlas of skin pathological niches.", "claim_text": "The atlas identifies the epidermal_APChi niche as corresponding to focal epidermal spongiosis in atopic dermatitis, the histological setting for the ICAM1 to ITGAM/ITGAX axis.", "verbatim_quote": "Next, we focused on the epidermal_APChi niche, which corresponded to the known histopathological feature of focal spongiosis (epidermal intercellular edema) in AD (Fig. 3b,g\u2013i and Supplementary Fig. 21a).", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:40843797", "source_type": "pubmed", "title": "Immunohistopathological Analysis of Spongiosis Formation in Atopic Dermatitis Compared with Other Skin Diseases.", "claim_text": "Independent immunohistology shows CD11c+ inflammatory dendritic epidermal cells infiltrate focal spongiosis in eczematous skin, supporting the receiver location and CD11c (ITGAX) protein; ICAM1 and cDC2 MMP12 were not examined.", "verbatim_quote": "Specifically, CD3+ T cells and IDECs (CD206+ and/or CD11c+ cells) infiltrated the focal spongiosis of the acanthotic epidermis.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "OmniPath:interactions/ICAM1", "source_type": "database", "title": "OmniPath ligand-receptor edges for ICAM1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 4 directed edges from ICAM1 to the programme receptors; 1 are stimulatory (ITGAX) and 3 carry no sign (ITGAM, ITGAM_ITGB2, ITGAX_ITGB2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "ICAM1\tITGAM\tligand_to_receptor\tFalse\tFalse\t8", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

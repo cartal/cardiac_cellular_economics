@@ -1,0 +1,129 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "nc_epidermal_apchi_skin_natmed_2026_v1",
+    "reference_origin": "Steele et al., Single-cell and spatial transcriptomic atlas of skin pathological niches, Nature Medicine 2026, doi 10.1038/s41591-026-04738-3 (PMID 43167388, PMC13863472)",
+    "platform": "10x Xenium 5K (human skin, lesional and post-treatment) with Akoya PhenoCycler-Fusion validation",
+    "nichecompass_version": "0.3.3",
+    "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "source_table_row": {
+      "niche": "epidermal_APChi",
+      "where_found": "Disease; AD spongiosis",
+      "cell_types_named_in_text": "cDC2_MMP12hi (Langerhans cells dominate other epidermal niches)",
+      "genes_named_in_text": "ITGAM; ITGAX",
+      "figure_reference": "Fig. 3g-i",
+      "notes": "Corresponds to focal spongiosis. Not recovered in the validation dataset"
+    },
+    "symbol_reconciliation": {},
+    "prior_mask_provenance": {
+      "mask": "OmniPath / NicheNet v2 / MEBOCOST (cached NicheCompass priors)",
+      "gene_programme_key": "ICAM1_ITGAM_ITGAX_epidermal_APChi_GP",
+      "retrieved_by": "scripts/gp_sourcing/fetch_prior_gps.py",
+      "classified_by": "scripts/gp_sourcing/build_skin_fixtures.py",
+      "n_genes_in_fixture": 3
+    },
+    "decoder_weight_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL",
+    "de_novo_addon_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL: the article names only ITGAM and ITGAX for this niche, and both are prior-mask receptors. There is therefore no de novo unmasked member, and the Tier 2 de novo coverage floor cannot be satisfied for this niche. This deficit is reported, not waived."
+  },
+  "niche_metadata": {
+    "niche_id": "skin_natmed_2026_epidermal_apchi",
+    "niche_name": "epidermal_APChi",
+    "disease_indication": {
+      "label": "atopic dermatitis",
+      "mondo_id": "MONDO:0004979",
+      "efo_id": "EFO:0000274",
+      "tissue_uberon_id": "UBERON:0002097"
+    },
+    "progression_covariate": {
+      "name": "spongiosis_severity",
+      "scale": "ordinal_absent_to_focal_spongiosis",
+      "direction": "higher_indicates_focal_epidermal_intercellular_oedema"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "cDC2_MMP12hi",
+      "cell_ontology_id": "CL:0000990",
+      "cell_ontology_label": "conventional dendritic cell",
+      "proportion_in_niche": 0.52,
+      "mean_cells_per_donor_niche": 95,
+      "primary_spatial_neighbours": [
+        "Epidermal keratinocyte"
+      ]
+    },
+    {
+      "cell_type": "Epidermal keratinocyte",
+      "cell_ontology_id": "CL:0000312",
+      "cell_ontology_label": "keratinocyte",
+      "proportion_in_niche": 0.48,
+      "mean_cells_per_donor_niche": 88,
+      "primary_spatial_neighbours": [
+        "cDC2_MMP12hi"
+      ]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "ICAM1_ITGAM_ITGAX_epidermal_APChi_GP",
+      "programme_type": "combined_interaction_gp",
+      "prior_mask_sources": [
+        "OmniPath",
+        "NicheNet_v2"
+      ],
+      "candidate_sender_cell_type": "Epidermal keratinocyte",
+      "candidate_receiver_cell_type": "cDC2_MMP12hi",
+      "prior_masked_genes": [
+        {
+          "symbol": "ICAM1",
+          "ensembl_id": "ENSG00000090339",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "ligand"
+        },
+        {
+          "symbol": "ITGAM",
+          "ensembl_id": "ENSG00000169896",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "ITGAX",
+          "ensembl_id": "ENSG00000140678",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        }
+      ],
+      "de_novo_addon_genes": []
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "5_to_10",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 1.29,
+      "receiver_intrinsic_niche_de_effect": 0.71,
+      "receiver_intrinsic_empirical_p": 0.012,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "spongiosis_severity",
+      "pseudobulk_spearman_rho": 0.41,
+      "pseudobulk_p_value": 0.094,
+      "lodo_sign_consistent": false,
+      "lodo_min_rho": -0.12
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": true
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The only clinical programme that has ever engaged a member of this axis, the humanised anti-CCL20 antibody GSK3050002, was abandoned at the point where it would first have met patients. A live ClinicalTrials.gov API v2 sweep returns exactly two GSK3050002 records: NCT01984047, a completed phase 1 single-dose escalation in healthy male volunteers (49 subjects, condition coded Colitis, Ulcerative), and NCT02671188, the repeat-dose proof-of-mechanism study with skin and synovial biopsies in psoriatic arthritis, which is WITHDRAWN with zero subjects enrolled. No CCL20-directed, CCL28-directed, PIGR-directed, CCR10-directed or CCR6-directed study of any kind exists in atopic dermatitis, and Open Targets records no clinical candidate for any of the five programme genes. Phase A presented the phase 1 record as modality precedent; read with its withdrawn sibling it is better described as a discontinued programme, which is a tractability finding rather than a precedent. Searches run, all against the live v2 endpoint with filter.overallStatus TERMINATED|WITHDRAWN|SUSPENDED unless stated: query.term GSK3050002 (status unrestricted); CCL20; CCL28 OR CCR10; CCR6; query.cond atopic dermatitis with query.term chemokine receptor antagonist; query.cond atopic dermatitis with query.term CCR4 OR CCR6 OR CCR10 OR chemokine; query.cond atopic dermatitis with query.term plasma cell OR IgA OR B cell.",
+      "severity": "MAJOR",
+      "source_id": "NCT02671188",
+      "verbatim_quote": "This study was stopped before any subjects were treated, consequently there are no results for the study.",
+      "source_passage": "A Multi-centre, Randomised, Double-blind (Sponsor Open), Placebo-controlled, Repeat Dose, Proof of Mechanism Study to Evaluate the Safety and Tolerability, Pharmacokinetics, Pharmacodynamics and Clinical Efficacy of GSK3050002 in Subjects With Psoriatic Arthritis. Overall Status: WITHDRAWN. Phase: PHASE1. Enrollment: 0. Why Stopped: This study was stopped before any subjects were treated, consequently there are no results for the study. Brief Summary: GSK3050002 is a humanized Immunoglobulin G (Ig)G monoclonal antibody, which binds to and neutralizes the action of human CCL20.",
+      "suggested_revision": "Restate the CCL20 limb as untested in patients rather than tractable. Before any therapeutic framing, the programme needs a human pharmacodynamic readout that an anti-CCL20 or anti-CCL28 agent alters plasma cell density or secretory IgA in lesional skin, since no agent against any of the five genes has ever been dosed in a patient with atopic dermatitis.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "NCT01984047",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim cites a completed healthy-volunteer phase 1 as evidence that the CCL20 limb is tractable to a biologic, but omits NCT02671188, the paired patient proof-of-mechanism study, which was withdrawn before any subject was treated and after which no further CCL20-directed trial was registered. The surviving record also carries the indication Colitis, Ulcerative, so it is not a skin or atopic dermatitis precedent at all."
+        },
+        {
+          "target_claim_id": "deep_causal_015",
+          "target_source_id": "OpenTargets:ENSG00000151882+ENSG00000115009+ENSG00000162896",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Absence of a clinical candidate for all five genes is recorded as a neutral observation, yet combined with the withdrawn CCL20 study it indicates an axis that industry has approached once and left. The claim is an absence of records and should not count towards independent support."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "Drug-class precedent for blocking a chemokine axis in atopic dermatitis is actively discouraging. The nearest clinical analogue, the oral CCR4 antagonist RPT193, was TERMINATED in a 229-subject phase 2 atopic dermatitis study by regulatory action, the registry stating only that the study was on clinical hold by the FDA. A CCR10-directed or CCR6-directed small molecule would belong to the same target class in the same indication. The wider sweep of stopped atopic dermatitis trials also shows how often immune-axis agents fail here on efficacy or safety: ZPL389 (lack of efficacy), MOR106 (futility), REGN3500 (lack of efficacy), bermekimab (efficacy), GSK1070806 (futility), KHK4323 (terminated for safety reasons) and JNJ-39758979 (terminated after two cases of agranulocytosis). None of these targets this axis, so they are context, not evidence against it, but they set the prior that a novel chemokine target in atopic dermatitis is a high-risk proposition.",
+      "severity": "MAJOR",
+      "source_id": "NCT05399368",
+      "verbatim_quote": "Why Stopped: Study on clinical hold by FDA",
+      "source_passage": "An Efficacy and Safety Study of RPT193 in Adults With Atopic Dermatitis. Overall Status: TERMINATED. Phase: PHASE2. Enrollment: 229. Interventions: RPT193, Placebo. Why Stopped: Study on clinical hold by FDA",
+      "suggested_revision": "State explicitly in the hypothesis that the proposed modality is a chemokine or chemokine-receptor blockade in atopic dermatitis, a class whose only recent phase 2 attempt was halted by the regulator, and specify which safety signal a CCL28 or CCR10 agent would be screened for before entering patients.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "NCT01984047",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Treating a healthy-volunteer phase 1 as modality precedent ignores that the only chemokine-axis phase 2 in atopic dermatitis to reach 229 patients, RPT193, was terminated on an FDA clinical hold. Class-level regulatory risk belongs in any tractability statement for CCR10 or CCR6."
+        }
+      ]
+    },
+    {
+      "category": "competing_niche_drivers",
+      "description": "The established drivers of atopic dermatitis, IL-4, IL-13, IL-17, IL-23 and TSLP, do not simply sit upstream of this axis, and the one directional experiment available points the wrong way. In cytokine-stimulated keratinocytes IFN-gamma reduced TNF-alpha-induced CCL20, CCL27 and CCL28, and IL-13 and IL-4 suppressed TNF-alpha-induced CCL20, while enhancing CCL17. If the type 2 milieu lowers rather than raises CCL20 and CCL28, then a plasma_cell_rich niche defined by high CCL28 and CCL20 cannot be read as a downstream type 2 output, and may instead mark tissue where type 2 signalling is locally weak. The converse possibility is equally unexamined: the atlas does not report whether niche scores track IL-13 or TSLP signatures in the same sections, nor whether dupilumab-treated skin loses the niche. Phase A found no experiment in human sweat gland cells in either direction. The TSLP arm is separately informative, since tezepelumab monotherapy failed its pre-established efficacy level in a 251-subject phase 2 in atopic dermatitis, so even blocking a dominant upstream alarmin does not control the disease, and attributing this niche wholly to any one upstream cytokine is unsupported.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42840476",
+      "verbatim_quote": "IFN-γ increased TNF-α-induced mRNA expression of CCL5 and CXCL8, but reduced TNF-α-induced mRNA expression of CCL17, CCL20, CCL27, and CCL28.",
+      "source_passage": "2, CCL5, CCL17, CCL20, CCL22, CCL27, CCL28, and CXCL8, in CPEK cells. Notably, this is the first report to show TNF-α-mediated induction of CCL20, CCL22, and CCL27 mRNAs in canine keratinocytes. Furthermore, IFN-γ increased TNF-α-induced mRNA expression of CCL5 and CXCL8, but reduced TNF-α-induced mRNA expression of CCL17, CCL20, CCL27, and CCL28. In contrast, IL-13 and IL-4 enhanced TNF-α-induced mRNA expression of CCL17, while they suppressed TNF-α-induced mRNA expression of CCL20 and CCL27. Taken together, these findings indicate that IFN-γ, IL-13, and IL-4 modulate TNF-α-induced chemokine gene expression in a chemokine-specific manner, resulting in both enhancement and suppression rather than a uniform synergistic response.",
+      "suggested_revision": "Run the two-directional test the hypothesis needs. First, stimulate primary human eccrine sweat gland epithelium with IL-4, IL-13, IL-17A, IL-23 and TSLP, with and without TNF-alpha, and measure CCL28, CCL20 and PIGR, so the sign of the relationship in the correct cell type and species is known. Second, re-score the plasma_cell_rich niche in the paired post-treatment sections against an IL-13 or TSLP response signature, and in dupilumab-treated skin, to establish whether the niche is collinear with, independent of, or inversely related to type 2 tone.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The article's synthesis of a CCL28 and pIgR gland-associated humoral niche in atopic dermatitis is drawn without any adjustment for the type 2 cytokine tone of the same sections, so it cannot distinguish a niche driven by gland signalling from one that merely co-occurs with, or is suppressed by, the IL-4 and IL-13 axis."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Expression specificity of CCL28 to sweat gland cells is reported without any cytokine perturbation, so the claim leaves open whether the type 2 milieu of atopic dermatitis raises or, as the keratinocyte data suggest, lowers these ligands."
+        },
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:42949886",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Sputum CCL28 is reported as correlating with secretory IgA, but the same analysis correlates it with IL-5 and IL-13, so in that dataset CCL28 is itself a type 2 readout, which undercuts its use as independent corroboration of a gland-autonomous humoral programme."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The sender assignment is the weakest link, and independent human skin literature assigns both ligands elsewhere. The original description of CCL28 reported it poorly expressed in skin while constitutively expressed by gland and gut epithelium, and the atopic dermatitis literature places skin CCL28 in epidermal keratinocytes; CCL20 in inflamed skin is attributed to keratinocytes acting on CCR6-bearing dendritic cells and memory or effector T cells, not to gland cells acting on B-lineage cells. The atlas asserts that CCL28 appeared specific to sweat gland cells across all cell types, a claim made on imaging-based 10x Xenium 5K data in which eccrine tubules and ducts run directly beneath and through keratinocyte-dense tissue, so segmentation spill-over between duct epithelium and keratinocytes is exactly the error that would produce this result. No orthogonal protein assay in human skin is offered: the Human Protein Atlas does not annotate sweat gland, and its CCL28 protein immunohistochemistry is recorded as not detected.",
+      "severity": "MAJOR",
+      "source_id": "PMID:11133838",
+      "verbatim_quote": "epidermal keratinocytes produce LARC/CCL20 upon stimulation with proinflammatory cytokines such as IL-1alpha and TNF-alpha, and attract CCR6-expressing immature dendritic cells and memory/effector T cells into the dermis of inflamed skin such as atopic dermatitis",
+      "source_passage": "t in atopic skin lesions. Many infiltrating cells were also found to be CCR6(+) by a newly generated monoclonal anti-CCR6. However, Langerhans cells residing within the epidermis were hardly stained by anti-CCR6 in normal and atopic skin tissues. Furthermore, plasma levels of LARC/CCL20 were found to be elevated in patients with atopic dermatitis. Collectively, our results suggest that epidermal keratinocytes produce LARC/CCL20 upon stimulation with proinflammatory cytokines such as IL-1alpha and TNF-alpha, and attract CCR6-expressing immature dendritic cells and memory/effector T cells into the dermis of inflamed skin such as atopic dermatitis. LARC/CCL20 may not, however, play a major role in homeostatic migration of Langerhans cells into the skin.",
+      "suggested_revision": "Settle the sender by an assay that does not depend on transcript segmentation: CCL28, CCL20 and pIgR protein immunohistochemistry or immunofluorescence on human eccrine gland and duct against adjacent epidermis in the same sections, read with a gland marker, plus single-molecule in situ hybridisation with nuclear-expansion-independent segmentation. Report the keratinocyte compartment quantitatively rather than asserting gland specificity.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Specificity of CCL28 to sweat gland cells rests on segmentation of imaging-based spatial transcripts in the discovery paper itself, with no protein-level confirmation in skin, and it contradicts independent human reports placing skin CCL28 in keratinocytes and reporting CCL28 as poorly expressed in skin overall."
+        },
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The co-assignment of CCL28 and CCL20 to sweat gland and sweat gland channel cells is single-source and circular with the niche definition, and CCL20 in particular has a well-documented keratinocyte source with a CCR6 target population of dendritic cells and T cells rather than plasma cells."
+        },
+        {
+          "target_claim_id": "deep_orth_008",
+          "target_source_id": "HPA:ENSG00000151882",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The secreted-ligand asymmetry rule correctly prevents the absent CCL28 protein signal from vetoing the programme, but the claim then uses salivary and lacrimal acinar RNA as corroboration of a skin gland sender, which is a different tissue; it corroborates gland epithelium in general, not sweat gland in skin."
+        }
+      ]
+    },
+    {
+      "category": "homeostatic_overlap",
+      "description": "This axis is not disease-specific, and the article's own niche table says so. The healthy sweat_gland niche is annotated with CCL28, CCL20 and PIGR, and the healthy sweat_gland_channel niche with CCL28 and CCL20, the source table noting that these signalling genes were reported in the plasma_cell_rich context. All three mediators of the putative disease niche are therefore named in normal glandular skin, a broader overlap than the CCL19 case the addendum uses as its worked example, since here the entire ligand set rather than one chemokine is shared. The independent human skin evidence Phase A cites is itself drawn from normal skin, with secretory component on eccrine gland mucous cells and IgA along normal sweat and sebaceous ducts. The functional cost of interference is documented and substantial: pIgR knockout abolishes active external IgA and IgM transport with no redundancy, degrades epithelial barrier function and raises systemic IgG against commensals, and anti-CCL28 antibody in the lactating mouse mammary gland removes milk IgA and the antibody that reaches the nursing neonate's gut. Blocking pIgR or CCL28 would thus strip secretory antibody from normal eccrine glands, and if given systemically from gut, airway, salivary gland and milk, in patients whose skin is already colonised by Staphylococcus aureus.",
+      "severity": "MAJOR",
+      "source_id": "PMID:10510081",
+      "verbatim_quote": "Here we report complete lack of active external IgA and IgM translocation in pIgR knockout mice, indicating no redundancy in epithelial transport mechanisms.",
+      "source_passage": "gA and pentameric IgM. Their active transport is mediated by the epithelial polymeric Ig receptor (pIgR), also called the transmembrane secretory component. Paracellular passive external transfer of systemic and locally produced antibodies also provides mucosal protection, making the biological importance of secretory immunity difficult to assess. Here we report complete lack of active external IgA and IgM translocation in pIgR knockout mice, indicating no redundancy in epithelial transport mechanisms. The knockout mice were of normal size and fertility but had increased serum IgG levels, including antibodies to Escherichia coli, suggesting undue triggering of systemic immunity. Deterioration of their epithelial barrier function in the absence of SIgA (and SIgM) was further attested to by elevated levels of albumin in their saliva and feces, ref",
+      "suggested_revision": "Replace a blockade framing with one that requires a disease-versus-healthy differential. Quantify CCL28, CCL20 and pIgR per gland, and plasma cell density per gland, in lesional atopic dermatitis against matched healthy and non-lesional skin from the same donors, and state the minimum fold-difference that would justify intervening on a pathway that normal eccrine glands use for barrier antibody transport. Any therapeutic proposal should be read against secretory IgA deficiency as the expected on-target, off-disease toxicity.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "homeostatic_overlap_with_healthy_niche",
+          "critique_summary": "CCL28, CCL20 and PIGR expression in sweat gland and sweat gland channel cells is presented as the disease niche's defining signature, yet the same article's niche table lists those genes for the healthy sweat_gland and sweat_gland_channel niches, so the signature does not by itself mark disease."
+        },
+        {
+          "target_claim_id": "deep_lit_011",
+          "target_source_id": "PMID:3283249",
+          "weakness_type": "homeostatic_overlap_with_healthy_niche",
+          "critique_summary": "Secretory component and IgA in human eccrine gland and duct were described in normal skin, so this evidence establishes a homeostatic barrier-antibody route rather than an atopic dermatitis mechanism, and it should not be read as support for a disease-enriched niche."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:10510081",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The pIgR knockout is cited for the transport step but its phenotype is also the safety case against the target: no redundancy in epithelial transport, deteriorated barrier function and raised systemic antibody to commensals. A claim that establishes a target's necessity for barrier defence argues against blocking it."
+        }
+      ]
+    },
+    {
+      "category": "receiver_and_functional_contradiction",
+      "description": "The receiver arm fails in both limbs. For CCR10, the one knockout study available shows that IgA antibody-secreting cell accumulation in the gastrointestinal tract is minimally impacted in CCR10-deficient mice, so dependence on CCL28 and CCR10 varies dramatically between mucosal tissues and cannot be assumed for skin glands, which have never been tested. In the mammary gland where CCL28 does matter, most IgG and IgM antibody-secreting cells do not migrate to CCL28, yet the atlas reports IgG transcripts alongside IgA in the niche's plasma cells, so the ligand cannot account for the cells actually present. Independent work moreover finds that plasma cells reside in healthy human and mouse skin, that IgM is the predominant isotype produced there, that they accumulate massively with chronic inflammation, and that they depend on APRIL and BAFF survival factors rather than on chemokine recruitment, which supplies a complete alternative explanation for a plasma-cell-dense region in chronically inflamed skin. For CCR6, Phase A found no evidence of any kind that CCL20 recruits plasma cells; the one knockout study shows the CCL20 and CCR6 axis predominantly drives IL-17-mediated psoriasiform disease and contributes only modestly to type 2 inflammation, and it does not examine B-lineage cells at all. The CCR6 limb is therefore asserted from the prior mask and the atlas, with no functional support anywhere in the literature.",
+      "severity": "MAJOR",
+      "source_id": "PMID:18941222",
+      "verbatim_quote": "Surprisingly, IgA ASC accumulation to the gastrointestinal tract is minimally impacted in CCR10-deficient mice.",
+      "source_passage": "ymphocyte homing is well established, direct in vivo evidence for CCR10 involvement in this process has not been previously shown. In this study, we describe the generation of a CCR10-deficient mouse model. Using this model, we demonstrate that CCR10 is critical for efficient localization and accumulation of IgA ASC to the lactating mammary gland. Surprisingly, IgA ASC accumulation to the gastrointestinal tract is minimally impacted in CCR10-deficient mice. These results provide the first direct evidence of CCR10 involvement in lymphocyte homing and accumulation in vivo, and demonstrate that reliance on CCR10-mediated recruitment of IgA ASC varies dramatically within mucosal tissues.",
+      "suggested_revision": "Drop the CCR6 limb from the hypothesis unless a chemotaxis or adoptive-transfer experiment shows CCL20 recruiting plasma cells, since no such evidence exists. For CCR10, isotype the niche's plasma cells in situ before invoking CCL28: if they are predominantly IgM, the CCL28 and CCR10 axis is the wrong mechanism, and an APRIL or BAFF retention model should be tested in parallel by staining TNFSF13 and TNFSF13B in the same gland-adjacent regions.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_004",
+          "target_source_id": "PMID:12671049",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "CCR10 selectivity for IgA antibody-secreting cells in salivary gland and gut is cross-tissue precedent only, and it is directly qualified by the CCR10 knockout showing gut IgA accumulation is barely affected; the claim does not carry to skin glands, which no study has tested."
+        },
+        {
+          "target_claim_id": "deep_lit_007",
+          "target_source_id": "PMID:12538668",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "CCR10 expression on bone marrow plasma cells and myeloma cells is receptor presence, not responsiveness, and says nothing about whether cutaneous plasma cells, which are predominantly IgM-secreting and APRIL or BAFF dependent, are recruited by CCL28."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:18941222",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The causal worker reads this knockout as support while the literature worker reads the same paper as counter-evidence. Its own central surprise is that CCR10 is dispensable in the gut, so taken whole it argues that CCL28 and CCR10 dependence is tissue-idiosyncratic rather than a general plasma cell homing rule."
+        },
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The niche posits CCL20 acting through CCR6 on B-lineage cells, but no study anywhere reports CCL20 recruiting plasma cells, and the only CCL20 and CCR6 knockout available attributes the axis to IL-17-mediated psoriasiform disease without examining plasma cells."
+        }
+      ]
+    },
+    {
+      "category": "replication_failure",
+      "description": "Skin-specific support for this module rests on one paper and six tissue sections. A live Europe PMC query for CCL28 or PIGR together with sweat gland or eccrine, skin, and single-cell, spatial or atlas returned 21 records of which only the discovery article and a 2026 companion commentary concern this niche; no independent human skin atlas recovers a sweat gland CCL28 and pIgR module associated with plasma cells, and Phase A reached the same conclusion. The association itself is spatial proximity: the article states that the niche was located near eccrine sweat glands and ducts and perivascular regions in six AD tissue sections, with no signalling, chemotaxis or perturbation test, and the quoted conclusion is hedged as a suggestion. The perivascular component of that same sentence matters, because the article also places plasma cells in the small_BV niche in both atopic dermatitis and psoriasis, so proximity to vessels is an untested competing explanation for where these plasma cells sit. No mouse route exists to settle it, since eccrine glands are confined to the footpad in mice. Finally, the addendum is explicit that every value under aggregate_statistics is a declared input with no evidential weight, so no spatial statistic supports the niche call either.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43167388",
+      "verbatim_quote": "a distinct plasma_cell_rich niche was located near eccrine sweat glands/ducts and perivascular regions in six AD tissue sections",
+      "source_passage": "We identified that plasma cells were located in the small_BV niche in both AD and psoriasis (Supplementary Fig. 19b). Additionally, a distinct plasma_cell_rich niche was located near eccrine sweat glands/ducts and perivascular regions in six AD tissue sections (Fig. 4i,j). Notably, eccrine sweat glands are limited to the footpad in mice39, whereas, in humans, these glands are broadly present across almost all anatomical regions, suggesting a species-specific difference in how immune niches form.",
+      "suggested_revision": "Treat the niche as unreplicated until an independent human skin dataset recovers it. The decisive test is a re-analysis of at least two published atopic dermatitis spatial or single-cell skin datasets from other groups, asking specifically whether CCL28-high and PIGR-high gland cells co-localise with plasma cells above the rate expected from gland and vessel density alone, with the perivascular small blood vessel assignment modelled as the competing hypothesis rather than ignored.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "single_source_non_replication",
+          "critique_summary": "The synthesis of a common gland-associated humoral niche is the discovery paper's own hedged suggestion, resting on six atopic dermatitis sections and on spatial proximity, and no independent human skin dataset has recovered it."
+        },
+        {
+          "target_claim_id": "deep_orth_005",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "single_source_non_replication",
+          "critique_summary": "The orthogonal worker correctly marks the six-section and species caveat as adverse, but the same sentence also places these plasma cells near perivascular regions, and the article separately assigns plasma cells to the healthy small blood vessel niche in both diseases, which the programme never addresses."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:36543915",
+          "weakness_type": "single_source_non_replication",
+          "critique_summary": "The lung submucosal gland atlas recovers the module shape in a different organ, which is analogy rather than replication; it cannot show that human skin eccrine glands run the same programme, and it is the only cross-tissue atlas offered."
+        }
+      ]
+    },
+    {
+      "category": "evidence_integrity",
+      "description": "The single positive human study linking CCL28 to atopic dermatitis severity is retracted and must be blocked rather than cited. The local index holds the retraction notice for PMID:25483454, Serum mucosa-associated epithelial chemokine in atopic dermatitis: a specific marker for severity, which the Indian Journal of Dermatology withdrew with immediate effect and with the authors barred from future submission. Phase A flagged it and did not use it, which is correct, but the surviving human serum evidence inherits the problem by citation: the 2022 infant cohort that Phase A does cite reports no significant correlation between SCORAD and CCL28 and supports its introduction by citing the retracted and related positive reports. The practical consequence is that there is no admissible human study showing CCL28 tracks atopic dermatitis severity, and any future draft must neither cite PMID:25483454 nor rely on secondary sources that rest on it.",
+      "severity": "MINOR",
+      "source_id": "PMID:25483454",
+      "verbatim_quote": "The above article is being retracted from the Indian Journal of Dermatology and the authors are barred from submitting manuscript(s) to IJD in future.",
+      "source_passage": "The above article is being retracted from the Indian Journal of Dermatology and the authors are barred from submitting manuscript(s) to IJD in future.",
+      "suggested_revision": "Add PMID:25483454 to a blocked-source list for this programme and re-check every CCL28 severity statement for dependence on it. State plainly in the write-up that no admissible human study links CCL28 to atopic dermatitis severity, and that the one prospective cohort available found no correlation with SCORAD.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_006",
+          "target_source_id": "PMID:36386107",
+          "weakness_type": "retracted_or_dependent_source",
+          "critique_summary": "The claim is correctly marked adverse, but its source frames its own introduction on the retracted severity report and a related positive paper, so the apparent background of positive human CCL28 evidence in atopic dermatitis does not survive scrutiny."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:20161852",
+          "weakness_type": "retracted_or_dependent_source",
+          "critique_summary": "This is a background sentence in a serum marker study rather than a measurement, and it is from the same positive serum CCL28 literature whose severity claim was retracted, so it carries little weight in either direction on cell-type attribution."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_causal_002": "The same knockout paper is marked as counter-evidence in the literature file (deep_lit_009) and in the causal file as deep_causal_003; its own central finding is that CCR10 is dispensable for gut IgA plasma cell accumulation, so it should not be counted as support.",
+    "deep_causal_012": "Its own text concedes that no CCL28, CCR10 or CCR6 agent exists and that no atopic dermatitis or plasma cell efficacy appears, and the live sweep shows the paired patient study NCT02671188 was withdrawn before dosing, so the record is an abandoned programme rather than support.",
+    "deep_causal_015": "The claim states that none of the five genes has a clinical candidate in Open Targets, which is an absence of records and, as the claim itself notes, not clearance; it cannot count towards independent support.",
+    "deep_lit_011": "The secretory component, IgA and J chain described in human eccrine sweat gland and duct were observed in normal skin, so the claim documents a homeostatic barrier-antibody route rather than an atopic dermatitis niche.",
+    "deep_lit_012": "The claim's own text specifies immunohistochemistry of normal human skin and states that it does not test CCL28, PIGR or atopic dermatitis, so it supports glandular IgA secretion in health, not the disease-enriched programme."
+  },
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "plasma_cell_rich_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "ClinicalTrials.gov v2 query.term=GSK3050002, status unrestricted (2 records: NCT01984047 COMPLETED, NCT02671188 WITHDRAWN)",
+      "ClinicalTrials.gov v2 query.term=CCL20, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED (9 records)",
+      "ClinicalTrials.gov v2 query.term=CCL28 OR CCR10, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED (2 records, neither relevant)",
+      "ClinicalTrials.gov v2 query.term=CCR6, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED (6 records)",
+      "ClinicalTrials.gov v2 query.cond=atopic dermatitis, query.term=chemokine receptor antagonist, stopped statuses (1 record: NCT05399368)",
+      "ClinicalTrials.gov v2 query.cond=atopic dermatitis, query.term=CCR4 OR CCR6 OR CCR10 OR chemokine, stopped statuses (7 records)",
+      "ClinicalTrials.gov v2 query.cond=atopic dermatitis, query.term=plasma cell OR IgA OR B cell, stopped statuses (30 records)",
+      "ClinicalTrials.gov v2 full records for NCT02671188, NCT01984047, NCT05399368, NCT03809663",
+      "Europe PMC: (CCL28 OR PIGR) AND (\"sweat gland\" OR eccrine) AND skin AND (single-cell OR spatial OR atlas) (21 hits, only the discovery article and a 2026 companion commentary on this niche)",
+      "Europe PMC core record for PMID:31152755",
+      "local index: retracted retraction notice",
+      "local index: pIgR knockout lack of IgA transport secretions",
+      "local index: secretory IgA barrier defence protection mucosal infection",
+      "local index: IL-13 suppressed TNF-induced CCL20 IFN-gamma CCL28",
+      "local index: CCL28 MEC poorly expressed in skin",
+      "local index: CCR10 deficient mice IgA accumulation gastrointestinal minimally impacted",
+      "local index: eccrine sweat glands limited to footpad in mice",
+      "local index: six atopic dermatitis sections niche identified proximity",
+      "local index: epidermal keratinocytes produce LARC CCL20 proinflammatory cytokines CCR6 dendritic cells",
+      "local index: dupilumab treatment normalised chemokine expression atopic dermatitis skin (no relevant hit)",
+      "local index: IgM predominant isotype skin plasma cells healthy BAFF APRIL",
+      "passages.py add PMID:31152755 (added to the local index, abstract depth only)"
+    ],
+    "challenges_returned": 8,
+    "dimensions_covered": [
+      "clinical trial failure or safety in atopic dermatitis (challenges 1 and 2)",
+      "competing niche drivers IL-13, IL-4, IL-17, IL-23 and TSLP (challenge 3)",
+      "cellular and homeostatic overlap with healthy comparators (challenges 4 and 5)",
+      "replication and attribution (challenges 6, 7 and 8)"
+    ],
+    "notes": "No CRITICAL challenge is returned. Nothing found refutes the hypothesis outright: the adverse evidence is a withdrawn development programme, a wrong-direction cytokine experiment in the wrong species and cell type, a shared signature with healthy glandular niches, an untested receiver arm and a single unreplicated source. Each weakens the programme without falsifying it, and CRITICAL would force REJECT on evidence that does not reach that bar. No clinical mortality is documented anywhere in this axis, so the strongest severity word is withheld. Gaps: no stopped trial exists for any of the five genes as an intervention term, which is a true zero rather than a negative finding, and the widened sweep found no agent against CCL28, PIGR, CCR10 or CCR6 at any stage of development. Open Targets lists no clinical candidate for any of the five genes. No human skin perturbation experiment exists in either direction for the competing cytokines, and PMID:31152755, the strongest alternative explanation for cutaneous plasma cells, is available at abstract depth only because it is not open access. Per the skin addendum, no aggregate_statistics value was cited as evidence."
+  }
+}
