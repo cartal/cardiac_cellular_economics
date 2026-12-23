@@ -34,34 +34,65 @@ PHASE = {
     "phase_b_adversarial.json": "B",
 }
 
-# Files re-run on 22 December after the session model changed.
-SONNET_RERUNS = {
-    ("02_hbc_ptprc_lrt_gp", "phase_a_causal.json"),
-    ("02_hbc_ptprc_lrt_gp", "phase_a_orthogonal.json"),
-    ("04_hbc_tgfb1_combined_gp", "phase_a_causal.json"),
-    ("05_hbc_vegfa_combined_gp", "phase_a_orthogonal.json"),
-}
+# API model identifiers for the labels that the orchestrator writes into worker_cost.json
+# when a worker finishes. The audit trail takes the model from that measured record, never
+# from an assumption about which model a role normally uses.
+MODEL_IDS = {"sonnet-5.5 high": "claude-sonnet-5-5", "opus": "claude-opus-5"}
+REASONING_EFFORT = {"sonnet-5.5 high": "high"}
 
 
-def normalise_trace(raw: dict, programme: str, filename: str, n_claims: int) -> dict:
+def worker_record(out_dir: Path, role: str) -> tuple[dict | None, int]:
+    """Measured record of the worker that wrote this role's final file.
+
+    worker_cost.json lists every worker that reported back, in the order it finished.
+    A role has several entries when an earlier worker was cut off by a usage limit and a
+    later one finished or redid the file; the last entry wrote the final file. Returns
+    that entry (None when the cost file has no entry for the role) and the attempt count.
+    """
+    path = out_dir.parent / "worker_cost.json"
+    if not path.exists():
+        return None, 0
+    workers = json.loads(path.read_text(encoding="utf-8")).get("workers", [])
+    mine = [w for w in workers if w.get("programme") == out_dir.name and w.get("role") == role]
+    return (mine[-1] if mine else None), len(mine)
+
+
+def normalise_trace(raw: dict, out_dir: Path, filename: str, n_claims: int) -> dict:
     """Map a worker's free-form audit record onto AgentExecutionTrace.
 
     Everything the schema has no field for is kept verbatim under notes, so no
-    worker statement is dropped.
+    worker statement is dropped. The model and the measured cost come from the
+    orchestrator's own record in worker_cost.json.
     """
     known = {"agent_role", "conversation_id", "queries_executed", "notes"}
     extra = {k: v for k, v in raw.items() if k not in known and k != "phase"}
     returned = int(raw.get("claims_returned", n_claims) or 0)
     rejected = int(raw.get("claims_rejected_by_self", 0) or 0)
+    phase = PHASE[filename]
+    record, attempts = worker_record(out_dir, phase)
     notes = str(raw.get("notes", ""))
     notes += "\n\nWorker record: " + json.dumps(extra, ensure_ascii=False, sort_keys=True)
+    if record is None:
+        model_id = "unrecorded"
+        notes += "\n\nOrchestrator record: no measured worker record exists for this role."
+    else:
+        label = str(record.get("model", ""))
+        model_id = MODEL_IDS.get(label, label or "unrecorded")
+        effort = f", reasoning effort {REASONING_EFFORT[label]}" if label in REASONING_EFFORT else ""
+        notes += (
+            f"\n\nOrchestrator record: model {model_id}{effort}. The worker that wrote the final "
+            f"file used {int(record.get('tokens', 0)):,} tokens, {record.get('tool_uses', '?')} tool "
+            f"calls and {record.get('duration_s', '?')} s."
+        )
+        if attempts > 1:
+            notes += f" {attempts} attempts are recorded for this role and the last wrote the file."
+        if record.get("note"):
+            notes += f" Orchestrator note: {record['note']}."
     return {
         "agent_role": str(raw.get("agent_role", filename)),
-        "phase": PHASE[filename],
+        "phase": phase,
         "conversation_id": str(raw.get("conversation_id", "")),
-        "model_id": "claude-sonnet-5-5"
-        if (programme, filename) in SONNET_RERUNS
-        else "claude-opus-5",
+        "model_id": model_id,
         "queries_executed": [str(q) for q in raw.get("queries_executed", [])],
         "claims_emitted": returned,
         "claims_verified": returned,

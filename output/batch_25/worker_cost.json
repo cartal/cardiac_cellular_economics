@@ -920,6 +920,113 @@
    "tool_uses": 25,
    "duration_s": 203,
    "agent_id": "a242f4a3cc7663b01"
+  },
+  {
+   "programme": "21_nsclc_pvr_tigit_gp",
+   "phase": "B",
+   "role": "B",
+   "model": "opus",
+   "tokens": 147829,
+   "tool_uses": 23,
+   "duration_s": 383,
+   "agent_id": "ab64c09ae0951df18",
+   "note": "cut off by the usage limit; partial file with 8 challenges kept"
+  },
+  {
+   "programme": "22_nsclc_tnfsf13b_tnfrsf17_gp",
+   "phase": "B",
+   "role": "B",
+   "model": "opus",
+   "tokens": 139732,
+   "tool_uses": 19,
+   "duration_s": 380,
+   "agent_id": "af40f46c4ba252e8d",
+   "note": "cut off before any file was written; output lost"
+  },
+  {
+   "programme": "23_nsclc_cd47_sirpa_gp",
+   "phase": "B",
+   "role": "B",
+   "model": "opus",
+   "tokens": 145679,
+   "tool_uses": 23,
+   "duration_s": 369,
+   "agent_id": "a69a17b5f9a29af2e",
+   "note": "cut off after the complete file was written"
+  },
+  {
+   "programme": "24_nsclc_arginine_mebocost_gp",
+   "phase": "B",
+   "role": "B",
+   "model": "opus",
+   "tokens": 128698,
+   "tool_uses": 16,
+   "duration_s": 379,
+   "agent_id": "ae02344350c098e65",
+   "note": "cut off by the usage limit; partial file with 8 challenges kept"
+  },
+  {
+   "programme": "21_nsclc_pvr_tigit_gp",
+   "phase": "B",
+   "role": "B",
+   "model": "opus",
+   "tokens": 125076,
+   "tool_uses": 27,
+   "duration_s": 371,
+   "agent_id": "ad926d5b4bb965fea",
+   "note": "finished the predecessor partial file"
+  },
+  {
+   "programme": "22_nsclc_tnfsf13b_tnfrsf17_gp",
+   "phase": "B",
+   "role": "B",
+   "model": "opus",
+   "tokens": 138980,
+   "tool_uses": 23,
+   "duration_s": 422,
+   "agent_id": "a2169c96dd98267a3",
+   "note": "redone after the cut-off, from scratch"
+  },
+  {
+   "programme": "24_nsclc_arginine_mebocost_gp",
+   "phase": "B",
+   "role": "B",
+   "model": "opus",
+   "tokens": 120767,
+   "tool_uses": 18,
+   "duration_s": 292,
+   "agent_id": "a3aba672f38ada186",
+   "note": "finished the predecessor partial file"
+  },
+  {
+   "programme": "25_nsclc_mmp9_ecm_gp",
+   "phase": "A",
+   "role": "A1",
+   "model": "sonnet-5.5 high",
+   "tokens": 139288,
+   "tool_uses": 19,
+   "duration_s": 165,
+   "agent_id": "aea2f7131c090af74"
+  },
+  {
+   "programme": "25_nsclc_mmp9_ecm_gp",
+   "phase": "A",
+   "role": "A2",
+   "model": "sonnet-5.5 high",
+   "tokens": 136255,
+   "tool_uses": 19,
+   "duration_s": 135,
+   "agent_id": "abd198bb92894214b"
+  },
+  {
+   "programme": "25_nsclc_mmp9_ecm_gp",
+   "phase": "A",
+   "role": "A3",
+   "model": "sonnet-5.5 high",
+   "tokens": 142287,
+   "tool_uses": 24,
+   "duration_s": 181,
+   "agent_id": "ab1ce662ef7cf163b"
   }
  ],
  "wasted_by_usage_limit": {
@@ -931,5 +1038,11 @@
   "when": "2026-12-22 17:23Z",
   "note": "5 Opus Phase B workers for 11 to 15 were refused by the 5-hour limit within 10 s of starting and wrote nothing; their reported usage (about 62k each) is the prompt context only. The session itself was paused until the limit reset at 21:50Z.",
   "tokens_reported": 312299
+ },
+ "wasted_by_usage_limit_third_event": {
+  "note": "Fourth Phase B wave (21 to 24) hit the 5-hour limit at about 22:27Z; the run resumed at 02:51Z. Programme 22 lost all its output; 21 and 24 left partial files that were kept; 23 had finished its file.",
+  "workers": 4,
+  "tokens_reported": 561938,
+  "tokens_without_output": 139732
  }
 }

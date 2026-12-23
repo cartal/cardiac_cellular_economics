@@ -1,0 +1,219 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The only clinical read-out of this axis in non-small cell lung carcinoma, the phase II ELEVATE Lung&UC study of magrolimab plus docetaxel (NCT04827576, 106 participants actual), is TERMINATED, and the registry's own stop reason is \"Sponsor decision to terminate study\", which is a business and portfolio decision rather than safety or futility. The accompanying publication states that closure was part of a strategic reassessment and \"was not driven by safety concerns or by the results of a futility analysis\". The honest reading is therefore neither refutation nor support: the axis has never had an adequately powered randomised test in this indication, while the rest of the magrolimab programme was stopped for documented futility in haematology (NCT04313881 \"Study discontinued due to futility based on a planned analysis\"; NCT05079230 \"Study was terminated due to futility\"; NCT03248479 \"This study has been discontinued due to futility based on the results of a planned analysis of the ENHANCE trial.\"). Phase A presents a recruiting phase I antibody with an NSCLC expansion arm as clinical precedence for the receptor side, which over-reads an unreported dose-escalation study as evidence of translatability.",
+      "severity": "MAJOR",
+      "source_id": "NCT04827576",
+      "verbatim_quote": "Sponsor decision to terminate study",
+      "source_passage": "Sponsor decision to terminate study",
+      "suggested_revision": "Restate the clinical precedence claim as absent rather than supportive: no randomised test of CD47 or SIRPA blockade exists in NSCLC, and the one phase II combination was closed for sponsor strategy. Promotion should rest on tissue and perturbation evidence, with the registry record cited for what it is, and the ADU-1805 claim (deep_causal_004) demoted to an open, result-free trial rather than precedence.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "NCT05856981",
+          "weakness_type": "registry_record_over_read_as_precedence",
+          "critique_summary": "A recruiting phase I dose-escalation study with no posted safety or efficacy results is treated as clinical precedence for the receptor side of the axis. Confirmed RECRUITING on 2026-11-24 with 130 participants estimated and NSCLC only one of seven listed conditions, so it establishes sponsor interest, not translatability."
+        },
+        {
+          "target_claim_id": "deep_lit_009",
+          "target_source_id": "PMID:42100424",
+          "weakness_type": "underpowered_clinical_null_framed_as_efficacy_evidence",
+          "critique_summary": "The claim compares a 29-patient non-randomised cohort with historical docetaxel outcomes. That design cannot establish or exclude efficacy, and the registry stop reason is business strategy, so the trial is uninformative in both directions rather than a negative result."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The programme nominates CD47 as the actionable node of a tumour-to-macrophage brake, but CD47 is carried by every cell including erythrocytes, so blockade is systemic and the recorded toxicity is on-target rather than off-target. A 2026 review states that the first anti-CD47 antibody to reach phase III missed its primary endpoint and that its whole development programme was discontinued, with haematological toxicity, chiefly anaemia, as the central translational obstacle. The registry record corroborates safety-driven stops across the class: NCT05167409 (evorpacept with cetuximab and pembrolizumab in microsatellite stable colorectal cancer, 19 enrolled) gives \"Accrual was terminated due to safety concerns\", and NCT05829434 (magrolimab plus intensive chemotherapy in AML or high-risk MDS) is WITHDRAWN with \"Trial was stopped prematurely due to safety reasons\" at zero actual enrolment. Both are outside this indication, and neither tests the tumour-to-macrophage edge in lung tissue, so they are precedent for the node and not evidence about the niche. Phase A records anaemia as a caution but still treats the CD47 node as tractable.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41579727",
+      "verbatim_quote": "the Phase III trial of Magrolimab, the first anti-CD47 therapy to reach this stage, which failed to meet its primary endpoint and ultimately led to the discontinuation of its development program",
+      "source_passage": "he CD47-SIRPα signaling axis has emerged as a promising target in cancer immunotherapy by disrupting the \"don't eat me\" signal, thereby promoting macrophage-mediated phagocytosis. However, its clinical translation confronts a significant challenge due to the \"on-target off-tumor\" effect, primarily leading to hematological toxicity, notably anemia. This challenge was underscored by a pivotal setback in the field: the Phase III trial of Magrolimab, the first anti-CD47 therapy to reach this stage, which failed to meet its primary endpoint and ultimately led to the discontinuation of its development program. This comprehensive review systematically traces the evolution of therapeutic strategies targeting the CD47-SIRPα axis, from first-generation monoclonal antibodies to advanced fusion proteins, bispecific antibodies, and cutting-edge approaches such as oncolytic viruses and CAR-macrophages. It also provides a detailed summary of the clinical trial l",
+      "suggested_revision": "Separate the niche hypothesis from the drug hypothesis. If the programme is promoted, the actionable proposition should be a niche-restricted intervention (bispecific or tumour-antigen-anchored SIRPa blockade, or a local delivery format) with erythrocyte binding and haemoglobin as pre-specified pharmacodynamic endpoints, and the claim of tractability for CD47 as a free-standing target should be withdrawn.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:42100424",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim reports grade 3 or worse anaemia as an on-target effect yet still treats it as a tractability caution that leaves the signalling hypothesis untouched. Because CD47 is carried by all cells, the haematological ceiling constrains any intervention on this node and should be stated as a condition on promotion."
+        },
+        {
+          "target_claim_id": "deep_causal_017",
+          "target_source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012",
+          "weakness_type": "absence_of_records_read_as_absence_of_liability",
+          "critique_summary": "The Open Targets roll-up carries no safety liability records for CD47 and SIRPA and is left marked as supporting. The class record shows documented haematological toxicity and a discontinued programme, so silence in the database is a gap in curation rather than a clean safety profile."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "CD47 is not a cell-type-restricted ligand and SIRPa is not its only partner, so the CosMx inference of a tumour-to-macrophage CD47 edge is not identifiable against the alternatives. A 2024 review of the pathway states that CD47 sits on the surface of every human and mammalian cell examined, that thrombospondin-1 is its high-affinity soluble ligand, and that it also partners VEGFR2, FAS, beta integrins, CD14, CD36 and possibly EGFR. A 2025 study reports thrombospondin-1 engaging CD47 on exhausted CD8 T cells to drive exhaustion, which is a different ligand acting on a different receiver cell within the same tumour. In a 960-plex panel with cell-segmentation spillover, tumour-assigned CD47 transcript cannot be separated from CD47 on infiltrating leucocytes, erythrocytes, endothelium or fibroblasts, nor the receiver edge from a matrix-derived thrombospondin-1 input.",
+      "severity": "MINOR",
+      "source_id": "PMID:38362603",
+      "verbatim_quote": "CD47 is present on the surface of all human and mammalian cells examined.",
+      "source_passage": "CD47 is present on the surface of all human and mammalian cells examined. The soluble stress‐reaction protein thrombospondin‐1 (TSP1) is its high‐affinity ligand. Plus it is a cis and trans interacting partner with other cell surface receptors including vascular endothelial growth factor receptor 2, 1 FAS, the receptor for FAS ligand, 2 beta integrins, 3 , 4 signal regulatory protein alpha (SIRPα), 5 CD14, 6 CD36 7 and",
+      "suggested_revision": "Re-run the niche inference with THBS1 and the alternative CD47 partners included as competing senders and receivers, and require that the tumour-to-macrophage edge survive a segmentation-error control (for example permuting cell-type labels within a fixed spatial neighbourhood, and excluding CD47 counts in cells whose boundary touches a macrophage).",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:39652550",
+          "weakness_type": "co_occurrence_read_as_ligand_receptor_engagement",
+          "critique_summary": "Greater macrophage infiltration in CD47-positive tumours is bulk co-occurrence at tissue level. It is equally consistent with CD47 on the infiltrating leucocytes themselves, or with both marking an inflamed tumour, and carries no evidence of receptor engagement."
+        },
+        {
+          "target_claim_id": "deep_orth_008",
+          "target_source_id": "HPA:ENSG00000196776",
+          "weakness_type": "sender_attribution_unresolved",
+          "critique_summary": "The claim's own text concedes that protein evidence cannot assign CD47 to the tumour cell rather than to macrophages or other cells, and the atlas records low cell type specificity with RNA detected in all cell types, yet the entry is left as supporting the tumour sender."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "Three of the five receptor edges in this programme (SIGLEC1, SCN1B and PCSK4) rest on a single Cellinker record citing one high-throughput immunoglobulin-superfamily binding screen, with OmniPath curation effort of 1 and no sign. That screen reports over 500 interactions of which 82 per cent were previously undocumented, with fewer than 60 receptor-ligand pairs confirmed by an orthogonal assay, so a given pair is probably not among the validated ones; there is no cell-type resolution, no functional direction and no lung evidence. Independent biology points the other way: SIGLEC1 (CD169) is a sialic-acid-binding lectin whose physiological ligands are sialylated glycans, and in NSCLC cohorts SIGLEC1-positive infiltrating cells predict better outcome, the opposite sign to an immunosuppressive CD47 receiver; the Human Protein Atlas finds PCSK4 and SCN1B not detected in immune cells at all. These edges are an artefact of the prior mask, not receptors of this programme.",
+      "severity": "MAJOR",
+      "source_id": "PMID:32589946",
+      "verbatim_quote": "we identify over 500 interactions, 82% previously undocumented, and confirm more than 60 receptor-ligand pairs using orthogonal assays",
+      "source_passage": "Cell surface receptors and their interactions play a central role in physiological and pathological signaling. Despite its clinical relevance, the immunoglobulin superfamily (IgSF) remains uncharacterized and underrepresented in databases. Here, we present a systematic extracellular protein map, the IgSF interactome. Using a high-throughput technology to interrogate most single transmembrane receptors for binding to 445 IgSF proteins, we identify over 500 interactions, 82% previously undocumented, and confirm more than 60 receptor-ligand pairs using orthogonal assays. Our study reveals a map of cell-type-specific interactions and the landscape of dysregulated receptor-ligand crosstalk in cancer, including selective loss of function for tumor-associated mutations. Furthermore, investigation of the IgSF interactome in a large cohort of cancer patients identifies interacting protein signat",
+      "suggested_revision": "Drop SIGLEC1, SCN1B and PCSK4 from the programme's receptor set, or re-score the programme with only CD47 to SIRPA (and, with the attribution caveat, SIRPG) retained. If the three edges are kept, the programme must supply a direct binding or functional test of CD47 against each, because no such test exists in the literature and the lectin biology of SIGLEC1 predicts a glycan rather than a protein ligand.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/CD47",
+          "weakness_type": "database_edge_artefact_of_prior_mask",
+          "critique_summary": "Four of the five OmniPath edges carry curation effort of 5 or less and three trace to the same single screening reference, yet the entry is left marked as supporting the mechanism. Unsigned, uncurated, single-source edges should not contribute to the receptor set at all."
+        },
+        {
+          "target_claim_id": "deep_orth_010",
+          "target_source_id": "HPA:ENSG00000115257",
+          "weakness_type": "receiver_implausible_at_expression_level",
+          "critique_summary": "The claim correctly reports PCSK4 and SCN1B as not detected in immune cells but leaves the inference at implausibility. Combined with the single-screen provenance of their CD47 edges, these two receptors should be removed from the programme rather than noted as weak."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The only in vivo perturbation of the receptor in lung cancer shows the receiver is myeloid but not macrophage-specific: in SIRPa knockout mice bearing Lewis lung carcinoma the anti-tumour benefit was abolished by depleting macrophages and neutrophils together, SIRPa-null neutrophils gained cytotoxic activity against the tumour cells in vitro, and the experiment used three mice per group with no arm separating the two lineages. The Human Protein Atlas places SIRPA highest in neutrophils (600.9 nCPM) with enhanced, not macrophage-restricted, expression. Since the niche is explicitly defined as a neutrophil border, the neutrophil is the more parsimonious receiver and the programme has not excluded it. Phase A marks this same study as supporting in the causal file while marking it as against in the literature and orthogonal files.",
+      "severity": "MAJOR",
+      "source_id": "PMID:36419386",
+      "verbatim_quote": "Depletion of macrophages and neutrophils abolished the anti‐tumour effects of SIRPα KO mice.",
+      "source_passage": "Depletion of macrophages and neutrophils abolished the anti‐tumour effects of SIRPα KO mice. (A) Schematic diagram of myeloid cell depletion and tumour engraftment in mice. (B) The growth curve of LLC cells after implantation, the volume and weight of resected tumours in six groups. Each group had three mice. (C) The population of infiltrating Ly6G+ NPs and Ly6C+ MPs was analysed by flow cytometry and quantified. (D) The population of inf",
+      "suggested_revision": "Re-specify the receiver as tumour-associated myeloid cells, and test the macrophage claim directly: in the CosMx data, score the CD47-SIRPA edge separately for macrophage and neutrophil neighbours of the same tumour cells, and in vivo use selective Ly6G versus clodronate depletion in separate arms (with adequate group sizes) to attribute the SIRPa effect to one lineage.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "PMID:36419386",
+          "weakness_type": "observational_misattribution_of_receiver_cell",
+          "critique_summary": "The same source is marked as supporting here and as contradicting in deep_lit_006 and deep_orth_005. Its own text assigns the effect jointly to macrophages and neutrophils, with three mice per group and no lineage-separating arm, and CD47 itself was never manipulated, so it cannot support a macrophage-specific receiver."
+        },
+        {
+          "target_claim_id": "deep_orth_009",
+          "target_source_id": "HPA:ENSG00000198053",
+          "weakness_type": "receiver_attribution_contradicted_by_own_text",
+          "critique_summary": "The claim states that the atlas does not single out macrophages and that neutrophils are the strongest expressers of SIRPA, which contradicts the designated receiver, yet it is left marked as supporting the mechanism."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The niche this programme belongs to is labelled as the tumour neutrophil border, but the one published spatial atlas of NSCLC that resolves this architecture finds that neutrophil-high tumour regions are macrophage-poor. In imaging mass cytometry of 198 TRACERx samples, the TS:Neutrophil high class covered 19 per cent of tumour cores and had lower infiltration of lymphocytes and macrophages in both the tumour nest and the stroma. A programme whose receiver is the macrophage is therefore being inferred in precisely the compartment where macrophages are least abundant, which raises the possibility that the inference is driven by a small number of macrophages at the niche margin, or by cells misassigned at the border. The same atlas does not measure CD47 or SIRPA, so it cannot adjudicate the axis itself, only the spatial premise.",
+      "severity": "MAJOR",
+      "source_id": "PMID:38581685",
+      "verbatim_quote": "with lower infiltration of TILs and Mφ in both the tumor nest and stroma",
+      "source_passage": "Finally, we observed a distinct TME class, TS:Neutrophil high, in 19% of tumor cores (n = 11 LUAD, 15 LUSC, 1 NSCLC-Other cores) with lower infiltration of TILs and Mφ in both the tumor nest and stroma and significant enrichment of neutrophils in the tumor nest or the stroma (TS) compared with tumor cores from other TME classes. Although the TME classes were defined for all histologic subtypes combined, LUSC cores were enriched for neutrophils in the tumor nest more frequently than LUAD cores (Supplementary Fig. S5D).",
+      "suggested_revision": "Report the macrophage density and the number of tumour-macrophage neighbour pairs inside this niche against the other niches of the same sample, and show that the programme's activity is not carried by a handful of border cells. If macrophages are sparse there, either reassign the receiver to neutrophils or move the programme to a macrophage-rich niche before promotion.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:38581685",
+          "weakness_type": "niche_recurrence_claimed_without_axis_measurement",
+          "critique_summary": "The claim uses this atlas to show that the neutrophil-rich archetype recurs, which it does, while the same atlas shows that the archetype is macrophage-poor. Recurrence of the niche is therefore evidence against, not for, a macrophage receiver in that niche."
+        },
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:35406573",
+          "weakness_type": "bulk_tissue_correlation_without_spatial_resolution",
+          "critique_summary": "A whole-section correlation of r=0.33 between tumour CD47 and SIRPa-positive macrophages in 98 cases says nothing about whether the two are adjacent, and nothing at all about the neutrophil border compartment in which this programme was called."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The functional evidence that tumour CD47 is a phagocytic brake rests largely on blocking antibodies, and that experimental design conflates receptor blockade with Fc-mediated opsonisation. In a systematic test, CRISPR knockout of CD47 did not enhance phagocytosis of lymphoma cells and abolished the pro-phagocytic effect of CD47 blockade, which the authors read as evidence that the blockade effect is in part Fc receptor engagement; in melanoma, blockade failed to promote anti-tumour responses or regression in vivo and resistance survived knockdown of 47 candidate don't-eat-me signals and CD47 knockout. The same conflation is visible in lung models, where Fcgamma receptor blockade largely removed the phagocytosis induced by anti-CD47 antibody. Independently, the 2026 NSCLC knockout study finds CD47's lung-cancer role to be cell-intrinsic ERK and EMT signalling with neither thrombospondin-1 nor integrin alphavbeta3 acting upstream, so tumour CD47 expression need not represent a trans signal to a macrophage at all.",
+      "severity": "MAJOR",
+      "source_id": "PMID:31205227",
+      "verbatim_quote": "CD47 knockout also did not enhance phagocytosis of lymphoma cells, but it eliminated the pro-phagocytic effect of CD47 blockade, suggesting that the pro-phagocytic effects of CD47 blockade are due in part to Fc receptor engagement",
+      "source_passage": "ement of known ‘eat me’ signals. Additionally, CD47 blockade failed to promote anti-melanoma immune responses or tumour regression in vivo. This melanoma resistance to phagocytosis was not mediated by soluble factors, and it was unaffected by siRNA-mediated knockdown of 47 prospective ‘don’t eat me’ signals or by CRISPR-Cas-mediated CD47 knockout. Unexpectedly, CD47 knockout also did not enhance phagocytosis of lymphoma cells, but it eliminated the pro-phagocytic effect of CD47 blockade, suggesting that the pro-phagocytic effects of CD47 blockade are due in part to Fc receptor engagement. From this study, we conclude that melanoma cells possess an evolutionarily conserved resistance to macrophage phagocytosis. Further investigation will be needed to overcome the mechanisms that mediate melanoma cell resistance to innate immunity.",
+      "suggested_revision": "Require at least one genetic test of the edge in lung tissue that does not use a blocking antibody: tumour CD47 knockout together with macrophage-restricted versus neutrophil-restricted Sirpa deletion, read out as phagocytosis in situ. Where antibody data are retained, they should be paired with an Fc-null or F(ab')2 control, and the Phase A claims built on antibody blockade should be labelled as compatible with an Fc-dependent mechanism.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:28484448",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Antibody-enabled phagocytosis of lung cancer lines and pre-coating of cells before engraftment in NOD/SCID mice, six per control group, is read as demonstration of the axis. Without an Fc-null control the result is equally explained by opsonisation, and the host lacks adaptive immunity."
+        },
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "PMID:28484448",
+          "weakness_type": "antibody_effect_conflated_with_receptor_blockade",
+          "critique_summary": "The same experiment supplies the causal claim for the CD47-to-macrophage step. Given that CD47 knockout alone does not enhance phagocytosis in the systematic test above, this is a weak basis for a directed signalling edge."
+        },
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:38483480",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Pleural-effusion surface CD47 and targeted-therapy-plus-anti-CD47 phagocytosis in oncogene-driven models are carried to a general tumour-to-macrophage conclusion. SIRPA was not perturbed, the context is driver-mutant disease, and the paper itself flags on-target erythrocyte toxicity as a limitation."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_causal_003": "The same source (PMID:36419386) is marked as against the mechanism in deep_lit_006 and deep_orth_005, and its own text assigns the SIRPa effect jointly to macrophages and neutrophils with CD47 never manipulated, so it does not support a macrophage-specific receiver.",
+    "deep_orth_008": "The claim's own text states that Human Protein Atlas protein evidence cannot attribute CD47 to the tumour cell rather than to macrophages or other cells, and records low cell type specificity with RNA detected in all cell types, which contradicts the specified tumour sender.",
+    "deep_orth_009": "The claim's own text states that the atlas does not single out macrophages and that neutrophils are the strongest expressers of SIRPA, which contradicts the specified macrophage receiver.",
+    "deep_causal_017": "The claim's own text establishes that CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4 and the downstream genes listed have no clinical candidate recorded in this indication, which is an absence of precedence and not support."
+  },
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "23_nsclc_cd47_sirpa_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "thrombospondin-1 TSP-1 binds CD47",
+      "surfactant protein ligand of SIRPalpha",
+      "SIGLEC1 binds sialylated glycans ligand",
+      "anaemia on-target toxicity CD47 blockade red blood cells",
+      "CD47 expressed on macrophages themselves not only tumour cells",
+      "SIRPalpha on neutrophils trogocytosis antibody",
+      "CD47 blockade no effect did not improve survival lung",
+      "neutrophils dominant myeloid cell tumour lung spatial",
+      "CD47 knockout insurmountable resistance phagocytosis melanoma",
+      "CD47 stromal deficiency promotes tumour progression angiogenesis",
+      "SIRPA expression higher in neutrophils than macrophages lung tumour",
+      "CD169 macrophages better prognosis antitumour",
+      "CD47 knockout eliminated pro-phagocytic effect Fc receptor engagement",
+      "CD47 ligand thrombospondin-1 did not induce CD47-dependent phospho-ERK NSCLC",
+      "CD47 present on the surface of all human and mammalian cells examined",
+      "Neutrophil high tumour cores lower infiltration of TILs and macrophages",
+      "magrolimab phase III failed primary endpoint discontinuation development program",
+      "Depletion of macrophages and neutrophils abolished the anti-tumour effects",
+      "cell-intrinsic CD47 signalling pleiotropic cell type-specific",
+      "ClinicalTrials.gov v2 query.intr=CD47 filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "ClinicalTrials.gov v2 query.intr=magrolimab filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "ClinicalTrials.gov v2 query.intr=evorpacept / lemzoparlimab / ligufalimab / SIRPalpha, stopped statuses",
+      "ClinicalTrials.gov v2 query.intr=CD47 OR magrolimab OR evorpacept OR SIRP with query.cond=non-small cell lung cancer",
+      "Europe PMC EXT_ID:32589946 (provenance of the Cellinker CD47 edges)"
+    ],
+    "era_strata": {
+      "2024_2026": 3,
+      "2019_2023": 2,
+      "pre_2019": 0,
+      "registry_record": 1,
+      "database_screen_2020": 1
+    },
+    "claims_returned": 7,
+    "claims_rejected_by_self": 3,
+    "notes": "Seven challenges, no CRITICAL: nothing found refutes the existence of a tumour CD47 to macrophage SIRPa signal in NSCLC, which is supported by genetic perturbation in mouse lung models, so the weaknesses are about attribution, identifiability, the receptor set and translatability rather than existence. ClinicalTrials.gov v2 was swept live by curl for CD47, magrolimab, evorpacept, lemzoparlimab, ligufalimab and SIRPalpha in stopped statuses: 25 stopped CD47-axis studies were returned and most are haematological malignancy trials or drug-class studies that do not test this axis in this indication, so they are not counted as evidence by number. Of the stop reasons, the great majority are explicitly business, strategy, accrual or drug supply (for example NCT02663518 'Pfizer decided terminating study for administrative reasons', NCT06438783 'This study was closed due to business reasons. Closure was not prompted by any safety or efficacy concerns.', NCT05626322 accrual, NCT04541017 and NCT04751383 'Drug supply issues'); only NCT05167409 and NCT05829434 name safety, and only NCT04313881, NCT05079230 and NCT03248479 name futility, all in indications other than NSCLC. Exactly one stopped trial is in this indication, NCT04827576 (ELEVATE Lung&UC), whose registry stop reason is business and whose publication states the closure was not driven by safety or futility. Self-rejected: (1) a challenge from PMID:27283989, CD47 deficiency in tumour stroma accelerating tumour progression through angiogenesis, because it concerns stromal and endothelial CD47 in a prostate model and does not bear on a tumour-to-macrophage edge in lung; (2) a challenge built on competing don't-eat-me ligands CD24 and PD-L1, because Phase A already reports it fairly in deep_causal_007; (3) a challenge from PMID:26322579 on dendritic-cell dependence of CD47 blockade, because Phase A already marks it as counter-evidence and it is not lung tissue. Not established: no study measures CD47 or SIRPA with spatial resolution inside a neutrophil-border niche in human NSCLC, so the spatial premise of the programme is untested rather than contradicted; and no direct binding or functional test of CD47 against SIGLEC1, SCN1B or PCSK4 exists in the retrieved literature. Undermind tools were not loaded for this role, since the counter-evidence needed was already in the local index and in the live registry; no tool was refused by permissions."
+  }
+}
