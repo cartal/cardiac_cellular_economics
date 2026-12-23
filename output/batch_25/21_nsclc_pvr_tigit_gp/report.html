@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: PVR_ligand_receptor_target_gene_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: PVR_ligand_receptor_target_gene_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Tumour</code> &rarr;
+            <code>PVR / CD226, TIGIT, CD96, PVRIG, NECTIN3, KIR2DL5A, NECTIN4</code> &rarr;
+            <code>CD8+T</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> non-small cell lung carcinoma (<code>EFO:0003060</code>, <code>MONDO:0005233</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">32 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">11 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>1912015d4138d0...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (32 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (11)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: PVR_ligand_receptor_target_gene_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: 5- Infiltrated tumor   |   Indication: non-small cell lung carcinoma (EFO:0003060 | MONDO:0005233)   |   Spec SHA-256: 1912015d4138</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Tumour (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">CD8+T (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Tumour</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">PVR</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">PVR -&gt; CD226 / TIGIT / CD96 / PVRIG / NECTIN3 / KIR2DL5A / NECTIN4</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: Phase A</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  records the phase 3 SKYSCRAPER-06 result</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  only as a failure to improve ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: Phase A</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  cites three stopped tiragolumab or</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  ociperlimab studies, all of the sam...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">CD8+T</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">CD226</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">TIGIT</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">CD96</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="940" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="982.0" y="365.025">A2M</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1032" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1074.0" y="365.025">ADM</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1124" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1166.0" y="365.025">AHNAK</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1216" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1258.0" y="365.025">ANKRD1</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="940" y="382"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="982.0" y="399.025">APP</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1032" y="382"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1074.0" y="399.025">AR</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1124" y="382"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1166.0" y="399.025">ARID5B</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1216" y="382"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1258.0" y="399.025">ASS1</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (5_to_10 donors): Niche-DE=1.00 (p=0.0009), Progression rho=0.66 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (32)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: 5- Infiltrated tumor <code>nanostring_cosmx_human_nsclc_5_infiltrated_tumor</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_21_nsclc_pvr_tigit_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66&rdquo;</li><li><code>PMID:35263569</code> (verified=True): &ldquo;However, the therapeutic benefit of either anti-PD-1 or anti-TIGIT was reduced or lost in Cd226−/− mice even though signaling via CD28 remained intact.&rdquo;</li><li><code>PMID:33053330</code> (verified=True): &ldquo;Mechanistically, tumor-derived CD155, the ligand for CD226, initiated phosphorylation of Y319 by Src kinases, thereby enabling ubiquitination of CD226 by CBL-B, internalization, and proteasomal degradation.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Tumour</strong> <code>CL:0001063</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (PVR) adjacent to CD8+T.</p>
+                <ul class="quote-list"><li><code>PMID:41735000</code> <span class="tag-ok">verified=True</span>: &ldquo;Reanalysis of the scRNA-seq dataset from 11 NSCLC samples (figure 1) showed that PVR expression was highest in tumor cells, moderate in macrophages, and nearly undetectable in lymphocyte subsets (online supplemental figure S1C).&rdquo;</li><li><code>PMID:37596248</code> <span class="tag-ok">verified=True</span>: &ldquo;Taken together, these data suggest TIGIT and CD226 co-expression is rare on immune cells within the tumour microenvironment and that CD155 is abundant on mAPCs for TIGIT-expressing T and NK cells to engage.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>CD8+T</strong> <code>CL:0000625</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing CD226, TIGIT, CD96, PVRIG, NECTIN3, KIR2DL5A, NECTIN4 with intrinsic PVR_ligand_receptor_target_gene_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:41735000</code> <span class="tag-ok">verified=True</span>: &ldquo;Reanalysis of the scRNA-seq dataset from 11 NSCLC samples (figure 1) showed that PVR expression was highest in tumor cells, moderate in macrophages, and nearly undetectable in lymphocyte subsets (online supplemental figure S1C).&rdquo;</li><li><code>PMID:38418879</code> <span class="tag-ok">verified=True</span>: &ldquo;Notably, biomarker analysis of CITYSCAPE revealed that the improved therapeutic benefit of tiragolumab combination treatment was concentrated in tumours with high pretreatment levels of macrophages, monocytes and Treg cells.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: PVR_ligand_receptor_target_gene_GP <code>ligand_receptor_target_gene_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>PVR</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41735000, verified=True] &ldquo;Reanalysis of the scRNA-seq dataset from 11 NSCLC samples (figure 1) showed that PVR expression was highest in tumor cells, moderate in macrophages, and nearly undetectable in lymphocyte subsets (online supplemental figure S1C).&rdquo;</span></li><li><strong>CD226</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41735000, verified=True] &ldquo;Reanalysis of the scRNA-seq dataset from 11 NSCLC samples (figure 1) showed that PVR expression was highest in tumor cells, moderate in macrophages, and nearly undetectable in lymphocyte subsets (online supplemental figure S1C).&rdquo;</span></li><li><strong>TIGIT</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41735000, verified=True] &ldquo;Reanalysis of the scRNA-seq dataset from 11 NSCLC samples (figure 1) showed that PVR expression was highest in tumor cells, moderate in macrophages, and nearly undetectable in lymphocyte subsets (online supplemental figure S1C).&rdquo;</span></li><li><strong>CD96</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:32043568, verified=True] &ldquo;Crosslinking of CD96 on human or mouse CD8 + T cells induced activation, effector cytokine production, and proliferation.&rdquo;</span></li><li><strong>PVRIG</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:30659054, verified=True] &ldquo;The inhibitory effect of PVRL2 was mediated by PVRIG and not TIGIT, demonstrating that the PVRIG-PVRL2 pathway is a nonredundant signaling node.&rdquo;</span></li><li><strong>NECTIN3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/PVR, verified=True] &ldquo;PVR	CD226	ligand_to_receptor	True	False	14&rdquo;</span></li><li><strong>KIR2DL5A</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/PVR, verified=True] &ldquo;PVR	CD226	ligand_to_receptor	True	False	14&rdquo;</span></li><li><strong>NECTIN4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:32503945, verified=True] &ldquo;TIGIT but not DNAM1, CD112R or CD96—interacts with Nectin4.&rdquo;</span></li><li><strong>A2M</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>ADM</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>AHNAK</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>ANKRD1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>APP</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000142192, verified=True] &ldquo;tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=13&rdquo;</span></li><li><strong>AR</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000169083, verified=True] &ldquo;tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [GO CC med conf]; PR [Advanced Clinical, Literature, UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; clinical candidates n=40&rdquo;</span></li><li><strong>ARID5B</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>ASS1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>ATF3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BAMBI</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BAX</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BCL2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BCL2L1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BCL2L11</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BCL3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BCL6</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BDNF</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BHLHE40</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BIRC3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BIRC5</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BMP4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BRCA1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BTG1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li><li><strong>BTG2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_21_nsclc_pvr_tigit_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (32 genes):</strong> PVR, CD226, TIGIT, CD96, PVRIG, NECTIN3, KIR2DL5A, NECTIN4, A2M, ADM, AHNAK, ANKRD1, APP, AR, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2</p>
+        <p><strong>Protein Asymmetric Boost:</strong> False &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">The asymmetric weighting does not apply: PVR is a membrane-anchored juxtacrine ligand (HPA lists plasma membrane location and an approved IHC antibody), not a secreted paracrine ligand, so no boost is given and protein absence would not have been excused. Protein evidence is present for PVR on tumour cells (PMID:34102454 IHC in 84 lung adenocarcinoma segments; PMID:20331633 IHC, 43 of 63 tumours) and for TIGIT on CD8+ TILs (PMID:38279870, flow cytometry and IHC, 441 cases). HPA gives protein-level evidence for PVR, CD226 (T cells in lung) and CD96 (enhanced IHC, lymphoid tissue enriched); PVRIG IHC reliability is uncertain; TIGIT has no HPA antibody and protein reads &#x27;Not detected&#x27; in HPA tissue, which is a data gap, not a negative. CPTAC/PDC and PaxDb are refused by network policy and are reported as a gap, not a negative result. HPA prognostic and TCGA-derived subsections were not used.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell and spatial transcriptome characterize coinhibitory cell-cell communications during histological progression of lung adenocarcinoma.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a scRNA-seq re-analysis of six lung adenocarcinoma samples, the PVR-TIGIT tumour-to-T-cell interaction gained significance in the solid growth pattern relative to the lepidic pattern, so the module&#x27;s axis recurs in an independent published single-cell atlas (small n, CellPhoneDB inference only).</p>
+          <p class="quote-box"><code>PMID:39474422</code> (verified=True, confidence=0.70):
+          &ldquo;In contrast to the lepidic pattern, the solid pattern exhibited increased significance of two additional receptor-ligand interactions, PDCD1-CD274 (PD1-PDL1) and PVR-TIGIT, between tumor cells and T cells.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Combining TIGIT blockade with IL-15 stimulation is a promising immunotherapy strategy for lung adenocarcinoma.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>By flow cytometry in lung adenocarcinoma, TIGIT+ CD8+ T cells were enriched intratumourally, whereas CD96+ and CD226+ CD8+ T cells did not change across regions: protein-level support for TIGIT as the receptor on infiltrating CD8+ T cells, but no tumour enrichment of the CD96 and CD226 arms.</p>
+          <p class="quote-box"><code>PMID:38279870</code> (verified=True, confidence=0.75):
+          &ldquo;Furthermore, the percentage of TIGIT+CD8+ T cells was notably higher in intratumoural tissues compared to the peritumoural and normal tissues, whereas the percentage of CD96+ and CD226+ CD8+ T cells remained relatively stable across different regions (Figure 1D).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatial distribution of immune checkpoint proteins in histological subtypes of lung adenocarcinoma.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Immunohistochemistry on 84 lung adenocarcinoma segments showed PVR protein on tumour cells, highest in papillary, solid and micropapillary growth patterns and not in non-neoplastic tissue, which supports tumour cells as the PVR sender at protein level (single-centre, heterogeneous staining).</p>
+          <p class="quote-box"><code>PMID:34102454</code> (verified=True, confidence=0.70):
+          &ldquo;In the acinar, solid, papillary, and micropapillary growth patterns, for instance, Nectin-2 and PVR were significantly higher expressed compared to PD-L1 (Fig. 4).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Overexpression of Necl-5 correlates with unfavorable prognosis in patients with lung adenocarcinoma.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A pre-2019 immunohistochemical series of 63 resected lung adenocarcinomas found strong Necl-5 (PVR) expression by cancer cells in 43 tumours, an early abstract-level protein observation that tumour cells carry the ligand.</p>
+          <p class="quote-box"><code>PMID:20331633</code> (verified=True, confidence=0.55):
+          &ldquo;A strong expression of Necl-5 by cancer cells was observed in 43 of the 63 tumors.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A Phase II Study of Stereotactic Ablative Radiotherapy plus Atezolizumab plus Tiragolumab in Treatment-Naïve Patients with Advanced Non-Small Cell Lung Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Single-cell profiling of NSCLC before and after SBRT plus atezolizumab plus tiragolumab found TIGIT expression highest in exhausted and progenitor-exhausted CD8 T-cell subsets (n=5 patients), consistent with CD8+ T cells as a TIGIT-bearing receiver in the tumour.</p>
+          <p class="quote-box"><code>PMID:42008740</code> (verified=True, confidence=0.70):
+          &ldquo;To evaluate target engagement, expression of TIGIT and PDCD1, the targets of tiragolumab and atezolizumab, was the highest in exhausted CD8 T-cell (TEX) and TPEX subsets (Fig. 2F).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Anti-TIGIT antibody improves PD-L1 blockade through myeloid and T&amp;lt;sub&amp;gt;reg&amp;lt;/sub&amp;gt; cells.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In preclinical models and clinical samples, the benefit of anti-TIGIT with PD-L1 blockade appeared to run through macrophages and other myeloid cells rather than direct CD8+ T-cell checkpoint release, which argues that tumour PVR to CD8+ TIGIT is not the sole functional route.</p>
+          <p class="quote-box"><code>PMID:38418879</code> (verified=True, confidence=0.60):
+          &ldquo;Our data suggested macrophages and other myeloid cells might mediate the effects of anti-TIGIT antibodies on the anti-tumour T cell response.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>SKYSCRAPER-01: Tiragolumab in Combination With Atezolizumab in Previously Untreated PD-L1-High, Locally Advanced, Unresectable or Metastatic Non-Small Cell Lung Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In the phase III SKYSCRAPER-01 trial of PD-L1-high NSCLC, adding tiragolumab to atezolizumab gave no significant progression-free or overall survival benefit, so the programme&#x27;s PVR-TIGIT axis recurs in tissue but blockade did not translate clinically.</p>
+          <p class="quote-box"><code>PMID:42507968</code> (verified=True, confidence=0.80):
+          &ldquo;Tiragolumab plus atezolizumab did not demonstrate a statistically significant INV-PFS or OS benefit over atezolizumab in patients with previously untreated PD-L1–high NSCLC.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: PVR (CD155) gene record</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core data give PVR protein-level evidence with an approved immunohistochemistry antibody and a plasma membrane location; PVR RNA is broadly expressed with low cell-type specificity, so the sender attribution to tumour cells is not contradicted but also not resolved by HPA.</p>
+          <p class="quote-box"><code>HPA:ENSG00000073008</code> (verified=True, confidence=0.60):
+          &ldquo;Evidence: Evidence at protein level. Reliability (IH): Approved. Subcellular location: Nucleoplasm, Vesicles, Plasma membrane.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: CD226 (DNAM-1) gene record</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core data give CD226 protein-level evidence with supported immunohistochemistry and immunofluorescence antibodies, and lung single-cell enrichment in T cells, so the receptor is present on T cells in lung tissue at the HPA level.</p>
+          <p class="quote-box"><code>HPA:ENSG00000150637</code> (verified=True, confidence=0.60):
+          &ldquo;RNA tissue cell type enrichment: Lung - T-cells.&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Phase A records the phase 3 SKYSCRAPER-06 result only as a failure to improve outcomes. The trial was in fact directionally adverse in both primary endpoints (investigator-assessed PFS hazard ratio 1.27, 95% CI 1.02 to 1.57; overall survival hazard ratio 1.33) and carried a higher crude incidence of grade 5 adverse events in the tiragolumab arm (10.1% versus 5.9%), with no benefit in any biomarker-defined subset including PD-L1-high tumours. The trial report itself states that the rates of treatment-related grade 5 events were similar between arms and that no new or unexpected safety signals were identified, so this is an efficacy detriment with an unexplained excess of fatal events rather than a documented drug-attributable mortality signal; either way the programme&#x27;s three Phase A statements of this trial understate the result, and a NicheCompass programme nominating tumour PVR to CD8+ T cell TIGIT as a therapeutic axis in this exact indication must answer a randomised result that points the wrong way.</p>
+              <p class="quote-box"><code>PMID:43113308</code> (verified=True):
+              &ldquo;reported negative outcomes for progression-free survival (HR 1.27) and overall survival (HR 1.33), with more grade 5 adverse events (10.1% vs 5.9%)&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Restate the programme as a descriptive niche signalling module rather than a therapeutic axis, and require any promotion to specify a biomarker-defined receiver population (for example CD226-competent, TIGIT-high CD8+ T cells in the infiltrated niche) in which the axis has not yet been tested clinically. Report the SKYSCRAPER-06 hazard ratios and the grade 5 imbalance explicitly in the Phase A claims rather than the phrase &#x27;did not improve outcomes&#x27;.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Phase A cites three stopped tiragolumab or ociperlimab studies, all of the same two antibodies. A live ClinicalTrials.gov v2 re-check on 23 December 2026 confirms that the futility finding replicates across an independent sponsor and an independent anti-TIGIT antibody: KEYVIBE-007 (NCT05226598), a randomised phase 3 study of pembrolizumab/vibostolimab coformulation plus chemotherapy versus pembrolizumab plus chemotherapy in metastatic non-small cell lung cancer, sponsor Merck Sharp and Dohme, enrolment 739, is TERMINATED with the registry&#x27;s own wording &#x27;MK-7684A-007 was terminated early due to futility&#x27;. Set against it, the same sweep returned stops whose reasons are business, strategy or accrual rather than safety or futility, and which must not be counted as evidence about this axis: NCT05791097 is WITHDRAWN at enrolment 0 for a &#x27;Business decision, not driven by safety concerns&#x27;; NCT04738487 (KEYVIBE-003, vibostolimab, enrolment 1264) is TERMINATED for &#x27;Business Reasons&#x27;; NCT04866017 (ociperlimab after chemoradiotherapy, enrolment 63) is TERMINATED by a sponsor decision stated as &#x27;not driven by safety concerns as no new safety signals have been observed in the ociperlimab program&#x27;, with no efficacy reason given; NCT05757492 (CHS-006, phase 1, enrolment 22) was terminated &#x27;for strategic reasons (not for safety concerns)&#x27;; NCT04585815 was terminated for portfolio re-prioritisation; NCT04832854 (perioperative tiragolumab, enrolment 50) was terminated because phase 3 data on competing perioperative regimens became available; and NCT06267001 was terminated consequentially on SKYSCRAPER-06 rather than on its own result. NCT04308785, returned by the same query, is limited-stage small cell lung cancer, so it is outside this indication. Corrected, the registry sweep rests on two independent efficacy-driven stops in this indication, KEYVIBE-007 (vibostolimab, futility) and NCT04746924 (ociperlimab, &#x27;lack of efficacy and not driven by safety concerns&#x27;), alongside the two reported negative tiragolumab phase 3 read-outs, and not on the number of matched records.</p>
+              <p class="quote-box"><code>NCT05226598</code> (verified=True):
+              &ldquo;whyStopped: MK-7684A-007 was terminated early due to futility.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Treat clinical non-translation of TIGIT blockade in non-small cell lung carcinoma as replicated across tiragolumab, ociperlimab and vibostolimab, count only the efficacy-driven stops and state the business, strategic and competitor-driven stops as uninformative, and require the programme to state what it predicts that these trials did not test, for example a spatially defined infiltrated niche or a CD226-intact receiver, before the axis is promoted as actionable.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>No Phase A claim addresses the receiver-cell safety blind spot specific to this axis: the clinically tested anti-TIGIT antibodies are Fc effector-competent, and Fc gamma receptor engagement depletes TIGIT-high cells. Because the programme designates TIGIT-bearing CD8+ T cells in the infiltrated niche as the receiver, and single-cell work in this very indication puts the highest TIGIT expression on exhausted and progenitor-exhausted CD8+ T cells (Phase A claim deep_orth_006), the intervention that the programme implies may remove the receiver population rather than release it. A 2026 review of the field (PMID:42654087) frames the same Fc format as a dilemma between beneficial regulatory T cell depletion and the loss of exhausted but potentially reinvigoratable antitumour T cells, so the mechanism is double-edged rather than simply harmful, and the quoted liability is explicitly &#x27;of unknown significance&#x27; with no demonstration of receiver depletion in non-small cell lung carcinoma patients. The weakness is therefore that the programme&#x27;s own supporting evidence doubles as a hazard argument and that no Phase A claim, in any of the three files, records a safety or harm dimension at all.</p>
+              <p class="quote-box"><code>PMID:35817517</code> (verified=True):
+              &ldquo;TIGIT mAbs with an effector-competent Fc can induce myeloid cell activation, and some have demonstrated effector T cell depletion, which carries a clinical liability of unknown significance.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Before promotion, require an explicit statement of which cells an intervention on this axis would deplete versus release, and a counter-experiment comparing Fc-silent and Fc-competent TIGIT blockade on the abundance and function of TIGIT-high CD8+ T cells in the infiltrated niche, read out by spatial profiling rather than bulk response.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme nominates PVR as the sole mediating ligand for seven receptors, but CD112 (Nectin-2, NECTIN2 or PVRL2) is a second nectin-family ligand shared by TIGIT and by the activating receptor CD226, is expressed on tumour cells and broadly in lung tissue, and is the exclusive ligand of PVRIG. Nothing in Phase A controls for this collinearity: NECTIN2 and PVR are co-expressed on tumour cells, so a niche-level PVR to receptor association cannot be separated from a NECTIN2 to receptor association, and the fixture for this programme records no gene list for the 960-plex CosMx panel, so whether NECTIN2 was even measurable here cannot be checked from the material supplied. Phase A notes the PVRIG problem (deep_causal_008) and the Nectin-4 problem (deep_causal_009) but does not draw the general consequence that the ligand term of the programme is under-specified.</p>
+              <p class="quote-box"><code>PMID:35008385</code> (verified=True):
+              &ldquo;TIGIT has three ligands, CD155 (poliovirus receptor or PVR), CD112 (Nectin-2), and CD113.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-fit the programme with NECTIN2 included as a competing sender-side ligand and report whether the PVR to receptor coefficients survive; state explicitly whether NECTIN2 is present in the 960-plex panel, and if it is absent say so as a measurement limitation and downgrade the ligand attribution from PVR specifically to the nectin ligand family.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Two of the seven nominated receptors are not CD8+ T cell receptors for tumour PVR at all, and their OmniPath edges look like artefacts of how the prior mask is built. NECTIN3 (PVRL3, CD113) interacts with PVR in a way that reduces PVR surface availability, which is a cis or trans adhesion interaction opposite in effect to ligand-driven receptor engagement, and NECTIN4 (PVRL4) is itself a TIGIT ligand almost restricted to tumour cells, so the PVR to NECTIN4 edge points sender to sender rather than sender to receiver. Both edges carry OmniPath curation effort 10 and 1 respectively with no sign, and neither is placed on CD8+ T cells by any Phase A claim. Phase A&#x27;s deep_causal_009 reaches the NECTIN4 point as a competing ligand but leaves both genes standing in the receptor list.</p>
+              <p class="quote-box"><code>PMID:37345049</code> (verified=True):
+              &ldquo;Additionally, PVRL3 interacts with PVR and downregulates its surface expression and availability for receptor binding [9]. TIGIT also binds PVRL4 (Nectin-4), a TIGIT-specific ligand almost exclusively expressed on tumor cells [10].&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Drop NECTIN3 and NECTIN4 from the receiver-side receptor set, reclassify NECTIN4 as a competing tumour-side TIGIT ligand and NECTIN3 as a modifier of PVR surface availability on the sender, and re-score the programme on the remaining receptors (CD226, TIGIT, CD96, PVRIG, KIR2DL5A) only.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme fixes the sender as the tumour cell, but CD155 is the dominant TIGIT ligand precisely because it is broadly expressed on antigen-presenting cells, macrophages and dendritic cells as well as tumour cells and non-haematopoietic tissue. Phase A&#x27;s own claims already pull apart on this point: deep_lit_001 puts PVR highest on tumour cells but moderate on macrophages, deep_lit_004 finds CD155 abundant on myeloid antigen-presenting cells, and deep_orth_009 concedes that HPA shows PVR with low cell-type specificity. In a CosMx niche labelled &#x27;infiltrated tumour&#x27;, tumour cells and myeloid cells are spatially interleaved by definition, so a spot-level or neighbourhood-level PVR signal cannot be assigned to the tumour cell without segmentation-level validation. The sender attribution is therefore an observational inference that no Phase A claim tests directly in NSCLC tissue at single-cell protein resolution.</p>
+              <p class="quote-box"><code>PMID:42654087</code> (verified=True):
+              &ldquo;CD155 is the dominant and highest-affinity binding partner and is widely expressed on antigen-presenting cells, tumor cells, macrophages, DCs, and several non-hematopoietic tissues.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Validate the sender by co-staining PVR with a tumour marker and a myeloid marker on the same NSCLC sections and reporting the per-cell fraction of PVR signal in each compartment within the infiltrated niche; until that is done, state the sender as &#x27;tumour and myeloid cells of the infiltrated niche&#x27; rather than &#x27;Tumour&#x27;.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme asserts 24 downstream transcriptional targets in the receiver cell (A2M, ADM, AHNAK, ANKRD1, APP, AR, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2), all from the NicheNet_v2 prior mask and forming an unbroken alphabetical run from A2M to BTG2; the fixture&#x27;s own provenance block records 258 genes in the mask and 32 in the fixture, so this is the signature of a truncated prior list rather than a selected gene set. Not one Phase A claim in any of the three files provides evidence linking PVR or TIGIT engagement to any of these genes in CD8+ T cells; the only claim that names them, deep_causal_018, states that they have no clinical candidate in this indication. The proximal signalling downstream of TIGIT is itself unresolved: in the most careful mechanistic study available, ligation of TIGIT reduced cytokine secretion through its ITT-like motif yet produced no significant change in CD3 zeta, Zap70, LAT, ERK1/2, AKT or I kappa B alpha phosphorylation, so there is no established route from receptor engagement to a transcriptional programme of this kind. The target list is also sign-incoherent as specified: the same 24 genes are asserted downstream of an activating receptor (CD226, which OmniPath and SIGNOR both record as stimulated by PVR and which Phase A&#x27;s own deep_lit_003 and deep_causal_010 show is required for therapeutic benefit) and of inhibitory receptors (TIGIT, PVRIG), and Phase A&#x27;s deep_lit_013 shows CD96 crosslinking activates rather than inhibits CD8+ T cells. One unsigned programme score summed over receptors of opposite sign cannot distinguish activation from inhibition of the receiver.</p>
+              <p class="quote-box"><code>PMID:37596248</code> (verified=True):
+              &ldquo;Thus, the signalling cascade downstream of TIGIT in Jurkat cells remains unclear.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Treat the downstream target list as unevidenced prior recovery and either drop it or test it directly: profile CD8+ T cells after PVR-Fc ligation or TIGIT blockade and report which, if any, of the 24 genes move, with the alphabetical truncation of the list (258 mask genes reduced to 32 in the fixture) disclosed as a prior-mask artefact rather than a finding. Separately, split the programme by receptor sign, so that the activating CD226 arm and the inhibitory TIGIT, CD96 and PVRIG arms are not scored as one module.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The KIR2DL5A arm of the programme is supported only in natural killer cells. The study that established PVR as the KIR2DL5 ligand characterised binding and blockade in NK cells and showed that depletion of PVR on tumour cells abolished KIR2DL5-mediated inhibition of NK cytotoxicity; although KIR2DL5 protein was also detected on peripheral blood CD8+ T cells, no functional consequence was demonstrated in CD8+ T cells, let alone in tumour-infiltrating ones. KIR2DL5A is additionally a copy-number-variable KIR locus and has no Ensembl identifier in this programme&#x27;s fixture, so neither Open Targets tractability nor a protein-level check was possible for it. Assigning this receptor to CD8+ T cells in an NSCLC niche is therefore an extrapolation from NK biology.</p>
+              <p class="quote-box"><code>PMID:36377656</code> (verified=True):
+              &ldquo;KIR2DL5 was selectively bound by PVR, but not by CD112 (also known as nectin-2), another ligand for TIGIT and DNAM-1 in the nectin/nectin-like family&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Mark the KIR2DL5A arm as NK-attributed and untested in CD8+ T cells, and either exclude it from the receiver set or support it with a CD8+ T cell functional assay and with genotype-aware detection given the copy-number variability of the locus.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT04746924: A Study of Ociperlimab With Tislelizumab Compared to Pembrolizumab in Participants With Untreated Lung Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT04746924</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: This decision was conducted by the sponsor based on lack of efficacy and not driven by safety concerns.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT04746924 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT04585815: Study of Immunotherapy (Sasanlimab) in Combination With Targeted Therapies in People With Advanced Non-small Cell Lung Cancer (NSCLC) (Landscape 1011 Study)</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT04585815</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Study was terminated due to portfolio re-prioritization and strategic considerations. The decision was not based on any safety concerns and/or regulatory interactions&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT04585815 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT05757492: Study to Evaluate Safety and PK of CHS-006 in Combination With Toripalimab in Patients With Advanced Solid Tumors</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT05757492</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: The study was terminated for strategic reasons (not for safety concerns)&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT05757492 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>2</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 3, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 11, &#x27;full_text_xml_sources&#x27;: 1, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 3 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "PVR", "ensembl_id": "ENSG00000073008", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41735000", "source_type": "pubmed", "title": "Specific depletion of TIGIT<sup>high<\/sup> CD226<sup>-<\/sup> clonally expanded intratumoral Tregs defines safe and effective TIGIT targeting.", "claim_text": "Re-analysis of single-cell data from 11 NSCLC samples places PVR mainly on tumour cells (moderate on macrophages, almost none on lymphocytes), consistent with a tumour-cell sender; the same study attributes anti-TIGIT benefit to Treg depletion rather than direct CD8 release.", "verbatim_quote": "Reanalysis of the scRNA-seq dataset from 11 NSCLC samples (figure 1) showed that PVR expression was highest in tumor cells, moderate in macrophages, and nearly undetectable in lymphocyte subsets (online supplemental figure S1C).", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "PMID:38418879", "source_type": "pubmed", "title": "Anti-TIGIT antibody improves PD-L1 blockade through myeloid and T<sub>reg<\/sub> cells.", "claim_text": "In CITYSCAPE biomarker analysis, tiragolumab plus atezolizumab benefit tracked macrophage, monocyte and Treg signatures, with Fc-gamma receptor and myeloid dependence in mice, so benefit is not shown to arise from direct tumour PVR to CD8 T cell release.", "verbatim_quote": "Notably, biomarker analysis of CITYSCAPE revealed that the improved therapeutic benefit of tiragolumab combination treatment was concentrated in tumours with high pretreatment levels of macrophages, monocytes and Treg cells.", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:35263569", "source_type": "pubmed", "title": "Mechanistic convergence of the TIGIT and PD-1 inhibitory pathways necessitates co-blockade to optimize anti-tumor CD8+ T\u00a0cell responses.", "claim_text": "In mice, the therapeutic benefit of anti-TIGIT or anti-PD-1 was reduced or lost without CD226, indicating that PVR-family co-stimulation through CD226 on T cells is required for the effect of TIGIT blockade (mouse and cell-line system, NSCLC trial samples used only for biomarker association).", "verbatim_quote": "However, the therapeutic benefit of either anti-PD-1 or anti-TIGIT was reduced or lost in Cd226\u2212/\u2212 mice even though signaling via CD28 remained intact.", "verified": true, "circularity": null, "confidence": 0.75}]}, {"symbol": "CD226", "ensembl_id": "ENSG00000150637", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41735000", "source_type": "pubmed", "title": "Specific depletion of TIGIT<sup>high<\/sup> CD226<sup>-<\/sup> clonally expanded intratumoral Tregs defines safe and effective TIGIT targeting.", "claim_text": "Re-analysis of single-cell data from 11 NSCLC samples places PVR mainly on tumour cells (moderate on macrophages, almost none on lymphocytes), consistent with a tumour-cell sender; the same study attributes anti-TIGIT benefit to Treg depletion rather than direct CD8 release.", "verbatim_quote": "Reanalysis of the scRNA-seq dataset from 11 NSCLC samples (figure 1) showed that PVR expression was highest in tumor cells, moderate in macrophages, and nearly undetectable in lymphocyte subsets (online supplemental figure S1C).", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "PMID:35263569", "source_type": "pubmed", "title": "Mechanistic convergence of the TIGIT and PD-1 inhibitory pathways necessitates co-blockade to optimize anti-tumor CD8+ T\u00a0cell responses.", "claim_text": "In mice, the therapeutic benefit of anti-TIGIT or anti-PD-1 was reduced or lost without CD226, indicating that PVR-family co-stimulation through CD226 on T cells is required for the effect of TIGIT blockade (mouse and cell-line system, NSCLC trial samples used only for biomarker association).", "verbatim_quote": "However, the therapeutic benefit of either anti-PD-1 or anti-TIGIT was reduced or lost in Cd226\u2212/\u2212 mice even though signaling via CD28 remained intact.", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "PMID:37596248", "source_type": "pubmed", "title": "TIGIT can inhibit T cell activation via ligation-induced nanoclusters, independent of CD226 co-stimulation.", "claim_text": "In dissociated renal and lung tumours, TIGIT and CD226 were seldom co-expressed on T cells and CD155 was abundant on myeloid antigen-presenting cells, which argues that the PVR sender need not be the tumour cell and that competition between receptors on one cell is not the only route.", "verbatim_quote": "Taken together, these data suggest TIGIT and CD226 co-expression is rare on immune cells within the tumour microenvironment and that CD155 is abundant on mAPCs for TIGIT-expressing T and NK cells to engage.", "verified": true, "circularity": null, "confidence": 0.75}]}, {"symbol": "TIGIT", "ensembl_id": "ENSG00000181847", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41735000", "source_type": "pubmed", "title": "Specific depletion of TIGIT<sup>high<\/sup> CD226<sup>-<\/sup> clonally expanded intratumoral Tregs defines safe and effective TIGIT targeting.", "claim_text": "Re-analysis of single-cell data from 11 NSCLC samples places PVR mainly on tumour cells (moderate on macrophages, almost none on lymphocytes), consistent with a tumour-cell sender; the same study attributes anti-TIGIT benefit to Treg depletion rather than direct CD8 release.", "verbatim_quote": "Reanalysis of the scRNA-seq dataset from 11 NSCLC samples (figure 1) showed that PVR expression was highest in tumor cells, moderate in macrophages, and nearly undetectable in lymphocyte subsets (online supplemental figure S1C).", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "PMID:38418879", "source_type": "pubmed", "title": "Anti-TIGIT antibody improves PD-L1 blockade through myeloid and T<sub>reg<\/sub> cells.", "claim_text": "In CITYSCAPE biomarker analysis, tiragolumab plus atezolizumab benefit tracked macrophage, monocyte and Treg signatures, with Fc-gamma receptor and myeloid dependence in mice, so benefit is not shown to arise from direct tumour PVR to CD8 T cell release.", "verbatim_quote": "Notably, biomarker analysis of CITYSCAPE revealed that the improved therapeutic benefit of tiragolumab combination treatment was concentrated in tumours with high pretreatment levels of macrophages, monocytes and Treg cells.", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:35263569", "source_type": "pubmed", "title": "Mechanistic convergence of the TIGIT and PD-1 inhibitory pathways necessitates co-blockade to optimize anti-tumor CD8+ T\u00a0cell responses.", "claim_text": "In mice, the therapeutic benefit of anti-TIGIT or anti-PD-1 was reduced or lost without CD226, indicating that PVR-family co-stimulation through CD226 on T cells is required for the effect of TIGIT blockade (mouse and cell-line system, NSCLC trial samples used only for biomarker association).", "verbatim_quote": "However, the therapeutic benefit of either anti-PD-1 or anti-TIGIT was reduced or lost in Cd226\u2212/\u2212 mice even though signaling via CD28 remained intact.", "verified": true, "circularity": null, "confidence": 0.75}]}, {"symbol": "CD96", "ensembl_id": "ENSG00000153283", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:32043568", "source_type": "pubmed", "title": "CD96 functions as a co-stimulatory receptor to enhance CD8+ T\u00a0cell activation and effector responses.", "claim_text": "Crosslinking CD96 on human or mouse CD8 T cells induced activation and cytokine production, opposite in sign to the inhibitory role usually assumed for PVR-CD96 (abstract only).", "verbatim_quote": "Crosslinking of CD96 on human or mouse CD8 + T cells induced activation, effector cytokine production, and proliferation.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "PMID:42658188", "source_type": "pubmed", "title": "A Phase I First-Time-in-Human, Open-label Study of Nelistotug Administered to Patients with Advanced Solid Tumors.", "claim_text": "First-in-human nelistotug (anti-CD96) produced no confirmed responses in the reported monotherapy and triplet arms, so CD96 blockade has no clinical evidence of benefit yet in a mixed solid-tumour population.", "verbatim_quote": "In arms A and F, there were no confirmed responses.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:43054156", "source_type": "pubmed", "title": "CD226 overexpression restrains NK92-associated IL-22 and limits an IL-22RA1-pSTAT3-CD155 circuit in the NSCLC tumor microenvironment.", "claim_text": "In an NSCLC and Lewis lung carcinoma model the PVR-CD226 axis was studied in NK cells, not CD8 T cells; the authors state the outcome depends on receptor availability and competing inhibitory receptors (TIGIT, CD96) and cellular context, so the receiver attribution to CD8 T cells is not tested here.", "verbatim_quote": "In a CD226-competent NK cell, CD155 recognition can contribute to tumor-cell killing; however, sustained CD155 exposure can reduce CD226 availability, while increased CD155 may simultaneously favor inhibitory signaling through competing receptors.", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "PVRIG", "ensembl_id": "ENSG00000213413", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:30659054", "source_type": "pubmed", "title": "PVRIG and PVRL2 Are Induced in Cancer and Inhibit CD8<sup>+<\/sup> T-cell Function.", "claim_text": "PVRIG inhibits CD8 T cells through PVRL2 (NECTIN2), not PVR, so PVRIG is a parallel pathway and not a receptor for tumour PVR (abstract only).", "verbatim_quote": "The inhibitory effect of PVRL2 was mediated by PVRIG and not TIGIT, demonstrating that the PVRIG-PVRL2 pathway is a nonredundant signaling node.", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "PMID:30659054", "source_type": "pubmed", "title": "PVRIG and PVRL2 Are Induced in Cancer and Inhibit CD8&lt;sup&gt;+&lt;/sup&gt; T-cell Function.", "claim_text": "PVRIG inhibits CD8 T cells through PVRL2 (Nectin-2) and not through PVR/TIGIT: PVRIG-PVRL2 and TIGIT-PVR are nonredundant pathways, so the OmniPath PVR to PVRIG edge is not supported and PVRL2 is a competing ligand on tumour cells.", "verbatim_quote": "The inhibitory effect of PVRL2 was mediated by PVRIG and not TIGIT, demonstrating that the PVRIG-PVRL2 pathway is a nonredundant signaling node.", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "OmniPath:interactions/PVR", "source_type": "database", "title": "OmniPath ligand-receptor edges for PVR (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 7 directed edges from PVR to the programme receptors; 2 are stimulatory (CD226, TIGIT) and 5 carry no sign (CD96, KIR2DL5A, NECTIN3, NECTIN4, PVRIG). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "PVR\tCD226\tligand_to_receptor\tTrue\tFalse\t14", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "NECTIN3", "ensembl_id": "ENSG00000177707", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/PVR", "source_type": "database", "title": "OmniPath ligand-receptor edges for PVR (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 7 directed edges from PVR to the programme receptors; 2 are stimulatory (CD226, TIGIT) and 5 carry no sign (CD96, KIR2DL5A, NECTIN3, NECTIN4, PVRIG). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "PVR\tCD226\tligand_to_receptor\tTrue\tFalse\t14", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "KIR2DL5A", "ensembl_id": "", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/PVR", "source_type": "database", "title": "OmniPath ligand-receptor edges for PVR (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 7 directed edges from PVR to the programme receptors; 2 are stimulatory (CD226, TIGIT) and 5 carry no sign (CD96, KIR2DL5A, NECTIN3, NECTIN4, PVRIG). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "PVR\tCD226\tligand_to_receptor\tTrue\tFalse\t14", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "NECTIN4", "ensembl_id": "ENSG00000143217", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:32503945", "source_type": "pubmed", "title": "Nectin4 is a novel TIGIT ligand which combines checkpoint inhibition and tumor specificity.", "claim_text": "Nectin4 binds TIGIT but not DNAM1, CD112R or CD96, so tumour Nectin4 is an alternative TIGIT ligand that competes with PVR for the same receptor; PVR is not the sole TIGIT ligand.", "verbatim_quote": "TIGIT but not DNAM1, CD112R or CD96\u2014interacts with Nectin4.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "OmniPath:interactions/PVR", "source_type": "database", "title": "OmniPath ligand-receptor edges for PVR (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 7 directed edges from PVR to the programme receptors; 2 are stimulatory (CD226, TIGIT) and 5 carry no sign (CD96, KIR2DL5A, NECTIN3, NECTIN4, PVRIG). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "PVR\tCD226\tligand_to_receptor\tTrue\tFalse\t14", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "A2M", "ensembl_id": "ENSG00000175899", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ADM", "ensembl_id": "ENSG00000148926", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "AHNAK", "ensembl_id": "ENSG00000124942", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ANKRD1", "ensembl_id": "ENSG00000148677", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "APP", "ensembl_id": "ENSG00000142192", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000142192", "source_type": "opentargets", "title": "Open Targets Platform: APP tractability and clinical candidates", "claim_text": "APP has 13 clinical candidates (no candidate flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=13", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "AR", "ensembl_id": "ENSG00000169083", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000169083", "source_type": "opentargets", "title": "Open Targets Platform: AR tractability and clinical candidates", "claim_text": "AR has 40 clinical candidates (ENOBOSARM, DAROLUTAMIDE, ENZALUTAMIDE flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [GO CC med conf]; PR [Advanced Clinical, Literature, UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; clinical candidates n=40", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ARID5B", "ensembl_id": "ENSG00000150347", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ASS1", "ensembl_id": "ENSG00000130707", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ATF3", "ensembl_id": "ENSG00000162772", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BAMBI", "ensembl_id": "ENSG00000095739", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BAX", "ensembl_id": "ENSG00000087088", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BCL2", "ensembl_id": "ENSG00000171791", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BCL2L1", "ensembl_id": "ENSG00000171552", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BCL2L11", "ensembl_id": "ENSG00000153094", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BCL3", "ensembl_id": "ENSG00000069399", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BCL6", "ensembl_id": "ENSG00000113916", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BDNF", "ensembl_id": "ENSG00000176697", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BHLHE40", "ensembl_id": "ENSG00000134107", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BIRC3", "ensembl_id": "ENSG00000023445", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BIRC5", "ensembl_id": "ENSG00000089685", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BMP4", "ensembl_id": "ENSG00000125378", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BRCA1", "ensembl_id": "ENSG00000012048", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BTG1", "ensembl_id": "ENSG00000133639", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BTG2", "ensembl_id": "ENSG00000159388", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "PVR, CD226, CD96, PVRIG, NECTIN3, NECTIN4, A2M, ADM, AHNAK, ANKRD1, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket]; AB [GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_21_nsclc_pvr_tigit_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "PVR_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with cd8_checkpoint_exhaustion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.00 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

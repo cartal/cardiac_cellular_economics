@@ -149,7 +149,7 @@ def run_programme(fixture_path: Path, out_dir: Path, ledger_path: Path) -> dict:
             n_claims = sum(len(v) for v in payload.values() if isinstance(v, list))
             for item in trail:
                 bundle["agent_audit_trail"].append(
-                    normalise_trace(item, out_dir.name, path.name, n_claims)
+                    normalise_trace(item, out_dir, path.name, n_claims)
                 )
         if isinstance(payload, dict):
             for key in ("protein_asymmetric_boost", "protein_corroboration_summary"):
