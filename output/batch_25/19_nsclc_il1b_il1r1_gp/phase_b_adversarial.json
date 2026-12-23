@@ -1,0 +1,252 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The adjuvant phase III CANOPY-A trial of canakinumab in 1382 patients with completely resected NSCLC was terminated after the primary analysis on benefit-risk grounds, and Novartis then terminated the 350-patient phase III lung cancer prevention trial CANAL because of that result. Together with the negative CANOPY-1 and CANOPY-2 trials this means IL-1β neutralisation has failed in advanced, adjuvant and preventive NSCLC settings. Phase A nevertheless carries the exploratory CANTOS lung cancer signal as supporting evidence, which the later confirmatory programme has now overturned.",
+      "severity": "MAJOR",
+      "source_id": "NCT03447769",
+      "verbatim_quote": "Upon review of the primary analysis results, the benefit-risk was assessed by the Steering Committee Members with the decision that the study will be closed. No new safety signals were observed for canakinumab.",
+      "source_passage": "ClinicalTrials.gov v2 record NCT03447769, retrieved 2026-12-22. Official title: A Phase III, Multicenter, Randomized, Double Blind, Placebo-controlled Study Evaluating the Efficacy and Safety of Canakinumab Versus Placebo as Adjuvant Therapy in Adult Subjects With Stages AJCC/UICC v. 8 II -IIIA and IIIB (T>5cm N2) Completely Resected (R0) Non-small Cell Lung Cancer (NSCLC) Overall status: TERMINATED. Why stopped: Upon review of the primary analysis results, the benefit-risk was assessed by the Steering Committee Members with the decision that the study will be closed. No new safety signals were observed for canakinumab. Conditions: Non-Small Cell Lung Cancer. Enrolment: 1382 (ACTUAL). Interventions: Canakinumab, Placebo.",
+      "suggested_revision": "Drop CANTOS as clinical support and restate the programme as a tissue-level signalling hypothesis with no therapeutic precedent; any clinical framing should be conditioned on a biomarker-selected, neutrophil-high, iCAF-high subgroup rather than on unselected IL-1β blockade.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:28855077",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "An exploratory secondary analysis of a cardiovascular trial is treated as clinical support for IL-1β in lung carcinogenesis, but the confirmatory adjuvant trial designed to test exactly that signal was terminated on benefit-risk and the prevention trial was terminated in consequence."
+        },
+        {
+          "target_claim_id": "deep_causal_018",
+          "target_source_id": "OpenTargets:ENSG00000125538+ENSG00000081985+ENSG00000115594",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The Open Targets record lists canakinumab as a clinical candidate in this indication without recording that every randomised NSCLC trial of that candidate has now stopped for lack of efficacy."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The only clinical evidence offered for the receptor half of the programme, nadunolimab (CAN04) against IL1RAP, comes from an open-label single-arm dose-escalation and expansion trial with no randomised comparator, in a mixed solid-tumour population, and Phase A itself notes a higher grade 3 or worse haematological toxicity rate than reported for chemotherapy alone. Single-arm median progression-free and overall survival cannot distinguish drug effect from selection, and the haematological signal is a real safety cost of blocking a receptor that the Human Protein Atlas places most strongly on neutrophils themselves.",
+      "severity": "MAJOR",
+      "source_id": "NCT03267316",
+      "verbatim_quote": "An Open Label, Dose Escalation Followed by Dose Expansion, Safety and Tolerability Trial of CAN04, a Fully Humanized Monoclonal Antibody Against IL1RAP",
+      "source_passage": "ClinicalTrials.gov v2 record NCT03267316, retrieved 2026-12-22. Official title: An Open Label, Dose Escalation Followed by Dose Expansion, Safety and Tolerability Trial of CAN04, a Fully Humanized Monoclonal Antibody Against IL1RAP, in Subjects With Solid Malignant Tumors Overall status: COMPLETED. Why stopped:  Conditions: Non Small Cell Lung Cancer; Pancreatic Ductal Adenocarcinoma; Triple Negative Breast Cancer; Colorectal Cancer. Enrolment: 167 (ACTUAL). Interventions: CAN04, Cisplatin, Gemcitabine, Nab-paclitaxel, Carboplatin, Pemetrexed.",
+      "suggested_revision": "Treat IL1RAP tractability as unproven in NSCLC until a randomised comparison reports, and pair any IL1RAP claim with an explicit on-target myelosuppression risk statement, since IL1R1 and IL1RAP are expressed by the sender neutrophil as well as the putative receiver fibroblast.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "PMID:40680438",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "A single-arm phase I/II efficacy readout in 43 patients is presented as clinical support for the IL1RAP node, with no control arm to separate chemotherapy effect from antibody effect, and with the haematological toxicity signal left unweighted."
+        },
+        {
+          "target_claim_id": "deep_orth_010",
+          "target_source_id": "HPA:ENSG00000115594",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The same receptor used to anchor the fibroblast receiver is cell-type enriched in neutrophils in the Human Protein Atlas, so systemic IL1RAP or IL1R1 blockade does not isolate the fibroblast arm of the proposed circuit."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "The strongest receptor-side evidence in the Phase A set comes from pancreatic co-cultures in which IL-1α, not IL-1β, was the dominant ligand: the medium held roughly fifty times more IL-1α than IL-1β and the IL-1α came from the cancer cells. Fibroblast IL1R1 and IL1RAP signalling in that system is therefore evidence for the shared receptor complex being active, not for IL1B being the mediating ligand, and certainly not for a neutrophil source. Two Phase A claims drawn from this paper are nevertheless recorded as supporting the IL1B axis.",
+      "severity": "MAJOR",
+      "source_id": "PMID:39694705",
+      "verbatim_quote": "Notably, the co-culture media contained approximately 50-fold more IL-1α than IL-1β, and nadunolimab did not affect the IL-1 concentrations (figure 3C).",
+      "source_passage": "To elucidate how IL1RAP blockage impact CAF and PDAC interactions, a co-culture system was established (figure 3A). The co-cultures developed distinct regions composed of CAFs and BxPC-3 cells, resembling the cellular architecture found in primary tumors (figure 3B). Notably, the co-culture media contained approximately 50-fold more IL-1α than IL-1β, and nadunolimab did not affect the IL-1 concentrations (figure 3C). Separate cultures of CAFs and BxPC-3 cells indicated that IL-1α primarily originated from BxPC-3 cells (figure 3C). IL-33 and IL-36γ were not detected in the cultures suggesting that they did not influence CAF and PDAC interactions in this model (data not shown). Importantly, IL-6 and LIF secretion, which are known downstream targets of IL-1 and important for TME formation,32 were both significantly reduced with nadunolimab (figure 3D, online supplemental figure S3A), confirming the inhibition of IL-1 signaling. In contrast, the level of TGF-β1, another important CAF regulator,5 33 remained unchanged (online supplemental figure S3B).",
+      "suggested_revision": "Re-specify the programme as IL-1 family signalling to fibroblasts and test ligand identity directly, for example by comparing selective IL-1α and IL-1β neutralisation on CosMx-matched NSCLC fibroblast states, before attributing the receptor programme to IL1B.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "PMID:39694705",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The perturbation blocks IL1RAP, which carries IL-1α, IL-1β, IL-33 and IL-36 signals alike, so the chemokine response cannot be assigned to IL1B when IL-1α is fifty-fold more abundant in the same medium."
+        },
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:39694705",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The claim is recorded as support for the IL1B axis although the same paper's own measurement makes tumour-cell IL-1α the dominant ligand."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "In lung specifically, the published IL-1β source is repeatedly a mononuclear phagocyte rather than a neutrophil: air-pollution-driven lung adenocarcinoma promotion runs through macrophage release of IL-1β acting on mutant AT2 cells, a public-database analysis names macrophages as a major NSCLC source, spatial work on adenocarcinoma precursors places IL1B-high macrophages next to alveolar progenitors, and a mouse KRAS study adds mast cells. The Human Protein Atlas record that Phase A uses to support the neutrophil sender in fact shows monocytes at 4496.2 nCPM against 2008.0 for neutrophils. The neutrophil sender attribution is thus the least supported element of the programme.",
+      "severity": "MAJOR",
+      "source_id": "PMID:37020004",
+      "verbatim_quote": "We observed that PM induces an altered progenitor state in EGFR mutant AT2 cells through the macrophage release of IL-1β, which promotes lung cancer.",
+      "source_passage": "In this study, we explored the paradigm of tumour promotion driven by the air pollutant PM in the development of lung cancer. We build on previous studies proposing that engine exhaust39 and air pollution40 induce lung tumours through genotoxicity, induction of oxidative stress and inflammation. We propose that PM can trigger the expansion of pre-existing mutant lung cells through an inflammatory axis that may be amenable to therapy to limit the risk of tumour promotion. Extending previous findings that established associations between air pollution and lung cancer18,41, including in LCINS6, we found an association between the frequency of EGFR mutant lung cancer incidence and increasing PM2.5 levels. Temporal analysis suggested that 3 years of PM2.5 exposure may be sufficient to increase the risk of developing EGFR-driven lung cancer. A limitation of our epidemiological analysis is its ecological nature: using aggregate data instead of participant-level data. We also acknowledge that variables such as female sex, Asian ancestry and adenocarcinoma histology, which are associated with EGFR mutation status, may confound our conclusions. We balanced our study cohorts with respect to sex and covered geographically and ethnically distinct populations, and when restricting the analysis to LUAD in the English cohort, the positive association remained significant. This study suggests that PM exposure contributes to the observed geographical disparities of EGFR-driven lung cancer, in addition to other established intrinsic (for example, germline genetics5) and extrinsic (for example, occupational exposure3) factors, and it will be important to understand how these factors interact to increase risk. We observed that PM induces an altered progenitor state in EGFR mutant AT2 cells through the macrophage release of IL-1β, which promotes lung cancer. A caveat of our work is that these mouse models will develop cancers in the absence of PM and probably do not replicate the complex spectrum of mutations found in healthy tissue of a healthy adult. However, they provide controlled environments to provide insight into early tumorigenesis. These experiments demonstrate that a key driver of tumorigenesis is a clinically targetable inflammatory axis that could be applicable to a range of risk factors and malignancies15,42. It is notable that the antibody canakinumab, which is targeted against IL-1β, a cytokine induced in both mice and humans following PM exposure, has been shown to reduce lung cancer incidence in the cardiovascular prevention trial CANTOS43.",
+      "suggested_revision": "Resolve the sender by cell type in the CosMx data itself: quantify IL1B transcript per segmented neutrophil, macrophage, mast cell and tumour cell in the same fields of view, and require neutrophils to carry a significant share of IL1B before the sender is specified as Neutrophil.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:27320908",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "A mouse carcinogenesis model where the responding cell is the epithelium is recorded as support for a neutrophil-to-fibroblast axis; the fibroblast was never examined."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:27320908",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The same abstract-depth study is the only causal support for the sender, and its own conclusion concerns lung carcinogenesis and NF-κB inhibitor resistance in epithelium, not fibroblast polarisation."
+        },
+        {
+          "target_claim_id": "deep_orth_009",
+          "target_source_id": "HPA:ENSG00000125538",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The record is counted as protein-level support for the neutrophil sender although its own figures give monocytes more than twice the neutrophil nCPM and the protein is not detected in tissue."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "A 2026 human NSCLC study that does exactly the experiment this programme needs, spatial transcriptomics of neutrophil-enriched regions followed by neutrophil and CAF co-culture, finds the neutrophil-to-fibroblast effect running through a HIF1A and CSF3R hypoxic programme and producing myofibroblastic markers (αSMA, FAP, S100A4, PDGFβ) rather than an IL-1-driven inflammatory CAF state. In the same paper the IL1B-positive neutrophil subset is tied to proliferation and anti-apoptosis genes in tumour cells, not in fibroblasts. This is a direct, indication-matched alternative mediator and an alternative receiver for the neutrophil output.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42711068",
+      "verbatim_quote": "We confirmed that high infiltration of HIF1A + neutrophils promoted CAFs infiltration and upregulated the expression of fibroblast-associated proteins such as αSMA, FAP, S100A4 and PDGFβ",
+      "source_passage": "lls but also exhibited significant molecular interactions with fibroblasts, endothelial cells, and tumor cells ( figure 4 A–G). Immunofluorescence localization also revealed that high HIF1A + neutrophils group with more CD8 + Tex and CD4 + Tex cells infiltration ( figure 4 H,I). Concurrently, we observed that the high infiltration of HIF1A + neutrophils promoted the infiltration of fibroblasts and endothelial cells, leading to the formation of an immunosuppressive microenvironment. Intratumoral neutrophils and peripheral blood neutrophils were isolated and co-cultured with CAFs, respectively. We confirmed that high infiltration of HIF1A + neutrophils promoted CAFs infiltration and upregulated the expression of fibroblast-associated proteins such as αSMA, FAP, S100A4 and PDGFβ ( figure 4 J–M and online supplemental figure 9 ). The in vitro experiment also confirmed that HIF1A + neutrophils co-localized with endothelial cells, promoting endothelial cell infiltration in the tumor microenvironment ( figure 4 N,O). By tissue sequencing of patients with lung cancer from our cohort, we grouped them according to the HIF1A + neutrophils score and calculated the proportion of other cellular",
+      "suggested_revision": "Add a hypoxia control: test whether the fibroblast response to tumour neutrophils survives IL-1 receptor blockade, and whether it is abolished under normoxia or HIF1A knockdown, before the neutrophil-to-fibroblast edge is attributed to IL1B.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:41577803",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The CellChat inference is recorded as support although the atlas assigns the ligand to cancer cells, and the one indication-matched functional test of neutrophil-to-CAF signalling implicates hypoxia rather than IL-1."
+        },
+        {
+          "target_claim_id": "deep_orth_005",
+          "target_source_id": "PMID:36368318",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Scarcity of neutrophil single-cell data is used to excuse the absence of the edge from published atlases, but an indication-matched spatial and co-culture study of tumour neutrophils and CAFs now exists and does not report the IL1B route."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The functional sign of the axis is contested in NSCLC itself. In mouse lung cancer models recombinant IL-1β had no effect on tumour growth at all, its overexpression moved tumour growth in opposite directions in two cell lines, and the net effect of IL-1β was antitumour through cancer-cell CXCL10 and CD8 T cell recruitment, with high IL1B plus high IL1R1 marking better survival in two patient cohorts. A programme that reads an IL1B to IL1R1 edge as pro-tumour fibroblast activation therefore has the sign unsettled, and the Phase A correlative claims built on bulk IL1B expression cannot settle it.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41271647",
+      "verbatim_quote": "While recombinant IL-1β had no effect on tumor growth, its overexpression led to opposite effects with an increase in LLC1 tumor growth and a delay in KP1.9 tumor growth (Supplementary Fig. 1A).",
+      "source_passage": "mice) mouse lung cancer cells. These cell lines were subcutaneously injected in mice, and the resulting mouse models were resistant to cisplatin/pemetrexed/anti-PD-1 mAb (CDDP/Pem + αPD-1) treatment (Fig. 1A). To understand the effects of IL-1β in these models, we used either recombinant IL-1β intratumor injections or overexpressing cancer cells. While recombinant IL-1β had no effect on tumor growth, its overexpression led to opposite effects with an increase in LLC1 tumor growth and a delay in KP1.9 tumor growth (Supplementary Fig. 1A). However, intra-tumor injections of recombinant IL-1β (rIL-1β) enabled chemo-immunotherapy efficacy and inhibition of tumor growth (Fig. 1B and Supplementary Fig. 1B).",
+      "suggested_revision": "State the expected sign of the programme explicitly and test it: measure NSCLC fibroblast state and patient outcome as a function of neutrophil-proximal IL1B in the spatial data, rather than inferring a pro-tumour direction from bulk IL1B correlations.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_007",
+          "target_source_id": "PMID:35471938",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "A bulk correlation of r = 0.4 between IL1B and inferred neutrophil infiltration is used as directed support, while perturbation in the same indication gives no effect or the opposite effect depending on model."
+        },
+        {
+          "target_claim_id": "deep_lit_014",
+          "target_source_id": "PMID:35471938",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Deconvolved neutrophil fraction and IL1B expression are collinear by construction when IL1B is itself a myeloid marker gene, so the correlation cannot establish a neutrophil source."
+        },
+        {
+          "target_claim_id": "deep_orth_007",
+          "target_source_id": "PMID:35471938",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The claim concedes that bulk correlation cannot say which cell makes IL1B yet is still recorded as orthogonal support for the programme."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "The receptor membership of the programme is not an IL-1 receptor set. ADRB2 is an adrenoceptor and IL12RB2 an IL-12 receptor chain, and the OmniPath table Phase A relies on records the IL1B to ADRB2 edge as unsigned with a curation effort of 3, while the IL1B to IL1R2 edge is flagged both is_stimulation and is_inhibition because IL1R2 is a decoy. The scripted causal claim nonetheless counts IL1R2 among the stimulatory edges and presents the whole set as directed IL1B signalling, and three further claims import clinical candidate counts for ADRB2, JAK2 and TYK2 as if they were tractability of this axis.",
+      "severity": "MAJOR",
+      "source_id": "OmniPath:interactions/IL1B",
+      "verbatim_quote": "IL1B\tADRB2\tligand_to_receptor\tFalse\tFalse\t3",
+      "source_passage": "OmniPath interactions (license=commercial), directed edges from the programme ligand to the programme receptors (prefetch.json omnipath_edges):\nsource_genesymbol\ttarget_genesymbol\tkind\tis_stimulation\tis_inhibition\tcuration_effort\nIL1B\tIL1R2\tligand_to_receptor\tTrue\tTrue\t22\nIL1B\tIL1R1\tligand_to_receptor\tTrue\tFalse\t30\nIL1B\tIL1RAP\tligand_to_receptor\tTrue\tFalse\t12\nIL1B\tIL1R1_IL1RAP\tligand_to_receptor\tTrue\tFalse\t5\nIL1B\tIL1R2_IL1RAP\tligand_to_receptor\tFalse\tFalse\t2\nIL1B\tADRB2\tligand_to_receptor\tFalse\tFalse\t3\nIL1B\tIL1B_IL1R1_IL1RAP\tligand_to_receptor\tFalse\tFalse\t0\nIL1B\tIL1B_IL1R2_IL1RAP\tligand_to_receptor\tFalse\tFalse\t0\nIL1B\tJAK2\tligand_to_receptor\tTrue\tFalse\t6\nIL1B\tIL12RB2\tligand_to_receptor\tTrue\tFalse\t6\nIL1B\tTYK2\tligand_to_receptor\tTrue\tFalse\t6",
+      "suggested_revision": "Restrict the receiver module to IL1R1, IL1RAP and IL1R2, record IL1R2 as inhibitory, and either drop ADRB2, IL12RB2, JAK2 and TYK2 from the mediating receptor list or justify them as downstream transducers rather than receptors for this ligand.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/IL1B",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "IL1R2 is listed among the seven stimulatory edges although the same row carries is_inhibition True, and four unsigned edges including ADRB2 are presented as part of a directed IL1B receptor set."
+        },
+        {
+          "target_claim_id": "deep_causal_015",
+          "target_source_id": "OpenTargets:ENSG00000169252",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Ninety-six clinical candidates against an adrenoceptor, including inhaled beta-agonists, say nothing about tractability of an IL-1β to fibroblast circuit."
+        },
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "OpenTargets:ENSG00000096968",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "JAK2 inhibitor counts are target-level and downstream of many cytokine receptors, so they are not precedence for this axis; none is flagged as approved in this indication."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The fibroblast receiver rests largely on one paper whose figure legend shows the scRNA-seq was of MC38 tumours, a mouse colon carcinoma line, and whose actual finding is that IL-1 signalling on CAFs is inhibited by IL1R2 expressed on regulatory T cells. The receiver evidence is therefore neither NSCLC nor human, and the IL1R2 member of the programme is attributed to a different cell type altogether, with the sign of its contribution negative. Phase A records this source as against the mechanism in the literature file and as support in the causal and orthogonal files.",
+      "severity": "MAJOR",
+      "source_id": "PMC9438093",
+      "verbatim_quote": "Treg cell-expressed IL1R2 inhibited IL-1/IL1R1 signaling and thereby enhanced MHC-II expression on CAFs.",
+      "source_passage": "Treg cell-expressed IL1R2 inhibited IL-1/IL1R1 signaling and thereby enhanced MHC-II expression on CAFs. (A) A dot plot showing Il1α, Il1β, and Il1r1 expression levels and percentages in various cell types was generated after analysis of the whole MC38 tumor scRNA-seq data. (B) UMAP analysis identified iCAF and apCAF subpopulations of CAFs in MC38 tumors. (C) Violin plot showing marker genes for both CAF subsets apCAFs and iCAFs. (D) UMAP analysis of",
+      "suggested_revision": "Replace the MC38 receiver evidence with human NSCLC single-cell or spatial data showing IL1R1 and IL1RAP on segmented fibroblasts, and model IL1R2 as a decoy whose cellular source must be identified before it is counted as a receiver gene.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "PMC9438093",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Recorded as support for the fibroblast receiver, but the data are MC38 mouse colon carcinoma and the paper's claim is that Treg IL1R2 suppresses IL-1 signalling on CAFs."
+        },
+        {
+          "target_claim_id": "deep_orth_006",
+          "target_source_id": "PMC9438093",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Presented as an orthogonal programme hit with the tumour type unstated; the figure legend names MC38, so this is not an NSCLC recurrence of the module."
+        },
+        {
+          "target_claim_id": "deep_lit_009",
+          "target_source_id": "PMID:36368318",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Tumour-associated neutrophils in human NSCLC express the IL-1 receptor antagonist IL1RN, so the sender cell also delivers a counter-signal that the programme does not model."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_lit_001": "Its own text says the responding cell is the lung epithelium and that fibroblasts were not examined, so it cannot support a neutrophil to fibroblast edge.",
+    "deep_causal_002": "The same abstract establishes a neutrophil IL-1β role in epithelial carcinogenesis and NF-κB inhibitor resistance, not signalling to fibroblasts, yet it is left as directed support.",
+    "deep_lit_003": "Drawn from a paper whose own measurement makes tumour-cell IL-1α the dominant ligand at roughly fifty-fold over IL-1β, so it does not support IL1B as the mediator.",
+    "deep_causal_004": "The perturbation blocks IL1RAP, a shared co-receptor, under IL-1α dominance, so the claim contradicts the IL1B ligand assignment it is recorded as supporting.",
+    "deep_causal_003": "Its own source attributes IL1R2 to regulatory T cells and shows that receptor inhibiting IL-1 signalling on CAFs, the opposite sign to the programme's receiver set, and the same source is marked as against in the literature file.",
+    "deep_orth_006": "Same source as deep_lit_005, which the same evidence base marks as against; the scRNA-seq is of MC38 mouse colon tumours, so it neither supports the fibroblast receiver in NSCLC nor the IL1R2 member.",
+    "deep_orth_001": "The claim text itself states that the predicted sender is the cancer cell and not the neutrophil, which contradicts the specified sender while being recorded as support.",
+    "deep_causal_013": "It counts IL1B to IL1R2 among the stimulatory edges although its own OmniPath row flags is_inhibition True, and presents unsigned ADRB2 and complex edges as directed signalling.",
+    "deep_orth_009": "The figures quoted give monocytes 4496.2 nCPM against 2008.0 for neutrophils, so the record contradicts the neutrophil-specific sender it is recorded as supporting."
+  },
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "19_nsclc_il1b_il1r1_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "ClinicalTrials.gov v2 query.intr=canakinumab query.cond=lung cancer (live sweep, 11 records, 6 terminated)",
+      "ClinicalTrials.gov v2 query.intr=nadunolimab query.cond=lung cancer",
+      "ClinicalTrials.gov v2 query.intr=anakinra query.cond=lung cancer",
+      "ClinicalTrials.gov v2 full records NCT03447769, NCT05725343, NCT03267316",
+      "Europe PMC: (neutrophil AND \"cancer-associated fibroblast\" AND (spatial OR niche) AND (\"lung adenocarcinoma\" OR NSCLC))",
+      "Europe PMC fullTextXML PMC13561000, PMC13775021, PMC13544352",
+      "passages.py search: neutrophils spatially distant from fibroblasts location in tumour",
+      "passages.py search: IL1R2 decoy receptor inhibits IL-1 signalling",
+      "passages.py search: anakinra no effect on tumour growth failed",
+      "passages.py search: neutrophil IL1B not expressed low transcript",
+      "passages.py search: Treg IL1R2 inhibited IL-1 IL1R1 signaling CAF MHC-II",
+      "passages.py search: tumor-associated neutrophils stimulate T cell responses early-stage lung cancer",
+      "passages.py search: recombinant IL-1beta had no effect on tumor growth overexpression opposite"
+    ],
+    "era_strata": {
+      "2024_2026": 3,
+      "2019_2023": 3,
+      "pre_2019": 2
+    },
+    "claims_returned": 8,
+    "claims_rejected_by_self": 2,
+    "notes": "Eight challenges, no CRITICAL: nothing retrieved outright refutes that a neutrophil IL1B to fibroblast IL1R1 edge can exist in NSCLC tissue, but the sender, the ligand identity, the receiver species and tumour type, the receptor membership and the functional sign are each contested, and every randomised clinical test of IL-1β blockade in NSCLC has now failed. Live ClinicalTrials.gov sweep added CANOPY-A (NCT03447769, 1382 patients, terminated on benefit-risk after primary analysis) and the CANAL prevention trial (NCT05725343, terminated in consequence), neither of which Phase A cites; both whyStopped texts state no new safety signal, so the failures are efficacy, not toxicity. New counter-evidence retrieved by this worker: PMID:42711068 (PMC13561000), a 2026 human NSCLC spatial and co-culture study in which tumour neutrophils drive myofibroblastic CAF markers through a HIF1A and CSF3R hypoxic programme with no IL-1 route, and which ties IL1B-positive neutrophils to tumour-cell proliferation genes rather than to fibroblasts; and PMID:25384214, in which early-stage NSCLC tumour-associated neutrophils are not immunosuppressive and secrete IL-1 receptor antagonist. Two further candidate challenges were dropped for lack of an exact passage: an anakinra-specific NSCLC trial (none exists) and CPTAC or PaxDb protein evidence for IL1R1 on lung fibroblasts (both hosts refused by the network policy, reported as a gap). Quotes for the clinical challenges come from ClinicalTrials.gov records at registry_record depth; the JITC passage is de-tagged Europe PMC full text, so spacing around superscripts follows the de-tagged string and quote and passage are taken from the same string. No tool was refused by permissions."
+  }
+}

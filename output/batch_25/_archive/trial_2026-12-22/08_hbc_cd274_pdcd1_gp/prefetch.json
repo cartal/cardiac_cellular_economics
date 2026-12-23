@@ -1,0 +1,2335 @@
+{
+ "programme": "08_hbc_cd274_pdcd1_gp",
+ "spec_sha256": "d1701d86f965e94b27a3dd4822d1e02c5ed991607d450385fd998334b83c9a47",
+ "built_in_seconds": 5.9,
+ "omnipath_edges": [
+  {
+   "kind": "ligand_to_receptor",
+   "source": "CD274",
+   "target": "PDCD1",
+   "is_stimulation": true,
+   "is_inhibition": false,
+   "curation_effort": 30,
+   "resources": "IntAct;ICELLNET;Cellinker;Wang;ConnectomeDB2025;scConnect;iTALK;BioGRID;CellTalkDB;InnateDB;DIP;CellPhoneDB;CellPhoneDB_Cellinker;Wojtowicz2020;Guide2Pharma;Lit-BM-17;SIGNOR;HPRD;HINT;connectomeDB2020;KEGG-MEDICUS;CellChatDB;LRdb",
+   "references": [
+    "HINT:12893276",
+    "HINT:27618663",
+    "HINT:26602187",
+    "InnateDB:11015443",
+    "HINT:31802034",
+    "InnateDB:21422170"
+   ]
+  },
+  {
+   "kind": "ligand_to_receptor",
+   "source": "CD274",
+   "target": "CD80",
+   "is_stimulation": true,
+   "is_inhibition": false,
+   "curation_effort": 19,
+   "resources": "IntAct;ICELLNET;Lit-BM-17;ConnectomeDB2025;CellTalkDB;LRdb;HINT;CellPhoneDB;connectomeDB2020;Wojtowicz2020;Baccin2019",
+   "references": [
+    "connectomeDB2020:20587542",
+    "IntAct:21982860",
+    "HINT:35379805",
+    "Lit-BM-17:21982860",
+    "IntAct:20587542",
+    "HINT:23417675"
+   ]
+  },
+  {
+   "kind": "ligand_to_receptor",
+   "source": "CD274",
+   "target": "PDCD1LG2",
+   "is_stimulation": false,
+   "is_inhibition": false,
+   "curation_effort": 3,
+   "resources": "HINT;Cellinker;Wojtowicz2020",
+   "references": [
+    "HINT:28813410",
+    "Cellinker:32822567",
+    "HINT:20587542"
+   ]
+  }
+ ],
+ "signor_edges": [
+  {
+   "source": "CD274",
+   "target": "PDCD1",
+   "effect": "up-regulates",
+   "mechanism": "binding",
+   "cell": "BTO:0000782",
+   "pmid": "11015443",
+   "signor_id": "SIGNOR-82604",
+   "sentence": "Pd-l1, was found to bind pd-1 specifically. The functional significance of this interaction has been demonstrated in t cell assays, in which engagement of pd-1 by pd-l1 leads to the inhibition of tcr-mediated lymphocyte proliferation and cytokine secretion."
+  }
+ ],
+ "opentargets": {
+  "CD274": {
+   "ensembl_id": "ENSG00000120217",
+   "approved_name": "CD274 molecule",
+   "aliases": [
+    "PD-L1",
+    "hPD-L1",
+    "B7-H1",
+    "B7H1",
+    "PDCD1L1",
+    "PDCD1LG1",
+    "PDL1",
+    "B7-H"
+   ],
+   "tractability_true": {
+    "SM": [
+     "Structure with Ligand",
+     "High-Quality Ligand",
+     "Med-Quality Pocket"
+    ],
+    "AB": [
+     "Approved Drug",
+     "UniProt loc high conf",
+     "GO CC high conf",
+     "UniProt SigP or TMHMM"
+    ],
+    "PR": [
+     "Literature",
+     "UniProt Ubiquitination",
+     "Small Molecule Binder"
+    ],
+    "OC": [
+     "Advanced Clinical"
+    ]
+   },
+   "n_clinical_candidates": 13,
+   "clinical_candidates": [
+    {
+     "drug": "ATEZOLIZUMAB",
+     "stage": "PHASE_4",
+     "in_indication": true,
+     "diseases": [
+      "non-small cell lung carcinoma",
+      "various cancers",
+      "lung cancer",
+      "urothelial carcinoma",
+      "non-small cell lung carcinoma",
+      "breast cancer"
+     ]
+    },
+    {
+     "drug": "ENVAFOLIMAB",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "biliary tract cancer",
+      "rectum adenocarcinoma",
+      "non-small cell lung carcinoma",
+      "colorectal adenocarcinoma",
+      "pleomorphic sarcoma",
+      "solid tumour/cancer"
+     ]
+    },
+    {
+     "drug": "BINTRAFUSP ALFA",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "non-small cell lung carcinoma",
+      "",
+      "biliary tract cancer",
+      "solid tumour/cancer",
+      "non-small cell lung carcinoma",
+      "castration-resistant prostate cancer"
+     ]
+    },
+    {
+     "drug": "SUGEMALIMAB",
+     "stage": "APPROVAL",
+     "in_indication": false,
+     "diseases": [
+      "non-small cell lung carcinoma",
+      "non-small cell lung carcinoma",
+      "neoplasm",
+      "extranodal nk/t-cell lymphoma",
+      "non-small cell lung carcinoma",
+      "gastro-esophageal junction adenocarcinoma"
+     ]
+    },
+    {
+     "drug": "ADEBRELIMAB",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "small cell lung carcinoma",
+      "non-small cell lung carcinoma",
+      "colorectal cancer",
+      "small cell lung carcinoma",
+      "hepatocellular carcinoma",
+      "breast cancer"
+     ]
+    },
+    {
+     "drug": "AVELUMAB",
+     "stage": "APPROVAL",
+     "in_indication": true,
+     "diseases": [
+      "Merkel cell skin cancer",
+      "Merkel cell skin cancer",
+      "urothelial carcinoma",
+      "solid tumour/cancer",
+      "neuroendocrine neoplasm",
+      "neoplasm"
+     ]
+    },
+    {
+     "drug": "DANBURSTOTUG",
+     "stage": "PHASE_2",
+     "in_indication": false,
+     "diseases": [
+      "extranodal NK/T-cell lymphoma",
+      "mature T-cell and NK-cell non-Hodgkin lymphoma",
+      "biliary tract cancer",
+      "diffuse large B-cell lymphoma",
+      "gastric cancer",
+      "esophageal cancer"
+     ]
+    },
+    {
+     "drug": "PACMILIMAB",
+     "stage": "PHASE_2",
+     "in_indication": true,
+     "diseases": [
+      "advanced malignancy",
+      "medulloblastoma",
+      "solid tumour/cancer",
+      "neoplasm",
+      "breast cancer",
+      "lymphoma"
+     ]
+    },
+    {
+     "drug": "DURVALUMAB",
+     "stage": "PHASE_4",
+     "in_indication": true,
+     "diseases": [
+      "",
+      "non-small cell lung carcinoma",
+      "various cancers",
+      "non-small cell lung carcinoma",
+      "small cell lung carcinoma",
+      "urothelial carcinoma"
+     ]
+    },
+    {
+     "drug": "SOCAZOLIMAB",
+     "stage": "PHASE_3",
+     "in_indication": false,
+     "diseases": [
+      "small cell lung carcinoma",
+      "cervical cancer",
+      "urothelial carcinoma",
+      "osteosarcoma",
+      "esophageal squamous cell carcinoma",
+      "melanoma"
+     ]
+    },
+    {
+     "drug": "INCB-086550",
+     "stage": "PHASE_2",
+     "in_indication": false,
+     "diseases": [
+      "solid tumors",
+      "solid tumor"
+     ]
+    },
+    {
+     "drug": "ERFONRILIMAB",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "non-small cell lung carcinoma",
+      "non-small cell lung carcinoma",
+      "pancreatic ductal adenocarcinoma",
+      "esophageal squamous cell carcinoma",
+      "breast cancer",
+      "thymic carcinoma"
+     ]
+    },
+    {
+     "drug": "COSIBELIMAB",
+     "stage": "APPROVAL",
+     "in_indication": false,
+     "diseases": [
+      "head and neck squamous cell carcinoma",
+      "non-small cell lung carcinoma",
+      "solid tumour/cancer",
+      "non-small cell lung carcinoma",
+      "Richter transformation",
+      "B-cell chronic lymphocytic leukemia"
+     ]
+    }
+   ],
+   "safety_liabilities": []
+  },
+  "CD80": {
+   "ensembl_id": "ENSG00000121594",
+   "approved_name": "CD80 molecule",
+   "aliases": [
+    "B7",
+    "CD28LG",
+    "CD28LG1",
+    "LAB7",
+    "B7.1",
+    "B7-1",
+    "BB1"
+   ],
+   "tractability_true": {
+    "AB": [
+     "Advanced Clinical",
+     "UniProt loc high conf",
+     "GO CC high conf",
+     "UniProt SigP or TMHMM"
+    ],
+    "OC": [
+     "Approved Drug"
+    ]
+   },
+   "n_clinical_candidates": 3,
+   "clinical_candidates": [
+    {
+     "drug": "BELATACEPT",
+     "stage": "PHASE_4",
+     "in_indication": false,
+     "diseases": [
+      "kidney transplant rejection",
+      "transplant rejection",
+      "donor specific human leukocyte antigen antibody",
+      "delayed graft function",
+      "kidney transplant recipients",
+      "renal transplantation"
+     ]
+    },
+    {
+     "drug": "ABATACEPT",
+     "stage": "PHASE_4",
+     "in_indication": false,
+     "diseases": [
+      "rheumatoid arthritis",
+      "juvenile idiopathic arthritis",
+      "psoriatic arthritis",
+      "juvenile idiopathic arthritis",
+      "rheumatoid arthritis",
+      "psoriatic arthritis"
+     ]
+    },
+    {
+     "drug": "GALIXIMAB",
+     "stage": "PHASE_3",
+     "in_indication": false,
+     "diseases": [
+      "non-Hodgkin lymphoma",
+      "follicular lymphoma",
+      "lymphoma",
+      "non-Hodgkin lymphoma",
+      "Hodgkins lymphoma",
+      "follicular lymphoma"
+     ]
+    }
+   ],
+   "safety_liabilities": []
+  },
+  "PDCD1": {
+   "ensembl_id": "ENSG00000188389",
+   "approved_name": "programmed cell death 1",
+   "aliases": [
+    "hPD-1",
+    "CD279",
+    "PD1",
+    "hSLE1",
+    "PD-1"
+   ],
+   "tractability_true": {
+    "SM": [
+     "Structure with Ligand",
+     "High-Quality Ligand"
+    ],
+    "AB": [
+     "Approved Drug",
+     "UniProt loc high conf",
+     "GO CC high conf",
+     "UniProt SigP or TMHMM"
+    ],
+    "PR": [
+     "Literature",
+     "UniProt Ubiquitination",
+     "Small Molecule Binder"
+    ],
+    "OC": [
+     "Advanced Clinical"
+    ]
+   },
+   "n_clinical_candidates": 26,
+   "clinical_candidates": [
+    {
+     "drug": "CAMRELIZUMAB",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "esophageal squamous cell carcinoma",
+      "esophageal squamous cell carcinoma",
+      "non-small cell squamous lung carcinoma",
+      "non-small cell lung carcinoma",
+      "nasopharyngeal carcinoma",
+      "hepatocellular carcinoma"
+     ]
+    },
+    {
+     "drug": "DOSTARLIMAB",
+     "stage": "PHASE_4",
+     "in_indication": true,
+     "diseases": [
+      "endometrial cancer",
+      "endometrial neoplasm",
+      "neoplasm",
+      "non-mucinous epithelial ovarian cancer",
+      "high-grade non-mucinous epithelial ovarian cancer",
+      "fallopian tube cancer"
+     ]
+    },
+    {
+     "drug": "FINOTONLIMAB",
+     "stage": "PHASE_3",
+     "in_indication": false,
+     "diseases": [
+      "head and neck squamous cell carcinoma",
+      "non-small cell lung carcinoma",
+      "hepatocellular carcinoma",
+      "metastatic colorectal cancer",
+      "colorectal cancer",
+      "esophageal squamous cell carcinoma"
+     ]
+    },
+    {
+     "drug": "RETIFANLIMAB",
+     "stage": "APPROVAL",
+     "in_indication": true,
+     "diseases": [
+      "neuroendocrine carcinoma",
+      "Merkel cell skin cancer",
+      "neoplasm",
+      "Merkel cell skin cancer",
+      "non-small cell lung carcinoma",
+      "non-small cell lung carcinoma"
+     ]
+    },
+    {
+     "drug": "SINTILIMAB",
+     "stage": "APPROVAL",
+     "in_indication": true,
+     "diseases": [
+      "Hodgkins lymphoma",
+      "bronchioalveolar carcinoma",
+      "non-small cell squamous lung carcinoma",
+      "non-small cell lung carcinoma",
+      "non-small cell lung carcinoma",
+      "nasopharyngeal carcinoma"
+     ]
+    },
+    {
+     "drug": "SERPLULIMAB",
+     "stage": "APPROVAL",
+     "in_indication": true,
+     "diseases": [
+      "small cell lung carcinoma",
+      "non-small cell lung carcinoma",
+      "esophageal squamous cell carcinoma",
+      "neoplasm",
+      "non-small cell lung carcinoma",
+      "non-small cell lung carcinoma"
+     ]
+    },
+    {
+     "drug": "APL-501",
+     "stage": "PHASE_2",
+     "in_indication": false,
+     "diseases": [
+      "peripheral T-cell lymphoma, not otherwise specified",
+      "alveolar soft part sarcoma",
+      "non-Hodgkin lymphoma",
+      "cervical cancer",
+      "hepatocellular carcinoma",
+      "renal cell carcinoma"
+     ]
+    },
+    {
+     "drug": "TORIPALIMAB",
+     "stage": "APPROVAL",
+     "in_indication": true,
+     "diseases": [
+      "melanoma",
+      "nasopharyngeal carcinoma",
+      "urothelial carcinoma",
+      "nasopharyngeal carcinoma",
+      "esophageal squamous cell carcinoma",
+      "neoplasm"
+     ]
+    },
+    {
+     "drug": "ZIMBERELIMAB",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "non-small cell lung carcinoma",
+      "classic Hodgkin lymphoma",
+      "esophageal adenocarcinoma",
+      "gastric adenocarcinoma",
+      "gastroesophageal junction adenocarcinoma",
+      "cervical cancer"
+     ]
+    },
+    {
+     "drug": "BALSTILIMAB",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "cervical cancer",
+      "metastatic melanoma",
+      "metastatic malignant neoplasm",
+      "esogastric adenocarcinoma",
+      "colorectal adenocarcinoma",
+      "gastroesophageal adenocarcinoma"
+     ]
+    },
+    {
+     "drug": "PENPULIMAB",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "non-small cell lung carcinoma",
+      "non-small cell squamous lung carcinoma",
+      "hepatocellular carcinoma",
+      "gastro-oesophageal junction adenocarcinoma",
+      "gastric adenocarcinoma",
+      "nasopharyngeal carcinoma"
+     ]
+    },
+    {
+     "drug": "PUCOTENLIMAB",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "gastroesophageal junction adenocarcinoma",
+      "gastric adenocarcinoma",
+      "melanoma",
+      "colorectal cancer",
+      "nasopharyngeal carcinoma",
+      "rectal cancer"
+     ]
+    },
+    {
+     "drug": "TEBOTELIMAB",
+     "stage": "PHASE_2_3",
+     "in_indication": true,
+     "diseases": [
+      "gastric cancer",
+      "gastroesophageal junction adenocarcinoma",
+      "gastric neoplasm",
+      "head and neck squamous cell carcinoma",
+      "hepatocellular carcinoma",
+      "intrahepatic cholangiocarcinoma"
+     ]
+    },
+    {
+     "drug": "NIVOLUMAB",
+     "stage": "WITHDRAWAL",
+     "in_indication": true,
+     "diseases": [
+      "non-small cell lung carcinoma",
+      "renal cell carcinoma",
+      "melanoma",
+      "non-small cell lung carcinoma",
+      "non-clear cell renal cell carcinoma",
+      "various cancers"
+     ]
+    },
+    {
+     "drug": "BUDIGALIMAB",
+     "stage": "PHASE_2_3",
+     "in_indication": true,
+     "diseases": [
+      "hepatocellular carcinoma",
+      "non-small cell lung carcinoma",
+      "HIV infectious disease",
+      "pancreatic adenocarcinoma",
+      "gastroesophageal junction adenocarcinoma",
+      "gastric adenocarcinoma"
+     ]
+    },
+    {
+     "drug": "SASANLIMAB",
+     "stage": "PHASE_3",
+     "in_indication": false,
+     "diseases": [
+      "non-muscle invasive bladder cancer",
+      "in situ carcinoma",
+      "urinary bladder cancer",
+      "cancer",
+      "bladder transitional cell carcinoma",
+      "urinary bladder carcinoma"
+     ]
+    },
+    {
+     "drug": "LOMVASTOMIG",
+     "stage": "PHASE_2",
+     "in_indication": false,
+     "diseases": [
+      "esophageal squamous cell carcinoma",
+      "esophageal squamous cell carcinoma",
+      "solid tumor",
+      "neoplasm"
+     ]
+    },
+    {
+     "drug": "PIMIVALIMAB",
+     "stage": "PHASE_2",
+     "in_indication": false,
+     "diseases": [
+      "non-small cell lung carcinoma",
+      "non-small cell lung carcinoma",
+      "solid tumor malignancies",
+      "neoplasm"
+     ]
+    },
+    {
+     "drug": "PEMBROLIZUMAB",
+     "stage": "PHASE_4",
+     "in_indication": true,
+     "diseases": [
+      "non-small cell lung carcinoma",
+      "melanoma",
+      "various cancers",
+      "solid tumor",
+      "metastatic melanoma",
+      "urologic neoplasms"
+     ]
+    },
+    {
+     "drug": "TISLELIZUMAB",
+     "stage": "WITHDRAWAL",
+     "in_indication": true,
+     "diseases": [
+      "non-small cell lung carcinoma",
+      "esophageal cancer",
+      "Hodgkins lymphoma",
+      "gastric neoplasm",
+      "small cell lung carcinoma",
+      "nasopharyngeal carcinoma"
+     ]
+    },
+    {
+     "drug": "CEMIPLIMAB",
+     "stage": "APPROVAL",
+     "in_indication": true,
+     "diseases": [
+      "lung cancer",
+      "squamous cell carcinoma",
+      "basal cell carcinoma",
+      "cancer",
+      "cutaneous squamous cell carcinoma",
+      "cervical cancer"
+     ]
+    },
+    {
+     "drug": "CADONILIMAB",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "cervical cancer",
+      "gastroesophageal junction adenocarcinoma",
+      "gastric adenocarcinoma",
+      "hepatocellular carcinoma",
+      "nasopharyngeal carcinoma",
+      "non-small cell lung carcinoma"
+     ]
+    },
+    {
+     "drug": "PIDILIZUMAB",
+     "stage": "PHASE_2",
+     "in_indication": false,
+     "diseases": [
+      "diffuse large B-cell lymphoma",
+      "diffuse large B-cell lymphoma",
+      "colorectal adenocarcinoma",
+      "follicular lymphoma",
+      "plasma cell myeloma",
+      "exocrine pancreatic carcinoma"
+     ]
+    },
+    {
+     "drug": "CS-1003",
+     "stage": "PHASE_3",
+     "in_indication": false,
+     "diseases": [
+      "hepatocellular carcinoma",
+      "liver cancer",
+      "advanced solid tumors",
+      "metastatic colorectal cancer",
+      "solid tumor",
+      "lymphoma"
+     ]
+    },
+    {
+     "drug": "SPARTALIZUMAB",
+     "stage": "PHASE_3",
+     "in_indication": true,
+     "diseases": [
+      "melanoma",
+      "esophageal squamous cell carcinoma",
+      "neuroendocrine carcinoma",
+      "nasopharyngeal carcinoma",
+      "gastroenteropancreatic neuroendocrine carcinoma",
+      "neuroendocrine neoplasm"
+     ]
+    },
+    {
+     "drug": "CETRELIMAB",
+     "stage": "PHASE_3",
+     "in_indication": false,
+     "diseases": [
+      "muscle-invasive urothelial carcinoma of the bladder",
+      "non-muscle invasive bladder cancer",
+      "papillary carcinoma",
+      "in situ carcinoma",
+      "plasma cell myeloma",
+      "ulcerative colitis"
+     ]
+    }
+   ],
+   "safety_liabilities": []
+  },
+  "PDCD1LG2": {
+   "ensembl_id": "ENSG00000197646",
+   "approved_name": "programmed cell death 1 ligand 2",
+   "aliases": [
+    "PD-L2",
+    "B7-DC",
+    "CD273",
+    "B7DC",
+    "PDCD1L2",
+    "PDL2",
+    "Btdc",
+    "bA574F11.2"
+   ],
+   "tractability_true": {
+    "AB": [
+     "Phase 1 Clinical",
+     "UniProt loc high conf",
+     "GO CC high conf",
+     "UniProt SigP or TMHMM"
+    ],
+    "PR": [
+     "Small Molecule Binder"
+    ]
+   },
+   "n_clinical_candidates": 1,
+   "clinical_candidates": [
+    {
+     "drug": "RHIGM12B7",
+     "stage": "PHASE_1",
+     "in_indication": false,
+     "diseases": [
+      "solid tumour/cancer"
+     ]
+    }
+   ],
+   "safety_liabilities": []
+  }
+ },
+ "trials": [
+  {
+   "nct_id": "NCT02543645",
+   "title": "A Study of Varlilumab and Atezolizumab in Patients With Advanced Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "Portfolio re-prioritization",
+   "start": "2015-10",
+   "enrolment": 18,
+   "interventions": [
+    "Combination of Varlilumab and Atezolizumab"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT02543645 (A Study of Varlilumab and Atezolizumab in Patients With Advanced Cancer): overallStatus=TERMINATED. whyStopped: Portfolio re-prioritization",
+   "quote": "overallStatus=TERMINATED. whyStopped: Portfolio re-prioritization"
+  },
+  {
+   "nct_id": "NCT02554812",
+   "title": "A Study Of Avelumab In Combination With Other Cancer Immunotherapies In Advanced Malignancies (JAVELIN Medley)",
+   "status": "TERMINATED",
+   "why_stopped": "The study was terminated since there was no need for further safety or efficacy data to be collected. The participants having benefit from the Investigational treatments have been moved to a continuation study (NCT05059522)",
+   "start": "2015-11-09",
+   "enrolment": 409,
+   "interventions": [
+    "Avelumab",
+    "Utomilumab",
+    "PF-04518600",
+    "PD 0360324",
+    "CMP-001"
+   ],
+   "matched_on": "drug avelumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT02554812 (A Study Of Avelumab In Combination With Other Cancer Immunotherapies In Advanced Malignancies (JAVELIN Medley)): overallStatus=TERMINATED. whyStopped: The study was terminated since there was no need for further safety or efficacy data to be collected. The participants having benefit from the Investigational treatments have been moved to a continuation study (NCT05059522)",
+   "quote": "overallStatus=TERMINATED. whyStopped: The study was terminated since there was no need for further safety or efficacy data to be collected. The participants having benefit from the Investigational treatments have been moved to a continuation study (NCT05059522)"
+  },
+  {
+   "nct_id": "NCT02952989",
+   "title": "A Safety Study of SGN-2FF for Patients With Advanced Solid Tumors",
+   "status": "TERMINATED",
+   "why_stopped": "Due to overall benefit/risk profile",
+   "start": "2017-02-23",
+   "enrolment": 47,
+   "interventions": [
+    "SGN-2FF",
+    "pembrolizumab"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT02952989 (A Safety Study of SGN-2FF for Patients With Advanced Solid Tumors): overallStatus=TERMINATED. whyStopped: Due to overall benefit/risk profile",
+   "quote": "overallStatus=TERMINATED. whyStopped: Due to overall benefit/risk profile"
+  },
+  {
+   "nct_id": "NCT03051672",
+   "title": "Phase II PEMBROLIZUMAB + PALLIATIVE RADIOTHERAPY IN BC",
+   "status": "TERMINATED",
+   "why_stopped": "Based on two-stage design, the study ended at stage 1 with no evidence of promise based on pre-specified decision rule.",
+   "start": "2017-05-22",
+   "enrolment": 8,
+   "interventions": [
+    "Pembrolizumab",
+    "Palliative radiotherapy"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03051672 (Phase II PEMBROLIZUMAB + PALLIATIVE RADIOTHERAPY IN BC): overallStatus=TERMINATED. whyStopped: Based on two-stage design, the study ended at stage 1 with no evidence of promise based on pre-specified decision rule.",
+   "quote": "overallStatus=TERMINATED. whyStopped: Based on two-stage design, the study ended at stage 1 with no evidence of promise based on pre-specified decision rule."
+  },
+  {
+   "nct_id": "NCT03175666",
+   "title": "QUILT-3.049: NANT Triple Negative Breast Cancer (TNBC) Vaccine: Combination Immunotherapy in Subjects With TNBC Who Have Progressed on or After Anthracycline-based Chemotherapy",
+   "status": "WITHDRAWN",
+   "why_stopped": "Trial not initiated",
+   "start": "2017-12",
+   "enrolment": 0,
+   "interventions": [
+    "avelumab",
+    "bevacizumab",
+    "capecitabine",
+    "cisplatin",
+    "cyclophosphamide",
+    "5-Fluorouracil",
+    "Leucovorin",
+    "nab-paclitaxel",
+    "Lovaza",
+    "Stereotactic Body Radiation Therapy",
+    "ALT-803",
+    "ETBX-011",
+    "ETBX-051",
+    "ETBX-061",
+    "GI-4000",
+    "GI-6207",
+    "GI-6301",
+    "haNK"
+   ],
+   "matched_on": "drug avelumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03175666 (QUILT-3.049: NANT Triple Negative Breast Cancer (TNBC) Vaccine: Combination Immunotherapy in Subjects With TNBC Who Have Progressed on or After Anthracycline-based Chemotherapy): overallStatus=WITHDRAWN. whyStopped: Trial not initiated",
+   "quote": "overallStatus=WITHDRAWN. whyStopped: Trial not initiated"
+  },
+  {
+   "nct_id": "NCT03292172",
+   "title": "A Study to Evaluate the Safety, Pharmacokinetics and Clinical Activity of RO6870810 and Atezolizumab (PD-L1 Antibody) in Participants With Advanced Ovarian Cancer or Triple Negative Breast Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "Portfolio prioritization",
+   "start": "2017-11-08",
+   "enrolment": 36,
+   "interventions": [
+    "Atezolizumab",
+    "RO6870810"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03292172 (A Study to Evaluate the Safety, Pharmacokinetics and Clinical Activity of RO6870810 and Atezolizumab (PD-L1 Antibody) in Participants With Advanced Ovarian Cancer or Triple Negative Breast Cancer): overallStatus=TERMINATED. whyStopped: Portfolio prioritization",
+   "quote": "overallStatus=TERMINATED. whyStopped: Portfolio prioritization"
+  },
+  {
+   "nct_id": "NCT03330405",
+   "title": "Javelin Parp Medley: Avelumab Plus Talazoparib In Locally Advanced Or Metastatic Solid Tumors",
+   "status": "TERMINATED",
+   "why_stopped": "The study was terminated since there was no need for further safety or efficacy data to be collected. The participants having benefit from the investigational treatments have been moved to a continuation study (NCT05059522).",
+   "start": "2017-10-19",
+   "enrolment": 223,
+   "interventions": [
+    "Avelumab Phase 1b",
+    "Talazoparib Phase 1b",
+    "Avelumab Phase 2",
+    "Talazoparib Phase 2"
+   ],
+   "matched_on": "drug avelumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03330405 (Javelin Parp Medley: Avelumab Plus Talazoparib In Locally Advanced Or Metastatic Solid Tumors): overallStatus=TERMINATED. whyStopped: The study was terminated since there was no need for further safety or efficacy data to be collected. The participants having benefit from the investigational treatments have been moved to a continuation study (NCT05059522).",
+   "quote": "overallStatus=TERMINATED. whyStopped: The study was terminated since there was no need for further safety or efficacy data to be collected. The participants having benefit from the investigational treatments have been moved to a continuation study (NCT05059522)."
+  },
+  {
+   "nct_id": "NCT03387085",
+   "title": "QUILT-3.067: NANT Triple Negative Breast Cancer (TNBC) Vaccine: Molecularly Informed Integrated Immunotherapy in Subjects With TNBC Who Have Progressed on or After Standard-of-care Therapy.",
+   "status": "TERMINATED",
+   "why_stopped": "Study halted prematurely and will not resume; participants are no longer being examined or receiving intervention",
+   "start": "2018-03-19",
+   "enrolment": 9,
+   "interventions": [
+    "Aldoxorubicin HCl",
+    "N-803",
+    "ETBX-011",
+    "ETBX-051",
+    "ETBX-061",
+    "GI-4000",
+    "GI-6207",
+    "GI-6301",
+    "haNK for Infusion",
+    "avelumab",
+    "bevacizumab",
+    "Capecitabine",
+    "Cisplatin",
+    "Cyclophosphamide",
+    "5-Fluorouracil",
+    "Leucovorin",
+    "nab-Paclitaxel",
+    "SBRT"
+   ],
+   "matched_on": "drug avelumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03387085 (QUILT-3.067: NANT Triple Negative Breast Cancer (TNBC) Vaccine: Molecularly Informed Integrated Immunotherapy in Subjects With TNBC Who Have Progressed on or After Standard-of-care Therapy.): overallStatus=TERMINATED. whyStopped: Study halted prematurely and will not resume; participants are no longer being examined or receiving intervention",
+   "quote": "overallStatus=TERMINATED. whyStopped: Study halted prematurely and will not resume; participants are no longer being examined or receiving intervention"
+  },
+  {
+   "nct_id": "NCT03498716",
+   "title": "A Study Comparing Atezolizumab (Anti PD-L1 Antibody) In Combination With Adjuvant Anthracycline/Taxane-Based Chemotherapy Versus Chemotherapy Alone In Patients With Operable Triple-Negative Breast Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "The study was terminated by the sponsor following interim analysis as the primary endpoint of iDFS crossed the pre-specified futility boundary of hazard ratio \\> 1 in the Intent-to-Treat (ITT) population.",
+   "start": "2018-08-02",
+   "enrolment": 2199,
+   "interventions": [
+    "Atezolizumab",
+    "Paclitaxel",
+    "Dose-dense Doxorubicin or dose-dense Epirubicin",
+    "Cyclophosphamide"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03498716 (A Study Comparing Atezolizumab (Anti PD-L1 Antibody) In Combination With Adjuvant Anthracycline/Taxane-Based Chemotherapy Versus Chemotherapy Alone In Patients With Operable Triple-Negative Breast Cancer): overallStatus=TERMINATED. whyStopped: The study was terminated by the sponsor following interim analysis as the primary endpoint of iDFS crossed the pre-specified futility boundary of hazard ratio \\> 1 in the Intent-to-Treat (ITT) population.",
+   "quote": "overallStatus=TERMINATED. whyStopped: The study was terminated by the sponsor following interim analysis as the primary endpoint of iDFS crossed the pre-specified futility boundary of hazard ratio \\> 1 in the Intent-to-Treat (ITT) population."
+  },
+  {
+   "nct_id": "NCT03566485",
+   "title": "Atezolizumab and Cobimetinib or Idasanutlin in Participants With Stage IV or Unresectable Recurrent Estrogen Receptor Positive Breast Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "Low accrual/Loss of funding",
+   "start": "2018-07-10",
+   "enrolment": 12,
+   "interventions": [
+    "Atezolizumab",
+    "Cobimetinib",
+    "Idasanutlin"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03566485 (Atezolizumab and Cobimetinib or Idasanutlin in Participants With Stage IV or Unresectable Recurrent Estrogen Receptor Positive Breast Cancer): overallStatus=TERMINATED. whyStopped: Low accrual/Loss of funding",
+   "quote": "overallStatus=TERMINATED. whyStopped: Low accrual/Loss of funding"
+  },
+  {
+   "nct_id": "NCT03579472",
+   "title": "M7824 and Eribulin Mesylate in Treating Patients With Metastatic Triple Negative Breast Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "Due to the fact that the sponsor decided not to move forward with the development of M7824",
+   "start": "2018-05-30",
+   "enrolment": 38,
+   "interventions": [
+    "Bintrafusp Alfa",
+    "Eribulin Mesylate"
+   ],
+   "matched_on": "drug bintrafusp alfa (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03579472 (M7824 and Eribulin Mesylate in Treating Patients With Metastatic Triple Negative Breast Cancer): overallStatus=TERMINATED. whyStopped: Due to the fact that the sponsor decided not to move forward with the development of M7824",
+   "quote": "overallStatus=TERMINATED. whyStopped: Due to the fact that the sponsor decided not to move forward with the development of M7824"
+  },
+  {
+   "nct_id": "NCT03632941",
+   "title": "A Study to Evaluate Concurrent VRP-HER2 Vaccination and Pembrolizumab for Patients With Breast Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "Enrollment issue",
+   "start": "2019-03-01",
+   "enrolment": 8,
+   "interventions": [
+    "VRP-HER2",
+    "Pembrolizumab"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03632941 (A Study to Evaluate Concurrent VRP-HER2 Vaccination and Pembrolizumab for Patients With Breast Cancer): overallStatus=TERMINATED. whyStopped: Enrollment issue",
+   "quote": "overallStatus=TERMINATED. whyStopped: Enrollment issue"
+  },
+  {
+   "nct_id": "NCT03644589",
+   "title": "Effect of Pembrolizumab and Cisplatin on Metastatic, Locally Recurrent or Inoperable Triple-Negative Breast Cancer",
+   "status": "WITHDRAWN",
+   "why_stopped": "No participants enrolled.",
+   "start": "2019-04-01",
+   "enrolment": 0,
+   "interventions": [
+    "Pembrolizumab",
+    "Cisplatin"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03644589 (Effect of Pembrolizumab and Cisplatin on Metastatic, Locally Recurrent or Inoperable Triple-Negative Breast Cancer): overallStatus=WITHDRAWN. whyStopped: No participants enrolled.",
+   "quote": "overallStatus=WITHDRAWN. whyStopped: No participants enrolled."
+  },
+  {
+   "nct_id": "NCT03829501",
+   "title": "A Phase 1/2, Open-label, Multi-center Study of the Safety and Efficacy of Alomfilimab (KY1044) as Single Agent and in Combination With Anti-PD-L1 (Atezolizumab) in Adult Patients With Selected Advanced Malignancies",
+   "status": "TERMINATED",
+   "why_stopped": "Early discontinuation based on strategic sponsor decision not driven by any safety concerns.",
+   "start": "2019-01-28",
+   "enrolment": 222,
+   "interventions": [
+    "Alomfilimab",
+    "Atezolizumab"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03829501 (A Phase 1/2, Open-label, Multi-center Study of the Safety and Efficacy of Alomfilimab (KY1044) as Single Agent and in Combination With Anti-PD-L1 (Atezolizumab) in Adult Patients With Selected Advanced Malignancies): overallStatus=TERMINATED. whyStopped: Early discontinuation based on strategic sponsor decision not driven by any safety concerns.",
+   "quote": "overallStatus=TERMINATED. whyStopped: Early discontinuation based on strategic sponsor decision not driven by any safety concerns."
+  },
+  {
+   "nct_id": "NCT03894007",
+   "title": "Improving Pre-operative Systemic Therapy for Human Epidermal Growth Factor Receptor 2 (HER2) Amplified Breast Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "Security and effect data from another ongoing study.",
+   "start": "2019-05-23",
+   "enrolment": 6,
+   "interventions": [
+    "Docetaxel",
+    "Carboplatin",
+    "Trastuzumab",
+    "Pertuzumab",
+    "Epirubicin",
+    "Cyclophosphamide",
+    "Atezolizumab",
+    "Trastuzumab emtansine",
+    "Paclitaxel"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03894007 (Improving Pre-operative Systemic Therapy for Human Epidermal Growth Factor Receptor 2 (HER2) Amplified Breast Cancer): overallStatus=TERMINATED. whyStopped: Security and effect data from another ongoing study.",
+   "quote": "overallStatus=TERMINATED. whyStopped: Security and effect data from another ongoing study."
+  },
+  {
+   "nct_id": "NCT03982173",
+   "title": "Basket Trial for Combination Therapy With Durvalumab (Anti-PDL1) (MEDI4736) and Tremelimumab (Anti-CTLA4) in Patients With Metastatic Solid Tumors",
+   "status": "WITHDRAWN",
+   "why_stopped": "Similar clinical trials showed not very encouraging results, which made us decide, after several modifications to the protocol and numerous difficulties encountered, to abandon the trial.",
+   "start": "2020-09",
+   "enrolment": 0,
+   "interventions": [
+    "Tremelimumab",
+    "Durvalumab"
+   ],
+   "matched_on": "drug durvalumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT03982173 (Basket Trial for Combination Therapy With Durvalumab (Anti-PDL1) (MEDI4736) and Tremelimumab (Anti-CTLA4) in Patients With Metastatic Solid Tumors): overallStatus=WITHDRAWN. whyStopped: Similar clinical trials showed not very encouraging results, which made us decide, after several modifications to the protocol and numerous difficulties encountered, to abandon the trial.",
+   "quote": "overallStatus=WITHDRAWN. whyStopped: Similar clinical trials showed not very encouraging results, which made us decide, after several modifications to the protocol and numerous difficulties encountered, to abandon the trial."
+  },
+  {
+   "nct_id": "NCT04060342",
+   "title": "GB1275 Monotherapy and in Combination With an Anti-PD1 Antibody in Patients With Specified Advanced Solid Tumors or in Combination With Standard of Care in Patients With Metastatic Pancreatic Adenocarcinoma",
+   "status": "TERMINATED",
+   "why_stopped": "No clear benefit of GB1275 was observed either as monotherapy or in combination with pembrolizumab.",
+   "start": "2019-08-13",
+   "enrolment": 61,
+   "interventions": [
+    "GB1275",
+    "nab-paclitaxel and gemcitabine",
+    "pembrolizumab"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04060342 (GB1275 Monotherapy and in Combination With an Anti-PD1 Antibody in Patients With Specified Advanced Solid Tumors or in Combination With Standard of Care in Patients With Metastatic Pancreatic Adenocarcinoma): overallStatus=TERMINATED. whyStopped: No clear benefit of GB1275 was observed either as monotherapy or in combination with pembrolizumab.",
+   "quote": "overallStatus=TERMINATED. whyStopped: No clear benefit of GB1275 was observed either as monotherapy or in combination with pembrolizumab."
+  },
+  {
+   "nct_id": "NCT04191135",
+   "title": "Study of Olaparib Plus Pembrolizumab Versus Chemotherapy Plus Pembrolizumab After Induction With First-Line Chemotherapy Plus Pembrolizumab in Triple Negative Breast Cancer (TNBC) (MK-7339-009/KEYLYNK-009)",
+   "status": "TERMINATED",
+   "why_stopped": "Business Reasons",
+   "start": "2019-12-19",
+   "enrolment": 462,
+   "interventions": [
+    "Pembrolizumab",
+    "Olaparib",
+    "Carboplatin",
+    "Gemcitabine"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04191135 (Study of Olaparib Plus Pembrolizumab Versus Chemotherapy Plus Pembrolizumab After Induction With First-Line Chemotherapy Plus Pembrolizumab in Triple Negative Breast Cancer (TNBC) (MK-7339-009/KEYLYNK-009)): overallStatus=TERMINATED. whyStopped: Business Reasons",
+   "quote": "overallStatus=TERMINATED. whyStopped: Business Reasons"
+  },
+  {
+   "nct_id": "NCT04244552",
+   "title": "A Phase 1b Trial of ATRC-101 in Adults With Advanced Solid Malignancies",
+   "status": "TERMINATED",
+   "why_stopped": "Sponsor Decision",
+   "start": "2020-02-11",
+   "enrolment": 87,
+   "interventions": [
+    "ATRC-101",
+    "Pembrolizumab",
+    "Pegylated liposomal doxorubicin (PLD)"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04244552 (A Phase 1b Trial of ATRC-101 in Adults With Advanced Solid Malignancies): overallStatus=TERMINATED. whyStopped: Sponsor Decision",
+   "quote": "overallStatus=TERMINATED. whyStopped: Sponsor Decision"
+  },
+  {
+   "nct_id": "NCT04249167",
+   "title": "Cryoablation, Atezolizumab/Nab-paclitaxel for Locally Advanced or Metastatic Triple Negative Breast Cancer",
+   "status": "WITHDRAWN",
+   "why_stopped": "study was dropped",
+   "start": "2020-01-23",
+   "enrolment": 0,
+   "interventions": [
+    "Atezolizumab",
+    "Cryosurgery",
+    "Nab-paclitaxel"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04249167 (Cryoablation, Atezolizumab/Nab-paclitaxel for Locally Advanced or Metastatic Triple Negative Breast Cancer): overallStatus=WITHDRAWN. whyStopped: study was dropped",
+   "quote": "overallStatus=WITHDRAWN. whyStopped: study was dropped"
+  },
+  {
+   "nct_id": "NCT04260802",
+   "title": "A Study to Evaluate the Safety and Pharmacokinetics of OC-001 in Patients With Locally Advanced or Metastatic Cancers",
+   "status": "TERMINATED",
+   "why_stopped": "Business Decision",
+   "start": "2020-09-24",
+   "enrolment": 73,
+   "interventions": [
+    "OC-001",
+    "Drug: OC-001 in Combination with Avelumab"
+   ],
+   "matched_on": "drug avelumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04260802 (A Study to Evaluate the Safety and Pharmacokinetics of OC-001 in Patients With Locally Advanced or Metastatic Cancers): overallStatus=TERMINATED. whyStopped: Business Decision",
+   "quote": "overallStatus=TERMINATED. whyStopped: Business Decision"
+  },
+  {
+   "nct_id": "NCT04418219",
+   "title": "Breast Cancer Vaccine in Combination With Pembrolizumab for Treatment of Persistent, Recurrent, or Metastatic Breast Cancer",
+   "status": "WITHDRAWN",
+   "why_stopped": "Funding Discontinued",
+   "start": "2020-12-21",
+   "enrolment": 0,
+   "interventions": [
+    "Cyclophosphamide",
+    "Allogeneic GM-CSF-secreting Breast Cancer Vaccine SV-BR-1-GM",
+    "Pembrolizumab",
+    "Recombinant Interferon Alpha 2b-like Protein",
+    "Questionnaire Administration",
+    "Quality of Life Assessment"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04418219 (Breast Cancer Vaccine in Combination With Pembrolizumab for Treatment of Persistent, Recurrent, or Metastatic Breast Cancer): overallStatus=WITHDRAWN. whyStopped: Funding Discontinued",
+   "quote": "overallStatus=WITHDRAWN. whyStopped: Funding Discontinued"
+  },
+  {
+   "nct_id": "NCT04489940",
+   "title": "Bintrafusp Alfa in High Mobility Group AT-Hook 2 (HMGA2) Expressing Triple Negative Breast Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "The study was prematurely discontinued by the sponsor due to probability of success which was too low to justify the continuation of recruitment.",
+   "start": "2020-10-12",
+   "enrolment": 11,
+   "interventions": [
+    "Bintrafusp alfa"
+   ],
+   "matched_on": "drug bintrafusp alfa (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04489940 (Bintrafusp Alfa in High Mobility Group AT-Hook 2 (HMGA2) Expressing Triple Negative Breast Cancer): overallStatus=TERMINATED. whyStopped: The study was prematurely discontinued by the sponsor due to probability of success which was too low to justify the continuation of recruitment.",
+   "quote": "overallStatus=TERMINATED. whyStopped: The study was prematurely discontinued by the sponsor due to probability of success which was too low to justify the continuation of recruitment."
+  },
+  {
+   "nct_id": "NCT04551885",
+   "title": "FT516 in Combination With Monoclonal Antibodies in Advanced Solid Tumors",
+   "status": "TERMINATED",
+   "why_stopped": "This study was terminated by the Sponsor.",
+   "start": "2020-09-07",
+   "enrolment": 12,
+   "interventions": [
+    "FT516",
+    "Avelumab",
+    "Cyclophosphamide",
+    "Fludarabine",
+    "IL-2"
+   ],
+   "matched_on": "drug avelumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04551885 (FT516 in Combination With Monoclonal Antibodies in Advanced Solid Tumors): overallStatus=TERMINATED. whyStopped: This study was terminated by the Sponsor.",
+   "quote": "overallStatus=TERMINATED. whyStopped: This study was terminated by the Sponsor."
+  },
+  {
+   "nct_id": "NCT04639245",
+   "title": "Genetically Engineered Cells (MAGE-A1-specific T Cell Receptor-transduced Autologous T-cells) and Atezolizumab for the Treatment of Metastatic Triple Negative Breast Cancer, Urothelial Cancer, or Non-small Cell Lung Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "Terminated due to slow accrual.",
+   "start": "2021-07-19",
+   "enrolment": 1,
+   "interventions": [
+    "Atezolizumab",
+    "Cyclophosphamide",
+    "Fludarabine",
+    "MAGE-A1-specific T Cell Receptor-transduced Autologous T-cells",
+    "PD1 Inhibitor"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04639245 (Genetically Engineered Cells (MAGE-A1-specific T Cell Receptor-transduced Autologous T-cells) and Atezolizumab for the Treatment of Metastatic Triple Negative Breast Cancer, Urothelial Cancer, or Non-small Cell Lung Cancer): overallStatus=TERMINATED. whyStopped: Terminated due to slow accrual.",
+   "quote": "overallStatus=TERMINATED. whyStopped: Terminated due to slow accrual."
+  },
+  {
+   "nct_id": "NCT04690855",
+   "title": "A Study to Evaluate TAlazoparib, Radiotherapy and Atezolizumab in gBRCA 1/2 Negative Patients With PD-L1+ Metastatic Triple Negative Breast Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "This study has been terminated due to Lack of Accrual.",
+   "start": "2021-10-04",
+   "enrolment": 1,
+   "interventions": [
+    "Talazoparib",
+    "Atezolizumab",
+    "Radiation"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04690855 (A Study to Evaluate TAlazoparib, Radiotherapy and Atezolizumab in gBRCA 1/2 Negative Patients With PD-L1+ Metastatic Triple Negative Breast Cancer): overallStatus=TERMINATED. whyStopped: This study has been terminated due to Lack of Accrual.",
+   "quote": "overallStatus=TERMINATED. whyStopped: This study has been terminated due to Lack of Accrual."
+  },
+  {
+   "nct_id": "NCT04740918",
+   "title": "A Study of Trastuzumab Emtansine in Combination With Atezolizumab or Placebo as a Treatment for Participants With Human Epidermal Growth Factor 2 (HER2)-Positive and Programmed Death-ligand 1 (PD-L1)-Positive Locally Advanced (LABC) or Metastatic Breast Cancer (MBC)",
+   "status": "TERMINATED",
+   "why_stopped": "Due to low enrollment, the Sponsor decided to prematurely terminate the study",
+   "start": "2021-06-07",
+   "enrolment": 96,
+   "interventions": [
+    "Trastuzumab Emtansine",
+    "Atezolizumab",
+    "Placebo"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04740918 (A Study of Trastuzumab Emtansine in Combination With Atezolizumab or Placebo as a Treatment for Participants With Human Epidermal Growth Factor 2 (HER2)-Positive and Programmed Death-ligand 1 (PD-L1)-Positive Locally Advanced (LABC) or Metastatic Breast Cancer (MBC)): overallStatus=TERMINATED. whyStopped: Due to low enrollment, the Sponsor decided to prematurely terminate the study",
+   "quote": "overallStatus=TERMINATED. whyStopped: Due to low enrollment, the Sponsor decided to prematurely terminate the study"
+  },
+  {
+   "nct_id": "NCT04756505",
+   "title": "Immunotherapy (NHS-IL12 & Bintrafusp Alfa) and Radiation Therapy for the Treatment of Hormone Receptor Positive, HER2 Negative Metastatic Breast Cancer, the REINA Trial",
+   "status": "WITHDRAWN",
+   "why_stopped": "Per Sponsor Request-no longer manufacturing the study drug",
+   "start": "2021-03-07",
+   "enrolment": 0,
+   "interventions": [
+    "Bintrafusp Alfa",
+    "Immunocytokine NHS-IL12",
+    "Radiation Therapy"
+   ],
+   "matched_on": "drug bintrafusp alfa (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04756505 (Immunotherapy (NHS-IL12 & Bintrafusp Alfa) and Radiation Therapy for the Treatment of Hormone Receptor Positive, HER2 Negative Metastatic Breast Cancer, the REINA Trial): overallStatus=WITHDRAWN. whyStopped: Per Sponsor Request-no longer manufacturing the study drug",
+   "quote": "overallStatus=WITHDRAWN. whyStopped: Per Sponsor Request-no longer manufacturing the study drug"
+  },
+  {
+   "nct_id": "NCT04789096",
+   "title": "Tucatinib Together With Pembrolizumab and Trastuzumab",
+   "status": "TERMINATED",
+   "why_stopped": "Stopped on the recommendation of the BCT Independent Data and Monitoring Committee",
+   "start": "2023-03-07",
+   "enrolment": 31,
+   "interventions": [
+    "Tucatinib",
+    "Pembrolizumab",
+    "Trastuzumab",
+    "Capecitabine"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04789096 (Tucatinib Together With Pembrolizumab and Trastuzumab): overallStatus=TERMINATED. whyStopped: Stopped on the recommendation of the BCT Independent Data and Monitoring Committee",
+   "quote": "overallStatus=TERMINATED. whyStopped: Stopped on the recommendation of the BCT Independent Data and Monitoring Committee"
+  },
+  {
+   "nct_id": "NCT04789668",
+   "title": "Bintrafusp Alfa and Pimasertib for the Treatment of Patients With Brain Metastases",
+   "status": "TERMINATED",
+   "why_stopped": "Insufficient accrual",
+   "start": "2021-01-15",
+   "enrolment": 8,
+   "interventions": [
+    "Bintrafusp Alfa",
+    "Pimasertib",
+    "Quality-of-Life Assessment"
+   ],
+   "matched_on": "drug bintrafusp alfa (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04789668 (Bintrafusp Alfa and Pimasertib for the Treatment of Patients With Brain Metastases): overallStatus=TERMINATED. whyStopped: Insufficient accrual",
+   "quote": "overallStatus=TERMINATED. whyStopped: Insufficient accrual"
+  },
+  {
+   "nct_id": "NCT04916002",
+   "title": "A Trial To Find Out If Vidutolimod Together With Cemiplimab Is Safe And If It Works In Adult Participants With Advanced Cancer Or Metastatic Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "Sponsor Decision related to study drug supply",
+   "start": "2021-11-30",
+   "enrolment": 77,
+   "interventions": [
+    "vidutolimod",
+    "cemiplimab"
+   ],
+   "matched_on": "drug cemiplimab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT04916002 (A Trial To Find Out If Vidutolimod Together With Cemiplimab Is Safe And If It Works In Adult Participants With Advanced Cancer Or Metastatic Cancer): overallStatus=TERMINATED. whyStopped: Sponsor Decision related to study drug supply",
+   "quote": "overallStatus=TERMINATED. whyStopped: Sponsor Decision related to study drug supply"
+  },
+  {
+   "nct_id": "NCT05233696",
+   "title": "Radiotherapy in Combo With Chemo and Immunotherapy in Patients With PD-L1 Positive Metastatic TNBC",
+   "status": "WITHDRAWN",
+   "why_stopped": "Low Accrual",
+   "start": "2022-01-04",
+   "enrolment": 0,
+   "interventions": [
+    "Nab-paclitaxel",
+    "Paclitaxel",
+    "Radiation Therapy",
+    "Pembrolizumab"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT05233696 (Radiotherapy in Combo With Chemo and Immunotherapy in Patients With PD-L1 Positive Metastatic TNBC): overallStatus=WITHDRAWN. whyStopped: Low Accrual",
+   "quote": "overallStatus=WITHDRAWN. whyStopped: Low Accrual"
+  },
+  {
+   "nct_id": "NCT05395052",
+   "title": "FT536 Monotherapy and in Combination With Monoclonal Antibodies in Advanced Solid Tumors",
+   "status": "TERMINATED",
+   "why_stopped": "This study was terminated by the Sponsor.",
+   "start": "2022-05-31",
+   "enrolment": 5,
+   "interventions": [
+    "FT536",
+    "Cyclophosphamide",
+    "Fludarabine",
+    "IL-2",
+    "Avelumab",
+    "Pembrolizumab",
+    "Nivolumab",
+    "Atezolizumab",
+    "Trastuzumab",
+    "Cetuximab",
+    "Amivantamab",
+    "IL-2"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT05395052 (FT536 Monotherapy and in Combination With Monoclonal Antibodies in Advanced Solid Tumors): overallStatus=TERMINATED. whyStopped: This study was terminated by the Sponsor.",
+   "quote": "overallStatus=TERMINATED. whyStopped: This study was terminated by the Sponsor."
+  },
+  {
+   "nct_id": "NCT05539365",
+   "title": "Dendritic Cell-Based Treatment Plus Immunotherapy for the Treatment of Metastatic or Unresectable Triple Negative Breast Cancer",
+   "status": "WITHDRAWN",
+   "why_stopped": "Study never activated.",
+   "start": "2025-02-01",
+   "enrolment": 0,
+   "interventions": [
+    "Alpha-type-1 Polarized Dendritic Cells",
+    "Biopsy",
+    "Computed Tomography",
+    "Leukapheresis",
+    "Pembrolizumab",
+    "Quality-of-Life Assessment"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT05539365 (Dendritic Cell-Based Treatment Plus Immunotherapy for the Treatment of Metastatic or Unresectable Triple Negative Breast Cancer): overallStatus=WITHDRAWN. whyStopped: Study never activated.",
+   "quote": "overallStatus=WITHDRAWN. whyStopped: Study never activated."
+  },
+  {
+   "nct_id": "NCT05576077",
+   "title": "A Study of TBio-4101 (TIL) and Pembrolizumab in Patients With Advanced Solid Tumors",
+   "status": "TERMINATED",
+   "why_stopped": "Sponsor decision",
+   "start": "2023-01-17",
+   "enrolment": 31,
+   "interventions": [
+    "TBio-4101",
+    "Pembrolizumab"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT05576077 (A Study of TBio-4101 (TIL) and Pembrolizumab in Patients With Advanced Solid Tumors): overallStatus=TERMINATED. whyStopped: Sponsor decision",
+   "quote": "overallStatus=TERMINATED. whyStopped: Sponsor decision"
+  },
+  {
+   "nct_id": "NCT05742269",
+   "title": "Molecular PD-L1 PET/CT Imaging With 89Zr-atezolizumab in Metastatic Triple Negative Breast Cancer",
+   "status": "TERMINATED",
+   "why_stopped": "Slow patient accrual; decreasing use of IMP.",
+   "start": "2023-07-01",
+   "enrolment": 3,
+   "interventions": [
+    "89Zr-atezolizumab PET/CT"
+   ],
+   "matched_on": "drug atezolizumab (CD274)",
+   "source_passage": "ClinicalTrials.gov registry record NCT05742269 (Molecular PD-L1 PET/CT Imaging With 89Zr-atezolizumab in Metastatic Triple Negative Breast Cancer): overallStatus=TERMINATED. whyStopped: Slow patient accrual; decreasing use of IMP.",
+   "quote": "overallStatus=TERMINATED. whyStopped: Slow patient accrual; decreasing use of IMP."
+  },
+  {
+   "nct_id": "NCT05809895",
+   "title": "Phase II Study Evaluating the Efficacy and Safety of Ociperlimab in Combination With Tislelizumab and Chemotherapy as First-line Treatment for Participants With Advanced Triple Negative Breast Cancer",
+   "status": "WITHDRAWN",
+   "why_stopped": "Business decision, not driven by safety concerns; no new safety signals have been observed in the ociperlimab program.",
+   "start": "2023-09-15",
+   "enrolment": 0,
+   "interventions": [
+    "Ociperlimab",
+    "Tislelizumab",
+    "Paclitaxel",
+    "Nab-paclitaxel",
+    "Carboplatin",
+    "Placebo",
+    "Pembrolizumab",
+    "Gemcitabine"
+   ],
+   "matched_on": "drug pembrolizumab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT05809895 (Phase II Study Evaluating the Efficacy and Safety of Ociperlimab in Combination With Tislelizumab and Chemotherapy as First-line Treatment for Participants With Advanced Triple Negative Breast Cancer): overallStatus=WITHDRAWN. whyStopped: Business decision, not driven by safety concerns; no new safety signals have been observed in the ociperlimab program.",
+   "quote": "overallStatus=WITHDRAWN. whyStopped: Business decision, not driven by safety concerns; no new safety signals have been observed in the ociperlimab program."
+  },
+  {
+   "nct_id": "NCT07134556",
+   "title": "Phase II Trial Evaluating the Safety and Efficacy of the Combination of Zimberelimab, Domvanalimab and Sacituzumab Govitecan as 1L Therapy for PD-L1 Positive Advanced TNBC",
+   "status": "WITHDRAWN",
+   "why_stopped": "The interim analysis of the STAR-221 study showed that the domvanalimab combination did not improve overall survival compared to standard of care.\n\nNo new relevant safety concerns were identified.",
+   "start": "2026-04",
+   "enrolment": 0,
+   "interventions": [
+    "Zimberelimab (AB122)",
+    "Domvanalimab (DOM)",
+    "Sacituzumab Govitecan (SG)"
+   ],
+   "matched_on": "drug zimberelimab (PDCD1)",
+   "source_passage": "ClinicalTrials.gov registry record NCT07134556 (Phase II Trial Evaluating the Safety and Efficacy of the Combination of Zimberelimab, Domvanalimab and Sacituzumab Govitecan as 1L Therapy for PD-L1 Positive Advanced TNBC): overallStatus=WITHDRAWN. whyStopped: The interim analysis of the STAR-221 study showed that the domvanalimab combination did not improve overall survival compared to standard of care.\n\nNo new relevant safety concerns were identified.",
+   "quote": "overallStatus=WITHDRAWN. whyStopped: The interim analysis of the STAR-221 study showed that the domvanalimab combination did not improve overall survival compared to standard of care.\n\nNo new relevant safety concerns were identified."
+  }
+ ],
+ "literature": [
+  {
+   "era": "2024_2026",
+   "pmid": "42906170",
+   "pmcid": null,
+   "year": "2026",
+   "title": "Reinforcement of Solid Lipid Nanoparticles for Targeted PD-L1 Downregulation in Breast Cancer.",
+   "open_access": false,
+   "abstract": "Triple-negative breast cancer (TNBC) is an aggressive breast cancer subtype characterized by the absence of targetable receptors and limited therapeutic options. Its inherently low immunogenicity necessitates strategies to enhance its susceptibility to immune attack. This study aimed to enhance the antitumor immune response by inducing downregulation of the programmed death ligand 1 (PD-L1), thereby increasing cancer cell recognition and activating tumor-specific immunity. To this end, a targeted solid lipid nanoparticle (tSLN) system was developed for the precise delivery of CRISPR/Cas9 plasmids to achieve functional PD-L1 downregulation. The SLN formulation comprised a cetyl palmitate core stabilized with cationic and PEGylated lipids. Functionalization with the tumor-penetrating peptide iRGD yielded tSLN, which demonstrated good colloidal stability, serum protection of the CRISPR cargo, and minimal cytotoxicity. In vitro studies in two breast cancer subtypes, the luminal MCF-7 and the triple-negative 4T1 line, confirmed greater transfection efficiency and PD-L1 knockdown by tSLN:Crispr/PD-L1 relative to non-targeted controls. In an orthotopic 4T1 mouse model, systemic administration of tSLN:Crispr/PD-L1 significantly inhibited tumor growth and metastasis while enhancing T cell infiltration, and was more effective than standard chemotherapy (paclitaxel) in this model. The targeted approach also exhibited a favorable short-term safety profile, with no organ toxicity detected over the treatment period. These findings underscore the potential of SLN-mediated CRISPR delivery as an immunomodulatory strategy for breast cancer, and particularly for TNBC.",
+   "genes": [
+    "CD274",
+    "CD80"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "43140815",
+   "pmcid": "PMC13834572",
+   "year": "2026",
+   "title": "&lt;i&gt;RAD51C&lt;/i&gt; as a prognostic and immune-associated biomarker in breast cancer.",
+   "open_access": true,
+   "abstract": "Background RAD51C is a key homologous recombination repair regulator, and although its function in DNA damage repair has been widely studied, its roles in the diagnosis, prognosis, regulation of the tumor immune microenvironment, and immune checkpoint inhibitor response in breast cancer remain unclear. This study aimed to systematically evaluate the association of RAD51C expression with prognosis and the tumor immune microenvironment in breast cancer, and to determine whether RAD51C knockdown affects tumor growth, CD8⁺ T-cell infiltration, and the response to immune checkpoint blockade in a syngeneic mouse model. Methods Public transcriptomic and clinical datasets were analyzed to assess RAD51C expression, survival relevance, pathway enrichment, immune-cell infiltration, and immune-related correlations. Multiplex immunofluorescence of breast cancer tissue microarrays was used to validate associations between RAD51C and immune markers. RAD51C was knocked down in 4T1 and MDA-MB-231 cells, which was followed by Cell Counting Kit-8, 5-ethynyl-2'-deoxyuridine (EdU), Transwell, and colony-formation assays. A syngeneic 4T1 tumor model established in female BALB/c mice was used to examine tumor growth, CD8⁺ T-cell infiltration, and the preclinical response to anti-programmed cell death protein 1 (PD-1) therapy after RAD51C knockdown. Results RAD51C was upregulated in breast cancer and was associated with unfavorable overall survival. High RAD51C expression correlated negatively with cytotoxic-cell, CD8⁺ T-cell, and dendritic-cell infiltration, as well as with CCL5 and PDCD1 expression. Multiplex immunofluorescence further showed that tumors with high RAD51C expression had lower percentages of CD8⁺ T cells and CD8⁺PD-1⁺ T cells, together with a lower CCL5-positive area. Functionally, RAD51C knockdown suppressed breast cancer cell proliferation, migration, invasion, and colony formation. In vivo , RAD51C knockdown inhibited tumor growth, increased intratumoral CD8⁺ T-cell infiltration, and exhibited stronger tumor suppression when combined with anti-PD-1 treatment. Conclusions RAD51C is associated with poor prognosis and an immune-poor tumor microenvironment in breast cancer. RAD51C may serve as a candidate prognostic and immune-associated biomarker.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42448430",
+   "pmcid": "PMC13374488",
+   "year": "2026",
+   "title": "Anti-PD1-IL18 immunoconjugate promotes effector T cell-mediated antitumor immunity.",
+   "open_access": true,
+   "abstract": "Background Immune checkpoint inhibitors have revolutionized cancer therapy, yet a substantial proportion of patients exhibit primary or acquired resistance. Immunocytokines offer a strategy to enhance antitumor immunity by delivering cytokine signals selectively to the tumor microenvironment. Here, we describe the immunoconjugate anti-programmed cell death protein 1 (PD-1)-interleukin (IL)-18 (aPD1-IL18 mut ), designed to couple PD-1-blockade with localized IL-18-mediated immune activation. Methods aPD1-IL18 mut was generated by chemically conjugating the anti-human PD-1 antibody Lipustobart to an IL-18 variant engineered to evade IL-18 binding protein. Its mechanism of action was characterized using human PD-1 transgenic mouse models. To assess the translational relevance of these in vivo findings, complementary in vitro assays were conducted on human tumor samples, alongside analyses of publicly available single-cell RNA sequencing datasets. Results In vitro, PD-1 engagement enhanced functional IL-18 activity, preserving interferon (IFN)-γ secretion even under IL-18BP pressure. In MC38 tumors, aPD1-IL18 mut induced robust CD8 + T cell-driven tumor control, accompanied by intratumoral accumulation of activated CD8 + T cells and a pronounced type 1-associated cytokine response. In anti-PD-1-resistant YUMM1.7 tumors, therapeutic efficacy instead relied predominantly on Th1-like CD4 + effector T cells, and aPD1-IL18 mut stimulation was associated with enhanced activation, proliferation, IFN-γ, and granzyme B expression in PD-1 + IL-18Rɑ + CD4 + T cells. In human cancer digest cultures, aPD1-IL18 mut elicited a dominant IL-18/IFN-γ-driven cytokine signature and enhanced tumor cell killing. Importantly, analyses of the immune infiltrate across multiple human solid tumor types identified analogous PD-1 + IL-18Rɑ + CD4 + Th1-like and CD8 + effector-like T-cell subsets with effector-associated and tumor-reactive transcriptional and protein signatures. Conclusions aPD1-IL18 mut activates T-cell populations with tumor-reactive features and promotes IFN-γ-driven inflammation across distinct tumor immune contexts. Its ability to activate CD8 + and CD4 + Th1-like effector cells, together with the presence of analogous subsets in multiple human cancers, provides mechanistic and translational support for PD-1-targeted IL-18 therapy.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42969725",
+   "pmcid": null,
+   "year": "2026",
+   "title": "BBR-RHE Co-Loaded Nanoemulsion Potentiates Anti-PD-L1 Efficacy via Lipid Metabolic Reprogramming in Triple-Negative Breast Cancer.",
+   "open_access": false,
+   "abstract": "Triple-negative breast cancer (TNBC) therapy is limited by the poor efficacy of anti-programmed death-ligand 1 (aPD-L1) monotherapy, with dysregulated lipid metabolism in the tumor microenvironment (TME) driving immunosuppression. Herein, a nanoemulsion co-loaded with berberine (BBR) and rhein (RHE) (BBR-RHE-NE), two lipid-modulating bioactives from Dahuang Huanglian Xiexin Decoction, was fabricated to remodel the immunosuppressive TME and boost aPD-L1 efficacy in TNBC. BBR-RHE-NE was characterized with a small droplet size (185.8 ± 0.44 nm), narrow polydispersity (PDI: 0.12 ± 0.02), and good stability. In orthotopic 4T1Fluc TNBC mouse models, BBR-RHE-NE monotherapy inhibited tumor growth, and its combination with aPD-L1 exerted robust synergistic anti-tumor activity. Flow cytometry revealed that BBR-RHE-NE, as a monotherapy or in combination with aPD-L1, enhanced effector immune cell infiltration and reduced immunosuppressive subsets in both tumor tissues and spleens. Lipidomic analysis, Oil Red O staining, and enzymatic assays confirmed BBR-RHE-NE reduced intratumoral lipid droplet accumulation and downregulated intratumoral triacylglycerols and fatty acids (FAs) levels both in vitro and in vivo. Mechanistically, RNA sequencing and functional validation experiments demonstrated that BBR-RHE-NE potentiated aPD-L1 efficacy via PPARγ/FABP4-mediated lipid metabolic remodeling, a process that promoted dendritic cell maturation and was attenuated by the PPARγ agonist GW1929. Moreover, BBR-RHE-NE exhibited excellent biocompatibility with no detectable organ toxicity. Collectively, these findings demonstrate that BBR-RHE-NE effectively remodels the immunosuppressive TME through lipid metabolic reprogramming, offering a promising nanomedicine-based combinatorial strategy to enhance aPD-L1 immunotherapy for TNBC.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "43195055",
+   "pmcid": null,
+   "year": "2026",
+   "title": "CD8&lt;sup&gt;+&lt;/sup&gt; T-cell-derived IFN-γ activates STAT1-IRF1 signalling to regulate CD274/PD-L1 and inflammatory chemokine responses in breast cancer.",
+   "open_access": false,
+   "abstract": "Background The IFN-γ-JAK/STAT1-IRF1 pathway is established in cancer, but how soluble signals from activated CD8 + T cells engage this pathway in breast cancer cells without direct cell contact remains unclear. This study investigated breast cancer cell responses to CD8 + T-cell-derived signals. Methods MCF-7 and MDA-MB-231 cells were co-cultured with activated human CD8 + T lymphocytes using a Transwell system, and IRF1 activation was examined by immunofluorescence. Gene and protein expression were assessed by reverse transcription-quantitative PCR, western blotting and ELISA. IRF1 involvement in CD274 (PD-L1) regulation was examined using siRNA-mediated knockdown, chromatin immunoprecipitation-quantitative PCR and a CD274 promoter luciferase reporter assay. The relationship between IRF1 and immune-related genes was further examined in the TCGA-BRCA cohort, and IRF1, PD-L1 and CD8 + T-cell infiltration were assessed in human breast tumour tissues by immunohistochemistry. Results CD8 + T cells cultured alone released IFN-γ, and IFN-γ concentrations were higher in the shared co-culture supernatants. Transwell co-culture increased STAT1 activation and nuclear IRF1 fluorescence in both breast cancer cell lines; IFN-γ neutralisation or JAK1/2 inhibition reduced these responses. Cell-free conditioned medium from activated, primed CD8 + T cells increased IRF1, CD274, CXCL9 and CXCL10 expression in both cell lines. IRF1 knockdown reduced IFN-γ-induced PD-L1, CXCL9 and CXCL10 protein levels and CD274 promoter activity. In TCGA-BRCA, IRF1 expression correlated positively with STAT1, CD274, CXCL9, CXCL10, CD8A and CD8B. In breast tumour tissues, greater CD8 + T-cell infiltration was associated with higher IRF1 and PD-L1 expression. Conclusion These findings extend the established IFN-γ/JAK/STAT1- IRF1 pathway to a contact-independent breast cancer cell-CD8 + T-cell setting. Soluble signals from activated CD8 + T cells induced an interferon-responsive programme, with IFN-γ contributing to the response and IRF1 contributing to CD274 promoter regulation.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42863323",
+   "pmcid": "PMC13679307",
+   "year": "2026",
+   "title": "Cell-resolved spatial mapping of antibody-drug conjugate targets in breast cancer.",
+   "open_access": true,
+   "abstract": "Background Antibody-drug conjugate (ADC) activity and target-dependent on-target/off-tumor toxicity depends in part on which cells express the target antigen, a feature that bulk assays cannot resolve. Methods We analyzed a publicly available whole-transcriptome CosMx breast tumor dataset including 154,816 cells and 18,934 genes. Eleven clinically relevant ADC targets were profiled across seven annotated lineages. Findings were contextualized using TCGA-BRCA bulk transcriptomes (1,097 tumors and 114 normal tissues) and assessed in two public Xenium breast cancer specimens. Results HER2 (ERBB2), TROP2 (TACSTD2), HER3 (ERBB3), NECTIN4 and MUC1 were enriched in tumor epithelium. B7-H3 (CD276) was highest in endothelial and myoepithelial cells, with similar mean expression in stromal and tumor cells. PSMA (FOLH1) was enriched in endothelium. TCGA-BRCA tumor-normal differences did not identify these cellular sources. No overall-survival association remained after multiple-testing correction or covariate adjustment. HER2 and TROP2 tumor enrichment recurred in both Xenium specimens, whereas EGFR was not tumor restricted. Conclusions Cell-resolved spatial profiling separated ADC targets enriched in tumor epithelium from those expressed in vascular and stromal compartments. B7-H3 and PSMA localization was consistent with prior immunohistochemical reports and is confirmatory. These RNA-level results do not establish surface-protein abundance, ADC response, or clinical toxicity. Low-abundance microenvironmental findings remain based on a single discovery specimen and require protein-level validation. Protein-level confirmation, and correlation with ADC efficacy and toxicity, are required before these maps can inform clinical decisions.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42748864",
+   "pmcid": null,
+   "year": "2026",
+   "title": "Conformation-driven design, synthesis and biological evaluation of novel PAK1 inhibitors that downregulate PD-L1 for triple-negative breast cancer therapy.",
+   "open_access": false,
+   "abstract": "The serine/threonine kinase PAK1 is increasingly recognized as a pivotal regulator of tumor progression and immune evasion in triple-negative breast cancer (TNBC). However, the development of PAK1 inhibitors with both high potency and favorable drug-like properties remains challenging. Herein, we report the design, synthesis, and biological evaluation of a series of novel PAK1 inhibitors guided by a conformation-driven optimization strategy. We identified ZMF-28, a potent PAK1 inhibitor with an IC 50 of 0.02 μM, exhibiting high selectivity in the kinase profiling assay. Notably, ZMF-28 exhibited 10-fold higher cellular antiproliferative activity against 4T1 cells (IC 50 = 0.22 μM) than the clinical candidate FRAX-486, and achieved significant tumor growth inhibition in vivo without overt toxicity, and demonstrated favorable pharmacokinetics. Mechanistically, ZMF-28 directly binds to PAK1 and blocks its kinase activity, thereby downregulating PD-L1 expression and reversing the immunosuppressive tumor microenvironment, representing a dual-action therapeutic strategy for TNBC. These findings establish ZMF-28 as a promising therapeutic candidate for TNBC and highlight the value of conformation-guided design in kinase inhibitor discovery.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42616478",
+   "pmcid": "PMC13568575",
+   "year": "2026",
+   "title": "Conserved miRNA regulators of PD-1/PD-L1 in glioblastoma and colorectal cancer.",
+   "open_access": true,
+   "abstract": "Immune checkpoint inhibitors (ICIs) targeting the PD-1/PD-L1 axis have transformed cancer therapy, but their efficacy remains limited in glioblastoma (GBM) and heterogeneous in colorectal cancer (CRC). MicroRNAs (miRNAs) regulate gene expression at the post-transcriptional level, including immune checkpoint molecules, yet conserved regulatory miRNA networks across distinct cancers remain poorly defined. Five conserved miRNAs (miR-106a-5p, miR-106b-5p, miR-20a-5p, miR-20b-5p, miR-138-5p) fulfilled the selection criteria and were consistently dysregulated in GBM and CRC. MiR-106a-5p and miR-106b-5p were upregulated in both cancers and showed favourable prognostic associations, with higher expression correlating with improved survival. miR-20a-5p and miR-20b-5p were preferentially expressed in microsatellite-stable (MSS) CRC and correlated with favourable outcomes in both cancers, whereas miR-138-5p was downregulated in both tumours compared to normal tissue, but showed opposite survival associations, with higher levels linked to worse prognosis. Correlation analysis revealed significant inverse associations between several miRNAs and checkpoint gene expression, including moderate inverse correlations for CD274 -miR-106a-5p in GBM, CD274 -miR-20a-5p in CRC and PDCD1LG2 -miR-20a-5p in both cancers. Pan-cancer profiling demonstrated broad and heterogeneous dysregulation, with expression absent in ovarian cancer for four of the five miRNAs. Pathway enrichment implicated the TGF-β, Hippo, FoxO, and cell cycle pathways, consistent with their known roles in tumour immune evasion. We identified a conserved set of miRNAs that are dysregulated in both GBM and CRC, correlate with survival, and display inverse relationships with PD-1/PD-L1/PD-L2 expression. These miRNAs represent candidate regulators of the PD-1/PD-L1/PD-L2 axis and potential biomarkers of tumour biology that may influence immune checkpoint signalling.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42919899",
+   "pmcid": "PMC13694708",
+   "year": "2026",
+   "title": "Dysregulation of the Hippo pathway enhances PD-L2 transcription to promote immune evasion in head and neck squamous cell carcinoma.",
+   "open_access": true,
+   "abstract": "The Hippo pathway and its downstream effectors, YAP/TAZ, exhibit aberrant regulation in head and neck squamous cell carcinoma, facilitating cancer cell growth. However, the influence of YAP/TAZ on cancer immune evasion remains poorly understood. Herein, we show that cancer patients harboring mutations regulating the Hippo pathway and YAP/TAZ hyperactivation may be sensitized to immune checkpoint inhibitor (ICI) therapy owing to genome instability and PD-L2 expression. LATS1/2 deletion, accompanied by YAP/TAZ hyperactivation, was associated with loss of squamous differentiation and genome instability, which may contribute to elevated DNA damage. Our data suggest that YAP/TAZ may recruit TEAD, BRD4, and RNA polymerase Ⅱ to the super-enhancer and promoter regions of PD-L1 and PD-L2. YAP/TAZ predominantly contribute to PD-L2 expression, which is associated with Stat3 activation, partially enhancing PD-L1 transcription. YAP/TAZ-activated cells can be targeted by antigen-specific T cells but evade them through PD-L2. These findings suggest that Hippo pathway alterations and associated YAP/TAZ hyperactivation may serve as potential prognostic factors for stratifying patients undergoing ICI therapy. Targeting YAP/TAZ/TEAD could offer a promising treatment avenue for cancers harboring YAP/TAZ hyperactivation.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "41740575",
+   "pmcid": null,
+   "year": "2026",
+   "title": "Engineered biohybrids for photothermally enhanced chemodynamic-immunotherapy through reprograming immunosuppressive microenvironment and inhibiting immune evasion.",
+   "open_access": false,
+   "abstract": "The therapeutic effect of chemodynamic-immunotherapy is limited by the insufficient hydroxyl radical generation and immunesuppressive tumor microenvironment. Here, an engineered Escherichia coli was designed to co-express lactate oxidase (LOX) and programmed death 1 (PD1) protein on its surface. Then the engineered bacteria were modified with copper sulfide nanoparticles to develop the biohybrid (denoted as BLPC). The LOX expressed on BLPC could consume lactate to generate hydrogen peroxide. Under near-infrared light irradiation, the photothermal effect of copper sulfide nanoparticles can further promote the efficacy of the Fenton reaction and enhance chemodynamic therapy, thereby inducing effective immunogenic cell death and activating immune responses. At the same time, the consumption of lactate could reverse immunosuppressive tumor microenvironment. Furthermore, PD1 protein expressed on BLPC would inhibit immune evasion by blocking the programmed cell death ligand 1 (PD-L1)/PD1 pathway, further enhancing the immunotherapy. Therefore, this engineered biohybrid provided a promising strategy for multimodal therapy of triple-negative breast cancer.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42747628",
+   "pmcid": null,
+   "year": "2026",
+   "title": "Identification of a circulating miR-6838-5p/miR-195-5p signature in invasive ductal breast carcinoma.",
+   "open_access": false,
+   "abstract": "Background Circulating miRNAs (c-miRNAs) are promising non-invasive biomarkers for breast cancer detection, but reproducible signatures remain limited. This study aimed to identify a circulating miRNA signature for invasive ductal breast carcinoma, evaluate its discriminatory performance in an independent serum cohort, and explore the biological context of the selected c-miRNAs. Methods and results Serum expression of 21 candidate c-miRNAs was analyzed by RT-qPCR in 46 treatment-naive invasive ductal breast carcinoma patients and 46 healthy controls. Whole-blood expression of immune checkpoint-related genes (PDCD1, CD274, CTLA4, and LAG3) was also assessed in 50 patients and 46 controls. Among the 21 candidates, 12 c-miRNAs were significantly dysregulated after FDR correction. miR-6838-5p and miR-195-5p showed the strongest discriminatory performance and were combined into a two-miRNA logistic regression model. This model achieved an AUC of 0.923 (95% CI: 0.873-0.974) in the discovery cohort and an optimism-corrected AUC of 0.917 after 1,000 bootstrap iterations. In the independent GSE73002 serum cohort, including 1,280 breast cancer patients and 2,684 non-cancer controls, the same two-miRNA combination retained strong ROC-derived discriminatory performance with an AUC of 0.939 (95% CI: 0.930-0.948). Exploratory downstream analyses provided additional biological context. Conclusions The miR-6838-5p/miR-195-5p combination represents a promising circulating miRNA signature for invasive ductal breast carcinoma. Its consistent discriminatory performance in the discovery cohort and an independent serum cohort supports further evaluation in larger prospective studies. Additional work in clinically diverse cohorts, including benign breast disease and early-stage populations, as well as paired serum-tissue and functional validation studies, is needed to define its clinical applicability and biological origin.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "43058149",
+   "pmcid": "PMC13785659",
+   "year": "2026",
+   "title": "Immune landscape in PD-L1- and TROP2-positive triple-negative breast cancer.",
+   "open_access": true,
+   "abstract": "Despite recent therapeutic advances, triple-negative breast cancer (TNBC) remains therapeutically challenging. To better define the biological basis of clinically relevant therapeutic targets, we investigated the immune landscape of PD-L1, PD1, and TROP2 in TNBC. Transcriptome and clinical data from 1,500 primary TNBC patients were analyzed to compare immune-related gene expression patterns between high and low expression of CD274 (PD-L1), TACSTD2 (TROP2), and PDCD1 (PD1). Pathway enrichment analyses were complemented by immunohistochemical validation in an independent breast cancer (BC) cohort (n = 271), and associations with patient survival were evaluated. PD-L1-high TNBCs exhibited a strongly immune-inflamed but immunoregulatory phenotype with enrichment of interferon-related and chemokine-driven pathways. In contrast, TROP2-positive tumors showed a distinct epithelial differentiation program consistent with immune exclusion, rather than classical immune activation. Protein-level validation confirmed increased CXCL13 and CD79a expression and higher immune infiltration in PD-L1-high tumors. Survival analyses demonstrated improved RFS in patients with low PD-L1 expression and improved OS in patients with low PD-L1 and low PD1 expression, whereas elevated TROP2 protein levels correlated with prolonged OS in TNBC patients. Together, these findings demonstrate that PD-L1- and TROP2-defined subgroups represent distinct immune-inflamed and epithelial-driven immune-excluded phenotypes, providing a rationale for biomarker-guided therapeutic strategies in TNBC.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42401791",
+   "pmcid": "PMC13587499",
+   "year": "2026",
+   "title": "PD-L1 and PD-L2 regulate in cell-autonomous and N-glycosylation-dependent manners the pro-tumorigenic characteristics and functions of human cancer-associated fibroblasts.",
+   "open_access": true,
+   "abstract": "Background Tumor progression is regulated by cancer-associated fibroblasts (CAFs), pro-inflammatory cytokines (e.g., TNFα, IL-1β, IFNγ) and acquired immunity (such as inhibitory immune checkpoints: PD-L1, PD-L2). Here, we determined the interactions between these elements by analyzing the impact of pro-inflammatory cytokines on the proportions of PD-L1 + PD-L2-expressing CAFs; the cell-autonomous regulation of pro-tumorigenic characteristics and functions of CAFs by PD-L1/PD-L2; and the control of PD-L1/PD-L2 activities in CAFs by their N-glycosylation. Methods CAFs were obtained from breast and lung cancer patients (BC-CAFs, Lung-CAFs). PD-L1/PD-L2 surface and whole-cell expression were determined by flow cytometry and Western blot, respectively. CAFs were transduced to express WT-PD-L1, WT-PD-L2, WT-PD-L1 + WT-PD-L2, PD-L1/PD-L2 N-glycosylation mutants or vector controls, followed by determination of the pro-tumorigenic factors osteopontin (qRT-PCR) and CXCL8 (IL-8)/CCL2 (MCP-1)(ELISA). The effects of factors produced by CAFs expressing WT-PD-L1/WT-PD-L2/their N-glycosylation mutants on tumor cell migration were analyzed by wound-healing assays. Results TNFα + IL-1β potently increased the expression of CXCL8, whereas IFNγ stimulation up-regulated the proportions of BC-CAFs and Lung-CAFs expressing PD-L1 + PD-L2 at cell surface. Combined TNFα + IL-1β + IFNγ stimulation has prominently increased intracellular pools of N-glycosylated PD-L1 and PD-L2, in BC-CAFs and Lung-CAFs. WT-PD-L1 induced in cell-autonomous manners pro-tumorigenic characteristics and functions in BC-CAFs: elevated the expression of osteopontin, CXCL8 and CCL2 and induced the production of factors that promoted tumor cell migration. WT-PD-L2 also acted in a cell-autonomous manner in BC-CAFs, generally down-regulating these phenotypes and activities. When co-expressed in BC-CAFs, the cancer-supporting effects of WT-PD-L1 dominated the anti-tumorigenic impacts of WT-PD-L2. The cell-autonomous functions of PD-L1 and PD-L2 were regulated, in context- and function-dependent manners, by their N-glycosylation sites, primarily N35/N192 in PD-L1 and N37/N163 in PD-L2. Conclusions Chronic inflammation can up-regulate the proportions of PD-L1 + PD-L2 expressing CAFs. PD-L1 and PD-L2 act in cell-autonomous manners to control the pro-tumorigenic characteristics and functions of CAFs, with dominance of the tumor-promoting effects of PD-L1 over the tumor-inhibiting roles of PD-L2. The cell-intrinsic functions of PD-L1 and PD-L2 in CAFs depended on their N-glycosylation. These observations emphasize the need to consider the expression of PD-L1 and PD-L2 in stromal cells when designing treatments with immune checkpoint blockades in patients.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42854321",
+   "pmcid": null,
+   "year": "2026",
+   "title": "PD-L1-Targeted and ROS-Responsive Nanoplatform for Simultaneous Chemotherapy and Dual-Modal Imaging of Treatment Response in Triple-Negative Breast Cancer.",
+   "open_access": false,
+   "abstract": "The evaluation of treatment response in triple-negative breast cancer (TNBC) still primarily relies on tumor size and ex vivo analyses, which provide very limited information on how tumors dynamically respond during therapy. In fact, oxidative stress rapidly emerges early after drug treatment, while PD-L1 reflects an adaptive signal associated with tumors. However, these treatment-associated features are commonly assessed using static detection methods, thereby limiting longitudinal in vivo evaluation. To address this, we developed a theranostic nanoprobe named RAPP, which integrates DOX delivery, ROS-responsive near-infrared fluorescence (NIRF) imaging, and PD-L1-targeted magnetic resonance imaging (MRI). In this system, the fluorescence signal serves to report early oxidative stress in real time, while PD-L1 targeting contributes to tumor-directed MRI, enabling longitudinal assessment of both signals in a 4T1 TNBC model. During treatment, RAPP produced distinct changes in fluorescence and MR signals across different experimental groups, indicating the complementarity of these two imaging modalities in evaluating tumor response. Furthermore, DOX-loaded RAPP effectively inhibited tumor growth without exhibiting significant systemic toxicity. By integrating drug delivery with dual-modal imaging, RAPP offers a practical strategy for assessing tumor response in TNBC during treatment, rather than only after treatment completion.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "43171746",
+   "pmcid": null,
+   "year": "2026",
+   "title": "PD-L1-targeted CAR engineering enhances the cytotoxicity of iPSC-derived NK cells against solid tumors.",
+   "open_access": false,
+   "abstract": "Natural killer (NK) cells are innate immune effectors capable of eliminating virally infected and malignant cells without prior sensitization. Their activity is regulated by a balance of activating and inhibitory receptors, and is enhanced by the loss of human leukocyte antigen (HLA) class I expression on target cells. While effective against hematologic malignancies, NK cell therapy for solid tumors is limited by the immunosuppressive tumor microenvironment (TME). Among various immunosuppressive factors present within the TME, the expression of programmed death-ligand 1 (PD-L1) plays a notable role in driving immune evasion. This study aims to generate PD-L1 chimeric antigen receptor (CAR)-expressing NK cells from human induced pluripotent stem cells (iPSCs) and evaluate their anti-tumor activity using two-dimensional (2D) cultures and three-dimensional (3D) tumor spheroid models. PD-L1 CAR construct was introduced into iPSCs by lentiviral transduction, followed by differentiation into NK cells using a feeder-free spin-embryoid body (EB) protocol. The cytotoxicity of PD-L1 CAR iPSC-derived NK (CAR-iNK) cells was evaluated against cholangiocarcinoma and breast cancer cell lines with high or low PD-L1 expression, including 3D heterospheroids incorporating PD-L1-overexpressing human dermal fibroblasts (HDFs) as a simplified stromal component. Compared with wild-type (WT) iNK cells, PD-L1 CAR-iNK cells demonstrated enhanced cytotoxicity against PD-L1 high target cells in 2D cultures and 3D spheroid models, while showing comparable cytotoxicity against PD-L1 low tumor cells. Enhanced cytotoxicity was also observed in fibroblast-containing heterospheroids, particularly at higher effector-to-target ratios. These findings demonstrate the feasibility of generating PD-L1-targeted CAR-iNK cells and provide an in vitro proof of concept for their potential application in solid tumor immunotherapy.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42503762",
+   "pmcid": null,
+   "year": "2026",
+   "title": "Personalized Autologous Vaccines Activate Stimulator of Interferon Gene and Suppress Dendritic Cell Programmed Death Ligand 1 to Potentiate Antitumor Immunity.",
+   "open_access": false,
+   "abstract": "Cancer vaccines have underperformed clinically, largely because antigen-specific CTL priming and expansion are constrained by insufficient costimulatory activation and increased DC-mediated coinhibition. Here, we present a personalized cancer vaccine platform, STAR, which engineers stimulator of interferon gene (STING)-activating autologous tumor-derived microvesicles (TMVs) to concurrently amplify costimulatory signaling and relieve DC coinhibition during antigen cross-presentation. TMVs provide broad tumor antigen cargo and intrinsic STING activity; loading manganese phosphate nanoparticles (MnPs) potentiates cGAS-STING signaling, drives DC maturation, and enhances antigen cross-presentation. Importantly, concurrent delivery of PD-L1-targeting siRNA (siPD-L1) effectively inhibits DC-associated PD-L1, freeing CD80 to engage CD28 and limiting PD-1/PD-L1 signaling and thereby significantly enhancing antigen-specific CD8+ T cells. In mouse models, STAR vaccination elicited durable prophylactic immunity and achieved substantial therapeutic efficacy against melanoma and colorectal tumors without additional immunotherapies. Notably, patient-specific STAR vaccines derived from surgically resected tumors effectively prevented postoperative recurrence and metastasis in aggressive melanoma and triple-negative breast cancer models, thereby highlighting their translational potential. Overall, the STAR vaccine platform offers a versatile and clinically applicable approach to enhancing personalized cancer immunotherapy across diverse cancer types.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42906174",
+   "pmcid": null,
+   "year": "2026",
+   "title": "Preclinical Evaluation of B7-H3-Targeted ADC-Based Molecular Imaging in Lung and Triple-Negative Breast Cancer.",
+   "open_access": false,
+   "abstract": "B7-H3 is widely expressed in multiple solid tumors but shows minimal expression in normal tissues, making it an ideal target for molecular imaging; however, its systematic investigation remains limited. In this study, we utilized the clinically investigated B7-H3-targeted antibody-drug conjugate (ADC) HS-20093 to develop and evaluate a novel immuno-positron emission tomography (immuno-PET) tracer, [89Zr]Zr-DFO-HS-20093, for accurate imaging of B7-H3 expression in lung cancer and triple-negative breast cancer models. [89Zr]Zr-DFO-HS-20093 was synthesized with high radiochemical purity (98.2 ± 0.6%). Cellular uptake assays revealed significantly higher tracer uptake in A549 cells than in 4T1 cells at 1, 2, and 4 h (all P < 0.0001), which was markedly reduced by blocking with excess unlabeled antibody. Immunofluorescence revealed predominant membrane localization of B7-H3 in 4T1 cells, whereas A549 cells exhibited pronounced intracellular distribution, suggesting enhanced internalization. In tumor-bearing mice, [89Zr]Zr-DFO-HS-20093 positron emission tomography (PET)/CT enabled clear tumor visualization, with peak uptake at 24 h post-injection in both A549 and 4T1 xenografts (9.63 ± 1.97 and 7.15 ± 3.14 μCi/mL, respectively), supporting its potential for tumor imaging. Ex vivo biodistribution data corroborated the PET findings, showing significantly higher tracer uptake in A549 tumors (5.01 ± 1.19 % ID/g) than in blocked tumors (2.89 ± 0.43 % ID/g) and 4T1 tumors (1.89 ± 0.47 % ID/g) (P = 0.034 and P = 0.003, respectively). Immunohistochemical analysis of A549 xenografts showed strong B7-H3 expression (3+), whereas 4T1 tumors exhibited lower expression levels (1-2+), further confirming that B7-H3 expression patterns were consistent with the imaging results. [89Zr]Zr-DFO-HS-20093 enables sensitive immuno-PET imaging of B7-H3 and reveals tumor-type-dependent differences in B7-H3 expression and intracellular behavior.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42807708",
+   "pmcid": "PMC13617414",
+   "year": "2026",
+   "title": "Radiation-induced SLAMF1 reconfigures the SLAM family receptors landscape in triple-negative breast cancer cells.",
+   "open_access": true,
+   "abstract": "Radiation therapy is a powerful immunomodulator capable of transforming the tumor microenvironment (TME). Signaling Lymphocytic Activation Molecule Family Member 1 (SLAMF1) is a cell surface receptor involved in various immune functions and cancer progression by regulating interactions with the immune microenvironment. However, the specific role of radiation in modulating the SLAM family within tumor cells remained poorly understood. Ionizing radiation markedly increased the expression of SLAM family, including SLAMF1, and other immune checkpoints in three triple-negative breast cancer (TNBC) cell lines by flow cytometry analysis. Furthermore, dual immunofluorescence staining of breast cancer patient tissues confirmed that SLAMF1 is localized to tumor site independently of immune cells. Interestingly, SLAMF1 overexpression in TNBC cells distinctively reconfigures the expression of SLAMF2 and SLAMF5, both linked to immunosuppressive signaling. These findings suggest a potential mechanism where radiation-induced SLAMF1 influences tumor immunogenicity by remodeling the inhibitory SLAM receptors landscape, potentially rendering tumor cells more susceptible to immune-mediated attack. As the first study to demonstrate endogenous SLAMF1 as a novel radiation-responsive factor in breast cancer, these results provide key insights for developing combined radiotherapy and immunotherapy strategies for TNBC.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "43161789",
+   "pmcid": "PMC13849617",
+   "year": "2026",
+   "title": "Soluble immune checkpoints proteins are significantly associated with the susceptibility of renal cell cancer, a case-control study.",
+   "open_access": true,
+   "abstract": "Background Cancer immunotherapy has profoundly reshaped treatment strategies for renal cell cancer (RCC). However, the role of soluble immune checkpoint proteins in RCC patients remains unclear. Methods We utilized multiplex Luminex method to assess the circulating levels of 14 immune checkpoints (TIM-3, CD28, CD80, CD137, CD27, CTLA-4, BTLA, GITR, HVEM, IDO, LAG-3, PD-1, PD-L1, and PD-L2) in 40 RCC patients and 40 healthy controls. A multivariate logistic regression was employed to construct a diagnostic model for RCC. The performance of the diagnostic model was evaluated using ROC curves. Gene expression of the immune checkpoint related proteins in tumor tissues and normal tissues from TCGA and GEO was analyzed for functional exploration. Results Compared to healthy controls, the median levels of sCTLA-4, sLAG-3, sBTLA, sGITR, sCD80, and sPD-1 were significantly elevated in the RCC patients. Higher levels of sCTLA-4 (OR = 1.91, 95%CI: 1.18-3.09, P = 0.008) and sHVEM (OR = 1.22, 95%CI: 1.01-1.48, P = 0.048) were associated with an increased RCC risk, while sCD28 (OR = 0.93, 95%CI: 0.88-0.98, P = 0.011) was associated with a decreased RCC risk. The soluble immune checkpoint (SIC) score, based on sCTLA-4, sHVEM, and sCD28, was significantly associated with increased RCC risk (OR = 1.55, 95% CI: 1.18-2.16, P Conclusion Our exploratory findings indicate a potential association between soluble immune checkpoint proteins and the risk of RCC, highlighting the need for future prospective studies to explore their role in disease screening of RCC.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42520478",
+   "pmcid": "PMC13446292",
+   "year": "2026",
+   "title": "Spatial proteomic profiling reveals an association between NF1-Ras/Raf/MEK signaling and immune cell infiltration in locally advanced triple-negative breast cancer.",
+   "open_access": true,
+   "abstract": "Background Triple-negative breast cancer (TNBC) is a highly aggressive malignancy characterized by significant molecular heterogeneity with a limited range of targeted therapy options. Better resolution of the spatial interactions between tumor cells and the immune microenvironment is essential for identifying actionable vulnerabilities. Methods Here we employed GeoMx Digital Spatial Profiling (DSP) to investigate the proteomic landscape of 72 immuno-oncology biomarkers in normal breast, primary breast cancer, and metastatic axillary lymph node tissues of treatment-naïve TNBC patients (n=29) who underwent upfront breast surgery. Results Through comprehensive profiling, we identified the tumor suppressor protein, neurofibromin (NF1), as one of the vulnerabilities in TNBC. Spatially resolved analysis revealed that NF1 downregulation is strongly associated with Ras/Raf/MEK pathway activation. This downregulation of NF1 level was characteristic of tumor regions with a high representation of tumor infiltrating lymphocytes (TILs). Furthermore, low NF1 levels significantly correlated with reduced disease-free survival, suggesting its potential clinical utility as a biomarker. We also observed a high degree of proteomic similarity between primary breast tumors and the matched lymph node metastases. Conclusions These findings advance our understanding of TNBC spatial proteomic profiles and suggest that targeting the NF1-Ras/Raf/MEK axis may offer novel strategy for clinical management of TNBC patients with immune \"hot\" tumors.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42644391",
+   "pmcid": "PMC13507861",
+   "year": "2026",
+   "title": "Synergistic interaction between the macrophage polarizing signals IL-4 and IFNγ is controlled by the STAT6/STAT1/IRF1 axis.",
+   "open_access": true,
+   "abstract": "IFNγ and IL-4, the canonical Th1 and Th2 cytokines, typically induce opposing macrophage polarization. Beyond their frequent coexistence and mutual antagonism in pathological settings, a synergistic crosstalk may also exist and remains to be defined. Through integrated transcriptomic, epigenomic, and CRISPR-based analyses, we identify that co-exposure to IL-4 and IFNγ results in an intermediate macrophage polarization state in murine macrophages, associated with a cohort of synergistically activated genes. We show that this synergistic activation is mediated by co-binding of STAT6 and STAT1 at regulatory regions marked with pronounced H3K27Ac accumulation and is dependent on the BRD4 cofactor. Deletion of either STAT factor or disruption of their binding motifs abolishes the synergistic transcriptional response. Our data support a model in which chromatin openness induced by one cytokine facilitates binding of the opposing cytokine-activated STAT transcription factor (TF), contributing to synergistic gene activation. We further show that IRF1, an IFNγ-induced TF whose expression persists in the presence of IL-4, is indispensable for a substantial subset of this program. Importantly, single-cell RNA sequencing of the PyMT murine breast cancer model reveals an in vivo tumor-associated macrophage subset showing STAT1 and STAT6 activation and is enriched for the synergistic gene signature.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "43154139",
+   "pmcid": null,
+   "year": "2026",
+   "title": "T cell trafficking and expansion as early indicators of sustained clinical response to immune checkpoint blockade.",
+   "open_access": false,
+   "abstract": "Immune checkpoint blockade (ICB) combined with chemotherapy improves outcome in high-risk early-stage triple-negative breast cancer (TNBC); yet it remains unclear which patients benefit from adding ICB. We profile 67 serial tumor and 175 blood samples before and during anti-PD1 treatment across 3 breast cancer trials using single-cell transcriptomic and T cell receptor (TCR) sequencing. Early intratumoral T cell expansion consistently marks clinical benefit. Expansion is mirrored by increased TCR sharing between tumor and blood, with shared blood T cells displaying immune-activated programs and their tumor counterparts enriched for expanding clonotypes, suggesting blood-to-tumor trafficking of activated T cells. In TNBC treated with anti-PD1 plus chemotherapy, T cell expansion distinguishes an immune-driven from a chemotherapy-dominant route to pathological complete response. A 15-gene baseline tumor signature predictive of T cell expansion associates with response in independent breast cancer cohorts and with improved survival across ICB-treated cancer types. These data establish T cell expansion as an early marker of sustained ICB response and help identify patients likely to benefit from the addition of ICB to chemotherapy.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42749183",
+   "pmcid": null,
+   "year": "2026",
+   "title": "The AR/ARD1/DLGAP5 axis drives oncogenesis and immune evasion via PD-L1 upregulation in androgen receptor-positive triple-negative breast cancer.",
+   "open_access": false,
+   "abstract": "Triple-negative breast cancer (TNBC) poses a significant clinical challenge due to its aggressive nature and lack of targeted therapies. A subset expressing the Androgen Receptor (AR) offers a therapeutic opportunity, yet the mechanisms remain incompletely understood. Breast cells were cultured under hormone-deprived or androgen-stimulated conditions with or without AR inhibitors. Short hairpin RNA knockdown or overexpression of AR, ARD1, and DLGAP5 was performed. Functional assays included CCK-8, colony formation, migration and invasion, and apoptosis by flow cytometry. Protein interactions and transcriptional regulation were examined using co-immunoprecipitation and chromatin immunoprecipitation. In vivo, xenograft models of TNBC were established in BALB/c nude mice. Clinical relevance was validated using paired TNBC and adjacent normal tissues. AR and ARD1 were co-upregulated in AR+ TNBC cells and tissues, correlating with poor prognosis. ARD1 promoted TNBC malignant phenotypes in vitro and in vivo. Mechanistically, androgens induced ARD1 protein stabilization via AR. ARD1 physically interacted with AR, enhanced AR acetylation, and potentiated AR transcriptional activity. DLGAP5 was identified as a transcriptional target co-regulated by AR and ARD1. DLGAP5 upregulation promoted tumor growth and drove expression of the immune checkpoint ligand PD-L1 via signal transducer and activator of transcription 3, suppressing cytotoxic T-cell marker expression. In vivo, DLGAP5 overexpression accelerated tumor growth and increased PD-L1; treatment with an AR PROTAC reversed these effects. ARD1 acts as a critical AR coactivator, driving DLGAP5 expression, which subsequently promotes tumor progression and immune evasion through PD-L1 upregulation. Targeting the AR/ARD1/DLGAP5 axis represents a promising therapeutic strategy for this breast cancer subtype.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "28579282",
+   "pmcid": null,
+   "year": "2017",
+   "title": "A radiosensitivity gene signature and PD-L1 status predict clinical outcome of patients with invasive breast carcinoma in The Cancer Genome Atlas (TCGA) dataset.",
+   "open_access": false,
+   "abstract": "Background and purpose We investigated the link between the radiosensitivity gene signature and programmed cell death ligand 1 (PD-L1) status and clinical outcome in order to identify a group of patients that would possibly receive clinical benefit of radiotherapy (RT) combined with anti-PD1/PD-L1 therapy. Material and methods We validated the identified gene signature related to radiosensitivity and analyzed the PD-L1 status of invasive breast cancer in The Cancer Genome Atlas (TCGA) dataset. To validate the gene signature, 1045 patients were selected and divided into two clusters using a consensus clustering algorithm based on their radiosensitive (RS) or radioresistant (RR) designation according to their prognosis. Patients were also stratified as PD-L1-high or PD-L1-low based on the median value of CD274 mRNA expression level as surrogates of PD-L1. Results Patents assigned to the RS group had decreased risk of recurrence-free survival (RFS) rate than patients in the RR group by univariate analysis (HR 0.45, 95% CI 0.25-0.81, p=0.008) only when treated with RT. The RS group was independently associated with the PD-L1-high group, and CD274 mRNA expression was significantly higher in the RS group (p Conclusion We first evaluated the predictive value of the radiosensitivity gene signature and described a relationship with this radiosensitivity gene signature and PD-L1. The radiosensitivity gene signature and PD-L1 status were important factors for prediction of the clinical outcome of RT in patients with invasive breast cancer and may be used for selecting patients who will benefit from RT combined with anti-PD1/PDL1 therapy.",
+   "genes": [
+    "CD274",
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "38213050",
+   "pmcid": null,
+   "year": "2023",
+   "title": "The Association of Immune Cell Infiltration with Metastasis Location in De Novo Metastatic Triple Negative Breast Cancer: A Multicenter Cross-Sectional Study in Indonesia.",
+   "open_access": false,
+   "abstract": "Background Triple-negative breast cancer (TNBC) is an aggressive cancer subtype, with limited treatments and a high metastasis risk. The varying location of metastasis in TNBC patients often leads to in prognosis in breast cancer. Therefore, this study aimed to investigate the potential association between immune cells profiles in the tumor microenvironment and metastatic patterns. Methods We conducted a multicenter cross-sectional study in 2022 to examine formalin-fixed paraffin-embedded (FFPE) and medical record data from 2015 to 2020 in de novo metastatic TNBC patients. The medical records provided crucial information about the sites of metastasis. Immunohistochemistry (IHC) analysis was carried out on primary breast tumor tissues to evaluate the expressions of cluster of differentiation (CD)4 T-cells, CD8 T-cells, CD163, FOXP3 Tregs, and programmed death-ligand 1 (PD-L1), along with immune cells ratios showing antitumor-to-protumor activity (CD4/FOXP3, CD8/FOXP3, CD4/CD163, CD8/CD163). Metastatic locations were grouped into bone-only, visceral, lung, liver, and brain metastasis. Results: A total of 120 metastatic TNBC patients were documented for their metastatic location and IHC report. The clinical and histopathological characteristics showed that the majority of the patients were within the 40-65 years old group, and 34.2% had standard body mass index (BMI). Furthermore, the majority (89.22%) of the patients showed No Special Type (NST), (56.7%) had histopathology grade III, high Ki-67 ≥20% (85.8%), and positive PD-L1 expression (30.8%), with visceral metastasis indicating the highest proportion of 75.8%. Patients with a high CD8/FOXP3 and CD4/FOXP3 ratio were significantly prone to have bone-only metastasis compared to visceral metastasis (p= 0.028 and p=0.024, respectively). Conclusion: The ratio of antitumor to protumor T-lymphocytes had a significant relevance in the metastatic location patterns in TNBC.",
+   "genes": [
+    "CD274",
+    "CD80"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30607158",
+   "pmcid": "PMC6310715",
+   "year": "2018",
+   "title": "miR-195/miR-497 Regulate CD274 Expression of Immune Regulatory Ligands in Triple-Negative Breast Cancer.",
+   "open_access": true,
+   "abstract": "Purpose Immune suppression is common in patients with advanced breast cancer but the mechanisms underlying this phenomenon have not been sufficiently studied. In this study, we aimed to identify B7 family members that were able to predict the immune status of patients, and which may serve as potential targets for the treatment of breast cancer. We also aimed to identify microRNAs that may regulate the expression of B7 family members. Methods The Cancer Genome Atlas data from 1,092 patients with breast cancer, including gene expression, microRNA expression and survival data, were used for statistical and survival analyses. Polymerase chain reaction and Western blot were used to measure messenger RNA and protein expression, respectively. Luciferase assay was used to investigate direct microRNA target. Results Bioinformatic analysis predicted that microRNA (miR)-93, miR-195, miR-497, and miR-340 are potential regulators of the immune evasion of breast cancer cells, and that they exert this function by targeting CD274 , PDCD1LG2 , and NCR3LG1 . We chose CD274 for further investigations. We found that miR-195, miR-497, and CD274 expression levels were inversely correlated in MDA-MB-231 cells, and miR-195 and miR-497 expressions mimic inhibited CD274 expression in vitro . Mechanistic investigations demonstrated that miR-195 and miR-497 directly target CD274 3' untranslated region. Conclusion Our data indicated that the level of B7 family members can predict the prognosis of breast cancer patients, and miR-195/miR-497 regulate CD274 expression in triple negative breast cancer. This regulation may further influence tumor progression and the immune tolerance mechanism in breast cancer and may be able to predict the effect of immunotherapy on patients.",
+   "genes": [
+    "CD80",
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30324115",
+   "pmcid": "PMC6175593",
+   "year": "2018",
+   "title": "A Survey on the Role of Interleukin-10 in Breast Cancer: A Narrative.",
+   "open_access": false,
+   "abstract": "Interleukin (IL)-10, a multifunctional immune-regulatory cytokine with both immunosuppressive and anti-angiogenic functions, is produced by immune cells including macrophages, T lymphocytes, and natural killer cells. Among other effects, IL-10 promotes tumor cell proliferation and metastasis via immunosuppression. Interleukin-10-mediated immunosuppression is aided by synthesis of tumor necrosis factor, IL-1, IL-12, and chemokines, and down regulation of the surface co-stimulatory molecules CD80 and CD86 on tumors. Interleukin-10 also promotes IL-6 expression and synthesis, which causes cell proliferation via B cell lymphoma-2 (Bcl-2) upregulation and changes the proliferation/apoptosis equivalence toward neoplastic cell proliferation. Moreover, IL-10 inhibits tumorigenesis via down-regulation of VEGF, IL-1b, TNF-α, IL-6, and MMP-9. Interleukin-10 also inhibits nuclear factor-KB (NF-KB) translocation. Interleukin-10 has been reported to have both tumor-promoting and -inhibiting properties. It seems that IL-10 agonists and antagonists may have therapeutic effects via different mechanisms. Moreover, IL-10 gene polymorphisms may determine breast cancer susceptibility.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29587679",
+   "pmcid": "PMC5870240",
+   "year": "2018",
+   "title": "Activated innate lymphoid cell populations accumulate in human tumour tissues.",
+   "open_access": true,
+   "abstract": "Background Innate lymphoid cells (ILC) are part of a heterogeneous family of haematopoietic effector cells which lack re-arranged antigen-specific receptors. They promote host defense and contribute to tissue and metabolic homeostasis, wound healing and immune surveillance. Their role in human cancer immunity is less defined, and therefore we aimed to identify the frequency and phenotype of distinct ILC groups in various types of cancer. Methods Tissue samples and peripheral blood were collected from patients undergoing surgical resection of gastrointestinal and breast tumours. Single cell suspension of tumour tissue was immediately obtained following surgery using tumour dissociation. Results We observed significantly higher frequencies of ILC2 (p value: 0.04) in malignant breast cancer tissue and significantly higher frequencies of group 1 ILC (p value: 0.001) in malignant gastrointestinal tumours. Tumour infiltrating ILC were found to show an activated phenotype with higher expression of MHC-II, KLRG1, early activation marker CD69 and CD44. Conclusions Activated innate lymphoid cells infiltrate tumours dependent on tumour type and location.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "26942414",
+   "pmcid": "PMC5216091",
+   "year": "2017",
+   "title": "Altered expression of major immune regulatory molecules in peripheral blood immune cells associated with breast cancer.",
+   "open_access": true,
+   "abstract": "Background The purpose of this study was to clarify the alterations of major immune regulators in peripheral blood mononuclear cells (PBMCs) of cancer patients and to analyze the association with the disease progression in breast cancer patients. Methods The study included 6 healthy volunteers (HVs), 12 primary breast cancer (PBC) patients, and 30 metastatic breast cancer (MBC) patients. The expression of immune regulators such as, CCR6, CD4, CD8, CD14, CD40, CD56, CD80, CTLA4, CXCR4, FOXP3, IDO-1, IDO-2, NKG2D, NRP-1, PD-1, and PD-L1 mRNA in PBMCs was measured by quantitative RT-PCR. Analysis of variance with contrasts was performed to find expression patterns of the three groups (HVs, PBC, MBC). Results We clarified the alterations of mRNA of major immune regulators PD-L1, FOXP3, CD80, CD40, and CD14 in PBMCs of cancer patients and the association of these alternations with disease progression. Furthermore, PD-L1 expression was correlated with serum interferon-γ production. Conclusion Our data suggested that mRNA expressions of PD-L1, FOXP3, CD80, CD40 and CD14 in PBMCs are affected by disease progression. Understanding the roles of these various interactions will be of importance to future studies aiming to uncover biomarkers for predicting response to immune therapy.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37768345",
+   "pmcid": "PMC10991109",
+   "year": "2023",
+   "title": "An alternatively spliced PD-L1 isoform PD-L1∆3, and PD-L2 expression in breast cancers: implications for eligibility scoring and immunotherapy response.",
+   "open_access": false,
+   "abstract": "Targeting PD-1/PD-L1 has shown substantial therapeutic response and unprecedented long-term durable responses in the clinic. However, several challenges persist, encompassing the prediction of treatment effectiveness and patient responses, the emergence of treatment resistance, and the necessity for additional biomarkers. Consequently, we comprehensively explored the often-overlooked isoforms of crucial immunotherapy players, leveraging transcriptomic analysis, structural modeling, and immunohistochemistry (IHC) data. Our investigation has led to the identification of an alternatively spliced isoform of PD-L1 that lacks exon 3 (PD-L1∆3) and the IgV domain required to interact with PD-1. PD-L1∆3 is expressed more than the canonical isoform in a subset of breast cancers and other TCGA tumors. Using the deep learning-based protein modeling tool AlphaFold2, we show the lack of a possible interaction between PD-L1∆3 and PD-1. In addition, we present data on the expression of an additional ligand for PD-1, PD-L2. PD-L2 expression is widespread and positively correlates with PD-L1 levels in breast and other tumors. We report enriched epithelial-mesenchymal transition (EMT) signature in high PD-L2 transcript expressing (PD-L2 > PD-L1) tumors in all breast cancer subtypes, highlighting potential crosstalk between EMT and immune evasion. Notably, the estrogen gene signature is downregulated in ER + breast tumors with high PD-L2. The data on PD-L2 IHC positivity but PD-L1 negativity in breast tumors, together with our results on PD-L1∆3, highlight the need to utilize PD-L2 and PD-L1 isoform-specific antibodies for staining patient tissue sections to offer a more precise prediction of the outcomes of PD-1/PD-L1 immunotherapy.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "36460337",
+   "pmcid": "PMC9723957",
+   "year": "2022",
+   "title": "Anti-TGF-β/PD-L1 bispecific antibody promotes T cell infiltration and exhibits enhanced antitumor activity in triple-negative breast cancer.",
+   "open_access": true,
+   "abstract": "Background Agents blocking programmed cell death protein 1/programmed death-ligand 1 (PD-1/PD-L1) have been approved for triple-negative breast cancer (TNBC). However, the response rate of anti-PD-1/PD-L1 is still unsatisfactory, partly due to immunosuppressive factors such as transforming growth factor-beta (TGF-β). In our previous pilot study, the bispecific antibody targeting TGF-β and murine PD-L1 (termed YM101) showed potent antitumor effect. In this work, we constructed a bispecific antibody targeting TGF-β and human PD-L1 (termed BiTP) and explored the antitumor effect of BiTP in TNBC. Methods BiTP was developed using Check-BODY TM bispecific platform. The binding affinity of BiTP was measured by surface plasmon resonance, ELISA, and flow cytometry. The bioactivity was assessed by Smad and NFAT luciferase reporter assays, immunofluorescence, western blotting, and superantigen stimulation assays. The antitumor activity of BiTP was explored in humanized epithelial-mesenchymal transition-6-hPDL1 and 4T1-hPDL1 murine TNBC models. Immunohistochemical staining, flow cytometry, and bulk RNA-seq were used to investigate the effect of BiTP on immune cell infiltration. Results BiTP exhibited high binding affinity to dual targets. In vitro experiments verified that BiTP effectively counteracted TGF-β-Smad and PD-L1-PD-1-NFAT signaling. In vivo animal experiments demonstrated that BiTP had superior antitumor activity relative to anti-PD-L1 and anti-TGF-β monotherapy. Mechanistically, BiTP decreased collagen deposition, enhanced CD8 + T cell penetration, and increased tumor-infiltrating lymphocytes. This improved tumor microenvironment contributed to the potent antitumor activity of BiTP. Conclusion BiTP retains parent antibodies' binding affinity and bioactivity, with superior antitumor activity to parent antibodies in TNBC. Our data suggest that BiTP might be a promising agent for TNBC treatment.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37162544",
+   "pmcid": "PMC10173802",
+   "year": "2023",
+   "title": "Anti-triple-negative breast cancer metastasis efficacy and molecular mechanism of the STING agonist for innate immune pathway.",
+   "open_access": true,
+   "abstract": "Background With high recurrence and metastatic rates, triple-negative breast cancer (TNBC) has few therapy choices. The innate immune stimulator of interferon genes protein (STING) pathway has emerged as a critical foundation for improving anticancer immunotherapy. Although 2',3'-cGAMP has been shown to have therapeutic potential as a STING agonist in subcutaneous solid tumour treatments in mice, the effect of cGAMP in metastatic malignancies has received less attention. Methods Bioluminescence imaging technology was applied to monitor TNBC tumour cell metastasis in living mice. Serum biochemical test and blood routine examination of mice were used to demonstrate cGAMP administration had no toxicity. The activation of DCs and CD8+ T cells was demonstrated by flow cytometry. The pharmacological mechanism of cGAMP for suppressing breast tumour metastasis was also explored. Results cGAMP treatment substantially suppressed tumour development and metastasis without adverse effects. cGAMP activated the cGAS-STING-IRF3 pathway, which modified the tumour immune milieu to reverse the Epithelial-Mesenchymal Transition (EMT) and PI3K/AKT pathways and prevent tumour metastasis. It was postulated and proven that cGAMP had a pharmacological mechanism for reducing breast tumour metastasis. Conclusion The findings suggest that cGAMP could be useful in the immunotherapy of immune-insensitive metastatic breast cancer.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "26942059",
+   "pmcid": "PMC4760282",
+   "year": "2016",
+   "title": "B7-H4 is a positive regulator of antitumor immunity.",
+   "open_access": true,
+   "abstract": "B7-H4 (B7x, B7S1, VTCN1, DD-0110) is a member of the B7 superfamily that negatively regulates T cell responses. 1 In addition, B7-H4 expression is increased on tumors and has been shown to be a negative prognostic marker for many cancers. 2 Unexpectedly our recent study demonstrated that B7-H4 inhibited tumor growth and was required to promote effective antitumor responses. 3 .",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37759316",
+   "pmcid": "PMC10536751",
+   "year": "2023",
+   "title": "Clinical implications of aberrant PD-1 expression for acute leukemia prognosis.",
+   "open_access": true,
+   "abstract": "Background Acute lymphoblastic leukemia (ALL) and acute myeloid leukemia (AML) are the most common types of leukemia in adults with an overall poor prognosis. PD-1 alone or combined with other immune checkpoint blockade is a promising research direction for the treatment of acute leukemia (AL) patients. However, clinical Implications of aberrant PD-1 expression in peripheral CD4+ and CD8+ T lymphocytes of AML and ALL patients in assessing the prognosis of diseases, remains inconclusive. Methods In the present study, we used flow cytometry to evaluate PD-1 expression on the surface of CD4+ and CD8+ T lymphocytes in the peripheral circulation of AML and ALL patients and its clinical significance. A total of 53 AML patients, 44 ALL patients and 28 healthy controls were enrolled in this study and peripheral blood specimens were detected by flow cytometry. Results Our results indicated that percentages of CD4+ PD1+ and CD8+ PD1+ T lymphocytes in newly diagnosed and non-remission groups were significantly higher than healthy control both in AML and ALL patients. The high level of CD4+ PD1+ and CD8+ PD1+ T lymphocytes were respectively poor prognostic indicators of AML patients and ALL patients but had no significant correlation with most common clinical risks. Conclusions Our findings show that aberrant PD-1 expression correlates with the prognosis of AL patient and may thus serve as poor prognostic indicators. Immunotherapy using PD-1 inhibitors may be a promising strategy for AML and ALL patients with peripheral circulating CD4+ PD1+ and CD8+ PD1+ T lymphocytes positively expressed, respectively.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30112019",
+   "pmcid": "PMC6090468",
+   "year": "2018",
+   "title": "Combined diagnosis of breast cancer in the early stage by MRI and detection of gene expression.",
+   "open_access": true,
+   "abstract": "Breast cancer is one of the most common cancer types in humans. Magnetic resonance imaging (MRI) is an efficient method for the detection of human breast cancer. However, the efficacy of MRI in detecting breast cancer in the early stage requires to be improved. The present study investigated the diagnostic efficacy of a combination of MRI and detection of gene expression in patients with breast cancer in the early stage. The gene expression levels of Ki-67, BCL11A, FOXC1, HOXD13, PCDHGB7 and her-2 were used as an auxiliary diagnostic index for patients with breast cancer in the early stage. Higher expression levels of TPA and C2erbB22 were observed in tumor tissue obtained from diagnostic biopsy and determined by immunohistochemistry, which indicated a higher risk of breast cancer in a total of 84 participants. Diagnostic data revealed that combination MRI and detection of gene expression had a significantly higher diagnostic rate (66/84) in diagnosing breast cancer in an early stage compared with either MRI (78/360) or detection of gene expression (72/84; P<0.01). It was indicated that the combination of MRI and detection of gene expression had a higher diagnostic rate (94.5%) than either MRI (81.4%) or detection of gene expression (75.5%). Histological analysis confirmed the diagnosis determined by MRI and detection of gene expression. These results suggest that the combination of MRI and detection of gene expression may be a potential diagnostic method for assessing patients with early-stage breast cancer.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29721184",
+   "pmcid": "PMC5922378",
+   "year": "2018",
+   "title": "Correlation between lower balance of Th2 helper T-cells and expression of PD-L1/PD-1 axis genes enables prognostic prediction in patients with glioblastoma.",
+   "open_access": true,
+   "abstract": "Common cancer treatments include radiation therapy, chemotherapy including molecular targeted drugs and anticancer drugs, and surgical treatment. Recent studies have focused on investigating the mechanisms by which immune cells attack cancer cells and produce immune tolerance-suppressing cytokines, as well as on their potential application in cancer immunotherapy. We conducted expression profiling of CD274 ( PD-L1 ), GATA3, IFNG, IL12R, IL12RB2, IL4, PDCD1 ( PD-1 ), PDCD1LG2 ( PD-L2 ), and TBX21 ( T-bet ) using data of 158 glioblastoma multiforme (GBM) patients with clinical information available at The Cancer Genome Atlas. Principal component analysis of the expression profiling data was used to derive an equation for evaluating the status of Th1 and Th2 cells. GBM specimens were divided based on the median of the Th scores. The results revealed that Th1 High Th2 Low and Th1 Low Th2 Low statuses indicated better prognosis than Th1 High Th2 High , and were evaluated based on the downregulation of PD-L1, PD-L2, and PD-1. Furthermore, Th2 Low divided based on the threshold, as well as CD274 Low and PDCD1 Low , were associated with good prognosis. In the Th2 Low subgroup, 14 genes were identified as potential prognostic markers. Of these, SLC11A1 Low , TNFRSF1B Low , and LTBR Low also indicated good prognosis. These results suggest that low Th2 balance and low activity of the PD-L1/PD-1 axis predict good prognosis in GBM. The set of genes identified in the present study could reliably predict survival in GBM patients and serve as useful molecular markers. Furthermore, this set of genes could prove to be novel targets for cancer immunotherapy.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37294948",
+   "pmcid": "PMC10477829",
+   "year": "2023",
+   "title": "Discovery and Preclinical Characterization of XMT-1660, an Optimized B7-H4-Targeted Antibody-Drug Conjugate for the Treatment of Cancer.",
+   "open_access": true,
+   "abstract": "Antibody-drug conjugates (ADC) achieve targeted drug delivery to a tumor and have demonstrated clinical success in many tumor types. The activity and safety profile of an ADC depends on its construction: antibody, payload, linker, and conjugation method, as well as the number of payload drugs per antibody [drug-to-antibody ratio (DAR)]. To allow for ADC optimization for a given target antigen, we developed Dolasynthen (DS), a novel ADC platform based on the payload auristatin hydroxypropylamide, that enables precise DAR-ranging and site-specific conjugation. We used the new platform to optimize an ADC that targets B7-H4 (VTCN1), an immune-suppressive protein that is overexpressed in breast, ovarian, and endometrial cancers. XMT-1660 is a site-specific DS DAR 6 ADC that induced complete tumor regressions in xenograft models of breast and ovarian cancer as well as in a syngeneic breast cancer model that is refractory to PD-1 immune checkpoint inhibition. In a panel of 28 breast cancer PDXs, XMT-1660 demonstrated activity that correlated with B7-H4 expression. XMT-1660 has recently entered clinical development in a phase I study (NCT05377996) in patients with cancer.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30241942",
+   "pmcid": null,
+   "year": "2018",
+   "title": "ERα is a negative regulator of PD-L1 gene transcription in breast cancer.",
+   "open_access": false,
+   "abstract": "The programmed death-ligand 1 (PD-L1) expression by tumors results in potent antitumor immune suppression through binding to programmed death-1 (PD-1) on T cells and subsequent inhibition of T cells activity. Although recent pathological studies have shown that PD-L1 is actively expressed in certain ERα-negative breast cancer, little is known about whether ER signaling regulates PD-L1 gene expression. Here, we investigated the relationship between ERα and PD-L1 in breast cancer. Analysis of Comprehensive Cell Line Encyclopedia (CCLE) data showed that the average mRNA level of PD-L1 in ERα-positive breast cancer cell lines was significantly lower than that in ERα-negative breast cancer cell lines. E2 treatment inhibited PD-L1 mRNA expression in hormone-depleted ERα-positive MCF7 cells. Moreover, ectopic expression of ERα in triple-negative MDA-MB-231 cells reduced PD-L1 mRNA and protein expression. Consistently, analysis of The Cancer Genome Atlas (TCGA) data revealed an inverse correlation between ERα and PD-L1 expression in ERα-positive breast cancer. Taken together, our results identify ERα as a negative regulator of PD-L1 gene transcription in breast cancer cells, suggesting that ERα loss-of-function may facilitate the immune evasion of breast cancer cells via up-regulation of PD-L1.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30139555",
+   "pmcid": null,
+   "year": "2018",
+   "title": "Effect of anthracycline and taxane on the expression of programmed cell death ligand-1 and galectin-9 in triple-negative breast cancer.",
+   "open_access": false,
+   "abstract": "This study identified chemotherapeutic agents that up-regulate programmed cell death ligand-1 (PD-L1) and galectin-9 (Gal-9) in breast cancer cells. Immunohistochemical (IHC) staining was used to evaluate changes in PD-L1 and Gal-9 expression in the tumor tissue of triple-negative breast cancer (TNBC) patients who received anthracycline- and taxane-based neoadjuvant chemotherapy. To determine whether PD-L1 and Gal-9 expression changes were attributable directly to chemotherapeutics, MDA-MB-231 cells and HS578T cells were treated with different concentrations of anthracycline and taxane. Expression levels of PD-L1 and Gal-9 were evaluated and the activation status of NFκB in MDA-MB-231 and HS578T cells was determined to identify the PD-L1 and Gal-9 up-regulation mechanism. Three cases of increased PD-L1 expression and two of increased Gal-9 expression were observed among the TNBC patients. PD-L1 and Gal-9 expression were up-regulated by anthracycline and taxane in MDA-MB-231 cells, but not in HS578T cells. Increased nuclear levels of NFκB were observed in MDA-MB-231 cells treated with 0.5 μM epirubicin. Anthracycline and taxane up-regulated PD-L1 and Gal-9 expression in some subtypes of TNBC. This study provides useful reference data for clinical trials investigating combination treatments with immune checkpoint inhibitors and chemotherapy.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "38102446",
+   "pmcid": null,
+   "year": "2023",
+   "title": "Evaluation of immune density, PD-L1, and CXCR4 expressions in metaplastic breast carcinoma to predict potential immunotherapy benefit.",
+   "open_access": false,
+   "abstract": "Metaplastic breast carcinoma (MBC) -rare but fatal subtype of invasive breast carcinomas- provides limited benefit from conventional triple-negative breast carcinoma chemotherapy. We aimed to determine the immune density of this tumor and to evaluate of programmed death-ligand 1 (PD-L1) and chemokine receptor type 4 (CXCR4) expressions to determine whether it would benefit from immunotherapy. Clinicopathological characteristics of 85 patients diagnosed as MBC between 1997 and 2017 were retrospectively assessed. We evaluated the immunohistochemical expression of PD-L1 and CXCR4, and the extent of tumour infiltrating lymphocytes (TILs), with survival data. TILs groups were statistically significantly associated with lymph node status, histological subtype, squamous component, local recurrence and/or systemic metastasis, and disease-related deaths (p 0.05). Based on the results of this retrospective study, PD-L1 and TILs appear to be prognostic. This study provides rationale for further studies to determine whether a subset of patients with metaplastic breast cancer could derive a meaningful benefit from immune-targeting therapies.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37961947",
+   "pmcid": null,
+   "year": "2023",
+   "title": "Evaluation of tumor-infiltrating lymphocytes, PD-L1, and PIK3CA mutations and association with prognosis in HER2-positive early stage breast cancer.",
+   "open_access": false,
+   "abstract": "Background Tumor-infiltrating lymphocytes (TILs) have predictive and prognostic potential in HER2-positive breast cancer (HER2+ BC). Programmed death-ligand 1 (PD-L1) is an immune checkpoint protein, with important roles in the tumor microenvironment, possibly in both tumor and immune cells (ICs), providing rationale for targeting with immune-checkpoint therapy. PIK3CA mutations are oncogenic, activating mutations, which are also of relevance in breast cancer. Herein, we investigate the frequency of TILs, PD-L1 and PIK3CA mutations, and whether these factors influence outcome, in early HER2+ BC. Materials and methods Stromal TILs (sTILs) and PD-L1 expressions were assessed using full tumor-sections and TMA, respectively, from 236 patients with HER2+ BC. TILs were assessed, according to a standardized method, as continuous measurement and according to three predefined categories: low (0-10%), intermediate (11-59%), and high (60-100%). PD-L1 immunohistochemistry (Ventana SP263) was evaluated and positivity defined as ≥1% expression in tumor and ICs. PIK3CA mutations (exons 9 and 20) were determined by pyrosequencing. Results Fourteen percent of patients had high sTILs and 25% had a PIK3CA mutation. PD-L1 expression was more frequent in ICs (68%) than tumor cells (24%). Patients with low sTILs had a significantly worse overall survival (multivariate: HR 2.80; 95% CI 1.36-5.78; p = .02). Discussion Patients with low sTILs had a significantly poorer survival, despite adequate treatment with adjuvant therapy.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29447919",
+   "pmcid": null,
+   "year": "2018",
+   "title": "Expression of programmed cell death protein 1 (PD-1) and indoleamine 2,3-dioxygenase (IDO) in the tumor microenvironment and in tumor-draining lymph nodes of breast cancer.",
+   "open_access": false,
+   "abstract": "Programmed cell death protein 1 (PD-1) and indoleamine 2,3-dioxygenase (IDO) are both immunosuppressive proteins. Here, we investigated the relationship between PD-1 and IDO in the tumor microenvironment (TME) and in tumor-draining lymph nodes (TDLNs) in breast cancer patients. First, the protein and mRNA expression levels of PD-1 and IDO in 20 frozen tissues were examined using Western blotting and real-time polymerase chain reaction. Second, 151 paraffin-embedded breast samples and 52 lymph node samples were analyzed by immunohistochemistry. Third, correlation and survival data for PD-1 and IDO in 963 breast tumor patients were mined using the cBio Cancer Genomics Portal. We found that the protein expression level of IDO was significantly increased in frozen tumor tissues (P = .005). From paraffin-embedded samples in the TME, PD-1 + cells were only located in the stroma, while IDO was expressed in myoepithelial, stromal, and tumor cells. PD-1 and stromal IDO in the TME showed increased expression in tumors (P + cells were primarily located in the germinal centers (GCs), and IDO + cells were primarily located in the paracortex. Normal lymph nodes expressed PD-1 and IDO at the same level as non-metastatic and metastatic lymph nodes (P = .151 and P = .812, respectively). According to cBioPortal, the correlation analysis showed that IDO and PD-1 had high correlation coefficients (r = 0.83). These findings suggest that there is a positive correlation between the expression of PD-1 and IDO and that blocking both PD-1 and IDO pathways may represent an attractive therapeutic strategy in breast cancer treatment.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": null,
+   "pmcid": "PMC10555415",
+   "year": "2023",
+   "title": "FRI253 Concurrent Adrenal Insufficiency And Hyperthyroidism In A Breast Cancer Patient Treated With Pembrolizumab Therapy",
+   "open_access": true,
+   "abstract": "",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "38201582",
+   "pmcid": "PMC10778345",
+   "year": "2023",
+   "title": "Ferroptosis Inducers Upregulate PD-L1 in Recurrent Triple-Negative Breast Cancer.",
+   "open_access": true,
+   "abstract": "(1) Background: Triple-negative breast cancer (TNBC) is a distinct subgroup of breast cancer presenting a high level of recurrence, and neo-adjuvant chemotherapy is beneficial in its therapy management. Anti-PD-L1 immunotherapy improves the effect of neo-adjuvant therapy in TNBC. (2) Methods: Immune-modulation and ferroptosis-related R-packages were developed for integrative omics analyses under ferroptosis-inducer treatments: TNBC cells stimulated with ferroptosis inducers (GSE173905, GSE154425), single cell data (GSE191246) and mass spectrometry on breast cancer stem cells. Clinical association analyses were carried out with breast tumors (TCGA and METABRIC cohorts). Protein-level validation was investigated through protein atlas proteome experiments. (3) Results: Erastin/RSL3 ferroptosis inducers upregulate CD274 in TNBC cells (MDA-MB-231 and HCC38). In breast cancer, CD274 expression is associated with overall survival. Breast tumors presenting high expression of CD274 upregulated some ferroptosis drivers associated with prognosis: IDO1, IFNG and TNFAIP3. At the protein level, the induction of Cd274 and Tnfaip3 was confirmed in breast cancer stem cells under salinomycin treatment. In a 4T1 tumor treated with cyclophosphamide, the single cell expression of Cd274 was found to increase both in myeloid- and lymphoid-infiltrated cells, independently of its receptor Pdcd1. The CD274 ferroptosis-driver score computed on a breast tumor transcriptome stratified patients on their prognosis: low score was observed in the basal subgroup, with a higher level of recurrent risk scores (oncotypeDx, ggi and gene70 scores). In the METABRIC cohort, CD274, IDO1, IFNG and TNFAIP3 were found to be overexpressed in the TNBC subgroup. The CD274 ferroptosis-driver score was found to be associated with overall survival, independently of TNM classification and age diagnosis. The tumor expression of CD274, TNFAIP3, IFNG and IDO1, in a biopsy of breast ductal carcinoma, was confirmed at the protein level (4) Conclusions: Ferroptosis inducers upregulate PD-L1 in TNBC cells, known to be an effective target of immunotherapy in high-risk early TNBC patients who received neo-adjuvant therapy. Basal and TNBC tumors highly expressed CD274 and ferroptosis drivers: IFNG, TNFAIP3 and IDO1. The CD274 ferroptosis-driver score is associated with prognosis and to the risk of recurrence in breast cancer. A potential synergy of ferroptosis inducers with anti-PD-L1 immunotherapy is suggested for recurrent TNBC.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37152039",
+   "pmcid": "PMC10157209",
+   "year": "2023",
+   "title": "High VISTA expression is linked to a potent epithelial-mesenchymal transition and is positively correlated with PD1 in breast cancer.",
+   "open_access": true,
+   "abstract": "Breast cancer is the most common type of tumor in women worldwide. Immune checkpoint inhibitors, particularly anti-PDL1, have shown promise as a therapeutic approach for managing this disease. However, this type of immunotherapy still fails to work for some patients, leading researchers to explore alternative immune checkpoint targets. The Ig suppressor of T cell activation domain V (VISTA) has emerged as a novel immune checkpoint that delivers inhibitory signals to T cells and has demonstrated encouraging results in various cancers. Our study investigated the association of VISTA expression with clinicopathological parameters in breast cancer patients, its involvement in the Epithelial-Mesenchymal-Transition (EMT) process, and its correlation with PD1 expression. Transcriptomic analysis revealed that VISTA was associated with lobular and metaplastic histological type, tumor size, lymph node status, ER and PR negative status, and the TNBC molecular subtype. Furthermore, VISTA expression was strongly associated with an immunosuppressive tumor microenvironment. Immunohistochemistry analysis corroborated the transcriptomic results, indicating that VISTA was expressed in most immune cells (94%) and was significantly expressed in breast cancer tumor cells compared to matched adjacent tissues. Our study also showed for the first time that VISTA overexpression in breast cancer cells could be associated with the EMT process. Additionally, we identified a positive correlation between VISTA and PD-1 expression. Together, these results highlight the immunosuppressive effect of VISTA in breast cancer patients and suggest that bi-specific targeting of VISTA and PD-1 in combination therapy could be beneficial for these patients.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37985752",
+   "pmcid": "PMC10662283",
+   "year": "2023",
+   "title": "Identifying a locus in super-enhancer and its resident NFE2L1/MAFG as transcriptional factors that drive PD-L1 expression and immune evasion.",
+   "open_access": true,
+   "abstract": "Although the transcriptional regulation of the programmed death ligand 1 (PD-L1) promoter has been extensively studied, the transcription factor residing in the PD-L1 super-enhancer has not been comprehensively explored. Through saturated CRISPR-Cas9 screening of the core region of the PD-L1 super-enhancer, we have identified a crucial genetic locus, referred to as locus 22, which is essential for PD-L1 expression. Locus 22 is a potential binding site for NFE2:MAF transcription factors. Although genetic silencing of NRF2 (NFE2L2) did not result in a reduction of PD-L1 expression, further analysis reveals that MAFG and NFE2L1 (NRF1) play a critical role in the expression of PD-L1. Importantly, lipopolysaccharides (LPS) as the major component of intratumoral bacteria could greatly induce PD-L1 expression, which is dependent on the PD-L1 super-enhancer, locus 22, and NFE2L1/MAFG. Mechanistically, genetic modification of locus 22 and silencing of MAFG greatly reduce BRD4 binding and loop formation but have minimal effects on H3K27Ac modification. Unlike control cells, cells with genetic modification of locus 22 and silencing of NFE2L1/MAFG failed to escape T cell-mediated killing. In breast cancer, the expression of MAFG is positively correlated with the expression of PD-L1. Taken together, our findings demonstrate the critical role of locus 22 and its associated transcription factor NFE2L1/MAFG in super-enhancer- and LPS-induced PD-L1 expression. Our findings provide new insight into understanding the regulation of PD-L1 transcription and intratumoral bacteria-mediated immune evasion.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37642903",
+   "pmcid": null,
+   "year": "2023",
+   "title": "Immunohistological analysis of B7-H4, IDO1, and PD-L1 expression and tumor immune microenvironment based on triple-negative breast cancer subtypes.",
+   "open_access": false,
+   "abstract": "Background B7 homolog 4 (B7-H4) and indoleamine 2,3-dioxygenase (IDO1) are factors involved in the inhibition of antitumor activity and are new therapeutic targets for immune checkpoint therapy. Our study aimed to simultaneously investigate the interrelationship among B7-H4, IDO1 and programmed cell death ligand 1 (PD-L1) expression in triple-negative breast cancer (TNBC), including tumor immune microenvironment (TIME) and TNBC subtypes. Methods Immunostaining for PD-L1, B7-H4, and IDO1 was performed on whole-slide sections of 119 cases of TNBC. The TIME was evaluated based on stromal tumor infiltrating lymphocytes (sTILs; %), pattern classification of TILs, tumor-stroma ratio (TSR), and tertiary lymphoid structure (TLS). TNBC subtypes were also determined by immunohistochemistry analysis of cytokeratin 5/6 and androgen receptor (AR) expression. Results B7-H4 expression was significantly higher in cases with a combined positive score cutoff of 5 for PD-L1 (clone 28-8; p = 0.021), inflamed TIL pattern (p = 0.007), and TLS ≥ 4 (p = 0.006). B7-H4 expression was higher in case of CK5/6 ≥ 10 (p = 0.035). The H-scores of AR and B7-H4 were inversely correlated (ρ = - 0.509, p Conclusions These results suggest that considering the TIL pattern and TLS and identifying the expression of PD-L1 and the basal-like type are useful for estimating B7-H4 expression. In addition, luminal androgen receptor (LAR)-type is frequently deficient in B7-H4 expression. In non-LAR types, B7-H4 and IDO1 expression are exclusive.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37795441",
+   "pmcid": "PMC10546427",
+   "year": "2023",
+   "title": "Integrative dissection of 5-hydroxytryptamine receptors-related signature in the prognosis and immune microenvironment of breast cancer.",
+   "open_access": true,
+   "abstract": "Background Depression increases the risk of breast cancer recurrence and metastasis. However, there lacks potential biomarkers for predicting prognosis in breast cancer. 5-hydroxytryptamine (5-HT) plays a key role in the pathogenesis and treatment of depression. In this study, we developed a prognostic signature based on 5-HT receptors (5-HTRs) and elucidated its potential immune regulatory mechanisms for breast cancer prognosis. Methods Oncomine, GEPIA, UALCAN, cBioPortal, Kaplan-Meier plotter, and TIMER were used to analyze differential expression, prognostic value, genetic alteration, and immune cell infiltration of HTRs in breast cancer patients. The model training and validation assays were based on the analyses of GSE1456 and GSE86166. A risk signature was established by univariate and multivariate Cox regression analyses. The transwell assay was utilized to verify the effect of the 5-HTRs expression on breast cancer invasion. Effects of HTR2A/2B inhibitor on CD8 + T cell proliferation and infiltration as well as apoptosis of 4T1 cells in the tumor microenvironment were detected by flow cytometry and TUNEL assay. Zebrafish and mouse breast cancer xenografts were used to determine the effect of HTR2A/2B inhibitor on breast cancer metastasis. Results The expression levels of HTR1A, HTR1B, HTR2A, HTR2B, HTR2C, HTR4, and HTR7 were significantly downregulated in highly malignant breast cancer types. 5-HTRs were significantly associated with recurrence-free survival (RFS) in breast cancer patients. The genetic alteration of HTR1D, HTR3A, HTR3B, and HTR6 in breast cancer patients was significantly associated with shorter overall survival (OS). Finally, HTR2A and HTR2B were determined to construct the risk signature. The expression of HTR2A/2B was positively correlated with the infiltration of immune cells such as CD8 + T cells and macrophages. Furthermore, inhibition of HTR2A expression could suppress CD8 + T cell proliferation and enhance invasion and metastasis of breast cancer cells in both zebrafish and mice model. Conclusions The HTR2A/2B risk signature not only highlights the significance of HTRs in breast cancer prognosis by modulating cancer immune microenvironment, but also provides a novel gene-testing tool for early prevention of depression in breast cancer patients and lead to an improved prognosis and quality of life.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29933930",
+   "pmcid": null,
+   "year": "2018",
+   "title": "JAK2 and PD-L1 Amplification Enhance the Dynamic Expression of PD-L1 in Triple-negative Breast Cancer.",
+   "open_access": false,
+   "abstract": "Background Activation of the JAK/STAT pathway is common in triple-negative breast cancer (TNBC) and affects the expression of genes controlling immune signaling. A subset of TNBC cases will have somatic amplification of chromosome 9p24.1, encoding PD-L1, PD-L2, and JAK2, which has been associated with decreased survival. Materials and methods Eleven TNBC cell lines were evaluated using array comparative genomic hybridization. A copy number gain was defined as an array comparative genomic hybridization log 2 ratio of ≥ 1. Cell surface expression of programmed cell death ligand 1 (PD-L1) was detected using flow cytometry and compared with the median fluorescence intensity of isotype control immunoglobulin. To selectively inhibit JAK2, lentiviral vectors encoding 2 different short hairpin RNA (shRNA) were generated. JAK2, STAT1, STAT3, phosphorylated (p) STAT1, and pSTAT3 expression were measured by immunoblot. Statistical significance was defined as P Results The cell line HCC70 had 9p24.1 copy number amplification that was associated with both increased JAK2 and pSTAT3; however, knockdown of JAK2 inhibited cell growth independently of 9p24.1 copy number status. In TNBC cell lines with 9p24.1 gain or amplification, PD-L1 expression rapidly and strikingly increased 5- to 38-fold with interferon-γ (P Conclusion These data suggest that the JAK2/STAT1 pathway in TNBC might regulate the dynamic expression of PD-L1 that is induced in the setting of an inflammatory response. Inhibition of JAK2 might provide a synergistic therapy when combined with other immunotherapies in the subset of TNBC with 9p24.1 amplification.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37383199",
+   "pmcid": "PMC10293725",
+   "year": "2023",
+   "title": "KYNU-related transcriptome profile and clinical outcome from 2994 breast tumors.",
+   "open_access": true,
+   "abstract": "The Catabolism of tryptophan modulates the immunosuppressive microenvironment in tumors. KYNU (Kynureninase) served as an enzyme involved in amino acid tryptophan catabolism through the kynurenine pathway. The molecular and clinical characteristics of KYNU remain unclear, and the impact of KYNU on the immune response has not been reported until now. We analyzed large-scale transcriptome data and related clinical information on 2994 breast cancer patients to characterize KYNU's role in breast cancer. There was a strong correlation between KYNU expression and major molecular and clinical characteristics, and it was more likely to be overexpressed in patients with higher malignancy subtypes. Inflammatory and immune responses were strongly correlated with KYNU. KYNU was also associated with immune modulators at the pan-cancer level, particularly its potential synergistic role with other immune checkpoints in breast cancer. KYNU expression was linked to the malignancy grade of breast cancer and predicted poorer outcomes. Tryptophan catabolism might play an important role in modulating the tumor immune microenvironment through KYNU. More significantly, KYNU might synergize with CTLA4, PDL2, IDO1, and other immune checkpoints, contributing to the development of combination cancer immunotherapy targeting KYNU and other checkpoints. As far as we are aware, this is the biggest and most thorough study describing KYNU's role in breast cancer.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "25349132",
+   "pmcid": "PMC4322919",
+   "year": "2015",
+   "title": "PD-1, PD-L1, PD-L2 expression in the chordoma microenvironment.",
+   "open_access": false,
+   "abstract": "Chordomas are rare malignant tumors that are postulated to arise from remnants of the notochord. Currently, the interaction between chordomas and the host immune system is poorly understood. The checkpoint protein, PD-1 is expressed by circulating lymphocytes and is a marker of activation and exhaustion. Its ligands, PD-L1 (B7-H1, CD274) and PD-L2 (B7-DC, CD273), are expressed on a variety of human cancers; however this pathway has not been previously reported in chordomas. We used flow cytometric and RT-PCR analysis in three established primary and recurrent chordoma cell lines (U-CH1, U-CH2, and JHC7) as well as immunohistochemical analysis of chordoma tissues from 10 patients to identify and localize expression of PD-1 pathway proteins. PD-1 ligands are not constitutively expressed by chordoma cells, but their expression is induced in the setting of pro-inflammatory cytokines in all cell lines examined. In paraffin embedded tissues, we found that tumor infiltrating lymphocytes expressed PD-1 in 3/6 cases. We also found that, although chordoma cells did not express significant levels of PD-L1, PD-L1 expression was observed on tumor-infiltrating macrophages and tumor infiltrating lymphocytes. Our study suggests that PD-1, PD-L1, and PD-L2 are present in the microenvironment of a subset of chordomas analyzed. Future studies are needed to evaluate the contribution of the PD-1 pathway to the immunosuppressive microenvironment of chordomas.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37686163",
+   "pmcid": "PMC10487900",
+   "year": "2023",
+   "title": "PD-L1 Downregulation and DNA Methylation Inhibition for Molecular Therapy against Cancer Stem Cells in Hepatocellular Carcinoma.",
+   "open_access": true,
+   "abstract": "Hepatocellular carcinoma (HCC) is a heterogeneous cancer characterized by various cellular subtypes. This study investigates the potential of a combination strategy using immunotherapy and epigenetic reprogramming against HCC. We used a transgenic HCC mouse C57BL/6J-TG(ALB1HBV)44BRI/J to assess the dynamics of the programmed death receptor and its ligand (PD-1/PD-L1) and DNA methylation markers. In parallel, PD-L1 RNA silencing was performed in various human HCC cell lines, while combination therapy was performed in a co-culture system using long-term exposure of 5-Azacytidine (5-AZA) and an anti-PD-L1. Data from the mouse model showed that the expressions of Pdcd1, Pdcd1l1 , and DNA methyltransferase 1 ( Dnmt1 ) were significantly higher in HCC as compared to the wild-type mice ( p PD-L1 silencing was accompanied by DNMT1 reduction, mostly noted in aggressive HCC cell lines, followed by the dysregulation of the cancer stem cell marker EpCAM. In combination therapy, the growth of HCC cells and lymphocytes was limited by the PD-L1 antibody, further reduced in the presence of 5-AZA by up to 20% ( p < 0.001). The data demonstrated that combination therapy might be an option as a potential treatment for heterogeneous HCC.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30230111",
+   "pmcid": "PMC6724200",
+   "year": "2018",
+   "title": "PD-L1 expression and CD8-positive T cells are associated with favorable survival in HER2-positive invasive breast cancer.",
+   "open_access": false,
+   "abstract": "Programmed cell death 1 (PD-1) and its ligand (PD-L1) are key physiologic suppressors of the cytotoxic immune reaction. However, to date, the combination of PD1/PD-L1 expression and tumor-infiltrating lymphocytes (TILs) and antigen-presenting cells has been only minimally reported in breast carcinoma, in particular in relation to HER2-positive cases. The goal of this study was to evaluate both cellular tumoral immune reaction and PD-L1/PD1 distribution in HER2-positive cases, as well as any associations with clinical outcome using conventional chemotherapy combined with HER2 blocking. Multicolor immunohistochemical multiplex assays simultaneously demonstrating PD1, PD-L1, and CD8 or PD-L1, CD3, and CD163 were performed on tissue microarrays (TMA) representing 216 pretreatment cases of HER2-positive invasive breast carcinoma. PD-L1 expression was identified in 38 cases (18%), including 12 cases (6%) with PD-L1 labeling of tumor cells and 26 cases (12%) with PD-L1 labeling of immune cells only. Ten of 12 cases with PD-L1 staining of tumor cells showed staining of associated immune cells as well. With this assay method, PD1 was detectable in many fewer cases (6 cases or 3%). PD-L1 expression was positively associated with high Nottingham grade, negative ER and PR, the absence of lymph node metastasis, and high levels of CD8 + cells. The overall survival by univariate analysis was positively associated with lower tumor stage, the absence of lymph node metastasis, PD-L1 expression, and high levels of CD8 + cells. Therefore, our data suggest cytotoxic immune reaction mediated by CD8-positive T cells and PD-L1 expression may predict a better outcome in patients with HER2-positive breast carcinoma managed with conventional chemotherapy and HER2-blocking therapy. These findings recommend clinical trials utilizing checkpoint blocking immunotherapy in some form for HER2-positive breast cancer.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37906592",
+   "pmcid": null,
+   "year": "2023",
+   "title": "PD-L1-mediated immune evasion in triple-negative breast cancer is linked to the loss of ZNF652.",
+   "open_access": false,
+   "abstract": "The intrinsic regulation of programmed death ligand-1 (PD-L1) expression remains unclear. Here, we report that zinc-finger protein 652 (ZNF652) is a potent transcription repressor of PD-L1. ZNF652 frequently experiences loss of heterozygosity (LOH) in various cancers. Higher LOH rate and lack of estrogen-inducible transcription lead to suppressed expression of ZNF652 in triple-negative breast cancer (TNBC). Mechanistically, ZNF652 is physically associated with the NuRD transcription co-repressor complex to repress a cohort of genes, including PD-L1. Overexpression of ZNF652 inhibits PD-L1 transcription, whereas depletion of ZNF652 upregulates PD-L1. Loss of ZNF652 in TNBC unleashes PD-L1-mediated immune evasion both in vitro and in vivo. Significantly, ZNF652 expression is progressively lost during breast cancer progression, and a low ZNF652 level is correlated with elevated PD-L1 expression, less infiltrated CD8 + T cells, and poor prognosis in TNBC. Our study provides insights into PD-L1 regulation and supports the pursuit of ZNF652 as a potential biomarker and drug target for breast cancer immunotherapy.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "38070139",
+   "pmcid": null,
+   "year": "2023",
+   "title": "PROGRAMMED CELL DEATH LIGAND 1 (PD-L1) EXPRESSION IN TRIPLE NEGATIVE BREAST CANCER CASES IN BENIN CITY.",
+   "open_access": false,
+   "abstract": "Background Triple-negative breast cancers (TNBC) have been particularly challenging to manage due to their lack of intrinsic cellular receptors, with the resultant relatively higher morbidity and mortality. Recently, the programmed cell death 1/programmed cell death ligand 1 (PD-1/PD- L1) immune checkpoint pathway has become the focus of immunotherapy, especially for TNBCs. This study aimed to determine the pattern of expression of PD-L1 in TNBC cases in Benin City. Methods It was a 3-year retrospective study that involved the PD-L1 immunostaining of the TNBC cases that were diagnosed in the Department of Anatomical Pathology, University of Benin Teaching Hospital, Benin City, from January 1, 2017 to December 31, 2019. Result Ninety-two cases of TNBC were tested for PD-L1 expression. Thirteen (14.1%) of the TNBC cases were PDL1 positive to varying degrees on tumour and immune cells. Diffuse tumoural PD-L1 staining was seen in 4 (30.8%) of the PD-L1 positive cases. PD-L1 expression was significantly associated with increasing age up to the fifth decade (p =0.030). All the PD-L1 positive TNBC were invasive breast carcinoma of no special type and mostly grade 2 tumours; however, there was no significant association between PD-L1 expression and histological subtype or grade. Conclusion PD-L1 expression was shown to occur at a relatively low rate among TNBC cases in this environment and was significantly associated with increasing age. This study has shown that 14.1% (1 in 7) of our TNBC patients could benefit from immune checkpoint inhibitor therapy.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37006239",
+   "pmcid": "PMC10060638",
+   "year": "2023",
+   "title": "Pan-cancer analysis identifies PD-L2 as a tumor promotor in the tumor microenvironment.",
+   "open_access": true,
+   "abstract": "Background Programmed cell death protein 1 (PD-1) receptor has two ligands,programmed death-ligand 1 (PD-L1) and PD-L2. When compared with PD-L1, PD-L2 has not received much attention, and its role remains unclear. Methods The expression profiles of pdcd1lg2 (PD-L2-encoding gene) mRNA and PD-L2 protein were analyzed using TCGA, ICGC, and HPA databases. Kaplan-Meier and Cox regression analyses were used to assess the prognostic significance of PD-L2. We used GSEA, Spearman's correlation analysis and PPI network to explore the biological functions of PD-L2. PD-L2-associated immune cell infiltration was evaluated using the ESTIMATE algorithm and TIMER 2.0. The expressions of PD-L2 in tumor-associated macrophages (TAMs) in human colon cancer samples, and in mice in an immunocompetent syngeneic setting were verified using scRNA-seq datasets, multiplex immunofluorescence staining, and flow cytometry. After fluorescence-activated cell sorting, flow cytometry and qRT-PCR and transwell and colony formation assays were used to evaluate the phenotype and functions of PD-L2 + TAMs. Immune checkpoint inhibitors (ICIs) therapy prediction analysis was performed using TIDE and TISMO. Last, a series of targeted small-molecule drugs with promising therapeutic effects were predicted using the GSCA platform. Results PD-L2 was expressed in all the common human cancer types and deteriorated outcomes in multiple cancers. PPI network and Spearman's correlation analysis revealed that PD-L2 was closely associated with many immune molecules. Moreover, both GSEA results of KEGG pathways and GSEA results for Reactome analysis indicated that PD-L2 expression played an important role in cancer immune response. Further analysis showed that PD-L2 expression was strongly associated with the infiltration of immune cells in tumor tissue in almost all cancer types, among which macrophages were the most positively associated with PD-L2 in colon cancer. According to the results mentioned above, we verified the expression of PD-L2 in TAMs in colon cancer and found that PD-L2 + TAMs population was not static. Additionally, PD-L2 + TAMs exhibited protumor M2 phenotype and increased the migration, invasion, and proliferative capacity of colon cancer cells. Furthermore, PD-L2 had a substantial predictive value for ICIs therapy cohorts. Conclusion PD-L2 in the TME, especially expressed on TAMs, could be applied as a potential therapeutic target.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30037229",
+   "pmcid": "PMC6127800",
+   "year": "2018",
+   "title": "Peptide-Based 68 Ga-PET Radiotracer for Imaging PD-L1 Expression in Cancer.",
+   "open_access": true,
+   "abstract": "Tumors create and maintain an immunosuppressive microenvironment that promotes cancer cell escape from immune surveillance. The immune checkpoint protein programmed death-ligand 1 (PD-L1) is expressed in many cancers and is an important contributor to the maintenance of the immunosuppressive tumor microenvironment. PD-L1 is a prominent target for cancer immunotherapy. Guidance of anti-PD-L1 therapy is currently effected through measurement of PD-L1 through biopsy and immunohistochemistry. Here, we report a peptide-based imaging agent, [ 68 Ga]WL12, to detect PD-L1 expression in tumors noninvasively by positron emission tomography (PET). WL12, a cyclic peptide comprising 14 amino acids, binds to PD-L1 with high affinity (IC50≈ 23 nM). Synthesis of [ 68 Ga]WL12 provided radiochemical purity >99% after purification. Biodistribution in immunocompetent mice demonstrated 11.56 ± 3.18, 4.97 ± 0.8, 1.9 ± 0.1, and 1.33 ± 0.21 percentage of injected dose per gram (%ID/g) in hPD-L1, MDAMB231, SUM149, and CHO tumors, respectively, at 1 h postinjection, with high binding specificity noted with coinjection of excess, nonradiolabeled WL12. PET imaging demonstrated high tissue contrast in all tumor models tested.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "27457217",
+   "pmcid": "PMC5055166",
+   "year": "2016",
+   "title": "Prognostic value of HMGB1 in early breast cancer patients under neoadjuvant chemotherapy.",
+   "open_access": true,
+   "abstract": "The response to neoadjuvant chemotherapy in breast cancer patients is usually assessed by pCR and RCB score. However, the prognostic value of these parameters is still in discussion. We showed recently that an epirubicin/docetaxel therapy is associated with an increase in the cell death marker high-mobility group box 1 protein (HMGB1) in the circulation. Here, we investigate whether this increase correlates with the long-term outcome. Thirty-six early breast cancer patients under neoadjuvant epirubicin/docetaxel combination chemotherapy were included in this study. To determine the immediate effect of this treatment on HMGB1, we collected blood samples before and 24-96 h after the initial dose. This time course was then compared to the 5-year follow-up of the patients. HMGB1 levels varied before chemotherapy between 4.1 and 11.3 ng/mL and reacted differently in response to therapy. Some patients showed an increase while others did not show any changes. Therefore, we subdivided the patient collective into two groups: patients with an at least 1.1 ng/mL increase in HMGB1 and patients with smaller changes. The disease-free survival was longer in the HMGB1 increase group (56.2 months vs. 46.6 months), but this difference did not reach significance. The overall survival (OS) was significantly better in patients with an increase in HMGB1 (log rank P = 0.021). These data suggest that an immediate increase in HMGB1 levels correlates with improved outcome in early breast cancer patients receiving neoadjuvant chemotherapy, and may be a valuable complementary biomarker for early estimation of prognosis.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "36281760",
+   "pmcid": null,
+   "year": "2023",
+   "title": "Programmed cell death 1 and programmed cell death ligand 1 expression in invasive breast carcinoma using CAL10 and NAT105 immunostaining.",
+   "open_access": false,
+   "abstract": "Increased incidence of breast cancer has stimulated development of new diagnostic and therapeutic methods. The programmed cell death 1 (PD1) pathway and its inhibitors are promising avenues for investigation. PD1 includes PD ligands 1 (PDL1) and 2 (PDL2). We investigated the expression of PD1 and PDL1 in invasive breast carcinomas using immunohistochemical staining. We used 171 invasive breast carcinoma specimens from which tissue microarray blocks were created. Immunohistochemical staining of PD1 using NAT105, and PDL1 using CAL10 was performed on tissue microarray sections. NAT105 and CAL10 are useful clones for detecting expression of PD1 and PDL1. PD1 and PDL1 immunostaining was significantly stronger in carcinomas with basal-like phenotype compared to other molecular breast cancer types. PD1 and PDL1 expression also was associated with a high histologic grade and a high Ki-67 index. PD1 expression also was associated with lymphovascular invasion and axillary metastasis. PD1 and PDL1 expression is associated with aggressive tumor behavior and a basal-like phenotype in breast cancer. We suggest that inhibition of the PD1/PDL1 pathway, particularly in triple negative breast carcinomas with basal-like phenotype, might be useful for targeted immunotherapy.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29923634",
+   "pmcid": null,
+   "year": "2018",
+   "title": "Radioimmunoimaging and targeting treatment in an immunocompetent murine model of triple-negative breast cancer using radiolabeled anti-programmed death-ligand 1 monoclonal antibody.",
+   "open_access": false,
+   "abstract": "The overall aim of this study was to evaluate whether iodine-131 radiolabeled monoclonal antibody (mAb) targeting programmed death-ligand 1 (PD-L1) can be used for imaging of PD-L1 expression noninvasively in vivo and playing synergistic effect combined with immunotherapy. Anti-PD-L1 mAb was radiolabeled with iodine-131 ( 131 I-PD-L1 mAb) and was characterized in vitro. Biodistribution and imaging in vivo were performed periodically. Therapy study was conducted in triple-negative breast cancer-bearing BALB/c mice. As results, the labeling efficiencies of 131 I-PD-L1 mAb reached 80% ± 3%, with radiochemical purity of 97% ± 1%. 131 I-PD-L1 mAb preserved the capacity to bind living PD-L1-expressing cells specifically in vitro. Tumor radioactivity uptake of 131 I-PD-L1 mAb was significantly higher than that of control groups. The xenografts were clearly imaged from 48 to 72 hours noninvasively after injection of 131 I-PD-L1 mAb, while the xenografts were not imaged in control groups. Tumor growth was significantly inhibited, and median survival time was remarkably prolonged in combination therapy group compared with control groups. It was concluded that 131 I-PD-L1 mAb can be a potential theranostic candidate for visualizing of PD-L1 expression noninvasively and performing synergistic therapy in carcinomas.",
+   "genes": [
+    "CD274"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29421981",
+   "pmcid": null,
+   "year": "2018",
+   "title": "Standing in the GAP : To formulate a novel radioimmunotherapy regime to improve the long-term outcome in breast cancer.",
+   "open_access": false,
+   "abstract": "Aim The new radioimmunotherapeutic regime GAP15R aims to stimulate glucocorticoid-induced TNF-related protein (G) to overcome Treg suppression; add IFN-α (A) to promote inflammatory milieu; block PD1 (P) to disinhibit T effector cytotoxicity; add IL-15 (15) to enhance danger signals & T-cell expansion; and apply radiation (R) at critical time point to sustain localized inflammation. Patients & methods/materials & methods: This was tested in a murine 4T1 metastatic breast carcinoma model given GAP15R with regular monitoring of tumor volume and complications. Results We had demonstrated long-term complete remission up to 50% of treated mice, which is not associated with major treatment-related complication, in cases with specific tumor burden. Conclusion GAP15R is efficacious with potential to be applicable to other tumors.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30603685",
+   "pmcid": "PMC6300616",
+   "year": "2018",
+   "title": "Targeting B7-H1 (PD-L1) sensitizes cancer cells to chemotherapy.",
+   "open_access": true,
+   "abstract": "Development of resistance to chemotherapy is a major obstacle in extending the survival of patients with cancer. Although originally defined as an immune checkpoint molecule, B7-H1 (also named as PD-L1 or CD274) was found to play a role in cancer chemoresistance; however, the underlying mechanism of action of B7-H1 in regulation of chemotherapy sensitivity remains unclear in cancer cells. Here we show that development of chemoresistance depends on an increased activation of ERK in cancer cells overexpressing B7-H1. Conversely, B7-H1 knockout (KO) by CRISPR/Cas9 renders human cancer cells susceptible to chemotherapy in a cell-context dependent manner through a reduced activation of p38 MAPK. B7-H1 was found to associate with the catalytic subunit of DNA-dependent protein kinase (DNA-PKcs) and this association promoted or maintained the activation of ERK or p38 MAPK in cancer cells. Importantly, we found that targeting B7-H1 by anti-B7-H1 monoclonal antibody (H1A) increased the sensitivity of human triple negative breast cancer cells to cisplatin therapy in vivo. Our results suggest that targeting B7-H1 by an antibody capable of disrupting B7-H1 signals may be a new approach to sensitize cancer cells to chemotherapy.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30356816",
+   "pmcid": "PMC6190749",
+   "year": "2018",
+   "title": "The Antitumor Activity of Combinations of Cytotoxic Chemotherapy and Immune Checkpoint Inhibitors Is Model-Dependent.",
+   "open_access": true,
+   "abstract": "In spite of impressive response rates in multiple cancer types, immune checkpoint inhibitors (ICIs) are active in only a minority of patients. Alternative strategies currently aim to combine immunotherapies with conventional agents such as cytotoxic chemotherapies. Here, we performed a study of PD-1 or PDL-1 blockade in combination with reference chemotherapies in four fully immunocompetent mouse models of cancer. We analyzed both the in vivo antitumor response, and the tumor immune infiltrate 4 days after the first treatment. in vivo tumor growth experiments revealed variable responsiveness to ICIs between models. We observed enhanced antitumor effects of the combination of immunotherapy with chemotherapy in the MC38 colon and MB49 bladder models, a lack of response in the 4T1 breast model, and an inhibition of ICIs activity in the MBT-2 bladder model. Flow cytometry analysis of tumor samples showed significant differences in all models between untreated and treated mice. At baseline, all the tumor models studied were predominantly infiltrated with cells harboring an immunosuppressive phenotype. Early alterations of the tumor immune infiltrate after treatment were found to be highly variable. We found that the balance between effector cells and immunosuppressive cells in the tumor microenvironment could be altered with some treatment combinations, but this effect was not always correlated with an impact on in vivo tumor growth. These results show that the combination of cytotoxic chemotherapy with ICIs may result in enhanced, similar or reduced antitumor activity, in a model- and regimen-dependent fashion. The present investigations should help to select appropriate combination regimens for ICIs.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37794509",
+   "pmcid": "PMC10548745",
+   "year": "2023",
+   "title": "The loss of B7-H4 expression in breast cancer cells escaping from T cell cytotoxicity contributes to epithelial-to-mesenchymal transition.",
+   "open_access": true,
+   "abstract": "Background B7 homology 4 (B7-H4), a potential target for cancer therapy, has been demonstrated to inhibit T cell cytotoxicity in the early stages of breast cancer. However, B7-H4 manipulating breast tumor immune microenvironment (TIME) in the tumor progression remains unknown. Methods We engineered T cells with B7-H4-specific chimeric antigen receptors (CARs) and performed a T cell co-culture assay to characterize B7-H4 expression level in breast cancer cells escaping from T cell cytotoxicity. We generated B7-H4 knockout (KO) and overexpression (OE) breast cancer cells to determine the epithelial-to-mesenchymal transition (EMT) and stemness characteristics in vitro and in vivo, including tumor proliferation, migration, metastasis and chemoresistance. The Cancer Genome Atlas breast cancer database was accessed to investigate the correlation between B7-H4 expression levels and EMT characteristics in patients with breast cancer. Results Our result found that B7-H4 expression level was significantly reduced in a subset of breast cancer cells that escaped from the cytotoxicity of B7-H4 CAR-T cells. Compared with wild type cells, B7-H4 KO cells prompt EMT and stemness characteristics, including migration, invasion and metastasis, and OE cells vice versa. The increase in H3K27me3 in KO cells confirmed the epigenetic reprogramming of cancer stem cells. The IC50 of doxorubicin or oxaliplatin significantly increased in KO cells, which was in agreement with a decrease in OE cells. Moreover, a trend of downregulated B7-H4 from stage I to stage II breast cancer patients indicates that the low-expressing B7-H4 breast cancer cells escaping from TIME have spread to nearby breast lymph nodes in the cancer progression. Conclusions Our study illuminates the novel role of renouncing B7-H4 in breast cancer cells through immune escape, which contributes to EMT processes and provides new insights for breast cancer treatments.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37882915",
+   "pmcid": null,
+   "year": "2023",
+   "title": "The upregulation of immune checkpoints after photodynamic therapy reducing immune effect for treating breast cancer.",
+   "open_access": false,
+   "abstract": "The immune effect induced by photodynamic therapy (PDT) has a limited effect on breast tumor. This study hypothesized that suppressive immune checkpoints on T cells might upregulate after PDT, which may reduce the antitumor effect of PDT for treating breast tumor. This study explored the alteration of immune checkpoint for the first time. A bilateral subcutaneous transplanted breast tumor mice model was established, and right tumors imitated primary tumors, and left tumors imitated distant tumors. Primary tumors were treated with PDT mediated by hematoporphyrin derivatives (HpD-PDT). Costimulatory molecules (ICOS, OX40, and 4-1BB) and immune checkpoints (PD1, LAG-3, CTLA-4, TIM-3, TIGIT) on tumor infiltrating T cells after HpD-PDT were analyzed by flow cytometry. Antitumor and immune effects were also assessed after HpD-PDT combined with anti-PD1 and LAG-3 antibodies. Primary tumors were suppressed, but distant tumors could not be inhibited after HpD-PDT. The number of T cells was increased, but function did not enhance after HpD-PDT. Additionally, costimulatory molecules (ICOS, OX40, and 4-1BB) were not elevated, but the suppressive immune checkpoints on tumor infiltrating T cells were upregulated after HpD-PDT. Notably, PD1 + LAG-3 + CD4 + T and PD1 + LAG-3 + CD8 + T cells were significantly increased. When PD1 and LAG-3 blockade combined with HpD-PDT, both primary and distant tumors were significantly suppressed, and antitumor immune effects were significantly enhanced. HpD-PDT could upregulate the PD1 + LAG-3 + CD4 + T and PD1 + LAG-3 + CD8 + T cells. Dual blockade of PD1 and LAG-3 immune checkpoints can enhance the antitumor effect of HpD-PDT.",
+   "genes": [
+    "PDCD1"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29038297",
+   "pmcid": "PMC5668177",
+   "year": "2017",
+   "title": "Tumor PDCD1LG2 (PD-L2) Expression and the Lymphocytic Reaction to Colorectal Cancer.",
+   "open_access": false,
+   "abstract": "Expression of the immune checkpoint ligand CD274 (programmed cell death 1 ligand 1, PD-L1, from gene CD274 ) contributes to suppression of antitumor T cell-mediated immune response in various tumor types. However, the role of PDCD1LG2 (PD-L2, CD273, from gene PDCD1LG2 ) in the tumor microenvironment remains unclear. We hypothesized that tumor PDCD1LG2 expression might be inversely associated with lymphocytic reactions to colorectal cancer. We examined tumor PDCD1LG2 expression by IHC in 823 colon and rectal carcinoma cases within two U.S.-nationwide cohort studies and categorized tumors into quartiles according to the percentage of PDCD1LG2-expressing carcinoma cells. We conducted multivariable ordinal logistic regression analysis to assess the associations of tumor PDCD1LG2 expression with Crohn-like lymphoid reaction, peritumoral lymphocytic reaction, intratumoral periglandular reaction, or tumor-infiltrating lymphocytes, controlling for potential confounders, including microsatellite instability, CpG island methylator phenotype, long-interspersed nucleotide element-1 methylation, and KRAS, BRAF , and PIK3CA mutations. Tumor PDCD1LG2 expression was inversely associated with Crohn-like lymphoid reaction ( P trend = 0.0003). For a unit increase in the three-tiered ordinal categories of Crohn-like lymphoid reaction, a multivariable OR in the highest (vs. lowest) quartile of the percentage of PDCD1LG2-expressing tumor cells was 0.38 (95% confidence interval, 0.22-0.67). Tumor PDCD1LG2 expression was not associated with peritumoral lymphocytic reaction, intratumoral periglandular reaction, tumor-infiltrating lymphocytes, or patient survival ( P trend > 0.13). Thus, tumor PDCD1LG2 expression is inversely associated with Crohn-like lymphoid reaction to colorectal cancer, suggesting a possible role of PDCD1LG2-expressing tumor cells in inhibiting the development of tertiary lymphoid tissues during colorectal carcinogenesis. Cancer Immunol Res; 5(11); 1046-55. ©2017 AACR .",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30348199",
+   "pmcid": "PMC6198508",
+   "year": "2018",
+   "title": "Tumor-derived granulocyte colony-stimulating factor diminishes efficacy of breast tumor cell vaccines.",
+   "open_access": true,
+   "abstract": "Background Although metastasis is ultimately responsible for about 90% of breast cancer mortality, the vast majority of breast-cancer-related deaths are due to progressive recurrences from non-metastatic disease. Current adjuvant therapies are unable to prevent progressive recurrences for a significant fraction of patients with breast cancer. Autologous tumor cell vaccines (ATCVs) are a safe and potentially useful strategy to prevent breast cancer recurrence, in a personalized and patient-specific manner, following standard-of-care tumor resection. Given the high intra-patient and inter-patient heterogeneity in breast cancer, it is important to understand which factors influence the immunogenicity of breast tumor cells in order to maximize ATCV effectiveness. Methods The relative immunogenicity of two murine breast carcinomas, 4T1 and EMT6, were compared in a prophylactic vaccination-tumor challenge model. Differences in cell surface expression of antigen-presentation-related and costimulatory molecules were compared along with immunosuppressive cytokine production. CRISPR/Cas9 technology was used to modulate tumor-derived cytokine secretion. The impacts of cytokine deletion on splenomegaly, myeloid-derived suppressor cell (MDSC) accumulation and ATCV immunogenicity were assessed. Results Mice vaccinated with an EMT6 vaccine exhibited significantly greater protective immunity than mice vaccinated with a 4T1 vaccine. Hybrid vaccination studies revealed that the 4T1 vaccination induced both local and systemic immune impairments. Although there were significant differences between EMT6 and 4T1 in the expression of costimulatory molecules, major disparities in the secretion of immunosuppressive cytokines likely accounts for differences in immunogenicity between the cell lines. Ablation of one cytokine in particular, granulocyte-colony stimulating factor (G-CSF), reversed MDSC accumulation and splenomegaly in the 4T1 model. Furthermore, G-CSF inhibition enhanced the immunogenicity of a 4T1-based vaccine to the extent that all vaccinated mice developed complete protective immunity. Conclusions Breast cancer cells that express high levels of G-CSF have the potential to diminish or abrogate the efficacy of breast cancer ATCVs. Fortunately, this study demonstrates that genetic ablation of immunosuppressive cytokines, such as G-CSF, can enhance the immunogenicity of breast cancer cell-based vaccines. Strategies that combine inhibition of immunosuppressive factors with immune stimulatory co-formulations already under development may help ATCVs reach their full potential.",
+   "genes": [
+    "CD80"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "36901916",
+   "pmcid": "PMC10003642",
+   "year": "2023",
+   "title": "Variable Intrinsic Expression of Immunoregulatory Biomarkers in Breast Cancer Cell Lines, Mammospheres, and Co-Cultures.",
+   "open_access": true,
+   "abstract": "Advances in immunotherapy have increased interest in knowing the role of the immune system in breast cancer (BC) pathogenesis. Therefore, immune checkpoints (IC) and other pathways related to immune regulation, such as JAK2 and FoXO1, have emerged as potential targets for BC treatment. However, their intrinsic gene expression in vitro has not been extensively studied in this neoplasia. Thus, we evaluated the mRNA expression of tumor-cell-intrinsic CTLA-4, PDCD1 (PD1), CD274 (PD-L1), PDCD1LG2 (PD-L2), CD276 (B7-H3), JAK2 , and FoXO1 in different BC cell lines, derived mammospheres, and co-cultures with peripheral blood mononuclear cells (PBMCs) by real-time quantitative polymerase chain reaction (qRT-PCR). Our results showed that intrinsic CTLA-4, CD274 (PD-L1), and PDCD1LG2 (PD-L2) were highly expressed in triple-negative cell lines, while CD276 was predominantly overexpressed in luminal cell lines. In contrast, JAK2 and FoXO1 were under-expressed. Moreover, high levels of CTLA-4, PDCD1 (PD1), CD274 (PD-L1), PDCD1LG2 (PD-L2), and JAK2 were found after mammosphere formation. Finally, the interaction between BC cell lines and peripheral blood mononuclear cells (PBMCs) stimulates the intrinsic expression of CTLA-4, PCDC1 (PD1), CD274 (PD-L1), and PDCD1LG2 (PD-L2). In conclusion, the intrinsic expression of immunoregulatory genes seems very dynamic, depending on BC phenotype, culture conditions, and tumor-immune cell interactions.",
+   "genes": [
+    "PDCD1LG2"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "pmid": "30607158",
+   "pmcid": "PMC6310715",
+   "year": "2018",
+   "title": "miR-195/miR-497 Regulate CD274 Expression of Immune Regulatory Ligands in Triple-Negative Breast Cancer.",
+   "era": "pre_2019",
+   "retrieval_depth": "full_text_xml",
+   "sentences": [
+    "We found that miR-195, miR-497, and CD274 expression levels were inversely correlated in MDA-MB-231 cells, and miR-195 and miR-497 expressions mimic inhibited CD274 expression in vitro.",
+    "Our data indicated that the level of B7 family members can predict the prognosis of breast cancer patients, and miR-195/miR-497 regulate CD274 expression in triple negative breast cancer.",
+    "Many studies have shown that the expression of a variety of B7 family members, such as programmed cell death 1 ligand (PD-L1), also referred to as cluster of differentiation 274 (CD274), and cytotoxic T-lymphocyte associated protein 4 (CTLA4) can inhibit the immune response and result in tumor immune escape [6].",
+    "Notably, high expression of CD274, HHLA2, and PDCD1LG2 correlated with longer survival, whereas high expression of CD276, ICOSLG, and NCR3LG1 correlated with shorter survival (Figure 2A).",
+    "In detail, we found that the expression level of CD274 was higher in MDA-MB-231 cells than in MCF-10A.",
+    "The expression of PDCD1LG2 was low in all three breast cancer cell lines, whereas HHLA2 and ICOSLG were upregulated in all three tumor cell lines (Figure 2B)."
+   ]
+  },
+  {
+   "pmid": "43140815",
+   "pmcid": "PMC13834572",
+   "year": "2026",
+   "title": "&lt;i&gt;RAD51C&lt;/i&gt; as a prognostic and immune-associated biomarker in breast cancer.",
+   "era": "2024_2026",
+   "retrieval_depth": "full_text_xml",
+   "sentences": [
+    "High RAD51C expression correlated negatively with cytotoxic-cell, CD8⁺ T-cell, and dendritic-cell infiltration, as well as with CCL5 and PDCD1 expression.",
+    "Scatter-plot analysis (Figure 4E-4L) revealed negative correlations between RAD51C expression and CCL2 (r=−0.107; P=3.67×10⁻⁴), CCL5 (r=−0.127; P=2.57×10⁻⁵), CXCR3 (r=−0.167; P=2.54×10⁻⁸), CCR5 (r=−0.135; P=7.23×10⁻⁶), PDCD1 (r=−0.137; P=5.54×10⁻⁶), CD274 (r=−0.126; P=2.62×10⁻⁵), TGFB1 (r=−0.301; P<2.20×10⁻¹⁶), and TIGIT (r=−0.100; P=8.78×10⁻⁴).",
+    "Correlation between immunogenic factors and RAD51C expression across multiple cancer types. (A-D) Association of pan-cancer RAD51C expression with immune-cell chemokines (A), chemokine receptors (B), immunostimulators (C), and immunoinhibitors (D). (E-L) Scatter-plot analysis showing negative correlations between RAD51C expression and the following immune-related molecules: chemokines CCL2 (E) and CCL5 (F); chemokine receptors CXCR3 (G) and CCR5 (H); and immune checkpoint molecules PDCD1 (I), CD274 (J), TGFB1 (K), and TIGIT (L).",
+    "Meanwhile, high RAD51C expression coincided with the decreased expression of CCL5, CXCR3, CCR5, PDCD1, and CD274 (Figure 4F-4J)."
+   ]
+  },
+  {
+   "pmid": "42448430",
+   "pmcid": "PMC13374488",
+   "year": "2026",
+   "title": "Anti-PD1-IL18 immunoconjugate promotes effector T cell-mediated antitumor immunity.",
+   "era": "2024_2026",
+   "retrieval_depth": "full_text_xml",
+   "sentences": [
+    "Briefly, NK92 cells were transduced using an EF1ɑ driven lentiviral expression construct to express the human PD-1 gene sequence and a blasticidin marker for selection (PDCD1 NM_005018; vector VB210226-1046xyn, LPP-B0169-Lv156-200, Biocat).",
+    "To characterize PD-1+IL-18R+ T cells across cancer types, we assessed the enrichment of co-expressed PDCD1, IL18R1 and IL18RAP transcripts across the Tumor Immune Cell Atlas covering 13 solid malignancies30 (figure 5A, online supplemental figure 6A).",
+    "High enrichment scores (hereafter referred to as PDCD1-IL18R signature) were almost exclusively confined to CD4+ and CD8+ T cells, with minimal enrichment observed in other lymphoid or myeloid lineages (figure 5B).",
+    "Within each lineage, we identified cells with high versus low expression of the PDCD1-IL18R signature (online supplemental figure 7C-F).",
+    "In CD8+ T cells, PDCD1-IL18R signature-high cells significantly enriched for exhausted (Tex) phenotypes (terminal Tex, GZMK+ Tex) in both datasets.",
+    "Consistent with prior reports acknowledging similar PDCD1, IL18R1, and IL18RAP expressing tumor-reactive effector CD8+ T-cell subsets in human lung cancer digests treated with PD1-IL2v,15 these findings indicate that PD-1+IL-18R+ T cells constitute a recurrent intratumoral population across human cancers whose anti-tumor activity may be further amplified by aPD1-IL18mut treatment."
+   ]
+  },
+  {
+   "pmid": "42616478",
+   "pmcid": "PMC13568575",
+   "year": "2026",
+   "title": "Conserved miRNA regulators of PD-1/PD-L1 in glioblastoma and colorectal cancer.",
+   "era": "2024_2026",
+   "retrieval_depth": "full_text_xml",
+   "sentences": [
+    "Correlation analysis revealed significant inverse associations between several miRNAs and checkpoint gene expression, including moderate inverse correlations for CD274–miR-106a-5p in GBM, CD274–miR-20a-5p in CRC and PDCD1LG2–miR-20a-5p in both cancers.",
+    "As expected, PDCD1 expression showed stronger associations with T-cell populations than CD274, supporting the notion that bulk PDCD1 expression largely reflects immune-cell infiltration rather than tumour-cell intrinsic expression (Table 3).Table 3.Correlation of gene expression and immune cell infiltration.",
+    "GBM – glioblastoma, COAD – colon adenocarcinoma, Treg – regulatory T cells, NK cells – natural killer cells.Table showing immune cell correlations with PDCD1 and CD274 in GBM and COAD.The table has five columns: unnamed, PDCD1 GBM, PDCD1 COAD, CD274 GBM, CD274 COAD.",
+    "They showed reproducible differences between tumour and normal tissue, significant associations with OS and/or DFS, and largely inverse correlations with CD274 and PDCD1/PDCDLG2 expressions across multiple independent datasets."
+   ]
+  },
+  {
+   "pmid": "42919899",
+   "pmcid": "PMC13694708",
+   "year": "2026",
+   "title": "Dysregulation of the Hippo pathway enhances PD-L2 transcription to promote immune evasion in head and neck squamous cell carcinoma.",
+   "era": "2024_2026",
+   "retrieval_depth": "full_text_xml",
+   "sentences": [
+    "Among the T cell-inflamed GEPs, PDCD1LG2 was the most highly expressed in LATS1/2 KO cells compared to WT CAL27 cells, as well as CTGF, CYR61, and CD274 (PD-L1) (Fig. 3c and Supplementary Fig. 5b)."
+   ]
+  },
+  {
+   "pmid": "43058149",
+   "pmcid": "PMC13785659",
+   "year": "2026",
+   "title": "Immune landscape in PD-L1- and TROP2-positive triple-negative breast cancer.",
+   "era": "2024_2026",
+   "retrieval_depth": "full_text_xml",
+   "sentences": [
+    "Transcriptome and clinical data from 1,500 primary TNBC patients were analyzed to compare immune-related gene expression patterns between high and low expression of CD274 (PD-L1), TACSTD2 (TROP2), and PDCD1 (PD1).",
+    "The monoclonal antibody pembrolizumab targets the PD1 receptor on T cells, which is encoded by the PDCD1 gene.",
+    "This study aimed to investigate the gene expression differences in TNBC samples based on hormone receptor and HER2 receptor status, CD274 (PD-L1), TACSTD2 (TROP2), and PDCD1 (PD1) gene expression data, and TNBC subgroups.",
+    "TACSTD2 and PDCD1 expression data were available for all patients (n = 1500), whereas CD274 expression data were available for a subset of 802 patients with early-stage TNBC.",
+    "In the third analysis, we compared PD1+ and PD1- cohorts of TNBC tumor samples, based on the expression of the PDCD1 gene.",
+    "Mann–Whitney test comparing the gene expression for all immune-related genes was evaluated in TNBC patients expressing PD-L1 (CD274), TROP2 (TACSTD2), and PD1 (PDCD1) at low and high expression levels."
+   ]
+  },
+  {
+   "pmid": "43161789",
+   "pmcid": "PMC13849617",
+   "year": "2026",
+   "title": "Soluble immune checkpoints proteins are significantly associated with the susceptibility of renal cell cancer, a case-control study.",
+   "era": "2024_2026",
+   "retrieval_depth": "full_text_xml",
+   "sentences": [
+    "Compared to normal tissues, ccRCC tumor tissues showed significantly increased expression of PDCD1 (PD-1), CD274 (PD-L1), CTLA4, BTLA, LAG3, IDO1 (IDO), TNFRSF14 (HVEM), CD27, TNFRSF9 (CD137), and CD28.",
+    "The expression of CD80 and PDCD1LG2 (PD-L2) was significantly lower in ccRCC tumor tissues than in normal tissues (Table S6).",
+    "CTLA-4 competes with CD28 to bind their common ligands, CD80 and CD86, constituting the most definitely characterized regulatory T cell pathway [24].",
+    "Additionally, compared with healthy controls, the median levels of sCTLA-4 in patients with basal cell carcinoma (BCC) increased by 15.9-fold and were significantly positively correlated with the expression of transforming growth factor-β1 (TGF-β1) [26]. sCTLA-4 was found to have immunosuppressive capabilities like CTLA-4 by binding with CD80 and CD86, thereby inhibiting lymphocyte activation [27, 28]."
+   ]
+  }
+ ],
+ "notes": [
+  "Reactome REST, CPTAC/PDC and PaxDb are refused by the network policy; use the sci-bio-pathways skill for Reactome and report the proteomic sources as a gap.",
+  "Trials are kept only when a programme gene or an Open Targets drug name appears in the title or interventions. Everything dropped by that filter is not listed."
+ ]
+}

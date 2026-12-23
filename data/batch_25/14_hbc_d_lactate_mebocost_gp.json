@@ -1,0 +1,137 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "nc_14_hbc_d_lactate_mebocost_gp_v2",
+    "reference_origin": "Lotfollahi-lab/nichecompass-reproducibility analysis/data_analysis/xenium_human_breast_cancer.ipynb; Birk et al., Quantitative characterization of cell niches in spatially resolved omics data, Nature Genetics 2025, doi 10.1038/s41588-025-02120-6",
+    "platform": "10x Xenium (human breast carcinoma targeted panel)",
+    "nichecompass_version": "0.3.3",
+    "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "prior_mask_provenance": {
+      "mask": "MEBOCOST",
+      "gene_programme_key": "D-Lactic acid_metabolite_enzyme_sensor_GP",
+      "retrieved_by": "scripts/gp_sourcing/fetch_prior_gps.py",
+      "n_genes_in_mask": 4,
+      "n_genes_in_fixture": 4
+    },
+    "decoder_weight_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL",
+    "de_novo_addon_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL"
+  },
+  "niche_metadata": {
+    "niche_id": "xenium_human_breast_cancer_stromal",
+    "niche_name": "Stromal",
+    "disease_indication": {
+      "label": "invasive breast carcinoma",
+      "mondo_id": "MONDO:0007254",
+      "efo_id": "EFO:0000305",
+      "tissue_uberon_id": "UBERON:0000310"
+    },
+    "progression_covariate": {
+      "name": "histological_grade",
+      "scale": "ordinal_1_to_3",
+      "direction": "higher_indicates_less_differentiated_tumour"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "EMT",
+      "cell_ontology_id": "CL:0001063",
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
+      "primary_spatial_neighbours": [
+        "Macrophage",
+        "Fibroblast"
+      ]
+    },
+    {
+      "cell_type": "Macrophage",
+      "cell_ontology_id": "CL:0000235",
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
+      "primary_spatial_neighbours": [
+        "EMT",
+        "Fibroblast"
+      ]
+    },
+    {
+      "cell_type": "Fibroblast",
+      "cell_ontology_id": "CL:0000057",
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
+      "primary_spatial_neighbours": [
+        "EMT",
+        "Macrophage"
+      ]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "D-Lactic acid_metabolite_enzyme_sensor_GP",
+      "programme_type": "metabolite_enzyme_sensor_gp",
+      "prior_mask_sources": [
+        "MEBOCOST"
+      ],
+      "candidate_sender_cell_type": "EMT",
+      "candidate_receiver_cell_type": "Macrophage",
+      "prior_masked_genes": [
+        {
+          "symbol": "HAGH",
+          "ensembl_id": "ENSG00000063854",
+          "nichecompass_role": "neighbourhood_source_enzyme",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "enzyme"
+        },
+        {
+          "symbol": "HAGHL",
+          "ensembl_id": "ENSG00000103253",
+          "nichecompass_role": "neighbourhood_source_enzyme",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "enzyme"
+        },
+        {
+          "symbol": "HCAR1",
+          "ensembl_id": "ENSG00000196917",
+          "nichecompass_role": "self_target_sensor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "sensor"
+        },
+        {
+          "symbol": "SLC16A1",
+          "ensembl_id": "ENSG00000155380",
+          "nichecompass_role": "self_target_sensor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "sensor"
+        }
+      ],
+      "de_novo_addon_genes": []
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "10_to_15",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 1.74,
+      "receiver_intrinsic_niche_de_effect": 1.01,
+      "receiver_intrinsic_empirical_p": 0.0008,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "tumour_hypoxia_acidosis_score",
+      "pseudobulk_spearman_rho": 0.67,
+      "pseudobulk_p_value": 0.0112,
+      "lodo_sign_consistent": true,
+      "lodo_min_rho": 0.57
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": true
+    }
+  }
+}

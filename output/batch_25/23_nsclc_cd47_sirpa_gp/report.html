@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: CD47_ligand_receptor_target_gene_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: CD47_ligand_receptor_target_gene_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Tumour</code> &rarr;
+            <code>CD47 / SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4</code> &rarr;
+            <code>Macrophage</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> non-small cell lung carcinoma (<code>EFO:0003060</code>, <code>MONDO:0005233</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">30 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">8 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>a7016bab94b3ea...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (30 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (8)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: CD47_ligand_receptor_target_gene_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: 3- Tumor (neutrophil border)   |   Indication: non-small cell lung carcinoma (EFO:0003060 | MONDO:0005233)   |   Spec SHA-256: a7016bab94b3</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Tumour (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Macrophage (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Tumour</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">CD47</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">CD47 -&gt; SIRPA / SIRPG / SIGLEC1 / SCN1B / PCSK4</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: The only</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  clinical read-out of this axis in non-small</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  cell lung carcinoma, the ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  programme nominates CD47 as the actionable</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  node of a tumour-to-macrophage ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Macrophage</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">SIRPA</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">SIRPG</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">SIGLEC1</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="940" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="982.0" y="365.025">A2M</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1032" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1074.0" y="365.025">ABCA1</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1124" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1166.0" y="365.025">ABCB1</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1216" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1258.0" y="365.025">ADM</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="940" y="382"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="982.0" y="399.025">AHNAK</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1032" y="382"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1074.0" y="399.025">ALOX5AP</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1124" y="382"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1166.0" y="399.025">ANGPTL4</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1216" y="382"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1258.0" y="399.025">APP</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (5_to_10 donors): Niche-DE=1.03 (p=0.0008), Progression rho=0.67 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (30)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: 3- Tumor (neutrophil border) <code>nanostring_cosmx_human_nsclc_3_tumor_neutrophil_border</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_23_nsclc_cd47_sirpa_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67&rdquo;</li><li><code>PMID:35406573</code> (verified=True): &ldquo;In addition, CD47 overexpression by cancer cells was directly related to SIRPα expression by TAMs and not with CD68+ TAMs, showing that an interplay between CD47 expressing cancer cells and the SIRPα+ Μφ exists in NSCLC.&rdquo;</li><li><code>PMID:36413402</code> (verified=True): &ldquo;Importantly, Cd47 knockdown also substantially increased the infiltration of M1 macrophages in tumor tissues and the phagocytosis of tumor cells by M1 macrophages in vivo (Figure 2L and Supplemental Figure 6E).&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Tumour</strong> <code>CL:0001063</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (CD47) adjacent to Macrophage.</p>
+                <ul class="quote-list"><li><code>PMID:35406573</code> <span class="tag-ok">verified=True</span>: &ldquo;In addition, CD47 overexpression by cancer cells was directly related to SIRPα expression by TAMs and not with CD68+ TAMs, showing that an interplay between CD47 expressing cancer cells and the SIRPα+ Μφ exists in NSCLC.&rdquo;</li><li><code>PMID:36413402</code> <span class="tag-ok">verified=True</span>: &ldquo;Importantly, Cd47 knockdown also substantially increased the infiltration of M1 macrophages in tumor tissues and the phagocytosis of tumor cells by M1 macrophages in vivo (Figure 2L and Supplemental Figure 6E).&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Macrophage</strong> <code>CL:0000235</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4 with intrinsic CD47_ligand_receptor_target_gene_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:35406573</code> <span class="tag-ok">verified=True</span>: &ldquo;In addition, CD47 overexpression by cancer cells was directly related to SIRPα expression by TAMs and not with CD68+ TAMs, showing that an interplay between CD47 expressing cancer cells and the SIRPα+ Μφ exists in NSCLC.&rdquo;</li><li><code>PMID:36413402</code> <span class="tag-ok">verified=True</span>: &ldquo;Importantly, Cd47 knockdown also substantially increased the infiltration of M1 macrophages in tumor tissues and the phagocytosis of tumor cells by M1 macrophages in vivo (Figure 2L and Supplemental Figure 6E).&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: CD47_ligand_receptor_target_gene_GP <code>ligand_receptor_target_gene_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>CD47</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:35406573, verified=True] &ldquo;In addition, CD47 overexpression by cancer cells was directly related to SIRPα expression by TAMs and not with CD68+ TAMs, showing that an interplay between CD47 expressing cancer cells and the SIRPα+ Μφ exists in NSCLC.&rdquo;</span></li><li><strong>SIRPA</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:35406573, verified=True] &ldquo;In addition, CD47 overexpression by cancer cells was directly related to SIRPα expression by TAMs and not with CD68+ TAMs, showing that an interplay between CD47 expressing cancer cells and the SIRPα+ Μφ exists in NSCLC.&rdquo;</span></li><li><strong>SIRPG</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38833156, verified=True] &ldquo;Among all cell subtypes, we found that SIRPG was mainly expressed on T cells, followed by tumor cells (Fig. 6B–D).&rdquo;</span></li><li><strong>SIGLEC1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:39470815, verified=True] &ldquo;Tumor-infiltrating SIGLEC1-positive cells predict well prognosis in NSCLC patients.&rdquo;</span></li><li><strong>SCN1B</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/CD47, verified=True] &ldquo;CD47	SIRPA	ligand_to_receptor	False	False	22&rdquo;</span></li><li><strong>PCSK4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/CD47, verified=True] &ldquo;CD47	SIRPA	ligand_to_receptor	False	False	22&rdquo;</span></li><li><strong>A2M</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>ABCA1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>ABCB1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>ADM</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>AHNAK</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>ALOX5AP</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>ANGPTL4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>APP</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000142192, verified=True] &ldquo;tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=13&rdquo;</span></li><li><strong>AR</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000169083, verified=True] &ldquo;tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [GO CC med conf]; PR [Advanced Clinical, Literature, UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; clinical candidates n=40&rdquo;</span></li><li><strong>ARID5B</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>ASNS</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>ASS1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>ATF3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>BAX</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>BCL2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000171791, verified=True] &ldquo;tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [UniProt SigP or TMHMM]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=7&rdquo;</span></li><li><strong>BCL2L1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>BCL6</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>BDNF</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>BHLHE40</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>BIRC3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>BIRC5</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>BMP4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>BRCA1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li><li><strong>BTG1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012, verified=True] &ldquo;tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_23_nsclc_cd47_sirpa_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (30 genes):</strong> CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, APP, AR, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1</p>
+        <p><strong>Protein Asymmetric Boost:</strong> False &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core records (retrieved from proteinatlas.org gene JSON, tagged registry_record): CD47 has protein-level evidence at the plasma membrane but is expressed in all cell types with low specificity, so protein data corroborate a surface ligand without attributing it to the tumour cell. SIRPA has protein-level evidence and myeloid-enhanced RNA, highest in neutrophils, so the receiver is myeloid but not macrophage-exclusive. SIRPG is T-cell enriched (protein intensity in T-cells) and SIGLEC1 is macrophage enriched, but CD47 binding to SIGLEC1 rests on a single Cellinker entry. PCSK4 and SCN1B are not detected in immune cells, which argues against them as macrophage receptors. The asymmetric boost for secreted paracrine ligands does not apply because CD47 is a membrane-bound ligand, so protein evidence was weighed normally. Tissue IHC for CD47 and SIRPa in 98 NSCLC (PMID:35406573) and 2024 IHC (PMID:39652550) place CD47 on tumour cells and SIRPa on macrophages. CPTAC and PaxDb are unreachable and are reported as a gap, not a negative result. HPA TCGA-derived prognostic fields were not used.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Distinct immune microenvironment of lung adenocarcinoma in never-smokers from smokers.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A published single-cell atlas of lung adenocarcinoma places CD47 on cancer cells and SIRPA on macrophage subtypes, so the sender and receiver of this module recur in an independent scRNA-seq atlas (the pairing itself is database-defined, so it adds expression-pattern recurrence only).</p>
+          <p class="quote-box"><code>PMID:37301197</code> (verified=True, confidence=0.80):
+          &ldquo;Compared with PD-L1, CD47 and CEACAM1 showed much higher expression on cancer cells.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Expression of CD47 and SIRPα Macrophage Immune-Checkpoint Pathway in Non-Small-Cell Lung Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Immunohistochemistry in 98 resected NSCLC places SIRPα protein on tumour-associated macrophages and not on cancer cells, with membranous CD47 on cancer cells in 29 of 98 cases, supporting the tumour-to-macrophage direction at protein level.</p>
+          <p class="quote-box"><code>PMID:35406573</code> (verified=True, confidence=0.80):
+          &ldquo;SIRPα and CD68 were not expressed by cancer cells but rather by tumor-associated macrophages (Μφ, TAMs) (Figure 3).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>CD47 expression in non-small cell lung cancer and its relationship with tumor-associated macrophage infiltration.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Tissue immunohistochemistry (2024) found CD47 positivity in 52 per cent of NSCLC tumours against 20 per cent of adjacent tissue, with greater TAM infiltration in CD47-positive patients, which is protein-level co-occurrence of the sender and the receiver cell type.</p>
+          <p class="quote-box"><code>PMID:39652550</code> (verified=True, confidence=0.70):
+          &ldquo;TAM infiltration was greater in CD47-positive patients and correlated with shorter survival (P&lt;0.05).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatial Architecture of Myeloid and T Cells Orchestrates Immune Evasion and Clinical Outcome in Lung Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A spatial imaging mass cytometry atlas of 198 NSCLC samples recurs the neutrophil-rich tumour archetype that matches this niche label, but its panel does not measure CD47 or SIRPA, so it is silent on the axis itself and is not counted as support.</p>
+          <p class="quote-box"><code>PMID:38581685</code> (verified=True, confidence=0.50):
+          &ldquo;The fourth archetype, characterized by sparse lymphocytes and high tumor-associated neutrophil (TAN) infiltration, had tumor cells spatially separated from vasculature and exhibited low spatial intratumor heterogeneity.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Lack of SIRP-alpha reduces lung cancer growth in mice by promoting anti-tumour ability of macrophages and neutrophils.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a mouse lung cancer model the anti-tumour effect of SIRPα loss required both macrophages and neutrophils, and SIRPα-null neutrophils had higher cytotoxicity, so the receiver of CD47 signalling in lung tumours is not macrophage-specific (mouse, not human atlas data).</p>
+          <p class="quote-box"><code>PMID:36419386</code> (verified=True, confidence=0.60):
+          &ldquo;Depletion of macrophages and neutrophils abolished the anti‐tumour effects of SIRPα KO mice.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>SIRPG expression positively associates with an inflamed tumor microenvironment and response to PD-1 blockade.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In scRNA-seq of 27 lung cancers SIRPG is mainly in CD8 exhausted and CD4 regulatory T cells, and the same group reports it also on lung cancer cells, which contradicts SIRPG as a macrophage receptor in this module.</p>
+          <p class="quote-box"><code>PMID:38833156</code> (verified=True, confidence=0.80):
+          &ldquo;Using scRNA-seq data from 27 lung cancer patients, we identified expression levels of SIRPG in different cell subtypes and found SIRPG was mainly expressed in T cells, especially CD8+ Tex and CD4+ Tregs.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Phase II study of magrolimab combined with docetaxel in previously treated metastatic advanced solid tumors.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>The phase II ELEVATE Lung&amp;UC study (2026) found no meaningful efficacy gain from adding the anti-CD47 antibody magrolimab to docetaxel in previously treated metastatic NSCLC, so the CD47 axis has not shown clinical leverage in this disease; this tests therapeutic tractability, not the existence of the axis.</p>
+          <p class="quote-box"><code>PMID:42100424</code> (verified=True, confidence=0.70):
+          &ldquo;Adding magrolimab to docetaxel had manageable toxicity but no meaningful improvement in efficacy.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core gene record for CD47 (https://www.proteinatlas.org/ENSG00000196776.json)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HUMAN_PROTEIN_ATLAS</span>
+          </div>
+          <p>Human Protein Atlas lists CD47 with protein-level evidence at the plasma membrane (approved immunohistochemistry), but RNA is detected in all cell types with low specificity, so protein evidence supports a surface ligand yet cannot attribute it to the tumour cell rather than to macrophages or other cells.</p>
+          <p class="quote-box"><code>HPA:ENSG00000196776</code> (verified=True, confidence=0.50):
+          &ldquo;&quot;Subcellular main location&quot;: [&quot;Plasma membrane&quot;], &quot;RNA single cell type specificity&quot;: &quot;Low cell type specificity&quot;, &quot;RNA single cell type distribution&quot;: &quot;Detected in all&quot;&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core gene record for SIRPA (https://www.proteinatlas.org/ENSG00000198053.json)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HUMAN_PROTEIN_ATLAS</span>
+          </div>
+          <p>Human Protein Atlas gives SIRPA protein-level evidence with myeloid-enhanced RNA, highest in neutrophils (600.9 nCPM) and present in blood monocytes, so the receptor is myeloid but the atlas does not single out macrophages and neutrophils are the strongest expressers.</p>
+          <p class="quote-box"><code>HPA:ENSG00000198053</code> (verified=True, confidence=0.50):
+          &ldquo;&quot;RNA single cell type specific nCPM&quot;: {&quot;Neutrophils&quot;: &quot;600.9&quot;}&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core gene record for PCSK4 (https://www.proteinatlas.org/ENSG00000115257.json)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HUMAN_PROTEIN_ATLAS</span>
+          </div>
+          <p>Human Protein Atlas finds PCSK4 not detected in immune cells at RNA level and not detected at protein cell-type level (RNA enriched in testis), so PCSK4 is implausible as a macrophage receptor; SCN1B is likewise not detected in immune cells in the same atlas.</p>
+          <p class="quote-box"><code>HPA:ENSG00000115257</code> (verified=True, confidence=0.70):
+          &ldquo;&quot;RNA blood cell specificity&quot;: &quot;Not detected in immune cells&quot;, &quot;Protein cell type specificity&quot;: &quot;Not detected&quot;&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The only clinical read-out of this axis in non-small cell lung carcinoma, the phase II ELEVATE Lung&amp;UC study of magrolimab plus docetaxel (NCT04827576, 106 participants actual), is TERMINATED, and the registry&#x27;s own stop reason is &quot;Sponsor decision to terminate study&quot;, which is a business and portfolio decision rather than safety or futility. The accompanying publication states that closure was part of a strategic reassessment and &quot;was not driven by safety concerns or by the results of a futility analysis&quot;. The honest reading is therefore neither refutation nor support: the axis has never had an adequately powered randomised test in this indication, while the rest of the magrolimab programme was stopped for documented futility in haematology (NCT04313881 &quot;Study discontinued due to futility based on a planned analysis&quot;; NCT05079230 &quot;Study was terminated due to futility&quot;; NCT03248479 &quot;This study has been discontinued due to futility based on the results of a planned analysis of the ENHANCE trial.&quot;). Phase A presents a recruiting phase I antibody with an NSCLC expansion arm as clinical precedence for the receptor side, which over-reads an unreported dose-escalation study as evidence of translatability.</p>
+              <p class="quote-box"><code>NCT04827576</code> (verified=True):
+              &ldquo;Sponsor decision to terminate study&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Restate the clinical precedence claim as absent rather than supportive: no randomised test of CD47 or SIRPA blockade exists in NSCLC, and the one phase II combination was closed for sponsor strategy. Promotion should rest on tissue and perturbation evidence, with the registry record cited for what it is, and the ADU-1805 claim (deep_causal_004) demoted to an open, result-free trial rather than precedence.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme nominates CD47 as the actionable node of a tumour-to-macrophage brake, but CD47 is carried by every cell including erythrocytes, so blockade is systemic and the recorded toxicity is on-target rather than off-target. A 2026 review states that the first anti-CD47 antibody to reach phase III missed its primary endpoint and that its whole development programme was discontinued, with haematological toxicity, chiefly anaemia, as the central translational obstacle. The registry record corroborates safety-driven stops across the class: NCT05167409 (evorpacept with cetuximab and pembrolizumab in microsatellite stable colorectal cancer, 19 enrolled) gives &quot;Accrual was terminated due to safety concerns&quot;, and NCT05829434 (magrolimab plus intensive chemotherapy in AML or high-risk MDS) is WITHDRAWN with &quot;Trial was stopped prematurely due to safety reasons&quot; at zero actual enrolment. Both are outside this indication, and neither tests the tumour-to-macrophage edge in lung tissue, so they are precedent for the node and not evidence about the niche. Phase A records anaemia as a caution but still treats the CD47 node as tractable.</p>
+              <p class="quote-box"><code>PMID:41579727</code> (verified=True):
+              &ldquo;the Phase III trial of Magrolimab, the first anti-CD47 therapy to reach this stage, which failed to meet its primary endpoint and ultimately led to the discontinuation of its development program&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Separate the niche hypothesis from the drug hypothesis. If the programme is promoted, the actionable proposition should be a niche-restricted intervention (bispecific or tumour-antigen-anchored SIRPa blockade, or a local delivery format) with erythrocyte binding and haemoglobin as pre-specified pharmacodynamic endpoints, and the claim of tractability for CD47 as a free-standing target should be withdrawn.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>CD47 is not a cell-type-restricted ligand and SIRPa is not its only partner, so the CosMx inference of a tumour-to-macrophage CD47 edge is not identifiable against the alternatives. A 2024 review of the pathway states that CD47 sits on the surface of every human and mammalian cell examined, that thrombospondin-1 is its high-affinity soluble ligand, and that it also partners VEGFR2, FAS, beta integrins, CD14, CD36 and possibly EGFR. A 2025 study reports thrombospondin-1 engaging CD47 on exhausted CD8 T cells to drive exhaustion, which is a different ligand acting on a different receiver cell within the same tumour. In a 960-plex panel with cell-segmentation spillover, tumour-assigned CD47 transcript cannot be separated from CD47 on infiltrating leucocytes, erythrocytes, endothelium or fibroblasts, nor the receiver edge from a matrix-derived thrombospondin-1 input.</p>
+              <p class="quote-box"><code>PMID:38362603</code> (verified=True):
+              &ldquo;CD47 is present on the surface of all human and mammalian cells examined.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-run the niche inference with THBS1 and the alternative CD47 partners included as competing senders and receivers, and require that the tumour-to-macrophage edge survive a segmentation-error control (for example permuting cell-type labels within a fixed spatial neighbourhood, and excluding CD47 counts in cells whose boundary touches a macrophage).</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Three of the five receptor edges in this programme (SIGLEC1, SCN1B and PCSK4) rest on a single Cellinker record citing one high-throughput immunoglobulin-superfamily binding screen, with OmniPath curation effort of 1 and no sign. That screen reports over 500 interactions of which 82 per cent were previously undocumented, with fewer than 60 receptor-ligand pairs confirmed by an orthogonal assay, so a given pair is probably not among the validated ones; there is no cell-type resolution, no functional direction and no lung evidence. Independent biology points the other way: SIGLEC1 (CD169) is a sialic-acid-binding lectin whose physiological ligands are sialylated glycans, and in NSCLC cohorts SIGLEC1-positive infiltrating cells predict better outcome, the opposite sign to an immunosuppressive CD47 receiver; the Human Protein Atlas finds PCSK4 and SCN1B not detected in immune cells at all. These edges are an artefact of the prior mask, not receptors of this programme.</p>
+              <p class="quote-box"><code>PMID:32589946</code> (verified=True):
+              &ldquo;we identify over 500 interactions, 82% previously undocumented, and confirm more than 60 receptor-ligand pairs using orthogonal assays&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Drop SIGLEC1, SCN1B and PCSK4 from the programme&#x27;s receptor set, or re-score the programme with only CD47 to SIRPA (and, with the attribution caveat, SIRPG) retained. If the three edges are kept, the programme must supply a direct binding or functional test of CD47 against each, because no such test exists in the literature and the lectin biology of SIGLEC1 predicts a glycan rather than a protein ligand.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The only in vivo perturbation of the receptor in lung cancer shows the receiver is myeloid but not macrophage-specific: in SIRPa knockout mice bearing Lewis lung carcinoma the anti-tumour benefit was abolished by depleting macrophages and neutrophils together, SIRPa-null neutrophils gained cytotoxic activity against the tumour cells in vitro, and the experiment used three mice per group with no arm separating the two lineages. The Human Protein Atlas places SIRPA highest in neutrophils (600.9 nCPM) with enhanced, not macrophage-restricted, expression. Since the niche is explicitly defined as a neutrophil border, the neutrophil is the more parsimonious receiver and the programme has not excluded it. Phase A marks this same study as supporting in the causal file while marking it as against in the literature and orthogonal files.</p>
+              <p class="quote-box"><code>PMID:36419386</code> (verified=True):
+              &ldquo;Depletion of macrophages and neutrophils abolished the anti‐tumour effects of SIRPα KO mice.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-specify the receiver as tumour-associated myeloid cells, and test the macrophage claim directly: in the CosMx data, score the CD47-SIRPA edge separately for macrophage and neutrophil neighbours of the same tumour cells, and in vivo use selective Ly6G versus clodronate depletion in separate arms (with adequate group sizes) to attribute the SIRPa effect to one lineage.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The niche this programme belongs to is labelled as the tumour neutrophil border, but the one published spatial atlas of NSCLC that resolves this architecture finds that neutrophil-high tumour regions are macrophage-poor. In imaging mass cytometry of 198 TRACERx samples, the TS:Neutrophil high class covered 19 per cent of tumour cores and had lower infiltration of lymphocytes and macrophages in both the tumour nest and the stroma. A programme whose receiver is the macrophage is therefore being inferred in precisely the compartment where macrophages are least abundant, which raises the possibility that the inference is driven by a small number of macrophages at the niche margin, or by cells misassigned at the border. The same atlas does not measure CD47 or SIRPA, so it cannot adjudicate the axis itself, only the spatial premise.</p>
+              <p class="quote-box"><code>PMID:38581685</code> (verified=True):
+              &ldquo;with lower infiltration of TILs and Mφ in both the tumor nest and stroma&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Report the macrophage density and the number of tumour-macrophage neighbour pairs inside this niche against the other niches of the same sample, and show that the programme&#x27;s activity is not carried by a handful of border cells. If macrophages are sparse there, either reassign the receiver to neutrophils or move the programme to a macrophage-rich niche before promotion.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The functional evidence that tumour CD47 is a phagocytic brake rests largely on blocking antibodies, and that experimental design conflates receptor blockade with Fc-mediated opsonisation. In a systematic test, CRISPR knockout of CD47 did not enhance phagocytosis of lymphoma cells and abolished the pro-phagocytic effect of CD47 blockade, which the authors read as evidence that the blockade effect is in part Fc receptor engagement; in melanoma, blockade failed to promote anti-tumour responses or regression in vivo and resistance survived knockdown of 47 candidate don&#x27;t-eat-me signals and CD47 knockout. The same conflation is visible in lung models, where Fcgamma receptor blockade largely removed the phagocytosis induced by anti-CD47 antibody. Independently, the 2026 NSCLC knockout study finds CD47&#x27;s lung-cancer role to be cell-intrinsic ERK and EMT signalling with neither thrombospondin-1 nor integrin alphavbeta3 acting upstream, so tumour CD47 expression need not represent a trans signal to a macrophage at all.</p>
+              <p class="quote-box"><code>PMID:31205227</code> (verified=True):
+              &ldquo;CD47 knockout also did not enhance phagocytosis of lymphoma cells, but it eliminated the pro-phagocytic effect of CD47 blockade, suggesting that the pro-phagocytic effects of CD47 blockade are due in part to Fc receptor engagement&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Require at least one genetic test of the edge in lung tissue that does not use a blocking antibody: tumour CD47 knockout together with macrophage-restricted versus neutrophil-restricted Sirpa deletion, read out as phagocytosis in situ. Where antibody data are retained, they should be paired with an Fc-null or F(ab&#x27;)2 control, and the Phase A claims built on antibody blockade should be labelled as compatible with an Fc-dependent mechanism.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT02663518: A Trial of PF-07901800 (TTI-621) for Patients With Hematologic Malignancies and Selected Solid Tumors</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT02663518</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Pfizer decided terminating study for administrative reasons on 22Mar2022 (stopping enrollment as of 15Apr2022). The decision wasn&#x27;t due to safety concerns or requests from regulatory authorities.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT02663518 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>1</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 5, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 8, &#x27;full_text_xml_sources&#x27;: 4, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 5 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "CD47", "ensembl_id": "ENSG00000196776", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:35406573", "source_type": "pubmed", "title": "Expression of CD47 and SIRP\u03b1 Macrophage Immune-Checkpoint Pathway in Non-Small-Cell Lung Cancer.", "claim_text": "In 98 resected human NSCLC specimens analysed by immunohistochemistry, tumour-cell CD47 co-varied with SIRP\u03b1-positive macrophages (r=0.33), with SIRP\u03b1 on macrophages rather than cancer cells; this is co-occurrence, not proof of receptor engagement or of a neutrophil-border niche.", "verbatim_quote": "In addition, CD47 overexpression by cancer cells was directly related to SIRP\u03b1 expression by TAMs and not with CD68+ TAMs, showing that an interplay between CD47 expressing cancer cells and the SIRP\u03b1+ \u039c\u03c6 exists in NSCLC.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:36413402", "source_type": "pubmed", "title": "Oncogenic KRAS signaling drives evasion of innate immune surveillance in lung adenocarcinoma by activating CD47.", "claim_text": "In a KRAS-driven mouse lung adenocarcinoma model, tumour Cd47 knockdown reduced tumour formation and increased M1 macrophage infiltration and macrophage phagocytosis of tumour cells in vivo, supporting a functional tumour CD47 to macrophage brake (SIRPA itself was not tested).", "verbatim_quote": "Importantly, Cd47 knockdown also substantially increased the infiltration of M1 macrophages in tumor tissues and the phagocytosis of tumor cells by M1 macrophages in vivo (Figure 2L and Supplemental Figure 6E).", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:38483480", "source_type": "pubmed", "title": "Targeted therapies prime oncogene-driven lung cancers for macrophage-mediated destruction.", "claim_text": "Primary lung cancer cells from malignant pleural effusions carry high surface CD47, and in oncogene-driven lung cancer models targeted therapy plus anti-CD47 increased macrophage phagocytosis; this supports tumour cells as the CD47 sender but does not test SIRPA or neutrophil borders.", "verbatim_quote": "We also examined CD47 expression on primary lung cancer cells from malignant pleural effusions and observed high CD47 expression on the cell surface (Figure 2C).", "verified": true, "circularity": null, "confidence": 0.7}]}, {"symbol": "SIRPA", "ensembl_id": "ENSG00000198053", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:35406573", "source_type": "pubmed", "title": "Expression of CD47 and SIRP\u03b1 Macrophage Immune-Checkpoint Pathway in Non-Small-Cell Lung Cancer.", "claim_text": "In 98 resected human NSCLC specimens analysed by immunohistochemistry, tumour-cell CD47 co-varied with SIRP\u03b1-positive macrophages (r=0.33), with SIRP\u03b1 on macrophages rather than cancer cells; this is co-occurrence, not proof of receptor engagement or of a neutrophil-border niche.", "verbatim_quote": "In addition, CD47 overexpression by cancer cells was directly related to SIRP\u03b1 expression by TAMs and not with CD68+ TAMs, showing that an interplay between CD47 expressing cancer cells and the SIRP\u03b1+ \u039c\u03c6 exists in NSCLC.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:28484448", "source_type": "pubmed", "title": "Anti-CD47 Antibody As a Targeted Therapeutic Agent for Human Lung Cancer and Cancer Stem Cells.", "claim_text": "Anti-CD47 antibodies that block the CD47-SIRP\u03b1 interaction enabled macrophage phagocytosis of human lung cancer cells and cancer stem cells in vitro and inhibited xenograft growth, an early pre-2019 demonstration of the axis in lung cancer.", "verbatim_quote": "Blocking antibodies that dismiss the interaction between CD47 and SIRP\u03b1 enable the phagocytosis of lung cancer cells and CSCs in vitro and inhibited tumor growth in several xenotransplantation models.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "PMID:36419386", "source_type": "pubmed", "title": "Lack of SIRP-alpha reduces lung cancer growth in mice by promoting anti-tumour ability of macrophages and neutrophils.", "claim_text": "Host SIRP\u03b1 deficiency reduced mouse Lewis lung carcinoma growth in a manner dependent on both circulating macrophages and neutrophils, so SIRP\u03b1 on neutrophils is an alternative receiver and the effect cannot be assigned to macrophages alone; tumour CD47 was not perturbed.", "verbatim_quote": "Lack of SIRP\u03b1 suppressed lung cancer cell growth in mice, dependent on circulating macrophages and neutrophils, in association with improved phagocytosis and reduced IL\u20106 expression.", "verified": true, "circularity": null, "confidence": 0.65}]}, {"symbol": "SIRPG", "ensembl_id": "ENSG00000089012", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38833156", "source_type": "pubmed", "title": "SIRPG expression positively associates with an inflamed tumor microenvironment and response to PD-1 blockade.", "claim_text": "In single-cell data from 27 NSCLC patients, SIRPG was mainly expressed on T cells, followed by tumour cells, not macrophages, so SIRPG is not a macrophage receptor in this tissue.", "verbatim_quote": "Among all cell subtypes, we found that SIRPG was mainly expressed on T cells, followed by tumor cells (Fig. 6B\u2013D).", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:38833156", "source_type": "pubmed", "title": "SIRPG expression positively associates with an inflamed tumor microenvironment and response to PD-1 blockade.", "claim_text": "The authors previously found SIRPG expressed by lung cancer cells themselves, and here report that high SIRPG associates with an inflamed microenvironment and better PD-1 blockade response; this places SIRPG on tumour and T cells rather than on a macrophage receiver and gives it a context-dependent, sometimes favourable, direction, which contradicts the Tumour to Macrophage attribution for the SIRPG receptor edge.", "verbatim_quote": "We previously observed that SIRPG-expressing lung cancer cells displayed stemness properties and transmitted the immune escape signal through sustaining CD47 expression.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "PMID:42323887", "source_type": "pubmed", "title": "SIRP\u03b3 limits effector differentiation of human CD8 T cells in response to subthreshold TCR-signaling.", "claim_text": "In human naive CD8 T cells SIRPG knockdown drives early effector differentiation and the authors report the effect was independent of CD47, so SIRPG signalling in lymphocytes need not run through CD47 from tumour cells (primary T cell in vitro study, not lung specific).", "verbatim_quote": "these effects were independent of CD47, the known SIRP\u03b3 ligand", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "SIGLEC1", "ensembl_id": "ENSG00000088827", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:39470815", "source_type": "pubmed", "title": "Dysregulation of SIGLEC1 in non-small cell lung cancer: prognostic implications and immunomodulatory role-a multicenter cohort study.", "claim_text": "In NSCLC cohorts tumour-infiltrating SIGLEC1-positive cells (macrophage-restricted marker) associate with better outcome and chemotherapy response, the opposite functional direction to an immunosuppressive CD47 receiver; no study here tests CD47 binding to SIGLEC1, which in the prior rests on a single Cellinker record.", "verbatim_quote": "Tumor-infiltrating SIGLEC1-positive cells predict well prognosis in NSCLC patients.", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "OmniPath:interactions/CD47", "source_type": "database", "title": "OmniPath ligand-receptor edges for CD47 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 5 directed edges from CD47 to the programme receptors; 0 are stimulatory (none) and 5 carry no sign (PCSK4, SCN1B, SIGLEC1, SIRPA, SIRPG). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "CD47\tSIRPA\tligand_to_receptor\tFalse\tFalse\t22", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "SCN1B", "ensembl_id": "ENSG00000105711", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/CD47", "source_type": "database", "title": "OmniPath ligand-receptor edges for CD47 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 5 directed edges from CD47 to the programme receptors; 0 are stimulatory (none) and 5 carry no sign (PCSK4, SCN1B, SIGLEC1, SIRPA, SIRPG). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "CD47\tSIRPA\tligand_to_receptor\tFalse\tFalse\t22", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "PCSK4", "ensembl_id": "ENSG00000115257", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/CD47", "source_type": "database", "title": "OmniPath ligand-receptor edges for CD47 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 5 directed edges from CD47 to the programme receptors; 0 are stimulatory (none) and 5 carry no sign (PCSK4, SCN1B, SIGLEC1, SIRPA, SIRPG). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "CD47\tSIRPA\tligand_to_receptor\tFalse\tFalse\t22", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "HPA:ENSG00000115257", "source_type": "human_protein_atlas", "title": "Human Protein Atlas core gene record for PCSK4 (https://www.proteinatlas.org/ENSG00000115257.json)", "claim_text": "Human Protein Atlas finds PCSK4 not detected in immune cells at RNA level and not detected at protein cell-type level (RNA enriched in testis), so PCSK4 is implausible as a macrophage receptor; SCN1B is likewise not detected in immune cells in the same atlas.", "verbatim_quote": "\"RNA blood cell specificity\": \"Not detected in immune cells\", \"Protein cell type specificity\": \"Not detected\"", "verified": true, "circularity": null, "confidence": 0.7}]}, {"symbol": "A2M", "ensembl_id": "ENSG00000175899", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ABCA1", "ensembl_id": "ENSG00000165029", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ABCB1", "ensembl_id": "ENSG00000085563", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ADM", "ensembl_id": "ENSG00000148926", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "AHNAK", "ensembl_id": "ENSG00000124942", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ALOX5AP", "ensembl_id": "ENSG00000132965", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ANGPTL4", "ensembl_id": "ENSG00000167772", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "APP", "ensembl_id": "ENSG00000142192", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000142192", "source_type": "opentargets", "title": "Open Targets Platform: APP tractability and clinical candidates", "claim_text": "APP has 13 clinical candidates (no candidate flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=13", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "AR", "ensembl_id": "ENSG00000169083", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000169083", "source_type": "opentargets", "title": "Open Targets Platform: AR tractability and clinical candidates", "claim_text": "AR has 40 clinical candidates (ENOBOSARM, DAROLUTAMIDE, ENZALUTAMIDE flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [GO CC med conf]; PR [Advanced Clinical, Literature, UniProt Ubiquitination, Database Ubiquitination, Small Molecule Binder]; clinical candidates n=40", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ARID5B", "ensembl_id": "ENSG00000150347", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ASNS", "ensembl_id": "ENSG00000070669", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ASS1", "ensembl_id": "ENSG00000130707", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ATF3", "ensembl_id": "ENSG00000162772", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BAX", "ensembl_id": "ENSG00000087088", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BCL2", "ensembl_id": "ENSG00000171791", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000171791", "source_type": "opentargets", "title": "Open Targets Platform: BCL2 tractability and clinical candidates", "claim_text": "BCL2 has 7 clinical candidates (OBLIMERSEN SODIUM, NAVITOCLAX, OBLIMERSEN, OBATOCLAX MESYLATE, OBATOCLAX, VENETOCLAX flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [UniProt SigP or TMHMM]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=7", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BCL2L1", "ensembl_id": "ENSG00000171552", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BCL6", "ensembl_id": "ENSG00000113916", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BDNF", "ensembl_id": "ENSG00000176697", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BHLHE40", "ensembl_id": "ENSG00000134107", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BIRC3", "ensembl_id": "ENSG00000023445", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BIRC5", "ensembl_id": "ENSG00000089685", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BMP4", "ensembl_id": "ENSG00000125378", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BRCA1", "ensembl_id": "ENSG00000012048", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "BTG1", "ensembl_id": "ENSG00000133639", "role": "self_downstream_target", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000196776+ENSG00000198053+ENSG00000089012", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "CD47, SIRPA, SIRPG, SIGLEC1, SCN1B, PCSK4, A2M, ABCA1, ABCB1, ADM, AHNAK, ALOX5AP, ANGPTL4, ARID5B, ASNS, ASS1, ATF3, BAX, BCL2L1, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_23_nsclc_cd47_sirpa_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "CD47_ligand_receptor_target_gene_GP persists after compositional conditioning and correlates with myeloid_phagocytic_escape_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.03 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67", "verified": true, "circularity": null, "confidence": 0.92}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

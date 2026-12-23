@@ -1,15 +1,24 @@
 {
   "fixture_metadata": {
-    "fixture_id": "nc_19_nsclc_il1b_il1r1_gp_v1",
-    "reference_origin": "Lotfollahi-lab/nichecompass-reproducibility nanostring_cosmx_human_nsclc.ipynb (Birk et al., Nature Genetics 2025)",
-    "platform": "NanoString CosMx SMI (Human NSCLC 960-plex spatial panel)",
+    "fixture_id": "nc_19_nsclc_il1b_il1r1_gp_v2",
+    "reference_origin": "Lotfollahi-lab/nichecompass-reproducibility analysis/data_analysis/nanostring_cosmx_human_nsclc.ipynb; Birk et al., Quantitative characterization of cell niches in spatially resolved omics data, Nature Genetics 2025, doi 10.1038/s41588-025-02120-6",
+    "platform": "NanoString CosMx SMI (human non-small cell lung carcinoma, 960-plex)",
     "nichecompass_version": "0.3.3",
     "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
-    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "prior_mask_provenance": {
+      "mask": "OmniPath",
+      "gene_programme_key": "IL1B_ligand_receptor_GP",
+      "retrieved_by": "scripts/gp_sourcing/fetch_prior_gps.py",
+      "n_genes_in_mask": 8,
+      "n_genes_in_fixture": 8
+    },
+    "decoder_weight_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL",
+    "de_novo_addon_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL"
   },
   "niche_metadata": {
-    "niche_id": "nsclc_niche_07_neutrophil_exp",
-    "niche_name": "Neutrophil expansion",
+    "niche_id": "nanostring_cosmx_human_nsclc_6_tumor_infiltrating_neutrophils",
+    "niche_name": "6- Tumor-infiltrating neutrophils",
     "disease_indication": {
       "label": "non-small cell lung carcinoma",
       "mondo_id": "MONDO:0005233",
@@ -17,127 +26,119 @@
       "tissue_uberon_id": "UBERON:0002048"
     },
     "progression_covariate": {
-      "name": "inflammatory_stromal_activation_score",
-      "scale": "ordinal_0_to_3",
-      "direction": "higher_indicates_advanced_microenvironmental_remodelling"
+      "name": "pathological_stage",
+      "scale": "ordinal_i_to_iv",
+      "direction": "higher_indicates_advanced_disease"
     }
   },
   "cellular_composition": [
     {
-      "cell_type": "Tumour_Infiltrating_Neutrophil",
+      "cell_type": "Neutrophil",
       "cell_ontology_id": "CL:0000775",
-      "proportion_in_niche": 0.31,
-      "mean_cells_per_donor_niche": 2840,
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
       "primary_spatial_neighbours": [
-        "Stromal_Fibroblast",
-        "NSCLC_Tumour_Epithelial"
+        "Fibroblast",
+        "Endothelial"
       ]
     },
     {
-      "cell_type": "Stromal_Fibroblast",
+      "cell_type": "Fibroblast",
       "cell_ontology_id": "CL:0000057",
-      "proportion_in_niche": 0.34,
-      "mean_cells_per_donor_niche": 3120,
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
       "primary_spatial_neighbours": [
-        "Tumour_Infiltrating_Neutrophil",
-        "NSCLC_Tumour_Epithelial"
+        "Neutrophil",
+        "Endothelial"
       ]
     },
     {
-      "cell_type": "NSCLC_Tumour_Epithelial",
-      "cell_ontology_id": "CL:0001063",
-      "proportion_in_niche": 0.35,
-      "mean_cells_per_donor_niche": 3210,
+      "cell_type": "Endothelial",
+      "cell_ontology_id": "CL:0000115",
+      "proportion_in_niche": 0.33,
+      "mean_cells_per_donor_niche": 1200,
       "primary_spatial_neighbours": [
-        "Tumour_Infiltrating_Neutrophil",
-        "Stromal_Fibroblast"
+        "Neutrophil",
+        "Fibroblast"
       ]
     }
   ],
   "gene_programmes": [
     {
-      "programme_name": "IL1B_IL1R1_combined_GP",
+      "programme_name": "IL1B_ligand_receptor_GP",
       "programme_type": "combined_interaction_gp",
       "prior_mask_sources": [
-        "OmniPath",
-        "NicheNet_v2"
+        "OmniPath"
       ],
-      "candidate_sender_cell_type": "Tumour_Infiltrating_Neutrophil",
-      "candidate_receiver_cell_type": "Stromal_Fibroblast",
+      "candidate_sender_cell_type": "Neutrophil",
+      "candidate_receiver_cell_type": "Fibroblast",
       "prior_masked_genes": [
         {
           "symbol": "IL1B",
           "ensembl_id": "ENSG00000125538",
           "nichecompass_role": "neighbourhood_source_ligand",
-          "decoder_weight": 0.93,
-          "circularity_flag": "PRIOR_MASKED"
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "ligand"
+        },
+        {
+          "symbol": "ADRB2",
+          "ensembl_id": "ENSG00000169252",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "IL12RB2",
+          "ensembl_id": "ENSG00000081985",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
         },
         {
           "symbol": "IL1R1",
           "ensembl_id": "ENSG00000115594",
           "nichecompass_role": "self_target_receptor",
-          "decoder_weight": 0.87,
-          "circularity_flag": "PRIOR_MASKED"
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "IL1R2",
+          "ensembl_id": "ENSG00000115590",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
         },
         {
           "symbol": "IL1RAP",
           "ensembl_id": "ENSG00000196083",
           "nichecompass_role": "self_target_receptor",
-          "decoder_weight": 0.8,
-          "circularity_flag": "PRIOR_MASKED"
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
         },
         {
-          "symbol": "NFKB1",
-          "ensembl_id": "ENSG00000109320",
-          "nichecompass_role": "self_downstream_target",
-          "decoder_weight": 0.82,
-          "circularity_flag": "PRIOR_MASKED"
+          "symbol": "JAK2",
+          "ensembl_id": "ENSG00000096968",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
         },
         {
-          "symbol": "IL6",
-          "ensembl_id": "ENSG00000136244",
-          "nichecompass_role": "self_downstream_target",
-          "decoder_weight": 0.79,
-          "circularity_flag": "PRIOR_MASKED"
-        },
-        {
-          "symbol": "PTGS2",
-          "ensembl_id": "ENSG00000073756",
-          "nichecompass_role": "self_downstream_target",
-          "decoder_weight": 0.75,
-          "circularity_flag": "PRIOR_MASKED"
+          "symbol": "TYK2",
+          "ensembl_id": "ENSG00000105397",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
         }
       ],
-      "de_novo_addon_genes": [
-        {
-          "symbol": "LIF",
-          "ensembl_id": "ENSG00000128342",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.85,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        },
-        {
-          "symbol": "CXCL6",
-          "ensembl_id": "ENSG00000124875",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.8,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        },
-        {
-          "symbol": "CCL2",
-          "ensembl_id": "ENSG00000108691",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.76,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        },
-        {
-          "symbol": "ICAM1",
-          "ensembl_id": "ENSG00000090339",
-          "nichecompass_role": "self_de_novo_addon",
-          "decoder_weight": 0.72,
-          "circularity_flag": "DE_NOVO_UNMASKED"
-        }
-      ]
+      "de_novo_addon_genes": []
     }
   ],
   "aggregate_statistics": {
@@ -164,29 +165,5 @@
       "sccoda_receiver_shift_credible": true,
       "intrinsic_signal_persists_after_conditioning": true
     }
-  },
-  "normalised_efo": {
-    "input_id": "EFO:0003060",
-    "ontology": "EFO",
-    "iri": "http://www.ebi.ac.uk/efo/EFO_0003060",
-    "label": "non-small cell lung carcinoma",
-    "synonyms": [
-      "NSCLC - non-small cell lung cancer",
-      "NSCLC",
-      "non-small cell cancer of lung"
-    ],
-    "normalisation_source": "EMBL-EBI OLS4"
-  },
-  "normalised_mondo": {
-    "input_id": "MONDO:0005233",
-    "ontology": "MONDO",
-    "iri": "http://purl.obolibrary.org/obo/MONDO_0005233",
-    "label": "non-small cell lung carcinoma",
-    "synonyms": [
-      "NSCLC - non-small cell lung cancer",
-      "NSCLC",
-      "non-small cell cancer of lung"
-    ],
-    "normalisation_source": "EMBL-EBI OLS4"
   }
 }

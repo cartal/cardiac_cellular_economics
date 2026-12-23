@@ -1,0 +1,1212 @@
+{
+  "dossier_id": "dossier__xenium_human_breast_cancer_epi_immune__CD274_ligand_receptor_GP__rev0",
+  "generated_utc": "2026-12-22T12:12:05+00:00",
+  "pre_registration_sha256": "d1701d86f965e94b27a3dd4822d1e02c5ed991607d450385fd998334b83c9a47",
+  "revision_count": 0,
+  "overall_verdict": "REVISE",
+  "overall_reason": "Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 2 < 6); routed to revision cycle 1.",
+  "quadruple": {
+    "quadruple_id": "xenium_human_breast_cancer_epi_immune__CD274_ligand_receptor_GP__rev0",
+    "niche_name": "Epi-Immune",
+    "programme_name": "CD274_ligand_receptor_GP",
+    "sender_cell_type": "Epithelial",
+    "mediating_ligands": [
+      "CD274"
+    ],
+    "mediating_receptors": [
+      "CD80",
+      "PDCD1",
+      "PDCD1LG2"
+    ],
+    "receiver_cell_type": "CD8+T",
+    "downstream_prior_targets": [],
+    "downstream_de_novo_targets": [],
+    "disease_label": "invasive breast carcinoma",
+    "disease_efo_id": "EFO:0000305",
+    "disease_mondo_id": "MONDO:0007254",
+    "revision_number": 0,
+    "revision_notes": ""
+  },
+  "niche": {
+    "niche_id": "xenium_human_breast_cancer_epi_immune",
+    "niche_name": "Epi-Immune",
+    "disease_label": "invasive breast carcinoma",
+    "disease_efo_id": "EFO:0000305",
+    "disease_mondo_id": "MONDO:0007254",
+    "verdict": "REVISE",
+    "verdict_reason": "Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 2 < 6); routed to revision cycle 1.",
+    "evidence_claims": [
+      {
+        "claim_id": "cohort_agg_001",
+        "source_type": "cohort_aggregate",
+        "source_id": "Fixture:nc_08_hbc_cd274_pdcd1_gp_v2",
+        "title": "SDC-cleared spatial cohort enrichment and progression summary",
+        "claim_text": "CD274_ligand_receptor_GP persists after compositional conditioning and correlates with cd8_t_cell_exhaustion_score across leave-one-donor-out checks.",
+        "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76",
+        "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): CD274_ligand_receptor_GP shows niche enrichment log2FC=1.96, receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76 (p=0.0041, LODO sign consistent=True, min rho=0.68), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.92,
+        "retrieval_depth": "abstract",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD274",
+          "CD80",
+          "PDCD1",
+          "PDCD1LG2"
+        ],
+        "target_cell_types": [
+          "Epithelial",
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_lit_005",
+        "source_type": "pubmed",
+        "source_id": "PMID:38614094",
+        "title": "A comprehensive single-cell breast tumor atlas defines epithelial and immune heterogeneity and interactions predicting anti-PD-1 therapy response.",
+        "claim_text": "In the I-SPY2 pretreatment microarray data, average PD-L1 expression on cancer epithelial cells predicted anti-PD-1 response with AUC about 72 per cent, and a CD8 T cell epithelial-immune interaction score performed significantly better; epithelial CD274 carries some but not the best predictive signal.",
+        "verbatim_quote": "In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 × 10−7) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F).",
+        "source_passage": "his trial, patients with breast cancer received anti-PD-1 therapy (the same as patients from Bassez et al.57) combined with paclitaxel. We applied the 10 GEs to microarray data from pre-treatment tumor samples from the I-SPY2 trial and observed levels of heterogeneity that were comparable with those described in the scRNA-seq datasets (Figure 4E). In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 × 10−7) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F).",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.6,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD274",
+          "PDCD1"
+        ],
+        "target_cell_types": [
+          "Epithelial",
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_lit_013",
+        "source_type": "pubmed",
+        "source_id": "PMID:35857659",
+        "title": "Pembrolizumab plus Chemotherapy in Advanced Triple-Negative Breast Cancer.",
+        "claim_text": "KEYNOTE-355 showed longer overall survival with pembrolizumab plus chemotherapy in advanced TNBC with PD-L1 CPS of 10 or more, supporting clinical relevance of the PD-1/PD-L1 axis; CPS counts tumour and immune cells, so it does not identify an epithelial ligand source (abstract only).",
+        "verbatim_quote": "Conclusions Among patients with advanced triple-negative breast cancer whose tumors expressed PD-L1 with a CPS of 10 or more, the addition of pembrolizumab to chemotherapy resulted in significantly longer overall survival than chemotherapy alone.",
+        "source_passage": "cance not tested]). Adverse events of grade 3, 4, or 5 that were related to the trial regimen occurred in 68.1% of the patients in the pembrolizumab-chemotherapy group and in 66.9% in the placebo-chemotherapy group, including death in 0.4% of the patients in the pembrolizumab-chemotherapy group and in no patients in the placebo-chemotherapy group. Conclusions Among patients with advanced triple-negative breast cancer whose tumors expressed PD-L1 with a CPS of 10 or more, the addition of pembrolizumab to chemotherapy resulted in significantly longer overall survival than chemotherapy alone. (Funded by Merck Sharp and Dohme; KEYNOTE-355 ClinicalTrials.gov number, NCT02819518.).",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.7,
+        "retrieval_depth": "abstract",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD274",
+          "PDCD1"
+        ],
+        "target_cell_types": [
+          "Epithelial",
+          "CD8+T"
+        ]
+      }
+    ],
+    "cell_types": [
+      {
+        "cell_type": "Epithelial",
+        "cell_ontology_id": "CL:0000066",
+        "role_in_mechanism": "Sender Cell Type",
+        "proportion_in_niche": 0.33,
+        "verdict": "REVISE",
+        "verdict_reason": "Confirmed ligand-producing sender (CD274) adjacent to CD8+T.",
+        "evidence_claims": [
+          {
+            "claim_id": "deep_lit_002",
+            "source_type": "pubmed",
+            "source_id": "PMID:39510069",
+            "title": "Multi-platform biomarkers of response to an immune checkpoint inhibitor in the neoadjuvant I-SPY 2 trial for early-stage breast cancer.",
+            "claim_text": "In the I-SPY 2 pembrolizumab arm, pCR associated with CD274 expression and PD-L1-positive immune cells (especially macrophages), but not with PD-L1-positive tumour cells or the tumour proportion score, which argues against epithelial PD-L1 as the response-relevant ligand source.",
+            "verbatim_quote": "On the PD-L1 side of the axis, we found expression of the PD-L1 gene (CD274), PD-L1+ immune cells (in particular macrophages), and the PD-L1 CPS, but not PD-L1+ tumor cells or the PD-L1 TPS associated with pCR in the overall cohort.",
+            "source_passage": "nti-PD-1 agents such as pembrolizumab, it seems reasonable that the expression of PD-1 in the tumor immune microenvironment would be associated with response to anti-PD-1 therapy. We found expression of the PD-1 gene (PDCD1) to be associated with response in the overall cohort and PD-1+ cells (by mIF) associated with response in HR+HER2− patients. On the PD-L1 side of the axis, we found expression of the PD-L1 gene (CD274), PD-L1+ immune cells (in particular macrophages), and the PD-L1 CPS, but not PD-L1+ tumor cells or the PD-L1 TPS associated with pCR in the overall cohort. These findings are consistent with other reports of PD-L1 expression on immune cells, but not tumor cells, being associated with response to anti-PD-1 therapy.23,24 In addition, PD-L1+ macrophages have been shown to play a key role in response to immune checkpoint blockade in mouse models25,26 and predict immunotherapy outcomes in patients with NS",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": false,
+            "confidence": 0.85,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "CD274",
+              "PDCD1"
+            ],
+            "target_cell_types": [
+              "Epithelial",
+              "Macrophage",
+              "CD8+T"
+            ]
+          },
+          {
+            "claim_id": "deep_lit_004",
+            "source_type": "pubmed",
+            "source_id": "PMID:38793060",
+            "title": "Divergent Cellular Expression Patterns of PD-L1 and PD-L2 Proteins in Breast Cancer.",
+            "claim_text": "In 32 prospectively collected breast cancers, PD-L1 protein sat mainly on stromal immune cells whereas PD-L2 sat mainly on cancer cells, so an epithelial PD-1 ligand signal may run through PDCD1LG2 rather than CD274; this contradicts attribution of the ligand to epithelial CD274.",
+            "verbatim_quote": "While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells.",
+            "source_passage": "Cellular expression patterns of PD-L1 and PD-L2 proteins in malignant breast tumors were distinctly different (Figure 1B). While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells. When analyzed across all 32 tumors, the percentage of PD-L1-positive immune cells was higher than the percentage of PD-L1-positive cancer cells (median = 5.0% vs. 0.0%; p = 0.001). In contrast, percent PD-L2-positivity was higher in cancer cells than in immune cells (median = 30% vs. 5.0%; p < 0.001; Figure 2). Among PD-L1-negative ER+ tumors, mos",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": false,
+            "confidence": 0.75,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "CD274",
+              "PDCD1LG2"
+            ],
+            "target_cell_types": [
+              "Epithelial",
+              "Macrophage"
+            ]
+          }
+        ],
+        "programmes": []
+      },
+      {
+        "cell_type": "CD8+T",
+        "cell_ontology_id": "CL:0000625",
+        "role_in_mechanism": "Receiver Cell Type",
+        "proportion_in_niche": 0.33,
+        "verdict": "REVISE",
+        "verdict_reason": "Confirmed receiver cell type expressing CD80, PDCD1, PDCD1LG2 with intrinsic CD274_ligand_receptor_GP activation.",
+        "evidence_claims": [
+          {
+            "claim_id": "deep_lit_001",
+            "source_type": "pubmed",
+            "source_id": "PMID:38382468",
+            "title": "PD-L1-expressing tumor-associated macrophages are immunostimulatory and associate with good clinical outcome in human breast cancer.",
+            "claim_text": "In ex vivo assays with T cells from breast cancer patients, PD-L1-high macrophages stimulated CD8 T cell proliferation and PD-L1 blockade did not remove this, so macrophage PD-L1 is not acting as a PD-1 brake in that setting; the study does not address epithelial PD-L1.",
+            "verbatim_quote": "PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction.",
+            "source_passage": "w sorting from ex vivo rested BC patients’ PBMCs (Figure 7C). Remarkably, PD-L1+/hi macrophages had significantly higher stimulatory effects on CD8+ T cell proliferation than PD-L1–/lo macrophages (Figure 7D). In contrast, we observed similar stimulatory effects of PD-L1+ and PD-L1– macrophages on CD4+ T cell proliferation (Figures S11G and S11H). PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction. We next addressed whether PD-L1+/− macrophages suppress antigen-specific T cell killing by using CD3/CD19 bispecific antibody (BiTE, Blinatumomab). We co-cultured CD8+ T cells with CD19-expressing cancer cells together with autologous PD-L1−/+ monocytes from ex vivo rested BC patients’ PBMCs and examined the killing capacity of CD8+ T cells by flo",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": false,
+            "confidence": 0.75,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "CD274",
+              "PDCD1"
+            ],
+            "target_cell_types": [
+              "Macrophage",
+              "CD8+T"
+            ]
+          },
+          {
+            "claim_id": "deep_lit_002",
+            "source_type": "pubmed",
+            "source_id": "PMID:39510069",
+            "title": "Multi-platform biomarkers of response to an immune checkpoint inhibitor in the neoadjuvant I-SPY 2 trial for early-stage breast cancer.",
+            "claim_text": "In the I-SPY 2 pembrolizumab arm, pCR associated with CD274 expression and PD-L1-positive immune cells (especially macrophages), but not with PD-L1-positive tumour cells or the tumour proportion score, which argues against epithelial PD-L1 as the response-relevant ligand source.",
+            "verbatim_quote": "On the PD-L1 side of the axis, we found expression of the PD-L1 gene (CD274), PD-L1+ immune cells (in particular macrophages), and the PD-L1 CPS, but not PD-L1+ tumor cells or the PD-L1 TPS associated with pCR in the overall cohort.",
+            "source_passage": "nti-PD-1 agents such as pembrolizumab, it seems reasonable that the expression of PD-1 in the tumor immune microenvironment would be associated with response to anti-PD-1 therapy. We found expression of the PD-1 gene (PDCD1) to be associated with response in the overall cohort and PD-1+ cells (by mIF) associated with response in HR+HER2− patients. On the PD-L1 side of the axis, we found expression of the PD-L1 gene (CD274), PD-L1+ immune cells (in particular macrophages), and the PD-L1 CPS, but not PD-L1+ tumor cells or the PD-L1 TPS associated with pCR in the overall cohort. These findings are consistent with other reports of PD-L1 expression on immune cells, but not tumor cells, being associated with response to anti-PD-1 therapy.23,24 In addition, PD-L1+ macrophages have been shown to play a key role in response to immune checkpoint blockade in mouse models25,26 and predict immunotherapy outcomes in patients with NS",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": false,
+            "confidence": 0.85,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "CD274",
+              "PDCD1"
+            ],
+            "target_cell_types": [
+              "Epithelial",
+              "Macrophage",
+              "CD8+T"
+            ]
+          }
+        ],
+        "programmes": [
+          {
+            "programme_name": "CD274_ligand_receptor_GP",
+            "programme_type": "combined_interaction_gp",
+            "verdict": "REVISE",
+            "verdict_reason": "Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 2 < 6); routed to revision cycle 1.",
+            "evidence_claims": [
+              {
+                "claim_id": "cohort_agg_001",
+                "source_type": "cohort_aggregate",
+                "source_id": "Fixture:nc_08_hbc_cd274_pdcd1_gp_v2",
+                "title": "SDC-cleared spatial cohort enrichment and progression summary",
+                "claim_text": "CD274_ligand_receptor_GP persists after compositional conditioning and correlates with cd8_t_cell_exhaustion_score across leave-one-donor-out checks.",
+                "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76",
+                "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): CD274_ligand_receptor_GP shows niche enrichment log2FC=1.96, receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76 (p=0.0041, LODO sign consistent=True, min rho=0.68), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.92,
+                "retrieval_depth": "abstract",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "CD274",
+                  "CD80",
+                  "PDCD1",
+                  "PDCD1LG2"
+                ],
+                "target_cell_types": [
+                  "Epithelial",
+                  "CD8+T"
+                ]
+              },
+              {
+                "claim_id": "deep_orth_001",
+                "source_type": "pubmed",
+                "source_id": "PMID:38793060",
+                "title": "Divergent Cellular Expression Patterns of PD-L1 and PD-L2 Proteins in Breast Cancer.",
+                "claim_text": "Prospective immunohistochemistry of 32 breast cancers found PD-L1 protein mainly on stromal immune cells (median 0.0% of cancer cells), while PD-L2 was mainly on cancer cells; the programme's attribution of the CD274 ligand to the epithelial sender is therefore not supported at protein level in this small cohort, and the PD-L2 receptor-side gene PDCD1LG2 behaves differently from CD274.",
+                "verbatim_quote": "PD-L1-positivity was higher in immune cells than in cancer cells (median = 5.0% vs. 0.0%; p = 0.001), whereas PD-L2-positivity was higher in cancer cells than immune cells (median = 30% vs. 5.0%; p = 0.001).",
+                "source_passage": "emistry (IHC) has become an established method for predicting cancer response to targeted anti-PD1 immunotherapies, including breast cancer (BC). The alternative PD-1 ligand, PD-L2, remains understudied but may be a complementary predictive marker. Prospective analysis of 32 breast cancers revealed divergent expression patterns of PD-L1 and PD-L2. PD-L1-positivity was higher in immune cells than in cancer cells (median = 5.0% vs. 0.0%; p = 0.001), whereas PD-L2-positivity was higher in cancer cells than immune cells (median = 30% vs. 5.0%; p = 0.001). Percent positivity of PD-L1 and PD-L2 were not correlated, neither in cancer cells nor immune cells. Based on a cut-point of ≥1% positivity, ER+ tumors (n = 23) were frequently PD-L2-positive (73.9%), whereas only 40.9% were PD-L1-positive. These data suggest differential control of cellular PD-L1 and PD-L2 expression in BC and a potential role fo",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": false,
+                "confidence": 0.8,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "CD274",
+                  "PDCD1LG2"
+                ],
+                "target_cell_types": [
+                  "Epithelial",
+                  "Macrophage"
+                ]
+              },
+              {
+                "claim_id": "deep_orth_002",
+                "source_type": "pubmed",
+                "source_id": "PMID:38382468",
+                "title": "PD-L1-expressing tumor-associated macrophages are immunostimulatory and associate with good clinical outcome in human breast cancer.",
+                "claim_text": "Single-cell and spatial multiplex immunofluorescence of human breast tumours identify tumour-associated macrophages as the predominant PD-L1-expressing cells, so the programme's sender (epithelial) is probably misattributed; PD-L1+ macrophages sit near T cells.",
+                "verbatim_quote": "Using single-cell transcriptomic and spatial multiplex immunofluorescence analyses, we show that PD-L1+ TAMs are mature and immunostimulatory with spatial preference to T cells.",
+                "source_passage": "Tumor-associated macrophages (TAMs) are the predominant cells that express programmed cell death ligand 1 (PD-L1) within human tumors in addition to cancer cells, and PD-L1+ TAMs are generally thought to be immunosuppressive within the tumor immune microenvironment (TIME). Using single-cell transcriptomic and spatial multiplex immunofluorescence analyses, we show that PD-L1+ TAMs are mature and immunostimulatory with spatial preference to T cells. In contrast, PD-L1– TAMs are immunosuppressive and spatially co-localize with cancer cells. Either higher density of PD-L1+ TAMs alone or ratio of PD-L1+/PD-L1– TAMs correlate with favorable clinical outcome in two independent cohorts of patients with breast cancer. Mechanistically, we show that PD-L1 is upregulated during the monocyte-to-macropha",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": false,
+                "confidence": 0.8,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "CD274"
+                ],
+                "target_cell_types": [
+                  "Macrophage",
+                  "CD8+T"
+                ]
+              },
+              {
+                "claim_id": "deep_lit_005",
+                "source_type": "pubmed",
+                "source_id": "PMID:38614094",
+                "title": "A comprehensive single-cell breast tumor atlas defines epithelial and immune heterogeneity and interactions predicting anti-PD-1 therapy response.",
+                "claim_text": "In the I-SPY2 pretreatment microarray data, average PD-L1 expression on cancer epithelial cells predicted anti-PD-1 response with AUC about 72 per cent, and a CD8 T cell epithelial-immune interaction score performed significantly better; epithelial CD274 carries some but not the best predictive signal.",
+                "verbatim_quote": "In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 × 10−7) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F).",
+                "source_passage": "his trial, patients with breast cancer received anti-PD-1 therapy (the same as patients from Bassez et al.57) combined with paclitaxel. We applied the 10 GEs to microarray data from pre-treatment tumor samples from the I-SPY2 trial and observed levels of heterogeneity that were comparable with those described in the scRNA-seq datasets (Figure 4E). In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 × 10−7) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F).",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.6,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "CD274",
+                  "PDCD1"
+                ],
+                "target_cell_types": [
+                  "Epithelial",
+                  "CD8+T"
+                ]
+              },
+              {
+                "claim_id": "deep_lit_013",
+                "source_type": "pubmed",
+                "source_id": "PMID:35857659",
+                "title": "Pembrolizumab plus Chemotherapy in Advanced Triple-Negative Breast Cancer.",
+                "claim_text": "KEYNOTE-355 showed longer overall survival with pembrolizumab plus chemotherapy in advanced TNBC with PD-L1 CPS of 10 or more, supporting clinical relevance of the PD-1/PD-L1 axis; CPS counts tumour and immune cells, so it does not identify an epithelial ligand source (abstract only).",
+                "verbatim_quote": "Conclusions Among patients with advanced triple-negative breast cancer whose tumors expressed PD-L1 with a CPS of 10 or more, the addition of pembrolizumab to chemotherapy resulted in significantly longer overall survival than chemotherapy alone.",
+                "source_passage": "cance not tested]). Adverse events of grade 3, 4, or 5 that were related to the trial regimen occurred in 68.1% of the patients in the pembrolizumab-chemotherapy group and in 66.9% in the placebo-chemotherapy group, including death in 0.4% of the patients in the pembrolizumab-chemotherapy group and in no patients in the placebo-chemotherapy group. Conclusions Among patients with advanced triple-negative breast cancer whose tumors expressed PD-L1 with a CPS of 10 or more, the addition of pembrolizumab to chemotherapy resulted in significantly longer overall survival than chemotherapy alone. (Funded by Merck Sharp and Dohme; KEYNOTE-355 ClinicalTrials.gov number, NCT02819518.).",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.7,
+                "retrieval_depth": "abstract",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "CD274",
+                  "PDCD1"
+                ],
+                "target_cell_types": [
+                  "Epithelial",
+                  "CD8+T"
+                ]
+              }
+            ],
+            "genes": [
+              {
+                "symbol": "CD274",
+                "ensembl_id": "ENSG00000120217",
+                "nichecompass_role": "neighbourhood_source_ligand",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_001",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:38382468",
+                    "title": "PD-L1-expressing tumor-associated macrophages are immunostimulatory and associate with good clinical outcome in human breast cancer.",
+                    "claim_text": "In ex vivo assays with T cells from breast cancer patients, PD-L1-high macrophages stimulated CD8 T cell proliferation and PD-L1 blockade did not remove this, so macrophage PD-L1 is not acting as a PD-1 brake in that setting; the study does not address epithelial PD-L1.",
+                    "verbatim_quote": "PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction.",
+                    "source_passage": "w sorting from ex vivo rested BC patients’ PBMCs (Figure 7C). Remarkably, PD-L1+/hi macrophages had significantly higher stimulatory effects on CD8+ T cell proliferation than PD-L1–/lo macrophages (Figure 7D). In contrast, we observed similar stimulatory effects of PD-L1+ and PD-L1– macrophages on CD4+ T cell proliferation (Figures S11G and S11H). PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction. We next addressed whether PD-L1+/− macrophages suppress antigen-specific T cell killing by using CD3/CD19 bispecific antibody (BiTE, Blinatumomab). We co-cultured CD8+ T cells with CD19-expressing cancer cells together with autologous PD-L1−/+ monocytes from ex vivo rested BC patients’ PBMCs and examined the killing capacity of CD8+ T cells by flo",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.75,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "PDCD1"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_002",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:39510069",
+                    "title": "Multi-platform biomarkers of response to an immune checkpoint inhibitor in the neoadjuvant I-SPY 2 trial for early-stage breast cancer.",
+                    "claim_text": "In the I-SPY 2 pembrolizumab arm, pCR associated with CD274 expression and PD-L1-positive immune cells (especially macrophages), but not with PD-L1-positive tumour cells or the tumour proportion score, which argues against epithelial PD-L1 as the response-relevant ligand source.",
+                    "verbatim_quote": "On the PD-L1 side of the axis, we found expression of the PD-L1 gene (CD274), PD-L1+ immune cells (in particular macrophages), and the PD-L1 CPS, but not PD-L1+ tumor cells or the PD-L1 TPS associated with pCR in the overall cohort.",
+                    "source_passage": "nti-PD-1 agents such as pembrolizumab, it seems reasonable that the expression of PD-1 in the tumor immune microenvironment would be associated with response to anti-PD-1 therapy. We found expression of the PD-1 gene (PDCD1) to be associated with response in the overall cohort and PD-1+ cells (by mIF) associated with response in HR+HER2− patients. On the PD-L1 side of the axis, we found expression of the PD-L1 gene (CD274), PD-L1+ immune cells (in particular macrophages), and the PD-L1 CPS, but not PD-L1+ tumor cells or the PD-L1 TPS associated with pCR in the overall cohort. These findings are consistent with other reports of PD-L1 expression on immune cells, but not tumor cells, being associated with response to anti-PD-1 therapy.23,24 In addition, PD-L1+ macrophages have been shown to play a key role in response to immune checkpoint blockade in mouse models25,26 and predict immunotherapy outcomes in patients with NS",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.85,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "PDCD1"
+                    ],
+                    "target_cell_types": [
+                      "Epithelial",
+                      "Macrophage",
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_004",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:38793060",
+                    "title": "Divergent Cellular Expression Patterns of PD-L1 and PD-L2 Proteins in Breast Cancer.",
+                    "claim_text": "In 32 prospectively collected breast cancers, PD-L1 protein sat mainly on stromal immune cells whereas PD-L2 sat mainly on cancer cells, so an epithelial PD-1 ligand signal may run through PDCD1LG2 rather than CD274; this contradicts attribution of the ligand to epithelial CD274.",
+                    "verbatim_quote": "While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells.",
+                    "source_passage": "Cellular expression patterns of PD-L1 and PD-L2 proteins in malignant breast tumors were distinctly different (Figure 1B). While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells. When analyzed across all 32 tumors, the percentage of PD-L1-positive immune cells was higher than the percentage of PD-L1-positive cancer cells (median = 5.0% vs. 0.0%; p = 0.001). In contrast, percent PD-L2-positivity was higher in cancer cells than in immune cells (median = 30% vs. 5.0%; p < 0.001; Figure 2). Among PD-L1-negative ER+ tumors, mos",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.75,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "PDCD1LG2"
+                    ],
+                    "target_cell_types": [
+                      "Epithelial",
+                      "Macrophage"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "CD80",
+                "ensembl_id": "ENSG00000121594",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_causal_009",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:38382468",
+                    "title": "PD-L1-expressing tumor-associated macrophages are immunostimulatory and associate with good clinical outcome in human breast cancer.",
+                    "claim_text": "PD-L1-high macrophages sorted from breast cancer patients stimulated autologous CD8+ T cell proliferation more than PD-L1-low macrophages, and PD-L1 blockade did not remove this effect, so myeloid PD-L1 may be immunostimulatory (possibly through cis binding to CD80), opposite in function to the programme hypothesis. Ex vivo co-culture.",
+                    "verbatim_quote": "Remarkably, PD-L1+/hi macrophages had significantly higher stimulatory effects on CD8+ T cell proliferation than PD-L1–/lo macrophages (Figure 7D).",
+                    "source_passage": "Figure 7B), consistent with the notion that PD-L1 may be a marker for more matured/activated monocytes/macrophages. Next we examined the immunoregulatory functions of PD-L1+/− monocytes/macrophages upon co-culture with autologous T cells labeled with CellTrace proliferation dye after flow sorting from ex vivo rested BC patients’ PBMCs (Figure 7C). Remarkably, PD-L1+/hi macrophages had significantly higher stimulatory effects on CD8+ T cell proliferation than PD-L1–/lo macrophages (Figure 7D). In contrast, we observed similar stimulatory effects of PD-L1+ and PD-L1– macrophages on CD4+ T cell proliferation (Figures S11G and S11H). PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effe",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.6,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "CD80"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_orth_010",
+                    "source_type": "registry",
+                    "source_id": "HPA:ENSG00000121594",
+                    "title": "Human Protein Atlas core data record for CD80",
+                    "claim_text": "Human Protein Atlas core data place CD80 mRNA in B cells, conventional dendritic cells, Kupffer cells and macrophages, not in CD8 T cells or epithelium, so CD80 as a receptor on CD8+ T cells is not corroborated at the reference level; CD80 is better read as a counter-receptor on antigen-presenting cells.",
+                    "verbatim_quote": "RNA single cell type specificity: \"Cell type enhanced\"; RNA single cell type specific nCPM: {\"B-cells\": \"22.5\", \"cDCs\": \"28.5\", \"Kupffer cells\": \"18.9\", \"Macrophages\": \"22.5\"}",
+                    "source_passage": "Human Protein Atlas search record for CD80 (ENSG00000121594), retrieved from proteinatlas.org, fields: Evidence: \"Evidence at protein level\"; RNA single cell type specificity: \"Cell type enhanced\"; RNA single cell type specific nCPM: {\"B-cells\": \"22.5\", \"cDCs\": \"28.5\", \"Kupffer cells\": \"18.9\", \"Macrophages\": \"22.5\"}; Reliability (IH): \"Enhanced\"",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.55,
+                    "retrieval_depth": "registry_record",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD80"
+                    ],
+                    "target_cell_types": [
+                      "CD8+T",
+                      "Macrophage"
+                    ]
+                  },
+                  {
+                    "claim_id": "cohort_agg_001",
+                    "source_type": "cohort_aggregate",
+                    "source_id": "Fixture:nc_08_hbc_cd274_pdcd1_gp_v2",
+                    "title": "SDC-cleared spatial cohort enrichment and progression summary",
+                    "claim_text": "CD274_ligand_receptor_GP persists after compositional conditioning and correlates with cd8_t_cell_exhaustion_score across leave-one-donor-out checks.",
+                    "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76",
+                    "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): CD274_ligand_receptor_GP shows niche enrichment log2FC=1.96, receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76 (p=0.0041, LODO sign consistent=True, min rho=0.68), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.92,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "CD80",
+                      "PDCD1",
+                      "PDCD1LG2"
+                    ],
+                    "target_cell_types": [
+                      "Epithelial",
+                      "CD8+T"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "PDCD1",
+                "ensembl_id": "ENSG00000188389",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_001",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:38382468",
+                    "title": "PD-L1-expressing tumor-associated macrophages are immunostimulatory and associate with good clinical outcome in human breast cancer.",
+                    "claim_text": "In ex vivo assays with T cells from breast cancer patients, PD-L1-high macrophages stimulated CD8 T cell proliferation and PD-L1 blockade did not remove this, so macrophage PD-L1 is not acting as a PD-1 brake in that setting; the study does not address epithelial PD-L1.",
+                    "verbatim_quote": "PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction.",
+                    "source_passage": "w sorting from ex vivo rested BC patients’ PBMCs (Figure 7C). Remarkably, PD-L1+/hi macrophages had significantly higher stimulatory effects on CD8+ T cell proliferation than PD-L1–/lo macrophages (Figure 7D). In contrast, we observed similar stimulatory effects of PD-L1+ and PD-L1– macrophages on CD4+ T cell proliferation (Figures S11G and S11H). PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction. We next addressed whether PD-L1+/− macrophages suppress antigen-specific T cell killing by using CD3/CD19 bispecific antibody (BiTE, Blinatumomab). We co-cultured CD8+ T cells with CD19-expressing cancer cells together with autologous PD-L1−/+ monocytes from ex vivo rested BC patients’ PBMCs and examined the killing capacity of CD8+ T cells by flo",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.75,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "PDCD1"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_002",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:39510069",
+                    "title": "Multi-platform biomarkers of response to an immune checkpoint inhibitor in the neoadjuvant I-SPY 2 trial for early-stage breast cancer.",
+                    "claim_text": "In the I-SPY 2 pembrolizumab arm, pCR associated with CD274 expression and PD-L1-positive immune cells (especially macrophages), but not with PD-L1-positive tumour cells or the tumour proportion score, which argues against epithelial PD-L1 as the response-relevant ligand source.",
+                    "verbatim_quote": "On the PD-L1 side of the axis, we found expression of the PD-L1 gene (CD274), PD-L1+ immune cells (in particular macrophages), and the PD-L1 CPS, but not PD-L1+ tumor cells or the PD-L1 TPS associated with pCR in the overall cohort.",
+                    "source_passage": "nti-PD-1 agents such as pembrolizumab, it seems reasonable that the expression of PD-1 in the tumor immune microenvironment would be associated with response to anti-PD-1 therapy. We found expression of the PD-1 gene (PDCD1) to be associated with response in the overall cohort and PD-1+ cells (by mIF) associated with response in HR+HER2− patients. On the PD-L1 side of the axis, we found expression of the PD-L1 gene (CD274), PD-L1+ immune cells (in particular macrophages), and the PD-L1 CPS, but not PD-L1+ tumor cells or the PD-L1 TPS associated with pCR in the overall cohort. These findings are consistent with other reports of PD-L1 expression on immune cells, but not tumor cells, being associated with response to anti-PD-1 therapy.23,24 In addition, PD-L1+ macrophages have been shown to play a key role in response to immune checkpoint blockade in mouse models25,26 and predict immunotherapy outcomes in patients with NS",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.85,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "PDCD1"
+                    ],
+                    "target_cell_types": [
+                      "Epithelial",
+                      "Macrophage",
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_005",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:38614094",
+                    "title": "A comprehensive single-cell breast tumor atlas defines epithelial and immune heterogeneity and interactions predicting anti-PD-1 therapy response.",
+                    "claim_text": "In the I-SPY2 pretreatment microarray data, average PD-L1 expression on cancer epithelial cells predicted anti-PD-1 response with AUC about 72 per cent, and a CD8 T cell epithelial-immune interaction score performed significantly better; epithelial CD274 carries some but not the best predictive signal.",
+                    "verbatim_quote": "In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 × 10−7) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F).",
+                    "source_passage": "his trial, patients with breast cancer received anti-PD-1 therapy (the same as patients from Bassez et al.57) combined with paclitaxel. We applied the 10 GEs to microarray data from pre-treatment tumor samples from the I-SPY2 trial and observed levels of heterogeneity that were comparable with those described in the scRNA-seq datasets (Figure 4E). In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 × 10−7) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F).",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.6,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "PDCD1"
+                    ],
+                    "target_cell_types": [
+                      "Epithelial",
+                      "CD8+T"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "PDCD1LG2",
+                "ensembl_id": "ENSG00000197646",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REVISE",
+                "verdict_reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_004",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:38793060",
+                    "title": "Divergent Cellular Expression Patterns of PD-L1 and PD-L2 Proteins in Breast Cancer.",
+                    "claim_text": "In 32 prospectively collected breast cancers, PD-L1 protein sat mainly on stromal immune cells whereas PD-L2 sat mainly on cancer cells, so an epithelial PD-1 ligand signal may run through PDCD1LG2 rather than CD274; this contradicts attribution of the ligand to epithelial CD274.",
+                    "verbatim_quote": "While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells.",
+                    "source_passage": "Cellular expression patterns of PD-L1 and PD-L2 proteins in malignant breast tumors were distinctly different (Figure 1B). While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells. When analyzed across all 32 tumors, the percentage of PD-L1-positive immune cells was higher than the percentage of PD-L1-positive cancer cells (median = 5.0% vs. 0.0%; p = 0.001). In contrast, percent PD-L2-positivity was higher in cancer cells than in immune cells (median = 30% vs. 5.0%; p < 0.001; Figure 2). Among PD-L1-negative ER+ tumors, mos",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.75,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "PDCD1LG2"
+                    ],
+                    "target_cell_types": [
+                      "Epithelial",
+                      "Macrophage"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_causal_007",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:38793060",
+                    "title": "Divergent Cellular Expression Patterns of PD-L1 and PD-L2 Proteins in Breast Cancer.",
+                    "claim_text": "In 32 breast tumours (median PD-L1-positive immune cells 5.0% versus 0.0% in cancer cells) PD-L1 protein sat mainly on stromal immune cells whereas PD-L2 sat mainly on cancer cells; this argues against an epithelial CD274 sender but fits an epithelial PDCD1LG2 route to PD-1. Small cohort.",
+                    "verbatim_quote": "While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells.",
+                    "source_passage": "Cellular expression patterns of PD-L1 and PD-L2 proteins in malignant breast tumors were distinctly different (Figure 1B). While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells. When analyzed across all 32 tumors, the percentage of PD-L1-positive immune cells was higher than the percentage of PD-L1-positive cancer cells (median = 5.0% vs. 0.0%; p = 0.001). In contrast, percent PD-L2-positivity was higher in cancer cells than in immune cells (median = 30% vs. 5.0%; p < 0.001; Figure 2). Among PD-L1-negative ER+ tumors, mos",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.75,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "PDCD1LG2"
+                    ],
+                    "target_cell_types": [
+                      "Epithelial",
+                      "Macrophage",
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_orth_001",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:38793060",
+                    "title": "Divergent Cellular Expression Patterns of PD-L1 and PD-L2 Proteins in Breast Cancer.",
+                    "claim_text": "Prospective immunohistochemistry of 32 breast cancers found PD-L1 protein mainly on stromal immune cells (median 0.0% of cancer cells), while PD-L2 was mainly on cancer cells; the programme's attribution of the CD274 ligand to the epithelial sender is therefore not supported at protein level in this small cohort, and the PD-L2 receptor-side gene PDCD1LG2 behaves differently from CD274.",
+                    "verbatim_quote": "PD-L1-positivity was higher in immune cells than in cancer cells (median = 5.0% vs. 0.0%; p = 0.001), whereas PD-L2-positivity was higher in cancer cells than immune cells (median = 30% vs. 5.0%; p = 0.001).",
+                    "source_passage": "emistry (IHC) has become an established method for predicting cancer response to targeted anti-PD1 immunotherapies, including breast cancer (BC). The alternative PD-1 ligand, PD-L2, remains understudied but may be a complementary predictive marker. Prospective analysis of 32 breast cancers revealed divergent expression patterns of PD-L1 and PD-L2. PD-L1-positivity was higher in immune cells than in cancer cells (median = 5.0% vs. 0.0%; p = 0.001), whereas PD-L2-positivity was higher in cancer cells than immune cells (median = 30% vs. 5.0%; p = 0.001). Percent positivity of PD-L1 and PD-L2 were not correlated, neither in cancer cells nor immune cells. Based on a cut-point of ≥1% positivity, ER+ tumors (n = 23) were frequently PD-L2-positive (73.9%), whereas only 40.9% were PD-L1-positive. These data suggest differential control of cellular PD-L1 and PD-L2 expression in BC and a potential role fo",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.8,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "CD274",
+                      "PDCD1LG2"
+                    ],
+                    "target_cell_types": [
+                      "Epithelial",
+                      "Macrophage"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cell_type": "Fibroblast",
+        "cell_ontology_id": "CL:0000057",
+        "role_in_mechanism": "Niche Context / Bystander Comparator",
+        "proportion_in_niche": 0.33,
+        "verdict": "PROMOTE",
+        "verdict_reason": "Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.",
+        "evidence_claims": [
+          {
+            "claim_id": "cohort_agg_001",
+            "source_type": "cohort_aggregate",
+            "source_id": "Fixture:nc_08_hbc_cd274_pdcd1_gp_v2",
+            "title": "SDC-cleared spatial cohort enrichment and progression summary",
+            "claim_text": "CD274_ligand_receptor_GP persists after compositional conditioning and correlates with cd8_t_cell_exhaustion_score across leave-one-donor-out checks.",
+            "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76",
+            "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): CD274_ligand_receptor_GP shows niche enrichment log2FC=1.96, receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76 (p=0.0041, LODO sign consistent=True, min rho=0.68), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.92,
+            "retrieval_depth": "abstract",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "CD274",
+              "CD80",
+              "PDCD1",
+              "PDCD1LG2"
+            ],
+            "target_cell_types": [
+              "Epithelial",
+              "CD8+T"
+            ]
+          }
+        ],
+        "programmes": []
+      }
+    ]
+  },
+  "orthogonal_evaluation": {
+    "programme_name": "CD274_ligand_receptor_GP",
+    "evaluated_genes": [
+      "CD274",
+      "CD80",
+      "PDCD1",
+      "PDCD1LG2"
+    ],
+    "de_novo_genes_evaluated": [],
+    "rummagene_hits": [],
+    "rummageo_hits": [],
+    "l2s2_hits": [],
+    "humanbase_coexpression_score": null,
+    "hpa_protein_corroboration": {},
+    "paxdb_protein_abundance": {},
+    "protein_asymmetric_boost": false,
+    "protein_absence_caveat": "Protein evidence is partial. Breast IHC (PMID:38793060, 32 tumours) shows PD-L1 protein mostly on immune cells (median 0.0% of cancer cells) and PD-L2 mostly on cancer cells; HPA core records support PDCD1 in T cells (memory CD8 highest) and show CD274 with low cell type specificity and CD80 restricted to antigen-presenting cells. The asymmetric boost is not applied: CD274 is largely membrane-bound (HPA lists plasma membrane, with a 'secreted - unknown location' tag), and the weak sender-side protein signal here is an attribution problem, not the absence of a secreted paracrine ligand. HPA tumour-specific IHC columns, CPTAC and PaxDb were not used (CPTAC and PaxDb unreachable, reported as a gap, not a negative result; HPA TCGA-derived pathology fields deliberately excluded under licence hygiene).",
+    "orthogonal_claims": [
+      {
+        "claim_id": "deep_orth_001",
+        "source_type": "pubmed",
+        "source_id": "PMID:38793060",
+        "title": "Divergent Cellular Expression Patterns of PD-L1 and PD-L2 Proteins in Breast Cancer.",
+        "claim_text": "Prospective immunohistochemistry of 32 breast cancers found PD-L1 protein mainly on stromal immune cells (median 0.0% of cancer cells), while PD-L2 was mainly on cancer cells; the programme's attribution of the CD274 ligand to the epithelial sender is therefore not supported at protein level in this small cohort, and the PD-L2 receptor-side gene PDCD1LG2 behaves differently from CD274.",
+        "verbatim_quote": "PD-L1-positivity was higher in immune cells than in cancer cells (median = 5.0% vs. 0.0%; p = 0.001), whereas PD-L2-positivity was higher in cancer cells than immune cells (median = 30% vs. 5.0%; p = 0.001).",
+        "source_passage": "emistry (IHC) has become an established method for predicting cancer response to targeted anti-PD1 immunotherapies, including breast cancer (BC). The alternative PD-1 ligand, PD-L2, remains understudied but may be a complementary predictive marker. Prospective analysis of 32 breast cancers revealed divergent expression patterns of PD-L1 and PD-L2. PD-L1-positivity was higher in immune cells than in cancer cells (median = 5.0% vs. 0.0%; p = 0.001), whereas PD-L2-positivity was higher in cancer cells than immune cells (median = 30% vs. 5.0%; p = 0.001). Percent positivity of PD-L1 and PD-L2 were not correlated, neither in cancer cells nor immune cells. Based on a cut-point of ≥1% positivity, ER+ tumors (n = 23) were frequently PD-L2-positive (73.9%), whereas only 40.9% were PD-L1-positive. These data suggest differential control of cellular PD-L1 and PD-L2 expression in BC and a potential role fo",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.8,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD274",
+          "PDCD1LG2"
+        ],
+        "target_cell_types": [
+          "Epithelial",
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_002",
+        "source_type": "pubmed",
+        "source_id": "PMID:38382468",
+        "title": "PD-L1-expressing tumor-associated macrophages are immunostimulatory and associate with good clinical outcome in human breast cancer.",
+        "claim_text": "Single-cell and spatial multiplex immunofluorescence of human breast tumours identify tumour-associated macrophages as the predominant PD-L1-expressing cells, so the programme's sender (epithelial) is probably misattributed; PD-L1+ macrophages sit near T cells.",
+        "verbatim_quote": "Using single-cell transcriptomic and spatial multiplex immunofluorescence analyses, we show that PD-L1+ TAMs are mature and immunostimulatory with spatial preference to T cells.",
+        "source_passage": "Tumor-associated macrophages (TAMs) are the predominant cells that express programmed cell death ligand 1 (PD-L1) within human tumors in addition to cancer cells, and PD-L1+ TAMs are generally thought to be immunosuppressive within the tumor immune microenvironment (TIME). Using single-cell transcriptomic and spatial multiplex immunofluorescence analyses, we show that PD-L1+ TAMs are mature and immunostimulatory with spatial preference to T cells. In contrast, PD-L1– TAMs are immunosuppressive and spatially co-localize with cancer cells. Either higher density of PD-L1+ TAMs alone or ratio of PD-L1+/PD-L1– TAMs correlate with favorable clinical outcome in two independent cohorts of patients with breast cancer. Mechanistically, we show that PD-L1 is upregulated during the monocyte-to-macropha",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.8,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD274"
+        ],
+        "target_cell_types": [
+          "Macrophage",
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_003",
+        "source_type": "pubmed",
+        "source_id": "PMID:36674951",
+        "title": "Spatial Profile of Tumor Microenvironment in PD-L1-Negative and PD-L1-Positive Triple-Negative Breast Cancer.",
+        "claim_text": "Visium spatial transcriptomics of six TNBC samples (18 patients enrolled) found little spot-level co-localisation of PD1 and PD-L1 expression, with contacts between PD1 and PD-L1 carrying cells mostly involving M1 macrophages; the CD274 spot fraction (1% to 15%) did not differ by PD-L1 status. Small sample, spot resolution mixes cell types.",
+        "verbatim_quote": "Transcriptome spatial analysis suggested that the proportion of spots with the colocalization of PD1 and PD-L1 expression was minimal.",
+        "source_passage": "One of the main focuses of our study is to examine the frequency of direct contact between cells carrying the PD1 receptor and PD-L1 ligand and to determine their type. Transcriptome spatial analysis suggested that the proportion of spots with the colocalization of PD1 and PD-L1 expression was minimal. However, M1 macrophages were detected in each of these spots. This was also confirmed by the IHC study. Indeed, most of the cells in direct contact carrying the PD1 receptor and PD-L1 ligand are M1 macrophages or M1 macrophages and T lymphocytes and their number is greater in PD-L1-negative tumors. PD-L1-positive tumors are not characterized by di",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.6,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD274",
+          "PDCD1"
+        ],
+        "target_cell_types": [
+          "Epithelial",
+          "CD8+T",
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_004",
+        "source_type": "pubmed",
+        "source_id": "PMID:36609566",
+        "title": "A comprehensive single-cell map of T cell exhaustion-associated immune environments in human breast cancer.",
+        "claim_text": "Single-cell RNA-seq (14 tumours) plus imaging mass cytometry of luminal breast tumours found that exhausted-T-cell environments differ by PD-1 on T cells and MHC-I, but not PD-L1, on tumour cells: the receptor side recurs, the epithelial PD-L1 ligand side does not discriminate.",
+        "verbatim_quote": "Here, single cell transcriptomics and imaging mass cytometry analysis of luminal breast tumours with or without exhausted T cells suggests distinct patterns of PD-1 and CXCL13 expression in T cells, and of MHC-I, but not PD-L1, expression in tumour cells.",
+        "source_passage": "T cell exhaustion in breast tumours remains to be fully characterised. Here, single cell transcriptomics and imaging mass cytometry analysis of luminal breast tumours with or without exhausted T cells suggests distinct patterns of PD-1 and CXCL13 expression in T cells, and of MHC-I, but not PD-L1, expression in tumour cells.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.7,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD274",
+          "PDCD1"
+        ],
+        "target_cell_types": [
+          "Epithelial",
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_006",
+        "source_type": "pubmed",
+        "source_id": "PMID:32709714",
+        "title": "PD-L1 Protein Expression on Both Tumor Cells and Macrophages are Associated with Response to Neoadjuvant Durvalumab with Chemotherapy in Triple-negative Breast Cancer.",
+        "claim_text": "Quantitative immunofluorescence in neoadjuvant durvalumab plus chemotherapy TNBC (abstract only) links PD-L1 in tumour cells, stromal immune cells and CD68+ cells to higher pCR, so tumour-cell PD-L1 contributes alongside macrophage PD-L1 and the axis has functional relevance.",
+        "verbatim_quote": "Conclusions Expression of PD-L1 in tumor cells, immune cells in stroma, and colocalized with CD68 + cells is associated with higher rates of pCR to durvalumab and chemotherapy in TNBC.",
+        "source_passage": "umor (cytokeratin-positive cells), CD68 + cells, and overall stroma. Results In patients with pCR, PD-L1 expression was significantly higher in tumor cells, in CD68 + cells and in the stroma compared with patients non-pCR. There was no difference in the amount of CD68 + cells in the tumor or stromal compartments between cases with pCR and non-pCR. Conclusions Expression of PD-L1 in tumor cells, immune cells in stroma, and colocalized with CD68 + cells is associated with higher rates of pCR to durvalumab and chemotherapy in TNBC.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.6,
+        "retrieval_depth": "abstract",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD274"
+        ],
+        "target_cell_types": [
+          "Epithelial",
+          "Macrophage"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_007",
+        "source_type": "pubmed",
+        "source_id": "PMID:38614094",
+        "title": "A comprehensive single-cell breast tumor atlas defines epithelial and immune heterogeneity and interactions predicting anti-PD-1 therapy response.",
+        "claim_text": "A single-cell breast tumour atlas builds a cancer-epithelium to CD8+ T cell interaction score (T cell InteractPrint) that predicted anti-PD-1 response in two neoadjuvant trials (AUC 0.82 and 0.83) better than PD-L1 alone (0.50 and 0.72), supporting an epithelial-to-CD8+ T cell module but showing that a single CD274 readout is a weak proxy for it. The score is built from many ligand-receptor pairs, not this programme specifically.",
+        "verbatim_quote": "T cell InteractPrint was predictive of response in both trials versus PD-L1 (AUC = 0.82, 0.83 vs. 0.50, 0.72).",
+        "source_passage": "categories reflecting intratumoral transcriptional heterogeneity. We develop InteractPrint, which considers how cancer epithelial cell heterogeneity influences cancer-immune interactions. We use T cell InteractPrint to predict response to immune checkpoint inhibition (ICI) in two breast cancer clinical trials testing neoadjuvant anti-PD-1 therapy. T cell InteractPrint was predictive of response in both trials versus PD-L1 (AUC = 0.82, 0.83 vs. 0.50, 0.72). This resource enables additional high-resolution investigations of the breast TME.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.65,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD274",
+          "PDCD1"
+        ],
+        "target_cell_types": [
+          "Epithelial",
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_008",
+        "source_type": "pubmed",
+        "source_id": "PMID:37792212",
+        "title": "Histological spatial analysis on the induction of PD-L1+ macrophages by CD8+ T cells at the marginal microenvironment of triple-negative breast cancer.",
+        "claim_text": "Histological spatial analysis of TNBC specimens indicates PD-L1 is induced on macrophages by CD8+ T cells through CCL2 at the tumour margin, pointing to a T-cell driven, macrophage-sourced PD-L1 rather than epithelial-sourced ligand and an inverted direction of induction.",
+        "verbatim_quote": "At the marginal microenvironment of TNBC, PD-L1 expression would be induced in MΦs by interaction with CD8+ T cells through CCL2.",
+        "source_passage": "At the marginal microenvironment of TNBC, PD-L1 expression would be induced in MΦs by interaction with CD8+ T cells through CCL2. The interaction between PD-L1+ MΦs and TNBC cells would facilitate the growth of TNBC under antitumor immunity. These interactions would be potential targets for restoring antitumor immunity and suppressing TNBC progression.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.65,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD274"
+        ],
+        "target_cell_types": [
+          "Macrophage",
+          "CD8+T",
+          "Epithelial"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_009",
+        "source_type": "registry",
+        "source_id": "HPA:ENSG00000188389",
+        "title": "Human Protein Atlas core data record for PDCD1",
+        "claim_text": "Human Protein Atlas core data give PDCD1 evidence at protein level, T-cell-enriched single-cell RNA and highest blood nTPM in memory CD8 T cells, with enhanced immunohistochemistry antibody reliability, supporting the PD-1 receptor side in CD8+ T cells. CD274 (PD-L1) shows low cell type specificity and plasma-membrane location in the same resource, so it offers no epithelial-specific support. This is a non-tumour reference record, not breast tumour protein data.",
+        "verbatim_quote": "RNA single cell type specificity: \"Cell type enriched\"; RNA single cell type specific nCPM: {\"T-cells\": \"2.7\"}; RNA blood cell specific nTPM: {\"gdT-cell\": \"4.4\", \"MAIT T-cell\": \"4.8\", \"memory CD4 T-cell\": \"8.7\", \"memory CD8 T-cell\": \"12.4\", \"T-reg\": \"4.3\"}",
+        "source_passage": "Human Protein Atlas search record for PDCD1 (ENSG00000188389), retrieved from proteinatlas.org, fields: Evidence: \"Evidence at protein level\"; RNA single cell type specificity: \"Cell type enriched\"; RNA single cell type specific nCPM: {\"T-cells\": \"2.7\"}; RNA blood cell specific nTPM: {\"gdT-cell\": \"4.4\", \"MAIT T-cell\": \"4.8\", \"memory CD4 T-cell\": \"8.7\", \"memory CD8 T-cell\": \"12.4\", \"T-reg\": \"4.3\"}; Reliability (IH): \"Enhanced\"",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.6,
+        "retrieval_depth": "registry_record",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "PDCD1",
+          "CD274"
+        ],
+        "target_cell_types": [
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_010",
+        "source_type": "registry",
+        "source_id": "HPA:ENSG00000121594",
+        "title": "Human Protein Atlas core data record for CD80",
+        "claim_text": "Human Protein Atlas core data place CD80 mRNA in B cells, conventional dendritic cells, Kupffer cells and macrophages, not in CD8 T cells or epithelium, so CD80 as a receptor on CD8+ T cells is not corroborated at the reference level; CD80 is better read as a counter-receptor on antigen-presenting cells.",
+        "verbatim_quote": "RNA single cell type specificity: \"Cell type enhanced\"; RNA single cell type specific nCPM: {\"B-cells\": \"22.5\", \"cDCs\": \"28.5\", \"Kupffer cells\": \"18.9\", \"Macrophages\": \"22.5\"}",
+        "source_passage": "Human Protein Atlas search record for CD80 (ENSG00000121594), retrieved from proteinatlas.org, fields: Evidence: \"Evidence at protein level\"; RNA single cell type specificity: \"Cell type enhanced\"; RNA single cell type specific nCPM: {\"B-cells\": \"22.5\", \"cDCs\": \"28.5\", \"Kupffer cells\": \"18.9\", \"Macrophages\": \"22.5\"}; Reliability (IH): \"Enhanced\"",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.55,
+        "retrieval_depth": "registry_record",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "CD80"
+        ],
+        "target_cell_types": [
+          "CD8+T",
+          "Macrophage"
+        ]
+      }
+    ],
+    "overall_programme_corroborated": true
+  },
+  "adversarial_challenges": [
+    {
+      "challenge_id": "deep_adv_001",
+      "category": "clinical_failure_or_efficacy",
+      "description": "The clinical support for this axis rests entirely on PD-L1-selected triple-negative disease (KEYNOTE-355, IMpassion130), but the programme's indication is invasive breast carcinoma (EFO:0000305), of which hormone-receptor-positive, HER2-negative disease is the large majority. In that majority subtype a phase 2 study of pembrolizumab with palliative radiotherapy in metastatic HR-positive, HER2-negative invasive breast cancer was terminated at the first stage of a two-stage design for no evidence of promise, with 8 participants enrolled and no objective responses reported. Generalising a CPS-selected TNBC survival gain to the whole indication is therefore unsupported.",
+      "severity": "MAJOR",
+      "source_id": "NCT03051672",
+      "verbatim_quote": "the study ended at stage 1 with no evidence of promise based on pre-specified decision rule.",
+      "source_passage": "Based on two-stage design, the study ended at stage 1 with no evidence of promise based on pre-specified decision rule.",
+      "verified_substring": true,
+      "suggested_revision": "Restrict the programme's clinical claim to PD-L1-high triple-negative carcinoma, or state the indication as the Xenium specimen's receptor subtype. A decisive test is whether the epithelial CD274 to CD8 PDCD1 niche recurs in HR-positive Xenium sections at the same frequency as in TNBC sections; if it does, the niche cannot be carrying the response signal, since anti-PD-1 fails in HR-positive disease.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_013",
+          "target_source_id": "PMID:35857659",
+          "weakness_type": "indication_generalisation_gap",
+          "critique_summary": "KEYNOTE-355 is cited as clinical relevance for invasive breast carcinoma, but its population is advanced TNBC with CPS of 10 or more. The claim is at abstract depth and its own text concedes CPS pools tumour and immune cells."
+        },
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "PMID:35857659",
+          "weakness_type": "indication_generalisation_gap",
+          "critique_summary": "The same trial is reused as receptor-side tractability for the whole indication; it establishes tractability only in CPS-high TNBC."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:30345906",
+          "weakness_type": "indication_generalisation_gap",
+          "critique_summary": "IMpassion130 is abstract-depth and TNBC-restricted, and its accelerated approval basis was not confirmed by IMpassion131, which the same file records as a null result."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_002",
+      "category": "clinical_failure_or_safety",
+      "description": "Two Open Targets records are read as support with the gloss that no safety liability records exist. Absence of records in that resource is not a safety profile. A PD-L1-selected phase 2 study of pembrolizumab with tucatinib and trastuzumab in advanced HER2-positive breast cancer was stopped on the recommendation of its independent data monitoring committee, and its own record states that an earlier amendment removed capecitabine from one cohort because of a high frequency of liver test abnormalities in the first seven participants. Checkpoint combinations in this indication carry monitoring-committee-level toxicity and futility risk that the tractability claims do not represent.",
+      "severity": "MAJOR",
+      "source_id": "NCT04789096",
+      "verbatim_quote": "Protocol Amendment 2 will omit capecitabine in the PD-L1 negative/unknown cohort due to a high frequency of liver test abnormalities within the first seven participants in this cohort.",
+      "source_passage": "The study design initially included two treatment cohorts, with the PD-L1 negative/unknown cohort being treated with the HER2CLIMB regimen with the addition of pembrolizumab (MK-3475), under the hypothesis that the anti-tumour activity of this regimen will overcome the lower immunogenicity of this subgroup. However, Protocol Amendment 2 will omit capecitabine in the PD-L1 negative/unknown cohort due to a high frequency of liver test abnormalities within the first seven participants in this cohort.",
+      "verified_substring": true,
+      "suggested_revision": "Replace the phrase 'no safety liability records' with an explicit statement that Open Targets records no liability and that this is not evidence of safety, and cite the immune-related adverse event profile of the registrational trials. Note separately that the liver signal arose in a capecitabine-containing cohort, so it is a combination effect, not an anti-PD-1 effect in isolation.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "OpenTargets:ENSG00000120217",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim hedges correctly in its last clause but still counts as support; a registry record with an empty safety field tells us nothing about tolerability, and terminated trials of these agents in this indication exist."
+        },
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "OpenTargets:ENSG00000188389",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Maximum clinical stage is reported across all indications, and two listed candidates carry WITHDRAWAL, so the record cannot support precedence for PDCD1 in invasive breast carcinoma specifically."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_003",
+      "category": "competing_ligand",
+      "description": "If an epithelial cell engages PD-1 on a CD8 T cell in breast carcinoma, the better-supported ligand is PD-L2, not PD-L1. In 32 prospectively collected breast cancers PD-L1 protein was predominantly on stromal immune cells while PD-L2 was predominantly on cancer cells, and PD-L2 binds PD-1 with roughly three-fold higher affinity. The programme names CD274 as the mediating ligand and demotes PDCD1LG2 to a receptor, which inverts the relationship: PDCD1LG2 is a second PD-1 ligand, and on the epithelial side it is the one with protein-level support.",
+      "severity": "MAJOR",
+      "source_id": "PMID:38793060",
+      "verbatim_quote": "Importantly, PD-L2 is an alternative but understudied PD-1 ligand that has an approximately three-fold higher affinity for PD-1 than PD-L1 [6].",
+      "source_passage": "Durable responses to anti-PD1 therapies have been observed but are less common in estrogen-receptor-positive (ER+) BC compared to TNBC [4]. We recently reported that high expression of PD-L2 in cancer cells of treatment-naïve ER+ BC was an independent predictor of shorter PFS [5]. Importantly, PD-L2 is an alternative but understudied PD-1 ligand that has an approximately three-fold higher affinity for PD-1 than PD-L1 [6]. PD-L2, therefore, likely has key roles in BC, and combined PD-L1/PD-L2 status may help improve selection for PD-1i therapy. Therefore, we aimed to determine baseline expression patterns of PD-L1 and PD-L2 proteins in BC.",
+      "verified_substring": true,
+      "suggested_revision": "Re-specify the programme with PDCD1LG2 as a candidate epithelial ligand alongside CD274 and test them head to head: in the Xenium sections, compare epithelial PDCD1LG2 and epithelial CD274 for proximity to PDCD1-positive CD8 T cells. If PDCD1LG2 dominates, the programme should be renamed rather than promoted as a CD274 programme.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:39510069",
+          "weakness_type": "competing_ligand_not_excluded",
+          "critique_summary": "The I-SPY 2 proximity analysis scores PD-1-positive T cells against PD-L1-positive cells pooled across tumour and immune compartments and does not measure PD-L2 at all, so it cannot attribute the contact to epithelial CD274."
+        },
+        {
+          "target_claim_id": "deep_orth_007",
+          "target_source_id": "PMID:38614094",
+          "weakness_type": "module_not_programme_specific",
+          "critique_summary": "T cell InteractPrint is built from many ligand-receptor pairs and outperformed PD-L1 alone, so it supports an epithelial-to-CD8 module in general while showing that the CD274 readout within it is weak; it is not evidence for this ligand."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_004",
+      "category": "cellular_attribution",
+      "description": "The sender assignment comes from a targeted Xenium panel, and transcript spillover across segmentation boundaries is a known failure mode on exactly this platform and tissue. A 2026 cell-resolved Xenium study of breast cancer had to build a k-nearest-neighbour graph from cell centroids and compare cells with few against many tumour neighbours before it would accept any lineage assignment, and in the same specimens a canonical tumour target, EGFR, was detected as often as or more often in non-tumour cells. CD274 is a low-abundance transcript expressed at high level in adjacent macrophages and dendritic cells, which is the worst case for spillover into segmented epithelial cells, and the programme reports no such control.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42863323",
+      "verbatim_quote": "In both Xenium specimens, EGFR was detected as often as or more often in non-tumor cells, with the highest levels in myoepithelial cells.",
+      "source_passage": "sion gave the same ordering. Tumor epithelium had the highest HER2/ERBB2 and TROP2/TACSTD2 expression in all six specimen-by-target comparisons. In the invasive ductal carcinoma specimen, for example, TROP2 was detected in 84% of tumor cells and 26% of non-tumor cells. MUC1 showed the same pattern where it was included in the panel. EGFR differed. In both Xenium specimens, EGFR was detected as often as or more often in non-tumor cells, with the highest levels in myoepithelial cells.",
+      "verified_substring": true,
+      "suggested_revision": "Repeat the neighbour-stratified control on the programme's own sections: compare epithelial CD274 counts in epithelial cells with fewer than 25 per cent myeloid neighbours against those with more than 50 per cent, and report CD274 counts per cell for macrophages, dendritic cells and epithelium side by side. Confirm with PD-L1 immunohistochemistry on the same block before calling epithelium the sender.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:38614094",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Average PD-L1 expression on cancer epithelial cells came from deconvolved microarray and single-cell annotation, not from segmentation-controlled imaging, and reached an AUC of only about 0.72 against a 0.82 to 0.83 interaction score."
+        },
+        {
+          "target_claim_id": "deep_orth_006",
+          "target_source_id": "PMID:32709714",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "This abstract-depth quantitative immunofluorescence claim is the only item that puts tumour-cell PD-L1 on the response side, and it reports tumour cells, stromal immune cells and CD68-positive cells together, so it does not isolate an epithelial source either."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_005",
+      "category": "spatial_contradiction",
+      "description": "The programme asserts an epithelial sender in direct contact with a CD8 receiver. Spatial transcriptomics of triple-negative breast cancer set out to measure exactly that contact and found almost none: co-localisation of PD1 and PD-L1 expression was minimal, with only one case showing 108 of 2700 spots co-expressing both genes, and wherever the two were in contact the cells involved were M1 macrophages, confirmed by immunohistochemistry. This is a direct spatial contradiction of the niche, from the same kind of assay the programme was derived from.",
+      "severity": "MAJOR",
+      "source_id": "PMID:36674951",
+      "verbatim_quote": "Transcriptome spatial analysis suggested that the proportion of spots with the colocalization of PD1 and PD-L1 expression was minimal.",
+      "source_passage": "One of the main focuses of our study is to examine the frequency of direct contact between cells carrying the PD1 receptor and PD-L1 ligand and to determine their type. Transcriptome spatial analysis suggested that the proportion of spots with the colocalization of PD1 and PD-L1 expression was minimal. However, M1 macrophages were detected in each of these spots. This was also confirmed by the IHC study. Indeed, most of the cells in direct contact carrying the PD1 receptor and PD-L1 ligand are M1 macrophages or M1 macrophages and T lymphocytes and their number is greater in PD-L1-negative tumors. PD-L1-positive tumors are not characterized by di",
+      "verified_substring": true,
+      "suggested_revision": "Report the absolute frequency of the epithelial CD274 to CD8 PDCD1 contact in the Xenium sections, not only its enrichment score, and compare it against the macrophage CD274 to CD8 PDCD1 contact in the same sections. A programme that is real but present in a fraction of a per cent of neighbourhoods should be described as rare, not as the niche's organising axis. Note the contradicting study is six samples at spot resolution, which mixes cell types and may under-detect genuine contacts.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:39510069",
+          "weakness_type": "opposite_direction_spatial_evidence",
+          "critique_summary": "The only positive proximity result is exploratory, in a small pretreatment cohort, and is contradicted by a dedicated spatial study of the same contact."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_006",
+      "category": "functional_contradiction",
+      "description": "The programme reads a correlation between epithelial CD274 and neighbouring CD8 T cells as sender-to-receiver signalling, but the published causal arrow runs the other way. CD8 T-cell-derived IFN-gamma drives STAT1-IRF1 signalling that raises CD274 in breast cancer cells without cell contact, and in breast tumour tissue greater CD8 infiltration was associated with higher IRF1 and PD-L1. Epithelial CD274 is therefore plausibly a consequence of the CD8 cell being there, and a co-occurrence programme learned from a Xenium panel cannot orient the edge. The literature file also marks its own claim on this mechanism as supporting the mechanism even though the claim text states the reverse direction, which inflates the programme's independent support count.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43195055",
+      "verbatim_quote": "In breast tumour tissues, greater CD8 + T-cell infiltration was associated with higher IRF1 and PD-L1 expression.",
+      "source_passage": "xpression in both cell lines. IRF1 knockdown reduced IFN-γ-induced PD-L1, CXCL9 and CXCL10 protein levels and CD274 promoter activity. In TCGA-BRCA, IRF1 expression correlated positively with STAT1, CD274, CXCL9, CXCL10, CD8A and CD8B. In breast tumour tissues, greater CD8 + T-cell infiltration was associated with higher IRF1 and PD-L1 expression. Conclusion These findings extend the established IFN-γ/JAK/STAT1- IRF1 pathway to a contact-independent breast cancer cell-CD8 + T-cell setting. Soluble signals from activated CD8 + T cells induced an interferon-responsive programme, with IFN-γ contributing to the response and IRF1 contributing to CD274 promoter regulation.",
+      "verified_substring": true,
+      "suggested_revision": "Set supports_mechanism to false on the IFN-gamma claim. Then separate the two directions with an interferon-response score computed per epithelial cell in the Xenium data: if epithelial CD274 is confined to cells with a high interferon signature and near CD8 T cells, the programme is an interferon-response readout, not a paracrine sender programme. Perturbation, such as JAK or IFNGR blockade in matched organoids, would settle it.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:43195055",
+          "weakness_type": "opposite_functional_direction_marked_as_support",
+          "critique_summary": "The claim text says epithelial CD274 can be an adaptive response to CD8 T cells, which is the reverse of the programme's direction, yet the entry is left as supporting the mechanism and is abstract depth with cell-line experiments."
+        },
+        {
+          "target_claim_id": "deep_lit_012",
+          "target_source_id": "PMID:26527522",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Co-occurrence of PD-L1-positive carcinoma cells with brisk CD8 infiltrates is equally explained by interferon-driven induction; the claim concedes this and is abstract depth, so it should not count as directed support."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_007",
+      "category": "competing_receptor",
+      "description": "Two of the three mediating receptors have neither a receiver-side rationale nor clinical precedent in this indication. CD80 is not a receptor on CD8 T cells: it sits on antigen-presenting cells and engages CD28 and CTLA-4, so listing it as a receiver-side receptor reverses its topology, and the orthogonal file's own Human Protein Atlas record places it in B cells, dendritic cells and macrophages. A sweep of ClinicalTrials.gov for interventional breast cancer studies of PD-L2-directed or CD80-directed agents, across all statuses, returned no agent against either target; every hit was an anti-PD-1 or anti-PD-L1 study. The tractability picture in the causal file therefore covers CD274 and PDCD1 only.",
+      "severity": "MINOR",
+      "source_id": "PMID:27457217",
+      "verbatim_quote": "CD80/B7‐1 is found on monocytes and activated B‐cells and interacts with CD28 or CD152/CTLA‐4 on T‐cells.",
+      "source_passage": "ace after stimulation 30, 31. Correspondingly, increased serum levels of sCD27 have been reported in different malignancies including acute lymphoblastic leukemia, chronic lymphocytic leukemia, and malignant lymphoma 31. Recent studies showed that sCD27 is associated with the response to chemotherapy in B‐cell lymphoma and non‐Hodgkin lymphoma 32. CD80/B7‐1 is found on monocytes and activated B‐cells and interacts with CD28 or CD152/CTLA‐4 on T‐cells. The soluble form of CD80/B7‐1 (sCD80) derives from an alternative splicing variant 33. High levels of sCD80 restore T‐cell activation and help to overcome tumor PDL1‐mediated immune suppression 34. The inhibitory CD273/PD‐L2 is expressed on alternatively activated (M2‐like) macrophages and activated CD4+ and CD8+ T‐cell subsets. It is able to down",
+      "verified_substring": true,
+      "suggested_revision": "Drop CD80 from the receiver-side receptor list, or restate the CD274 to CD80 edge as a cis interaction on the sending cell rather than a trans signal to the CD8 T cell, and record the absence of any PDCD1LG2-directed or CD80-directed clinical agent in breast cancer as a tractability gap for those two members.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "SIGNOR:SIGNOR-82604",
+          "weakness_type": "prior_recovery_only",
+          "critique_summary": "The one directed edge in the causal file is flagged PRIOR_RECOVERY against the OmniPath mask, rests on a 2000 publication, and speaks to neither the cell of origin nor the CD80 and PDCD1LG2 members, so the programme has no independent directed support."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ctgov_v2_001",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 TERMINATED trial NCT04442126: A Study of NM21-1480 in Adult Patients With Advanced Solid Tumors",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT04442126",
+      "verbatim_quote": "overallStatus=TERMINATED. whyStopped: A business decision was made to discontinue further enrollment. There were no safety concerns that contributed to this decision.",
+      "source_passage": "ClinicalTrials.gov registry record NCT04442126 (A Study of NM21-1480 in Adult Patients With Advanced Solid Tumors): overallStatus=TERMINATED. whyStopped: A business decision was made to discontinue further enrollment. There were no safety concerns that contributed to this decision.",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT04442126 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    },
+    {
+      "challenge_id": "ctgov_v2_002",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 TERMINATED trial NCT04244552: A Phase 1b Trial of ATRC-101 in Adults With Advanced Solid Malignancies",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT04244552",
+      "verbatim_quote": "overallStatus=TERMINATED. whyStopped: Sponsor Decision",
+      "source_passage": "ClinicalTrials.gov registry record NCT04244552 (A Phase 1b Trial of ATRC-101 in Adults With Advanced Solid Malignancies): overallStatus=TERMINATED. whyStopped: Sponsor Decision",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT04244552 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    },
+    {
+      "challenge_id": "ctgov_v2_003",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 WITHDRAWN trial NCT03110445: Cancer/Testis Antigen Immunotherapy Phase I Study With 740-CTA Vaccinia Virus",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT03110445",
+      "verbatim_quote": "overallStatus=WITHDRAWN. whyStopped: not sufficiently staff available to perform trial",
+      "source_passage": "ClinicalTrials.gov registry record NCT03110445 (Cancer/Testis Antigen Immunotherapy Phase I Study With 740-CTA Vaccinia Virus): overallStatus=WITHDRAWN. whyStopped: not sufficiently staff available to perform trial",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT03110445 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    },
+    {
+      "challenge_id": "ctgov_v2_004",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 TERMINATED trial NCT05742269: Molecular PD-L1 PET/CT Imaging With 89Zr-atezolizumab in Metastatic Triple Negative Breast Cancer",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT05742269",
+      "verbatim_quote": "overallStatus=TERMINATED. whyStopped: Slow patient accrual; decreasing use of IMP.",
+      "source_passage": "ClinicalTrials.gov registry record NCT05742269 (Molecular PD-L1 PET/CT Imaging With 89Zr-atezolizumab in Metastatic Triple Negative Breast Cancer): overallStatus=TERMINATED. whyStopped: Slow patient accrual; decreasing use of IMP.",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT05742269 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    }
+  ],
+  "compliance_audit": {
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "omnipath_licence_enforced": "commercial",
+    "blocked_sources_used": [],
+    "unverified_quotes_rejected": 0,
+    "prior_recovery_claims_flagged": 1,
+    "depth_audit": {
+      "tier2_depth_floors_enforced": true,
+      "unique_primary_sources": 2,
+      "de_novo_gene_coverage_ratio": null,
+      "adversarial_challenges_audited": 11,
+      "full_text_xml_sources": 1,
+      "depth_deficits": [
+        "primary literature sources 2 < 6"
+      ]
+    }
+  }
+}

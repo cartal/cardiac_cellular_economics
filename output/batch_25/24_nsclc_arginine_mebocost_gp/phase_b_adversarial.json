@@ -1,0 +1,226 @@
+{
+ "adversarial_challenges": [
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "A live ClinicalTrials.gov v2 sweep of this indication returns no trial in any status that perturbs ADPRH, ASL or a cationic amino acid transporter, so the specified axis has never been tested as such; the matched trials test a drug class acting on the whole-body arginine pool. They run in both directions, and neither direction helps the programme. Against arginine availability: pegzilarginase plus pembrolizumab in extensive-disease small cell lung cancer (NCT03371979, phase 1/2, 42 enrolled) was terminated with the stop reason quoted here, which is a data-monitoring halt rather than an accrual or business decision, although the registry does not say whether toxicity or futility drove it and records that no efficacy analyses were performed; NCT01266018 (ADI-PEG 20 in relapsed small cell lung cancer) states 'Lack of efficacy in Cohort 2; slow enrollment in Cohort 1', which is part futility and part accrual and is in small cell, not non-small cell, disease; NCT05616624 (ADI-PEG 20 plus gemcitabine and docetaxel, non-small cell and small cell) was terminated with 'Polaris has decided to close to accrual due to low enrollment' and NCT03498222 (ADI-PEG 20 with atezolizumab, pemetrexed and carboplatin in non-small cell lung carcinoma) was withdrawn at zero enrolment with 'Funder and IMP manufacturer withdrew support': both are business or accrual reasons that carry no biological information whatever. In the programme's own direction, arginase inhibition raises arginine, and that has been taken to completion: NCT02903914 (INCB001158 alone and with pembrolizumab) ran a non-small cell lung carcinoma monotherapy cohort and a non-small cell lung carcinoma pembrolizumab cohort and is recorded as completed, and its publication reports a dose-dependent rise in plasma arginine with no attributable gene-expression change or immune activation in the tumour microenvironment. The second INCB001158 lung-eligible study, NCT03361228 (plus epacadostat, solid tumours, 5 enrolled), was terminated early 'based on emerging data with epacadostat and pembrolizumab', a strategy decision about a different drug. The registry therefore supplies no positive precedent for raising arginine in this indication and one completed null, while the stopped depletion trials stopped mostly for funding, accrual or strategy.",
+   "severity": "MAJOR",
+   "source_id": "NCT03371979",
+   "verbatim_quote": "halted early based on ongoing data monitoring",
+   "source_passage": "Study enrollment was halted early based on ongoing data monitoring; no efficacy analyses were performed",
+   "suggested_revision": "Drop any implied therapeutic read-out from the registry. If a clinical frame is wanted, state plainly that the only completed clinical test in the programme's own direction (arginase inhibition, with non-small cell lung carcinoma cohorts in NCT02903914) raised plasma arginine without detectable immune activation, that the stopped lung trials test the opposite direction and stopped mostly for funding, accrual or strategy, and that no trial has perturbed ADPRH, ASL or a cationic amino acid transporter. Pre-register the axis as a biomarker hypothesis, testable by paired spatial metabolomics and CosMx on the same resected non-small cell lung carcinoma sections, rather than as a tractable target.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_012",
+     "target_source_id": "NCT03498222",
+     "weakness_type": "registry_reason_is_not_biological",
+     "critique_summary": "The claim already concedes the withdrawal was a funder decision, but the surrounding file still treats the trial as the clinical anchor for the axis. The withdrawal reason is purely commercial and the sibling termination was accrual, so neither bears on arginine biology; the one monitoring-based halt in lung cancer (NCT03371979) and the completed null in the programme's own direction (NCT02903914) were both omitted."
+    },
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OpenTargets:ENSG00000126895",
+     "weakness_type": "clinical_precedence_misattributed",
+     "critique_summary": "Thirteen clinical candidates against AVPR2 are counted as clinical precedence for an arginine-sensing programme, but none of them was developed against arginine sensing and none appears in the trial sweep for this axis."
+    }
+   ]
+  },
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "One of the two mediating enzymes the programme names, ADPRH, cannot alter the free L-arginine pool at all. Its documented reaction is hydrolysis of the ADP-ribose bond to an arginine residue that stays within an acceptor protein, so the arginine it 'regenerates' is peptide-bound and never becomes an extracellular metabolite that a cationic amino acid transporter could import. ADPRH is in the programme because MEBOCOST's enzyme-to-metabolite table keys on the string L-arginine in the reaction annotation, which is a prior-mask artefact rather than a biochemical route from macrophage to CD8+ T cell. The literature and causal workers noticed this and marked their ADPRH claims as non-supporting, while the orthogonal worker counted an ADPRH protein-expression record as support; ADPRH nonetheless remains half of the specified sender signal, so the programme as written rests on a single enzyme (ASL) that was never perturbed in any retrieved study.",
+   "severity": "MAJOR",
+   "source_id": "PMID:32092898",
+   "verbatim_quote": "ADP-ribosylarginine hydrolase 1 (ARH1) catalyzes the cleavage of the ADP-ribose-arginine bond, regenerating (arginine)protein.",
+   "source_passage": "Arginine-specific mono-adenosine diphosphate (ADP)-ribosylation is a nicotinamide adenine dinucleotide (NAD)+-dependent, reversible post-translational modification involving the transfer of an ADP-ribose from NAD+ by bacterial toxins and eukaryotic ADP-ribosyltransferases (ARTs) to arginine on an acceptor protein or peptide. ADP-ribosylarginine hydrolase 1 (ARH1) catalyzes the cleavage of the ADP-ribose-arginine bond, regenerating (arginine)protein. Arginine-specific mono-ADP-ribosylation catalyzed by bacterial toxins was first identified as a mechanism of disease pathogenesis. Cholera toxin ADP-ribosylates and activates the α subunit of Gαs, a guanine nucleotide-binding protein that stimulates adenylyl cyclase activity, increasing cyclic adenosine monophosphate (cAMP), and resulting in fluid",
+   "suggested_revision": "Either remove ADPRH from the mediating-enzyme set and restate the programme as an ASL-only arginine-synthesis signal, or recast it as a protein mono-ADP-ribosylation programme (ART1/ADPRH acting on P2X7 and other surface proteins), which is a different mechanism with a different read-out. Then test the remaining leg directly: macrophage-specific ASL knockdown with measurement of extracellular arginine and of CD8+ T-cell proliferation in the same lymphoid-rich stroma.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_orth_008",
+     "target_source_id": "HPA:ENSG00000126522",
+     "weakness_type": "database_edge_is_prior_mask_artefact",
+     "critique_summary": "Macrophage expression of ADPRH protein in spleen is offered as orthogonal corroboration, but expression of a nuclear protein de-ADP-ribosylase says nothing about free arginine; presence of the gene cannot rescue a mediator that acts on the wrong substrate."
+    },
+    {
+     "target_claim_id": "deep_causal_014",
+     "target_source_id": "OpenTargets:ENSG00000144843+ENSG00000126522+ENSG00000173612",
+     "weakness_type": "absence_of_records_read_as_support",
+     "critique_summary": "The entry is marked as supporting the mechanism while its own text states that no clinical candidate exists for ADPRH, ASL, GPRC6A, SLC38A4, SLC7A1, SLC7A2 or SLC7A3 in this indication, which is adverse rather than supportive."
+    }
+   ]
+  },
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "The only retrieved study that measures the ASS1/ASL route inside macrophages reports the opposite flux to the one the programme needs. Activated macrophages import extracellular arginine and export the citrulline they generate, with under two per cent retained for recycling through Ass1 and Asl; the pathway is described as a fail-safe that sustains the macrophage's own nitric oxide output once arginine is scarce, not as an export route that supplies neighbouring cells. On this evidence a macrophage carrying ASL is a net consumer of extracellular arginine, so a MEBOCOST edge drawn from macrophage ASL to CD8+ cationic amino acid transporters has the sign of the metabolite gradient reversed. The study is mouse mycobacterial infection biology at abstract depth, so it does not settle tumour macrophages, but it is the only direct measurement available and it points away from the specified direction.",
+   "severity": "MAJOR",
+   "source_id": "PMID:22980328",
+   "verbatim_quote": "Instead, we find that citrulline is exported from macrophages during early stages of NO production with <2% retained for recycling via the Ass1-Asl pathway.",
+   "source_passage": "due to cell and tissue toxicity. During infection, macrophages import extracellular arginine to synthesize NO, generating the byproduct citrulline. Accumulated intracellular citrulline is thought to fuel arginine synthesis catalyzed by argininosuccinate synthase (Ass1) and argininosuccinate lyase (Asl), which would lead to abundant NO production. Instead, we find that citrulline is exported from macrophages during early stages of NO production with <2% retained for recycling via the Ass1-Asl pathway. Later, extracellular arginine is depleted, and Ass1 expression allows macrophages to synthesize arginine from imported citrulline to sustain NO output. Ass1-deficient macrophages fail to salvage citrulline in arginine-scarce conditions, leading to their inability to control mycobacteria infection. Thus, extracellular arginine fuels rapid NO produc",
+   "suggested_revision": "Measure the sign before asserting it: stable-isotope tracing of citrulline to arginine in sorted tumour macrophages from non-small cell lung carcinoma, with extracellular arginine quantified in the lymphoid-rich stroma, to establish whether macrophages in this niche are net exporters or net importers of arginine. Until that is done, state the programme as 'macrophage arginine handling co-varies with CD8+ transporter expression', with the direction unresolved.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_008",
+     "target_source_id": "PMID:22980328",
+     "weakness_type": "opposite_functional_direction",
+     "critique_summary": "The claim is marked as supporting macrophage ASL as an arginine source while citing the paper that shows citrulline is exported and under two per cent recycled through Ass1 and Asl, and the paper frames extracellular arginine as fuel consumed by macrophages. The same sentence that is quoted calls the route a fail-safe for the macrophage's own nitric oxide, not a supply line to T cells."
+    },
+    {
+     "target_claim_id": "deep_lit_007",
+     "target_source_id": "PMID:28791021",
+     "weakness_type": "receiver_intrinsic_route_mistaken_for_sender",
+     "critique_summary": "ASS and ASL activity is placed inside the T cell in this source, which locates the only human evidence for the enzyme pair in the receiver rather than the sender, leaving no human study of macrophage ASL at all."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand",
+   "description": "The extracellular arginine pool in this tumour is contested by consumers that are larger and better evidenced than the proposed macrophage source, and one of them uses the very transporter the programme assigns to the receiver. KRAS-mutant non-small cell lung carcinoma cells silence ASS1, become arginine auxotrophs and depend on SLC7A1 to import extracellular arginine, and depleting SLC7A1 inhibits growth in organoid and xenograft models. SLC7A1 abundance in a CosMx field is therefore collinear with tumour-cell arginine demand, and the programme cannot separate a CD8+ receiver signal from a tumour-cell sink without cell-type-resolved deconvolution. The Phase A files add further competing sinks that are not macrophages: neutrophil-lineage ARG1 in human non-small cell lung carcinoma, cancer-associated fibroblast ARG2 in resected tumours, and, in breast cancer, cancer cells themselves as the primary arginine source. Systemic supply is a further uncontrolled upstream variable, since plasma arginine sets the baseline that any local enzyme modulates.",
+   "severity": "MAJOR",
+   "source_id": "PMID:38502865",
+   "verbatim_quote": "ASS1 suppression in KRAS-mutant NSCLC cells impaired the biosynthesis of arginine and rendered a dependency on the arginine transmembrane transporter SLC7A1 to import extracellular arginine.",
+   "source_passage": "itrulline, and thereby diverted the utilization of aspartate to pyrimidine synthesis to meet the high demand for DNA replication. Specifically, KRAS signaling facilitated a hypoacetylated state in the promoter region of the ASS1 gene in a histone deacetylase 3-dependent manner, which in turn impeded the recruitment of c-MYC for ASS1 transcription. ASS1 suppression in KRAS-mutant NSCLC cells impaired the biosynthesis of arginine and rendered a dependency on the arginine transmembrane transporter SLC7A1 to import extracellular arginine. Depletion of SLC7A1 in both patient-derived organoid and xenograft models inhibited KRAS-driven NSCLC growth. Together, these findings uncover the role of oncogenic KRAS in rewiring urea cycle metabolism and identify SLC7A1-mediated arginine uptake as a therapeutic vulnerability for treating KRAS-mutant NSCLC. Significance ASS1 deficiency is induc",
+   "suggested_revision": "Condition the receiver-intrinsic estimand on tumour-cell SLC7A1 and on KRAS status, and report the CD8+ transporter effect within strata of neighbouring tumour-cell density. Add a negative control niche with equal tumour density but low macrophage density, and test whether the CD8+ transporter signal survives adjustment for neutrophil and fibroblast arginase in the same 30 micrometre kernel.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_011",
+     "target_source_id": "PMID:38502865",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The competing-consumer reading is correct but is not carried through to the estimand: SLC7A1 signal in a mixed field is shared between tumour cells and T cells, which makes the programme's receiver read-out collinear with tumour-cell arginine demand."
+    },
+    {
+     "target_claim_id": "deep_lit_006",
+     "target_source_id": "PMID:26449889",
+     "weakness_type": "single_transporter_generalised",
+     "critique_summary": "SLC7A1 is the one transporter with direct T-cell perturbation evidence, and it is also the transporter with the strongest tumour-cell dependency, so the same gene carries both the receiver claim and the main confounder."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "Four of the six downstream sensor genes have no expression basis in CD8+ T cells, so the receiver module is mostly undetectable in the cell type to which it is assigned. SLC38A4 is reported as almost exclusively hepatic, and it is in any case a sodium-coupled neutral amino acid transporter rather than a cationic one. The programme's own orthogonal file records SLC7A2 as not detected in immune cells in Human Protein Atlas blood-cell data, with the same calls applying to SLC7A3, SLC38A4 and GPRC6A. AVPR2 sits on kidney collecting-duct principal cells. That leaves SLC7A1 as the only member with human T-cell evidence, and even that evidence is abstract depth from activated bulk CD4 and CD8 cells, not tumour-infiltrating CD8+ T cells in lymphoid-rich stroma. A programme whose receiver side reduces to one gene should not be scored as a six-gene module.",
+   "severity": "MAJOR",
+   "source_id": "PMID:39807482",
+   "verbatim_quote": "While SLC38A4 is almost exclusively expressed in the liver, SLC38A2 is expressed in every tissue.",
+   "source_passage": "le to generate ATP and encourage cell division. It was found that MYC promoted the growth of SLC1A5 cells, which are liver cancer cells [62]. SLC38A1 and SLC7A5 are required for YAP1/TAZ‐mediated mTORC1 activation and are crucial for the formation, expansion, and advancement of tumors in HCC [63]. In HCC, SLC38A1 expression was also elevated [64]. While SLC38A4 is almost exclusively expressed in the liver, SLC38A2 is expressed in every tissue. The activity of SLC38A2 gene is also increased in the liver healing. Additionally, SLC38A1 and SLC38A2 expression is upregulated in cancerous and precancerous liver tissues from cirrhosis and/or hepatitis patients, but it is downregulated in normal liver tissue from patients without HCC [65].",
+   "suggested_revision": "Report per-gene detection rates for AVPR2, GPRC6A, SLC38A4, SLC7A2 and SLC7A3 within CosMx-segmented CD8+ T cells in this niche, with negative-control cell types, before counting them as programme members. If only SLC7A1 is detected above background in CD8+ T cells, restate the programme as a single-transporter hypothesis and recompute the receiver-intrinsic effect on that gene alone.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_orth_010",
+     "target_source_id": "HPA:ENSG00000003989",
+     "weakness_type": "observational_misattribution_of_receiver",
+     "critique_summary": "The adverse Human Protein Atlas call is recorded for SLC7A2 and extended in passing to SLC7A3, SLC38A4 and GPRC6A, but the consequence, that most of the receiver set cannot be a T-cell arginine route, is not carried into the programme's membership."
+    },
+    {
+     "target_claim_id": "deep_orth_006",
+     "target_source_id": "PMID:26449889",
+     "weakness_type": "generalised_from_one_transporter",
+     "critique_summary": "Functional support exists for hCAT-1 only, in activated peripheral T cells at abstract depth, and the claim itself states that it says nothing for the other five genes; it cannot carry the module."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "AVPR2 is in the sensor set through a name collision, not a mechanism. Its agonist is arginine-vasopressin, a cyclic nonapeptide hormone, and the receptor governs body water homeostasis from the basolateral membrane of kidney collecting-duct principal cells; it does not bind or sense free L-arginine. This matters clinically because AVPR2 is the only programme gene with an approved-drug tractability bucket and the only one with clinical candidates, so the single piece of apparent clinical precedence for the whole programme (terlipressin and vasopressin) comes from unrelated pharmacology. It also carries a known liability in the direction of agonism: V2 receptor stimulation drives aquaporin-2 mediated water reabsorption and is the canonical mechanism of drug-induced hyponatraemia, a toxicity of particular concern in lung cancer, where the syndrome of inappropriate antidiuresis is common. Open Targets records no safety liability for AVPR2 in this programme's digest, which is an absence of records and not clearance.",
+   "severity": "MAJOR",
+   "source_id": "PMID:34020960",
+   "verbatim_quote": "The biological actions of arginine-vasopressin (AVP), a cyclic nonapeptide, are mediated through three G protein–coupled receptor (GPCR) subtypes, V1a, V1b, and V2 (1).",
+   "source_passage": "The biological actions of arginine-vasopressin (AVP), a cyclic nonapeptide, are mediated through three G protein–coupled receptor (GPCR) subtypes, V1a, V1b, and V2 (1). In addition, AVP is able to activate the related oxytocin (OT) receptor (OTR) (2). The V2 receptor (V2R) is mainly expressed at the basolateral membrane of principal cells of the kidney collecting ducts and governs the crucial physiological function of body water homeostasis (3). Binding of AVP to the V2R increases cyclic adenosine monophosphate (",
+   "suggested_revision": "Remove AVPR2 from the L-arginine sensor set, or justify it with direct evidence that free L-arginine activates V2 receptor signalling at physiological concentrations. Recompute the programme's tractability summary without AVPR2, which removes the only approved-drug bucket and the only clinical candidates, and state plainly that no member of the revised set has clinical precedence in non-small cell lung carcinoma.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OpenTargets:ENSG00000126895",
+     "weakness_type": "database_edge_is_prior_mask_artefact",
+     "critique_summary": "The entry is marked as supporting the mechanism on the strength of 13 clinical candidates, but terlipressin and vasopressin are peptide V2 receptor agonists for haemodynamic and antidiuretic indications and bear no relation to arginine sensing by CD8+ T cells; counting them inflates the programme's clinical precedence."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "The programme's only positive in-vivo read-out for the downstream prediction, that raising arginine availability raises CD8+ infiltration and control of tumour growth, comes from a subcutaneous mouse model given oral arginine plus citrulline with anti-PD-1, and it does not replicate cleanly. An independent mouse study, in a CT26 colon carcinoma model rather than a lung model, found that oral L-arginine supplementation alone did not affect tumour growth, with benefit appearing only as a tendency when combined with cyclophosphamide. On the clinical side, the first-in-human arginase inhibitor trial raised plasma arginine without producing attributable immune activation and without tumour ARG1 predicting response. Taken together the chain from arginine availability to clinical CD8+ benefit is unsupported at every step beyond a combination-dependent mouse effect, so the programme's functional prediction should not be presented as established.",
+   "severity": "MAJOR",
+   "source_id": "PMID:32426941",
+   "verbatim_quote": "Although supplementation of l‐arginine or l‐tryptophan alone did not affect the in vivo growth of CT26 tumors, l‐arginine supplementation showed a tendency to augment the antitumor effect of CP.",
+   "source_passage": "In this study, we examined the effect of supplementation of l‐arginine or l‐tryptophan on antitumor immunity using a CT26 carcinoma mouse model. Although supplementation of l‐arginine or l‐tryptophan alone did not affect the in vivo growth of CT26 tumors, l‐arginine supplementation showed a tendency to augment the antitumor effect of CP. CP with anti‐PD‐1 therapy tended to reduce the plasma levels of l‐arginine in CT26‐bearing mice, whereas l‐arginine supplementation restored them. In addition, l‐arginine supplementation significantly increased the proportions of tumor peptide‐specific CD8+ T cells in tumor‐draining lymph nodes and the number of cured mice treated with CP and anti",
+   "suggested_revision": "State the downstream prediction as conditional on combination treatment and test it where it is claimed: an orthotopic or autochthonous non-small cell lung carcinoma model with macrophage-restricted ASL perturbation, extracellular arginine measured in situ, and CD8+ proliferation as the primary read-out, rather than systemic supplementation with tumour volume as the read-out.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_014",
+     "target_source_id": "PMID:40809234",
+     "weakness_type": "in_vitro_to_clinical_gap",
+     "critique_summary": "A subcutaneous mouse model with systemic arginine and citrulline plus anti-PD-1, in which no macrophage enzyme, transporter or arginine concentration was measured, is the sole in-vivo support for the programme's functional direction, and an independent model reports no effect of arginine supplementation alone."
+    },
+    {
+     "target_claim_id": "deep_lit_005",
+     "target_source_id": "PMID:39886141",
+     "weakness_type": "clinical_null_understated",
+     "critique_summary": "The phase 1 null is reported but its force is not carried into the programme's promotion case: raising systemic arginine in patients, including a non-small cell lung carcinoma cohort, produced no attributable immune activation."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "If the programme were read as a target hypothesis, the direction of intervention on its sender enzyme is unsafe on the available mouse genetics. ARH1, the protein encoded by ADPRH, behaves as a tumour suppressor: knockout and heterozygous mice develop tumours spontaneously, and the tumours that arise show loss of heterozygosity and mutations that reduce ARH1 activity. Open Targets records no safety liability for ADPRH, which is an absence of records rather than evidence of safety, so the programme's tractability summary gives no warning of this. The severity is kept at MINOR because no intervention on ADPRH is proposed yet and the evidence is germline mouse genetics rather than pharmacology, but any promotion that names ADPRH as a handle must address it.",
+   "severity": "MINOR",
+   "source_id": "PMID:26029825",
+   "verbatim_quote": "Previously, we showed that ARH1-knockout and ARH1 heterozygous mice spontaneously developed tumors.",
+   "source_passage": "of the ADP-ribose moiety of nicotinamide adenine dinucleotide (NAD) to an acceptor with ADP-ribose-acceptor content determined by the activities of ADP-ribosyltransferases, which modify the acceptor, and ADP-ribose-acceptor hydrolase (ARH), which cleave the ADP-ribose-acceptor bond. ARH1 was discovered as an ADP-ribose(arginine)protein hydrolase. Previously, we showed that ARH1-knockout and ARH1 heterozygous mice spontaneously developed tumors. Further, ARH1-knockout and ARH1 heterozygous mouse embryonic fibroblasts (MEFs) produced tumors when injected into nude mice. In tumors arising in ARH1 heterozygous mice and MEFs, we found both loss of heterozygosity (LOH) of the ARH1 gene and ARH1 gene mutations. In the present report, we found that these mutant ARH1 genes encode proteins with re",
+   "suggested_revision": "Before ADPRH is carried forward as anything but a marker, check lung-tissue consequences of ARH1 loss and state in the dossier that ADPRH inhibition carries a tumour-suppressor liability in mouse genetics, so that the absence of Open Targets liability records is not read as clearance.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_014",
+     "target_source_id": "OpenTargets:ENSG00000144843+ENSG00000126522+ENSG00000173612",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The tractability entry reports no safety liability records for ADPRH and is marked as supporting the mechanism, while published mouse genetics show spontaneous tumour development on ARH1 loss."
+    }
+   ]
+  }
+ ],
+ "direction_corrections": {
+  "deep_lit_002": "Its own text states the effect runs through macrophage ARG1, an arginine-degrading enzyme that is not in the programme, and so documents a macrophage arginine sink rather than the specified ADPRH or ASL-mediated arginine signal to CD8+ T cells, with no CD8 read-out shown.",
+  "deep_lit_003": "The claim itself describes myeloid arginase as a competing arginine sink and states that ASL, ADPRH and the T-cell transporters were not tested, so it argues against the specified sender mechanism rather than for it.",
+  "deep_lit_004": "Restoration of T-cell proliferation by myeloid Arg1 deletion shows that the macrophage effect on T cells is arginine removal, the opposite sign to the specified macrophage-to-CD8 arginine signal, and the programme's enzymes were not involved.",
+  "deep_causal_004": "Marked as support although its own text concedes the mechanism is ARG1 rather than ASL or ADPRH and that no CD8 read-out was shown; macrophage ARG1 lowering local arginine is a sink, not the specified source.",
+  "deep_causal_008": "Marked as support while the cited study shows citrulline is exported from macrophages with under two per cent recycled through Ass1 and Asl, and frames extracellular arginine as consumed by macrophages, which reverses the direction of the specified edge.",
+  "deep_causal_013": "Marked as support although the 13 AVPR2 clinical candidates are vasopressin-peptide agonists unrelated to free L-arginine sensing, and the claim itself notes the record says nothing about which cell type carries the target.",
+  "deep_causal_014": "Marked as support although its own text states that no clinical candidate is recorded for any of these genes in this indication, which is an adverse finding for clinical precedence.",
+  "deep_orth_005": "Marked as support although the mouse evidence is for macrophage ARG1 depleting environmental arginine, a sink of the opposite sign to the specified ASL or ADPRH-mediated arginine signal, with no mediating T-cell read-out."
+ },
+ "status": "complete",
+ "agent_audit_trail": {
+  "agent_role": "adversarial_cross_examiner",
+  "conversation_id": "24_nsclc_arginine_mebocost_gp_B",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+  "queries_executed": [
+   "passages.py search: arginine supplementation promotes tumour growth",
+   "passages.py search: arginine vasopressin receptor 2 nonapeptide ligand",
+   "passages.py search: AVPR2 vasopressin V2 receptor kidney water reabsorption",
+   "passages.py search: GPRC6A osteocalcin ligand basic amino acids",
+   "passages.py search: SLC7A3 expression restricted testis brain",
+   "passages.py search: citrulline exported from macrophages not arginine",
+   "passages.py search: citrulline exported from macrophages retained for recycling Ass1-Asl",
+   "passages.py search: SLC38A4 exclusively expressed in the liver",
+   "passages.py search: ARH1 cleavage ADP-ribose-arginine bond regenerating arginine protein",
+   "passages.py search: higher SLC7A1 expression associated with poorer overall survival",
+   "passages.py search: ARH1 knockout heterozygous mice spontaneously developed tumors",
+   "passages.py search: KRAS mutant NSCLC ASS1 suppression dependency arginine transporter SLC7A1",
+   "passages.py search: arginine supplementation did not affect in vivo growth CT26",
+   "passages.py search: arginine vasopressin nonapeptide hormone binds V2 receptor collecting duct",
+   "passages.py search: V2 receptor activation water retention hyponatremia",
+   "passages.py add: PMID:34020960 PMID:34955900",
+   "ClinicalTrials.gov v2 query.intr=ADI-PEG 20 / pegargiminase / arginine / INCB001158 / pegzilarginase / terlipressin / vasopressin, query.cond=lung cancer, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 get_trial_details NCT03371979, NCT01266018, NCT03361228",
+   "Europe PMC search: TITLE:\"vasopressin V2 receptor\" AND OPEN_ACCESS:y",
+   "ClinicalTrials.gov v2 re-fetch (role B review): NCT03371979, NCT01266018, NCT03361228, NCT05616624, NCT03498222 fields NCTId,BriefTitle,OverallStatus,WhyStopped,Phase,EnrollmentCount,Condition,InterventionName",
+   "ClinicalTrials.gov v2 query.cond=non-small cell lung cancer with query.term=argininosuccinate lyase / ADPRH / SLC7A1 / arginine transporter / arginase inhibitor / pegzilarginase (all statuses)",
+   "ClinicalTrials.gov v2 query.term=INCB001158 (all statuses, all indications)",
+   "passages.py search: INCB001158 pembrolizumab non-small cell lung cancer cohort plasma arginine increased",
+   "sqlite re-verification of all eight verbatim_quote and source_passage pairs against fulltext.sqlite paragraphs"
+  ],
+  "era_strata": {
+   "2024_2026": 2,
+   "2019_2023": 4,
+   "pre_2019": 2
+  },
+  "claims_returned": 8,
+  "claims_rejected_by_self": 3,
+  "notes": "A predecessor in this role was cut off by a usage limit after writing this file with status partial; I reviewed every challenge, every direction correction and every quote in it, corrected what was wrong, and finalised it. Verification done in this run: all eight verbatim_quote and source_passage pairs were re-checked as exact substrings of a paragraph in fulltext.sqlite for their own source (challenges 2 to 8), and all five cited trial records were re-fetched from ClinicalTrials.gov v2. The trial facts hold exactly: NCT03371979 TERMINATED, whyStopped 'Study enrollment was halted early based on ongoing data monitoring; no efficacy analyses were performed', small cell lung cancer, 42 enrolled; NCT01266018 TERMINATED, 'Lack of efficacy in Cohort 2; slow enrollment in Cohort 1', small cell; NCT05616624 TERMINATED, 'Polaris has decided to close to accrual due to low enrollment', non-small cell and small cell; NCT03498222 WITHDRAWN at zero enrolment, 'Funder and IMP manufacturer withdrew support', non-small cell lung carcinoma; NCT03361228 TERMINATED, 'Study was terminated early based on emerging data with epacadostat and pembrolizumab', solid tumours. Of these, four stopped for business, accrual or strategy about another drug rather than for safety or futility; NCT01266018 is part futility in small cell disease; only NCT03371979 is a data-monitoring halt, and even there the registry does not state whether toxicity or futility drove it. Two substantive errors were corrected. First, challenge 1 asserted that every lung-cancer trial touching the arginine pool runs the opposite way and that the programme has no clinical precedent in either direction; that is wrong, because arginase inhibition raises arginine, which is the programme's own direction, and NCT02903914 (INCB001158 alone and with pembrolizumab) is recorded as completed with a non-small cell lung carcinoma monotherapy cohort and a non-small cell lung carcinoma pembrolizumab cohort, reported as a dose-dependent rise in plasma arginine with no attributable immune activation. The challenge now states the registry position accurately and is stronger for it. Second, challenge 2 said both Phase A workers marked their ADPRH claims as non-supporting; in fact the orthogonal worker marked deep_orth_008 as support, which that challenge already targets as a weak claim, so the sentence was corrected. Challenge 7 now names the non-replicating model as CT26 colon carcinoma rather than leaving the tumour type unsaid. No severity was changed and no challenge is a duplicate: challenges 2 and 3 share a category but attack different legs (ADPRH acting on protein-bound ADP-ribosylarginine, versus the measured direction of macrophage ASS1/ASL flux), and challenges 1 and 6 touch AVPR2 from different angles (clinical precedence counted in the sweep, versus the agonist being a nonapeptide hormone rather than free L-arginine). I independently judged the predecessor's decision not to raise a CRITICAL on mediator identity and I agree with it. A CRITICAL forces REJECT and should be reserved for evidence that refutes the hypothesis as specified. Here ADPRH is indefensible as a controller of free arginine, but ASL is a genuine arginine-synthesising enzyme, a MEBOCOST enzyme-to-metabolite edge is not inherently signed, and the only direct measurement of the macrophage ASS1/ASL route (PMID:22980328) is a single mouse infection study at abstract depth. The correct remedy is to drop ADPRH and AVPR2 and to measure the sign, which is REVISE, not REJECT. Direction corrections: I checked all 36 Phase A claims against the three files. The predecessor's eight corrections are right and complete on the own-text test. I considered and did not add deep_orth_008, whose affirmative content (ADPRH protein in spleen macrophages) does support sender-cell expression even though the same entry concedes the protein is nuclear and not shown to alter free arginine, and deep_causal_007, which is weak and indirect but does not contradict the specified direction; challenge 2 attacks both as weak claims instead. Two sources are split across files without being direction contradictions, and the adjudicator should know: PMID:30728077 is support in deep_lit_003 (now corrected) but adverse in deep_causal_003 and deep_orth_004, and PMID:28791021 is adverse in deep_lit_007 (macrophage ASL attribution) but support in deep_causal_006 (CD8 transporter), where the quoted sentence is the authors citing their own earlier paper rather than a finding of that study. PMID:38581685 is counted as support twice (deep_lit_012 and deep_orth_001) on the same quote, which inflates the independent-source count for macrophage-CD8 proximity. Three candidate challenges were rejected by self-check: a pan-cancer bulk prognosis contradiction (higher SLC7A1 with poorer survival, PMID:41507340), because bulk survival cannot be attributed to CD8+ T cells and the point is carried by the competing-consumer challenge; a challenge on CosMx 960-plex panel coverage of AVPR2, GPRC6A, SLC38A4 and SLC7A3, because the panel content cannot be verified from the inputs here; and a ninth challenge on the double-counted spatial source above, which would have exceeded the eight-challenge budget and is recorded here instead. CPTAC and PaxDb remain unavailable by network policy, so protein-level attribution in CD8+ T cells is a gap, not a negative result. Open Targets safety fields for every programme gene are absences of records, not clearances. No tool was refused by permissions in this run."
+ }
+}

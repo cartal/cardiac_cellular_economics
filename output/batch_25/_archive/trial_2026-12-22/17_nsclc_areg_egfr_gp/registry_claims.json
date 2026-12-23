@@ -1,0 +1,99 @@
+{
+  "causal_claims": [
+    {
+      "source_type": "database",
+      "source_id": "OmniPath:interactions/AREG",
+      "title": "OmniPath ligand-receptor edges for AREG (license=commercial)",
+      "claim_text": "OmniPath (license=commercial) holds 5 directed edges from AREG to the programme receptors; 3 are stimulatory (EGFR, ERBB2, MMP9) and 2 carry no sign (EGFR_ERBB2, ERBB3). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.",
+      "verbatim_quote": "AREG\tEGFR\tligand_to_receptor\tTrue\tFalse\t21",
+      "source_passage": "OmniPath interactions (license=commercial), directed edges from the programme ligand to the programme receptors (prefetch.json omnipath_edges):\nsource_genesymbol\ttarget_genesymbol\tkind\tis_stimulation\tis_inhibition\tcuration_effort\nAREG\tEGFR\tligand_to_receptor\tTrue\tFalse\t21\nAREG\tERBB2\tligand_to_receptor\tTrue\tFalse\t3\nAREG\tERBB3\tligand_to_receptor\tFalse\tFalse\t5\nAREG\tEGFR_ERBB2\tligand_to_receptor\tFalse\tFalse\t2\nAREG\tMMP9\tligand_to_receptor\tTrue\tFalse\t2",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.3,
+      "target_genes": [
+        "AREG",
+        "EGFR",
+        "EGFR_ERBB2",
+        "ERBB2",
+        "ERBB3",
+        "MMP9"
+      ],
+      "target_cell_types": [],
+      "circularity_flag": "PRIOR_RECOVERY"
+    },
+    {
+      "source_type": "signor",
+      "source_id": "SIGNOR-34748",
+      "title": "SIGNOR 4.0 causal interaction EGFR -> ERBB3 (PMID:7929151)",
+      "claim_text": "SIGNOR 4.0 records 35 curated directed edges among the programme genes, for example EGFR to ERBB3 (up-regulates). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.",
+      "verbatim_quote": "The erbb3 protein which possesses little or no intrinsic protein tyrosine kinase activiity is phosphorylated by the activated egf receptor protein tyrosine kinase on tyrosine residues within the yxxm sequence motif",
+      "source_passage": "SIGNOR 4.0 record SIGNOR-34748 | regulator: EGFR | target: ERBB3 | mechanism: phosphorylation | effect: up-regulates | cell: BTO:0000150 | PMID 7929151 | curated sentence: The erbb3 protein which possesses little or no intrinsic protein tyrosine kinase activiity is phosphorylated by the activated egf receptor protein tyrosine kinase on tyrosine residues within the yxxm sequence motif. These phosphorylated tyrosine residues interact with the p85 regulatory subunit of pi 3-kinase, which could result in the activation of the p110 catalytic subunit via a conformational mechanism.",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.3,
+      "target_genes": [
+        "AREG",
+        "EGFR",
+        "ERBB2",
+        "ERBB3"
+      ],
+      "target_cell_types": [],
+      "circularity_flag": "PRIOR_RECOVERY"
+    },
+    {
+      "source_type": "opentargets",
+      "source_id": "OpenTargets:ENSG00000146648",
+      "title": "Open Targets Platform: EGFR tractability and clinical candidates",
+      "claim_text": "EGFR has 82 clinical candidates (TESEVATINIB, AFATINIB, CETUXIMAB SAROTALOCAN, BRIGATINIB, LAZERTINIB, IMGATUZUMAB, AFATINIB DIMALEATE, AZD-3759, EPITINIB, PANITUMUMAB, FUTUXIMAB, LAPATINIB, DULIGOTUZUMAB, PELITINIB, PIMURUTAMAB, SAPITINIB, LAZERTINIB MESYLATE, CANERTINIB DIHYDROCHLORIDE, BMS-690514, ROCILETINIB, TUXOBERTINIB, PYROTINIB, NERATINIB, NAQUOTINIB, OLMUTINIB, ERLOTINIB, CUDC-101, NAZARTINIB, ZALUTUMUMAB flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+      "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=82",
+      "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). EGFR (epidermal growth factor receptor, ENSG00000146648): tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=82: RUSERONTINIB (PHASE_3; in this indication: False), TESEVATINIB (PHASE_3; in this indication: True), AFATINIB (PHASE_4; in this indication: True), CETUXIMAB SAROTALOCAN (APPROVAL; in this indication: True), MDX-447 (PHASE_1; in this indication: False), ALLITINIB (PHASE_1; in this indication: False), BRIGATINIB (APPROVAL; in this indication: True), LAZERTINIB (APPROVAL; in this indication: True), IMGATUZUMAB (PHASE_2; in this indication: True), AFATINIB DIMALEATE (APPROVAL; in this indication: True), THELIATINIB (PHASE_1; in this indication: False), AZD-3759 (PHASE_2_3; in this indication: True); safety liabilities recorded: 20",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.5,
+      "target_genes": [
+        "EGFR"
+      ],
+      "target_cell_types": []
+    },
+    {
+      "source_type": "opentargets",
+      "source_id": "OpenTargets:ENSG00000141736",
+      "title": "Open Targets Platform: ERBB2 tractability and clinical candidates",
+      "claim_text": "ERBB2 has 48 clinical candidates (CANERTINIB DIHYDROCHLORIDE, PERTUZUMAB, DACOMITINIB, ZANIDATAMAB, TRASTUZUMAB EMTANSINE, TUCATINIB, MUBRITINIB, DISITAMAB VEDOTIN, LAPATINIB, BMS-690514, CANERTINIB, DACOMITINIB ANHYDROUS, AFATINIB, POZIOTINIB, TUXOBERTINIB, TRASTUZUMAB, CUDC-101, NERATINIB, TESEVATINIB, PYROTINIB, TRASTUZUMAB DERUXTECAN, SAPITINIB, TARLOXOTINIB flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+      "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Literature, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=48",
+      "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). ERBB2 (erb-b2 receptor tyrosine kinase 2, ENSG00000141736): tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Literature, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=48: MM-111 (PHASE_2; in this indication: False), KBP5209 (PHASE_1; in this indication: False), LAPATINIB DITOSYLATE (APPROVAL; in this indication: False), CANERTINIB DIHYDROCHLORIDE (PHASE_2; in this indication: True), PERTUZUMAB (PHASE_4; in this indication: True), MASOPROCOL (APPROVAL; in this indication: False), DACOMITINIB (APPROVAL; in this indication: True), ZANIDATAMAB (APPROVAL; in this indication: True), TRASTUZUMAB EMTANSINE (PHASE_4; in this indication: True), TUCATINIB (APPROVAL; in this indication: True), MUBRITINIB (PHASE_1; in this indication: True), TAK-285 (PHASE_1; in this indication: False); safety liabilities recorded: 3",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.5,
+      "target_genes": [
+        "ERBB2"
+      ],
+      "target_cell_types": []
+    },
+    {
+      "source_type": "opentargets",
+      "source_id": "OpenTargets:ENSG00000065361",
+      "title": "Open Targets Platform: ERBB3 tractability and clinical candidates",
+      "claim_text": "ERBB3 has 17 clinical candidates (PATRITUMAB DERUXTECAN, DULIGOTUZUMAB, VANDETANIB, ZENOCUTUZUMAB, POZIOTINIB, SERIBANTUMAB, LUMRETUZUMAB, ISTIRATUMAB, PATRITUMAB, SAPITINIB, TARLOXOTINIB flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+      "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=17",
+      "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). ERBB3 (erb-b2 receptor tyrosine kinase 3, ENSG00000065361): tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=17: PATRITUMAB DERUXTECAN (APPROVAL; in this indication: True), AV-203 (PHASE_1; in this indication: False), DULIGOTUZUMAB (PHASE_2; in this indication: True), VANDETANIB (PHASE_4; in this indication: True), ZENOCUTUZUMAB (APPROVAL; in this indication: True), POZIOTINIB (PHASE_3; in this indication: True), KBP5209 (PHASE_1; in this indication: False), SERIBANTUMAB (PHASE_2; in this indication: True), MM-111 (PHASE_2; in this indication: False), LUMRETUZUMAB (PHASE_1_2; in this indication: True), AMG-888 (PHASE_1; in this indication: False), CDX-3379 (PHASE_2; in this indication: False); safety liabilities recorded: 0",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.5,
+      "target_genes": [
+        "ERBB3"
+      ],
+      "target_cell_types": []
+    },
+    {
+      "source_type": "opentargets",
+      "source_id": "OpenTargets:ENSG00000109321+ENSG00000100985",
+      "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates",
+      "claim_text": "AREG, MMP9 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.",
+      "verbatim_quote": "tractability SM [Druggable Family]; AB [GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Small Molecule Binder]",
+      "source_passage": "Open Targets Platform v4 target record (drugAndClinicalCandidates; disease context non-small cell lung carcinoma EFO:0003060). AREG (amphiregulin, ENSG00000109321): tractability SM [Druggable Family]; AB [GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Small Molecule Binder]; clinical candidates n=0: none; safety liabilities recorded: 0 MMP9 (matrix metallopeptidase 9, ENSG00000100985): tractability SM [Advanced Clinical, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Half-life Data, Small Molecule Binder]; clinical candidates n=5: REBIMASTAT (PHASE_3; in this indication: True), AZD-1236 (PHASE_2; in this indication: False), ANDECALIXIMAB (PHASE_3; in this indication: True), CTS-1027 (PHASE_2; in this indication: False), MARIMASTAT (PHASE_3; in this indication: True); safety liabilities recorded: 2",
+      "retrieval_depth": "registry_record",
+      "confidence": 0.5,
+      "target_genes": [
+        "AREG",
+        "MMP9"
+      ],
+      "target_cell_types": []
+    }
+  ]
+}

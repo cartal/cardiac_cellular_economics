@@ -1,0 +1,220 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The one randomised trial that selected patients on the ligand itself, SHERLOC, was stopped by the sponsor on interim efficacy results that the final analysis confirmed, in heregulin-positive non-small cell lung cancer (153 patients). In breast cancer the matching heregulin-selected trial, SHERBOC (NCT03241810, seribantumab plus fulvestrant in heregulin-positive, HR-positive, HER2-negative metastatic disease with central in-situ hybridisation screening), closed after only 22 of the planned accrual and never reached its progression-free survival analysis, and the HER3 antibody patritumab with trastuzumab and paclitaxel in HER2-positive metastatic breast cancer (NCT01512199) stopped at 29 patients. Phase A reads Open Targets clinical precedence for ERBB3 as support for the axis (deep_causal_011), but every completed, adequately powered read-out of blocking ligand-driven ERBB3 signalling in a ligand-selected population is either negative or absent. This weakens the translational claim without refuting the biology, because the failures test a drug and a dosing window rather than the existence of fibroblast to epithelial NRG1 signalling.",
+      "severity": "MAJOR",
+      "source_id": "NCT02387216",
+      "verbatim_quote": "Based on the preliminary results seen during interim analysis, which were confirmed in the final analysis, the Sponsor terminated the study",
+      "source_passage": "NCT02387216 SHERLOC: A Phase 2 Study of MM-121 in Combination With Docetaxel Versus Docetaxel Alone in Patients With Heregulin Positive, Locally Advanced or Metastatic Non-Small Cell Lung Cancer (Merrimack Pharmaceuticals Inc.). Overall status: TERMINATED. Why stopped: Based on the preliminary results seen during interim analysis, which were confirmed in the final analysis, the Sponsor terminated the study. Enrolment: 153 (ACTUAL). Interventions: MM-121, Docetaxel.",
+      "suggested_revision": "State the programme as a tumour-biology hypothesis about paracrine signalling, not as a therapeutic rationale. If a clinical claim is wanted, require evidence from a trial that selected on stromal NRG1 in situ (not bulk or mixed stromal and tumour heregulin), and note that SHERBOC closed before any efficacy read-out, so the breast cancer question is unanswered rather than answered negatively.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "ENSG00000065361",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Open Targets clinical precedence for ERBB3 counts candidates, not outcomes, and the claim does not record that the ligand-selected trials of this exact axis were stopped on interim efficacy (SHERLOC) or abandoned before read-out (SHERBOC). Counting candidates in breast cancer overstates validation of the NRG1 arm, for which Open Targets itself lists no clinical candidate."
+        },
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:28725482",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Phase A records the unselected seribantumab failure but presents the heregulin-high subset as a rescue; the registry shows that the prospective test of that subset hypothesis in breast cancer never completed, so the subset finding remains exploratory and unreplicated."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "Collinearity on the sender side is not controlled. The same fibroblast activation step that raises NRG1 in the endocrine-resistance work also raises HBEGF, and the atlas-level signal in that study is fibroblast to cancer cell ERBB communication through various receptors, not NRG1 to ERBB3 specifically. ERBB4, which the programme lists as a receiver, has at least seven ligands. So the correlation that put NRG1 in this gene programme may be a marker of a broadly activated mesenchymal fibroblast state that supplies several ERBB ligands at once, and nothing in Phase A separates NRG1 from HBEGF, NRG2, NRG3, NRG4, betacellulin or epiregulin as the operative signal.",
+      "severity": "MAJOR",
+      "source_id": "PMID:40341770",
+      "verbatim_quote": "In all six patient-derived populations, TGFβ 1β1 -primed fibroblasts upregulated both neuregulin-1 (NRG1) and human basic epidermal growth factor (HBEGF) (Fig. 3E).",
+      "source_passage": "orphology of mesenchymal fibroblasts in all TGFββ1 primed patient-derived fibroblast populations but not in the unprimed controls (Fig. 3D) (Rogers et al, 2022) (Fig. EV4A). Using qPCR, we also showed that primed patient-derived fibroblasts and MRC5 fibroblast cell lines have increased EMT and fibrosis markers under TGFββ1 treatment (Fig. EV4B,C). In all six patient-derived populations, TGFβ 1β1 -primed fibroblasts upregulated both neuregulin-1 (NRG1) and human basic epidermal growth factor (HBEGF) (Fig. 3E). Together these experimental results align with the patient analyses and indicates that the growth ligands predicted to drive ERBB-dependent proliferation of resistant patient cancer cells can be produced by highly mesenchymal fibroblasts.",
+      "suggested_revision": "Run a ligand-competition experiment: fibroblast conditioned medium with NRG1 neutralised alone, HBEGF neutralised alone and both neutralised, reading phospho-HER3 and phospho-EGFR in the epithelial partner, so the NRG1-specific fraction of the effect is quantified. In the spatial data, test whether the fibroblast to epithelial neighbourhood is better explained by NRG1 or by a multi-ligand fibroblast activation score, and report the partial contribution of NRG1 after conditioning on HBEGF.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:40341770",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The claim cites co-upregulation of NRG1 and HBEGF and then reads it as support for an NRG1 axis; the experiment blocked the ERBB pathway as a whole, which cannot attribute the effect to NRG1."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:40341770",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Described as experimental causal support for the fibroblast ligand source, but the causal manipulation is TGFB1 priming of fibroblasts and pan-ERBB inhibition, neither of which isolates NRG1."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:40341770",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The atlas claim quotes increased fibroblast-to-cancer ERBB communication via various ERBB receptors and is tagged to five programme genes; module recurrence at ERBB-family level is not recurrence of the NRG1 to ERBB3 programme."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The sender label is not exclusive, and in at least one breast cancer model the direction of the same ligand-receptor pair is reversed. Breast tumour-initiating cells make NRG1 themselves in HER2-low and triple-negative tumours, NRG1 is reported as expressed in most breast cancers, and in a transendothelial migration model NRG1 comes from the tumour cells while ERBB3 sits on macrophages, so epithelium is the sender and a myeloid cell the receiver. Phase A has the autocrine lapatinib-resistance paper and the tumour-initiating-cell abstract on the adverse list but still rests the sender attribution on CAF-versus-normal-fibroblast comparisons and on stromal-versus-epithelial bulk compartments, neither of which excludes a substantial epithelial or myeloid contribution in the same tumour.",
+      "severity": "MAJOR",
+      "source_id": "PMID:29636067",
+      "verbatim_quote": "Neuregulin (NRG1) produced by tumor cells binds to ErbB3 on macrophages, stimulating production of the Notch ligand jagged 1 (JAG1).",
+      "source_passage": "uced the production of JAG1, and that knockout of JAG1 in macrophages led to an inhibition of macrophage-stimulated iTEM. This led to a model for macrophage-enhanced iTEM in which NRG1 produced by tumor cells binds to ErbB3 on macrophages and induces expression of JAG1, which in turn enhances tumor cell intravasation (Fig. 6).Fig. 6Proposed model. Neuregulin (NRG1) produced by tumor cells binds to ErbB3 on macrophages, stimulating production of the Notch ligand jagged 1 (JAG1). JAG1 in turn binds to Notch on tumor cells, stimulating intravasation",
+      "suggested_revision": "Quantify the per-cell-type share of NRG1 transcript in the same specimens that defined the programme, reporting the fibroblast fraction against epithelial, myeloid and endothelial fractions rather than a fibroblast-versus-normal-fibroblast contrast. Where the platform panel omits NRG1, say that the sender attribution is inherited from other datasets. Reciprocally, report the ERBB3 share in macrophages, because an epithelial receiver cannot be assumed from a stromal-versus-epithelial split alone.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:41476674",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "Higher NRG1 in CAFs than in paired normal fibroblasts shows that fibroblasts upregulate NRG1, not that fibroblasts are the dominant source in the tumour; the comparison never includes the tumour epithelium of the same specimens."
+        },
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:33692466",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "Laser-capture stroma-versus-epithelium bulk comparison is compartment level; stromal compartments also contain macrophages and endothelium, both reported to carry this axis, so it cannot localise NRG1 to fibroblasts."
+        },
+        {
+          "target_claim_id": "deep_lit_012",
+          "target_source_id": "PMID:34385295",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "Abstract-depth claim; the clinical component scores stromal and/or tumour cell NRG1 immunohistochemistry without separating the two, so it cannot support a fibroblast-specific sender."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The programme was called on a 10x Xenium targeted breast panel, but no retrieved spatial study demonstrates this module on that platform. In the only cell-resolved spatial mapping paper in the index, the Xenium panel carried ERBB2, TACSTD2, MUC1 and EGFR and not ERBB3 or NRG1, so the receiver receptor localisation rests on a single whole-transcriptome CosMx specimen, the ligand is not measured spatially at all, and the one programme receptor that was on the Xenium panel behaved against the programme: EGFR was highest in myoepithelial cells in both specimens and was not tumour restricted. Three Phase A claims lean on this paper as spatial or orthogonal corroboration of an epithelial receiver.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42863323",
+      "verbatim_quote": "EGFR was highest in myoepithelial cells in both Xenium specimens, showing that tumor restriction cannot be assumed for every target.",
+      "source_passage": "ecurred in both Xenium specimens and on a second imaging platform. The invasive ductal carcinoma specimen came from a different patient, but the public metadata did not establish patient-level independence for the reference block. The evidence therefore represents recurrence across three specimens and two platforms, not three independent patients. EGFR was highest in myoepithelial cells in both Xenium specimens, showing that tumor restriction cannot be assumed for every target. B7-H3 and PSMA were absent from the targeted panel, so their localization remains based on the discovery specimen.",
+      "suggested_revision": "Check whether NRG1 and ERBB3 are probes on the actual panel used for this programme; if NRG1 is absent, the sender arm of the programme is unmeasured on the generating platform and should be declared as such. Then test the module in situ by measuring fibroblast to epithelial neighbour enrichment for NRG1-high fibroblasts with a distance-matched permutation null, and treat the EGFR and myoepithelial result as a warning that programme receptors can be enriched in a non-receiver compartment.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_013",
+          "target_source_id": "PMID:42863323",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Cited as placing ERBB3 in tumour epithelium consistent with the receiver, but the ERBB3 result comes from one CosMx specimen that is not patient-level independent of the reference block, and the paper's own Xenium result contradicts the EGFR leg."
+        },
+        {
+          "target_claim_id": "deep_causal_005",
+          "target_source_id": "PMID:42863323",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "A localisation observation is used inside a causal file; co-location of a receptor with the receiver cell type is not evidence for the directed ligand-to-receptor step, and the ligand was not profiled."
+        },
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:42863323",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "Offered as programme-as-module spatial recurrence although the module's ligand and its main receptor were not jointly measured in any one spatial specimen."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The ERBB4 arm of the receptor list points the wrong way. NRG1 acting on the HER4 JMa/CYT1 isoform releases the HER4 intracellular domain into mitochondria and causes cell death, the cytosolic intracellular domain carries a BH3-only domain and is linked to better patient survival, and in an aromatase-inhibitor-treated ER-positive cohort HER4-positive tumours trended towards improved rather than impaired outcome. A gene programme that groups ERBB4 with ERBB2 and ERBB3 as a pro-tumour receiver set therefore mixes opposing functional directions, and the correlation that put ERBB4 in the programme may reflect shared ligand binding rather than shared output.",
+      "severity": "MAJOR",
+      "source_id": "PMID:30458882",
+      "verbatim_quote": "In AI-treated patients we found a trend towards an improved (rather than to an impaired) course and outcome of disease in HER4-positive patients.",
+      "source_passage": "In AI-treated patients we found a trend towards an improved (rather than to an impaired) course and outcome of disease in HER4-positive patients. Notably, this trend is in reverse to the negative significant effect of HER4 in TAM-treated patients and might be explained by the absence (or reduced systemic level) of estrogen in AI-treated women. A reduced presence of ER might entail a pronounced accumulation of 4ICD in the cytoplasm where it induces a rather tumor-suppressive effect by a pro-",
+      "suggested_revision": "Split the receptor list by functional direction and report ERBB4 separately, at isoform resolution (JMa versus JMb, CYT1 versus CYT2) where the platform allows, rather than scoring it as part of one pro-growth receiver module. If the programme is retained as called, state that the ERBB4 member is directionally unresolved and that part of the published ERBB4 literature in breast cancer associates it with longer survival.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_014",
+          "target_source_id": "PMID:32415868",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Phase A downgrades this to non-breast cell lines, but the same paper reports the experiment in transfected BT549 triple-negative breast cells and ties it to better survival with high cytosolic 4ICD, so the opposite direction is not confined to other tissues."
+        },
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "PMID:32415868",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Recorded as isoform dependence only; an independent clinical cohort shows the same direction, which makes the ERBB4 membership of the programme a specification problem rather than a caveat."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The integrin and FAK members of the receptor list have almost no evidence behind them in this disease. ITGAV and ITGB3 rest on a single 2010 binding study retrieved at abstract depth, in a non-breast system, which is also the source of the OmniPath NRG1 to ITGAV_ITGB3 edge that the prior mask contributed, so the support is close to prior recovery; the only breast cancer data retrieved for these genes show no survival association, in analyses the authors themselves call exploratory. PTK2 support is a 2005 receptor-overexpression cell model, and Open Targets lists no breast cancer clinical candidate for PTK2, ITGAV or ITGB3 while flagging tumour promotion and QT prolongation for PTK2. Four of the seven mediating receptors are therefore carried by the programme without disease-relevant evidence.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42938825",
+      "verbatim_quote": "whereas ITGAV and ITGB3 showed no significant associations",
+      "source_passage": "C cohort. These survival data should not be interpreted as direct validation of the specific 3D phenotypes observed in shERβ MDA-MB-231 and Hs578T cells. Rather, they indicate that the clinical relevance of these genes may depend on breast cancer subtype and may differ from their context-dependent role in ECM sensing within experimental 3D models. Additional exploratory Kaplan–Meier analyses of overall survival suggested that high ITGB1 expression was associated with poorer prognosis in TNBC patients (HR = 3.26, p = 0.015), whereas ITGAV and ITGB3 showed no significant associations. No significant associations were observed for these integrins in the ER+/PR+ cohort. However, these analyses were not included in the main results due to the relatively limited number of patients, particularly in the TNBC cohort, and the associated uncertainty in the survival estimates. Therefore, these observations should be interpreted cautiousl",
+      "suggested_revision": "Restrict the programme's claimed receiver arm to ERBB2 and ERBB3, and list EGFR, ERBB4, ITGAV, ITGB3 and PTK2 as unverified members. If the integrin arm is to be kept, it needs a direct test in breast tissue: NRG1 pull-down or proximity ligation with alphaV beta3 in breast epithelium, and a phospho-HER3 read-out under integrin blockade, rather than a 2010 abstract in another system.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_010",
+          "target_source_id": "PMID:20682778",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Abstract-depth binding affinity from a non-breast system is the only support for two of the seven receptors, and it is the same PMID behind the OmniPath integrin edges, so it mostly recovers the prior mask."
+        },
+        {
+          "target_claim_id": "deep_lit_009",
+          "target_source_id": "PMID:16275754",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "A 2005 receptor-overexpression transformation assay in non-breast cells is carried as support for PTK2 as a downstream effector in invasive breast carcinoma."
+        },
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "PMID:16275754",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Same source used for the directed ERBB to PTK2 step; the model system is acknowledged in the claim text yet the confidence assigned is not reduced to match a single non-human-breast cell model."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "Dependence on this axis is compensable, so the programme should not be read as a non-redundant requirement of the receiver cell. In the circulating-tumour-cell organoid work that Phase A cites as support for the NRG1 to ERBB3 arm, FGFR1 upregulation substitutes for NRG1 after treatment, the later timepoint grows better without NRG1 than the earlier one, and FGFR1 rose in patients treated with HER2 or HER3 pathway inhibitors. Taken with the finding that patritumab deruxtecan activity does not track baseline ERBB3, this means neither ligand availability nor receptor level predicts the state of the pathway in a given tumour.",
+      "severity": "MINOR",
+      "source_id": "PMID:39753722",
+      "verbatim_quote": "These data show the relevance of the NRG1–HER3 and FGF–FGFR1 compensatory mechanism in longitudinal samples, suggesting FGFR1 upregulation as a potential escape mechanism of BC cells that develop treatment resistance (Fig. 6j).",
+      "source_passage": "eased after alpelisib treatment (t2; Fig. 6g), which correlated with an enrichment of the FGFR1 activation signature (Fig. 6h). We then functionally linked the increased expression of FGFR1 with a reduction of NRG1 dependency. As shown in Fig. 6i, CTC1106 t2 showed a significantly stronger clonogenic ability in the absence of NRG1 than CTC1106 t1. These data show the relevance of the NRG1–HER3 and FGF–FGFR1 compensatory mechanism in longitudinal samples, suggesting FGFR1 upregulation as a potential escape mechanism of BC cells that develop treatment resistance (Fig. 6j).",
+      "suggested_revision": "Phrase the programme's functional claim as a context-dependent growth input rather than a dependency, and when scoring the module in a tumour, condition on FGFR1 pathway activity in the receiver cell. A useful counter-experiment is to withdraw fibroblast NRG1 in treatment-naive and post-progression epithelial models from the same patient and compare the growth deficit.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_004",
+          "target_source_id": "PMID:39753722",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Cited as NRG1-HER3 being required for survival and growth, with NRG1 supplied in the medium; the same paper shows the requirement is lost once FGFR1 rises, so it is conditional, and no fibroblast is present in the system."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:38992028",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Phase A already marks this adverse; it should also be read as evidence that receiver-side ERBB3 level is an unreliable proxy for activity of the programme, which affects how the module is scored in spatial data."
+        }
+      ]
+    }
+  ],
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "06_hbc_nrg1_erbb3_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "HBEGF rather than NRG1 drives ERBB activation",
+      "NRG1 expressed by macrophages endothelial cells not fibroblasts",
+      "ERBB4 high expression favourable prognosis breast cancer survival",
+      "EGFR highest in myoepithelial cells not tumour restricted Xenium",
+      "NRG1 autocrine produced by tumour cells themselves self-renewal",
+      "neuregulin ERBB2 cardiomyocyte cardiotoxicity heart",
+      "ERBB3 low expression basal-like triple negative subtype",
+      "NRG1 not included in the Xenium panel targeted panel limitation",
+      "heregulin positive patient selection did not improve outcome",
+      "NRG1 expression low or undetectable in breast tumour stroma",
+      "HER3 blockade feedback compensation FGFR1 escape",
+      "ERBB4 activated by multiple ligands betacellulin epiregulin HBEGF",
+      "ITGAV and ITGB3 showed no significant associations Kaplan-Meier overall survival",
+      "ClinicalTrials.gov v2 intervention=seribantumab OR patritumab OR lumretuzumab OR elgemtumab OR MM-121 OR MM-111 OR GSK2849330 OR AV-203 OR CDX-3379, status TERMINATED/WITHDRAWN/SUSPENDED (15 trials)",
+      "ClinicalTrials.gov v2 condition=breast cancer, intervention=defactinib OR GSK2256098 OR PF-562271 OR VS-6063 OR VS-4718 OR cilengitide OR abituzumab OR intetumumab OR etaracizumab, status TERMINATED/WITHDRAWN/SUSPENDED (0 trials)",
+      "ClinicalTrials.gov v2 record fetch NCT03241810, NCT01512199, NCT02387216, NCT04383210"
+    ],
+    "era_strata": {
+      "2024_2026": 3,
+      "2019_2023": 2,
+      "pre_2019": 2
+    },
+    "claims_returned": 7,
+    "claims_rejected_by_self": 3,
+    "notes": "Seven challenges, none CRITICAL. I judged that none of the adverse material genuinely refutes the hypothesis that fibroblasts signal to epithelium through NRG1 in invasive breast carcinoma; it complicates the programme in four ways: the sender is not exclusive, the ligand is collinear with HBEGF, four of the seven listed receptors are unsupported or directionally opposed, and the module has never been shown on the platform that generated it. The clinical record is adverse to the therapeutic reading only. The ligand-selected trials were SHERLOC in heregulin-positive NSCLC (NCT02387216, terminated on interim efficacy confirmed at final analysis, 153 patients) and SHERBOC in heregulin-positive HR-positive HER2-negative metastatic breast cancer (NCT03241810, terminated at 22 enrolled, why stopped a business decision, no progression-free survival analysis); also terminated: NCT01512199 patritumab with trastuzumab and paclitaxel in HER2-positive metastatic breast cancer at 29 enrolled (why stopped: improved, different standard of care caused business decision to terminate), NCT04383210 CRESTONE seribantumab in NRG1-fusion solid tumours at 54 enrolled (business decision), NCT02134015 phase 3 patritumab with erlotinib in NSCLC, NCT02633800, NCT02143622 LJM716, NCT03254927 and NCT03580382 CDX-3379, NCT01774851 MM-111, NCT05620914 patritumab deruxtecan in brain metastases (withdrawn, 0 enrolled). Mortality in SHERBOC (10 deaths of 11 in each arm) is symmetric between arms in advanced disease and I did not treat it as a safety signal. The sweep of ClinicalTrials.gov v2 for the integrin and FAK arms (defactinib, GSK2256098, PF-562271, VS-6063, VS-4718, cilengitide, abituzumab, intetumumab, etaracizumab) in breast cancer returned no terminated, withdrawn or suspended trial, consistent with Open Targets listing no breast cancer clinical candidate for ITGAV, ITGB3 or PTK2; absence of trials is a precedence gap, not evidence. Dropped three candidate challenges for lack of a retrieved quote or relevance: (1) on-target cardiac liability of blocking NRG1-ERBB signalling in cardiomyocytes, for which the index returned no usable sentence and which I would not assert from memory; (2) the HER2-therapy trial list in the digest, which tests a drug class and not this axis; (3) an NRG1 promoter-methylation argument (PMID:36707514), which shows an epithelial NRG1 source but duplicates the attribution challenge. I did not re-run the prefetched OmniPath, SIGNOR or Open Targets queries. No tool was refused by permissions. Scratch files are under /tmp/06_hbc_nrg1_erbb3_gp_B; no git command was run and nothing else in the repository was changed."
+  }
+}

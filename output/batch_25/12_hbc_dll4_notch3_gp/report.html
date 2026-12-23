@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: DLL4_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: DLL4_ligand_receptor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 4 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Endothelial</code> &rarr;
+            <code>DLL4 / NOTCH1, NOTCH2, NOTCH3, NOTCH4</code> &rarr;
+            <code>Fibroblast</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">5 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">8 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>f911f408069293...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (5 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (8)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: DLL4_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: FB-Endo   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: f911f4080692</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Endothelial (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Fibroblast (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Endothelial (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Endothelial</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">DLL4</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">DLL4 -&gt; NOTCH1 / NOTCH2 / NOTCH3 / NOTCH4</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety:</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  Pharmacological Notch-pathway blockade has</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  already been taken into exactly thi...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  receptor arm of the programme has one</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  randomised clinical test and it was ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Fibroblast</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">NOTCH1</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">NOTCH2</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">NOTCH3</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=0.95 (p=0.0014), Progression rho=0.63 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (5)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: FB-Endo <code>xenium_human_breast_cancer_fb_endo</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_12_hbc_dll4_notch3_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=0.95 (empirical p=0.0014 at 30.0 um), progression Spearman rho=0.63&rdquo;</li><li><code>PMID:43116110</code> (verified=True): &ldquo;The other reciprocal ligand-receptor interactions we observed included the ligand gene Dll4 activated in endothelial cells with corresponding activation of its receptor gene Notch3 specifically in Contractile CAFs, the ligand gene Tnf activated in tumor and myeloid cells coupled with activation of the receptor gene Tnfrsf21 in Matrix and Contractile CAFs, and activation of Pdgfa and Pdgfb in endothelial and myeloid cells and Tgfb1 in lymphocytes (Figure 4D).&rdquo;</li><li><code>PMID:36740988</code> (verified=True): &ldquo;Moreover, The Notch3 receptor was positively associated with DLL4 ligand expression and implied their positive synergism in the breast cancerous progression.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Endothelial</strong> <code>CL:0000115</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (DLL4) adjacent to Fibroblast.</p>
+                <ul class="quote-list"><li><code>PMID:43116110</code> <span class="tag-ok">verified=True</span>: &ldquo;The other reciprocal ligand-receptor interactions we observed included the ligand gene Dll4 activated in endothelial cells with corresponding activation of its receptor gene Notch3 specifically in Contractile CAFs, the ligand gene Tnf activated in tumor and myeloid cells coupled with activation of the receptor gene Tnfrsf21 in Matrix and Contractile CAFs, and activation of Pdgfa and Pdgfb in endothelial and myeloid cells and Tgfb1 in lymphocytes (Figure 4D).&rdquo;</li><li><code>PMID:37463917</code> <span class="tag-ok">verified=True</span>: &ldquo;To study the spatial distributions of CAF types, we conducted a neighbourhood analysis in which we quantified the cell types within a radius of 30 µm of a given cell type, across all imaged regions. vCAFs showed the highest mean interaction score with endothelial cells (Fig. 4e) and were exclusively found around endothelial cells in vessel-like structures in the images (Fig. 4c).&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing NOTCH1, NOTCH2, NOTCH3, NOTCH4 with intrinsic DLL4_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:43116110</code> <span class="tag-ok">verified=True</span>: &ldquo;The other reciprocal ligand-receptor interactions we observed included the ligand gene Dll4 activated in endothelial cells with corresponding activation of its receptor gene Notch3 specifically in Contractile CAFs, the ligand gene Tnf activated in tumor and myeloid cells coupled with activation of the receptor gene Tnfrsf21 in Matrix and Contractile CAFs, and activation of Pdgfa and Pdgfb in endothelial and myeloid cells and Tgfb1 in lymphocytes (Figure 4D).&rdquo;</li><li><code>PMID:37463917</code> <span class="tag-ok">verified=True</span>: &ldquo;To study the spatial distributions of CAF types, we conducted a neighbourhood analysis in which we quantified the cell types within a radius of 30 µm of a given cell type, across all imaged regions. vCAFs showed the highest mean interaction score with endothelial cells (Fig. 4e) and were exclusively found around endothelial cells in vessel-like structures in the images (Fig. 4c).&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: DLL4_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 4 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>DLL4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:43116110, verified=True] &ldquo;The other reciprocal ligand-receptor interactions we observed included the ligand gene Dll4 activated in endothelial cells with corresponding activation of its receptor gene Notch3 specifically in Contractile CAFs, the ligand gene Tnf activated in tumor and myeloid cells coupled with activation of the receptor gene Tnfrsf21 in Matrix and Contractile CAFs, and activation of Pdgfa and Pdgfb in endothelial and myeloid cells and Tgfb1 in lymphocytes (Figure 4D).&rdquo;</span></li><li><strong>NOTCH1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:34878922, verified=True] &ldquo;We found that DLL4 was the key ligand for simulating NOTCH1 activation in endothelial cells and observed that DLL4 expression in pericytes is dependent on NOTCH3.&rdquo;</span></li><li><strong>NOTCH2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:30816935, verified=True] &ldquo;Knock-out of JAG1 in DCIS cells and NOTCH2 in fibroblasts was obtained through CRISPR/Cas9.&rdquo;</span></li><li><strong>NOTCH3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:43116110, verified=True] &ldquo;The other reciprocal ligand-receptor interactions we observed included the ligand gene Dll4 activated in endothelial cells with corresponding activation of its receptor gene Notch3 specifically in Contractile CAFs, the ligand gene Tnf activated in tumor and myeloid cells coupled with activation of the receptor gene Tnfrsf21 in Matrix and Contractile CAFs, and activation of Pdgfa and Pdgfb in endothelial and myeloid cells and Tgfb1 in lymphocytes (Figure 4D).&rdquo;</span></li><li><strong>NOTCH4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38984877, verified=True] &ldquo;Interrogation of a public database of 26 human breast cancer samples shows that Notch4 is expressed primarily in ECs in tumors and further enriched in tip-like endothelial clusters (16).&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Endothelial</strong> <code>CL:0000115</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (DLL4) adjacent to Fibroblast.</p>
+                <ul class="quote-list"><li><code>PMID:43116110</code> <span class="tag-ok">verified=True</span>: &ldquo;The other reciprocal ligand-receptor interactions we observed included the ligand gene Dll4 activated in endothelial cells with corresponding activation of its receptor gene Notch3 specifically in Contractile CAFs, the ligand gene Tnf activated in tumor and myeloid cells coupled with activation of the receptor gene Tnfrsf21 in Matrix and Contractile CAFs, and activation of Pdgfa and Pdgfb in endothelial and myeloid cells and Tgfb1 in lymphocytes (Figure 4D).&rdquo;</li><li><code>PMID:37463917</code> <span class="tag-ok">verified=True</span>: &ldquo;To study the spatial distributions of CAF types, we conducted a neighbourhood analysis in which we quantified the cell types within a radius of 30 µm of a given cell type, across all imaged regions. vCAFs showed the highest mean interaction score with endothelial cells (Fig. 4e) and were exclusively found around endothelial cells in vessel-like structures in the images (Fig. 4c).&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (5 genes):</strong> DLL4, NOTCH1, NOTCH2, NOTCH3, NOTCH4</p>
+        <p><strong>Protein Asymmetric Boost:</strong> False &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core data (proteinatlas.org, single-cell RNA and IHC cell-type protein fields only; no GTEx, TCGA, DepMap, OpenCell or BioPlex fields used). Sender: DLL4 RNA is enhanced in vascular and lymphatic endothelial cells and breast tissue single-cell data list endothelial cells as DLL4-enriched; HPA protein cell-type data list DLL4 as not detected. DLL4 is a membrane-bound juxtacrine ligand, not a secreted one, so the asymmetric secreted-ligand rule does not apply and the boost is not set; the missing protein detection is read as an antibody and panel coverage gap, not as a veto. Receivers: NOTCH3 RNA and protein localise to pericytes and smooth muscle cells (mural), not fibroblasts; NOTCH4 is endothelial; NOTCH1 and NOTCH2 have low cell type specificity. Protein evidence thus supports the sender but attributes the NOTCH3 receiver to a mural, pericyte-like cell. CPTAC and PaxDb were not reachable and are reported as a gap, not a negative result.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Conservation of the transition of breast stroma into CAFs.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In mouse breast tumour single-cell data (MMTV-PyMT, with the same architecture reported in C3-SV40-Tag tumours) Dll4 is activated in endothelial cells with Notch3 activated specifically in Contractile CAFs: the DLL4 to NOTCH3 endothelial-to-fibroblast module recurs in a 2026 breast CAF atlas, but this specific call is mouse-derived and computational ligand-receptor inference.</p>
+          <p class="quote-box"><code>PMID:43116110</code> (verified=True, confidence=0.70):
+          &ldquo;Dll4 activated in endothelial cells with corresponding activation of its receptor gene Notch3 specifically in Contractile CAFs&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Cancer-associated fibroblast classification in single-cell and spatial proteomics data.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In 14 human breast cancers profiled by scRNA-seq with matched multiplex single-cell imaging, a vascular CAF type is defined by NOTCH3, MCAM and COL18A1, giving independent human single-cell and spatial-proteomic support that NOTCH3 marks a vascular-adjacent CAF state.</p>
+          <p class="quote-box"><code>PMID:37463917</code> (verified=True, confidence=0.65):
+          &ldquo;Cells we identified as vCAFs based on the expression of MCAM, NOTCH3, and COL18A1 are analogous to the vascular CAFs defined in mouse&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatially and functionally distinct subclasses of breast cancer-associated fibroblasts revealed by single cell RNA sequencing.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In the MMTV-PyMT mouse breast tumour atlas the vascular CAF subclass is defined by Notch3 and other vascular regulators, with spatial validation by RNA-ISH, so the receptor-bearing fibroblast state recurs across species (mouse evidence only here).</p>
+          <p class="quote-box"><code>PMID:30514914</code> (verified=True, confidence=0.55):
+          &ldquo;Instead, the SDE genes for vCAFs included vascular regulators such as Notch3, Epas1, Col18a1, and Nr2f2&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A pan-cancer blueprint of the heterogeneous tumor microenvironment revealed by single-cell profiling.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a pan-cancer human stromal atlas (including breast), NOTCH3 is listed among vessel-maturation genes of pericytes, a cell type separate from fibroblast clusters; this attributes the receptor to pericytes and argues against a fibroblast receiver.</p>
+          <p class="quote-box"><code>PMID:32561858</code> (verified=True, confidence=0.60):
+          &ldquo;pericytes expressed a distinct subset of collagens (COL4A1, COL4A2, COL18A1), genes involved in angiogenesis (EGFL6, ANGPT2; Fig. 3g) and vessel maturation (NID1, LAMA4, NOTCH3&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data, NOTCH3 (ENSG00000074181), https://www.proteinatlas.org/ENSG00000074181</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>HPA single-cell RNA data place NOTCH3 in pericytes and vascular smooth muscle cells (mural cells), with no fibroblast type listed as enriched, so the receptor side of the module maps to mural cells rather than to fibroblasts; this is an RNA record, not protein evidence.</p>
+          <p class="quote-box"><code>HPA:ENSG00000074181</code> (verified=True, confidence=0.70):
+          &ldquo;&quot;RNA single cell type specific nCPM&quot;:{&quot;Pericytes&quot;:&quot;541.4&quot;,&quot;Vascular smooth muscle cells&quot;:&quot;558.3&quot;}&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data, DLL4 (ENSG00000128917), https://www.proteinatlas.org/ENSG00000128917</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>HPA single-cell RNA data list vascular endothelial cells (71.1 nCPM) and lymphatic endothelial cells among the few cell types with enhanced DLL4, consistent with endothelial cells as the sender; DLL4 is a membrane-bound juxtacrine ligand, and HPA lists no protein-level cell type detection for it, which is a gap in antibody coverage and not a negative.</p>
+          <p class="quote-box"><code>HPA:ENSG00000128917</code> (verified=True, confidence=0.70):
+          &ldquo;&quot;Lymphatic endothelial cells&quot;:&quot;60.1&quot;,&quot;Tuft cells&quot;:&quot;70.8&quot;,&quot;Vascular endothelial cells&quot;:&quot;71.1&quot;}&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data, NOTCH4 (ENSG00000204301), https://www.proteinatlas.org/ENSG00000204301</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>HPA single-cell RNA data show NOTCH4 as enriched only in vascular endothelial cells, so this receptor sits in the sender cell and not in fibroblasts; a DLL4 target in fibroblasts would therefore rest on NOTCH3 (mural-like) or on NOTCH1 and NOTCH2, which HPA reports with low cell type specificity.</p>
+          <p class="quote-box"><code>HPA:ENSG00000204301</code> (verified=True, confidence=0.60):
+          &ldquo;&quot;RNA single cell type specific nCPM&quot;:{&quot;Vascular endothelial cells&quot;:&quot;22.3&quot;}&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Pharmacological Notch-pathway blockade has already been taken into exactly this indication and abandoned without an efficacy read. A live ClinicalTrials.gov v2 sweep returns at least five terminated or withdrawn breast-cancer Notch trials: NCT02299635 (phase 2 single-agent PF-03084014 in advanced triple-negative breast cancer stratified by Notch receptor alterations, terminated at 19 of a planned cohort), NCT01876251 and NCT02338531 (PF-03084014 combinations in metastatic breast cancer, terminated or withdrawn on discontinuation of the compound), NCT01151449 (phase 2 RO4929097 in advanced, metastatic or recurrent triple-negative invasive breast carcinoma, terminated at 6 actual enrolment) and NCT01149356 (RO4929097 plus exemestane, terminated because the manufacturer discontinued development). The Phase A Open Targets records are read as clinical precedence, but they are target-level counts of candidates; the registry shows that where the pathway was actually tested in invasive breast carcinoma the studies closed before any signal could be measured. The programme therefore has no clinical efficacy precedence in its own indication, and the &#x27;absence of safety records is absence of records&#x27; caveat in the Phase A text has not been propagated into the direction field.</p>
+              <p class="quote-box"><code>NCT02299635</code> (verified=True):
+              &ldquo;The study was terminated on June 24th, 2015 due to change in strategy of PF-03084014 development.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Reformulate the programme as an unvalidated spatial association rather than a tractable node, and state explicitly that no Notch-directed agent has produced an efficacy signal in invasive breast carcinoma. If tractability is to be claimed, the counter-experiment is a retrospective analysis of archived tissue from the terminated breast trials (NCT02299635, NCT01151449) testing whether DLL4-high endothelium adjacent to NOTCH3-high stroma was enriched in the few responders.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The receptor arm of the programme has one randomised clinical test and it was negative. Tarextumab (OMP-59R5) is an antibody that blocks NOTCH2 and NOTCH3, two of the four receptors this programme nominates on the receiver cell. In NCT01859741 (PINNACLE), a randomised, placebo-controlled phase 1b/2 study with 172 patients, the trial was terminated with the stated reason that the drug did not improve progression-free survival. Phase A treats the Open Targets clinical-candidate records for NOTCH1, NOTCH2 and NOTCH3 as neutral-to-supporting without noting that the only adequately powered randomised read-out on NOTCH2/NOTCH3 blockade in solid tumours failed. This does not refute the spatial association, but it removes the implied therapeutic rationale and shows that blocking the receiver receptors does not modify tumour behaviour even where they are expressed.</p>
+              <p class="quote-box"><code>NCT01859741</code> (verified=True):
+              &ldquo;Why stopped: OMP-59R5 did not improve PFS.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Drop any tractability framing for NOTCH2 and NOTCH3 and, if the programme is retained, specify a readout that the tarextumab result does not already answer: receiver-intrinsic transcriptional response in NOTCH3-high stroma after selective endothelial DLL4 loss, measured in situ, rather than tumour growth or survival.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme assigns the mural/perivascular receiver receptor NOTCH3 to endothelial DLL4, but in tumour tissue the ligand that is actually enriched on mural cells is JAG1, and DLL4 and JAG1 act in opposite directions on the same vasculature. The source cited here states plainly that DLL4 is predominantly an endothelial ligand whereas JAG1 is more highly expressed in tumour cells and mural cells, and that the two ligands have opposing effects on vessel formation. Two consequences follow. First, the perivascular cell is itself a Notch-ligand sender, so a DLL4-NOTCH3 edge inferred from co-expression in neighbouring cells is not separable from a mural JAG1 to endothelial NOTCH edge running the other way (the direction reported in PMID:34878922). Second, because the ligands are antagonistic, the sign of any net Notch input to the receiver cannot be read off DLL4 abundance alone. No Phase A claim measures JAG1, JAG2 or DLL1 in the endothelial compartment of the same specimens, so upstream ligand collinearity is uncontrolled.</p>
+              <p class="quote-box"><code>PMID:28445154</code> (verified=True):
+              &ldquo;whereas JAG1, although also expressed in ECs [11, 12], is more highly expressed in tumour cells [13–16] and mural cells [17, 18]. These ligands have opposing effects on vessel formation.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-run the spatial niche model with DLL4, DLL1, JAG1 and JAG2 entered jointly as candidate endothelial senders and with mural-cell JAG1 entered as a reverse-direction sender, and report the DLL4 coefficient conditional on the others. If the Xenium panel does not carry JAG1 and JAG2, record that as a design limitation that blocks attribution rather than as absence of competition.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The developmental precedent for endothelium instructing a perivascular receiver runs through JAG1, not DLL4. Loss of Jagged1 in mature endothelial cells produces vascular dysfunction with altered smooth muscle phenotypes, and endothelial Jag1 is described as essential for signalling to nascent vascular smooth muscle cells and driving their differentiation. Phase A already cites PMID:19150886 for JAG1 dependence of NOTCH3 induction in mural cells, but treats it as one counter-example; taken with this source the pattern is that the canonical endothelial-to-mural Notch ligand is JAG1 across tissues, and DLL4 has no equivalent loss-of-function precedent for a mural or fibroblast receiver. This is a MINOR weakness because it concerns non-tumour vasculature and does not by itself exclude a DLL4 contribution in carcinoma.</p>
+              <p class="quote-box"><code>PMID:35792302</code> (verified=True):
+              &ldquo;Endothelial cell-expressed Jag1 is essential for blood vessel formation by signaling to nascent vascular smooth muscle cells and promoting their differentiation.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State in the programme description that no endothelial-specific Dll4 deletion study has reported a mural or fibroblast transcriptional phenotype, and propose endothelial-specific Dll4 deletion in a mammary tumour model with stromal, not endothelial, readouts as the decisive experiment.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The receiver label is probably wrong, and the error is of a kind the cited studies cannot detect. Every human claim that places NOTCH3 near vessels places it in a vascular CAF or contractile CAF state defined by MCAM, RGS5, PDGFRB and COL18A1, which are pericyte markers; the key 2026 source concludes those cells have transcriptional features consistent with a pericyte origin, the pan-cancer stromal atlas assigns NOTCH3 to pericytes as a vessel-maturation gene, and HPA assigns NOTCH3 RNA and protein to pericytes and smooth muscle with no fibroblast type enriched. The source quoted here shows why the conflation is systematic: breast pericytes are virtually indistinguishable from fibroblasts by morphology, and discriminating them required a dedicated marker search. The programme specifies the receiver as Fibroblast on a Xenium targeted panel; if that panel&#x27;s stromal annotation does not carry pericyte-specific discriminators, the receiver is plausibly a mural cell mislabelled as fibroblast, which changes the biology from CAF education to vessel maturation.</p>
+              <p class="quote-box"><code>PMID:39741968</code> (verified=True):
+              &ldquo;cultured pericytes exhibited a unique stellate morphology at low density but were virtually indistinguishable from fibroblasts at higher confluence&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Before any further interpretation, re-annotate the Xenium stromal compartment with pericyte discriminators (RGS5, MCAM, ACTA2, NOTCH3 itself held out) and repeat the niche differential expression with pericytes as a separate receiver class. If pericytes cannot be separated on the panel, the receiver should be reported as &#x27;perivascular stromal cell&#x27; and the Fibroblast label withdrawn.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The spatial evidence is measured at a scale that cannot test the mechanism it is used to support. Notch is a juxtacrine pathway requiring direct membrane apposition between ligand-bearing and receptor-bearing cells. The human spatial support for this programme is a neighbourhood analysis counting cell types within a 30 micrometre radius, which spans roughly two to three cell diameters and includes cells with no membrane contact; the pre-registered spatial kernel bandwidths of 15, 30 and 50 micrometres have the same problem, the 50 micrometre kernel most severely. A high interaction score at 30 micrometres is equally consistent with vCAFs and endothelium sharing a perivascular compartment under a common upstream cue (PDGFB, VEGFA, hypoxia) with no DLL4-NOTCH signalling at all. Neither the imaging study nor the Phase A claims report NOTCH3 intracellular domain, HES/HEY induction, or any contact-level readout, so proximity is being used as a proxy for activation.</p>
+              <p class="quote-box"><code>PMID:37463917</code> (verified=True):
+              &ldquo;we quantified the cell types within a radius of 30 µm of a given cell type, across all imaged regions&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-analyse at contact resolution: restrict to receiver cells whose segmented membrane abuts a DLL4-positive endothelial membrane, and test whether canonical Notch targets (HEY1, HEY2, HES1) are elevated in abutting versus non-abutting NOTCH3-high stromal cells within the same tumour. Report the 50 micrometre kernel result separately and treat it as a negative control for a contact-dependent mechanism rather than as additional support.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The sign of the programme is unspecified and the best available human data point the other way. Phase A&#x27;s framing, inherited from the bulk NOTCH3/DLL4 correlation study, is that the pair accelerates progression and worsens prognosis. The programme&#x27;s own flagship 2026 CAF atlas reports the opposite at cohort level: higher CAF burden is associated with improved outcome in luminal breast cancer, with the Contractile (NOTCH3-bearing) signature trending protective (HR 0.94), and no CAF signature reaching significance in HER2-positive or triple-negative disease. Independently, NOTCH3 has been reported to restrict breast cancer metastasis through JAK/STAT5A (PMID:38124049), and NOTCH3 signalling has been shown to limit rather than promote tumour angiogenesis (PMID:28719575, already cited by Phase A as counter-evidence). The programme therefore specifies a sender, a receiver and a receptor set but no defensible sign for the receiver-intrinsic effect, which the primary estimand requires.</p>
+              <p class="quote-box"><code>PMID:43116110</code> (verified=True):
+              &ldquo;No CAF signature was significantly associated with survival in HER2+ or TNBC tumors (all p &gt; 0.18). Together, these results indicate that a higher CAF burden is associated with improved outcome in Luminal breast cancer&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the expected sign of the receiver-intrinsic niche differential expression effect before testing it, and pre-specify which downstream genes should move and in which direction. Given that the downstream target lists in the brief are empty, the honest reformulation is a sign-agnostic association hypothesis, not a pro-tumour signalling axis.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The only claim that names the exact quadruple is a database-prior recovery counted three times. The sole evidence that endothelial DLL4 pairs with NOTCH3 on a named breast stromal cell is one sentence from PMID:43116110, generated by computational ligand-receptor analysis over a curated interaction database of the same class as the OmniPath prior mask that defined this programme. That one sentence is entered as deep_lit_001, deep_causal_001 and deep_orth_001 in three separate Phase A files, so a single non-independent mouse prediction is counted as three independent supports and inflates the unique-source and independent-support tallies. The finding is in mouse MMTV-PyMT and C3-SV40-Tag tumours, is expression-based with no perturbation, no protein and no human DLL4-NOTCH3 measurement, and the abstract&#x27;s immediately preceding sentence assigns the receiver a pericyte origin. Under the pre-registered rule that prior recovery may not count as independent support, the programme has no independent claim that states the specified sender, ligand, receptor and receiver together.</p>
+              <p class="quote-box"><code>PMID:43116110</code> (verified=True):
+              &ldquo;Computational ligand-receptor analyses suggested a common mechanism for CAF education involving overexpression of TGF-β, PDGF, TNF, and NOTCH ligands in tumor microenvironment cells with reciprocal receptor expression in CAFs.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Flag deep_lit_001, deep_causal_001 and deep_orth_001 as one source and as PRIOR_RECOVERY, since the inference engine draws on the same curated ligand-receptor prior as the mask. Independent support requires a measurement that the prior cannot produce: NOTCH3 intracellular domain or HEY1 induction in human breast perivascular stroma contacting DLL4-positive endothelium, or an endothelial Dll4 deletion with a stromal readout.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>2</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 4, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 8, &#x27;full_text_xml_sources&#x27;: 2, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 4 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "DLL4", "ensembl_id": "ENSG00000128917", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:43116110", "source_type": "pubmed", "title": "Conservation of the transition of breast stroma into CAFs.", "claim_text": "Mouse MMTV-PyMT scRNA-seq with ligand-receptor inference predicts endothelial Dll4 activating Notch3 in Contractile (pericyte-like) CAFs; this is an expression-based computational prediction in mouse, with no perturbation or protein validation.", "verbatim_quote": "The other reciprocal ligand-receptor interactions we observed included the ligand gene Dll4 activated in endothelial cells with corresponding activation of its receptor gene Notch3 specifically in Contractile CAFs, the ligand gene Tnf activated in tumor and myeloid cells coupled with activation of the receptor gene Tnfrsf21 in Matrix and Contractile CAFs, and activation of Pdgfa and Pdgfb in endothelial and myeloid cells and Tgfb1 in lymphocytes (Figure 4D).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:36740988", "source_type": "pubmed", "title": "Expressions and Prognostic Values of Notch3 and DLL4 in Human Breast Cancer.", "claim_text": "In bulk human breast carcinoma tissue NOTCH3 and DLL4 are co-elevated and positively associated, but bulk measurements cannot assign ligand and receptor to endothelial and fibroblast cells.", "verbatim_quote": "Moreover, The Notch3 receptor was positively associated with DLL4 ligand expression and implied their positive synergism in the breast cancerous progression.", "verified": true, "circularity": null, "confidence": 0.4}, {"source_id": "PMID:20167860", "source_type": "pubmed", "title": "Expression of vascular notch ligand delta-like 4 and inflammatory markers in breast cancer.", "claim_text": "DLL4 protein in human breast adenocarcinoma is selectively on intratumoral endothelium, which supports endothelium as the sender cell.", "verbatim_quote": "Dll4 was selectively expressed by intratumoral endothelial cells in 73% to 100% of breast adenocarcinomas, 18% of in situ ductal carcinomas, and all lactating breast cases, but not normal nonlactating breast.", "verified": true, "circularity": null, "confidence": 0.7}]}, {"symbol": "NOTCH1", "ensembl_id": "ENSG00000148400", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:34878922", "source_type": "pubmed", "title": "Notch1 and Notch3 coordinate for pericyte-induced stabilization of vasculature.", "claim_text": "In vitro, pericyte NOTCH3 maintains pericyte DLL4, which activates endothelial NOTCH1, giving the reverse direction (mural to endothelial) from the hypothesised endothelial to fibroblast axis.", "verbatim_quote": "We found that DLL4 was the key ligand for simulating NOTCH1 activation in endothelial cells and observed that DLL4 expression in pericytes is dependent on NOTCH3.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "PMID:33046710", "source_type": "pubmed", "title": "Jagged1-Notch1-deployed tumor perivascular niche promotes breast cancer stem cell phenotype through Zeb1.", "claim_text": "In a breast model endothelial JAG1 signals through NOTCH1 to neighbouring breast cancer stem cells in the perivascular niche, so endothelial Notch ligand output targets tumour cells and uses JAG1.", "verbatim_quote": "Moreover, we demonstrate that, with direct cell-cell contact, TME-derived endothelial cells provide the Notch ligand Jagged1 (Jag1) to neighboring breast CSCs, leading to Notch1-dependent upregulation of Zeb1.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:25387766", "source_type": "pubmed", "title": "NOTCH decoys that selectively block DLL/NOTCH or JAG/NOTCH disrupt angiogenesis by unique mechanisms to inhibit tumor growth.", "claim_text": "Competing ligand: the JAG-class NOTCH1 decoy N110-24 reduced pericyte coverage of tumour vessels, which implicates JAG ligands, not DLL4, in mural coverage; the decoy study did not test a DLL4 to NOTCH3 mural signal. Abstract only.", "verbatim_quote": "In tumors, N110-24 decoy reduced angiogenic sprouting, vessel perfusion, pericyte coverage, and tumor growth.", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "NOTCH2", "ensembl_id": "ENSG00000134250", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:30816935", "source_type": "pubmed", "title": "Impact of Epithelial-Stromal Interactions on Peritumoral Fibroblasts in Ductal Carcinoma in Situ.", "claim_text": "In ductal carcinoma in situ the functional Notch input to fibroblasts is epithelial JAG1 acting through fibroblast NOTCH2, an alternative sender and ligand to endothelial DLL4.", "verbatim_quote": "Knock-out of JAG1 in DCIS cells and NOTCH2 in fibroblasts was obtained through CRISPR/Cas9.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:30816935", "source_type": "pubmed", "title": "Impact of Epithelial-Stromal Interactions on Peritumoral Fibroblasts in Ductal Carcinoma in Situ.", "claim_text": "Alternative sender-receiver pair with loss-of-function support: epithelial JAG1 acts on fibroblast NOTCH2 in DCIS, the only perturbation-supported Notch signal into breast fibroblasts found; it is not endothelial DLL4 and not invasive carcinoma.", "verbatim_quote": "Epithelial Jagged1 and fibroblast Notch2 were identified through loss-of-function studies as key juxtacrine signaling components driving the formation of the poor prognosis-associated fibroblast phenotype.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "OmniPath:interactions/DLL4", "source_type": "database", "title": "OmniPath ligand-receptor edges for DLL4 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 4 directed edges from DLL4 to the programme receptors; 4 are stimulatory (NOTCH1, NOTCH2, NOTCH3, NOTCH4) and 0 carry no sign (none). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "DLL4\tNOTCH4\tligand_to_receptor\tTrue\tFalse\t21", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "NOTCH3", "ensembl_id": "ENSG00000074181", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:43116110", "source_type": "pubmed", "title": "Conservation of the transition of breast stroma into CAFs.", "claim_text": "Mouse MMTV-PyMT scRNA-seq with ligand-receptor inference predicts endothelial Dll4 activating Notch3 in Contractile (pericyte-like) CAFs; this is an expression-based computational prediction in mouse, with no perturbation or protein validation.", "verbatim_quote": "The other reciprocal ligand-receptor interactions we observed included the ligand gene Dll4 activated in endothelial cells with corresponding activation of its receptor gene Notch3 specifically in Contractile CAFs, the ligand gene Tnf activated in tumor and myeloid cells coupled with activation of the receptor gene Tnfrsf21 in Matrix and Contractile CAFs, and activation of Pdgfa and Pdgfb in endothelial and myeloid cells and Tgfb1 in lymphocytes (Figure 4D).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:36740988", "source_type": "pubmed", "title": "Expressions and Prognostic Values of Notch3 and DLL4 in Human Breast Cancer.", "claim_text": "In bulk human breast carcinoma tissue NOTCH3 and DLL4 are co-elevated and positively associated, but bulk measurements cannot assign ligand and receptor to endothelial and fibroblast cells.", "verbatim_quote": "Moreover, The Notch3 receptor was positively associated with DLL4 ligand expression and implied their positive synergism in the breast cancerous progression.", "verified": true, "circularity": null, "confidence": 0.4}, {"source_id": "PMID:37463917", "source_type": "pubmed", "title": "Cancer-associated fibroblast classification in single-cell and spatial proteomics data.", "claim_text": "Imaging mass cytometry in human breast tumours places vCAFs (NOTCH3-expressing by scRNA-seq) closest to endothelial cells, giving proximity of candidate receiver and sender, but not membrane contact or Notch activation; the antibody panel also could not separate vCAFs from RGS5+ pericytes, so the neighbouring cells may partly be pericytes.", "verbatim_quote": "To study the spatial distributions of CAF types, we conducted a neighbourhood analysis in which we quantified the cell types within a radius of 30 \u00b5m of a given cell type, across all imaged regions. vCAFs showed the highest mean interaction score with endothelial cells (Fig. 4e) and were exclusively found around endothelial cells in vessel-like structures in the images (Fig. 4c).", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "NOTCH4", "ensembl_id": "ENSG00000204301", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38984877", "source_type": "pubmed", "title": "Inhibition of Notch4 Using Novel Neutralizing Antibodies Reduces Tumor Growth in Murine Cancer Models by Targeting the Tumor Endothelium.", "claim_text": "Public human breast scRNA-seq shows NOTCH4 mainly in tumour endothelium and tip-like clusters, so NOTCH4 is an endothelial rather than fibroblast receptor and Notch4 blockade acts on the vasculature.", "verbatim_quote": "Interrogation of a public database of 26 human breast cancer samples shows that Notch4 is expressed primarily in ECs in tumors and further enriched in tip-like endothelial clusters (16).", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:38984877", "source_type": "pubmed", "title": "Inhibition of Notch4 Using Novel Neutralizing Antibodies Reduces Tumor Growth in Murine Cancer Models by Targeting the Tumor Endothelium.", "claim_text": "A 2024 mouse breast cancer study finds the NOTCH4 blockade effect lands on tumour endothelium (endothelium-specific RiboTag sequencing), which places the NOTCH4 receptor in endothelium and gives no evidence for NOTCH4 on fibroblasts.", "verbatim_quote": "Notch4 inhibition alters tumor endothelial pathways associated with vascular function", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "OmniPath:interactions/DLL4", "source_type": "database", "title": "OmniPath ligand-receptor edges for DLL4 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 4 directed edges from DLL4 to the programme receptors; 4 are stimulatory (NOTCH1, NOTCH2, NOTCH3, NOTCH4) and 0 carry no sign (none). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "DLL4\tNOTCH4\tligand_to_receptor\tTrue\tFalse\t21", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

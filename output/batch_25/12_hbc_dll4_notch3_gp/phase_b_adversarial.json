@@ -1,0 +1,237 @@
+{
+ "adversarial_challenges": [
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "Pharmacological Notch-pathway blockade has already been taken into exactly this indication and abandoned without an efficacy read. A live ClinicalTrials.gov v2 sweep returns at least five terminated or withdrawn breast-cancer Notch trials: NCT02299635 (phase 2 single-agent PF-03084014 in advanced triple-negative breast cancer stratified by Notch receptor alterations, terminated at 19 of a planned cohort), NCT01876251 and NCT02338531 (PF-03084014 combinations in metastatic breast cancer, terminated or withdrawn on discontinuation of the compound), NCT01151449 (phase 2 RO4929097 in advanced, metastatic or recurrent triple-negative invasive breast carcinoma, terminated at 6 actual enrolment) and NCT01149356 (RO4929097 plus exemestane, terminated because the manufacturer discontinued development). The Phase A Open Targets records are read as clinical precedence, but they are target-level counts of candidates; the registry shows that where the pathway was actually tested in invasive breast carcinoma the studies closed before any signal could be measured. The programme therefore has no clinical efficacy precedence in its own indication, and the 'absence of safety records is absence of records' caveat in the Phase A text has not been propagated into the direction field.",
+   "severity": "MAJOR",
+   "source_id": "NCT02299635",
+   "verbatim_quote": "The study was terminated on June 24th, 2015 due to change in strategy of PF-03084014 development.",
+   "source_passage": "NCT02299635 | PHASE 2 STUDY OF SINGLE-AGENT PF-03084014 IN PATIENTS WITH ADVANCED TRIPLE-NEGATIVE BREAST CANCER WITH OR WITHOUT GENOMIC ALTERATIONS IN NOTCH RECEPTORS | Overall status: TERMINATED | Phase: PHASE2 | Enrollment: 19 (ACTUAL) | Conditions: Triple Negative Breast Neoplasms | Why stopped: The study was terminated on June 24th, 2015 due to change in strategy of PF-03084014 development. There were no safety/efficacy concerns behind the decision.",
+   "suggested_revision": "Reformulate the programme as an unvalidated spatial association rather than a tractable node, and state explicitly that no Notch-directed agent has produced an efficacy signal in invasive breast carcinoma. If tractability is to be claimed, the counter-experiment is a retrospective analysis of archived tissue from the terminated breast trials (NCT02299635, NCT01151449) testing whether DLL4-high endothelium adjacent to NOTCH3-high stroma was enriched in the few responders.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_015",
+     "target_source_id": "OpenTargets:ENSG00000128917",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "A count of two clinical candidates for DLL4 is recorded as support, but the registry record shows the DLL4/Notch axis has been entered and abandoned in breast cancer. A candidate count is not evidence that the axis is druggable in this indication."
+    },
+    {
+     "target_claim_id": "deep_causal_018",
+     "target_source_id": "OpenTargets:ENSG00000074181+ENSG00000204301",
+     "weakness_type": "direction_mislabelled",
+     "critique_summary": "The claim text itself concludes there is no clinical precedence for NOTCH3 or NOTCH4 in this indication, yet the entry is left as supporting the mechanism."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "The receptor arm of the programme has one randomised clinical test and it was negative. Tarextumab (OMP-59R5) is an antibody that blocks NOTCH2 and NOTCH3, two of the four receptors this programme nominates on the receiver cell. In NCT01859741 (PINNACLE), a randomised, placebo-controlled phase 1b/2 study with 172 patients, the trial was terminated with the stated reason that the drug did not improve progression-free survival. Phase A treats the Open Targets clinical-candidate records for NOTCH1, NOTCH2 and NOTCH3 as neutral-to-supporting without noting that the only adequately powered randomised read-out on NOTCH2/NOTCH3 blockade in solid tumours failed. This does not refute the spatial association, but it removes the implied therapeutic rationale and shows that blocking the receiver receptors does not modify tumour behaviour even where they are expressed.",
+   "severity": "MAJOR",
+   "source_id": "NCT01859741",
+   "verbatim_quote": "Why stopped: OMP-59R5 did not improve PFS.",
+   "source_passage": "NCT01859741 | A Phase 1b/2 Study of OMP-59R5 in Combination With Etoposide and Platinum Therapy in Subjects With Untreated Extensive Stage Small Cell Lung Cancer (PINNACLE) | Overall status: TERMINATED | Phase: PHASE1, PHASE2 | Enrollment: 172 (ACTUAL) | Interventions: OMP-59R5, Etoposide, Placebo, Cisplatin or Carboplatin | Why stopped: OMP-59R5 did not improve PFS.",
+   "suggested_revision": "Drop any tractability framing for NOTCH2 and NOTCH3 and, if the programme is retained, specify a readout that the tarextumab result does not already answer: receiver-intrinsic transcriptional response in NOTCH3-high stroma after selective endothelial DLL4 loss, measured in situ, rather than tumour growth or survival.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_017",
+     "target_source_id": "OpenTargets:ENSG00000134250",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "NOTCH2 is credited with a clinical candidate as supporting evidence; the candidate class (tarextumab, anti-NOTCH2/3) failed its randomised endpoint, which the claim does not mention."
+    },
+    {
+     "target_claim_id": "deep_causal_016",
+     "target_source_id": "OpenTargets:ENSG00000148400",
+     "weakness_type": "in_vitro_to_clinical_gap",
+     "critique_summary": "Tractability annotations are target-level and carry no cell-type or indication resolution, as the claim text concedes, yet the entry is counted as support for an endothelial-to-fibroblast axis."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand",
+   "description": "The programme assigns the mural/perivascular receiver receptor NOTCH3 to endothelial DLL4, but in tumour tissue the ligand that is actually enriched on mural cells is JAG1, and DLL4 and JAG1 act in opposite directions on the same vasculature. The source cited here states plainly that DLL4 is predominantly an endothelial ligand whereas JAG1 is more highly expressed in tumour cells and mural cells, and that the two ligands have opposing effects on vessel formation. Two consequences follow. First, the perivascular cell is itself a Notch-ligand sender, so a DLL4-NOTCH3 edge inferred from co-expression in neighbouring cells is not separable from a mural JAG1 to endothelial NOTCH edge running the other way (the direction reported in PMID:34878922). Second, because the ligands are antagonistic, the sign of any net Notch input to the receiver cannot be read off DLL4 abundance alone. No Phase A claim measures JAG1, JAG2 or DLL1 in the endothelial compartment of the same specimens, so upstream ligand collinearity is uncontrolled.",
+   "severity": "MAJOR",
+   "source_id": "PMID:28445154",
+   "verbatim_quote": "whereas JAG1, although also expressed in ECs [11, 12], is more highly expressed in tumour cells [13–16] and mural cells [17, 18]. These ligands have opposing effects on vessel formation.",
+   "source_passage": "cell (EC) proliferation, migration, sprouting and recruitment of mural cells. Tumour angiogenesis is regulated by many angiogenic molecules including VEGF, which are produced by tumour or stromal cells within the tumour microenvironment [1]. Notch signalling can be activated in ECs following contact between stromal cells, ECs and tumour cells [2]. Both Delta-like 4 (DLL4) and Jagged1 (JAG1) ligands are implicated in tumour angiogenesis. DLL4 is predominantly expressed in the ECs of tumour blood vessels [3–10] but also in a small proportion of tumour cells [5, 7]; whereas JAG1, although also expressed in ECs [11, 12], is more highly expressed in tumour cells [13–16] and mural cells [17, 18]. These ligands have opposing effects on vessel formation.",
+   "suggested_revision": "Re-run the spatial niche model with DLL4, DLL1, JAG1 and JAG2 entered jointly as candidate endothelial senders and with mural-cell JAG1 entered as a reverse-direction sender, and report the DLL4 coefficient conditional on the others. If the Xenium panel does not carry JAG1 and JAG2, record that as a design limitation that blocks attribution rather than as absence of competition.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_001",
+     "target_source_id": "PMID:43116110",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The ligand-receptor inference nominates Dll4-Notch3 without reporting whether Jag1, Jag2 or Dll1 scored as highly for the same receiver, so the specific ligand assignment is not identified."
+    },
+    {
+     "target_claim_id": "deep_lit_002",
+     "target_source_id": "PMID:36740988",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "A positive bulk-tissue correlation between NOTCH3 and DLL4 is consistent with any shared vascular-content confounder, including JAG1-bearing mural cells, and cannot isolate a DLL4-specific input."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand",
+   "description": "The developmental precedent for endothelium instructing a perivascular receiver runs through JAG1, not DLL4. Loss of Jagged1 in mature endothelial cells produces vascular dysfunction with altered smooth muscle phenotypes, and endothelial Jag1 is described as essential for signalling to nascent vascular smooth muscle cells and driving their differentiation. Phase A already cites PMID:19150886 for JAG1 dependence of NOTCH3 induction in mural cells, but treats it as one counter-example; taken with this source the pattern is that the canonical endothelial-to-mural Notch ligand is JAG1 across tissues, and DLL4 has no equivalent loss-of-function precedent for a mural or fibroblast receiver. This is a MINOR weakness because it concerns non-tumour vasculature and does not by itself exclude a DLL4 contribution in carcinoma.",
+   "severity": "MINOR",
+   "source_id": "PMID:35792302",
+   "verbatim_quote": "Endothelial cell-expressed Jag1 is essential for blood vessel formation by signaling to nascent vascular smooth muscle cells and promoting their differentiation.",
+   "source_passage": "Background Notch signaling is an evolutionarily conserved pathway that functions via direct cell-cell contact. The Notch ligand Jagged1 (Jag1) has been extensively studied in vascular development, particularly for its role in smooth muscle cell maturation. Endothelial cell-expressed Jag1 is essential for blood vessel formation by signaling to nascent vascular smooth muscle cells and promoting their differentiation. Given the established importance of Jag1",
+   "suggested_revision": "State in the programme description that no endothelial-specific Dll4 deletion study has reported a mural or fibroblast transcriptional phenotype, and propose endothelial-specific Dll4 deletion in a mammary tumour model with stromal, not endothelial, readouts as the decisive experiment.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_006",
+     "target_source_id": "PMID:25791711",
+     "weakness_type": "in_vitro_to_clinical_gap",
+     "critique_summary": "The only perturbation evidence that DLL4 can reach NOTCH3 is a brain pericyte coculture read at abstract depth; it is carried to a human breast fibroblast receiver without an intervening in vivo or tissue-level step."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "The receiver label is probably wrong, and the error is of a kind the cited studies cannot detect. Every human claim that places NOTCH3 near vessels places it in a vascular CAF or contractile CAF state defined by MCAM, RGS5, PDGFRB and COL18A1, which are pericyte markers; the key 2026 source concludes those cells have transcriptional features consistent with a pericyte origin, the pan-cancer stromal atlas assigns NOTCH3 to pericytes as a vessel-maturation gene, and HPA assigns NOTCH3 RNA and protein to pericytes and smooth muscle with no fibroblast type enriched. The source quoted here shows why the conflation is systematic: breast pericytes are virtually indistinguishable from fibroblasts by morphology, and discriminating them required a dedicated marker search. The programme specifies the receiver as Fibroblast on a Xenium targeted panel; if that panel's stromal annotation does not carry pericyte-specific discriminators, the receiver is plausibly a mural cell mislabelled as fibroblast, which changes the biology from CAF education to vessel maturation.",
+   "severity": "MAJOR",
+   "source_id": "PMID:39741968",
+   "verbatim_quote": "cultured pericytes exhibited a unique stellate morphology at low density but were virtually indistinguishable from fibroblasts at higher confluence",
+   "source_passage": "f cells for co-cultures ( Figure 6A ). As expected, cultured pericytes exhibited a unique stellate morphology at low density but were virtually indistinguishable from fibroblasts at higher confluence (25) ( Figures 6B–D ). Because contaminating fibroblasts could potentially take over the pericyte cultures, monitoring cell identities was paramount. We accomplished this by immunostaining cultures for CD36, a marker that distinguishes cultured pericytes and fibroblasts (25) ( Supplementary Figures 6A–C ). Validated primary pericyte cultures, purified from different individuals, were used for all subsequent co-culture experiments.",
+   "suggested_revision": "Before any further interpretation, re-annotate the Xenium stromal compartment with pericyte discriminators (RGS5, MCAM, ACTA2, NOTCH3 itself held out) and repeat the niche differential expression with pericytes as a separate receiver class. If pericytes cannot be separated on the panel, the receiver should be reported as 'perivascular stromal cell' and the Fibroblast label withdrawn.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_orth_002",
+     "target_source_id": "PMID:43116110",
+     "weakness_type": "observational_misattribution_of_sender_cell",
+     "critique_summary": "The Contractile CAF signature quoted in support (NOTCH3, COL18A1, MCAM, RGS5, PDGFRB, ACTA2) is a mural-cell signature; the claim is left as support for a fibroblast receiver although its own gene list argues for a pericyte."
+    },
+    {
+     "target_claim_id": "deep_orth_004",
+     "target_source_id": "PMID:37463917",
+     "weakness_type": "observational_misattribution_of_sender_cell",
+     "critique_summary": "vCAFs are defined by MCAM, NOTCH3 and COL18A1, and the same paper states that distinguishing pericytes needs three further markers that the imaging panel lacked, so the 'CAF' identity of the NOTCH3-bearing cell is not established."
+    },
+    {
+     "target_claim_id": "deep_lit_003",
+     "target_source_id": "PMID:37463917",
+     "weakness_type": "observational_misattribution_of_sender_cell",
+     "critique_summary": "The claim text concedes the panel could not separate vCAFs from RGS5+ pericytes, which removes the receiver attribution, yet the entry is left as supporting the mechanism."
+    }
+   ]
+  },
+  {
+   "category": "spatial_contradiction",
+   "description": "The spatial evidence is measured at a scale that cannot test the mechanism it is used to support. Notch is a juxtacrine pathway requiring direct membrane apposition between ligand-bearing and receptor-bearing cells. The human spatial support for this programme is a neighbourhood analysis counting cell types within a 30 micrometre radius, which spans roughly two to three cell diameters and includes cells with no membrane contact; the pre-registered spatial kernel bandwidths of 15, 30 and 50 micrometres have the same problem, the 50 micrometre kernel most severely. A high interaction score at 30 micrometres is equally consistent with vCAFs and endothelium sharing a perivascular compartment under a common upstream cue (PDGFB, VEGFA, hypoxia) with no DLL4-NOTCH signalling at all. Neither the imaging study nor the Phase A claims report NOTCH3 intracellular domain, HES/HEY induction, or any contact-level readout, so proximity is being used as a proxy for activation.",
+   "severity": "MAJOR",
+   "source_id": "PMID:37463917",
+   "verbatim_quote": "we quantified the cell types within a radius of 30 µm of a given cell type, across all imaged regions",
+   "source_passage": "To study the spatial distributions of CAF types, we conducted a neighbourhood analysis in which we quantified the cell types within a radius of 30 µm of a given cell type, across all imaged regions. vCAFs showed the highest mean interaction score with endothelial cells (Fig. 4e) and were exclusively found around endothelial cells in vessel-like structures in the images (Fig. 4c). We observed that rCAFs were often found in images with TLS-like structures, where they surrounded aggregated immune cells (mainly CD20+ B cells) (Fig. 4c) and they further showed a trend towards enrichment in images with TLS structures (Fig. 4f). The neighbourhood analysis showed that iCAFs neighbour both vCAFs and endothelial cells (Fig. 4c, e).",
+   "suggested_revision": "Re-analyse at contact resolution: restrict to receiver cells whose segmented membrane abuts a DLL4-positive endothelial membrane, and test whether canonical Notch targets (HEY1, HEY2, HES1) are elevated in abutting versus non-abutting NOTCH3-high stromal cells within the same tumour. Report the 50 micrometre kernel result separately and treat it as a negative control for a contact-dependent mechanism rather than as additional support.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_002",
+     "target_source_id": "PMID:37463917",
+     "weakness_type": "spatial_scale_mismatch",
+     "critique_summary": "The 30 micrometre interaction score is the sole human spatial support and is left as support although the claim text concedes it shows proximity only and that neither NOTCH3 nor DLL4 was measured."
+    },
+    {
+     "target_claim_id": "deep_lit_003",
+     "target_source_id": "PMID:37463917",
+     "weakness_type": "spatial_scale_mismatch",
+     "critique_summary": "Proximity within 30 micrometres is reported as giving sender and receiver adjacency, but juxtacrine Notch activation requires membrane contact, which the imaging mass cytometry data cannot resolve."
+    }
+   ]
+  },
+  {
+   "category": "functional_contradiction",
+   "description": "The sign of the programme is unspecified and the best available human data point the other way. Phase A's framing, inherited from the bulk NOTCH3/DLL4 correlation study, is that the pair accelerates progression and worsens prognosis. The programme's own flagship 2026 CAF atlas reports the opposite at cohort level: higher CAF burden is associated with improved outcome in luminal breast cancer, with the Contractile (NOTCH3-bearing) signature trending protective (HR 0.94), and no CAF signature reaching significance in HER2-positive or triple-negative disease. Independently, NOTCH3 has been reported to restrict breast cancer metastasis through JAK/STAT5A (PMID:38124049), and NOTCH3 signalling has been shown to limit rather than promote tumour angiogenesis (PMID:28719575, already cited by Phase A as counter-evidence). The programme therefore specifies a sender, a receiver and a receptor set but no defensible sign for the receiver-intrinsic effect, which the primary estimand requires.",
+   "severity": "MAJOR",
+   "source_id": "PMID:43116110",
+   "verbatim_quote": "No CAF signature was significantly associated with survival in HER2+ or TNBC tumors (all p > 0.18). Together, these results indicate that a higher CAF burden is associated with improved outcome in Luminal breast cancer",
+   "source_passage": "pointed in the same direction. In Luminal tumors, higher Chemokine (HR = 0.86, 95% CI 0.81–0.92, p = 1.0 × 10−5) and TF (HR = 0.92, 95% CI 0.87–0.98, p = 0.009) CAF scores were associated with longer survival, with Matrix (HR = 0.94, 95% CI 0.88–1.00, p = 0.061) and Contractile (HR = 0.94, 95% CI 0.88–1.00, p = 0.055) CAFs showing the same trend. No CAF signature was significantly associated with survival in HER2+ or TNBC tumors (all p > 0.18). Together, these results indicate that a higher CAF burden is associated with improved outcome in Luminal breast cancer, and that this association is restricted to that subtype.",
+   "suggested_revision": "State the expected sign of the receiver-intrinsic niche differential expression effect before testing it, and pre-specify which downstream genes should move and in which direction. Given that the downstream target lists in the brief are empty, the honest reformulation is a sign-agnostic association hypothesis, not a pro-tumour signalling axis.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_002",
+     "target_source_id": "PMID:36740988",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "The bulk co-elevation study concludes the NOTCH3-DLL4 interaction accelerates progression; the programme's own single-cell atlas finds the NOTCH3-bearing CAF state trending protective in luminal disease and null elsewhere."
+    },
+    {
+     "target_claim_id": "deep_orth_001",
+     "target_source_id": "PMID:43116110",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "The same paper is cited as orthogonal module support while its outcome analysis gives the module no adverse clinical correlate in the subtypes where invasive carcinoma is most aggressive."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "The only claim that names the exact quadruple is a database-prior recovery counted three times. The sole evidence that endothelial DLL4 pairs with NOTCH3 on a named breast stromal cell is one sentence from PMID:43116110, generated by computational ligand-receptor analysis over a curated interaction database of the same class as the OmniPath prior mask that defined this programme. That one sentence is entered as deep_lit_001, deep_causal_001 and deep_orth_001 in three separate Phase A files, so a single non-independent mouse prediction is counted as three independent supports and inflates the unique-source and independent-support tallies. The finding is in mouse MMTV-PyMT and C3-SV40-Tag tumours, is expression-based with no perturbation, no protein and no human DLL4-NOTCH3 measurement, and the abstract's immediately preceding sentence assigns the receiver a pericyte origin. Under the pre-registered rule that prior recovery may not count as independent support, the programme has no independent claim that states the specified sender, ligand, receptor and receiver together.",
+   "severity": "MAJOR",
+   "source_id": "PMID:43116110",
+   "verbatim_quote": "Computational ligand-receptor analyses suggested a common mechanism for CAF education involving overexpression of TGF-β, PDGF, TNF, and NOTCH ligands in tumor microenvironment cells with reciprocal receptor expression in CAFs.",
+   "source_passage": "ile Contractile CAFs exhibited transcriptional features consistent with a pericyte origin. Human and mouse CAFs displayed upregulation of matrix organization, oxidative phosphorylation, antioxidant responses, and cell migration programs. Trajectory inference revealed that the fibroblast-to-CAF transition is regulated by AP-1 transcription factors. Computational ligand-receptor analyses suggested a common mechanism for CAF education involving overexpression of TGF-β, PDGF, TNF, and NOTCH ligands in tumor microenvironment cells with reciprocal receptor expression in CAFs. These findings broaden current models of CAF development by integrating cross-species conservation, metabolic reprogramming, and multi-cohort robustness.",
+   "suggested_revision": "Flag deep_lit_001, deep_causal_001 and deep_orth_001 as one source and as PRIOR_RECOVERY, since the inference engine draws on the same curated ligand-receptor prior as the mask. Independent support requires a measurement that the prior cannot produce: NOTCH3 intracellular domain or HEY1 induction in human breast perivascular stroma contacting DLL4-positive endothelium, or an endothelial Dll4 deletion with a stromal readout.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_001",
+     "target_source_id": "PMID:43116110",
+     "weakness_type": "circular_prior_recovery",
+     "critique_summary": "A computational ligand-receptor prediction built on a curated interaction database restates the OmniPath prior rather than testing it, and is tagged as independent literature support."
+    },
+    {
+     "target_claim_id": "deep_orth_001",
+     "target_source_id": "PMID:43116110",
+     "weakness_type": "duplicate_source_counted_as_independent",
+     "critique_summary": "The same sentence from the same paper is re-entered as orthogonal programme-level support, so one mouse prediction is triple counted across the three Phase A files."
+    },
+    {
+     "target_claim_id": "deep_causal_001",
+     "target_source_id": "PMID:43116110",
+     "weakness_type": "duplicate_source_counted_as_independent",
+     "critique_summary": "The causal file enters the identical inference as the directed causal path, which leaves the programme with no perturbation evidence for the specified direction in any species."
+    }
+   ]
+  }
+ ],
+ "direction_corrections": {
+  "deep_lit_003": "Its own text states the imaging panel could not separate vCAFs from RGS5+ pericytes and that the data show proximity rather than contact or Notch activation, which contradicts the specified Fibroblast receiver, yet the claim is left as support.",
+  "deep_causal_002": "Its own text states that the panel did not separate vCAFs from pericytes and measured neither NOTCH3 nor DLL4, so it establishes neither the receiver identity nor the directed edge, yet it is left as support.",
+  "deep_causal_005": "Its own text says the DLL4-positive tip-like endothelial cluster is equally consistent with an endothelium-autonomous tip-stalk role rather than a stromal signal, which argues against the endothelial-to-fibroblast direction, yet it is left as support.",
+  "deep_causal_018": "Its own text concludes that NOTCH3 and NOTCH4 have no clinical candidate and therefore no clinical precedence in this indication, which is adverse to the programme, yet it is left as support.",
+  "deep_orth_002": "Its own text defines the NOTCH3-bearing Contractile CAF by MCAM, RGS5 and PDGFRB, a mural-cell signature, and the same worker marks the companion claim deep_orth_003 from the same paper as arguing against a fibroblast receiver; deep_orth_002 is nonetheless left as support for a Fibroblast receiver."
+ },
+ "status": "complete",
+ "agent_audit_trail": {
+  "agent_role": "adversarial_cross_examiner",
+  "conversation_id": "12_hbc_dll4_notch3_gp_B",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+  "queries_executed": [
+   "ClinicalTrials.gov v2 query.intr=demcizumab filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.intr=enoticumab filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.intr=DLL4 filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.intr=navicixizumab filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.intr=notch3 filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.intr=tarextumab / OMP-59R5 / brontictuzumab",
+   "ClinicalTrials.gov v2 query.intr=PF-03084014 (breast and terminated/withdrawn filter applied locally)",
+   "ClinicalTrials.gov v2 query.intr=RO4929097 (breast and terminated/withdrawn filter applied locally)",
+   "ClinicalTrials.gov v2 study records NCT02299635, NCT01859741, NCT01151449, NCT01952249",
+   "passages.py search: Notch requires direct cell-cell contact juxtacrine short range",
+   "passages.py search: fibroblasts and pericytes cannot be distinguished targeted panel annotation",
+   "passages.py search: DLL4 blockade vascular toxicity hepatic hypertension clinical trial",
+   "passages.py search: JAG1 is the dominant Notch ligand in breast tumour stroma",
+   "passages.py search: DLL1 DLL4 redundancy mural cell",
+   "passages.py search: Xenium targeted panel limited gene number misclassification stromal cells",
+   "passages.py search: NOTCH3 CAF no spatial association with vessels distance",
+   "passages.py search: Notch3 inhibits suppresses fibroblast activation opposite",
+   "passages.py search: ligand receptor inference false positives database prior CellChat limitation",
+   "passages.py search: No CAF signature was significantly associated with survival",
+   "passages.py search: pericyte marker distinguish perivascular cells from fibroblasts scRNA-seq"
+  ],
+  "era_strata": {
+   "2024_2026": 4,
+   "2019_2023": 2,
+   "pre_2019": 2
+  },
+  "claims_returned": 8,
+  "claims_rejected_by_self": 3,
+  "notes": "Eight challenges, spanning clinical safety and efficacy (2), competing ligands (2), cellular attribution (2, one of which is the prior-recovery and triple-counting audit), spatial scale (1) and functional direction (1). No CRITICAL challenge is raised: the evidence base fails to establish the quadruple rather than refuting it, and the strongest adverse findings (pericyte rather than fibroblast receiver, prior-recovery of the only exact-pair claim, absent sign) are failures of support. Rejected by self: a challenge based on PMID:42539924 CellChat methodology, because the paper does not bear on DLL4 or NOTCH3; a second DLL4 safety challenge from PMID:39525948, because Phase A already carries it as deep_causal_011; and a challenge built on NCT01952249 (demcizumab, ovarian), because the indication does not match. Trial sweep notes: no terminated, withdrawn or suspended trial of any DLL4-directed antibody in breast cancer exists in the registry, because no such trial was ever registered in breast cancer at all, which is itself the finding reported in challenge 1; the breast-cancer Notch terminations are all gamma-secretase inhibitors or pan-Notch agents. The ClinicalTrials.gov MCP tools were not loaded; the v2 REST API was queried directly by curl, as the prompt permits. No tool was refused by permissions. CPTAC and PaxDb were not queried, per the contract's network note. Era split counts the eight challenge sources: 2024-2026 are PMID:43116110 (x2, 2026), PMID:39741968 (2024) and NCT trial records read live in 2026; 2019-2023 are PMID:37463917 (2023) and PMID:35792302 (2022); pre-2019 is PMID:28445154 (2017)."
+ }
+}

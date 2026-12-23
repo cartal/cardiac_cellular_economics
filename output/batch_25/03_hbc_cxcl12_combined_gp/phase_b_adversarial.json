@@ -1,0 +1,254 @@
+{
+ "adversarial_challenges": [
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "Phase A cites one terminated phase 3 (NCT03786094) and one sponsor-terminated phase 1b/2 (NCT05103917), but a live ClinicalTrials.gov v2 sweep shows the CXCR4 arm of this axis has been abandoned repeatedly in breast cancer: the phase Ib/II balixafortide optimisation study NCT04826016 was withdrawn with zero patients enrolled on a funder decision, and the CXCR4-antagonist conjugate study NCT05465590, which listed breast cancer among its conditions, was withdrawn on a sponsor decision. Taken with the failed phase 3, no CXCR4-directed agent has produced a positive result in this indication, and two programmes were abandoned before dosing anyone, so the clinical precedence Phase A reports is weaker than its single-trial framing suggests.",
+   "severity": "MAJOR",
+   "source_id": "NCT04826016",
+   "verbatim_quote": "Why stopped: Funder decision",
+   "source_passage": "A Phase Ib/II Study to Optimize POL6326 (Balixafortide) in Combination With Nab-paclitaxel or Eribulin in Patients With HER2-negative Advanced Breast Cancer. Overall status: WITHDRAWN. Enrollment: 0. Why stopped: Funder decision",
+   "suggested_revision": "State the whole CXCR4 breast cancer registry picture (one failed phase 3, one terminated phase 1b/2, two withdrawn studies with zero enrolment) rather than a single trial, and separate the question of whether the fibroblast to CD4+ T cell signal exists from the question of whether CXCR4 blockade is clinically tractable, which the registry answers in the negative for this indication.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_011",
+     "target_source_id": "NCT03786094",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The claim treats the registry evidence as one failed phase 3 plus one uninformative sponsor termination. It omits NCT04826016 and NCT05465590, both withdrawn with zero enrolment, so it understates how consistently CXCR4-directed development in breast cancer has been abandoned."
+    },
+    {
+     "target_claim_id": "deep_causal_002",
+     "target_source_id": "PMID:40760450",
+     "weakness_type": "in_vitro_to_clinical_gap",
+     "critique_summary": "Conditional Cxcr4 knockout and antagonism in mouse models are carried towards a therapeutic reading of the axis while every human breast cancer trial of the same node has stopped early; the mouse perturbation does not transfer to clinical direction."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "The combination that Phase A's own sources propose as the translational pay-off of this programme, CXCR4 blockade added to PD-1 or PD-L1 blockade to release sequestered lymphocytes, has already been tested and stopped for futility. NCT02472977 gave the anti-CXCR4 antibody ulocuplumab with nivolumab to 61 patients with advanced solid tumours and was terminated for lack of efficacy. This is direct evidence against the therapeutic inference drawn from the anti-PD-1 single-cell reanalysis, which is itself expression-inferred and has no perturbation arm.",
+   "severity": "MAJOR",
+   "source_id": "NCT02472977",
+   "verbatim_quote": "Trial terminated because of lack of efficacy in the short term acute phase",
+   "source_passage": "A Phase 1/2 Study of the Safety and Efficacy of Ulocuplumab Combined With Nivolumab in Subjects With Advanced or Metastatic Solid Tumors. Overall status: TERMINATED. Enrollment: 61 (ACTUAL). Why stopped: Trial terminated because of lack of efficacy in the short term acute phase",
+   "suggested_revision": "Drop the implicit therapeutic claim and reframe the programme as a descriptive niche hypothesis. If the sequestration model is to be tested, the counter-experiment is a CD4-resolved, fibroblast-conditional Cxcl12 deletion with checkpoint blockade in an immunocompetent mammary model, measuring Treg and helper CD4 cells separately, not a further ligand-receptor inference from patient expression data.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_004",
+     "target_source_id": "PMID:41815540",
+     "weakness_type": "in_vitro_to_clinical_gap",
+     "critique_summary": "The passage ends by recommending CXCR4 blockade to dismantle exclusionary barriers, a therapeutic conclusion drawn from ligand-receptor scores alone; the ulocuplumab plus nivolumab trial tested that recommendation and was terminated for lack of efficacy."
+    },
+    {
+     "target_claim_id": "deep_causal_005",
+     "target_source_id": "PMID:41815540",
+     "weakness_type": "in_vitro_to_clinical_gap",
+     "critique_summary": "Association between non-response and an inferred vCAF CXCL12-CXCR4 score is used as causal support for a targetable axis, with no perturbation and no CD4 resolution, against a negative clinical test of the same combination."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "Seven of the ten programme receptors are integrins, and their only cited support is a single 2018 cell-free and CHO-cell biochemistry paper that OmniPath itself cites for those edges, so the integrin arm is pure prior recovery. Phase A then reports Open Targets clinical-candidate counts for ITGAV, ITGB3 and ITGA5 as tractability. The registry record for the relevant agent is negative: volociximab, an antibody against alpha5beta1 (ITGA5 with ITGB1), was terminated in phase 2 for lack of efficacy in ovarian or primary peritoneal cancer and for insufficient clinical activity in melanoma, and no trial tests any of these integrins in breast cancer. Candidate counts are therefore not precedence for this axis.",
+   "severity": "MAJOR",
+   "source_id": "NCT00516841",
+   "verbatim_quote": "Why stopped: Decision to terminate recruitment based on lack of efficacy",
+   "source_passage": "A Phase 2, Single-Arm Study of Volociximab Monotherapy in Subjects With Platinum-Resistant Advanced Epithelial Ovarian Cancer or Primary Peritoneal Cancer. Overall status: TERMINATED. Enrollment: 16. Why stopped: Decision to terminate recruitment based on lack of efficacy",
+   "suggested_revision": "Remove ITGA4, ITGA5, ITGAV, ITGB1 and ITGB3 from the mediating receptor set, or demote them to an untested allosteric hypothesis, until there is evidence that CXCL12 activates these integrins on human CD4+ T cells in breast tissue. Do not count target-level clinical-candidate numbers as precedence when the matched agent failed for lack of efficacy.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_011",
+     "target_source_id": "PMID:29301984",
+     "weakness_type": "prior_recovery_as_support",
+     "critique_summary": "Cell-free and CXCR4-negative CHO-cell integrin activation is the same reference OmniPath cites for these edges, so it restates the prior mask and tests neither T cells nor breast tissue."
+    },
+    {
+     "target_claim_id": "deep_causal_009",
+     "target_source_id": "PMID:29301984",
+     "weakness_type": "prior_recovery_as_support",
+     "critique_summary": "The same biochemical paper is counted again in the causal file; one in vitro allosteric result cannot carry five of the programme's receptor edges."
+    },
+    {
+     "target_claim_id": "deep_causal_016",
+     "target_source_id": "OpenTargets:ENSG00000259207",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "Target-level clinical-candidate counts for ITGB3 are reported as tractability support although none is in this indication and the closest matched integrin agents were terminated for lack of efficacy."
+    },
+    {
+     "target_claim_id": "deep_causal_017",
+     "target_source_id": "OpenTargets:ENSG00000138448",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "As for ITGB3: ITGAV candidate counts say nothing about CXCL12 signalling on CD4+ T cells in breast carcinoma."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand",
+   "description": "CXCR3 is carried as a CXCL12 receptor on the strength of one 1998 reference inside the prior mask, yet CXCR3's established ligands are the interferon-inducible chemokines CXCL9, CXCL10 and CXCL11, which recruit CXCR3+ CD4+ Th1 cells and drive an anti-tumour, not an immunosuppressive, response. Phase A's own 2026 reanalysis makes this worse for the programme: it attributes checkpoint response to iCAFs switching to a CXCL9-CXCR3 axis, that is, the beneficial fibroblast to T cell signal in that dataset runs through a different ligand on the same receptor. Attributing CXCR3 engagement in this niche to CXCL12 is therefore confounded by the dominant competing ligands.",
+   "severity": "MAJOR",
+   "source_id": "PMID:34503058",
+   "verbatim_quote": "CXCL9, CXCL10, and CXCL11 recruit CXCR3+ immunoreactive leukocytes to boost the host’s anti-tumoral response, such as cytotoxic CD8+ and CD4+ T helper 1 (Th1), DCs, NK, and NKT cells [86].",
+   "source_passage": "3]. CXCL10 attenuated CXCL8- and bFGF-induced neovascularization in the rat cornea micropocket and Matrigel plug assay [83,84]. Mice with A549 adenocarcinoma or NSCLC treated intratumorally with CXCL10 showed a reduction in tumor size, angiogenesis, and metastasis [80,85]. CXCL9 also reduced tumor size and attenuated angiogenesis in the LLC model. CXCL9, CXCL10, and CXCL11 recruit CXCR3+ immunoreactive leukocytes to boost the host’s anti-tumoral response, such as cytotoxic CD8+ and CD4+ T helper 1 (Th1), DCs, NK, and NKT cells [86]. CXCL10 also promotes T cell adhesion to the endothelium.",
+   "suggested_revision": "Either drop CXCR3 from the mediating receptor set or test ligand competition directly: measure CXCL9, CXCL10 and CXCL11 alongside CXCL12 in the same Xenium sections and show that CD4+ T cell CXCR3 occupancy tracks fibroblast CXCL12 rather than the interferon-inducible ligands.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OmniPath:interactions/CXCL12",
+     "weakness_type": "prior_recovery_as_support",
+     "critique_summary": "The CXCL12 to CXCR3 edge rests on a single 1998 reference carried by three mirrors of the same prior database, with no cell-type resolution and no breast data, while the receptor's canonical ligands are a different chemokine family."
+    },
+    {
+     "target_claim_id": "deep_lit_004",
+     "target_source_id": "PMID:41815540",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The same paper assigns the responder phenotype to a CXCL9-CXCR3 switch, so within the cited dataset the fibroblast to T cell CXCR3 signal is attributed to a competing ligand with the opposite clinical sign."
+    }
+   ]
+  },
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "The single source that Phase A uses in all three files for functional direction, a 2026 breast cancer study, reports the opposite sign of the programme's recruitment hypothesis: CXCL12 suppresses CXCL10 expression and secretion and thereby inhibits T lymphocyte infiltration, with CXCL10 named as the chemokine responsible for recruiting CD4+ and CD8+ T cells. The causal claim built on this paper quotes only its cell-type expression sentence and is left as support, while the paper's own functional conclusion is that CXCL12 reduces, rather than drives, T cell entry.",
+   "severity": "MAJOR",
+   "source_id": "PMID:41902967",
+   "verbatim_quote": "On the other hand, CXCL12 inhibited the expression and secretion of CXCL10, further inhibiting T lymphocyte infiltration and promoting breast cancer metastasis in the TME.",
+   "source_passage": "ced the expression and secretion of CXCL10 in BC. CXCL10 is responsible for the recruitment of CD4 + and CD8 + T lymphocytes into tumors and enhances antitumor effects. The IF data showed that the patients in the CXCL10 + CD4+/CD8 + T-cell group and the CXCL12-CD4+/CD8 + T-cell group had better prognoses. CXCL12 promoted BC migration and invasion. On the other hand, CXCL12 inhibited the expression and secretion of CXCL10, further inhibiting T lymphocyte infiltration and promoting breast cancer metastasis in the TME.",
+   "suggested_revision": "Re-sign the programme. If fibroblast CXCL12 is retained, specify the receiver as a CD4+CD25+ regulatory subset being retained in stroma and state explicitly that bulk CD4+ T cell infiltration is expected to fall, then test that prediction by scoring CD4 helper and FOXP3+ cells separately against distance to CXCL12-high fibroblasts in the Xenium data.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_006",
+     "target_source_id": "PMID:41902967",
+     "weakness_type": "opposite_functional_direction",
+     "critique_summary": "The claim takes the expression sentence as sender support and marks the entry as supporting the mechanism, but the paper's functional result is that CXCL12 inhibits T lymphocyte infiltration through CXCL10 suppression, which is the opposite sign to CXCL12-driven CD4+ T cell recruitment."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "The only direct statement of the fibroblast to CD4+ T cell CXCL12 axis is one abstract, counted three times across the literature, causal and orthogonal files as though it were three independent sources, and the full text was never read. Against it, the sender is contested in the same tumours: macrophages are reported as co-equal CXCL12 producers with fibroblasts in human breast single-cell data, a CXCL12+ VEGFC+ angiogenesis-associated endothelial cluster is a further source in a 43-patient atlas, and two independent studies place the dominant CXCL12 signal in tumour cells. On the receiver side, HPA records higher CD4 protein intensity in macrophages than in T cells, so neither end of the axis is resolved by the evidence presented.",
+   "severity": "MAJOR",
+   "source_id": "PMID:41902967",
+   "verbatim_quote": "The single-cell data showed that CXCL12 was expressed at low levels in breast cancer cells, CD4 + T cells and CD8 + T cells but was highly expressed in fibroblasts and macrophages.",
+   "source_passage": "h the clinical progression of breast cancer [34]. Patients with high CXCL12 expression had poorer survival, while those with low CXCL12 expression had better prognosis [35]. IHC showed that CXCL12 expression was downregulated in breast cancer. These data revealed that the incidence of breast cancer was negatively correlated with tumor progression. The single-cell data showed that CXCL12 was expressed at low levels in breast cancer cells, CD4 + T cells and CD8 + T cells but was highly expressed in fibroblasts and macrophages. CXCL12 levels in tumor tissues are associated with fibroblasts and macrophages [36].",
+   "suggested_revision": "Count PMID:29455927 once, obtain its full text, and require a sender-resolved test: fibroblast-conditional Cxcl12 deletion, or Xenium quantification of CXCL12 transcripts per cell assigned to fibroblast, macrophage, endothelial and epithelial compartments in the same sections, with the CD4+ T cell receiver resolved by CD3 co-staining rather than CD4 alone.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_001",
+     "target_source_id": "PMID:29455927",
+     "weakness_type": "observational_sender_misattribution",
+     "critique_summary": "Abstract-level and the sole direct statement of the axis; it names no receptor, no perturbation of CXCL12 and no competing source, yet carries the sender and receiver assignment for the whole programme."
+    },
+    {
+     "target_claim_id": "deep_causal_001",
+     "target_source_id": "PMID:29455927",
+     "weakness_type": "duplicate_source_counting",
+     "critique_summary": "The same abstract is re-entered in the causal file, so one unread abstract is counted as both literature and causal support."
+    },
+    {
+     "target_claim_id": "deep_orth_001",
+     "target_source_id": "PMID:29455927",
+     "weakness_type": "duplicate_source_counting",
+     "critique_summary": "The same abstract is entered a third time as the orthogonal programme-level precedent, inflating the unique-source count behind the module."
+    },
+    {
+     "target_claim_id": "deep_orth_010",
+     "target_source_id": "HPA:ENSG00000010610",
+     "weakness_type": "observational_sender_misattribution",
+     "critique_summary": "CD4 protein is more intense in macrophages than T cells in HPA, so CD4 cannot serve as the receiver-defining receptor in a targeted panel without a T cell marker."
+    }
+   ]
+  },
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "The spatial paper used as orthogonal support for CXCL12 sitting in the fibroblast compartment reaches the opposite conclusion about what that compartment does: it reports CXCL12 lower in tumour than in normal tissue and linked with a survival advantage, validated by immunohistochemistry. A second cited source likewise records CXCL12 as a favourable prognostic marker across breast cancers. Both were entered as support for an immunosuppressive fibroblast to CD4 T cell programme whose predicted sign is adverse, and the 2026 reanalysis that Phase A leans on predicts the reverse again, higher CXCL12 in non-responders. The programme's direction is therefore unresolved even among its own supporting sources.",
+   "severity": "MAJOR",
+   "source_id": "PMID:37564657",
+   "verbatim_quote": "CXCL12 was lower expressed in the tumor tissues and linked with a survival advantage",
+   "source_passage": "In this study, we systematically investigated the association between the expression of CXCL12 and clinical characteristics in breast cancer, and found that CXCL12 was lower expressed in the tumor tissues and linked with a survival advantage. Besides, we performed immunohistochemistry (IHC) analysis to validate that breast cancer patients with higher expression of CXCL12 possess preferred outcomes.",
+   "suggested_revision": "State the programme's predicted clinical sign explicitly and test it in the Xenium cohort, stratifying by subtype, since the cited prognostic associations run in both directions and spot-level colocalisation cannot adjudicate between them.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_orth_005",
+     "target_source_id": "PMID:37564657",
+     "weakness_type": "opposite_functional_direction",
+     "critique_summary": "Only the spatial colocalisation sentence is quoted; the paper's headline finding, that CXCL12 is reduced in tumour and carries a survival advantage, contradicts the adverse direction the programme assumes and was left as support."
+    },
+    {
+     "target_claim_id": "deep_orth_002",
+     "target_source_id": "PMID:38561380",
+     "weakness_type": "observational_sender_misattribution",
+     "critique_summary": "Resolving a CXCL12+ VEGFC+ endothelial cluster in the same atlas means spot-level or cluster-level CXCL12-CAF overlap cannot be read as fibroblast-specific sender evidence."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "The receiver is specified as CD4+T, but every observation that supports the axis concerns a regulatory subset, CD4+CD25+ then FOXP3-high cells, and one cited source states plainly that CXCL12 preferentially recruits Treg rather than CD8 cytotoxic or CD4 helper T cells. Bulk CD4 attribution therefore hides a split in which the helper arm moves the other way, and the programme as written would be scored as supported by a Treg-only effect. DPP4 compounds this: it is listed as a mediating receptor although it is a protease that truncates and inactivates CXCL12 and also cleaves the CXCR3 ligands, and cohort data reported in PMID:41426321 show no favourable outcome from CD26 inhibition in breast cancer, in contrast to colorectal and prostate cancer, so there is no clinical precedence for the DPP4 node either.",
+   "severity": "MAJOR",
+   "source_id": "PMID:21521526",
+   "verbatim_quote": "Although CXCL12 may also recruit other T cell subsets, it appears to preferentially recruit Treg, rather than CD8 cytotoxic or CD4 helper T cells [20,53].",
+   "source_passage": "gnosis in non-basal breast cancers (log rank test P = 0.002), but no such correlation is seen for basal cancers (P = 0.688). In the setting of profound hypoxia and CXCR4 up-regulation in Treg, as occurs in basal-like breast cancer, CXCL12 may have a negative consequence of enhancing Treg recruitment and suppressing the anti-tumour immune response. Although CXCL12 may also recruit other T cell subsets, it appears to preferentially recruit Treg, rather than CD8 cytotoxic or CD4 helper T cells [20,53].",
+   "suggested_revision": "Respecify the receiver as FOXP3+ regulatory CD4+ T cells and re-run the programme scoring with helper and regulatory CD4 cells as separate receivers; reclassify DPP4 as a ligand-modifying ectoenzyme rather than a mediating receptor.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_003",
+     "target_source_id": "PMID:21521526",
+     "weakness_type": "observational_sender_misattribution",
+     "critique_summary": "This source is marked as arguing against the mechanism in the literature file and as supporting it in the causal file; its own text attributes CXCL12 to tumour cells and restricts the effect to Treg, so the support call is inconsistent and over-generous."
+    },
+    {
+     "target_claim_id": "deep_lit_003",
+     "target_source_id": "PMID:38561380",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "Spatial co-accumulation of myCAF clusters with checkpoint-high, Treg-enriched CD4+ T cells is offered as proximity support without CXCL12 being measured, so any ligand in the myCAF secretome explains it equally well."
+    },
+    {
+     "target_claim_id": "deep_causal_015",
+     "target_source_id": "OpenTargets:ENSG00000197635",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "Twenty-one DPP4 clinical candidates are reported as tractability for a node that cohort data show gives no outcome benefit in breast cancer, and the candidates are diabetes drugs with no bearing on CXCL12 signalling to CD4+ T cells."
+    }
+   ]
+  }
+ ],
+ "direction_corrections": {
+  "deep_lit_004": "Its own passage states that excessive CXCL12 orchestrates dysfunctional immune cell sequestration rather than productive recruitment, which reverses the sign of a fibroblast to CD4+ T cell recruitment programme, yet the claim is left as support.",
+  "deep_causal_003": "The same source is marked as arguing against the mechanism in the literature file (deep_lit_005) but as support here, and its text names tumour cells as the CXCL12 source and restricts the effect to Treg rather than CD4 helper cells.",
+  "deep_causal_005": "Its quoted passage attributes the vCAF-derived CXCL12-CXCR4 axis to treatment resistance and dysfunctional lymphoid sequestration, a sign reversal, and names a vascular CAF sender with an unresolved receiver, yet it is left as support.",
+  "deep_causal_006": "The paper's functional conclusion is that CXCL12 suppresses CXCL10 and thereby inhibits T lymphocyte infiltration, the opposite sign to CXCL12-driven CD4+ T cell recruitment, and it names macrophages as a co-equal sender, yet the claim is left as support.",
+  "deep_causal_007": "Its own text makes fibroblasts the CXCR4-bearing receiver of autocrine SDF-1 signalling, so it describes a fibroblast to fibroblast route that contradicts the specified CD4+ T cell receiver, yet it is left as support.",
+  "deep_orth_003": "The surrounding passage concludes that in therapeutic failure the CXCL12-CXCR4 axis does not facilitate productive immune recruitment but orchestrates an immunosuppressive niche, reversing the programme's sign, yet the claim is left as support.",
+  "deep_orth_005": "The paper's own finding is that CXCL12 is expressed at lower levels in tumour tissue and is linked with a survival advantage, which contradicts the adverse direction assumed for this programme, yet only the colocalisation sentence is quoted and the claim is left as support."
+ },
+ "counter_evidence_for_phase_b": [],
+ "status": "complete",
+ "agent_audit_trail": {
+  "agent_role": "adversarial_cross_examiner",
+  "conversation_id": "03_hbc_cxcl12_combined_gp_B",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+  "queries_executed": [
+   "ClinicalTrials.gov v2 query.term=balixafortide, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=plerixafor breast, TERMINATED|WITHDRAWN|SUSPENDED (no hits)",
+   "ClinicalTrials.gov v2 query.term=mavorixafor, TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=motixafortide, TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=CXCR4 breast cancer, TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=ulocuplumab (all statuses, filtered locally)",
+   "ClinicalTrials.gov v2 query.term=LY2510924 (all statuses, filtered locally)",
+   "ClinicalTrials.gov v2 query.term=olaptesed and NOX-A12 (no terminated or withdrawn hits)",
+   "ClinicalTrials.gov v2 query.term=cilengitide breast (no hits), abituzumab, volociximab, etaracizumab breast (no hits)",
+   "ClinicalTrials.gov v2 query.term=sitagliptin breast cancer, TERMINATED|WITHDRAWN|SUSPENDED",
+   "passages.py search: CXCL12 suppressed CXCL10 T cell recruitment inhibited infiltration",
+   "passages.py search: MIF alternative ligand CXCR4 competing",
+   "passages.py search: CXCL9 CXCL10 CXCL11 are the ligands of CXCR3",
+   "passages.py search: CXCR3 ligands recruit immunoreactive leukocytes anti-tumoral response CXCL9 CXCL10 CXCL11",
+   "passages.py search: higher expression of CXCL12 better prognosis favourable outcome breast cancer patients",
+   "passages.py search: CXCL12 expression immunohistochemistry percentage patients positive stroma"
+  ],
+  "era_strata": {
+   "2024_2026": 3,
+   "2019_2023": 2,
+   "pre_2019": 1
+  },
+  "claims_returned": 8,
+  "claims_rejected_by_self": 2,
+  "notes": "Eight challenges, no CRITICAL. Nothing retrieved genuinely refutes the hypothesis: the direct fibroblast to CD4+CD25+ T cell statement (PMID:29455927) stands, albeit at abstract depth and counted three times across the Phase A files, so the weaknesses are substantive rather than fatal. The prefetch digest's matched-trial section was empty for this programme, so every trial here comes from a live ClinicalTrials.gov v2 sweep. New registry findings beyond Phase A: NCT04826016 (withdrawn, funder decision, zero enrolment), NCT05465590 (withdrawn, sponsor decision, breast cancer among conditions), NCT02472977 (ulocuplumab plus nivolumab terminated for lack of efficacy, 61 patients, solid tumours not breast), NCT00516841 and NCT00369395 (volociximab, anti-alpha5beta1, terminated for lack of efficacy and insufficient clinical activity, not breast). No terminated or withdrawn trial targets CXCL12 itself, ACKR3, CXCR3 or DPP4 in breast cancer; that is absence of records, not clearance. Two challenges were dropped by self-review: an ACKR3 decoy argument that only duplicated deep_causal_008, and a MIF-ACKR3 competing-ligand point whose only indexed passage came from a cardiac single-cell paper and so did not bear on this indication. Could not establish: any trial of CXCL12 neutralisation in breast cancer, and any human breast dataset that resolves CXCL12 receptor occupancy on helper versus regulatory CD4+ T cells separately. No tool was refused by permissions."
+ }
+}

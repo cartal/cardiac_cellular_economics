@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: D-Lactic acid_metabolite_enzyme_sensor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: D-Lactic acid_metabolite_enzyme_sensor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 4 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>EMT</code> &rarr;
+            <code>HAGH, HAGHL / </code> &rarr;
+            <code>Macrophage</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">4 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">7 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>b8cecb6cad041e...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (4 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (7)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: D-Lactic acid_metabolite_enzyme_sensor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: Stromal   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: b8cecb6cad04</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">EMT (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Macrophage (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">EMT</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">HAGH</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="421"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="440.55">HAGHL</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">HAGH, HAGHL -&gt; Receptor</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] competing ligand or signal: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  programme names HCAR1 as a sensor of</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  D-lactic acid, but the direct pharmac...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] competing ligand or signal: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  signal the programme attributes to EMT-cell</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  HAGH or HAGHL is a metabolite ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Macrophage</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="940" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="982.0" y="365.025">HCAR1</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1032" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1074.0" y="365.025">SLC16A1</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=1.01 (p=0.0008), Progression rho=0.67 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (4)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: Stromal <code>xenium_human_breast_cancer_stromal</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_14_hbc_d_lactate_mebocost_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.01 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67&rdquo;</li><li><code>10.1101/2025.10.28.685091</code> (verified=True): &ldquo;A human colonic epithelial cell model, Caco2, activated Gαi signalling in response to both L- and D-lactate, although L-lactate exhibited a more potent and rapid Gi signal profile.&rdquo;</li><li><code>PMID:28916747</code> (verified=True): &ldquo;Although both U87-MG and MDA-MB-231 cells responded to high MG stress by increasing their GLO1 expression and activity, we noticed that U87-MG cells did not produce as much D-lactate as MDA-MB-231 cells.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>EMT</strong> <code>CL:0001063</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (HAGH, HAGHL) adjacent to Macrophage.</p>
+                <ul class="quote-list"><li><code>PMID:41750552</code> <span class="tag-ok">verified=True</span>: &ldquo;To directly test whether D-lactate mediates the effects of Glo2 on FAK/Src signaling and tumor cell aggressiveness, we performed rescue experiments in Glo2-silenced PC3 cells by exogenous D-lactate supplementation.&rdquo;</li><li><code>PMID:28916747</code> <span class="tag-ok">verified=True</span>: &ldquo;Although both U87-MG and MDA-MB-231 cells responded to high MG stress by increasing their GLO1 expression and activity, we noticed that U87-MG cells did not produce as much D-lactate as MDA-MB-231 cells.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Macrophage</strong> <code>CL:0000235</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing  with intrinsic D-Lactic acid_metabolite_enzyme_sensor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:42738259</code> <span class="tag-ok">verified=True</span>: &ldquo;Among the candidate receptors, GPR65 showed the highest expression in macrophages and was enriched in the macrophage cluster (Figure 8B,C).&rdquo;</li><li><code>PMID:40660708</code> <span class="tag-ok">verified=True</span>: &ldquo;MCT1 deletion in macrophages promotes M1‐like polarization, leading to increased secretion of pro‐inflammatory factors and elevated lactate efflux to the extracellular space.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: D-Lactic acid_metabolite_enzyme_sensor_GP <code>metabolite_enzyme_sensor_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 4 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>HAGH</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41750552, verified=True] &ldquo;To directly test whether D-lactate mediates the effects of Glo2 on FAK/Src signaling and tumor cell aggressiveness, we performed rescue experiments in Glo2-silenced PC3 cells by exogenous D-lactate supplementation.&rdquo;</span></li><li><strong>HAGHL</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41972161, verified=True] &ldquo;Our study is the first to demonstrate that the key Macrophage gene HAGHL acts as an oncogenic factor in BRCA, with its knockdown capable of inhibiting the proliferation and invasion of BRCA cells.&rdquo;</span></li><li><strong>HCAR1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42738259, verified=True] &ldquo;Among the candidate receptors, GPR65 showed the highest expression in macrophages and was enriched in the macrophage cluster (Figure 8B,C).&rdquo;</span></li><li><strong>SLC16A1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42738259, verified=True] &ldquo;Among the candidate receptors, GPR65 showed the highest expression in macrophages and was enriched in the macrophage cluster (Figure 8B,C).&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_14_hbc_d_lactate_mebocost_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.01 (empirical p=0.0008 at 30.0 um), progression Spearman rho=0.67&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (4 genes):</strong> HAGH, HAGHL, HCAR1, SLC16A1</p>
+        <p><strong>Protein Asymmetric Boost:</strong> False &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">HPA core data give protein-level evidence for HAGH (cytosol, three antibodies) and SLC16A1 (plasma membrane, four antibodies), both broadly expressed so non-discriminating. HCAR1 has no HPA antibody and only transcript-level HPA evidence, and HAGHL has one antibody with transcript-level HPA evidence; so two of four programme proteins lack HPA protein corroboration. Tissue immunostaining in the literature places MCT1 in CD163-positive macrophages at the invasive margin (supportive, correlative) but places GPR81 in tumour cells and adipocytes, not macrophages. The signal is a metabolite (D-lactate), so absence of protein for the metabolite itself is not scored as a veto and no asymmetric boost is applied; the judgement rests on enzymes, transporter and sensor only. CPTAC and PaxDb were unreachable: a gap, not a negative result.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Macrophage-associated prognostic modeling uncovers immunotherapy response mechanisms and defines HAGHL as a novel oncogenic driver in breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In the published Wu et al. breast atlas (GSE176078, 26 primary tumours), HAGHL is expressed in epithelial cells, not in the stromal or mesenchymal compartment, so the atlas does not place the HAGHL sender in an EMT or stromal state.</p>
+          <p class="quote-box"><code>PMID:41972161</code> (verified=True, confidence=0.70):
+          &ldquo;We found that HSPB6 was highly expressed mainly in fibroblasts, whereas SLPI and HAGHL were coexpressed in epithelial cells (Figures 7C, D).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>EIF3H Modulates Glycolysis Through LDHA Stabilization in Triple-Negative Breast Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In the TNBC single-cell atlas GSE161529, GPR65 and not HCAR1 was the lactate-sensing receptor most expressed in macrophages, and GPR65 knockdown abolished lactate-induced M2 markers in THP-1 macrophages; this argues against HCAR1 as the macrophage receptor in the programme.</p>
+          <p class="quote-box"><code>PMID:42738259</code> (verified=True, confidence=0.70):
+          &ldquo;Among the candidate receptors, GPR65 showed the highest expression in macrophages and was enriched in the macrophage cluster (Figure 8B,C).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Expression of Monocarboxylate Transporter 1 in Immunosuppressive Macrophages Is Associated With the Poor Prognosis in Breast Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Protein-level immunostaining of breast cancer tissue shows MCT1 (SLC16A1) in CD163-positive macrophages at the invasive margin, associated with shorter recurrence-free survival. This supports the receiver-side transporter at protein level, but it is correlative, does not distinguish D- from L-lactate and does not test HAGH or HAGHL.</p>
+          <p class="quote-box"><code>PMID:33178603</code> (verified=True, confidence=0.60):
+          &ldquo;A significant correlation existed between MCT1 and CD163 expression in the margin, and high infiltration of MCT1+CD163+ macrophages into the margin predicted rapid progression and poor survival outcomes for breast cancer patients.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>The lactate sensor GPR81 regulates glycolysis and tumor growth of breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Immunohistochemistry of 145 breast cancer specimens places GPR81 (HCAR1) protein in tumour cells and white adipocytes, with only weak signal in nearby stromal cells and no macrophage-specific signal reported, so protein-level support for HCAR1 on macrophages is lacking.</p>
+          <p class="quote-box"><code>PMID:35428832</code> (verified=True, confidence=0.55):
+          &ldquo;In contrast, stromal cells near the breast cancer tissue showed weak expression of GPR81 (Supplementary Fig.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Potentiated effects of lactate receptor GPR81 on immune microenvironment in breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In TNBC models a GPR81 agonist acted on tumour cells (PD-L1 fell) but had little effect on PD-L1 or cytokine secretion in PMA-differentiated THP-1 macrophage-like cells, a null result for functional HCAR1 signalling in macrophages (in vitro, agonist not D-lactate).</p>
+          <p class="quote-box"><code>PMID:37249360</code> (verified=True, confidence=0.50):
+          &ldquo;Furthermore, GPR81 agonist 1 exerted no significant impact on the secretion of cytokines in THP-1 cells.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Overexpression of Glyoxalase 2 in Human Breast Cancer Cells: Implications for Cell Proliferation and Doxorubicin Resistance.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>HAGH (Glo2) protein is raised in MCF7 breast cancer cells relative to normal fibroblast-derived cells by western blot and immunofluorescence, supporting protein-level presence of the sender enzyme in tumour cells. It is a luminal cell line, so it says nothing about EMT state, and HAGHL was not examined.</p>
+          <p class="quote-box"><code>PMID:39456676</code> (verified=True, confidence=0.40):
+          &ldquo;Specifically, the study was conducted on MCF7 tumor cells, which showed overexpression of Glo2 in both Western blotting and immunofluorescence analyses.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Hormetic potential of methylglyoxal, a side-product of glycolysis, in switching tumours from growth to death.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Breast cancer cell lines (MDA-MB-231 among them) convert methylglyoxal to D-lactate through the glyoxalase system when cultured in high glucose, giving metabolite-level support for the sender step; it is a cell-line result, does not identify HAGH or HAGHL specifically and does not show D-lactate reaching macrophages.</p>
+          <p class="quote-box"><code>PMID:28916747</code> (verified=True, confidence=0.50):
+          &ldquo;In glycolytic cancer cells cultured in high glucose, we observed a significant increase of the conversion of MG to D-lactate through the glyoxalase system.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data: HAGH and SLC16A1 protein evidence</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>HPA lists protein-level evidence for HAGH (cytosolic, three antibodies, detected in all cell types) and SLC16A1 (plasma membrane, four antibodies, detected in many cell types), so the enzyme and the transporter are real proteins, but both are broadly expressed and the data cannot place them in EMT cells or macrophages specifically.</p>
+          <p class="quote-box"><code>HPA:ENSG00000063854+ENSG00000155380</code> (verified=True, confidence=0.50):
+          &ldquo;&quot;HPA evidence&quot;:&quot;Evidence at protein level&quot;&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data: HCAR1 and HAGHL protein evidence</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>HPA has no antibody for HCAR1 and only transcript-level HPA evidence for HCAR1 and HAGHL (HAGHL has one antibody and no recorded subcellular location); HCAR1 blood-cell RNA is detected only in basophils and granulocytes, not monocytes or macrophages. The receptor and HAGHL arms therefore lack HPA protein corroboration. CPTAC and PaxDb were not reachable and are a gap, not a negative result.</p>
+          <p class="quote-box"><code>HPA:ENSG00000196917+ENSG00000103253</code> (verified=True, confidence=0.50):
+          &ldquo;&quot;HPA evidence&quot;:&quot;Evidence at transcript level&quot;,&quot;UniProt evidence&quot;:&quot;Evidence at protein level&quot;,&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand Or Signal</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme names HCAR1 as a sensor of D-lactic acid, but the direct pharmacology of HCAR1 is L-selective at the receptor&#x27;s canonical Gi/o-coupled readout. In HeLa cells expressing HCAR1, L-lactate inhibited forskolin-stimulated cAMP formation more actively than D-lactate, and the same passage calls D-lactate&#x27;s inhibition of cAMP accumulation weak. The sensor arm of the programme is therefore assigned to a receptor whose measured preference is for the stereoisomer the programme does not nominate, while the tumour&#x27;s abundant glycolytic L-lactate remains an uncontrolled competing agonist at the same receptor.</p>
+              <p class="quote-box"><code>PMID:26208712</code> (verified=True):
+              &ldquo;We observed dose-dependent inhibition of cAMP formation by lactate treatment in forskolin-stimulated cells and found L-lactate to be a more active agonist than D-lactate (Fig. 5c).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-specify the sensor arm with a stereoisomer-resolved potency comparison: measure HCAR1-dependent cAMP and ERK responses in primary human tumour-associated macrophages to D- and L-lactate across the concentration range actually present in breast tumour interstitium, and show that D-lactate contributes a response that L-lactate at its own far higher local concentration does not already saturate.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand Or Signal</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The signal the programme attributes to EMT-cell HAGH or HAGHL is a metabolite with a large and well-described competing source. The glycolytic lactate that dominates the tumour microenvironment is the L isomer, whereas D-lactate is characteristically bacterial, and circulating D-lactate in humans is also raised in diabetic ketoacidosis and after small bowel resection. Spatial transcriptomics cannot distinguish D-lactate arising locally from a glyoxalase reaction in an EMT cell from D-lactate of systemic or microbial origin that perfuses the whole niche, so the sender assignment is not identified by the data.</p>
+              <p class="quote-box"><code>PMID:36615018</code> (verified=True):
+              &ldquo;The lactate produced here is the L-lactate isomer, whereas bacterial cells typically produce D-Lactate [2].&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Measure D-lactate directly and spatially: chiral mass spectrometry or chiral NMR on matched tumour interstitial fluid, plasma and adjacent normal breast, with a stereoisomer-resolved gradient around HAGH-high or HAGHL-high regions. Without a local D-lactate gradient that exceeds the systemic concentration, the programme should be reformulated as an enzyme co-expression module rather than a paracrine metabolite-sensor axis.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Upstream Collinearity</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The rate-determining node for cellular D-lactate output is GLO1 (glyoxalase 1), not the programme&#x27;s HAGH or HAGHL. Chiral NMR in cancer cells shows that deleting GLO1 abolishes glucose-derived D-lactate altogether and that re-expressing GLO1 restores it, so D-lactate flux tracks the upstream enzyme. HAGH and HAGHL were selected by the MEBOCOST prior as the annotated producers, but their expression is collinear with the whole glyoxalase and glycolytic programme; neither Phase A claim shows that varying HAGH or HAGHL while holding GLO1 and glycolytic rate fixed changes extracellular D-lactate.</p>
+              <p class="quote-box"><code>PMID:34742347</code> (verified=True):
+              &ldquo;A GLO1-deleted parental cell line (3553T3) showed no production of d-lactate from glucose while re-expression of GLO1 resulted in higher production of d-lactate.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Run a double-perturbation design in breast cancer cells: knock down HAGH and HAGHL separately on a fixed GLO1 background, and knock down GLO1 on a fixed HAGH background, with chiral measurement of intracellular and secreted D-lactate in each arm. Also test whether HAGHL has glyoxalase II catalytic activity at all, since no Phase A claim demonstrates it.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In breast cancer the documented site of HCAR1 function is the tumour cell, not the macrophage. GPR81 is highly expressed in breast cancer lines but not in normal breast epithelium, and knocking it down in the tumour cell reduces proliferation, tumour growth, migration and invasion, an autocrine tumour-cell-autonomous loop. Phase A&#x27;s own protein-level claim places GPR81 in tumour cells and adipocytes with only weak stromal signal, and HPA records no HCAR1 antibody and no monocyte or macrophage transcript. The receiver assignment of the programme is therefore carried by one non-tumour mouse study and a prognostic correlation, against direct breast evidence that the receptor acts in the sender compartment.</p>
+              <p class="quote-box"><code>PMID:35428832</code> (verified=True):
+              &ldquo;We found that GPR81 is highly expressed in breast cancer cell lines but not in normal breast epithelial cells. Knockdown of GPR81 decreased breast cancer cell proliferation, and tumor growth.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Attribute the sensor by cell type before the axis is accepted: macrophage-conditional Hcar1 deletion in a syngeneic breast tumour model, with the tumour-cell-autonomous arm preserved, plus HCAR1 protein detection in CD68-positive or CD163-positive cells in human breast tissue. If the phenotype is lost only when the tumour-cell receptor is removed, the programme should be re-specified as autocrine rather than EMT-to-macrophage.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The direction of the EMT-to-macrophage axis is inverted in the best-matched breast experiment. Lactate-activated human macrophages secrete CCL5 through Notch signalling and, in co-culture, drive loss of E-cadherin and gain of vimentin and N-cadherin in breast cancer cells, with anti-CCL5 antibody abolishing the transition. In that model the macrophage is upstream and the EMT state is the response, and the mediator is a protein chemokine acting on CCR5, not a metabolite acting on HCAR1 or SLC16A1. A spatial co-occurrence of an EMT state and macrophages at the invasive margin is therefore equally consistent with the opposite direction of causation.</p>
+              <p class="quote-box"><code>PMID:29299159</code> (verified=True):
+              &ldquo;These results indicated that CCL5 was the cytokine responsible for breast cancer EMT induced by lactate-activated THP-1 macrophages.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Break the loop directionally: compare tumours in which HAGH or HAGHL is deleted in the EMT compartment against tumours in which macrophage CCL5 or CCR5 is blocked, and ask which perturbation removes the spatial co-localisation. The programme as written should carry an explicit statement that the EMT state may be downstream of, rather than upstream of, the macrophage.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>A live sweep of ClinicalTrials.gov v2 for terminated, withdrawn and suspended studies of these targets returns one human study of GPR81 (HCAR1) expression, and it was terminated after enrolling 180 participants with the stated reason that results were not as hypothesized. It is a cervical biomarker study in healthy volunteers rather than breast cancer, so it does not refute the axis, but it is the only human registry precedent for GPR81 as a measurable biomarker and its outcome was negative. No registry study tests HAGH, HAGHL or D-lactate in breast cancer in any status.</p>
+              <p class="quote-box"><code>NCT03039868</code> (verified=True):
+              &ldquo;&quot;overallStatus&quot;:&quot;TERMINATED&quot;,&quot;whyStopped&quot;:&quot;results were not as hypothesized&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the clinical precedence honestly as empty for this axis, and treat the single negative GPR81 biomarker study as a caution against biomarker-grade claims for HCAR1 expression. Any translational framing should be limited to the receiver-side transporter, which is the only node with a clinical agent.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The only node of this programme with a clinical agent is SLC16A1, and that programme neither reached breast cancer nor cleared safety. The first-in-human MCT1 inhibitor AZD3965 ran a single phase I study whose expansion was confined to diffuse large B-cell lymphoma and Burkitt lymphoma, with no breast cohort in any registry record, and Phase A&#x27;s own entry records dose-limiting ocular toxicity, a grade 3 cardiac troponin rise and grade 3 acidosis. Because MCT1 in macrophages is reported to serve a mitochondrial lactate shuttle whose loss drives M1-like polarisation, pharmacological MCT1 blockade would also act on the receiver cell in the direction opposite to the one the programme implies, on top of an unrelated systemic toxicity profile.</p>
+              <p class="quote-box"><code>NCT01791595</code> (verified=True):
+              &ldquo;In Part 2, the dose found to be safe in Part 1 is given to patients with diffuse large B-cell lymphoma (DLBCL) and Burkitt&#x27;s lymphoma (BL).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not present SLC16A1 as the tractable handle on this axis. If a receiver-side intervention is to be proposed, it must be stereoisomer-selective and macrophage-restricted, and it must be tested against the documented pro-inflammatory consequence of macrophage MCT1 loss rather than assuming an immunosuppressive switch.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>0</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 4, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 7, &#x27;full_text_xml_sources&#x27;: 2, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 4 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "HAGH", "ensembl_id": "ENSG00000063854", "role": "neighbourhood_source_enzyme", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41750552", "source_type": "pubmed", "title": "Glyoxalase 2 Drives D-Lactate Oncometabolite Signaling to Promote Prostate Cancer Aggressiveness via FAK/Src Activation.", "claim_text": "In PTEN-deficient prostate cancer cells Glo2-derived D-lactate promotes EMT-like plasticity, migration and invasion in a tumour-cell-autonomous manner; this links the glyoxalase enzyme to D-lactate and EMT, but in prostate not breast cancer and without macrophages.", "verbatim_quote": "To directly test whether D-lactate mediates the effects of Glo2 on FAK/Src signaling and tumor cell aggressiveness, we performed rescue experiments in Glo2-silenced PC3 cells by exogenous D-lactate supplementation.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:38307385", "source_type": "pubmed", "title": "Lactoylglutathione promotes inflammatory signaling in macrophages through histone lactoylation.", "claim_text": "Loss of GLO2 inside macrophages themselves exacerbates inflammatory signalling through lactoylglutathione, so glyoxalase activity in macrophages can alter macrophage behaviour independently of tumour-derived D-lactate and confounds attribution of the enzyme to the sender cell.", "verbatim_quote": "Ablation of the lactoylglutathione hydrolase, GLO2, exacerbates inflammatory signaling in RAW 264.7 macrophages.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:28916747", "source_type": "pubmed", "title": "Hormetic potential of methylglyoxal, a side-product of glycolysis, in switching tumours from growth to death.", "claim_text": "MDA-MB-231 breast cancer cells, a mesenchymal-like line, produced D-lactate through the glyoxalase pathway under methylglyoxal stress, supporting the enzyme-to-D-lactate step in breast tumour cells, although HAGH and HAGHL were not specifically assayed and macrophages were not tested.", "verbatim_quote": "Although both U87-MG and MDA-MB-231 cells responded to high MG stress by increasing their GLO1 expression and activity, we noticed that U87-MG cells did not produce as much D-lactate as MDA-MB-231 cells.", "verified": true, "circularity": null, "confidence": 0.65}]}, {"symbol": "HAGHL", "ensembl_id": "ENSG00000103253", "role": "neighbourhood_source_enzyme", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41972161", "source_type": "pubmed", "title": "Macrophage-associated prognostic modeling uncovers immunotherapy response mechanisms and defines HAGHL as a novel oncogenic driver in breast cancer.", "claim_text": "HAGHL is reported as an oncogenic factor in breast cancer cell lines (knockdown reduces proliferation and invasion), which supports a tumour-cell role for the sender enzyme but not D-lactate output, EMT state or macrophage signalling.", "verbatim_quote": "Our study is the first to demonstrate that the key Macrophage gene HAGHL acts as an oncogenic factor in BRCA, with its knockdown capable of inhibiting the proliferation and invasion of BRCA cells.", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "PMID:28916747", "source_type": "pubmed", "title": "Hormetic potential of methylglyoxal, a side-product of glycolysis, in switching tumours from growth to death.", "claim_text": "In a panel of glycolytic cancer lines that includes the breast line MDA-MB-231, high glucose increased conversion of methylglyoxal to D-lactate through the glyoxalase system, so a breast cancer cell can make D-lactate by this route. The study did not isolate HAGH or HAGHL, EMT state, macrophages, HCAR1 or MCT1.", "verbatim_quote": "In glycolytic cancer cells cultured in high glucose, we observed a significant increase of the conversion of MG to D-lactate through the glyoxalase system.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:42150332", "source_type": "pubmed", "title": "The Sig27 multigene stratifies breast cancer fatality risk via reflecting tumor-associated immune suppressive features.", "claim_text": "In single-cell data from 60 patients with metastatic breast cancer, HAGHL was enriched in malignant cells over stromal cells, which fits a tumour-cell sender. The sentence does not resolve an EMT subset, and it comes from a prognostic-signature paper rather than a perturbation.", "verbatim_quote": "In a comprehensive scRNA-seq (sc: single cell) dataset derived from 60 patients with metastatic BC [21], HAGHL was enriched in malignant cells compared to stromal cells (Supplementary Fig.", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "HCAR1", "ensembl_id": "ENSG00000196917", "role": "self_target_sensor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42738259", "source_type": "pubmed", "title": "EIF3H Modulates Glycolysis Through LDHA Stabilization in Triple-Negative Breast Cancer.", "claim_text": "In TNBC single-cell data the lactate receptor with the highest macrophage expression was GPR65, not HCAR1, and GPR65 knockdown abolished lactate-induced M2 markers in THP-1 macrophages, so tumour lactate reaches macrophages in this study through a different receptor.", "verbatim_quote": "Among the candidate receptors, GPR65 showed the highest expression in macrophages and was enriched in the macrophage cluster (Figure 8B,C).", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "10.1101/2025.10.28.685091", "source_type": "biorxiv", "title": "D- and L-Lactate enhance intestinal barrier function via activation of an apical HCAR1/G\u03b1i pathway in a human colonic epithelial cell model", "claim_text": "Both D- and L-lactate activated HCAR1-associated Gi signalling in a human colonic epithelial model, with L-lactate more potent and faster, so D-lactate is a possible but weaker HCAR1 agonist; this is a preprint and not a macrophage or breast system.", "verbatim_quote": "A human colonic epithelial cell model, Caco2, activated G\u03b1i signalling in response to both L- and D-lactate, although L-lactate exhibited a more potent and rapid Gi signal profile.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:36239154", "source_type": "pubmed", "title": "Dietary d-Lactate Intake Facilitates Inflammatory Resolution by Modulating M1 Macrophage Polarization.", "claim_text": "In mouse inflammation models and primary peritoneal macrophages D-lactate acts through GPR81 (HCAR1) to restrain inflammation, showing that macrophage HCAR1 can sense D-lactate, though in a non-tumour setting and without testing MCT1.", "verbatim_quote": "GPR81 KO mice are susceptible to endotoxic shock than WT mice, while d-lactate exerts its anti-inflammatory activities in a GPR81-dependent manner.", "verified": true, "circularity": null, "confidence": 0.55}]}, {"symbol": "SLC16A1", "ensembl_id": "ENSG00000155380", "role": "self_target_sensor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42738259", "source_type": "pubmed", "title": "EIF3H Modulates Glycolysis Through LDHA Stabilization in Triple-Negative Breast Cancer.", "claim_text": "In TNBC single-cell data the lactate receptor with the highest macrophage expression was GPR65, not HCAR1, and GPR65 knockdown abolished lactate-induced M2 markers in THP-1 macrophages, so tumour lactate reaches macrophages in this study through a different receptor.", "verbatim_quote": "Among the candidate receptors, GPR65 showed the highest expression in macrophages and was enriched in the macrophage cluster (Figure 8B,C).", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:40660708", "source_type": "pubmed", "title": "MCT1-mediated Lactate Shuttle to Mitochondria Governs Macrophage Polarization and Modulates Glucose Homeostasis by Affecting \u03b2 Cells.", "claim_text": "In a non-tumour metabolic model, loss of Slc16a1 in macrophages shifts them towards inflammatory M1-like polarisation, the opposite of a simple MCT1-dependent immunosuppressive switch; the study does not involve D-lactate or breast cancer.", "verbatim_quote": "MCT1 deletion in macrophages promotes M1\u2010like polarization, leading to increased secretion of pro\u2010inflammatory factors and elevated lactate efflux to the extracellular space.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:33178603", "source_type": "pubmed", "title": "Expression of Monocarboxylate Transporter 1 in Immunosuppressive Macrophages Is Associated With the Poor Prognosis in Breast Cancer.", "claim_text": "In breast cancer tissue, MCT1-positive CD163-positive macrophages at the invasive margin predict poor recurrence-free survival, supporting MCT1 expression on tumour-associated macrophages, but this is correlative and does not measure lactate or its stereoisomer.", "verbatim_quote": "A significant correlation existed between MCT1 and CD163 expression in the margin, and high infiltration of MCT1+CD163+ macrophages into the margin predicted rapid progression and poor survival outcomes for breast cancer patients.", "verified": true, "circularity": null, "confidence": 0.6}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

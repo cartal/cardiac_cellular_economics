@@ -1,0 +1,229 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "Phase A rests its clinical precedence on belimumab's lupus safety record, but the pharmacology this programme implies is blockade of a BAFF/APRIL-dependent plasmablast niche, and the agent that does exactly that (atacicept, a TACI-Fc decoy for both BAFF and APRIL) was stopped in lupus nephritis for safety after only six subjects were enrolled. A live ClinicalTrials.gov v2 sweep of belimumab, tabalumab, atacicept, telitacicept, blisibimod, ianalumab and belantamab against lung carcinoma returned zero registered studies at any status, so there is no clinical safety or efficacy experience for this axis in non-small cell lung carcinoma at all, and the Open Targets annotation of belimumab 'in this indication' is not matched by any registered lung-cancer trial.",
+      "severity": "MAJOR",
+      "source_id": "NCT00573157",
+      "verbatim_quote": "The study was terminated due to unanticipated safety issues",
+      "source_passage": "NCT00573157. A Phase 2/3, Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Safety and Efficacy of Atacicept in Subjects With Lupus Nephritis in Combination With Mycophenolate Mofetil Therapy. Conditions: Lupus Nephritis. Overall status: TERMINATED. Enrollment: 6. Why stopped: The study was terminated due to unanticipated safety issues",
+      "suggested_revision": "State the intended therapeutic sign of the programme explicitly, and do not carry belimumab's autoimmune safety record across as precedence. Before promotion, require a safety hypothesis for a lung-cancer population that accounts for the infection risk seen with dual BAFF/APRIL blockade, and record in the dossier that no BAFF-axis agent has ever been registered in non-small cell lung carcinoma.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:43016952",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Belimumab's lupus safety data are cited as drug-safety precedence for TNFSF13B blockade, but belimumab blocks BAFF alone in a non-oncology population; the agent matching this programme's dual-ligand pharmacology was terminated for unanticipated safety issues, and the cited review is itself a review rather than primary evidence."
+        },
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "OpenTargets:ENSG00000102524",
+          "weakness_type": "registry_annotation_artefact",
+          "critique_summary": "The Open Targets record flags BELIMUMAB in non-small cell lung cancer, yet a live ClinicalTrials.gov sweep finds no belimumab study in lung carcinoma at any status, so the indication flag is an annotation artefact and not clinical precedence."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "Blockade of TNFSF13B alone has failed on efficacy where BAFF biology is best established. Tabalumab, an anti-BAFF monoclonal antibody, was terminated in a 1041-subject phase 3 rheumatoid arthritis study explicitly for insufficient efficacy rather than safety, and its sibling studies were closed on the same ground; two lupus studies were terminated for lack of efficacy. This is the clinical counterpart of the APRIL-redundancy argument and it bears directly on a programme whose single mediating ligand is TNFSF13B. By contrast, the stop reasons for ianalumab in B-cell malignancy (NCT04903197, business decision) and for telitacicept in multiple sclerosis (NCT04625153, sponsor strategic priority adjustment) are commercial or strategic and carry no information about this axis, and should not be read as evidence either way.",
+      "severity": "MAJOR",
+      "source_id": "NCT01198002",
+      "verbatim_quote": "Terminated not based on safety concerns, but due to insufficient efficacy.",
+      "source_passage": "NCT01198002. A Phase 3, Multicenter, Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Efficacy and Safety of LY2127399 in Patients With Moderate to Severe Rheumatoid Arthritis (RA) Who Had an Inadequate Response to Methotrexate Therapy (FLEX M). Conditions: Rheumatoid Arthritis. Overall status: TERMINATED. Enrollment: 1041. Why stopped: Terminated not based on safety concerns, but due to insufficient efficacy.",
+      "suggested_revision": "Reframe the programme as a BAFF/APRIL module rather than a TNFSF13B-only ligand programme, or else pre-specify a perturbation that distinguishes them: in a NSCLC model, compare BAFF-selective neutralisation with TACI-Fc co-blockade on plasmablast number and on tumour growth, so that the single-ligand claim is tested rather than assumed.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "PMID:38990948",
+          "weakness_type": "single_ligand_insufficiency",
+          "critique_summary": "The claim's own data show that double APRIL/BAFF inhibition reduces plasma cells further than BAFF inhibition alone, so the mouse pharmacology it reports is consistent with the clinical failure of BAFF-only blockade and does not establish TNFSF13B as a sufficient mediator."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The receiver compartment this programme would perturb is, in human non-small cell lung carcinoma, a marker of benefit from checkpoint blockade. In 891 tumours from two large randomised trials, plasma-cell signatures predicted overall survival under atezolizumab but not under chemotherapy, independently of CD8 T-cell signals. If the programme is to be read as a therapeutic axis, depleting macrophage-supported plasmablasts could remove a compartment associated with immunotherapy benefit; if it is to be read as pro-tumorigenic, the programme must say so and reconcile that with this result. Phase A never states the intended sign, and the one prognostic human claim it carries (deep_causal_010) points the opposite way from its own receptor-side claim (deep_orth_006).",
+      "severity": "MAJOR",
+      "source_id": "PMID:35216676",
+      "verbatim_quote": "Our results suggest an important contribution of B and plasma cells to the efficacy of PD-L1 blockade in NSCLC.",
+      "source_passage": "ominant B cell subsets present in NSCLC from single-cell RNA sequencing (RNA-seq) data. Importantly, we find increased plasma cell signatures to be predictive of OS in patients treated with atezolizumab, but not chemotherapy. B and plasma cells are also associated with the presence of tertiary lymphoid structures and organized lymphoid aggregates. Our results suggest an important contribution of B and plasma cells to the efficacy of PD-L1 blockade in NSCLC.",
+      "suggested_revision": "Pre-register the sign of the receiver-intrinsic niche effect and the clinical intent before promotion. Test whether the plasmablast-rich niche defined by this programme is the same compartment as the tertiary lymphoid structure plasma cells that track with checkpoint-inhibitor benefit, for example by scoring programme activity against TLS maturity and against treatment-stratified outcome in the same cohort.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "PMID:41234593",
+          "weakness_type": "prognostic_sign_not_mechanistic",
+          "critique_summary": "Higher baseline plasma TNFSF13B associating with shorter PFS and OS is a soluble-biomarker association in blood that identifies neither the sender nor the receiver cell, and its sign is opposite to the receptor-side survival association the programme also cites."
+        },
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:34767762",
+          "weakness_type": "co_association_without_axis",
+          "critique_summary": "The lung cancer activation module places IgG plasma cells beside SPP1+ macrophages but names neither BAFF nor any of its receptors, so it supports cellular co-occurrence only and cannot discriminate this axis from any other macrophage-plasma cell interaction, including the TLS programme linked to checkpoint benefit."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "APRIL (TNFSF13) shares both of the receptors that plasma-lineage cells actually use, TACI and BCMA, and is in places the only effective ligand at those receptors; it also binds heparan sulfate proteoglycans, which gives it access to niches BAFF cannot reach. The programme names TNFSF13B as its sole mediating ligand while its receptor set is dominated by APRIL-shared receptors, and Phase A's own sources report that murine BCMA responds exclusively to APRIL, that dual BAFF/APRIL blockade with telitacicept depletes human plasmablasts where BAFF-only belimumab does not, and that TACI-Fc but not BAFFR-Fc disperses the bone marrow plasma-cell niche. The axis as specified therefore cannot be distinguished from an APRIL axis with the evidence assembled.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42439617",
+      "verbatim_quote": "BAFF and its structural homologue APRIL (a proliferation-inducing ligand) share the receptors TACI and BCMA, and both promote IgA class-switch recombination and plasma cell survival at mucosal surfaces [33,34,35].",
+      "source_passage": "BAFF and its structural homologue APRIL (a proliferation-inducing ligand) share the receptors TACI and BCMA, and both promote IgA class-switch recombination and plasma cell survival at mucosal surfaces [33,34,35]. However, APRIL does not bind BAFF-R, which is uniquely activated by BAFF and is critical for naïve and transitional B cell survival [36,37]. Conversely, APRIL binds heparan sulfate proteoglycans independently of BAFF, allowing it to access distinct proteoglycan-rich niches [33,38,39]. At the functional level, both cytokines sustain IgA-secreting plasma cells through TACI and BCMA signaling, but BAFF additionally provides the survival threshold for entering mature follicular and margina",
+      "suggested_revision": "Either admit TNFSF13 as a co-mediating ligand in the programme definition, or restrict the hypothesis to the one receptor BAFF uniquely engages, TNFRSF13C, and test it directly. The decisive spatial test is whether TNFSF13 expression in the same macrophage neighbourhoods explains plasmablast state as well as or better than TNFSF13B; the 960-plex CosMx panel should be checked for TNFSF13 before the single-ligand claim is carried forward.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:38990948",
+          "weakness_type": "competing_ligand_uncontrolled",
+          "critique_summary": "The claim is marked as supporting the mechanism although its own reporter data show BCMA responding exclusively to APRIL, which removes the headline TNFSF13B to TNFRSF17 pairing; only the BAFF-TACI arm survives, and TACI is equally an APRIL receptor."
+        },
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:12865416",
+          "weakness_type": "competing_ligand_uncontrolled",
+          "critique_summary": "This in vitro human memory B-cell study is marked as supporting the mechanism even though its own text records that APRIL had a comparable effect and that CD40 and BAFF-R fell on the plasmablast-like cells, so it neither isolates BAFF nor supports two of the five specified receptors."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The sender is not established as the macrophage. In the one lung-carcinoma model that tested the question functionally, the BAFF that drove B-cell differentiation into CD138+ plasma cells was membrane-bound on tumour-associated neutrophils and required contact with them, and even then BAFF-receptor blockade reduced IgG by only a fifth, leaving most of the effect unexplained by this ligand. The Human Protein Atlas record the programme itself relies on gives TNFSF13B low cell-type specificity with a neutrophil value slightly above the mononuclear phagocyte value. Because TNFSF13B is a secreted and also membrane-presented ligand, a CosMx 960-plex transcript detected in a macrophage-annotated segmentation mask does not establish that macrophages are the functional source in a neighbourhood that also contains neutrophils, dendritic cells and monocytes.",
+      "severity": "MAJOR",
+      "source_id": "PMID:33906865",
+      "verbatim_quote": "We further identified membranal B-cell activating factor (BAFF) on TANs as a potential contact mechanism mediating B-cell differentiation, as blocking BAFF-receptor (BAFF-R) significantly reduced IgG production by 20%.",
+      "source_passage": "ge proportion (54.0% ± 6.1%) of CD45 - B220 + CD138 + intratumoral B cells (i.e., plasma cells) in Lewis lung carcinoma tumors. We next confirmed that the differentiation of CD45 + B220 + CD138 - B cells to functionally active CD45 - B220 + CD138 + plasma cells required contact with TANs, was independent of T cells, and resulted in IgG production. We further identified membranal B-cell activating factor (BAFF) on TANs as a potential contact mechanism mediating B-cell differentiation, as blocking BAFF-receptor (BAFF-R) significantly reduced IgG production by 20%. Our study, therefore, demonstrates that TANs drive the recruitment and modulation of B cells into plasma cells in the TME, hence opening new avenues in the targeting of the immune system in cancer.",
+      "suggested_revision": "Test sender attribution directly rather than by segmentation. In the CosMx data, compare the neighbourhood association of plasmablast state with macrophage-derived against neutrophil-derived and dendritic-cell-derived TNFSF13B, control for total myeloid density in the same neighbourhood, and confirm the protein source by immunostaining in human NSCLC tissue. Until then the sender should be recorded as myeloid rather than macrophage.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_008",
+          "target_source_id": "PMID:39804971",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The macrophage source is taken from an intracranial murine tumour model that reports BAFF and APRIL together from M1-like myeloid cells and measures B-cell and TFH infiltration, not plasmablast maintenance in lung tissue; the human part of the study only shows that NSCLC brain metastases contain tertiary lymphoid structures."
+        },
+        {
+          "target_claim_id": "deep_causal_005",
+          "target_source_id": "PMID:18180376",
+          "weakness_type": "sender_correct_ligand_wrong",
+          "critique_summary": "The one study that identifies bone marrow macrophages as the providers of plasmablast survival signals attributes the critical factor to APRIL, not BAFF, so it supports the cell of origin while contradicting the mediating ligand the programme specifies."
+        },
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "HPA:ENSG00000102524",
+          "weakness_type": "non_exclusive_expression",
+          "critique_summary": "The same HPA record that places TNFSF13B in mononuclear phagocytes also records low cell-type specificity, a higher neutrophil value and protein-level enrichment in T cells, so it cannot single out the macrophage as sender."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The receiver side is equally unresolved. BAFF and APRIL receptor protein is reported in NSCLC tumour tissue and on tumour cell lines, where APRIL signals through TACI to ERK1/2, and BAFFR protein was found on tumour cells, tumour-associated macrophages and fibroblasts in every one of 119 operated NSCLC cases, so receptor transcripts in a spatial panel need not mark plasmablasts. Worse for the headline pairing, BCMA is cleaved and shed by gamma-secretase so that its extracellular ligand-binding domain is absent from the plasma-cell surface, which means a TNFRSF17 transcript in a plasmablast mask is not evidence of an available receptor for a paracrine ligand.",
+      "severity": "MAJOR",
+      "source_id": "PMID:40753161",
+      "verbatim_quote": "The absence of the extracellular APRIL-binding domain of BCMA on the plasma cell surface challenges the proposed role of BCMA as a signal-transducing surface receptor with a pro-survival function for maintaining long-lived plasma cells.",
+      "source_passage": "BCMA could not be detected on the surface of murine plasma cells by flow cytometry due to cleavage and shedding mediated by γ-secretase18 (Fig. 1B and Supplementary Fig. S1A). The absence of the extracellular APRIL-binding domain of BCMA on the plasma cell surface challenges the proposed role of BCMA as a signal-transducing surface receptor with a pro-survival function for maintaining long-lived plasma cells. To address this question, we compared the transcriptome of bone marrow and splenic ASCs from wild-type and BCMA-KOΔ3 mice (Fig. 1D). Principal component analysis revealed no clustering of BCMA-deficient and WT ASCs in the bone marrow. Similarly, there was no clear separation of the splenic ASC transcriptomes according to genotype. These data indic",
+      "suggested_revision": "Require surface-protein confirmation of the receptor on the receiver before promotion: stain human NSCLC tissue for extracellular BCMA and TACI epitopes on CD138+ plasmablasts, and quantify how much of the programme's receptor signal in the CosMx data falls in tumour-cell, macrophage and fibroblast masks. Consider replacing TNFRSF17 with TNFRSF13B as the primary receiver receptor in the hypothesis.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "HPA:ENSG00000048462",
+          "weakness_type": "rna_to_surface_protein_gap",
+          "critique_summary": "Plasma-cell-restricted TNFRSF17 mRNA in HPA is cited as receiver-side support, but mRNA says nothing about whether the ligand-binding ectodomain is retained on the cell surface, which is precisely the point in dispute."
+        },
+        {
+          "target_claim_id": "deep_orth_010",
+          "target_source_id": "PMID:27900003",
+          "weakness_type": "observational_receiver_misattribution",
+          "critique_summary": "BCMA and TACI protein detected in bulk NSCLC tissue by immunohistochemistry and western blotting in 38 specimens cannot be assigned to plasmablasts, and the same study places the signalling consequence in A549 tumour cells."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:31137630",
+          "weakness_type": "observational_receiver_misattribution",
+          "critique_summary": "BAFFR protein was present on tumour cells, macrophages and fibroblasts in all 119 cases and on tumour-infiltrating lymphocytes in 83%, so the receptor arm of the axis is not restricted to B-lineage receivers in this indication."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "Two of the five specified mediating receptors are not BAFF receptors, and their presence in the programme is an artefact of the prior mask. BAFF signals through BAFF-R, TACI and BCMA; CD40 is the receptor for CD40 ligand, and MAP3K14 (NIK) is an intracellular kinase that acts downstream of BAFF-R, not a surface receptor at all. The OmniPath claim nevertheless records TNFSF13B to MAP3K14 and TNFSF13B to CD40 as ligand_to_receptor edges, the MAP3K14 edge on a curation effort of 2 and the CD40 edge unsigned on a curation effort of 3 with references drawn from protein-interaction resources. Phase A's own in vitro source states the three-receptor rule in its abstract, and the review Phase A cites for safety precedence places NIK downstream of BAFF-R. A spatial ligand-receptor score computed over this receptor set is therefore inflated by two members that cannot receive the ligand.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43016952",
+      "verbatim_quote": "The core mechanisms of BAFF signaling primarily depend on its specific binding to three receptors—BAFF-R, TACI, and BCMA—which subsequently activate a series of key downstream signal transduction cascades.",
+      "source_passage": "The core mechanisms of BAFF signaling primarily depend on its specific binding to three receptors—BAFF-R, TACI, and BCMA—which subsequently activate a series of key downstream signal transduction cascades. Among these, the classical and non-canonical NF-κB pathways play critical roles (7). Binding of BAFF to BAFF-R promotes non-canonical NF-κB pathway activation through DYRK1A kinase. Specifically, DYRK1A phosphorylates TRAF3 at serine 29, interfering with its ability to mediate NIK degradation, leading to stable NIK accumulation and activation of t",
+      "suggested_revision": "Drop CD40 and MAP3K14 from the mediating-receptor set, or re-label MAP3K14 as a downstream effector rather than a receptor, and recompute the programme's ligand-receptor and niche scores on the three true BAFF receptors only. Report whether the niche assignment of 9- Plasmablast rich stroma survives that restriction; if it does not, the programme is a prior-mask artefact.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/TNFSF13B",
+          "weakness_type": "prior_mask_database_artefact",
+          "critique_summary": "Of the five directed edges counted, the MAP3K14 edge treats an intracellular kinase as a receptor and the CD40 edge is unsigned and drawn from protein-interaction resources rather than ligand-receptor evidence, so the edge count overstates the receptor set even as prior recovery."
+        },
+        {
+          "target_claim_id": "deep_causal_015",
+          "target_source_id": "OpenTargets:ENSG00000101017",
+          "weakness_type": "irrelevant_clinical_precedence",
+          "critique_summary": "CD40's ten clinical candidates are agonist antibodies aimed at dendritic-cell CD40, a different axis from BAFF signalling to plasmablasts, so they give no tractability or precedence for this programme and should not count as support."
+        },
+        {
+          "target_claim_id": "deep_lit_012",
+          "target_source_id": "PMID:31137630",
+          "weakness_type": "pathway_level_not_axis_level",
+          "critique_summary": "CD40 and BAFFR are grouped in this study as receptors activating the alternative NF-kappa-B pathway, which is why they co-occur; the prognostic signal is pathway-level in bulk tissue and is not evidence that TNFSF13B engages CD40."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The functional sign attached to the receiver receptor is contradictory within the lung-cancer literature the programme draws on. One 2026 lung adenocarcinoma analysis reports that elevated TNFRSF17 tracks with advanced stage and nodal metastasis and that BCMA upregulation drives tumour proliferation and accompanies reduced CD8 T-cell density, an immunosuppressive reading, while the single-cell and immunohistochemistry study Phase A uses as its orthogonal protein support links TNFRSF17 to better overall survival in 112 specimens. An earlier NSCLC study notes that the prognostic role of BCMA was opposite to that of APRIL. The programme as specified does not say which sign it predicts, so neither result can be counted for it.",
+      "severity": "MINOR",
+      "source_id": "PMID:41663648",
+      "verbatim_quote": "Elevated TNFRSF17 expression in TCGA-LUAD tumors correlates with advanced pathological stage and nodal metastasis status.",
+      "source_passage": "al via NF-κB, JNK, and p38 MAPK signaling. Recent evidence demonstrates that 25-hydroxycholesterol induces estrogen receptor β–dependent upregulation of TNFRSF17 in lung adenocarcinoma cells, and that TNFRSF17 knockdown abrogates 25-hydroxycholesterol–mediated proliferation, migration, and invasion in vitro and reduces metastasis in vivo [34, 35]. Elevated TNFRSF17 expression in TCGA-LUAD tumors correlates with advanced pathological stage and nodal metastasis status. TNFSF13 (APRIL) is a TNF-family ligand that binds TACI and BCMA to support long-term plasma cell survival in bone marrow and may induce apoptosis through FAS and HVEM interactions in vitro. In non–small cell lung cancer cohorts, TNFSF13 mRNA and protein levels are significantly higher in lung adenocarcinoma versus squamous cell carcinoma, and stro",
+      "suggested_revision": "Pre-specify the predicted sign of the programme on outcome, then test it in one cohort with cell-level resolution, separating TNFRSF17 carried by plasmablasts from TNFRSF17 carried by tumour cells. Note explicitly in the dossier that the published prognostic direction of this receptor in lung adenocarcinoma is unsettled, so prognostic association cannot be used as corroboration either way.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_006",
+          "target_source_id": "PMID:39619479",
+          "weakness_type": "contradicted_prognostic_direction",
+          "critique_summary": "The better overall survival associated with TNFRSF17 in 112 lung adenocarcinoma specimens is contradicted by a 2026 analysis linking elevated TNFRSF17 to advanced stage, nodal metastasis and reduced CD8 density, and the study did not test macrophage-derived BAFF, so it supports receptor presence rather than the axis."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_lit_002": "Its own text reports that BCMA responded exclusively to APRIL, which removes the specified TNFSF13B to TNFRSF17 pairing, yet the claim is left as supporting the mechanism.",
+    "deep_lit_006": "Its own text records that APRIL had a comparable effect and that CD40 and BAFF-R fell on the plasmablast-like cells, so it neither isolates TNFSF13B nor supports two of the specified receptors, yet it is left as support.",
+    "deep_causal_011": "Its own text states that BAFF can be pro-tumorigenic or anti-tumour depending on context and that no NSCLC data exist, so it cannot be counted as directional support for this axis.",
+    "deep_causal_013": "The edge set it counts as support includes TNFSF13B to MAP3K14, an intracellular kinase mislabelled as a receptor, and an unsigned TNFSF13B to CD40 edge, so the directed prior it restates is partly artefactual.",
+    "deep_causal_015": "CD40's clinical candidates are dendritic-cell CD40 agonists and CD40 is not a receptor for TNFSF13B, so this record gives no support for the specified ligand-receptor direction."
+  },
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "22_nsclc_tnfsf13b_tnfrsf17_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "passages.py search: NIK MAP3K14 intracellular kinase downstream of BAFF receptor non-canonical NF-kB",
+      "passages.py search: BAFF does not bind CD40 CD40 ligand is CD40LG specificity",
+      "passages.py search: BAFF anti-tumor protective role blocking BAFF worsens tumour growth",
+      "passages.py search: plasma cells tertiary lymphoid structures associated with better survival response to immunotherapy lung cancer",
+      "passages.py search: BAFF produced by neutrophils dendritic cells T cells monocytes not macrophages source",
+      "passages.py search: intratumoral plasma cells predict outcomes PD-L1 blockade non-small cell lung cancer",
+      "passages.py search: BAFF directly promotes lung cancer cell proliferation tumour cell autocrine",
+      "passages.py search: BCMA upregulation drives tumor proliferation reduced CD8 T cell density immunosuppressive niche LUAD",
+      "passages.py search: plasma cell survival niche IL-6 CXCL12 APRIL redundant factors macrophages eosinophils megakaryocytes",
+      "passages.py search: plasmablast differs from long-lived plasma cell receptor expression BCMA acquired on differentiation",
+      "passages.py search: BAFF-R expressed on naive B cells downregulated on plasma cells",
+      "passages.py read: PMID:35216676",
+      "ClinicalTrials.gov v2 query.intr=belimumab|tabalumab|atacicept|telitacicept|blisibimod|ianalumab|BAFF with filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED, all conditions",
+      "ClinicalTrials.gov v2 query.intr=belimumab|tabalumab|atacicept|telitacicept|belantamab and query.cond=lung carcinoma, all statuses",
+      "ClinicalTrials.gov v2 query.term=BAFF OR TNFSF13B OR BLyS and query.cond=non-small cell lung cancer",
+      "ClinicalTrials.gov v2 get_trial_details: NCT00573157, NCT00642902, NCT01198002, NCT02376699"
+    ],
+    "era_strata": {"2024_2026": 3, "2019_2023": 2, "pre_2019": 0},
+    "claims_returned": 8,
+    "claims_rejected_by_self": 3,
+    "notes": "Eight challenges, no CRITICAL: nothing found refutes the programme outright, because a BAFF to TACI arm on plasma-lineage cells survives every objection raised here. Live ClinicalTrials.gov v2 sweep: no BAFF-axis or BCMA-directed agent (belimumab, tabalumab, atacicept, telitacicept, blisibimod, ianalumab, belantamab) is registered in lung carcinoma at any status, and no trial matches BAFF, TNFSF13B or BLyS against non-small cell lung cancer, so the Open Targets flag of belimumab in this indication is unmatched by any registry record. Stop reasons judged individually: NCT00573157 (atacicept, lupus nephritis) is a safety termination; NCT01198002, NCT01202773 and NCT01488708 (tabalumab) are efficacy terminations and the records say so in their own words; NCT00642902 and NCT00853762 (atacicept) were stopped for increased multiple sclerosis disease activity, an opposite-direction effect of blockade, which I report as context rather than as a lung-cancer safety finding; NCT04903197 and NCT02137889 (ianalumab), NCT04625153 and NCT05306574 (telitacicept) and NCT02376699 (SEA-CD40, 'Study closed due to portfolio prioritization') were stopped for business, strategic or accrual reasons and carry no information about this axis; NCT04491084 was stopped for low accrual with five enrolled. None of these trials tests macrophage BAFF signalling to plasmablasts in NSCLC, so none is counted as evidence by number. Three candidate challenges were dropped on inspection: a putative tumour-cell autocrine BAFF loop in NSCLC (the primary evidence is for APRIL, already covered); a claim that BAFF blockade worsens tumour growth (the 2026 review states the net effect is context-dependent rather than anti-tumour, so it does not support a directional challenge); and an upstream-collinearity challenge on IL-6, TNF and CXCL12 as co-expressed macrophage plasma-cell survival factors, for which I found only review-level listing in the local index and no NSCLC-specific deconvolution, so I record it as a gap rather than a challenge. The 2026 BAFF review (PMID:43016952) and the mucosal BAFF review (PMID:42439617) are reviews, not primary studies, and are used here for receptor-specificity statements that their primary citations support. No tool was refused by permissions. The programme's own weakest point, in my view, is not any single contradiction but that its five-receptor set contains two non-receptors and its single ligand cannot be separated from APRIL by any evidence assembled in Phase A."
+  }
+}

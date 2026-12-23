@@ -1,0 +1,234 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "Phase A treats MET as a clean tractable receiver-side node (Open Targets records, SAFFRON) without registering the hallmark class toxicity of MET inhibition. A 2026 full-text report states that peripheral oedema occurs in 47 to 51 per cent of patients on capmatinib and 63 to 70 per cent on tepotinib, and attributes it to disruption of protective HGF/MET signalling in the vascular endothelium. That mechanism is a direct problem for the programme as written: it places functionally important HGF/MET signalling in endothelium, a cell type the programme does not name, and it makes the ligand-receptor pair homeostatic rather than purely tumour-promoting. Blocking the axis to interrupt a fibroblast-to-tumour edge therefore carries an on-target cost in a third compartment.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43005273",
+      "verbatim_quote": "Peripheral edema is the hallmark class-effect toxicity of MET inhibitors, shown in 47-51% of patients receiving capmatinib and 63-70% of patients receiving tepotinib [5]. The suggested mechanism involves disruption of protective HGF/MET signaling in the vascular endothelium, increasing endothelial permeability and interstitial fluid accumulation",
+      "source_passage": "Peripheral edema is the hallmark class-effect toxicity of MET inhibitors, shown in 47-51% of patients receiving capmatinib and 63-70% of patients receiving tepotinib [5]. The suggested mechanism involves disruption of protective HGF/MET signaling in the vascular endothelium, increasing endothelial permeability and interstitial fluid accumulation [14,15]. The FDA-approved dose modification for tepotinib allows reduction from 450 mg to 225 mg once daily, with permanent discontinuation recommended if the reduced dose",
+      "suggested_revision": "State the endothelial compartment explicitly in the programme and test whether HGF/MET signalling at the stroma border is separable from endothelial HGF/MET: for example, compare phospho-MET in tumour cells versus capillary endothelium in the same CosMx fields, and score any proposed intervention against grade 3 or higher oedema rather than against target tractability alone.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "OpenTargets:ENSG00000105976",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim lists 38 MET clinical candidates and notes only that absence of safety records is not clearance; it omits the documented class-effect peripheral oedema of the two approved MET inhibitors, which runs to 47 to 70 per cent of treated patients."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:42929693",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "SAFFRON is cited as evidence of MET tractability with no account of the toxicity profile of savolitinib-class MET inhibition, and the claim's own tumour-MET selection means the trial cannot speak to safety of interrupting a stromal ligand edge."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "deep_lit_012 and deep_causal_010 concede that randomised ficlatuzumab plus gefitinib was null overall but keep the rescue that a VeriStrat poor subgroup may benefit. A live ClinicalTrials.gov v2 sweep shows that the trial built to test exactly that rescue, a randomised double-blind phase 2 of ficlatuzumab plus erlotinib restricted to BDX004 (VeriStrat) positive, previously untreated EGFR-mutated NSCLC, was terminated by sponsor decision with an actual enrolment of 10 participants. The biomarker-selected hypothesis was therefore abandoned rather than confirmed, and ligand-side HGF neutralisation has no positive randomised evidence in this indication at any level of selection.",
+      "severity": "MAJOR",
+      "source_id": "NCT02318368",
+      "verbatim_quote": "A Phase 2, Multicenter, Randomized, Double-blind Study of Ficlatuzumab Plus Erlotinib Versus Placebo Plus Erlotinib in Subjects Who Have Previously Untreated Metastatic, EGFR-mutated Non-small Cell Lung Cancer (NSCLC) and BDX004 Positive Label",
+      "source_passage": "ClinicalTrials.gov v2 record NCT02318368, retrieved live on 2026-12-22. Official title: A Phase 2, Multicenter, Randomized, Double-blind Study of Ficlatuzumab Plus Erlotinib Versus Placebo Plus Erlotinib in Subjects Who Have Previously Untreated Metastatic, EGFR-mutated Non-small Cell Lung Cancer (NSCLC) and BDX004 Positive Label. Overall status: TERMINATED. Why stopped: Sponsor's decision. Enrolment: 10 (ACTUAL). Brief summary: Phase 2 multicenter, controlled, randomized, double-blind study to evaluate the efficacy and safety of ficlatuzumab versus placebo when administered with erlotinib in subjects with previously untreated metastatic EGFR-mutated NSCLC and BDX004 Positive Label.",
+      "suggested_revision": "Drop the VeriStrat rescue from the causal narrative, or replace it with a prospective biomarker that is measured on the sender: stratify by fibroblast HGF protein at the stroma border rather than by a serum proteomic classifier, and state plainly that no randomised trial of HGF neutralisation in NSCLC has reached a positive primary endpoint.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "PMID:27448761",
+          "weakness_type": "unsupported_subgroup_rescue",
+          "critique_summary": "The claim softens a null randomised result with a retrospective VeriStrat poor subgroup; the confirmatory biomarker-selected trial NCT02318368 was terminated after enrolling 10 patients, so the subgroup was never tested."
+        },
+        {
+          "target_claim_id": "deep_lit_012",
+          "target_source_id": "PMID:27448761",
+          "weakness_type": "unsupported_subgroup_rescue",
+          "critique_summary": "Same source cited twice across files; neither entry records that the follow-up trial of the proposed responsive subgroup was abandoned by the sponsor."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The clinical record for interrupting this axis in NSCLC is worse than Phase A represents. Beyond onartuzumab (METLung) and ficlatuzumab, a live sweep returns a phase 3, randomised, double-blind, placebo-controlled trial of the MET inhibitor tivantinib plus erlotinib in previously treated non-squamous NSCLC that was terminated when the protocol-defined futility boundary was met on interim overall survival. Three randomised programmes across both the ligand side and the receptor side have now failed in unselected or MET-protein-selected NSCLC, which means the programme's clinical corroboration rests entirely on the narrow MET exon 14 and MET-amplified populations, where MET activation is tumour-intrinsic and ligand-independent rather than fibroblast-driven.",
+      "severity": "MAJOR",
+      "source_id": "NCT01244191",
+      "verbatim_quote": "Sponsor decision due to the protocol-defined stopping boundary for futility was met based on the interim OS data.",
+      "source_passage": "ClinicalTrials.gov v2 record NCT01244191, retrieved live on 2026-12-22. Official title: A Phase 3, Randomized, Double-Blind, Placebo-Controlled Study of ARQ197 Plus Erlotinib Versus Placebo Plus Erlotinib in Previously Treated Subjects With Locally Advanced or Metastatic, Non-Squamous, Non-Small-Cell Lung Cancer (NSCLC). Overall status: TERMINATED. Why stopped: Sponsor decision due to the protocol-defined stopping boundary for futility was met based on the interim OS data. Brief summary: This study is to determine if the combination regimen of tivantinib with erlotinib will improve overall survival relative to erlotinib alone in subjects with locally advanced or metastatic non-squamous, non-small cell lung cancer who have received 1 or 2 prior systemic anti-cancer therapies.",
+      "suggested_revision": "Restrict any clinical framing of this programme to MET exon 14 or MET-amplified disease and say explicitly that the paracrine fibroblast HGF hypothesis predicts benefit in a population (HGF-high stroma, MET wild type) in which three randomised trials have failed. A fibroblast HGF-stratified trial, not a tumour MET-stratified one, is the test the hypothesis actually implies.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:42929693",
+          "weakness_type": "population_mismatch",
+          "critique_summary": "SAFFRON is used as the positive clinical anchor, but its MET overexpression or amplification selection identifies tumour-intrinsic, ligand-independent MET; the trials that tested the ligand-dependent setting this programme describes were stopped for futility."
+        },
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "OpenTargets:ENSG00000105976",
+          "weakness_type": "registry_count_without_outcome",
+          "critique_summary": "Counting 38 MET clinical candidates in this indication conveys tractability while leaving the phase 3 futility terminations of that candidate list unrepresented."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "The programme names HGF as the single mediating ligand, and deep_orth_006 is recorded as support, yet that source's own abstract states that the fibronectin-integrin beta 1 route contributes equally to CAF-mediated resistance and that concurrent targeting of MET and integrin signalling was needed to abrogate it. Taken with deep_causal_002 (NRG1 gave a concentration-dependent rescue where HGF did not) and deep_causal_004 (only one of three patient-derived CAF subtypes is HGF and FGF7 high), the fibroblast sender is multi-ligand and HGF is not shown to be the dominant arm. A programme that scores HGF alone as the mediator is overfitted to one cytokine array hit, and the collinearity between HGF output and the other CAF-secreted factors is uncontrolled in every supporting claim.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41433419",
+      "verbatim_quote": "However, cell-selective labeling of the proteome in cocultures also revealed an equally important contribution by the fibronectin-integrin pathway, specifically integrin β 1 , which was confirmed through pharmacological inhibition and cell-specific silencing or knockout. Concurrent targeting of MET and integrin signaling effectively abrogated ALK inhibitor resistance",
+      "source_passage": "ions, we observed substantial CAF-mediated drug resistance to clinically used inhibitors of the tyrosine kinase ALK. Array-based cytokine profiling of CAF-derived conditioned medium indicated that a major contributor to the phenomenon was the secreted growth factor HGF, and blocking its receptor MET overcame paracrine resistance to ALK inhibition. However, cell-selective labeling of the proteome in cocultures also revealed an equally important contribution by the fibronectin-integrin pathway, specifically integrin β 1 , which was confirmed through pharmacological inhibition and cell-specific silencing or knockout. Concurrent targeting of MET and integrin signaling effectively abrogated ALK inhibitor resistance in EML4-ALK + NSCLC cells cocultured with CAFs. Moreover, the combination of the ALK inhibitor alectinib with the MET inhibitor capmatinib and/or the integrin inhibitor cilengitide was more effective than single-agent treatment in suppressing tumor gr",
+      "suggested_revision": "Reformulate the programme as a multi-ligand fibroblast module (HGF with NRG1, FGF7 and fibronectin-integrin beta 1) and require, for HGF primacy, a co-culture or spatial experiment in which HGF or MET is blocked while fibronectin-integrin signalling is held constant, and the converse. Until that is done, mark deep_orth_006 as not supporting an HGF-only mediator.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_006",
+          "target_source_id": "PMID:41433419",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "The claim is recorded as support for an HGF-to-MET module although its quoted passage reports an equally important fibronectin-integrin beta 1 arm and shows MET blockade alone to be insufficient."
+        },
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:40524253",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Fibroblast conditioned medium carries HGF and NRG1 together and the same paper's dose-response favours NRG1; attributing the protective effect to HGF leaves the co-secreted ligands uncontrolled."
+        },
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "PMID:34624218",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The HGF-high protective subtype is also FGF7-high and both are co-regulated by intrinsic TGF-beta signalling, so HGF cannot be separated from FGF7 in this biobank."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "deep_orth_001 is recorded as support for a fibroblast sender, but its own Human Protein Atlas record puts fibroblasts fourth of five enhanced single-cell groups: stellate cells 299.2, basophils 152.0, mural cells 149.8 and mononuclear phagocytes 125.6 all exceed fibroblasts at 113.1 nCPM, and the only cell type with enriched HGF protein intensity is smooth muscle cells. The orthogonal protein layer therefore favours a perivascular, mural or stellate mesenchymal source over fibroblasts, and the programme's assignment of HGF to the Fibroblast sender is not recoverable from the atlas. The asymmetric-weighting argument for secreted ligands excuses absent fibroblast staining, but it cannot convert a record in which other cell types rank higher into positive evidence for fibroblasts.",
+      "severity": "MAJOR",
+      "source_id": "HPA:ENSG00000019991",
+      "verbatim_quote": "RNA single cell type group specific nCPM: {\"Basophils\": \"152.0\", \"Fibroblasts\": \"113.1\", \"Mononuclear phagocytes\": \"125.6\", \"Mural cells\": \"149.8\", \"Stellate cells\": \"299.2\"}. Protein cell type specificity: Cell type enriched. Protein cell type specific Intensity: {\"Smooth muscle cells\": \"15307.0\"}",
+      "source_passage": "Human Protein Atlas gene record ENSG00000019991 (HGF), core data retrieved from proteinatlas.org on 2026-12-22. RNA single cell type group specificity: Cell type enhanced. RNA single cell type group specific nCPM: {\"Basophils\": \"152.0\", \"Fibroblasts\": \"113.1\", \"Mononuclear phagocytes\": \"125.6\", \"Mural cells\": \"149.8\", \"Stellate cells\": \"299.2\"}. Protein cell type specificity: Cell type enriched. Protein cell type specific Intensity: {\"Smooth muscle cells\": \"15307.0\"}. Secretome location: Secreted to blood.",
+      "suggested_revision": "Segment the CosMx fields for mural, smooth muscle and myeloid cells as well as fibroblasts and show that HGF transcript density at the stroma border is higher in fibroblasts than in those neighbours before the sender is fixed as Fibroblast; otherwise relabel the sender as stromal mesenchymal.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "HPA:ENSG00000019991",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The claim is marked as supporting a fibroblast sender while its own record ranks stellate, basophil, mural and mononuclear phagocyte groups above fibroblasts and localises HGF protein to smooth muscle cells."
+        },
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:28619066",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The fibroblast-versus-tumour comparison is a two-cell culture experiment; it cannot exclude the mural, stellate and myeloid sources that the atlas and the macrophage and neutrophil literature put ahead of or alongside fibroblasts in tissue."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "deep_lit_006 and deep_causal_003 carry the fibroblast HGF to tumour MET path on PMID:28968967, but that paper's own supplementary result states that HGF, fibroblasts or SRI31215 alone did not alter the expression or the activity of MET, EGFR, Gab1 or AKT. Fibroblast HGF restored phosphorylation only in cells whose MET was pharmacologically inhibited. The programme posits a constitutive paracrine edge operating in untreated tumour tissue at a stroma border, which is a different claim from drug-induced rescue, and the only full-text mechanistic source for downstream EGFR, MAPK1 and MAPK3 activation in fact reports no effect in the untreated condition. The plasma and tissue data point the same way: in a 2025 ICI cohort there was no correlation between tumour phospho-MET and circulating HGF.",
+      "severity": "MAJOR",
+      "source_id": "PMID:28968967",
+      "verbatim_quote": "Treatment of cells with HGF, fibroblasts or SRI31215 alone did not alter the expression or the activity of MET, EGFR, Gab1 or AKT (Supplementary Figure 3B).",
+      "source_passage": "hibition by JNJ38877605. Importantly, SRI31215 blocked fibroblast-induced MET and EGFR signaling and AKT and ERK activation in MET-inhibited cells (Figure 3C), consistent with its ability to sensitize EBC-1 and H1993 cells to JNJ38877605 (Figure 3A and 3B). The levels of total MET, EGFR, Gab1 and AKT were not altered by the treatments (Figure 3C). Treatment of cells with HGF, fibroblasts or SRI31215 alone did not alter the expression or the activity of MET, EGFR, Gab1 or AKT (Supplementary Figure 3B).",
+      "suggested_revision": "Qualify the programme as a drug-pressure-conditional paracrine edge rather than a constitutive one, and test the constitutive form directly: measure phospho-MET, phospho-ERK and Gab1 in tumour cells adjacent to HGF-high fibroblasts in treatment-naive CosMx sections, with distance to the nearest HGF-positive fibroblast as the predictor.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:28968967",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "The claim's own text concedes that HGF adds no MET signalling without a MET inhibitor, yet it is recorded as support for a constitutive fibroblast-to-tumour MET, EGFR and ERK axis."
+        },
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "PMID:28968967",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "A rescue-from-inhibitor effect in two MET-amplified cell lines is carried to a druggable step in tissue; no in vivo or patient-tissue confirmation of the pro-HGF activation step is offered."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:38756586",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Recombinant HGF stimulation of cell lines plus a bulk expression correlation is used for a paracrine tissue claim, and the claim itself concedes that the cellular source of HGF is unresolved."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The programme is a spatial hypothesis about a tumour-stroma border in CosMx data, yet the largest spatially resolved CAF study in NSCLC, imaging mass cytometry of 1,070 patients, resolves 11 CAF phenotypes with distinct spatial distributions and prognostic weight along tumour-like, inflammatory, interferon-response and matrix axes. None of those axes is an HGF axis, and the indexed full text mentions neither HGF nor MET. deep_orth_008 records this and is correctly marked as not supporting, but deep_orth_004, the only claim that pairs HGF with receptors on tumour cells, rests on a curated ligand-receptor prediction from a spheroid co-culture and is flagged PRIOR_RECOVERY while still counting as support. There is therefore no independent spatial observation in this programme that an HGF-high fibroblast sits beside a MET-high tumour cell.",
+      "severity": "MAJOR",
+      "source_id": "PMID:38242124",
+      "verbatim_quote": "We identify four prognostic patient groups based on 11 CAF phenotypes with distinct spatial distributions and show that CAFs are independent prognostic factors for patient survival.",
+      "source_passage": "low. A better understanding of the cellular heterogeneity and interplay of cancer-associated fibroblasts (CAFs) within the tumor microenvironment will support the development of personalized therapies. We report a spatially resolved single-cell imaging mass cytometry (IMC) analysis of CAFs in a non-small cell lung cancer cohort of 1,070 patients. We identify four prognostic patient groups based on 11 CAF phenotypes with distinct spatial distributions and show that CAFs are independent prognostic factors for patient survival. The presence of tumor-like CAFs is strongly correlated with poor prog",
+      "suggested_revision": "Require one independent spatial observation before promotion: in the CosMx fields themselves, test whether tumour cells within a fixed radius of HGF-positive fibroblasts carry higher MET and MET-pathway transcript scores than matched tumour cells far from them, and report the null as readily as the positive.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:40524253",
+          "weakness_type": "prior_recovery_as_spatial_support",
+          "critique_summary": "The HGF to MET and SDC1 pairing is a prediction from a curated ligand-receptor list applied to spheroid scRNA-seq, not a spatial measurement, so it cannot stand in for atlas-level spatial recovery of the programme."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "PMID:15083185 is the programme's only patient-tissue protein evidence and is used three times as support (deep_lit_008, deep_causal_006, deep_orth_009). The same full text reports that there was no significant difference in survival in relation to intratumoral HGF status and, in addition, no significant difference with relation to stromal HGF status. The claims carry forward the Ki-67 association while leaving the survival null unstated; they also do not record that no carcinoma was stromal c-Met-positive and that intratumoral HGF (25.0 per cent) was commoner than stromal HGF (15.9 per cent). Read whole, this 2004 series supports neither a prognostic effect of stromal HGF nor fibroblast dominance of the sender.",
+      "severity": "MAJOR",
+      "source_id": "PMID:15083185",
+      "verbatim_quote": "There was no significant difference in survival among the patients in relation to intratumoral HGF status. In addition, there was also no significant difference with relation to stromal HGF status.",
+      "source_passage": "3.361.10.440641.775.50.1184 Poorly66.733.80.461057.131.60.331612.549.40.0599 Histology Adenocarcinoma54.149.70.493675.049.60.509733.965.90.0399 Squamous cell carcinoma75.055.80.36090.067.20.157341.371.80.1464 Large-cell carcinoma100.033.30.384660.025.00.25680.045.50.0610 Total60.348.60.173550.752.20.840933.863.20.0095HGF=hepatocyte growth factor.. There was no significant difference in survival among the patients in relation to intratumoral HGF status. In addition, there was also no significant difference with relation to stromal HGF status.",
+      "suggested_revision": "Rewrite the three claims built on this series to state the survival null for both stromal and intratumoral HGF, and down-weight the source to a proliferation-index association in 88 patients with untyped stromal cells. Replace it as the tissue anchor with a modern cohort in which the HGF-positive stromal cell is typed as a fibroblast and outcome is a prespecified endpoint.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_008",
+          "target_source_id": "PMID:15083185",
+          "weakness_type": "selective_reporting_of_source",
+          "critique_summary": "The claim reports worse prognosis from stromal HGF with tumour c-Met, but the paper states no significant survival difference by stromal HGF status taken alone."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:15083185",
+          "weakness_type": "selective_reporting_of_source",
+          "critique_summary": "The same prognostic framing is repeated in the causal file; an observational association with Ki-67 in 88 resections cannot establish a directed sender-to-receiver path."
+        },
+        {
+          "target_claim_id": "deep_orth_009",
+          "target_source_id": "PMID:15083185",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "Marked as support although its own passage shows intratumoral HGF to be commoner than stromal HGF and the stromal cells were never typed as fibroblasts."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_orth_001": "Its own Human Protein Atlas record places stellate, basophil, mural and mononuclear phagocyte groups above fibroblasts for HGF transcript and localises HGF protein to smooth muscle cells, which contradicts the specified Fibroblast sender, yet it is left as support.",
+    "deep_orth_009": "Its own passage reports intratumoral HGF in 25.0 per cent against stromal HGF in 15.9 per cent of carcinomas, with no stromal c-Met and no survival difference by stromal HGF status, which contradicts the specified fibroblast-to-tumour direction, yet it is left as support.",
+    "deep_orth_006": "Its own passage reports the fibronectin-integrin beta 1 route to be an equally important contributor and concurrent targeting to be necessary, so it contradicts HGF to MET as the sufficient mediating edge, yet it is left as support.",
+    "deep_lit_006": "The claim's own text states that HGF does not add MET signalling in the absence of a MET inhibitor, so it contradicts the specified constitutive HGF to MET sign and direction, yet it is left as support.",
+    "deep_causal_013": "The claim's own text states that four of the ten HGF to receptor edges carry no sign and that the record has no sender or receiver cell-type resolution and is not independent evidence, so it cannot support a positive-sign directed edge, yet it is left as support."
+  },
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "18_nsclc_hgf_met_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "ClinicalTrials.gov v2 /studies?query.cond=non-small cell lung cancer&query.intr=ficlatuzumab OR rilotumumab OR onartuzumab OR emibetuzumab OR savolitinib OR telisotuzumab OR tepotinib OR capmatinib&filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "ClinicalTrials.gov v2 /studies/NCT01244191, NCT02318368, NCT04323436, NCT04982224, NCT04868877 full records",
+      "passages.py search: HGF expression no effect on survival prognosis",
+      "passages.py search: MET inhibitor adverse events peripheral oedema toxicity",
+      "passages.py search: HGF secreted by macrophages neutrophils endothelial cells source",
+      "passages.py search: fibroblast HGF low expression single cell lung tumour",
+      "passages.py search: MET exon 14 amplification ligand-independent constitutive activation",
+      "passages.py search: HGF levels did not correlate with MET activation in tumour cells",
+      "passages.py search: stromal HGF survival no significant difference",
+      "passages.py search: CAF phenotypes markers identified spatial distribution tumour border",
+      "NCBI esummary verification of PMID 42929693 and PMID 41433419"
+    ],
+    "era_strata": {
+      "2024_2026": 3,
+      "2019_2023": 0,
+      "pre_2019": 2
+    },
+    "claims_returned": 8,
+    "claims_rejected_by_self": 2,
+    "notes": "Eight challenges, all quotes taken from passages I opened myself (local full-text index hits, live ClinicalTrials.gov v2 records retrieved by curl, and the Human Protein Atlas record already in deep_orth_001). No challenge is marked CRITICAL: the fibroblast-to-tumour HGF-MET edge is genuinely supported by loss-of-function co-culture work (PMID:40524253, PMID:28968967, PMID:33621951), so nothing found here refutes it outright; what the evidence does show is that the sender is not specifically fibroblasts, that HGF is one of several co-secreted CAF ligands, that the in vitro effect appears only under drug pressure, and that no randomised trial of ligand- or receptor-side blockade has succeeded outside tumour-intrinsic MET alterations. Two drafted challenges were dropped: one on NCT04323436 (capmatinib plus spartalizumab terminated for tolerability) as duplicative of deep_causal_012 on NCT04139317, and one on NCT04982224 and NCT04868877 as terminated for sponsor or business reasons rather than for efficacy or safety, which is not evidence against the axis. Era split applies only to the literature sources I newly cited (PMID:43005273 2026, PMID:41433419 2025, PMID:38242124 2024, PMID:28968967 2017, PMID:15083185 2004); registry records are not era-stratified. Gaps I could not close: no spatial transcriptomic study was found that directly measures HGF-positive fibroblasts adjacent to MET-high tumour cells in NSCLC, so the spatial premise of the programme remains untested rather than refuted; CPTAC and PaxDb are refused by the network policy, so there is no orthogonal proteomic check of fibroblast HGF. No tool was refused by permissions."
+  }
+}

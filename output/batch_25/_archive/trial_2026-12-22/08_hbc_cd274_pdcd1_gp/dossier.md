@@ -1,0 +1,83 @@
+# NicheCompass Mechanistic Target Discovery Dossier: CD274_ligand_receptor_GP
+
+- **Overall Verdict**: `REVISE`
+- **Adjudication Rationale**: Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 2 < 6); routed to revision cycle 1.
+- **Pre-Registered Specification SHA-256**: `d1701d86f965e94b27a3dd4822d1e02c5ed991607d450385fd998334b83c9a47`
+- **Revision Cycles Completed**: 0
+- **Directed Mechanistic Quadruple**: `Epithelial` -> `CD274 / CD80, PDCD1, PDCD1LG2` -> `CD8+T` -> `CD274_ligand_receptor_GP`
+
+## 1. Niche Level
+### Epi-Immune (`xenium_human_breast_cancer_epi_immune`)
+- **Disease Indication**: invasive breast carcinoma (`EFO:0000305`, `MONDO:0007254`)
+- **Verdict**: `REVISE` (Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 2 < 6); routed to revision cycle 1.)
+
+**Verified Evidence Quotes:**
+- [Fixture:nc_08_hbc_cd274_pdcd1_gp_v2] (verified=True): "receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76"
+- [PMID:38614094] (verified=True): "In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 × 10−7) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F)."
+- [PMID:35857659] (verified=True): "Conclusions Among patients with advanced triple-negative breast cancer whose tumors expressed PD-L1 with a CPS of 10 or more, the addition of pembrolizumab to chemotherapy resulted in significantly longer overall survival than chemotherapy alone."
+
+## 2. Cell Types in Niche
+### Epithelial (`CL:0000066`, 33% of niche)
+- **Mechanistic Role**: Sender Cell Type
+- **Verdict**: `REVISE` (Confirmed ligand-producing sender (CD274) adjacent to CD8+T.)
+- **Quote** [PMID:39510069] (verified=True): "On the PD-L1 side of the axis, we found expression of the PD-L1 gene (CD274), PD-L1+ immune cells (in particular macrophages), and the PD-L1 CPS, but not PD-L1+ tumor cells or the PD-L1 TPS associated with pCR in the overall cohort."
+### CD8+T (`CL:0000625`, 33% of niche)
+- **Mechanistic Role**: Receiver Cell Type
+- **Verdict**: `REVISE` (Confirmed receiver cell type expressing CD80, PDCD1, PDCD1LG2 with intrinsic CD274_ligand_receptor_GP activation.)
+- **Quote** [PMID:38382468] (verified=True): "PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction."
+
+#### 3. Gene Programme: CD274_ligand_receptor_GP (`combined_interaction_gp`)
+- **Verdict**: `REVISE` (Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 2 < 6); routed to revision cycle 1.)
+
+| Gene | Ensembl ID | Role | Weight | Provenance | Verdict | Verified Quote Source |
+| --- | --- | --- | ---: | --- | --- | --- |
+| CD274 | `ENSG00000120217` | neighbourhood_source_ligand | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:38382468 |
+| CD80 | `ENSG00000121594` | self_target_receptor | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:38382468 |
+| PDCD1 | `ENSG00000188389` | self_target_receptor | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:38382468 |
+| PDCD1LG2 | `ENSG00000197646` | self_target_receptor | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:38793060 |
+
+##### 4. Gene-Level Verified Verbatim Quotes
+- **CD274** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:38382468, verified=True] "PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction."
+- **CD80** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:38382468, verified=True] "Remarkably, PD-L1+/hi macrophages had significantly higher stimulatory effects on CD8+ T cell proliferation than PD-L1–/lo macrophages (Figure 7D)."
+- **PDCD1** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:38382468, verified=True] "PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction."
+- **PDCD1LG2** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:38793060, verified=True] "While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells."
+### Fibroblast (`CL:0000057`, 33% of niche)
+- **Mechanistic Role**: Niche Context / Bystander Comparator
+- **Verdict**: `PROMOTE` (Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.)
+- **Quote** [Fixture:nc_08_hbc_cd274_pdcd1_gp_v2] (verified=True): "receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76"
+
+## 5. Orthogonal Programme-as-Unit Evaluation
+- **Evaluated Gene Set (4 genes)**: CD274, CD80, PDCD1, PDCD1LG2
+- **HumanBase Tissue Co-expression Coherence**: None
+- **Protein Asymmetric Boost Applied**: False
+- **Protein Caveat**: Protein evidence is partial. Breast IHC (PMID:38793060, 32 tumours) shows PD-L1 protein mostly on immune cells (median 0.0% of cancer cells) and PD-L2 mostly on cancer cells; HPA core records support PDCD1 in T cells (memory CD8 highest) and show CD274 with low cell type specificity and CD80 restricted to antigen-presenting cells. The asymmetric boost is not applied: CD274 is largely membrane-bound (HPA lists plasma membrane, with a 'secreted - unknown location' tag), and the weak sender-side protein signal here is an attribution problem, not the absence of a secreted paracrine ligand. HPA tumour-specific IHC columns, CPTAC and PaxDb were not used (CPTAC and PaxDb unreachable, reported as a gap, not a negative result; HPA TCGA-derived pathology fields deliberately excluded under licence hygiene).
+- [PMID:38793060] (verified=True): "PD-L1-positivity was higher in immune cells than in cancer cells (median = 5.0% vs. 0.0%; p = 0.001), whereas PD-L2-positivity was higher in cancer cells than immune cells (median = 30% vs. 5.0%; p = 0.001)."
+- [PMID:38382468] (verified=True): "Using single-cell transcriptomic and spatial multiplex immunofluorescence analyses, we show that PD-L1+ TAMs are mature and immunostimulatory with spatial preference to T cells."
+- [PMID:36674951] (verified=True): "Transcriptome spatial analysis suggested that the proportion of spots with the colocalization of PD1 and PD-L1 expression was minimal."
+- [PMID:36609566] (verified=True): "Here, single cell transcriptomics and imaging mass cytometry analysis of luminal breast tumours with or without exhausted T cells suggests distinct patterns of PD-1 and CXCL13 expression in T cells, and of MHC-I, but not PD-L1, expression in tumour cells."
+- [PMID:32709714] (verified=True): "Conclusions Expression of PD-L1 in tumor cells, immune cells in stroma, and colocalized with CD68 + cells is associated with higher rates of pCR to durvalumab and chemotherapy in TNBC."
+- [PMID:38614094] (verified=True): "T cell InteractPrint was predictive of response in both trials versus PD-L1 (AUC = 0.82, 0.83 vs. 0.50, 0.72)."
+- [PMID:37792212] (verified=True): "At the marginal microenvironment of TNBC, PD-L1 expression would be induced in MΦs by interaction with CD8+ T cells through CCL2."
+- [HPA:ENSG00000188389] (verified=True): "RNA single cell type specificity: "Cell type enriched"; RNA single cell type specific nCPM: {"T-cells": "2.7"}; RNA blood cell specific nTPM: {"gdT-cell": "4.4", "MAIT T-cell": "4.8", "memory CD4 T-cell": "8.7", "memory CD8 T-cell": "12.4", "T-reg": "4.3"}"
+- [HPA:ENSG00000121594] (verified=True): "RNA single cell type specificity: "Cell type enhanced"; RNA single cell type specific nCPM: {"B-cells": "22.5", "cDCs": "28.5", "Kupffer cells": "18.9", "Macrophages": "22.5"}"
+
+## 6. Adversarial Stress-Tests
+- **[MAJOR] clinical_failure_or_efficacy** (NCT03051672, verified=True): The clinical support for this axis rests entirely on PD-L1-selected triple-negative disease (KEYNOTE-355, IMpassion130), but the programme's indication is invasive breast carcinoma (EFO:0000305), of which hormone-receptor-positive, HER2-negative disease is the large majority. In that majority subtype a phase 2 study of pembrolizumab with palliative radiotherapy in metastatic HR-positive, HER2-negative invasive breast cancer was terminated at the first stage of a two-stage design for no evidence of promise, with 8 participants enrolled and no objective responses reported. Generalising a CPS-selected TNBC survival gain to the whole indication is therefore unsupported. Quote: "the study ended at stage 1 with no evidence of promise based on pre-specified decision rule."
+- **[MAJOR] clinical_failure_or_safety** (NCT04789096, verified=True): Two Open Targets records are read as support with the gloss that no safety liability records exist. Absence of records in that resource is not a safety profile. A PD-L1-selected phase 2 study of pembrolizumab with tucatinib and trastuzumab in advanced HER2-positive breast cancer was stopped on the recommendation of its independent data monitoring committee, and its own record states that an earlier amendment removed capecitabine from one cohort because of a high frequency of liver test abnormalities in the first seven participants. Checkpoint combinations in this indication carry monitoring-committee-level toxicity and futility risk that the tractability claims do not represent. Quote: "Protocol Amendment 2 will omit capecitabine in the PD-L1 negative/unknown cohort due to a high frequency of liver test abnormalities within the first seven participants in this cohort."
+- **[MAJOR] competing_ligand** (PMID:38793060, verified=True): If an epithelial cell engages PD-1 on a CD8 T cell in breast carcinoma, the better-supported ligand is PD-L2, not PD-L1. In 32 prospectively collected breast cancers PD-L1 protein was predominantly on stromal immune cells while PD-L2 was predominantly on cancer cells, and PD-L2 binds PD-1 with roughly three-fold higher affinity. The programme names CD274 as the mediating ligand and demotes PDCD1LG2 to a receptor, which inverts the relationship: PDCD1LG2 is a second PD-1 ligand, and on the epithelial side it is the one with protein-level support. Quote: "Importantly, PD-L2 is an alternative but understudied PD-1 ligand that has an approximately three-fold higher affinity for PD-1 than PD-L1 [6]."
+- **[MAJOR] cellular_attribution** (PMID:42863323, verified=True): The sender assignment comes from a targeted Xenium panel, and transcript spillover across segmentation boundaries is a known failure mode on exactly this platform and tissue. A 2026 cell-resolved Xenium study of breast cancer had to build a k-nearest-neighbour graph from cell centroids and compare cells with few against many tumour neighbours before it would accept any lineage assignment, and in the same specimens a canonical tumour target, EGFR, was detected as often as or more often in non-tumour cells. CD274 is a low-abundance transcript expressed at high level in adjacent macrophages and dendritic cells, which is the worst case for spillover into segmented epithelial cells, and the programme reports no such control. Quote: "In both Xenium specimens, EGFR was detected as often as or more often in non-tumor cells, with the highest levels in myoepithelial cells."
+- **[MAJOR] spatial_contradiction** (PMID:36674951, verified=True): The programme asserts an epithelial sender in direct contact with a CD8 receiver. Spatial transcriptomics of triple-negative breast cancer set out to measure exactly that contact and found almost none: co-localisation of PD1 and PD-L1 expression was minimal, with only one case showing 108 of 2700 spots co-expressing both genes, and wherever the two were in contact the cells involved were M1 macrophages, confirmed by immunohistochemistry. This is a direct spatial contradiction of the niche, from the same kind of assay the programme was derived from. Quote: "Transcriptome spatial analysis suggested that the proportion of spots with the colocalization of PD1 and PD-L1 expression was minimal."
+- **[MAJOR] functional_contradiction** (PMID:43195055, verified=True): The programme reads a correlation between epithelial CD274 and neighbouring CD8 T cells as sender-to-receiver signalling, but the published causal arrow runs the other way. CD8 T-cell-derived IFN-gamma drives STAT1-IRF1 signalling that raises CD274 in breast cancer cells without cell contact, and in breast tumour tissue greater CD8 infiltration was associated with higher IRF1 and PD-L1. Epithelial CD274 is therefore plausibly a consequence of the CD8 cell being there, and a co-occurrence programme learned from a Xenium panel cannot orient the edge. The literature file also marks its own claim on this mechanism as supporting the mechanism even though the claim text states the reverse direction, which inflates the programme's independent support count. Quote: "In breast tumour tissues, greater CD8 + T-cell infiltration was associated with higher IRF1 and PD-L1 expression."
+- **[MINOR] competing_receptor** (PMID:27457217, verified=True): Two of the three mediating receptors have neither a receiver-side rationale nor clinical precedent in this indication. CD80 is not a receptor on CD8 T cells: it sits on antigen-presenting cells and engages CD28 and CTLA-4, so listing it as a receiver-side receptor reverses its topology, and the orthogonal file's own Human Protein Atlas record places it in B cells, dendritic cells and macrophages. A sweep of ClinicalTrials.gov for interventional breast cancer studies of PD-L2-directed or CD80-directed agents, across all statuses, returned no agent against either target; every hit was an anti-PD-1 or anti-PD-L1 study. The tractability picture in the causal file therefore covers CD274 and PDCD1 only. Quote: "CD80/B7‐1 is found on monocytes and activated B‐cells and interacts with CD28 or CD152/CTLA‐4 on T‐cells."
+- **[MAJOR] clinical_failure_or_safety** (ClinicalTrials:NCT04442126, verified=True): ClinicalTrials.gov API v2 TERMINATED trial NCT04442126: A Study of NM21-1480 in Adult Patients With Advanced Solid Tumors Quote: "overallStatus=TERMINATED. whyStopped: A business decision was made to discontinue further enrollment. There were no safety concerns that contributed to this decision."
+- **[MAJOR] clinical_failure_or_safety** (ClinicalTrials:NCT04244552, verified=True): ClinicalTrials.gov API v2 TERMINATED trial NCT04244552: A Phase 1b Trial of ATRC-101 in Adults With Advanced Solid Malignancies Quote: "overallStatus=TERMINATED. whyStopped: Sponsor Decision"
+- **[MAJOR] clinical_failure_or_safety** (ClinicalTrials:NCT03110445, verified=True): ClinicalTrials.gov API v2 WITHDRAWN trial NCT03110445: Cancer/Testis Antigen Immunotherapy Phase I Study With 740-CTA Vaccinia Virus Quote: "overallStatus=WITHDRAWN. whyStopped: not sufficiently staff available to perform trial"
+- **[MAJOR] clinical_failure_or_safety** (ClinicalTrials:NCT05742269, verified=True): ClinicalTrials.gov API v2 TERMINATED trial NCT05742269: Molecular PD-L1 PET/CT Imaging With 89Zr-atezolizumab in Metastatic Triple Negative Breast Cancer Quote: "overallStatus=TERMINATED. whyStopped: Slow patient accrual; decreasing use of IMP."
+
+## 7. Compliance and Provenance Audit
+- **sdc_airlock_status**: `NON_RECONSTRUCTABLE_AGGREGATES_ONLY`
+- **omnipath_licence_enforced**: `commercial`
+- **blocked_sources_used**: `[]`
+- **unverified_quotes_rejected**: `0`
+- **prior_recovery_claims_flagged**: `1`
+- **depth_audit**: `{'tier2_depth_floors_enforced': True, 'unique_primary_sources': 2, 'de_novo_gene_coverage_ratio': None, 'adversarial_challenges_audited': 11, 'full_text_xml_sources': 1, 'depth_deficits': ['primary literature sources 2 < 6']}`

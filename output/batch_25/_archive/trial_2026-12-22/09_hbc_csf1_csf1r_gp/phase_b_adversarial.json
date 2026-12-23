@@ -1,0 +1,300 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The prefetch digest returned an empty list of terminated, withdrawn or suspended breast cancer trials for this axis, so Phase A treated the clinical record as a single I-SPY2 safety event. A direct ClinicalTrials.gov v2 sweep of the ligand and of CSF1R across TERMINATED, WITHDRAWN and SUSPENDED statuses returns five breast cancer studies that actually interrogate this axis and not one that completed it: NCT04331067 (cabiralizumab plus nivolumab, neoadjuvant TNBC, terminated, cabiralizumab arm dropped by protocol amendment, three of six participants in that arm with serious adverse events against one of six on the control arm), NCT03285607 (the anti-CSF1 antibody MCS110 in neoadjuvant HR-positive disease, withdrawn with zero enrolment, why_stopped 'Drug provider decided not to move forward with the study.'), NCT03742349 (Novartis TNBC platform containing MCS110, terminated), NCT02554812 (the anti-CSF1 antibody PD 0360324 in advanced malignancies, terminated) and NCT06959537 (axatilimab plus retifanlimab in metastatic TNBC, suspended, why_stopped 'PI Request'). The pattern is a whole-axis attrition record in this indication that spans the ligand and the receptor and both the antibody and the kinase-inhibitor modality, not a single idiosyncratic hepatotoxicity.",
+      "severity": "MAJOR",
+      "source_id": "NCT04331067",
+      "verbatim_quote": "The study will no longer enroll to Arm B. Cabiralizumab will no longer be given.",
+      "source_passage": "As of Amendment #7 IRB approved 10/13/2022: The study will no longer enroll to Arm B. Cabiralizumab will no longer be given.",
+      "suggested_revision": "Rewrite the tractability section of the programme card so that it reports the whole registry picture rather than one trial: five breast cancer studies touching CSF1 or CSF1R stopped early, with no completed efficacy comparison in this indication. The axis should be carried forward as a biology hypothesis with an explicit note that it has no surviving clinical programme in invasive breast carcinoma, and any prioritisation should be justified on the spatial biology alone, not on clinical precedence.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "PMID:41484081",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim carries the authors' reading that the antibody modality may avoid the hepatotoxicity of the kinase inhibitors, which Phase A itself labels as the authors' reading. The registry contradicts the inference that the antibody route is clinically viable here: the cabiralizumab arm of NCT04331067 was dropped by amendment with three of six participants reporting serious adverse events, the two anti-CSF1 antibody studies NCT03285607 and NCT02554812 were withdrawn and terminated, and the axatilimab study NCT06959537 is suspended."
+        },
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "PMID:31258629",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "A 16 per cent objective response rate in a single-arm phase Ib of mixed refractory solid tumours is read as clinical activity of CSF1R inhibition, but the cohort is not breast cancer and there is no comparator. Set against five stopped breast cancer studies of the same axis, this is not clinical support for the programme in invasive breast carcinoma."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "Phase A records the I-SPY2 hepatotoxicity event and the AMG 820 response rate as separate items, but does not state the summary position of the current breast-specific literature, which is that broad targeting of this axis has no established clinical benefit in this disease at all. A 2026 review of macrophage targeting in breast cancer states this directly and draws the therapeutic conclusion that reducing total macrophage abundance should not be assumed to help patients. This matters for a programme whose claimed value is that a fibroblast to macrophage CSF1 edge nominates a target: the receiver-side intervention has already been tried across modalities without benefit, so recovering the edge does not by itself nominate anything actionable. The source is a review and not a primary study, so it is cited here for its synthesis of the clinical record and not as new primary evidence.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42907869",
+      "verbatim_quote": "Small and heterogeneous clinical studies have not established a benefit from broad CSF1/CSF1R-axis targeting in breast cancer, despite encouraging preclinical findings.",
+      "source_passage": "ancer-associated fibroblasts, extracellular matrix, vasculature, adipose tissue, and lymphoid populations. In defined breast-tumor contexts, TAM programs have been implicated in immune exclusion, invasion, metastatic dissemination, and adaptation to systemic treatment, although evidence strength varies across mechanisms and therapeutic modalities. Small and heterogeneous clinical studies have not established a benefit from broad CSF1/CSF1R-axis targeting in breast cancer, despite encouraging preclinical findings. Accordingly, we highlight a shift toward state-selective, spatially resolved, and temporally coordinated targeting. Emerging approaches include restoring phagocytosis, disrupting chemokine and fibrotic circuits, metabolic reprogramming, and converting suppressive TAMs into inflammatory, antigen-presenting effectors. A major focus is chimeric antig",
+      "suggested_revision": "State in the programme card that pharmacological interruption of this axis has no established benefit in breast cancer across both modalities, and reframe the programme's value proposition as a descriptive niche marker rather than a therapeutic nomination. If the programme is to support a therapeutic claim, it must specify which macrophage state the fibroblast CSF1 edge sustains and predict a state-selective readout, because abundance-level depletion has already been tested and did not help.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:41894563",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Pharmacodynamic depletion of nonclassical monocytes is target engagement, not evidence that the axis matters clinically. Phase A is careful to say so, but the claim still counts as support for the programme; given that no study of this axis in breast cancer has shown benefit, engagement without benefit is weak support and arguably neutral."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:33046621",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Correctly marked adverse by Phase A. I confirm it complicates rather than refutes: a 3 per cent response rate in mixed solid tumours with pembrolizumab speaks to therapeutic value, not to whether fibroblasts send CSF1 to macrophages in breast tissue."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "Two of the three mediating receptors in this programme are prior-mask artefacts rather than CSF1 receptors. The programme lists CSF1R, CSF2RA and CSF3R as receivers of CSF1, and the digest shows that the CSF1 to CSF2RA and CSF1 to CSF3R edges rest only on OmniPath and SIGNOR entries, that is PRIOR_RECOVERY. The primary literature states that CSF1R has exactly two ligands, CSF1 and IL-34, and that CSF2RA is the alpha subunit of the GM-CSF receptor heterodimer with CSF2RB, whose ligands are GM-CSF, IL-3 and IL-5, while CSF3R is the G-CSF receptor. No retrieved source shows CSF1 binding or activating CSF2RA or CSF3R. The consequence is that the programme's apparent receptor breadth is illusory and all of the receiver-side weight falls on CSF1R alone, a point Phase A's orthogonal worker reached from Human Protein Atlas cell-type bias but which can be made directly from ligand pharmacology. A spatial co-expression programme that groups CSF1 with CSF2RA and CSF3R is therefore capturing a shared myeloid expression module, not three parallel CSF1 receptor legs.",
+      "severity": "MAJOR",
+      "source_id": "PMID:31258629",
+      "verbatim_quote": "The receptor has two known ligands: colony stimulating factor 1 (CSF-1) and interleukin 34 (IL-34).",
+      "source_passage": "CSF-1R, also known as macrophage colony-stimulating factor receptor (M-CSFR) and CD115, is a transmembrane receptor tyrosine kinase that is widely expressed by monocytes, macrophages, granulocytes, and some tumor cells.1,2 The receptor has two known ligands: colony stimulating factor 1 (CSF-1) and interleukin 34 (IL-34).",
+      "suggested_revision": "Drop CSF2RA and CSF3R from the mediating-receptor list for this programme, or re-label them as co-expressed myeloid markers rather than CSF1 receptors, and re-score the programme on CSF1 to CSF1R alone. If the co-expression of CSF2RA and CSF3R with CSF1R in the Xenium data is to be retained as a feature, test it against the alternative explanation that it marks a mixed mononuclear-phagocyte and neutrophil compartment, by checking whether CSF3R-positive objects in the niche also carry neutrophil markers such as S100A8 or FCGR3B rather than CD68 and CD163.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_010",
+          "target_source_id": "HPA:ENSG00000119535",
+          "weakness_type": "observational_misattribution_of_receiver",
+          "critique_summary": "Phase A reached the right conclusion from Human Protein Atlas cell-type enrichment, but the argument is stronger and less circular at the pharmacology level: CSF2RA and CSF3R are not CSF1 receptors at all, so their inclusion is a prior-mask artefact rather than a question of how macrophage-specific they are."
+        },
+        {
+          "target_claim_id": "deep_lit_009",
+          "target_source_id": "PMID:40833415",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Correctly marked adverse. It confirms that the operative ligand at CSF2RA is GM-CSF and that in this model the signalling runs from macrophages to cancer cells, the reverse of the programme's direction, which supports removing CSF2RA from the receptor list rather than treating it as a weakly supported receiver."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The strongest unaddressed attribution problem is not the tumour cell but the macrophage itself. In breast cancer metastasis models, CSF1 is produced by macrophages and acts on macrophages through an autocrine loop downstream of FLT1, so the receiver compartment is also a sender. Phase A catalogued tumour-cell CSF1 sources (PMID:40646332, PMID:30930117, PMID:41088408) but recorded no macrophage-autocrine source, which is the attribution alternative that a spatial co-expression method is least able to exclude: in a Xenium section, a CSF1 transcript in or on a macrophage sitting beside a fibroblast will tend to be read as a fibroblast-to-macrophage edge whenever fibroblasts are the abundant neighbour. A further collinear source is documented in human patients, where CSF1 and CSF1R are co-expressed in the tumour cells themselves, supporting an autocrine tumour-cell loop (PMID:25088194, 'Interestingly, in humans, CSF1 and CSF1R are co-expressed in the tumor cells of patients 12, 23, raising the hypothesis that autocrine CSF1R signaling to tumor cells is also important in breast cancer progression.'). With three plausible CSF1 sources in the same tissue, none of which Phase A can exclude, the fibroblast sender assignment rests on segmentation and neighbourhood statistics rather than on any source-resolving measurement.",
+      "severity": "MAJOR",
+      "source_id": "PMID:26261265",
+      "verbatim_quote": "This response includes the important macrophage survival and differentiation factor CSF1 that, through an autocrine action in macrophages, promotes metastasis.",
+      "source_passage": "ich inflammatory responses influence metastasis. In this study, FLT1 blockade inhibits spontaneous metastasis after primary tumor removal and metastatic seeding and prolonged survival. Importantly, we define a novel coupling of FLT1 signaling in macrophages to the regulation of an inflammatory response at the site of metastatic seeding and growth. This response includes the important macrophage survival and differentiation factor CSF1 that, through an autocrine action in macrophages, promotes metastasis. These data provided a strong rationale for jointly targeting VEGF and CSF1R in patients to break this positively reinforcing autocrine loop and curb metastatic disease.",
+      "suggested_revision": "Require a source-resolving test before the fibroblast sender assignment is accepted: quantify CSF1 transcripts per segmented cell by annotated cell type in the same Xenium sections, and report the fraction of CSF1-positive objects that are fibroblasts against macrophages and carcinoma cells, with a segmentation-error control such as a negative-probe or cell-boundary-shift permutation. A conditional deletion comparison (fibroblast-specific against myeloid-specific Csf1 loss in a mammary carcinoma model) would settle the attribution directly; the existing fibroblast deletion result is from non-tumour liver.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:35930670",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The one piece of direct causal evidence for a fibroblast CSF1 source is a mouse conditional deletion in non-tumour liver, a tissue where fibroblast-derived CSF1 has no competing carcinoma or metastasis-associated macrophage source. In breast carcinoma the same measurement has not been made, and at least three competing sources are documented, so the cross-tissue transfer is the load-bearing and untested step."
+        },
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "PMID:35930670",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Same source as deep_lit_001 and deep_orth_006, so the programme's sender leg is supported by one study counted three times across the Phase A files. The adjudicator should treat these as one source, not three independent lines."
+        },
+        {
+          "target_claim_id": "deep_orth_009",
+          "target_source_id": "HPA:ENSG00000184371",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The record is read as compatible with a stromal sender, but tissue-wide Human Protein Atlas annotation of CSF1 as a secreted cytokine does not discriminate fibroblast from macrophage or carcinoma-cell production in breast tumour. The asymmetric boost is appropriate for not penalising a secreted ligand, but it should not be converted into positive support for the fibroblast assignment."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The programme's spatial premise, a single Fibroblast sender adjacent to a Macrophage receiver, is contradicted by the one 2026 study in the index that resolves CAF substates spatially in breast cancer. In mouse mammary tumours and human spatial transcriptomics, immunomodulatory CAFs co-localise with immune cells while myofibroblastic CAFs form a barrier around the tumour core and prevent immune infiltration, and the mCAF2 and immune-enriched neighbourhoods do not share borders with tumour-enriched neighbourhoods at either stage. Fibroblast to myeloid adjacency is therefore a property of one CAF substate, not of fibroblasts as a class, and the fibroblast compartment also contains a substate that actively excludes the receiver cell. A targeted Xenium panel that annotates one Fibroblast label averages over substates with opposite spatial relations to macrophages, so the niche-level co-occurrence the programme rests on can be produced by the immunomodulatory minority while the myofibroblastic majority does the opposite.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41521297",
+      "verbatim_quote": "Immunomodulatory CAFs co-localized with immune cells while myofibroblastic CAFs formed a shield around the tumor core, thus preventing immune infiltration.",
+      "source_passage": "Here, by single cell RNA-sequencing and multiplex immunostaining, we identify six CAF substates. Spatial analysis on immunostained murine mammary tumors and human spatial transcriptomics data outlined temporal changes in stromal composition and the existence of distinct functional niches enriched with different CAF substates. Immunomodulatory CAFs co-localized with immune cells while myofibroblastic CAFs formed a shield around the tumor core, thus preventing immune infiltration.",
+      "suggested_revision": "Re-run the niche assignment with the fibroblast compartment split into at least myofibroblastic and immunomodulatory substates using the markers available on the panel, and report whether the CSF1 to CSF1R neighbourhood enrichment survives within each substate separately. If the edge is carried only by the immunomodulatory substate, rename the programme accordingly; if it is uniform across substates, that is itself evidence that the signal is driven by abundance rather than by a specific sender state.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:38561380",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The claim reads FAP-positive fibroblast states and TREM2 or SPP1 macrophages in shared niches as recurrence of the module, but Phase A itself notes that the paper analyses neither CSF1 nor CSF1R and that co-localisation comes from spot deconvolution, which cannot resolve adjacency at cell scale. Substate-resolved work shows the direction of the fibroblast to myeloid relation flips between CAF states, so an undifferentiated fibroblast niche claim is not module-level support."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:37726308",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "CAFs are placed at the top of an interaction hierarchy by a method whose ranking is sensitive to the number of expressed ligands and to cell abundance, and the only functional validation in the paper is RARRES2 to CMKLR1. A hierarchy in which fibroblasts dominate every receiver cannot be used as specific support for one fibroblast edge."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:37726308",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Duplicate of deep_orth_001 on the same source and with Csf1 named only as a previously reported mediator in a mouse co-culture circuit, not measured here. Phase A assigns it a confidence of 0.4 and should not count it towards independent support at all."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "Interrupting the axis produces the opposite of the predicted functional effect in the model system closest to this indication. In mouse triple-negative mammary carcinoma, blocking G-CSF and CSF-1R together failed to reduce primary tumour growth, and the surrounding passage records that the combination significantly increased metastasis to the tumour-draining inguinal and axillary lymph nodes relative to the other treatments. Taken with the compensatory neutrophil route Phase A already logged at abstract depth (PMID:25005824), there are now two independent reports in mouse mammary carcinoma in which blocking this axis increases metastatic spread. This does not refute the existence of a fibroblast to macrophage CSF1 edge, but it refutes the directional reading that the programme is a pro-tumour module whose interruption is beneficial, and it should prevent the programme from being promoted on the strength of a therapeutic rationale.",
+      "severity": "MAJOR",
+      "source_id": "PMID:27141367",
+      "verbatim_quote": "Blockade of both G-CSF and CSF-1R did not reduce primary tumor growth (Fig. 7A) but partly reduced lung metastasis incidence (Fig. 7B).",
+      "source_passage": "en CSF-1R was inhibited. We increased the dose of anti-G-CSF to 1 mg/kg since anti-CSF-1R treatment has been reported to increase G-CSF levels in the 4T1 model.34 Anti-G-CSF as a single agent significantly reduced tumor growth (Fig. 7A; p = 0.0007), lung metastasis incidence (p = 0.01) and burden (p = 0.048) compared to IgG control mice (Fig. 7B). Blockade of both G-CSF and CSF-1R did not reduce primary tumor growth (Fig. 7A) but partly reduced lung metastasis incidence (Fig. 7B). Unexpectedly, the mice that received the combination treatment demonstrated significantly increased metastasis to the tumor-draining LNs compared to the other treatments (Fig. 7B; inguinal lymph nodes p = 0.027, axillary lymph nodes p = 0.0075). Figure 7.Combination treatment of blocking both CSF-1R and G-CSF reduces lung metastasis but promotes l",
+      "suggested_revision": "Record the programme's expected direction of effect explicitly and separately from its expected existence, and state that interruption of the axis increased lymph-node metastasis in 4T1 and increased neutrophil-driven metastasis in the model of PMID:25005824. Any follow-up perturbation should read out metastatic burden at more than one site, including draining lymph nodes, and should measure G-CSF and neutrophil infiltration as a compensation control rather than only macrophage abundance.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_007",
+          "target_source_id": "PMID:25005824",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Correctly marked adverse and at abstract depth. I have now confirmed the same compensatory direction in an independent full-text mouse mammary carcinoma study (PMID:27141367), so this is a replicated finding rather than a single abstract, and it should carry more weight against the programme's directional reading than its abstract tag suggests."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:25005824",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Duplicate of deep_lit_007 on the same abstract. Noted so the adjudicator does not count the compensatory-neutrophil finding twice as a distinct source."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "One of the three claims Phase A still counts as support contains, in its own full text, a result that contradicts the use being made of it. The 2026 anti-CSF1R study cited in deep_causal_012 for the proposition that the antibody modality avoids kinase-inhibitor hepatotoxicity also reports that the antibody depleted tumour-associated macrophages without halting tumour growth, matching the earlier pexidartinib result. Macrophage depletion by this axis therefore separates cleanly from tumour control in the same paper, and the paper's positive outcome depends on adding low-dose cyclophosphamide and checkpoint blockade. This is the pattern the contract warns about, where a sentence hides the result in the next sentences: Phase A read the safety sentence and not the efficacy sentence. It also means the receiver-side functional consequence of removing CSF1R signalling is loss of macrophages with no change in the phenotype the programme is meant to explain.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41484081",
+      "verbatim_quote": "While SNDX-ms6352 depleted F4/80+ TAMs it did not halt tumor growth, similar to what was observed with PLX-3397.",
+      "source_passage": "Therefore, to efficiently target TAMs and limit toxicities we tested the CSF-1R antibody SNDX-ms6352 (Axatilimab-csfr)22. While SNDX-ms6352 depleted F4/80+ TAMs it did not halt tumor growth, similar to what was observed with PLX-3397. In this study we combined SNDX-ms6352 with a low-dose of CTX which has been shown to be immunomodulatory in both murine models and patients77–79. Preliminary studies from our laboratory revealed that that CTX reshapes the myeloid compartment of the bone marrow, ablating neutrophils and increasing monocytes locally and systemically. Further, low-do",
+      "suggested_revision": "Re-mark deep_causal_012 as supports_mechanism false, or withdraw it, since the source's own efficacy result is that interrupting the receptor leg depletes macrophages without a tumour-growth consequence. If the programme wants a receiver-side functional prediction, it should predict a specific macrophage state or function, not macrophage abundance, and test it in a setting where abundance and function can be separated.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "PMID:41484081",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "The claim extracts a safety inference that the paper's authors offer about patients from a preclinical study, and omits the efficacy sentence two lines earlier in which the same antibody depletes macrophages without halting tumour growth. The claim is marked supports_mechanism true and so inflates the programme's independent-support count on the strength of the weaker half of the source."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:41894563",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Duplicate in substance of deep_lit_003 on the same source and the same pharmacodynamic observation, counted once in each Phase A file. Target engagement in monocytes also speaks to the circulating compartment rather than to the intratumoural fibroblast to macrophage niche the programme describes."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "On the ligand question Phase A has the right facts and, in my reading, the right severity. The only human breast study in the evidence set that resolves a fibroblast subset signalling to CSF1R-positive macrophages attributes the signal to IL-34 rather than CSF1 (PMID:39448199), and in the metastatic setting IL-34 from cancer cells is the required CSF1R ligand (PMID:42166785). Because CSF1R has two ligands and the retrieved spatial evidence in this tissue favours the other one, the fibroblast to CSF1R path is better supported than the fibroblast to CSF1 to CSF1R path specifically. I judge this to complicate rather than refute: IL-34 and CSF1 are not mutually exclusive, no retrieved study measured both in the same human breast sections and found CSF1 absent from fibroblasts, and the Xenium panel may not carry IL34 at all, which would make the programme's CSF1 assignment a panel artefact rather than a refuted claim. That distinction is why no challenge in this file is marked CRITICAL.",
+      "severity": "MINOR",
+      "source_id": "PMID:42166785",
+      "verbatim_quote": "Spatial transcriptomics on these brain metastases revealed that breast cancer cells produce interleukin-34 (IL34), which induces ARG1+ macrophages at the invading edge of metastases.",
+      "source_passage": "Brain metastases occur in up to 40% of patients with stage IV breast cancer, and the cerebellum is a common site for metastases in HER2-positive breast cancer. We developed a syngeneic, immunocompetent mouse model of breast cancer brain metastases (BCBM) by stereotactically injecting murine breast cancer organoids into the cerebellum. Spatial transcriptomics on these brain metastases revealed that breast cancer cells produce interleukin-34 (IL34), which induces ARG1+ macrophages at the invading edge of metastases. IL34 expression in human brain metastasis samples was measured in two independent datasets, and IL34 was expressed widely in both HER2+ and HER2− human BCBM. Remarkably, IL34-deficient breast cancer cells failed to establish tumors in the mouse cerebellum. Furthermore, treatment with a blocking antibody against the IL34 receptor, CSF1R, led to tum",
+      "suggested_revision": "Check whether IL34 is on the 10x Xenium human breast carcinoma targeted panel used here. If it is absent, state in the programme card that CSF1 is the only CSF1R ligand the assay could have detected, so the attribution of the fibroblast to CSF1R edge to CSF1 is unfalsifiable on this platform and must be confirmed with an untargeted or IL34-containing assay before the ligand is named. If IL34 is present, report its fibroblast expression beside CSF1 and compare the two edges directly.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_004",
+          "target_source_id": "PMID:39448199",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Correctly marked adverse. My judgement is that it complicates rather than refutes: it establishes a fibroblast to CSF1R path in human TNBC and identifies a competing ligand, but it does not show that fibroblast CSF1 is absent, and ligand coverage in the originating assay has not been checked."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:39448199",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Duplicate of deep_lit_004 and deep_orth_003 on one source, appearing once in each Phase A file. The adjudicator should count PMID:39448199 as a single source, which matters because it is simultaneously the best spatial support for the fibroblast to macrophage niche and the main competing-ligand objection."
+        },
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:40646332",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "Correctly marked adverse. It complicates rather than refutes: showing that tumour-cell CSF-1 drives dissemination at TMEM doorways does not exclude a concurrent fibroblast source elsewhere in the same tumour, and TMEM doorways are a perivascular structure rather than the fibroblast-rich stroma this programme describes."
+        }
+      ]
+    }
+  ],
+  "counter_evidence_assessment": {
+    "terminated_withdrawn_or_suspended_trials_found": [
+      {
+        "nct_id": "NCT04331067",
+        "status": "TERMINATED",
+        "why_stopped": "BMS terminated the study",
+        "intervention": "Cabiralizumab (anti-CSF1R) plus nivolumab and chemotherapy",
+        "indication": "neoadjuvant localised TNBC",
+        "note": "Cabiralizumab arm closed by Amendment 7; 3 of 6 participants in that arm with serious adverse events against 1 of 6 on the control arm; 15 enrolled"
+      },
+      {
+        "nct_id": "NCT03285607",
+        "status": "WITHDRAWN",
+        "why_stopped": "Drug provider decided not to move forward with the study.",
+        "intervention": "MCS110 (anti-CSF1) plus neoadjuvant chemotherapy",
+        "indication": "HR-positive HER2-negative breast cancer",
+        "note": "zero actual enrolment"
+      },
+      {
+        "nct_id": "NCT03742349",
+        "status": "TERMINATED",
+        "why_stopped": null,
+        "intervention": "Novartis TNBC immunotherapy platform including MCS110 (anti-CSF1)",
+        "indication": "TNBC",
+        "note": "64 enrolled across all platform arms"
+      },
+      {
+        "nct_id": "NCT02554812",
+        "status": "TERMINATED",
+        "why_stopped": null,
+        "intervention": "PD 0360324 (anti-CSF1) within an avelumab combination platform",
+        "indication": "advanced malignancies, not breast-specific",
+        "note": "one of the two CSF1 antibodies the digest lists as a breast cancer clinical candidate"
+      },
+      {
+        "nct_id": "NCT06959537",
+        "status": "SUSPENDED",
+        "why_stopped": "PI Request",
+        "intervention": "Axatilimab (anti-CSF1R) plus retifanlimab and low-dose cyclophosphamide",
+        "indication": "metastatic TNBC",
+        "note": "the clinical translation of PMID:41484081, suspended as of the 2026-09 status verification"
+      }
+    ],
+    "trials_judged_not_relevant": "A wider sweep over CSF2RA and CSF3R drugs returned 38 stopped breast cancer studies, but filgrastim, pegfilgrastim and sargramostim appear in all of them as supportive care for chemotherapy-induced neutropenia or as vaccine adjuvants, not as tests of CSF1 signalling through those receptors. None is counted as evidence for or against this axis.",
+    "adverse_phase_a_items_that_genuinely_refute": "None in my judgement. The items that come closest are the competing-ligand finding (PMID:39448199) and the tumour-cell sender findings (PMID:40646332, PMID:30930117, PMID:41088408): together they show that every documented CSF1 or CSF1R-ligand source in human breast carcinoma is a cell other than the fibroblast, but no study measured fibroblast CSF1 in human breast tumour and found it absent, so this is absence of confirmation rather than refutation. The one item I would upgrade in effect, without calling it refutation, is the receptor list: CSF2RA and CSF3R are not CSF1 receptors, so that part of the programme is a prior-mask artefact and should be removed rather than scored.",
+    "recommended_verdict_input": "REVISE. The sender leg is unestablished in this tissue and rests on a single mouse non-tumour study counted three times; two of three receptors should be removed as prior-mask artefacts; the axis has no surviving clinical programme in this indication and interrupting it increased metastasis in two mouse mammary models. None of this refutes a fibroblast to macrophage CSF1 edge in invasive breast carcinoma, so no challenge is CRITICAL."
+  },
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "09_hbc_csf1_csf1r_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "passages.py search: CSF1R inhibition did not improve outcome no clinical benefit",
+      "passages.py search: macrophages themselves produce CSF1 autocrine source",
+      "passages.py search: CSF2RA receptor binds GM-CSF ligand not CSF1",
+      "passages.py search: CSF3R is the receptor for granulocyte colony stimulating factor G-CSF",
+      "passages.py search: CSF1 expression in breast tumour epithelial cells rather than stroma",
+      "passages.py search: spatial transcriptomics targeted panel limitation cannot assign ligand source",
+      "passages.py search: pexidartinib hepatotoxicity liver injury terminated trial breast",
+      "passages.py search: macrophage depletion did not reduce tumour growth no effect",
+      "passages.py search: CAF niche spatially separated from macrophages not co-localised breast",
+      "passages.py search: fibroblasts do not express CSF1 in breast tumour single cell",
+      "passages.py search: IL-34 is the dominant CSF1R ligand in breast tumours higher expression than CSF1",
+      "passages.py search: lack of established clinical benefit broad CSF1 CSF1R axis targeting breast cancer",
+      "passages.py search: autocrine CSF1R signaling tumor cells human breast tumors invasion",
+      "passages.py search: autocrine action in macrophages promotes metastasis CSF1",
+      "passages.py search: blockade of both G-CSF and CSF-1R did not reduce primary tumor growth",
+      "passages.py search: GM-CSFR heterodimer alpha beta subunits ligand binding",
+      "passages.py search: depleted F4 80 TAMs did not halt tumor growth",
+      "passages.py search: myofibroblastic CAFs prevented immune infiltration surrounding the tumor core",
+      "passages.py search: excluded from tumor-enriched niches mCAF2 immune cells co-localize",
+      "ClinicalTrials.gov v2 search_trials: condition breast cancer, intervention pexidartinib OR emactuzumab OR cabiralizumab OR AMG820 OR LY3022855 OR IMC-CS4 OR axatilimab OR MCS-110 OR lacnotuzumab OR PD-0360324 OR CSF1R, status TERMINATED/WITHDRAWN/SUSPENDED",
+      "ClinicalTrials.gov v2 search_trials: condition breast cancer, intervention MCS110 OR lacnotuzumab OR PD 0360324 OR sargramostim OR GM-CSF OR filgrastim OR pegfilgrastim OR LY3022855 OR ARRY-382 OR BLZ945 OR chiauranib OR vimseltinib, status TERMINATED/WITHDRAWN/SUSPENDED",
+      "ClinicalTrials.gov v2 get_trial_details: NCT04331067, NCT03285607, NCT06959537"
+    ],
+    "direction_opposed_queries": [
+      "CSF1R inhibition did not improve outcome no clinical benefit",
+      "macrophage depletion did not reduce tumour growth no effect",
+      "blockade of both G-CSF and CSF-1R did not reduce primary tumor growth",
+      "fibroblasts do not express CSF1 in breast tumour single cell",
+      "CAF niche spatially separated from macrophages not co-localised breast",
+      "macrophages themselves produce CSF1 autocrine source",
+      "depleted F4 80 TAMs did not halt tumor growth"
+    ],
+    "era_strata": {
+      "2024_2026": 3,
+      "2019_2023": 1,
+      "pre_2019": 2,
+      "registry_record": 1
+    },
+    "claims_returned": 8,
+    "claims_rejected_by_self": 3,
+    "notes": "Eight challenges: three clinical safety or efficacy, two competing ligand, one cellular attribution, two spatial or functional contradiction. Seven MAJOR and one MINOR; no CRITICAL, deliberately, because nothing retrieved refutes the existence of a fibroblast to macrophage CSF1 edge in invasive breast carcinoma. What the evidence shows is that the sender leg is unconfirmed in this tissue, that two of the three listed receptors are not CSF1 receptors, and that the axis has no surviving clinical programme in this indication. New material this worker found that the three Phase A files did not hold: (1) five terminated, withdrawn or suspended breast cancer trials of this axis, where the prefetch digest's matched-trial list was empty, covering the ligand and the receptor and both modalities; (2) macrophage-autocrine CSF1 in breast cancer metastasis (PMID:26261265), the attribution alternative a spatial method is least able to exclude; (3) human tumour-cell CSF1 and CSF1R co-expression (PMID:25088194); (4) substate-resolved CAF spatial work in which myofibroblastic CAFs exclude immune cells (PMID:41521297), which the A1 worker indexed but set aside; (5) a replicated opposite-direction result in 4T1 where combined G-CSF and CSF-1R blockade increased draining lymph-node metastasis (PMID:27141367); (6) the efficacy sentence inside PMID:41484081 that contradicts the use Phase A makes of that paper. Three candidate challenges were dropped by self-rejection: a challenge built on PMID:34830923 (CSF-1R on carcinoma cells and not prognostic on macrophages) because Phase A already carries it adversely at full text and I had nothing to add; a challenge that the supportive-care G-CSF trials show CSF3R failure, because those trials do not test this axis at all; and a challenge on Human Protein Atlas depth, because the orthogonal worker already applied the secreted-ligand asymmetry correctly and a registry record is a fair depth tag. Duplicate counting across Phase A files is flagged inside the challenges: PMID:35930670 appears as deep_lit_001, deep_causal_001 and deep_orth_006; PMID:39448199 as deep_lit_004, deep_causal_002 and deep_orth_003; PMID:37726308 as deep_lit_002 and deep_orth_001; PMID:41894563 as deep_lit_003 and deep_causal_011; PMID:25005824 as deep_lit_007 and deep_causal_006; PMID:39625569 as deep_lit_008, deep_causal_010 and deep_orth_007. Every quote in this file is either a passages.py index hit from the local fulltext.sqlite or text copied from a ClinicalTrials.gov v2 record retrieved in this session, and each was checked programmatically as a byte-for-byte substring of its source_passage. One check I could not complete: whether IL34 is on the 10x Xenium human breast carcinoma targeted panel, which bears directly on whether the CSF1 ligand assignment is falsifiable on this platform; it is named as a required check in the relevant suggested_revision. No tool was refused by permissions. No git command was run and nothing in the repository was edited other than writing this one output file."
+  }
+}

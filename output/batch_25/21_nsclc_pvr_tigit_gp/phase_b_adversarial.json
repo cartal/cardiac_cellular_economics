@@ -1,0 +1,247 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "Phase A records the phase 3 SKYSCRAPER-06 result only as a failure to improve outcomes. The trial was in fact directionally adverse in both primary endpoints (investigator-assessed PFS hazard ratio 1.27, 95% CI 1.02 to 1.57; overall survival hazard ratio 1.33) and carried a higher crude incidence of grade 5 adverse events in the tiragolumab arm (10.1% versus 5.9%), with no benefit in any biomarker-defined subset including PD-L1-high tumours. The trial report itself states that the rates of treatment-related grade 5 events were similar between arms and that no new or unexpected safety signals were identified, so this is an efficacy detriment with an unexplained excess of fatal events rather than a documented drug-attributable mortality signal; either way the programme's three Phase A statements of this trial understate the result, and a NicheCompass programme nominating tumour PVR to CD8+ T cell TIGIT as a therapeutic axis in this exact indication must answer a randomised result that points the wrong way.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43113308",
+      "verbatim_quote": "reported negative outcomes for progression-free survival (HR 1.27) and overall survival (HR 1.33), with more grade 5 adverse events (10.1% vs 5.9%)",
+      "source_passage": "The phase 3 SKYSCRAPER-06 trial evaluated tiragolumab plus atezolizumab and chemotherapy versus pembrolizumab-chemotherapy in advanced nonsquamous NSCLC and reported negative outcomes for progression-free survival (HR 1.27) and overall survival (HR 1.33), with more grade 5 adverse events (10.1% vs 5.9%). Median OS was 18.9 months, close to the 18.6 months historically reported for atezolizumab plus chemotherapy in IMpower130, indicating no clear added benefit from tiragolumab. No biomarker-defined subset, including PD-L1-high tumors, benefited.",
+      "suggested_revision": "Restate the programme as a descriptive niche signalling module rather than a therapeutic axis, and require any promotion to specify a biomarker-defined receiver population (for example CD226-competent, TIGIT-high CD8+ T cells in the infiltrated niche) in which the axis has not yet been tested clinically. Report the SKYSCRAPER-06 hazard ratios and the grade 5 imbalance explicitly in the Phase A claims rather than the phrase 'did not improve outcomes'.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:42060297",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim reports only that outcomes were not improved. It omits that both primary endpoints favoured the control arm and that grade 5 adverse events were more frequent in the tiragolumab arm, which is a materially stronger counter-result than the claim conveys."
+        },
+        {
+          "target_claim_id": "deep_orth_008",
+          "target_source_id": "PMID:42507968",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Phrased as 'did not translate clinically', which reads as a neutral null; neither this claim nor deep_lit_010 records any safety or harm dimension of the TIGIT programme."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "Phase A cites three stopped tiragolumab or ociperlimab studies, all of the same two antibodies. A live ClinicalTrials.gov v2 re-check on 23 December 2026 confirms that the futility finding replicates across an independent sponsor and an independent anti-TIGIT antibody: KEYVIBE-007 (NCT05226598), a randomised phase 3 study of pembrolizumab/vibostolimab coformulation plus chemotherapy versus pembrolizumab plus chemotherapy in metastatic non-small cell lung cancer, sponsor Merck Sharp and Dohme, enrolment 739, is TERMINATED with the registry's own wording 'MK-7684A-007 was terminated early due to futility'. Set against it, the same sweep returned stops whose reasons are business, strategy or accrual rather than safety or futility, and which must not be counted as evidence about this axis: NCT05791097 is WITHDRAWN at enrolment 0 for a 'Business decision, not driven by safety concerns'; NCT04738487 (KEYVIBE-003, vibostolimab, enrolment 1264) is TERMINATED for 'Business Reasons'; NCT04866017 (ociperlimab after chemoradiotherapy, enrolment 63) is TERMINATED by a sponsor decision stated as 'not driven by safety concerns as no new safety signals have been observed in the ociperlimab program', with no efficacy reason given; NCT05757492 (CHS-006, phase 1, enrolment 22) was terminated 'for strategic reasons (not for safety concerns)'; NCT04585815 was terminated for portfolio re-prioritisation; NCT04832854 (perioperative tiragolumab, enrolment 50) was terminated because phase 3 data on competing perioperative regimens became available; and NCT06267001 was terminated consequentially on SKYSCRAPER-06 rather than on its own result. NCT04308785, returned by the same query, is limited-stage small cell lung cancer, so it is outside this indication. Corrected, the registry sweep rests on two independent efficacy-driven stops in this indication, KEYVIBE-007 (vibostolimab, futility) and NCT04746924 (ociperlimab, 'lack of efficacy and not driven by safety concerns'), alongside the two reported negative tiragolumab phase 3 read-outs, and not on the number of matched records.",
+      "severity": "MAJOR",
+      "source_id": "NCT05226598",
+      "verbatim_quote": "whyStopped: MK-7684A-007 was terminated early due to futility.",
+      "source_passage": "NCT05226598 | A Randomized, Double-Blind, Phase 3 Study of Pembrolizumab/Vibostolimab Coformulation (MK-7684A) in Combination With Chemotherapy Versus Pembrolizumab Plus Chemotherapy as First Line Treatment for Participants With Metastatic Non-Small Cell Lung Cancer (MK-7684A-007/KEYVIBE-007) | overallStatus: TERMINATED | enrolment 739 | whyStopped: MK-7684A-007 was terminated early due to futility. A non-submission CSR, not intended to support any registration, was issued; therefore, an abbreviated CSR was generated.",
+      "suggested_revision": "Treat clinical non-translation of TIGIT blockade in non-small cell lung carcinoma as replicated across tiragolumab, ociperlimab and vibostolimab, count only the efficacy-driven stops and state the business, strategic and competitor-driven stops as uninformative, and require the programme to state what it predicts that these trials did not test, for example a spatially defined infiltrated niche or a CD226-intact receiver, before the axis is promoted as actionable.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "NCT04746924",
+          "weakness_type": "incomplete_registry_sweep",
+          "critique_summary": "Correctly quotes the ociperlimab stop reason, which the live record confirms as lack of efficacy and not safety, but the Phase A sweep stayed within the prefetch digest and missed KEYVIBE-007, the largest independent phase 3 futility stop of an anti-TIGIT antibody in this indication."
+        },
+        {
+          "target_claim_id": "deep_causal_017",
+          "target_source_id": "OpenTargets:ENSG00000181847",
+          "weakness_type": "clinical_precedence_misread",
+          "critique_summary": "Counts seven TIGIT clinical candidates with five flagged in this indication as tractability precedence; on the live registry the vibostolimab and ociperlimab programmes in this indication are terminated for futility or lack of efficacy and the tiragolumab programme has two negative phase 3 read-outs, so the candidate count records attempts rather than validated precedence."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "No Phase A claim addresses the receiver-cell safety blind spot specific to this axis: the clinically tested anti-TIGIT antibodies are Fc effector-competent, and Fc gamma receptor engagement depletes TIGIT-high cells. Because the programme designates TIGIT-bearing CD8+ T cells in the infiltrated niche as the receiver, and single-cell work in this very indication puts the highest TIGIT expression on exhausted and progenitor-exhausted CD8+ T cells (Phase A claim deep_orth_006), the intervention that the programme implies may remove the receiver population rather than release it. A 2026 review of the field (PMID:42654087) frames the same Fc format as a dilemma between beneficial regulatory T cell depletion and the loss of exhausted but potentially reinvigoratable antitumour T cells, so the mechanism is double-edged rather than simply harmful, and the quoted liability is explicitly 'of unknown significance' with no demonstration of receiver depletion in non-small cell lung carcinoma patients. The weakness is therefore that the programme's own supporting evidence doubles as a hazard argument and that no Phase A claim, in any of the three files, records a safety or harm dimension at all.",
+      "severity": "MAJOR",
+      "source_id": "PMID:35817517",
+      "verbatim_quote": "TIGIT mAbs with an effector-competent Fc can induce myeloid cell activation, and some have demonstrated effector T cell depletion, which carries a clinical liability of unknown significance.",
+      "source_passage": "Coinhibition of TIGIT (T cell immunoreceptor with Ig and ITIM domains) and PD-1/PD-L1 (PD-1/L1) may improve response rates compared with monotherapy PD-1/L1 blockade in checkpoint naive non-small cell lung cancer with PD-L1 expression >50%. TIGIT mAbs with an effector-competent Fc can induce myeloid cell activation, and some have demonstrated effector T cell depletion, which carries a clinical liability of unknown significance. TIGIT Ab blockade translates to antitumor activity by enabling PVR signaling through CD226 (DNAM-1), which can be directly inhibited by PD-1.",
+      "suggested_revision": "Before promotion, require an explicit statement of which cells an intervention on this axis would deplete versus release, and a counter-experiment comparing Fc-silent and Fc-competent TIGIT blockade on the abundance and function of TIGIT-high CD8+ T cells in the infiltrated niche, read out by spatial profiling rather than bulk response.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_006",
+          "target_source_id": "PMID:42008740",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Uses high TIGIT expression on exhausted and progenitor-exhausted CD8+ T cells as target-engagement support without noting that the same expression makes those cells candidates for Fc-mediated depletion by the antibodies that engage them."
+        },
+        {
+          "target_claim_id": "deep_causal_017",
+          "target_source_id": "OpenTargets:ENSG00000181847",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Notes correctly that absence of Open Targets liability records is not clearance, but the known receiver-cell depletion liability of effector-competent anti-TIGIT antibodies is nowhere recorded in the Phase A safety picture."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "The programme nominates PVR as the sole mediating ligand for seven receptors, but CD112 (Nectin-2, NECTIN2 or PVRL2) is a second nectin-family ligand shared by TIGIT and by the activating receptor CD226, is expressed on tumour cells and broadly in lung tissue, and is the exclusive ligand of PVRIG. Nothing in Phase A controls for this collinearity: NECTIN2 and PVR are co-expressed on tumour cells, so a niche-level PVR to receptor association cannot be separated from a NECTIN2 to receptor association, and the fixture for this programme records no gene list for the 960-plex CosMx panel, so whether NECTIN2 was even measurable here cannot be checked from the material supplied. Phase A notes the PVRIG problem (deep_causal_008) and the Nectin-4 problem (deep_causal_009) but does not draw the general consequence that the ligand term of the programme is under-specified.",
+      "severity": "MAJOR",
+      "source_id": "PMID:35008385",
+      "verbatim_quote": "TIGIT has three ligands, CD155 (poliovirus receptor or PVR), CD112 (Nectin-2), and CD113.",
+      "source_passage": "TIGIT has three ligands, CD155 (poliovirus receptor or PVR), CD112 (Nectin-2), and CD113. TIGIT mainly interacts with CD155 expressed on dendritic cells (DCs), macrophages, B-cells, and various non-hematopoietic cells. CD112 has a broad expression in hematopoietic and non-hematopoietic tissues such as lung, bone marrow, and pancreas, while CD113 is limited to non-hematopoietic tissues.",
+      "suggested_revision": "Re-fit the programme with NECTIN2 included as a competing sender-side ligand and report whether the PVR to receptor coefficients survive; state explicitly whether NECTIN2 is present in the 960-plex panel, and if it is absent say so as a measurement limitation and downgrade the ligand attribution from PVR specifically to the nectin ligand family.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "PMID:30659054",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Correctly removes the PVR to PVRIG edge, but stops at that one receptor instead of concluding that NECTIN2 is a collinear alternative ligand for the TIGIT and CD226 arms as well."
+        },
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/PVR",
+          "weakness_type": "prior_mask_artefact",
+          "critique_summary": "The seven PVR edges are taken from the prior mask as the programme's receptor set; the mask contains no NECTIN2 edges to compete with them, so the apparent exclusivity of PVR is a property of the mask, not of the biology."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "Two of the seven nominated receptors are not CD8+ T cell receptors for tumour PVR at all, and their OmniPath edges look like artefacts of how the prior mask is built. NECTIN3 (PVRL3, CD113) interacts with PVR in a way that reduces PVR surface availability, which is a cis or trans adhesion interaction opposite in effect to ligand-driven receptor engagement, and NECTIN4 (PVRL4) is itself a TIGIT ligand almost restricted to tumour cells, so the PVR to NECTIN4 edge points sender to sender rather than sender to receiver. Both edges carry OmniPath curation effort 10 and 1 respectively with no sign, and neither is placed on CD8+ T cells by any Phase A claim. Phase A's deep_causal_009 reaches the NECTIN4 point as a competing ligand but leaves both genes standing in the receptor list.",
+      "severity": "MAJOR",
+      "source_id": "PMID:37345049",
+      "verbatim_quote": "Additionally, PVRL3 interacts with PVR and downregulates its surface expression and availability for receptor binding [9]. TIGIT also binds PVRL4 (Nectin-4), a TIGIT-specific ligand almost exclusively expressed on tumor cells [10].",
+      "source_passage": "155 (PVR) and CD112 (Nectin-2 or PVRL2) which are commonly expressed on cancer cells and antigen-presenting cells (APCs) (reviewed in [6]). CD96 (TACTILE) also competes for binding to PVR and has been proposed to have a function in human NK-cell-target adhesion [7], but its role as an inhibitory or activating receptor is unclear (reviewed in [8]). Additionally, PVRL3 interacts with PVR and downregulates its surface expression and availability for receptor binding [9]. TIGIT also binds PVRL4 (Nectin-4), a TIGIT-specific ligand almost exclusively expressed on tumor cells [10].",
+      "suggested_revision": "Drop NECTIN3 and NECTIN4 from the receiver-side receptor set, reclassify NECTIN4 as a competing tumour-side TIGIT ligand and NECTIN3 as a modifier of PVR surface availability on the sender, and re-score the programme on the remaining receptors (CD226, TIGIT, CD96, PVRIG, KIR2DL5A) only.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:32503945",
+          "weakness_type": "prior_mask_artefact",
+          "critique_summary": "Identifies Nectin4 as an alternative TIGIT ligand but does not note that this makes the programme's PVR to NECTIN4 edge a sender-to-sender pairing wrongly enrolled as a receiver arm."
+        },
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/PVR",
+          "weakness_type": "prior_mask_artefact",
+          "critique_summary": "Five of the seven edges, including those to NECTIN3 and NECTIN4, carry no sign, and the claim itself concedes no cell-type resolution; unsigned adhesion-family edges should not enter a directed sender-to-receiver programme unmodified."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The programme fixes the sender as the tumour cell, but CD155 is the dominant TIGIT ligand precisely because it is broadly expressed on antigen-presenting cells, macrophages and dendritic cells as well as tumour cells and non-haematopoietic tissue. Phase A's own claims already pull apart on this point: deep_lit_001 puts PVR highest on tumour cells but moderate on macrophages, deep_lit_004 finds CD155 abundant on myeloid antigen-presenting cells, and deep_orth_009 concedes that HPA shows PVR with low cell-type specificity. In a CosMx niche labelled 'infiltrated tumour', tumour cells and myeloid cells are spatially interleaved by definition, so a spot-level or neighbourhood-level PVR signal cannot be assigned to the tumour cell without segmentation-level validation. The sender attribution is therefore an observational inference that no Phase A claim tests directly in NSCLC tissue at single-cell protein resolution.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42654087",
+      "verbatim_quote": "CD155 is the dominant and highest-affinity binding partner and is widely expressed on antigen-presenting cells, tumor cells, macrophages, DCs, and several non-hematopoietic tissues.",
+      "source_passage": "The principal ligands of TIGIT are CD155, CD112, and CD113 (Table 1). Among these ligands, CD155 is the dominant and highest-affinity binding partner and is widely expressed on antigen-presenting cells, tumor cells, macrophages, DCs, and several non-hematopoietic tissues. CD112 also participates in TIGIT-mediated inhibition, although with lower affinity than CD155, whereas CD113 interacts more weakly",
+      "suggested_revision": "Validate the sender by co-staining PVR with a tumour marker and a myeloid marker on the same NSCLC sections and reporting the per-cell fraction of PVR signal in each compartment within the infiltrated niche; until that is done, state the sender as 'tumour and myeloid cells of the infiltrated niche' rather than 'Tumour'.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:41735000",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Ranks PVR highest in tumour cells from a scRNA-seq re-analysis of eleven samples, which establishes relative transcript abundance, not that the PVR engaging CD8+ TIGIT in situ comes from tumour rather than the moderately positive macrophages adjacent to those T cells."
+        },
+        {
+          "target_claim_id": "deep_orth_009",
+          "target_source_id": "HPA:ENSG00000073008",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The claim's own text says PVR RNA is broadly expressed with low cell-type specificity and that the sender attribution is not resolved, yet it is entered as support for the programme."
+        },
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:34102454",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Immunohistochemistry on 84 segments scores PVR by growth pattern, which cannot separate tumour-cell from intermingled myeloid staining in the infiltrated niche."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The programme asserts 24 downstream transcriptional targets in the receiver cell (A2M, ADM, AHNAK, ANKRD1, APP, AR, ARID5B, ASS1, ATF3, BAMBI, BAX, BCL2, BCL2L1, BCL2L11, BCL3, BCL6, BDNF, BHLHE40, BIRC3, BIRC5, BMP4, BRCA1, BTG1, BTG2), all from the NicheNet_v2 prior mask and forming an unbroken alphabetical run from A2M to BTG2; the fixture's own provenance block records 258 genes in the mask and 32 in the fixture, so this is the signature of a truncated prior list rather than a selected gene set. Not one Phase A claim in any of the three files provides evidence linking PVR or TIGIT engagement to any of these genes in CD8+ T cells; the only claim that names them, deep_causal_018, states that they have no clinical candidate in this indication. The proximal signalling downstream of TIGIT is itself unresolved: in the most careful mechanistic study available, ligation of TIGIT reduced cytokine secretion through its ITT-like motif yet produced no significant change in CD3 zeta, Zap70, LAT, ERK1/2, AKT or I kappa B alpha phosphorylation, so there is no established route from receptor engagement to a transcriptional programme of this kind. The target list is also sign-incoherent as specified: the same 24 genes are asserted downstream of an activating receptor (CD226, which OmniPath and SIGNOR both record as stimulated by PVR and which Phase A's own deep_lit_003 and deep_causal_010 show is required for therapeutic benefit) and of inhibitory receptors (TIGIT, PVRIG), and Phase A's deep_lit_013 shows CD96 crosslinking activates rather than inhibits CD8+ T cells. One unsigned programme score summed over receptors of opposite sign cannot distinguish activation from inhibition of the receiver.",
+      "severity": "MAJOR",
+      "source_id": "PMID:37596248",
+      "verbatim_quote": "Thus, the signalling cascade downstream of TIGIT in Jurkat cells remains unclear.",
+      "source_passage": "ulation of CD3ζ, Zap70, LAT, ERK1/2, AKT and IκBα in parental cells upon activation, yet observed no significant differences in phosphorylation of the proteins in the WT TIGIT expressing line (Supplementary Fig. 16a, b). We did observe a small reduction in pIκBα (S32) that was not significant but did not observe any changes to its total abundance. Thus, the signalling cascade downstream of TIGIT in Jurkat cells remains unclear.",
+      "suggested_revision": "Treat the downstream target list as unevidenced prior recovery and either drop it or test it directly: profile CD8+ T cells after PVR-Fc ligation or TIGIT blockade and report which, if any, of the 24 genes move, with the alphabetical truncation of the list (258 mask genes reduced to 32 in the fixture) disclosed as a prior-mask artefact rather than a finding. Separately, split the programme by receptor sign, so that the activating CD226 arm and the inhibitory TIGIT, CD96 and PVRIG arms are not scored as one module.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_018",
+          "target_source_id": "OpenTargets:ENSG00000073008+ENSG00000150637+ENSG00000153283",
+          "weakness_type": "prior_mask_artefact",
+          "critique_summary": "The only claim touching the downstream genes states that none of them has a clinical candidate in this indication, which is an absence of support, yet it is entered as a supporting claim."
+        },
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/PVR",
+          "weakness_type": "prior_mask_artefact",
+          "critique_summary": "The ligand-receptor half of the programme is acknowledged as prior recovery; the downstream half is prior recovery too and has no independent claim at all, so the programme as a unit rests on the mask for both of its arms."
+        },
+        {
+          "target_claim_id": "deep_causal_014",
+          "target_source_id": "SIGNOR-261424",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The single SIGNOR edge records PVR as up-regulating CD226 activity, that is an activating interaction, while the programme's therapeutic reading of the same ligand is as an inhibitory checkpoint through TIGIT; the claim is left unmarked and so counted as support for a module whose receptors act in opposite directions."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The KIR2DL5A arm of the programme is supported only in natural killer cells. The study that established PVR as the KIR2DL5 ligand characterised binding and blockade in NK cells and showed that depletion of PVR on tumour cells abolished KIR2DL5-mediated inhibition of NK cytotoxicity; although KIR2DL5 protein was also detected on peripheral blood CD8+ T cells, no functional consequence was demonstrated in CD8+ T cells, let alone in tumour-infiltrating ones. KIR2DL5A is additionally a copy-number-variable KIR locus and has no Ensembl identifier in this programme's fixture, so neither Open Targets tractability nor a protein-level check was possible for it. Assigning this receptor to CD8+ T cells in an NSCLC niche is therefore an extrapolation from NK biology.",
+      "severity": "MINOR",
+      "source_id": "PMID:36377656",
+      "verbatim_quote": "KIR2DL5 was selectively bound by PVR, but not by CD112 (also known as nectin-2), another ligand for TIGIT and DNAM-1 in the nectin/nectin-like family",
+      "source_passage": "To further characterize KIR2DL5 as a new receptor for PVR, we performed a cell-based binding assay by incubating PVR-Ig fusion protein with KIR2DL5- or KIR2DL4-expressing 3T3 cells. We observed that PVR bound to KIR2DL5 in a dose-dependent manner but not to its closest homolog, KIR2DL4 (Supplemental Figure 4A). Conversely, KIR2DL5 was selectively bound by PVR, but not by CD112 (also known as nectin-2), another ligand for TIGIT and DNAM-1 in the nectin/nectin-like family (Figure 3A).",
+      "suggested_revision": "Mark the KIR2DL5A arm as NK-attributed and untested in CD8+ T cells, and either exclude it from the receiver set or support it with a CD8+ T cell functional assay and with genotype-aware detection given the copy-number variability of the locus.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/PVR",
+          "weakness_type": "observational_receiver_misattribution",
+          "critique_summary": "The PVR to KIR2DL5A edge rests on three NK-cell-derived references and is carried into a CD8+ T cell receiver set without any cell-type check, which the claim itself concedes it cannot provide."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_lit_001": "Its own text states that the same study attributes anti-TIGIT benefit to regulatory T cell depletion rather than direct CD8+ T cell release, which contradicts the specified receiver, yet it is entered as support.",
+    "deep_lit_008": "Its own text concludes that the activating PVR receptor CD226 is lost from CD8+ T cells in chronic tumour exposure and that this weakens any simple reading of PVR acting through intact CD226, which is adverse to the programme as specified.",
+    "deep_causal_006": "The same source, PMID:42576316, is marked as against the mechanism in deep_lit_009; the claim's own text concedes that CD155 knockout suppressed tumour growth in T-cell-deficient nude mice, so the immune arm is confounded with a tumour-intrinsic effect.",
+    "deep_causal_018": "Its own text says that 28 programme genes, including every downstream target, have no clinical candidate in this indication, which is an absence of precedence recorded as support.",
+    "deep_orth_001": "The same source, PMID:39474422, is marked as against the mechanism in deep_lit_006 and deep_orth_002 because that atlas assigns the PVR-TIGIT interaction to tumour cells and regulatory T cells, so it cannot stand as support for a CD8+ T cell receiver.",
+    "deep_orth_003": "Its own text records that CD96+ and CD226+ CD8+ T cells did not change across tumour regions, which contradicts the CD96 and CD226 arms of the specified receptor set.",
+    "deep_orth_009": "Its own text says PVR RNA is broadly expressed with low cell-type specificity and that the sender attribution to tumour cells is not resolved by HPA, so it is not support for the specified sender.",
+    "deep_causal_014": "Its own curated sentence and cell annotation place PVR on cancer-associated fibroblasts and the paired receptors DNAM-1 and TIGIT on natural killer cells, contradicting both the specified tumour sender and the CD8+ T cell receiver, and the one signed edge is activating rather than inhibitory, yet the claim is left unmarked and so counted as support."
+  },
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "21_nsclc_pvr_tigit_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "CD155 expressed by cancer-associated fibroblasts and myeloid cells",
+      "nectin-2 CD112 ligand for TIGIT and DNAM-1 competing",
+      "TIGIT blockade failed phase 3 no benefit reasons",
+      "nectin-3 PVRL3 downregulates PVR surface expression cis interaction",
+      "CD155 expressed on T cells cis interaction intrinsic",
+      "PVR CD155 expression no association with survival not prognostic NSCLC",
+      "PVR expression not correlated with CD8 T cell infiltration density",
+      "TIGIT hypothesis revisit SKYSCRAPER-06 overestimated",
+      "overall survival detriment worse hazard ratio tiragolumab arm",
+      "SKYSCRAPER-06 harm detrimental survival",
+      "grade 5 adverse events deaths treatment-related tiragolumab",
+      "progression-free survival hazard ratio 1.27 overall survival 1.33 median",
+      "receptor-ligand interactions between CAFs and NK cell cell-surface poliovirus receptor",
+      "KIR2DL5 expressed on NK cells not T cells restricted",
+      "TIGIT ITIM signalling downstream apoptosis BCL2 BAX transcription",
+      "signalling cascade downstream of TIGIT in Jurkat cells remains unclear",
+      "TIGIT inhibited T cell activation independent of CD226 nanoclusters",
+      "CD8 tumor-infiltrating lymphocytes diminish CD226 expression restricts effectiveness",
+      "effector competent Fc myeloid activation effector T cell depletion clinical liability",
+      "ClinicalTrials.gov v2 TERMINATED|WITHDRAWN|SUSPENDED for tiragolumab, ociperlimab, domvanalimab, vibostolimab, belrestotug, anti-TIGIT, CD155, PVRIG, CD96 in non-small cell lung cancer",
+      "ClinicalTrials.gov v2 GET /studies/{NCT} re-fetch of NCT05226598, NCT04746924, NCT05791097, NCT04866017, NCT04738487, NCT05757492, NCT04585815, NCT06267001 for overallStatus, whyStopped, conditions, enrolment and sponsor",
+      "ClinicalTrials.gov v2 /studies query.intr=tiragolumab|ociperlimab|domvanalimab|vibostolimab|belrestotug|anti-TIGIT|PVRIG|CD155 with query.cond=non-small cell lung cancer and filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "ClinicalTrials.gov v2 re-fetch of NCT04308785 and NCT04832854 to check indication and stop wording",
+      "Fc effector function depletion of exhausted T cells reinvigorate",
+      "SKYSCRAPER-06 safety profile generally similar grade 5 treatment-related",
+      "grade 5 adverse events similar between arms no new safety signals",
+      "fixture and registry_claims inspection for KIR2DL5A Ensembl identifier, panel gene list and prior-mask gene counts"
+    ],
+    "era_strata": {
+      "2024_2026": 2,
+      "2019_2023": 5,
+      "pre_2019": 0
+    },
+    "claims_returned": 8,
+    "claims_rejected_by_self": 5,
+    "notes": "A predecessor in this role was cut off by a usage limit after writing this file with status partial; this run reviewed and finalised its eight challenges rather than starting again, and did not read anything under _archive. Every verbatim_quote was re-checked against its paper in fulltext.sqlite (all eight found byte-for-byte in the indexed paragraphs, and each quote is a substring of its source_passage). Every trial named in challenge 2 was re-fetched from ClinicalTrials.gov v2 on 23 December 2026. Three corrections followed. First, the predecessor attributed 'Business Reasons' to NCT04866017; the registry gives that wording only for NCT04738487, while NCT04866017 records a sponsor decision 'not driven by safety concerns as no new safety signals have been observed in the ociperlimab program' with no efficacy reason stated. Second, the predecessor's count of 'three futility or lack-of-efficacy stops across three distinct antibodies' overstated the registry: only two stops in this indication are efficacy-driven, KEYVIBE-007 (NCT05226598, vibostolimab, futility) and NCT04746924 (ociperlimab, lack of efficacy), with the tiragolumab evidence coming from two reported negative phase 3 read-outs rather than from a stop. Third, the predecessor's era_strata (3, 4, 0) did not match its own sources; the seven literature sources are two from 2026 and five from 2019 to 2023, plus one registry record. Challenge 4 previously asserted that PVR and NECTIN2 would be co-expressed in the 960-plex CosMx panel; the fixture records no panel gene list, so that assertion was replaced by a statement that NECTIN2's measurability cannot be checked from the supplied material. Challenge 3 was reworded to name PMID:42654087 for the Fc dilemma and to concede that the Fc-competent mechanism is double-edged and the liability explicitly of unknown significance, and challenge 7 was extended with the fixture's own provenance figures (258 mask genes reduced to 32) and with the sign incoherence of a receptor set that mixes the activating CD226 arm with inhibitory TIGIT, CD96 and PVRIG arms under one downstream target list. One direction correction was missing and has been added: deep_causal_014, whose SIGNOR record attributes PVR to cancer-associated fibroblasts and the paired receptors to natural killer cells and whose only signed edge is activating, was left unmarked and so counted as support. Severities were re-examined: none was raised to CRITICAL, because the programme as specified is a descriptive niche signalling module and no retrieved evidence refutes the existence of tumour PVR to CD8+ T cell TIGIT signalling in the infiltrated niche; the randomised failures refute its value as a therapeutic axis, which is a MAJOR objection to promotion rather than a refutation of the module. No challenge duplicated another: the three clinical challenges are the SKYSCRAPER-06 directional detriment, the independent-sponsor futility replication and the Fc-mediated receiver-depletion blind spot, and the two competing-ligand challenges are NECTIN2 collinearity and the misplacement of NECTIN3 and NECTIN4 in the receiver set. Five candidate challenges were rejected rather than added, to stay inside the eight-challenge budget and avoid padding: standalone challenges on NCT04832854 (stopped because competing perioperative phase 3 data emerged) and NCT04308785 (small cell lung cancer, outside this indication), a standalone mixed-sign challenge now folded into challenge 7, a duplicate of the SKYSCRAPER-01 null result already carried by Phase A claims deep_lit_010, deep_causal_001 and deep_orth_008, and a challenge on the absence of CPTAC or PaxDb protein corroboration, which the network policy refuses and which is therefore a gap rather than a negative result. Shortfalls: no spatial study was found that measures PVR protein and TIGIT protein on segmented tumour and CD8+ T cells in the same non-small cell lung carcinoma niche, so the sender attribution challenge rests on expression-breadth arguments rather than on a direct spatial contradiction; and no source links TIGIT or PVR engagement to any of the 24 downstream genes in CD8+ T cells, so that half of the programme is challenged for want of evidence rather than by contrary evidence. No tool was refused by permissions in this run."
+  }
+}

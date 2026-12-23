@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from nichecompass_agent.research_swarm.verifier import verify_claim
 from nichecompass_agent.schemas import (
+    SpatialProvenanceKind,
     AdversarialChallenge,
     CellTypeNode,
     CircularityFlag,
@@ -37,6 +38,27 @@ def _cohort_evidence_claim(nc_input: NicheCompassInput, programme: NicheCompassG
     prog = stats.progression_association
     comp = stats.composition_audit
 
+    prov = stats.spatial_provenance
+    if prov.kind is SpatialProvenanceKind.COMPUTED:
+        provenance_line = (
+            f" Computed from {prov.dataset_id} ({prov.n_cells} cells, {prov.n_donors} donors, "
+            f"data digest {prov.dataset_sha256[:16]}) under sealed specification "
+            f"{prov.spec_sha256[:16]}: contact-conditioned effect {prov.contact_effect:.2f} at "
+            f"p={prov.contact_empirical_p:.4f}, "
+            + (
+                f"spillover gate {'passed' if prov.spillover_gate_passed else 'failed'} with "
+                f"{prov.spillover_decontaminated_retention:.0%} of the effect retained after "
+                "decontamination, "
+                if prov.spillover_tested
+                else "segmentation spillover assumed corrected upstream and not retested, "
+            )
+            + f"Moran's I {prov.moran_i:.4f} at p={prov.moran_empirical_p:.4f}."
+        )
+    else:
+        provenance_line = (
+            " These values were declared in the input file; no spatial test was executed."
+        )
+
     passage = (
         f"SDC-cleared cohort aggregate ({stats.cohort_summary.n_donors_band} donors, "
         f"{stats.cohort_summary.inference_mode}): {programme.programme_name} shows "
@@ -45,7 +67,8 @@ def _cohort_evidence_claim(nc_input: NicheCompassInput, programme: NicheCompassG
         f"(empirical p={enr.receiver_intrinsic_empirical_p:.4f} at {enr.spatial_kernel_bandwidth_um:.1f} um), "
         f"progression Spearman rho={prog.pseudobulk_spearman_rho:.2f} (p={prog.pseudobulk_p_value:.4f}, "
         f"LODO sign consistent={prog.lodo_sign_consistent}, min rho={prog.lodo_min_rho:.2f}), "
-        f"and intrinsic persistence after scCODA conditioning={comp.intrinsic_signal_persists_after_conditioning}."
+        f"and intrinsic persistence after compositional conditioning="
+        f"{comp.intrinsic_signal_persists_after_conditioning}." + provenance_line
     )
     quote = (
         f"receiver-intrinsic Niche-DE effect={enr.receiver_intrinsic_niche_de_effect:.2f} "
@@ -130,7 +153,13 @@ def adjudicate_and_build_dossier(
     covered_de_novo: set[str] = set()
     for c in independent_lit_and_causal:
         covered_de_novo.update(g.upper() for g in c.target_genes if g.upper() in de_novo_symbols)
-    de_novo_coverage = (len(covered_de_novo) / len(de_novo_symbols)) if de_novo_symbols else 1.0
+    # An empty add-on programme used to score 1.0, which let a fixture with no
+    # de novo genes clear the coverage floor without any evidence at all. A
+    # programme with no add-on genes now has no coverage to report, and the
+    # floor records that as a deficit unless the specification waives it.
+    de_novo_coverage = (
+        (len(covered_de_novo) / len(de_novo_symbols)) if de_novo_symbols else None
+    )
 
     depth_deficits: list[str] = []
     if spec.enforce_tier2_depth_floors:
@@ -138,7 +167,13 @@ def adjudicate_and_build_dossier(
             depth_deficits.append(
                 f"primary literature sources {len(unique_primary_sources)} < {spec.min_unique_primary_pmids}"
             )
-        if de_novo_coverage < spec.min_de_novo_gene_coverage:
+        if de_novo_coverage is None:
+            if spec.require_de_novo_addon_programme:
+                depth_deficits.append(
+                    "no de novo add-on genes in the programme, so de novo gene coverage "
+                    "cannot be evaluated; a trained NicheCompass model is needed to supply them"
+                )
+        elif de_novo_coverage < spec.min_de_novo_gene_coverage:
             depth_deficits.append(
                 f"de novo gene coverage {de_novo_coverage:.0%} < {spec.min_de_novo_gene_coverage:.0%}"
             )
@@ -152,11 +187,35 @@ def adjudicate_and_build_dossier(
             )
 
     stats = nc_input.aggregate_statistics
+    prov = stats.spatial_provenance
+    spatial_computed = prov.kind is SpatialProvenanceKind.COMPUTED
+
+    # Two hard spatial gates, each able to refute on its own.
+    #
+    # Gate B, the cell-type-composition confound, has always been checked here,
+    # but until the executor existed it read a boolean that a person had written
+    # into the input file. Gate A, segmentation spillover, could not be checked
+    # at all, because the architecture assumed it had been resolved upstream.
+    # Both are now checked against values the executor computed, when the
+    # provenance says they were computed.
+    composition_gate = stats.composition_audit.intrinsic_signal_persists_after_conditioning
+    spillover_tested = spatial_computed and prov.spillover_tested
+    spillover_gate = prov.spillover_gate_passed if spillover_tested else True
     cohort_gates_pass = (
-        stats.composition_audit.intrinsic_signal_persists_after_conditioning
+        composition_gate
+        and spillover_gate
         and stats.progression_association.lodo_sign_consistent
         and stats.programme_niche_enrichment.receiver_intrinsic_empirical_p < spec.online_fdr_alpha
     )
+    failed_spatial_gates: list[str] = []
+    if not composition_gate:
+        failed_spatial_gates.append("cell-type-composition confound")
+    if not spillover_gate:
+        failed_spatial_gates.append("segmentation spillover")
+    if not stats.progression_association.lodo_sign_consistent:
+        failed_spatial_gates.append("leave-one-donor-out sign consistency")
+    if stats.programme_niche_enrichment.receiver_intrinsic_empirical_p >= spec.online_fdr_alpha:
+        failed_spatial_gates.append("receiver-intrinsic empirical p-value")
 
     # Rule-bound adjudication decision tree (no prose debate or sycophancy)
     if spec.critical_challenge_rejects and critical_challenges:
@@ -167,9 +226,15 @@ def adjudicate_and_build_dossier(
         )
     elif not cohort_gates_pass:
         overall_verdict = Verdict.REJECT
+        provenance_note = (
+            f"Spatial evidence was computed from {prov.dataset_id} under sealed specification "
+            f"{prov.spec_sha256[:16]}. {prov.verdict_reason}"
+            if spatial_computed
+            else "Spatial evidence was declared in the input file and not computed here."
+        )
         overall_reason = (
-            "Rejected because deterministic spatial cohort gates were not satisfied "
-            "(compositional conditioning, leave-one-donor-out sign consistency, or empirical p-value threshold)."
+            "Rejected because the deterministic spatial gates were not satisfied: "
+            f"{', '.join(failed_spatial_gates)}. {provenance_note}"
         )
     elif depth_deficits:
         if revision_count < spec.max_revision_cycles:
@@ -359,7 +424,9 @@ def adjudicate_and_build_dossier(
             "depth_audit": {
                 "tier2_depth_floors_enforced": spec.enforce_tier2_depth_floors,
                 "unique_primary_sources": len(unique_primary_sources),
-                "de_novo_gene_coverage_ratio": round(de_novo_coverage, 3),
+                "de_novo_gene_coverage_ratio": (
+                    round(de_novo_coverage, 3) if de_novo_coverage is not None else None
+                ),
                 "adversarial_challenges_audited": len(verified_challenges),
                 "full_text_xml_sources": full_text_count,
                 "depth_deficits": depth_deficits,

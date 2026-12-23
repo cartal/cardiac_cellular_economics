@@ -143,11 +143,52 @@ class CompositionAudit(BaseModel):
     intrinsic_signal_persists_after_conditioning: bool
 
 
+class SpatialProvenanceKind(StrEnum):
+    """Where a dossier's spatial numbers came from.
+
+    ``DECLARED`` means the values were written into the input file by a person
+    and nothing in this repository recomputed them. ``COMPUTED`` means a sealed
+    specification was executed against a named cohort and these are its results.
+    A dossier should never be read without knowing which it is.
+    """
+
+    DECLARED = "DECLARED"
+    COMPUTED = "COMPUTED"
+
+
+class SpatialEvidenceProvenance(BaseModel):
+    """The audit record for the spatial tier of a dossier."""
+
+    kind: SpatialProvenanceKind = SpatialProvenanceKind.DECLARED
+    spec_sha256: str = ""
+    dataset_id: str = ""
+    dataset_sha256: str = ""
+    executed_utc: str = ""
+    n_cells: int = 0
+    n_donors: int = 0
+    contact_effect: float = 0.0
+    contact_empirical_p: float = 1.0
+    spillover_tested: bool = False
+    spillover_gate_passed: bool = False
+    spillover_decontaminated_retention: float = 0.0
+    moran_i: float = 0.0
+    moran_empirical_p: float = 1.0
+    gates_passed: list[str] = Field(default_factory=list)
+    gates_failed: list[str] = Field(default_factory=list)
+    spatial_verdict: str = "DECLARED_NOT_COMPUTED"
+    verdict_reason: str = (
+        "No spatial test was executed. These values were declared in the input file."
+    )
+
+
 class AggregateStatistics(BaseModel):
     cohort_summary: CohortSummary
     programme_niche_enrichment: ProgrammeNicheEnrichment
     progression_association: ProgressionAssociation
     composition_audit: CompositionAudit
+    spatial_provenance: SpatialEvidenceProvenance = Field(
+        default_factory=SpatialEvidenceProvenance
+    )
 
 
 class NormalisedOntologyTerm(BaseModel):
@@ -223,6 +264,7 @@ class PreRegisteredTestSpec(BaseModel):
     min_orthogonal_programme_hits: int = 1
     min_unique_primary_pmids: int = 6
     min_de_novo_gene_coverage: float = 0.75
+    require_de_novo_addon_programme: bool = True
     min_adversarial_challenges_audited: int = 4
     min_full_text_sources: int = 1
     enforce_tier2_depth_floors: bool = True
@@ -438,3 +480,4 @@ class MechanismFigureSpec(BaseModel):
     evidence_badges: list[str]
     adversarial_caveats: list[str]
     cohort_summary_line: str
+    spatial_summary_lines: list[str] = Field(default_factory=list)

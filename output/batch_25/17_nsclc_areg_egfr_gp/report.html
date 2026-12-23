@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: AREG_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: AREG_ligand_receptor_GP</h1>
+          <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 12 MAJOR adversarial findings.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Tumour</code> &rarr;
+            <code>AREG / EGFR, ERBB2, ERBB3, MMP9</code> &rarr;
+            <code>Tumour</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> non-small cell lung carcinoma (<code>EFO:0003060</code>, <code>MONDO:0005233</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">12 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>5e5151ad2253b7...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (0 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (12)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: AREG_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: 2- Tumor interior   |   Indication: non-small cell lung carcinoma (EFO:0003060 | MONDO:0005233)   |   Spec SHA-256: 5e5151ad2253</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="652.0" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="652.0" x="700.0" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Tumour (50%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Fibroblast (50%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Tumour</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">AREG</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">AREG -&gt; EGFR / ERBB2 / ERBB3 / MMP9</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  programme's clinical plausibility rests on</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  EGFR-family receptor blockade b...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety:</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  Selecting NSCLC patients by an ERBB-family</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  ligand and then blocking the recept...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Tumour</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">EGFR</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">ERBB2</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">ERBB3</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (5_to_10 donors): Niche-DE=1.16 (p=0.0004), Progression rho=0.72 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (0)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: 2- Tumor interior <code>nanostring_cosmx_human_nsclc_2_tumor_interior</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_17_nsclc_areg_egfr_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.16 (empirical p=0.0004 at 30.0 um), progression Spearman rho=0.72&rdquo;</li><li><code>PMID:39242834</code> (verified=True): &ldquo;Of the seven EGFR ligands, only AREG expression significantly correlated with amivantamab (*P &lt; 0.05) and IgG2σ (*P &lt; 0.05) efficacy.&rdquo;</li><li><code>PMID:42393288</code> (verified=True): &ldquo;We identified that tumor cell–autocrine amphiregulin (AREG)-mediated epidermal growth factor receptor (EGFR) phosphorylation plays a pivotal role in both intrinsic and acquired resistance to KRAS inhibitors.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Tumour</strong> <code>CL:0001063</code>
+                (50% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (AREG) adjacent to Tumour.</p>
+                <ul class="quote-list"><li><code>PMID:39242834</code> <span class="tag-ok">verified=True</span>: &ldquo;Of the seven EGFR ligands, only AREG expression significantly correlated with amivantamab (*P &lt; 0.05) and IgG2σ (*P &lt; 0.05) efficacy.&rdquo;</li><li><code>PMID:42393288</code> <span class="tag-ok">verified=True</span>: &ldquo;We identified that tumor cell–autocrine amphiregulin (AREG)-mediated epidermal growth factor receptor (EGFR) phosphorylation plays a pivotal role in both intrinsic and acquired resistance to KRAS inhibitors.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (50% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 50% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_17_nsclc_areg_egfr_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.16 (empirical p=0.0004 at 30.0 um), progression Spearman rho=0.72&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (5 genes):</strong> AREG, EGFR, ERBB2, ERBB3, MMP9</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Protein-level support is partial. HPA core data give protein evidence and membrane localisation for EGFR, ERBB2 and ERBB3 (receptors). AREG is a secreted, cleaved ligand: HPA lists transcript-level evidence only and no cell-type-resolved detection, which is not scored as a veto (asymmetric weighting for secreted paracrine ligands); independent IHC (cleaved AREG, more than 50% of lung cancers, PMID:36110096) and tumour protein lysates (PMID:39242834) show AREG protein in NSCLC tissue but not its cellular source. HPA places MMP9 in neutrophils, not tumour cells. CPTAC/PDC and PaxDb were not reachable and are reported as a gap, not a negative result. HPA RNA-cancer, prognostic (TCGA-derived), GTEx, OpenCell and BioPlex subsections were not used.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell and spatial transcriptomics analysis of non-small cell lung cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A two-platform NSCLC atlas (about 900,000 scRNA-seq cells from 25 patients plus Visium sections from eight) infers EGFR-AREG signalling among AT2 and cycling epithelial cells in tumour; the epithelial compartment mixes tumour and non-mutant cells, so tumour-to-tumour attribution is not resolved and the inference is CellPhoneDB co-expression.</p>
+          <p class="quote-box"><code>PMID:38782901</code> (verified=True, confidence=0.60):
+          &ldquo;Similarly, we observed significant expression of EGFR ligands signalling in AT2 and cycling epithelial cells, such as EGFR-EREG, EGFR-AREG, EGFR-HBEGF and EGFR-MIF, although MIF expression was found more frequently in cells from LUSC (Fig. 2F and Supplementary Fig. 4F).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Amphiregulin-mediated EGFR activation drives both intrinsic and acquired resistance to KRAS G12C inhibitors in KRAS G12C-mutant non-small cell lung cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In human KRAS G12C NSCLC tumour sections AREG mRNA was detected by RNAscope in tumour cells (3 of 9 high), and tumour-cell autocrine AREG-EGFR drove KRAS-inhibitor resistance in cell and mouse models; however AREG-high tumours included one partial responder, so AREG expression is not deterministic, and ERBB2, ERBB3 and MMP9 were not tested.</p>
+          <p class="quote-box"><code>PMID:42393288</code> (verified=True, confidence=0.60):
+          &ldquo;Notably, high AREG mRNA expression was observed in three of nine tumor samples from patients harboring the KRAS G12C mutation, including two patients who exhibited a poor response to sotorasib and one patient who achieved a partial response.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Amivantamab efficacy in wild-type EGFR NSCLC tumors correlates with levels of ligand expression.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Protein lysates of fresh-frozen NSCLC tumours and blood show high AREG protein, and AREG drove tumour growth in EGFR-wild-type models; this is bulk tissue and circulating protein, so it neither localises AREG to tumour cells nor tests the ERBB2, ERBB3 or MMP9 members.</p>
+          <p class="quote-box"><code>PMID:39242834</code> (verified=True, confidence=0.55):
+          &ldquo;We demonstrate here that AREG is highly expressed in NSCLC tumors, and the circulating protein levels are significantly higher in NSCLC patients than in healthy volunteers.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Pan-cancer distribution of cleaved cell-surface amphiregulin, the target of the GMF-1A3 antibody drug conjugate.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Immunohistochemistry on 370 tissue-microarray specimens with an antibody to cleaved cell-surface AREG found it in more than half of lung cancers, which is protein-level evidence that processed AREG is present in tumour tissue; the passage does not attribute it to a cell type within lung, and the authors note that evidence for a functional requirement is limited.</p>
+          <p class="quote-box"><code>PMID:36110096</code> (verified=True, confidence=0.50):
+          &ldquo;Using 370 specimens from 10 tumor types (as well as normal controls), we demonstrate that cleaved amphiregulin is widely expressed in solid tumors and is especially common (&gt; 50% of cases) in breast, prostate, liver and lung cancer.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Methyltransferase-like 7B promotes M2-like macrophage polarization in lung adenocarcinoma via upregulating human epidermal growth factor receptor 3 expression and secretion.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a public LUAD single-cell dataset (GSE131907) ERBB3 and EGFR are co-expressed in malignant epithelial cells, supporting the receptor side of the module in tumour cells; the study is about METTL7B and an ERBB3 splice variant acting on macrophages, not AREG.</p>
+          <p class="quote-box"><code>PMID:42828105</code> (verified=True, confidence=0.45):
+          &ldquo;The canonical model holds that catalytically impaired ERBB3 transduces intracellular signals via heterodimerization with kinase-active EGFR in epithelial cells (34), consistent with the co-expression of ERBB3 and EGFR in METTL7B+ epithelial cells from the single-cell dataset (Fig. 6A and B).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A nonimmune function of T cells in promoting lung tumor progression.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In mouse lung tumour models Areg is up-regulated in tumour-resident T cells, and T-cell-restricted Areg loss delays tumour progression; this is an alternative, non-tumour sender, and the authors state that T-cell Areg is not acting directly on the tumour cells.</p>
+          <p class="quote-box"><code>PMID:29038367</code> (verified=True, confidence=0.60):
+          &ldquo;We found that amphiregulin (Areg), an epidermal growth factor receptor (EGFR) ligand with important roles in organ development and tissue repair, was up-regulated in tumoral T cell populations.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Amphiregulin couples IL1RL1+ regulatory T cells and cancer-associated fibroblasts to impede antitumor immunity.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In murine whole-tumour scRNA-seq, Treg-derived AREG targets EGFR on cancer-associated fibroblasts, and tumour-cell EGFR is much lower than in fibroblasts; the model is mouse (B16 and pancreatic cancer), so it argues for a Treg-to-CAF route rather than tumour-to-tumour and is not NSCLC-specific.</p>
+          <p class="quote-box"><code>PMID:37611111</code> (verified=True, confidence=0.50):
+          &ldquo;In all tumors, we found that EGFR was predominantly expressed in CAFs (Fig. 6D).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Mesenchymal Stem Cells Shed Amphiregulin at the Surface of Lung Carcinoma Cells in a Juxtacrine Manner.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a murine Lewis lung carcinoma and mesenchymal stromal cell co-culture, AREG release depended on TACE (ADAM17) and the stromal effect on invasion was independent of MMP status, so the shedding protease in this model is not MMP9; mouse cell lines, so it is only suggestive for human NSCLC.</p>
+          <p class="quote-box"><code>PMID:26297433</code> (verified=True, confidence=0.45):
+          &ldquo;The blockade of AREG shedding by TAPI, an inhibitor of TACE, supports the implication of TACE in our model.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data: EGFR, ERBB2 and ERBB3 protein evidence (proteinatlas.org JSON, retrieved 2026-12-22)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core antibody data show protein-level evidence for EGFR, ERBB2 and ERBB3 with plasma-membrane localisation (EGFR also Golgi), consistent with surface receptors for AREG on epithelial cells; ERBB3 mRNA is enriched in lung alveolar type 2 cells and ERBB2 in alveolar type 1 cells, so lung expression is not tumour-specific, and the record does not stratify tumour cells.</p>
+          <p class="quote-box"><code>HPA:ENSG00000146648,ENSG00000141736,ENSG00000065361</code> (verified=True, confidence=0.50):
+          &ldquo;Reliability (IH): Enhanced. Reliability (IF): Enhanced. Subcellular main location: Plasma membrane.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data: MMP9 and AREG protein evidence (proteinatlas.org JSON, retrieved 2026-12-22)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core data place MMP9 protein as cell-type enriched (neutrophils, RNA group enriched in neutrophil lineage), not an epithelial or tumour receptor, which argues against MMP9 as a tumour-cell receptor member; for AREG the HPA records transcript-level evidence and no cell-type-resolved protein detection, which is not scored down because AREG is a secreted, cleaved paracrine ligand.</p>
+          <p class="quote-box"><code>HPA:ENSG00000100985,ENSG00000109321</code> (verified=True, confidence=0.50):
+          &ldquo;Protein cell type specificity: Cell type enriched.&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme&#x27;s clinical plausibility rests on EGFR-family receptor blockade benefiting EGFR wild-type NSCLC selected by an ERBB-family ligand. That exact design has already been run and stopped. A randomised placebo-controlled phase 3 of the anti-HER3 antibody patritumab plus erlotinib, restricted to EGFR wild-type NSCLC and in its second part to ligand-high (heregulin-high) patients, was terminated after 145 participants because pre-defined continuation criteria were not met. Phase A leans on an amivantamab patient-derived xenograft correlation (deep_lit_001, deep_causal_002) and on ERBB3 clinical candidates (deep_causal_017) without noting that the one randomised test of ligand-selected ERBB blockade in this exact population failed.</p>
+              <p class="quote-box"><code>NCT02134015</code> (verified=True):
+              &ldquo;overallStatus: TERMINATED
+whyStopped: Pre-defined criteria for continuation were not reached&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Reframe the programme as a tumour-cell-intrinsic signalling module rather than a therapeutic axis, and require that any clinical reading be tested against randomised ligand-selected ERBB-blockade trials in EGFR wild-type NSCLC. A counter-experiment would be to re-score the patritumab trial&#x27;s archival specimens for AREG, not heregulin, and test whether AREG-high EGFR wild-type tumours derived any progression-free survival benefit.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Selecting NSCLC patients by an ERBB-family ligand and then blocking the receptor has been tested prospectively and failed at interim analysis. SHERLOC randomised 153 heregulin-positive locally advanced or metastatic NSCLC patients to the anti-ERBB3 antibody seribantumab plus docetaxel versus docetaxel alone and was terminated on the basis of interim results confirmed in the final analysis. This is the closest clinical analogue to the programme&#x27;s own logic (ligand-high tumour, blockable ERBB receptor) and it directly weakens the inference in deep_lit_003 and deep_causal_008 that a ligand ELISA threshold identifies an exploitable receptor dependency.</p>
+              <p class="quote-box"><code>NCT02387216</code> (verified=True):
+              &ldquo;whyStopped: Based on the preliminary results seen during interim analysis, which were confirmed in the final analysis, the Sponsor terminated the study&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State explicitly that ligand-based patient selection for ERBB blockade has a negative randomised precedent in NSCLC, and restrict the programme&#x27;s claim to a spatial co-expression module. If a predictive claim is wanted, it needs a prospective AREG-stratified randomised design with a pre-specified AREG assay cut-off, not a cell-line ELISA threshold.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Phase A counts 82 EGFR and 48 ERBB2 clinical candidates as clinical precedence in NSCLC (deep_causal_015, deep_causal_016) without weighing the large randomised failures of EGFR ligand-axis blockade in molecularly unselected advanced NSCLC. SWOG S0819 randomised 1333 patients to carboplatin and paclitaxel with or without cetuximab and was terminated at a pre-planned futility analysis. Blocking the receptor end of an EGFR ligand axis in unselected NSCLC does not produce benefit, so a candidate count cannot stand in for efficacy, and the programme&#x27;s receptor set carries no demonstrated clinical actionability outside driver-mutant disease.</p>
+              <p class="quote-box"><code>NCT00946712</code> (verified=True):
+              &ldquo;whyStopped: terminated at pre-planned futility analysis&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Replace candidate counts with outcome-weighted evidence: for each receptor, record the best randomised result in NSCLC and the selection biomarker used. Note in the claim text that approved EGFR and ERBB2 agents in NSCLC are licensed on driver mutations, not on ligand abundance, so they are not precedent for an AREG-driven axis.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme assigns the paracrine EGFR input in the tumour interior to tumour-derived AREG, but a competing EGFR ligand from a non-tumour sender has its own functional blockade evidence in lung adenocarcinoma. Macrophage-derived HB-EGF increases lung cancer cell proliferation and migration, and neutralising HB-EGF antibodies abolish both effects. Phase A&#x27;s own single-cell claim (deep_orth_001) lists EGFR-EREG, EGFR-HBEGF and EGFR-MIF alongside EGFR-AREG in the same cells, so the AREG edge is not separated from at least three co-detected ligand inputs, and the only ligand with neutralisation data in human lung adenocarcinoma coculture here is HB-EGF, not AREG.</p>
+              <p class="quote-box"><code>PMID:36439487</code> (verified=True):
+              &ldquo;the increase in cancer cell proliferation was significantly reduced when cocultured with macrophages treated with neutralizing HB-EGF antibodies but not reduced when cocultured with control IgG antibodies&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Run a ligand drop-out test rather than a single-ligand correlation: in the same CosMx sections, model tumour-cell EGFR pathway activity against AREG, EREG, HBEGF, TGFA and EGF jointly with myeloid HB-EGF as a covariate, and require the AREG coefficient to survive. Functionally, compare AREG neutralisation with HB-EGF and EREG neutralisation in the same NSCLC coculture before attributing the axis to AREG.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The specification makes both sender and receiver the tumour cell, but the strongest cell-resolved measurement of the AREG receptor in a tumour microenvironment places it elsewhere. Whole-tumour single-cell RNA sequencing found EGFR, described there as the only known receptor for AREG, predominantly in cancer-associated fibroblasts, with tumour-cell EGFR generally at a much lower level, and AREG itself coming from IL1RL1+ regulatory T cells. Phase A marks this claim as counter-evidence in two files (deep_lit_011, deep_orth_007) yet leaves the tumour-to-tumour attribution unrevised, and the supporting single-cell claim it does keep (deep_orth_001) names normal alveolar type 2 cells as a sender.</p>
+              <p class="quote-box"><code>PMID:37611111</code> (verified=True):
+              &ldquo;EGFR was expressed by tumor cells as well, albeit generally at a much lower level than CAF.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Resolve the attribution in the CosMx data itself: quantify AREG and EGFR per segmented cell with malignancy called from copy-number or marker-based inference, and report the fraction of AREG signal and of EGFR signal carried by malignant epithelium versus fibroblasts, regulatory T cells and alveolar type 2 cells. If fibroblast EGFR dominates, the programme should be re-specified as tumour-to-fibroblast or left unassigned, not tumour-to-tumour.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The receiver is specified as EGFR, ERBB2, ERBB3 or MMP9, but the two independent studies of AREG-driven survival in the same H358 NSCLC background route the signal through IGF1R, and EGFR inhibitors did not block it. Anti-AREG and anti-IGF1R treatments were needed to sensitise H358 cells to gefitinib, and in mutant KRAS adenocarcinoma an IGF1R tyrosine kinase inhibitor or AREG-directed short hairpin RNA, not EGFR blockade, restored gefitinib sensitivity by reducing AKT signalling. Phase A&#x27;s own deep_lit_004 states that AREG-induced IGF1R phosphorylation was not prevented by the EGFR inhibitors AG556 or ZD1839, yet the claim is left as support for an AREG to EGFR edge.</p>
+              <p class="quote-box"><code>PMID:21598249</code> (verified=True):
+              &ldquo;Anti-amphiregulin siRNAs and anti-IGF1R treatments sensitized the H358 cells to gefitinib-induced apoptosis with additive effects&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add IGF1R as a candidate receiver and test receptor dependence directly: in NSCLC cells, measure whether recombinant AREG still drives proliferation and AKT phosphorylation under EGFR, ERBB2 and ERBB3 knockout, and whether IGF1R knockout abolishes it. Until that is done the programme should not specify EGFR-family receptors as the sole receiver.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Phase A advances mutually contradictory functional signs for the same axis and marks both as support. deep_lit_003 and deep_causal_008 hold that high autocrine AREG predicts growth inhibition by gefitinib and cetuximab, that is EGFR dependency and drug sensitivity; deep_lit_002, deep_lit_005 and deep_causal_005 hold that AREG drives resistance to EGFR and KRAS G12C inhibitors, with deep_causal_005 stating outright that amphiregulin is upregulated in advanced NSCLC patients with poor gefitinib response. The quoted passage shows the H358 line used as the AREG-high resistant model, while the same H358 line is the AREG-high secretor that was taken as the sensitivity exemplar. A programme cannot be supported by both signs at once, and no Phase A claim reconciles them.</p>
+              <p class="quote-box"><code>PMID:19826406</code> (verified=True):
+              &ldquo;We show that H358 cells are resistant to gefitinib in contrast to H322 cells, which do not overexpress Areg.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Separate the signalling claim from the drug-response claim. The programme should assert only that tumour AREG engages tumour EGFR-family receptors, and should drop any implied predictive direction until a single pre-registered analysis settles whether AREG abundance marks sensitivity or resistance in the same assay and the same cell background. The BR.21 randomised result, in which baseline amphiregulin was prognostic but not predictive of erlotinib benefit, should be treated as the reference clinical answer.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>MMP9 is specified as a receptor for AREG, and the prior-recovery claim deep_causal_013 records an AREG to MMP9 edge typed as ligand_to_receptor and signed stimulatory. MMP9 is a secreted matrix metalloproteinase, not an AREG receptor, and the Human Protein Atlas record Phase A itself cites places MMP9 protein in the cytosol and enriched in neutrophils, including in lung. Phase A&#x27;s own mechanistic claims attribute the AREG shedding step to ADAM17 or TACE and state there is no MMP9 role (deep_lit_007, deep_causal_003, deep_orth_008). The only clinical attempt at selective MMP9 blockade in oncology, andecaliximab, was abandoned; the sponsor terminated its oncology study with the stated reason of not pursuing further development of andecaliximab in oncology. The MMP9 member therefore appears to be a mis-typed and mis-signed prior edge with no cellular or clinical standing in this axis.</p>
+              <p class="quote-box"><code>NCT02862535</code> (verified=True):
+              &ldquo;whyStopped: Study was terminated due to sponsor&#x27;s decision to not pursue further development of andecaliximab in oncology&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Remove MMP9 from the receiver set, or re-specify it as a downstream effector rather than a receptor, and replace it with ADAM17 as the shedding protease that the programme&#x27;s own evidence identifies. Test this in the CosMx data by checking whether MMP9 transcript in the tumour interior localises to neutrophils rather than to malignant epithelium.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 WITHDRAWN trial NCT05045404: Poziotinib and Ramucirumab for the Treatment of EGFR Exon 20 Mutant Stage IV Non-small Cell Lung Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT05045404</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN. whyStopped: Study closed due to funding, 0 patient accrual.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT05045404 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT06714617: Evaluate BL-M17D1 in Patients w/HER2-Expressing/Mutant Advanced or Metastatic Solid Tumors</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT06714617</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: The decision is based only on the Sponsor&#x27;s internal portfolio prioritization and resource management considerations and is not due to the investigational product&#x27;s toxicity considerations.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT06714617 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT02775006: Docetaxel Versus Intercalated Erlotinib-docetaxel in Patients With Relapsed EGFR Wild Type, ALK Negative Non Squamous Cell Carcinoma</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT02775006</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: accrual to slow, target not achievable&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT02775006 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT02342353: Pacritinib in Patients With Endothelial Growth Factor (EGFR) Mutant Non-small Cell Lung Cancer (NSCLC) After EGFR Tyrosine Kinase Inhibitor (TKI)</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT02342353</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Drug shortage&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT02342353 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>2</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 8, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 12, &#x27;full_text_xml_sources&#x27;: 6, &#x27;depth_deficits&#x27;: []}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: HGF_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: HGF_ligand_receptor_GP</h1>
+          <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 12 MAJOR adversarial findings.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Fibroblast</code> &rarr;
+            <code>HGF / CD44, EGFR, FN1, MAPK1, MAPK3, MET, NRP1, SDC1, SDC2, STAT3</code> &rarr;
+            <code>Tumour</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> non-small cell lung carcinoma (<code>EFO:0003060</code>, <code>MONDO:0005233</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">11 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">12 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>8d0ed2f363b77a...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (11 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (12)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: HGF_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: 1- Tumor (stroma border)   |   Indication: non-small cell lung carcinoma (EFO:0003060 | MONDO:0005233)   |   Spec SHA-256: 8d0ed2f363b7</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Fibroblast (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Tumour (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Endothelial (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Fibroblast</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">HGF</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">HGF -&gt; CD44 / EGFR / FN1 / MAPK1 / MAPK3 / MET / NRP1 / SDC1 / SDC2 / STAT3</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: Phase A</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  treats MET as a clean tractable receiver-</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  side node (Open Targets recor...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety:</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  deep_lit_012 and deep_causal_010 concede</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  that randomised ficlatuzumab plus gef...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Tumour</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">CD44</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">EGFR</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">FN1</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (5_to_10 donors): Niche-DE=1.06 (p=0.0007), Progression rho=0.68 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (11)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: 1- Tumor (stroma border) <code>nanostring_cosmx_human_nsclc_1_tumor_stroma_border</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_18_nsclc_hgf_met_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.06 (empirical p=0.0007 at 30.0 um), progression Spearman rho=0.68&rdquo;</li><li><code>PMID:40524253</code> (verified=True): &ldquo;CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.&rdquo;</li><li><code>PMID:38756586</code> (verified=True): &ldquo;Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (HGF) adjacent to Tumour.</p>
+                <ul class="quote-list"><li><code>PMID:40524253</code> <span class="tag-ok">verified=True</span>: &ldquo;CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.&rdquo;</li><li><code>PMID:28619066</code> <span class="tag-ok">verified=True</span>: &ldquo;HGF was produced to a greater extent by lung fibroblasts than NSCLC cells.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Tumour</strong> <code>CL:0001063</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing CD44, EGFR, FN1, MAPK1, MAPK3, MET, NRP1, SDC1, SDC2, STAT3 with intrinsic HGF_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:40524253</code> <span class="tag-ok">verified=True</span>: &ldquo;CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.&rdquo;</li><li><code>PMID:38756586</code> <span class="tag-ok">verified=True</span>: &ldquo;Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: HGF_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 12 MAJOR adversarial findings.</p>
+                  <ul class="quote-list"><li><strong>HGF</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:40524253, verified=True] &ldquo;CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.&rdquo;</span></li><li><strong>CD44</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:12464636, verified=True] &ldquo;A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes.&rdquo;</span></li><li><strong>EGFR</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:28968967, verified=True] &ldquo;Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells.&rdquo;</span></li><li><strong>FN1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/HGF, verified=True] &ldquo;HGF	MET	ligand_to_receptor	True	False	64&rdquo;</span></li><li><strong>MAPK1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:28968967, verified=True] &ldquo;Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells.&rdquo;</span></li><li><strong>MAPK3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:28968967, verified=True] &ldquo;Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells.&rdquo;</span></li><li><strong>MET</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:40524253, verified=True] &ldquo;CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.&rdquo;</span></li><li><strong>NRP1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/HGF, verified=True] &ldquo;HGF	MET	ligand_to_receptor	True	False	64&rdquo;</span></li><li><strong>SDC1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/HGF, verified=True] &ldquo;HGF	MET	ligand_to_receptor	True	False	64&rdquo;</span></li><li><strong>SDC2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/HGF, verified=True] &ldquo;HGF	MET	ligand_to_receptor	True	False	64&rdquo;</span></li><li><strong>STAT3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/HGF, verified=True] &ldquo;HGF	MET	ligand_to_receptor	True	False	64&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Endothelial</strong> <code>CL:0000115</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>HPA:ENSG00000099250</code> <span class="tag-ok">verified=True</span>: &ldquo;&quot;Capillaries&quot;: &quot;4482766.2&quot;&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (11 genes):</strong> HGF, CD44, EGFR, FN1, MAPK1, MAPK3, MET, NRP1, SDC1, SDC2, STAT3</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core data (proteinatlas.org, retrieved 2026-12-22; GTEx, TCGA, DepMap, OpenCell and BioPlex subsections not used) give protein or single-cell support for the receiver MET (group-enriched in alveolar epithelium, plasma membrane) and for fibroblast HGF mRNA (113.1 nCPM, not dominant), and cast doubt on NRP1 as a tumour-side co-receptor (endothelial, transcript-level evidence only). CD44, SDC1 and STAT3 have low cell-type specificity and EGFR is keratinocyte-weighted, so protein data cannot discriminate them. HPA normal-tissue data say nothing on tumour tissue. CPTAC/PDC and PaxDb are refused by the network policy: reported as a gap, not a negative result. Asymmetric weighting for a secreted paracrine ligand was applied: the lack of fibroblast-resolved HGF protein staining is not scored against the programme. Atlas recurrence: the two NSCLC single-cell or spatial atlases read in full (Chen 2023, Cords 2024) do not mention HGF or MET in indexed text, so module recurrence in atlases is not demonstrated.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: HGF (hepatocyte growth factor), single cell type and protein sections</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">DATABASE</span>
+          </div>
+          <p>In the Human Protein Atlas single-cell data HGF mRNA is enhanced in several mesenchymal and stellate groups, with fibroblasts among them (113.1 nCPM), and HGF is annotated as a secreted growth factor, so fibroblast-derived HGF is plausible; the atlas does not make fibroblasts the dominant source (stellate cells, basophils and mural cells are higher), and its tissue protein staining peaks in smooth muscle cells, not fibroblasts. For a secreted ligand, lack of fibroblast-resolved IHC is not a veto.</p>
+          <p class="quote-box"><code>HPA:ENSG00000019991</code> (verified=True, confidence=0.55):
+          &ldquo;&quot;Fibroblasts&quot;: &quot;113.1&quot;&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: MET (MET proto-oncogene, receptor tyrosine kinase), protein and single cell sections</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">DATABASE</span>
+          </div>
+          <p>Human Protein Atlas MET protein is group-enriched in alveolar cell types with plasma-membrane localisation, and lung MET RNA is enriched in type 2 alveolar cells, so the receptor sits on lung epithelial cells (the normal counterpart of the tumour receiver) and not on fibroblasts. The data are from normal tissue, so they do not show tumour-cell MET abundance.</p>
+          <p class="quote-box"><code>HPA:ENSG00000105976</code> (verified=True, confidence=0.60):
+          &ldquo;&quot;Alveolar cell types&quot;: &quot;1794640.6&quot;&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: NRP1 (neuropilin 1), protein and single cell sections</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">DATABASE</span>
+          </div>
+          <p>Human Protein Atlas places NRP1 protein mainly in capillaries and its RNA enrichment in endothelial cells, with evidence only at transcript level, so as a co-receptor candidate it is not attributable to epithelial or tumour receivers; this weakens the NRP1 member of the programme.</p>
+          <p class="quote-box"><code>HPA:ENSG00000099250</code> (verified=True, confidence=0.50):
+          &ldquo;&quot;Capillaries&quot;: &quot;4482766.2&quot;&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In an scRNA-seq study of ALK-driven lung adenocarcinoma spheroids with CAFs, HGF was the abundant CAF ligand and was predicted to bind MET and SDC1 on tumour cells; the pairing came from a curated ligand-receptor list, so it partly restates the prior, and no atlas or spatial evidence is involved.</p>
+          <p class="quote-box"><code>PMID:40524253</code> (verified=True, confidence=0.60):
+          &ldquo;The highly abundant HGF was predicted to bind not only to its cognate receptor MET but also to SDC1 and ST14 (Table 2; Fig. 4A).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Three subtypes of lung cancer fibroblasts define distinct therapeutic paradigms.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A living biobank of patient-derived NSCLC CAFs defines an HGF and FGF7 high, strongly cancer-protective fibroblast subtype, so HGF-high fibroblasts are a defined functional subtype in a patient-derived biobank, one of three; the abstract-level record does not give spatial or tumour-resolved data.</p>
+          <p class="quote-box"><code>PMID:34624218</code> (verified=True, confidence=0.70):
+          &ldquo;By functionally interrogating CAF heterogeneity using the same therapeutics received by patients, we identify three functional subtypes: (1) robustly protective of cancers and highly expressing HGF and FGF7; (2) moderately protective of cancers and highly expressing FGF7; and (3) those providing minimal protection.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Cancer-associated fibroblasts confer ALK inhibitor resistance in &amp;lt;i&amp;gt;EML4-ALK&amp;lt;/i&amp;gt;-driven lung cancer by concurrent integrin and MET signaling.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In EML4-ALK lung cancer cocultures, CAF HGF acts through MET but the fibronectin-integrin beta 1 route contributes equally, which supports FN1 and MET acting together as a module while showing MET blockade alone is insufficient.</p>
+          <p class="quote-box"><code>PMID:41433419</code> (verified=True, confidence=0.60):
+          &ldquo;However, cell-selective labeling of the proteome in cocultures also revealed an equally important contribution by the fibronectin-integrin pathway, specifically integrin β 1 , which was confirmed through pharmacological inhibition and cell-specific silencing or knockout.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell and spatial transcriptomics reveal POSTN + cancer-associated fibroblasts correlated with immune suppression and tumour progression in non-small cell lung cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A single-cell and Stereo-seq NSCLC atlas places POSTN-high myofibroblastic CAFs beside SPP1 macrophages; its fibroblast-neighbourhood programme is matrix and macrophage centred, and the indexed full text has no sentence on HGF or MET, so this atlas does not recover the HGF to MET programme.</p>
+          <p class="quote-box"><code>PMID:38115703</code> (verified=True, confidence=0.60):
+          &ldquo;Through spatial transcriptomic analysis, we found that expression of POSTN, COL1A1, COL1A2 and SPP1 was high in the ‘Macrophage/Fibroblast’ cluster, indicating close localization of POSTN + CAFs and SPP1 + macrophages.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Cancer-associated fibroblast phenotypes are associated with patient outcome in non-small cell lung cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>An imaging mass cytometry atlas of 1,070 NSCLC patients resolves 11 CAF phenotypes with distinct spatial distributions; the indexed full text mentions neither HGF nor MET (only the abbreviation of metastasis), so this large spatial atlas neither recovers nor tests the programme.</p>
+          <p class="quote-box"><code>PMID:38242124</code> (verified=True, confidence=0.55):
+          &ldquo;Further, we discovered that different CAF types varied in their spatial distribution in the TME.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>The tumour-stromal interaction between intratumoral c-Met and stromal hepatocyte growth factor associated with tumour growth and prognosis in non-small-cell lung cancer patients.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Immunohistochemistry on 88 resected NSCLCs found tumour-cell c-Met in 36, stromal HGF in 14 and no stromal c-Met, with higher Ki-67 in stromal HGF-positive tumours; this is protein-level support for stromal HGF acting on tumour c-Met, but stromal cells were not typed as fibroblasts and intratumoral HGF (22 cases) was more frequent.</p>
+          <p class="quote-box"><code>PMID:15083185</code> (verified=True, confidence=0.60):
+          &ldquo;In all, 22 carcinomas (25.0%) were intratumoral HGF-positive, 14 carcinomas (15.9%) were stromal HGF-positive, and 36 carcinomas (40.9%) were intratumoral c-Met-positive.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Role of the HGF/c-MET pathway in resistance to immune checkpoint inhibitors in advanced non-small cell lung cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In NSCLC culture supernatants HGF was produced by tumour cells themselves, and the study also lists neutrophils as an HGF source, so the sender may be tumour-autonomous or myeloid rather than fibroblast.</p>
+          <p class="quote-box"><code>PMID:39751636</code> (verified=True, confidence=0.60):
+          &ldquo;ELISA analysis of supernatants collected from cultured NSCLC cells showed that HGF was produced by tumor cells.&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Phase A treats MET as a clean tractable receiver-side node (Open Targets records, SAFFRON) without registering the hallmark class toxicity of MET inhibition. A 2026 full-text report states that peripheral oedema occurs in 47 to 51 per cent of patients on capmatinib and 63 to 70 per cent on tepotinib, and attributes it to disruption of protective HGF/MET signalling in the vascular endothelium. That mechanism is a direct problem for the programme as written: it places functionally important HGF/MET signalling in endothelium, a cell type the programme does not name, and it makes the ligand-receptor pair homeostatic rather than purely tumour-promoting. Blocking the axis to interrupt a fibroblast-to-tumour edge therefore carries an on-target cost in a third compartment.</p>
+              <p class="quote-box"><code>PMID:43005273</code> (verified=True):
+              &ldquo;Peripheral edema is the hallmark class-effect toxicity of MET inhibitors, shown in 47-51% of patients receiving capmatinib and 63-70% of patients receiving tepotinib [5]. The suggested mechanism involves disruption of protective HGF/MET signaling in the vascular endothelium, increasing endothelial permeability and interstitial fluid accumulation&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the endothelial compartment explicitly in the programme and test whether HGF/MET signalling at the stroma border is separable from endothelial HGF/MET: for example, compare phospho-MET in tumour cells versus capillary endothelium in the same CosMx fields, and score any proposed intervention against grade 3 or higher oedema rather than against target tractability alone.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>deep_lit_012 and deep_causal_010 concede that randomised ficlatuzumab plus gefitinib was null overall but keep the rescue that a VeriStrat poor subgroup may benefit. A live ClinicalTrials.gov v2 sweep shows that the trial built to test exactly that rescue, a randomised double-blind phase 2 of ficlatuzumab plus erlotinib restricted to BDX004 (VeriStrat) positive, previously untreated EGFR-mutated NSCLC, was terminated by sponsor decision with an actual enrolment of 10 participants. The biomarker-selected hypothesis was therefore abandoned rather than confirmed, and ligand-side HGF neutralisation has no positive randomised evidence in this indication at any level of selection.</p>
+              <p class="quote-box"><code>NCT02318368</code> (verified=True):
+              &ldquo;A Phase 2, Multicenter, Randomized, Double-blind Study of Ficlatuzumab Plus Erlotinib Versus Placebo Plus Erlotinib in Subjects Who Have Previously Untreated Metastatic, EGFR-mutated Non-small Cell Lung Cancer (NSCLC) and BDX004 Positive Label&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Drop the VeriStrat rescue from the causal narrative, or replace it with a prospective biomarker that is measured on the sender: stratify by fibroblast HGF protein at the stroma border rather than by a serum proteomic classifier, and state plainly that no randomised trial of HGF neutralisation in NSCLC has reached a positive primary endpoint.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The clinical record for interrupting this axis in NSCLC is worse than Phase A represents. Beyond onartuzumab (METLung) and ficlatuzumab, a live sweep returns a phase 3, randomised, double-blind, placebo-controlled trial of the MET inhibitor tivantinib plus erlotinib in previously treated non-squamous NSCLC that was terminated when the protocol-defined futility boundary was met on interim overall survival. Three randomised programmes across both the ligand side and the receptor side have now failed in unselected or MET-protein-selected NSCLC, which means the programme&#x27;s clinical corroboration rests entirely on the narrow MET exon 14 and MET-amplified populations, where MET activation is tumour-intrinsic and ligand-independent rather than fibroblast-driven.</p>
+              <p class="quote-box"><code>NCT01244191</code> (verified=True):
+              &ldquo;Sponsor decision due to the protocol-defined stopping boundary for futility was met based on the interim OS data.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Restrict any clinical framing of this programme to MET exon 14 or MET-amplified disease and say explicitly that the paracrine fibroblast HGF hypothesis predicts benefit in a population (HGF-high stroma, MET wild type) in which three randomised trials have failed. A fibroblast HGF-stratified trial, not a tumour MET-stratified one, is the test the hypothesis actually implies.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme names HGF as the single mediating ligand, and deep_orth_006 is recorded as support, yet that source&#x27;s own abstract states that the fibronectin-integrin beta 1 route contributes equally to CAF-mediated resistance and that concurrent targeting of MET and integrin signalling was needed to abrogate it. Taken with deep_causal_002 (NRG1 gave a concentration-dependent rescue where HGF did not) and deep_causal_004 (only one of three patient-derived CAF subtypes is HGF and FGF7 high), the fibroblast sender is multi-ligand and HGF is not shown to be the dominant arm. A programme that scores HGF alone as the mediator is overfitted to one cytokine array hit, and the collinearity between HGF output and the other CAF-secreted factors is uncontrolled in every supporting claim.</p>
+              <p class="quote-box"><code>PMID:41433419</code> (verified=True):
+              &ldquo;However, cell-selective labeling of the proteome in cocultures also revealed an equally important contribution by the fibronectin-integrin pathway, specifically integrin β 1 , which was confirmed through pharmacological inhibition and cell-specific silencing or knockout. Concurrent targeting of MET and integrin signaling effectively abrogated ALK inhibitor resistance&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Reformulate the programme as a multi-ligand fibroblast module (HGF with NRG1, FGF7 and fibronectin-integrin beta 1) and require, for HGF primacy, a co-culture or spatial experiment in which HGF or MET is blocked while fibronectin-integrin signalling is held constant, and the converse. Until that is done, mark deep_orth_006 as not supporting an HGF-only mediator.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>deep_orth_001 is recorded as support for a fibroblast sender, but its own Human Protein Atlas record puts fibroblasts fourth of five enhanced single-cell groups: stellate cells 299.2, basophils 152.0, mural cells 149.8 and mononuclear phagocytes 125.6 all exceed fibroblasts at 113.1 nCPM, and the only cell type with enriched HGF protein intensity is smooth muscle cells. The orthogonal protein layer therefore favours a perivascular, mural or stellate mesenchymal source over fibroblasts, and the programme&#x27;s assignment of HGF to the Fibroblast sender is not recoverable from the atlas. The asymmetric-weighting argument for secreted ligands excuses absent fibroblast staining, but it cannot convert a record in which other cell types rank higher into positive evidence for fibroblasts.</p>
+              <p class="quote-box"><code>HPA:ENSG00000019991</code> (verified=True):
+              &ldquo;RNA single cell type group specific nCPM: {&quot;Basophils&quot;: &quot;152.0&quot;, &quot;Fibroblasts&quot;: &quot;113.1&quot;, &quot;Mononuclear phagocytes&quot;: &quot;125.6&quot;, &quot;Mural cells&quot;: &quot;149.8&quot;, &quot;Stellate cells&quot;: &quot;299.2&quot;}. Protein cell type specificity: Cell type enriched. Protein cell type specific Intensity: {&quot;Smooth muscle cells&quot;: &quot;15307.0&quot;}&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Segment the CosMx fields for mural, smooth muscle and myeloid cells as well as fibroblasts and show that HGF transcript density at the stroma border is higher in fibroblasts than in those neighbours before the sender is fixed as Fibroblast; otherwise relabel the sender as stromal mesenchymal.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>deep_lit_006 and deep_causal_003 carry the fibroblast HGF to tumour MET path on PMID:28968967, but that paper&#x27;s own supplementary result states that HGF, fibroblasts or SRI31215 alone did not alter the expression or the activity of MET, EGFR, Gab1 or AKT. Fibroblast HGF restored phosphorylation only in cells whose MET was pharmacologically inhibited. The programme posits a constitutive paracrine edge operating in untreated tumour tissue at a stroma border, which is a different claim from drug-induced rescue, and the only full-text mechanistic source for downstream EGFR, MAPK1 and MAPK3 activation in fact reports no effect in the untreated condition. The plasma and tissue data point the same way: in a 2025 ICI cohort there was no correlation between tumour phospho-MET and circulating HGF.</p>
+              <p class="quote-box"><code>PMID:28968967</code> (verified=True):
+              &ldquo;Treatment of cells with HGF, fibroblasts or SRI31215 alone did not alter the expression or the activity of MET, EGFR, Gab1 or AKT (Supplementary Figure 3B).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Qualify the programme as a drug-pressure-conditional paracrine edge rather than a constitutive one, and test the constitutive form directly: measure phospho-MET, phospho-ERK and Gab1 in tumour cells adjacent to HGF-high fibroblasts in treatment-naive CosMx sections, with distance to the nearest HGF-positive fibroblast as the predictor.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme is a spatial hypothesis about a tumour-stroma border in CosMx data, yet the largest spatially resolved CAF study in NSCLC, imaging mass cytometry of 1,070 patients, resolves 11 CAF phenotypes with distinct spatial distributions and prognostic weight along tumour-like, inflammatory, interferon-response and matrix axes. None of those axes is an HGF axis, and the indexed full text mentions neither HGF nor MET. deep_orth_008 records this and is correctly marked as not supporting, but deep_orth_004, the only claim that pairs HGF with receptors on tumour cells, rests on a curated ligand-receptor prediction from a spheroid co-culture and is flagged PRIOR_RECOVERY while still counting as support. There is therefore no independent spatial observation in this programme that an HGF-high fibroblast sits beside a MET-high tumour cell.</p>
+              <p class="quote-box"><code>PMID:38242124</code> (verified=True):
+              &ldquo;We identify four prognostic patient groups based on 11 CAF phenotypes with distinct spatial distributions and show that CAFs are independent prognostic factors for patient survival.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Require one independent spatial observation before promotion: in the CosMx fields themselves, test whether tumour cells within a fixed radius of HGF-positive fibroblasts carry higher MET and MET-pathway transcript scores than matched tumour cells far from them, and report the null as readily as the positive.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>PMID:15083185 is the programme&#x27;s only patient-tissue protein evidence and is used three times as support (deep_lit_008, deep_causal_006, deep_orth_009). The same full text reports that there was no significant difference in survival in relation to intratumoral HGF status and, in addition, no significant difference with relation to stromal HGF status. The claims carry forward the Ki-67 association while leaving the survival null unstated; they also do not record that no carcinoma was stromal c-Met-positive and that intratumoral HGF (25.0 per cent) was commoner than stromal HGF (15.9 per cent). Read whole, this 2004 series supports neither a prognostic effect of stromal HGF nor fibroblast dominance of the sender.</p>
+              <p class="quote-box"><code>PMID:15083185</code> (verified=True):
+              &ldquo;There was no significant difference in survival among the patients in relation to intratumoral HGF status. In addition, there was also no significant difference with relation to stromal HGF status.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Rewrite the three claims built on this series to state the survival null for both stromal and intratumoral HGF, and down-weight the source to a proliferation-index association in 88 patients with untyped stromal cells. Replace it as the tissue anchor with a modern cohort in which the HGF-positive stromal cell is typed as a fibroblast and outcome is a prespecified endpoint.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 WITHDRAWN trial NCT05045404: Poziotinib and Ramucirumab for the Treatment of EGFR Exon 20 Mutant Stage IV Non-small Cell Lung Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT05045404</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN. whyStopped: Study closed due to funding, 0 patient accrual.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT05045404 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT02775006: Docetaxel Versus Intercalated Erlotinib-docetaxel in Patients With Relapsed EGFR Wild Type, ALK Negative Non Squamous Cell Carcinoma</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT02775006</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: accrual to slow, target not achievable&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT02775006 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT02342353: Pacritinib in Patients With Endothelial Growth Factor (EGFR) Mutant Non-small Cell Lung Cancer (NSCLC) After EGFR Tyrosine Kinase Inhibitor (TKI)</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT02342353</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Drug shortage&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT02342353 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT00694603: Cetuximab as Therapy for Recurrent Non-Small Cell Lung Cancer Patients Who Have Received Prior Therapy</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT00694603</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Slow accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT00694603 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>2</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 7, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 12, &#x27;full_text_xml_sources&#x27;: 5, &#x27;depth_deficits&#x27;: []}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "HGF", "ensembl_id": "ENSG00000019991", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:40524253", "source_type": "pubmed", "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.", "claim_text": "Fibroblast-secreted HGF (with NRG1) drove resistance of ALK-rearranged lung tumour cells to ALK inhibitors through AKT signalling; knockdown or antibody blockade in fibroblasts attenuated it (in vitro 3D co-culture, ALK-driven not generic NSCLC).", "verbatim_quote": "CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:38756586", "source_type": "pubmed", "title": "Betaglycan sustains HGF/Met signaling in lung cancer and endothelial cells promoting cell migration and tumor growth.", "claim_text": "HGF drives lung cancer cell migration via Met/PI3K/mTOR, betaglycan enhances HGF/Met signalling, and high MET, HGF and PREX1 expression associates with reduced survival in lung cancer datasets (HGF cellular source not resolved).", "verbatim_quote": "Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "PMID:39751636", "source_type": "pubmed", "title": "Role of the HGF/c-MET pathway in resistance to immune checkpoint inhibitors in advanced non-small cell lung cancer.", "claim_text": "In patients on immune checkpoint inhibitors, plasma HGF varied but active MET in tumour cells did not, which the authors read as MET activation in cancer cells not being the main route of HGF-mediated immunosuppression; the HGF effect is on lymphocytes, not the tumour receiver.", "verbatim_quote": "However, despite variations in HGF levels among patients, the levels of active MET in cancer cells did not differ significantly among patients, implying that MET activation in cancer cells may not be the main mechanism of immunosuppression mediated by HGF in NSCLC.", "verified": true, "circularity": null, "confidence": 0.7}]}, {"symbol": "CD44", "ensembl_id": "ENSG00000026508", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:12464636", "source_type": "pubmed", "title": "CD44 is required for two consecutive steps in HGF/c-Met signaling.", "claim_text": "CD44v6 is required for c-Met activation by HGF and for signalling from c-Met to MEK and ERK in carcinoma cells, supporting CD44 as a receptor-side partner (rat and human carcinoma and keratinocytes, not NSCLC specifically; abstract only).", "verbatim_quote": "A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:12464636", "source_type": "pubmed", "title": "CD44 is required for two consecutive steps in HGF/c-Met signaling.", "claim_text": "CD44v6 is required for HGF-driven c-Met activation and MEK/ERK signalling in carcinoma cells, supporting CD44 as a MET co-receptor; the work is not in lung cancer and predates the programme, so it is not NSCLC-specific.", "verbatim_quote": "A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes.", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "OmniPath:interactions/HGF", "source_type": "database", "title": "OmniPath ligand-receptor edges for HGF (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "EGFR", "ensembl_id": "ENSG00000146648", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:28968967", "source_type": "pubmed", "title": "Targeting the tumor-promoting microenvironment in MET-amplified NSCLC cells with a novel inhibitor of pro-HGF activation.", "claim_text": "HGF from fibroblasts sustains MET and EGFR signalling and downstream ERK and AKT activation in MET-amplified NSCLC cells under MET inhibition, and inhibiting pro-HGF activation reverses this (cell lines; HGF does not add MET signalling in the absence of MET inhibitor).", "verbatim_quote": "Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells.", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:31339210", "source_type": "pubmed", "title": "Secretion of high amounts of hepatocyte growth factor is a characteristic feature of cancer-associated fibroblasts with EGFR-TKI resistance-promoting phenotype: A study of 18 cases of cancer-associated fibroblasts.", "claim_text": "Cancer-associated fibroblasts that promote EGFR-TKI resistance in lung cancer cells secrete high amounts of HGF, and HGF neutralising antibody annulled the resistance induced by their conditioned medium (cell culture; abstract only).", "verbatim_quote": "This study suggests that the secretion of higher amounts of HGF is the robust feature of EGFR-TKI resistance-promoting CAFs.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:27937096", "source_type": "pubmed", "title": "Results From the Phase III Randomized Trial of Onartuzumab Plus Erlotinib Versus Erlotinib in Previously Treated Stage IIIB or IV Non-Small-Cell Lung Cancer: METLung.", "claim_text": "The phase III trial of the anti-MET antibody onartuzumab plus erlotinib in MET-positive NSCLC gave no clinical benefit and shorter overall survival, so MET-axis blockade has failed clinically in this selected population (abstract only).", "verbatim_quote": "Conclusion Onartuzumab plus erlotinib did not improve clinical outcomes, with shorter OS in the onartuzumab arm, compared with erlotinib in patients with MET-positive non-small-cell lung cancer.", "verified": true, "circularity": null, "confidence": 0.75}]}, {"symbol": "FN1", "ensembl_id": "ENSG00000115414", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/HGF", "source_type": "database", "title": "OmniPath ligand-receptor edges for HGF (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "SIGNOR-249450", "source_type": "signor", "title": "SIGNOR 4.0 causal interaction MAPK3 -> STAT3 (PMID:14551213)", "claim_text": "SIGNOR 4.0 records 36 curated directed edges among the programme genes, for example MAPK3 to STAT3 (up-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.", "verbatim_quote": "The hematopoietic-specific Galpha16 protein has recently been shown to mediate receptor-induced activation of the signal transducer and activator of transcription 3 (STAT3)", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "MAPK1", "ensembl_id": "ENSG00000100030", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:28968967", "source_type": "pubmed", "title": "Targeting the tumor-promoting microenvironment in MET-amplified NSCLC cells with a novel inhibitor of pro-HGF activation.", "claim_text": "HGF from fibroblasts sustains MET and EGFR signalling and downstream ERK and AKT activation in MET-amplified NSCLC cells under MET inhibition, and inhibiting pro-HGF activation reverses this (cell lines; HGF does not add MET signalling in the absence of MET inhibitor).", "verbatim_quote": "Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells.", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:12464636", "source_type": "pubmed", "title": "CD44 is required for two consecutive steps in HGF/c-Met signaling.", "claim_text": "CD44v6 is required for c-Met activation by HGF and for signalling from c-Met to MEK and ERK in carcinoma cells, supporting CD44 as a receptor-side partner (rat and human carcinoma and keratinocytes, not NSCLC specifically; abstract only).", "verbatim_quote": "A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:37957870", "source_type": "pubmed", "title": "Tumor-associated Macrophages Mediate Gefitinib Resistance in Lung Cancer through HGF/c-met Signaling Pathway.", "claim_text": "In an in vitro THP-1 model, M2 macrophages rather than fibroblasts supplied HGF that activated c-met and ERK and caused gefitinib resistance in EGFR-mutant lung cancer cells, a competing HGF sender (abstract only).", "verbatim_quote": "Conclusion Our results revealed that M2 macrophages promote gefitinib resistance by activating ERK and HGF/c-met signaling pathways in HCC827 and PC9 cells.", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "MAPK3", "ensembl_id": "ENSG00000102882", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:28968967", "source_type": "pubmed", "title": "Targeting the tumor-promoting microenvironment in MET-amplified NSCLC cells with a novel inhibitor of pro-HGF activation.", "claim_text": "HGF from fibroblasts sustains MET and EGFR signalling and downstream ERK and AKT activation in MET-amplified NSCLC cells under MET inhibition, and inhibiting pro-HGF activation reverses this (cell lines; HGF does not add MET signalling in the absence of MET inhibitor).", "verbatim_quote": "Collectively, our data show that fibroblasts elicit resistance to MET-targeted therapy through HGF in MET-amplified lung cancer cells.", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:12464636", "source_type": "pubmed", "title": "CD44 is required for two consecutive steps in HGF/c-Met signaling.", "claim_text": "CD44v6 is required for c-Met activation by HGF and for signalling from c-Met to MEK and ERK in carcinoma cells, supporting CD44 as a receptor-side partner (rat and human carcinoma and keratinocytes, not NSCLC specifically; abstract only).", "verbatim_quote": "A CD44 isoform containing variant exon v6 sequences is strictly required for c-Met activation by HGF/SF in rat and human carcinoma cells, in established cell lines as well as in primary keratinocytes.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:37957870", "source_type": "pubmed", "title": "Tumor-associated Macrophages Mediate Gefitinib Resistance in Lung Cancer through HGF/c-met Signaling Pathway.", "claim_text": "In an in vitro THP-1 model, M2 macrophages rather than fibroblasts supplied HGF that activated c-met and ERK and caused gefitinib resistance in EGFR-mutant lung cancer cells, a competing HGF sender (abstract only).", "verbatim_quote": "Conclusion Our results revealed that M2 macrophages promote gefitinib resistance by activating ERK and HGF/c-met signaling pathways in HCC827 and PC9 cells.", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "MET", "ensembl_id": "ENSG00000105976", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:40524253", "source_type": "pubmed", "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.", "claim_text": "Fibroblast-secreted HGF (with NRG1) drove resistance of ALK-rearranged lung tumour cells to ALK inhibitors through AKT signalling; knockdown or antibody blockade in fibroblasts attenuated it (in vitro 3D co-culture, ALK-driven not generic NSCLC).", "verbatim_quote": "CAF-conditioned medium and the CAF-secreted factors HGF and NRG1 activated AKT signaling in 3D-cultured ALK-rearranged lung tumor cells, leading to increased de novo lipogenesis and suppression of lipid peroxidation.", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:38756586", "source_type": "pubmed", "title": "Betaglycan sustains HGF/Met signaling in lung cancer and endothelial cells promoting cell migration and tumor growth.", "claim_text": "HGF drives lung cancer cell migration via Met/PI3K/mTOR, betaglycan enhances HGF/Met signalling, and high MET, HGF and PREX1 expression associates with reduced survival in lung cancer datasets (HGF cellular source not resolved).", "verbatim_quote": "Data-mining analysis of lung cancer patient datasets revealed a significant correlation between high MET receptor, HGF, and PREX1 expression and reduced patient survival.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "PMID:39751636", "source_type": "pubmed", "title": "Role of the HGF/c-MET pathway in resistance to immune checkpoint inhibitors in advanced non-small cell lung cancer.", "claim_text": "In patients on immune checkpoint inhibitors, plasma HGF varied but active MET in tumour cells did not, which the authors read as MET activation in cancer cells not being the main route of HGF-mediated immunosuppression; the HGF effect is on lymphocytes, not the tumour receiver.", "verbatim_quote": "However, despite variations in HGF levels among patients, the levels of active MET in cancer cells did not differ significantly among patients, implying that MET activation in cancer cells may not be the main mechanism of immunosuppression mediated by HGF in NSCLC.", "verified": true, "circularity": null, "confidence": 0.7}]}, {"symbol": "NRP1", "ensembl_id": "ENSG00000099250", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/HGF", "source_type": "database", "title": "OmniPath ligand-receptor edges for HGF (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "HPA:ENSG00000099250", "source_type": "database", "title": "Human Protein Atlas: NRP1 (neuropilin 1), protein and single cell sections", "claim_text": "Human Protein Atlas places NRP1 protein mainly in capillaries and its RNA enrichment in endothelial cells, with evidence only at transcript level, so as a co-receptor candidate it is not attributable to epithelial or tumour receivers; this weakens the NRP1 member of the programme.", "verbatim_quote": "\"Capillaries\": \"4482766.2\"", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "SDC1", "ensembl_id": "ENSG00000115884", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/HGF", "source_type": "database", "title": "OmniPath ligand-receptor edges for HGF (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:40524253", "source_type": "pubmed", "title": "Cancer-associated fibroblasts promote drug resistance in ALK-driven lung adenocarcinoma cells by upregulating lipid biosynthesis.", "claim_text": "In an scRNA-seq study of ALK-driven lung adenocarcinoma spheroids with CAFs, HGF was the abundant CAF ligand and was predicted to bind MET and SDC1 on tumour cells; the pairing came from a curated ligand-receptor list, so it partly restates the prior, and no atlas or spatial evidence is involved.", "verbatim_quote": "The highly abundant HGF was predicted to bind not only to its cognate receptor MET but also to SDC1 and ST14 (Table 2; Fig. 4A).", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "SDC2", "ensembl_id": "ENSG00000169439", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/HGF", "source_type": "database", "title": "OmniPath ligand-receptor edges for HGF (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_18_nsclc_hgf_met_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "HGF_ligand_receptor_GP persists after compositional conditioning and correlates with invasive_front_emt_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.06 (empirical p=0.0007 at 30.0 um), progression Spearman rho=0.68", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "STAT3", "ensembl_id": "ENSG00000168610", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/HGF", "source_type": "database", "title": "OmniPath ligand-receptor edges for HGF (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 10 directed edges from HGF to the programme receptors; 4 are stimulatory (EGFR, FN1, MET, STAT3) and 4 carry no sign (CD44, NRP1, SDC1, SDC2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "HGF\tMET\tligand_to_receptor\tTrue\tFalse\t64", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "SIGNOR-249450", "source_type": "signor", "title": "SIGNOR 4.0 causal interaction MAPK3 -> STAT3 (PMID:14551213)", "claim_text": "SIGNOR 4.0 records 36 curated directed edges among the programme genes, for example MAPK3 to STAT3 (up-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.", "verbatim_quote": "The hematopoietic-specific Galpha16 protein has recently been shown to mediate receptor-induced activation of the signal transducer and activator of transcription 3 (STAT3)", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000019991+ENSG00000026508+ENSG00000115414", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "HGF, CD44, FN1, MAPK3, NRP1, SDC1, SDC2, STAT3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, High-Quality Pocket, Druggable Family]; AB [Advanced Clinical, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]", "verified": true, "circularity": null, "confidence": 0.5}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

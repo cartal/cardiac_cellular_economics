@@ -1,0 +1,248 @@
+{
+ "adversarial_challenges": [
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "The only CCR7-directed clinical asset on ClinicalTrials.gov, the anti-CCR7 antibody-drug conjugate JBH492, was a first-in-human phase I/Ib study in relapsed or refractory CLL and non-Hodgkin lymphoma and was terminated; a live sweep of ClinicalTrials.gov v2 filtered to terminated, withdrawn and suspended studies returned no CCR7, CCL19, CXCR3, ACKR2, ACKR4, CCR10 or CCRL2 asset in non-small cell lung carcinoma at all. Phase A read the Open Targets finding of zero clinical candidates as a neutral or supporting record (deep_causal_015, marked as support); in fact the one asset that did reach the clinic against this receptor was discontinued, and it was developed on the premise that CCR7 marks a malignant B cell rather than a CD4+ T cell receiver in a lung lymphoid aggregate. There is therefore no clinical tractability precedent for this axis in this indication, and the receptor-side precedent that exists points at a different cell and a different disease.",
+   "severity": "MAJOR",
+   "source_id": "NCT04240704",
+   "verbatim_quote": "Business, strategic, and development considerations and not due to any safety concerns",
+   "source_passage": "ClinicalTrials.gov NCT04240704, official title: A Phase I/Ib Open-label, Multi-center Dose Escalation Study of JBH492 in Patients With Relapsed/Refractory Chronic Lymphocytic Leukemia (CLL) and Non-Hodgkin's Lymphoma (NHL). Overall status: TERMINATED. Why stopped: Business, strategic, and development considerations and not due to any safety concerns. Conditions: Non-Hodgkins Lymphoma; Chronic Lymphocytic Leukemia. Keywords: CLL; NHL; CCR7; JBH492; ADC; Chronic Lymphocytic Leukemia; Non-Hodgkins Lymphoma. Intervention: JBH492 - Anti-CCR7 antibody-drug conjugate (ADC).",
+   "suggested_revision": "Restate the tractability claim as absence of clinical precedent rather than absence of liability, and mark deep_causal_015 as not supporting. If a CCR7-directed intervention is to be proposed for NSCLC lymphoid aggregates, the programme should first show, in NSCLC tissue, that CCR7 surface protein is carried by CD4+ T cells rather than by dendritic cells or tumour cells, because the ADC precedent indicates CCR7 is targetable only where the CCR7+ cell is the intended cell.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_015",
+     "target_source_id": "OpenTargets:ENSG00000172724+ENSG00000144648+ENSG00000129048",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The claim treats zero recorded clinical candidates as a neutral target-level record and is marked as supporting the mechanism, yet it records the absence of any clinical precedence. A live registry sweep shows the one CCR7-directed asset, JBH492, was terminated in a haematological indication, so the clinical record is adverse, not neutral."
+    },
+    {
+     "target_claim_id": "deep_causal_012",
+     "target_source_id": "NCT03932565",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "Phase A calls a single unreported phase 1 CAR-T registration clinical precedent for CCL19 delivery in this indication. No CCL19 or CCR7 intervention in NSCLC has posted safety or efficacy results, so the precedent claim is unsupported."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "The sole registry entry Phase A offers as clinical precedent, NCT03932565, is in overall status UNKNOWN with a last known status of recruiting, a status verified date of 2020-11 and no posted results, and its registered condition is Nectin4-positive advanced malignant solid tumour, not non-small cell lung carcinoma; NSCLC appears only inside the rationale sentence. More seriously, the construct is designed to attack FAP-positive cancer-associated fibroblasts in the stroma, which is the very sender cell the programme asserts supplies CCL19. A therapeutic reading of the programme therefore faces a contradiction that Phase A did not examine: depleting or redirecting immunity against FAP+ fibroblasts would remove the proposed CCL19 source, and immune targeting of FAP-expressing stroma is a recognised on-target off-tumour hazard because FAP is shared with bone marrow stromal cells and multipotent mesenchymal populations.",
+   "severity": "MAJOR",
+   "source_id": "NCT03932565",
+   "verbatim_quote": "in order to target FAP-positive CAFs in the tumor-associated stroma",
+   "source_passage": "ClinicalTrials.gov NCT03932565. Overall status: UNKNOWN. Last known status: RECRUITING. Status verified date: 2020-11. Last update posted: 2020-11-18. Registered conditions: Nectin4-positive Advanced Malignant Solid Tumor. Brief summary: According to the high expression of tumor cell-associated antigen Nectin4 in patients with solid tumors such as non-small cell lung cancer, breast cancer, ovarian cancer, bladder cancer, and pancreatic cancer, and in order to target FAP-positive CAFs in the tumor-associated stroma, the Intravenous minimally invasive surgery combined with intratumoral injection of Nectin4/FAP-targeted fourth-generation CAR-T cells (expressing IL7 and CCL19, or IL12) are used to treat Nectin4-positive advanced malignant solid tumors, maximally eliminating residual cancer cells and preventing recurrence.",
+   "suggested_revision": "Downgrade deep_causal_012 to a registration record with no efficacy or safety readout and mark it as not supporting. Before any intervention is proposed, state explicitly whether the intended manipulation adds CCL19 or removes the fibroblast that makes it, since the only registered construct does both at once, and require a stromal-toxicity assessment for any FAP-directed arm.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_012",
+     "target_source_id": "NCT03932565",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The trial is status UNKNOWN since November 2020, has no results, and is registered for Nectin4-positive solid tumours rather than NSCLC. Its FAP-targeting arm would deplete the proposed fibroblast CCL19 sender, which is the opposite of the programme's premise, yet the claim is marked as support."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand",
+   "description": "CCL21, not CCL19, carries the CCR7 phenotype in the two perturbation experiments Phase A relies on. In the ACKR4 tumour study the reduced tumour growth of ACKR4-deficient mice was shown by neutralisation to be mediated through increased CCL21, while intratumoral CCL19 remained undetectable; in the spatial study of perivascular CCR7+ dendritic cells, Ccl19 deficiency preserved lymphatic-vessel-associated clustering and impaired only the blood-vessel-associated clusters, with lymphatic clusters sitting in regions containing both CCL21 and Ccl19. The programme specifies CCL19 as the sole mediating ligand, and both tests show a second CCR7 ligand that is sufficient where CCL19 is absent. Because the CosMx 960-plex panel reports CCL19 and CCL21 as separate genes, a CCL19-only programme is a modelling choice rather than a demonstrated ligand assignment.",
+   "severity": "MAJOR",
+   "source_id": "PMID:32289156",
+   "verbatim_quote": "Finally, we confirmed that the reduced tumor growth observed in ACKR4-deficient mice was mediated through increased CCL21, as neutralization of CCL21 increased tumor growth to sizes similar to that of WT mice (Fig. 4 I).",
+   "source_passage": "21 led to a significant inhibition of tumor growth compared with MCPala-treated tumors (Fig. 4, E and F). Intratumor CCL21 levels achieved by exogenous dosing were similar to levels seen in Ackr4−/− mice (Fig. 4 G). Furthermore, this was associated with a significant increase in both CD103+ DC and CD172a+ cDC2 abundance in these tumors (Fig. 4 H). Finally, we confirmed that the reduced tumor growth observed in ACKR4-deficient mice was mediated through increased CCL21, as neutralization of CCL21 increased tumor growth to sizes similar to that of WT mice (Fig. 4 I). Thus, increased intratumor availability of CCL21 as a result of ACKR4 deletion directly enhanced accumulation of intratumor DCs.",
+   "suggested_revision": "Re-fit the programme with CCL21 included as a candidate mediating ligand and report whether CCL19 retains an independent spatial association with CD4+ T cell neighbourhoods once CCL21 expression in the same niche is conditioned on. In tissue, a CCL19-specific claim needs CCL19 blockade or Ccl19 deletion with CCL21 intact, as in the blood-vessel versus lymphatic-vessel contrast.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_008",
+     "target_source_id": "PMID:30518137",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The ACKR4 decoy evidence is supported with a fluorescent-ligand method study showing ACKR4 handles both CCL19 and CCL21, which cannot separate the two ligands in tissue; the tumour experiment in PMID:32289156 shows the phenotype runs through CCL21."
+    },
+    {
+     "target_claim_id": "deep_causal_001",
+     "target_source_id": "PMID:41421339",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The fibroblast CCL19 to CCR7 inference rests on a perivascular niche where Ccl19 loss spares lymphatic-vessel clustering, so CCL19 is necessary only in the CCL21-poor compartment and is not the general positioning cue the claim implies."
+    },
+    {
+     "target_claim_id": "deep_lit_001",
+     "target_source_id": "PMID:41421339",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The claim presents fibroblast CCL19 as the positioning cue without conditioning on CCL21, which the same figure panel shows marks the lymphatic compartment of the same tumours."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "Every perturbation-supported CCR7 result Phase A cites attributes the response to the dendritic cell, and an independent 2024 study shows why that matters for the direction of the programme: CCR7 on tumour dendritic cells directs migration out of the tumour to the draining lymph node, and CCR7 expression is coupled to an activation programme enriched in regulatory molecules including PD-L1. The programme specifies CD4+ T cells as the receiver of fibroblast CCL19. If the dominant CCR7-bearing cell in the tumour is a dendritic cell whose CCR7 programme is egress and immunoregulation, then a CCL19-rich perivascular niche is as consistent with holding regulatory antigen-presenting cells in place as with recruiting CD4+ T cells, and co-location of CD4+ conventional T cells and Tregs around CCR7+ dendritic cells is explained by T cells following the dendritic cell rather than by T cells sensing fibroblast CCL19.",
+   "severity": "MAJOR",
+   "source_id": "PMID:38267413",
+   "verbatim_quote": "CCR7 expression is coupled to an activation programme enriched in regulatory molecule expression, including PD-L1.",
+   "source_passage": "Tumour dendritic cells (DCs) internalise antigen and upregulate CCR7, which directs their migration to tumour-draining lymph nodes (dLN). CCR7 expression is coupled to an activation programme enriched in regulatory molecule expression, including PD-L1. However, the spatio-temporal dynamics of CCR7+ DCs in anti-tumour immune responses remain unclear. Here, we use photoconvertible mice to precisely track DC migration. We report that CCR7+ DCs are the dominant DC population that migrat",
+   "suggested_revision": "Either respecify the receiver as the CCR7+ dendritic cell, or test CD4+ T cell receivership directly: conditional Ccr7 deletion restricted to CD4+ T cells, or CD4+ T cell chemotaxis to fibroblast-conditioned medium with CCL19 neutralised, in NSCLC tissue or an orthotopic lung model. A spatial neighbourhood enrichment of CD4+ T cells around CCR7+ dendritic cells should be reported as dendritic-cell-mediated until a CD4-restricted perturbation is available.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_001",
+     "target_source_id": "PMID:41421339",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "The claim's own text states the receiving cell is the dendritic cell and not the CD4 T cell, yet it is marked as supporting a fibroblast to CD4+ T mechanism."
+    },
+    {
+     "target_claim_id": "deep_causal_005",
+     "target_source_id": "PMID:38503922",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "Co-localisation of CCL19+ fibroblasts with CCR7+ LAMP3+ dendritic cells in a stem-immunity hub is correlative, and the claim itself notes dendritic cells are the CCR7+ partner, so it does not support CD4+ T cells as the receiver."
+    },
+    {
+     "target_claim_id": "deep_orth_003",
+     "target_source_id": "PMID:41421339",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "Neighbourhood enrichment of CD4+ conventional T cells and Tregs is measured around CCR7+ dendritic cells, not around CCL19+ fibroblasts, so the CD4+ T cell position is explained by the dendritic cell cluster."
+    },
+    {
+     "target_claim_id": "deep_orth_005",
+     "target_source_id": "PMID:38503922",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "The hub's named T cells are CD8+, with CD4+ cells interacting with dendritic cells, so the claim does not place CD4+ T cells as receivers of fibroblast CCL19 yet is marked as support."
+    }
+   ]
+  },
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "An ectopic CCL19 experiment in a tumour gives the opposite functional result to the gain-of-function claims Phase A relies on. Tumour cells secreting a CCL19-IgG2b fusion accumulated dendritic cells inside the tumour mass, abolished the draining lymph node hypercellularity seen with the parental tumour, and impaired the anti-tumour immune response, so that tumour rejection was hindered rather than helped. This is the mirror image of the reading that fibroblast CCL19 builds a productive lymphoid aggregate: the same chemokine, delivered in the tumour, trapped antigen-presenting cells and blocked priming. The 2024 photoconversion study reinforces the point by showing that tumour-retained CCR7+ dendritic cells progressively lose antigen presentation genes. CCL19 accumulation in a tumour niche is therefore not sign-determined, and the programme's implicit positive sign for the CD4+ T cell compartment is not established.",
+   "severity": "MAJOR",
+   "source_id": "PMID:15147573",
+   "verbatim_quote": "We could demonstrate that overexpression of CCL19-IgG2b in tumour cells retains antigen-presenting cells in the tumour mass and prevents DCs from migrating into draining lymph nodes to present antigens and to activate T cells, resulting in an impaired immune response against the tumour.",
+   "source_passage": "lated from CCL19-IgG2b-secreting tumours when compared to the number of DCs isolated from control parental J558L tumours. While mice bearing the allogeneic parental tumour showed an intense hypercellularity in the draining lymph nodes, no such response could be observed in the draining lymph nodes of mice carrying the CCL19-IgG2b-secreting tumour. We could demonstrate that overexpression of CCL19-IgG2b in tumour cells retains antigen-presenting cells in the tumour mass and prevents DCs from migrating into draining lymph nodes to present antigens and to activate T cells, resulting in an impaired immune response against the tumour.",
+   "suggested_revision": "State the sign of the programme as unresolved and test it directly: measure CD4+ T cell functional state, not only position, in CCL19-high versus CCL19-low lymphoid aggregates of the same NSCLC sections, and report draining lymph node priming as well as intratumoral accumulation. Dose matters here, so a gradient-forming local source should be distinguished from a saturating ectopic source.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_010",
+     "target_source_id": "PMID:40713180",
+     "weakness_type": "opposite_functional_direction",
+     "critique_summary": "Viral overexpression of CCL19 recruiting CAR T cells is a saturating engineered source in an engineered receiver; the ectopic CCL19 precedent shows the same manoeuvre can trap antigen-presenting cells and impair priming, so the gain-of-function result does not generalise to endogenous fibroblast CCL19."
+    },
+    {
+     "target_claim_id": "deep_lit_011",
+     "target_source_id": "PMID:40713180",
+     "weakness_type": "opposite_functional_direction",
+     "critique_summary": "The same preclinical engineered-source test is presented as support for a positive sign without any account of the opposite result obtained when CCL19 is forced into a tumour without a co-delivered CAR T product."
+    },
+    {
+     "target_claim_id": "deep_causal_011",
+     "target_source_id": "PMID:14662845",
+     "weakness_type": "opposite_functional_direction",
+     "critique_summary": "Intratumoral recombinant CCL19 increasing CD4 influx is an exogenous-ligand result from 2003 whose efficacy was shown to depend on IFN-gamma, CXCL9 and CXCL10; it is offered as a CD4 receiver precedent while a contemporaneous ectopic CCL19 study reports impaired immunity."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand",
+   "description": "Five of the six mediating receptors in this programme, ACKR2, ACKR4, CCR10, CCRL2 and CXCR3, enter it only through OmniPath ligand-to-receptor rows, and a 2026 evidence-graded review of tumour tertiary lymphoid structure chemokine organisation states that established pharmacology assigns chemerin rather than CCL19 to CCRL2 and asks for direct CCL19 binding plus CCRL2-specific loss and rescue while controlling for the canonical receptor CCR7. The same review treats ACKR2 as a scavenger of inflammatory CC chemokines and CXCR3 as a CXCL9, CXCL10 and CXCL11 receptor. The scripted prior-recovery claim deep_causal_013 records six stimulatory CCL19 edges to these receptors and is marked as supporting the mechanism, which lets a single prior database carry five receptor memberships that independent pharmacology contradicts. An NSCLC lung adenocarcinoma series moreover found no association for CXCR3 where CCR7 associated with nodal metastasis, so CXCR3 has neither ligand pharmacology nor a disease association in this axis.",
+   "severity": "MAJOR",
+   "source_id": "PMID:43105325",
+   "verbatim_quote": "established pharmacology supports chemerin rather than CCL19 binding to CCRL2 (107, 108); resolution requires direct CCL19 binding plus CCRL2-specific loss/rescue while controlling the canonical receptor CCR7.",
+   "source_passage": "In bladder cancer, IGLL5-high B cells were linked to TLS disruption and reduced immunotherapy responsiveness; the reported IGLL5–endothelial LTβR branch had tumor perturbation support (E3 within the tested model) (110). The proposed homing assignment requires a separate verdict: the study implicated CCL19–CCRL2; established pharmacology supports chemerin rather than CCL19 binding to CCRL2 (107, 108); resolution requires direct CCL19 binding plus CCRL2-specific loss/rescue while controlling the canonical receptor CCR7. This ligand uncertainty does not erase evidence for the downstream IGLL5–LTβR branch.",
+   "suggested_revision": "Reduce the programme's receptor set to CCR7, with ACKR4 retained only as a decoy that shapes the gradient, and drop ACKR2, CCR10, CCRL2 and CXCR3 unless direct CCL19 binding is shown for each. Mark the OmniPath and SIGNOR entries as prior recovery that does not count towards independent support, and report the receptor membership as a prior-mask artefact in the programme description.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OmniPath:interactions/CCL19",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "Six stimulatory CCL19 to receptor edges from one prior database are marked as supporting the mechanism even though the claim text itself says the record is not independent evidence, and independent pharmacology contradicts four of the six assignments."
+    },
+    {
+     "target_claim_id": "deep_lit_014",
+     "target_source_id": "PMID:18497951",
+     "weakness_type": "opposite_functional_direction",
+     "critique_summary": "In lung adenocarcinoma CXCR3 showed no association with nodal metastasis while CCR7 did, and the receptors were scored on tumour cells, so the source supports neither CXCR3 membership nor a CD4+ T cell receiver."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "The orthogonal protein record Phase A cites as supporting a fibroblast CCL19 sender in fact assigns CCL19 protein to immune cells. The Human Protein Atlas core entry for CCL19 gives protein cell-type specific intensities for T-cells, macrophages and B-cells, with no fibroblast entry, and its single-cell RNA group specificity is mural cells, which are pericytes and smooth muscle rather than fibroblasts. Phase A read the record as consistent with a perivascular fibroblast or pericyte-like sender and applied the secreted-ligand asymmetry rule so that no score reduction followed, but the asymmetry rule covers failure to detect a secreted ligand in the sender, not positive detection in competing cell types. Combined with the lung adenocarcinoma immunofluorescence series that attributes CCL19 to dendritic cells and the human spatial data showing CCR7+ dendritic cells themselves express CCL19, the independent cell-type attribution of CCL19 protein in this programme favours haematopoietic and mural cells over the fibroblast.",
+   "severity": "MAJOR",
+   "source_id": "HPA:ENSG00000172724",
+   "verbatim_quote": "\"Protein cell type specific Intensity\": {\"B-cells\": \"28263.2\", \"Macrophages\": \"88645.7\", \"T-cells\": \"110664.7\"}",
+   "source_passage": "Human Protein Atlas core record CCL19 (ENSG00000172724), fields {\"Evidence\": \"Evidence at protein level\", \"Protein tissue specificity\": \"Tissue enriched\", \"Protein tissue specific Intensity\": {\"lymphoid tissue\": \"20287.4\"}, \"Protein cell type specific Intensity\": {\"B-cells\": \"28263.2\", \"Macrophages\": \"88645.7\", \"T-cells\": \"110664.7\"}, \"RNA single cell type group specific nCPM\": {\"Mural cells\": \"235.9\"}, \"Secretome location\": \"Secreted to blood\"}",
+   "suggested_revision": "Rewrite deep_orth_008 as neutral or adverse on sender attribution and apply the secreted-ligand asymmetry only to the absence of fibroblast signal, not to the presence of signal in T cells, macrophages, B cells and mural cells. Sender attribution in the CosMx data should be checked by scoring CCL19 transcript counts per annotated cell with a pericyte and mural label separated from the fibroblast label, since the 960-plex annotation may merge them.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_orth_008",
+     "target_source_id": "HPA:ENSG00000172724",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "The cited HPA fields place CCL19 protein in T cells, macrophages and B cells and its single-cell RNA specificity in mural cells, none of which is a fibroblast, yet the claim is marked as supporting a fibroblast sender under a protein-asymmetry rule that does not apply to positive signal in competing cells."
+    },
+    {
+     "target_claim_id": "deep_causal_003",
+     "target_source_id": "PMID:41421339",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "Human CCR7+ dendritic cells expressing CCL19 is a competing sender inside the same niche, and taken with the HPA cell-type intensities the fibroblast-only sender assignment has no independent protein support."
+    }
+   ]
+  },
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "The sender label in this programme is the undifferentiated category Fibroblast, whereas NSCLC fibroblasts are a heterogeneous set of subpopulations whose spatial positions have opposite immune consequences. Single-cell and multiplexed immunohistochemistry work in human NSCLC distinguishes adventitial, alveolar and myofibroblast populations with divergent prognostic associations, notes that multiple CAF targeting strategies have failed in the clinic, and concludes that subpopulations both promote and suppress tumour progression; a separate NSCLC spatial study ties POSTN+ CAFs to immune suppression and poor prognosis, and a preprint reports two lung CAF populations associated with T cell exclusion. The CCL19+ fibroblastic reticular cell that organises T cell environments is one minority subset of this compartment. A programme that assigns CCL19 to Fibroblast as a whole therefore risks averaging a T cell-organising reticular cell together with T cell-excluding CAFs in the same spatial niche, which would blur both the sender identity and the sign.",
+   "severity": "MINOR",
+   "source_id": "PMID:36720863",
+   "verbatim_quote": "However, multiple CAF targeting strategies have failed in the clinic2,3, and it is increasingly clear that CAFs play an important but context-dependent role in cancer, with subpopulations capable of both promoting and suppressing tumour progression4–6.",
+   "source_passage": "Cancer-associated fibroblasts (CAFs) are a prominent component of solid tumours, associated with poor prognosis in a wide range of cancer types1. Multiple studies have shown their positive influence on tumour progression: promoting metastasis, immune evasion and therapy resistance, making them an attractive therapeutic target. However, multiple CAF targeting strategies have failed in the clinic2,3, and it is increasingly clear that CAFs play an important but context-dependent role in cancer, with subpopulations capable of both promoting and suppressing tumour progression4–6. This suggests that a more nuanced understanding of fibroblast heterogeneity and biology is required if CAF targeting is to become an effective part of cancer therapy.",
+   "suggested_revision": "Re-annotate the sender compartment into fibroblast subsets before scoring the programme, and report the proportion of CCL19 counts carried by a reticular or adventitial subset as against POSTN+ or myofibroblast subsets within the same lymphoid aggregate niche. If the CosMx panel cannot separate these subsets, say so as a limitation on sender resolution rather than treating Fibroblast as a single sender.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_005",
+     "target_source_id": "PMID:39566495",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "The fibroblastic reticular cell shown to organise T cell environments is a defined minority subset, and the ablation targeted FRC precursors rather than CCL19, so the claim does not license Fibroblast as a whole as the CCL19 sender."
+    },
+    {
+     "target_claim_id": "deep_orth_004",
+     "target_source_id": "PMID:39566495",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "The same abstract-depth source is reused as orthogonal module recurrence; it places FRCs at the centre of tertiary lymphoid structures but does not show that the broader fibroblast compartment in these niches behaves the same way."
+    }
+   ]
+  }
+ ],
+ "direction_corrections": {
+  "deep_lit_001": "Its own text states that the receiving cell is the dendritic cell and not the CD4 T cell, which contradicts the specified CD4+T receiver, yet the claim is left as support.",
+  "deep_lit_003": "The claim reports co-localisation of CCL19+ fibroblasts with CCR7+ LAMP3+ dendritic cells and says plainly that this is not a recruitment test, so it supports neither the CD4+T receiver nor a directed effect.",
+  "deep_causal_001": "The claim text says the responding CCR7+ cell in this study is the dendritic cell and not a CD4+ T cell, which contradicts the specified receiver.",
+  "deep_causal_005": "The claim names dendritic cells as the CCR7+ partner of the CCL19+ fibroblasts and describes the evidence as correlative, so it does not support a fibroblast to CD4+T edge.",
+  "deep_causal_012": "The claim says the registry entry carries no safety or efficacy data and the trial is status unknown with no results, so it records absence of clinical evidence rather than support.",
+  "deep_causal_015": "The claim records that none of the programme genes has a clinical candidate and that there is no clinical precedence in this indication, which is a null finding marked as support.",
+  "deep_orth_001": "The claim states that the receiver shown is the CCR7+ dendritic cell and not the CD4+ T cell, contradicting the specified receiver while marked as support.",
+  "deep_orth_005": "The T cells named in the hub are CD8+, with CD4+ cells interacting with dendritic cells, so the claim does not support a CD4+T receiver of fibroblast CCL19.",
+  "deep_orth_008": "The cited Human Protein Atlas fields put CCL19 protein in T cells, macrophages and B cells and its single-cell RNA specificity in mural cells, none of which is the specified fibroblast sender, so the record contradicts rather than supports sender attribution."
+ },
+ "status": "complete",
+ "agent_audit_trail": {
+  "agent_role": "adversarial_cross_examiner",
+  "conversation_id": "20_nsclc_ccl19_ccr7_gp_B",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+  "queries_executed": [
+   "ClinicalTrials.gov v2 query.term=CCL19 with filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=CCR7 with filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=CXCR3 with filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=ACKR4 with filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 query.term=IL7 CCL19 CAR-T (all statuses)",
+   "ClinicalTrials.gov v2 query.term=CCL19 CAR T (all statuses)",
+   "ClinicalTrials.gov v2 query.term=FAP CAR-T (all statuses)",
+   "ClinicalTrials.gov v2 full records NCT04240704 and NCT03932565",
+   "passages.py search 'CCL19 recruits regulatory T cells immunosuppression'",
+   "passages.py search 'CCR7 regulatory T cell tumor draining lymph node tolerance'",
+   "passages.py search 'CCL19 no effect T cell infiltration'",
+   "passages.py search 'fibroblast CCL19 lost tumor progression poor prognosis'",
+   "passages.py search 'ectopic CCL19 impairs alloimmune response retains antigen presenting cells'",
+   "passages.py search 'CCR7 dendritic cells migrate out of tumour to draining lymph node PD-L1 regulatory'",
+   "passages.py search 'CAF targeting strategies have failed in the clinic context dependent'"
+  ],
+  "era_strata": {
+   "2024_2026": 2,
+   "2019_2023": 1,
+   "pre_2019": 3
+  },
+  "claims_returned": 8,
+  "claims_rejected_by_self": 2,
+  "notes": "Live ClinicalTrials.gov v2 sweep filtered to terminated, withdrawn and suspended returned no trial of CCL19, CCR7, CXCR3, ACKR2, ACKR4, CCR10 or CCRL2 in non-small cell lung carcinoma; the only CCR7-directed asset in the registry, the anti-CCR7 ADC JBH492 (NCT04240704), was terminated in CLL and non-Hodgkin lymphoma for stated business reasons. No terminated or withdrawn CCL19 CAR-T trial exists either: the CD19 CAR-T constructs co-expressing IL7 and CCL19 are in B-cell lymphoma and one has completed, and the one solid-tumour construct (NCT03932565) is status unknown since November 2020 with no results. Two candidate challenges were dropped for want of an exact quote: a prospective analysis of CCR7 blockade impairing CD4 T cell priming in an NSCLC model, for which no primary source was found, and a quantitative CPTAC or PaxDb protein check of CCL19 in NSCLC stroma, which the network policy refuses (gap, not a negative result). No tool was refused by permissions. Severities are capped at MAJOR because none of the retrieved evidence refutes the existence of a CCL19 to CCR7 edge in NSCLC lymphoid aggregates; what it refutes is the CD4+ T cell receiver assignment, the CCL19-only ligand assignment and the five non-CCR7 receptor memberships."
+ }
+}

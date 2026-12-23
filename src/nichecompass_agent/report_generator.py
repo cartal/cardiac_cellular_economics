@@ -21,9 +21,9 @@ from pathlib import Path
 from nichecompass_agent.schemas import HierarchicalDossier, Verdict
 
 VERDICT_BADGE_STYLES: dict[Verdict, tuple[str, str]] = {
-    Verdict.PROMOTE: ("#14533A", "#E6F4EE"),
-    Verdict.REVISE: ("#8A5A00", "#FDF4E3"),
-    Verdict.REJECT: ("#8B1E1E", "#FCEAEA"),
+    Verdict.PROMOTE: ("#1F2B34", "#E7EBEC"),
+    Verdict.REVISE: ("#6B5A38", "#EFEBE1"),
+    Verdict.REJECT: ("#6E382E", "#F0E6E3"),
 }
 
 
@@ -179,7 +179,7 @@ def render_html_report(
         <div class="evidence-card">
           <div class="card-header">
             <strong>{_esc(c.title or c.source_id)}</strong>
-            {_badge(c.source_type.upper(), "#1E3A5F", "#DCE6F2")}
+            {_badge(c.source_type.upper(), "#33454F", "#E4E8E7")}
           </div>
           <p>{_esc(c.claim_text)}</p>
           <p class="quote-box"><code>{_esc(c.source_id)}</code> (verified={c.verified_substring}, confidence={c.confidence:.2f}):
@@ -193,9 +193,9 @@ def render_html_report(
     adv_cards: list[str] = []
     for ch in dossier.adversarial_challenges:
         sev_colour = {
-            "CRITICAL": ("#8B1E1E", "#FCEAEA"),
-            "MAJOR": ("#8A5A00", "#FDF4E3"),
-            "MINOR": ("#334E68", "#EDF2F7"),
+            "CRITICAL": ("#6E382E", "#F0E6E3"),
+            "MAJOR": ("#6B5A38", "#EFEBE1"),
+            "MINOR": ("#33454F", "#E4E8E7"),
         }[ch.severity.value]
         adv_cards.append(
             f"""
@@ -230,15 +230,15 @@ def render_html_report(
   <title>NicheCompass Target Hypothesis Explorer: {_esc(q.programme_name)}</title>
   <style>
     :root {{
-      --bg: #f4f7fa;
-      --surface: #ffffff;
-      --border: #d5dfe8;
-      --ink: #102a43;
-      --muted: #486581;
-      --accent: #2e7d9a;
-      --accent-soft: #eaf5f9;
-      --green: #14533a;
-      --green-soft: #e6f4ee;
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
     }}
     * {{ box-sizing: border-box; }}
     body {{
@@ -246,17 +246,16 @@ def render_html_report(
       padding: 24px;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
       line-height: 1.5;
     }}
     .container {{ max-width: 1420px; margin: 0 auto; }}
     .hero {{
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 2px;
       padding: 22px 26px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(16, 42, 67, 0.05);
     }}
     .hero-top {{
       display: flex;
@@ -276,9 +275,9 @@ def render_html_report(
       margin-top: 16px;
     }}
     .kpi {{
-      background: #f8fafc;
+      background: #F2F3F0;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 2px;
       padding: 10px 14px;
     }}
     .kpi-label {{ font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
@@ -294,7 +293,7 @@ def render_html_report(
       background: var(--surface);
       color: var(--muted);
       padding: 9px 16px;
-      border-radius: 999px;
+      border-radius: 2px;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
@@ -303,7 +302,7 @@ def render_html_report(
     .tab-btn:hover {{ border-color: var(--accent); color: var(--ink); }}
     .tab-btn.active {{
       background: var(--accent);
-      color: #ffffff;
+      color: #FAFAF8;
       border-color: var(--accent);
     }}
     .tab-panel {{ display: none; }}
@@ -311,16 +310,15 @@ def render_html_report(
     .section-card {{
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 2px;
       padding: 20px 24px;
       margin-bottom: 18px;
-      box-shadow: 0 1px 4px rgba(16, 42, 67, 0.03);
     }}
     .figure-wrap svg {{ width: 100%; height: auto; display: block; }}
     .badge {{
       display: inline-block;
       padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: 2px;
       font-size: 0.76rem;
       font-weight: 700;
       white-space: nowrap;
@@ -335,15 +333,15 @@ def render_html_report(
     .controls input[type="search"] {{
       padding: 8px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 2px;
       min-width: 240px;
       font-size: 0.9rem;
     }}
     .filter-btn {{
       padding: 6px 12px;
       border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 8px;
+      background: #F2F3F0;
+      border-radius: 2px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
@@ -351,7 +349,7 @@ def render_html_report(
     }}
     .filter-btn.active {{
       background: var(--ink);
-      color: #ffffff;
+      color: #FAFAF8;
       border-color: var(--ink);
     }}
     .explorer-grid {{
@@ -367,25 +365,25 @@ def render_html_report(
     th, td {{
       text-align: left;
       padding: 9px 10px;
-      border-bottom: 1px solid #e6edf3;
+      border-bottom: 1px solid #E4E8E7;
       vertical-align: top;
     }}
-    th {{ background: #f1f5f9; font-weight: 600; }}
+    th {{ background: #E4E8E7; font-weight: 600; }}
     tr.gene-row {{ cursor: pointer; transition: background 0.12s ease; }}
     tr.gene-row:hover {{ background: var(--accent-soft); }}
-    tr.gene-row.selected {{ background: #dceff7; }}
+    tr.gene-row.selected {{ background: #E4E8E7; }}
     .detail-drawer {{
-      background: #f9fbfd;
+      background: #F2F3F0;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 2px;
       padding: 18px 20px;
       position: sticky;
       top: 16px;
     }}
     .evidence-card {{
-      background: #ffffff;
+      background: #FAFAF8;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 2px;
       padding: 12px 14px;
       margin-top: 10px;
     }}
@@ -395,23 +393,23 @@ def render_html_report(
       gap: 14px;
     }}
     .adv-card {{
-      background: #fffdf7;
-      border: 1px solid #e6c67c;
-      border-radius: 10px;
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
       padding: 14px 16px;
     }}
     .quote-box {{
-      background: #f8fafc;
+      background: #F2F3F0;
       border-left: 3px solid var(--accent);
       padding: 8px 12px;
       font-size: 0.85rem;
-      color: #334e68;
+      color: #33454F;
       margin: 8px 0;
     }}
     details.cell-card {{
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 2px;
       margin-bottom: 12px;
       overflow: hidden;
     }}
@@ -421,15 +419,15 @@ def render_html_report(
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #f8fafc;
+      background: #F2F3F0;
     }}
     .card-body {{ padding: 14px 18px; }}
     .programme-card {{
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 2px;
       padding: 14px;
       margin-top: 12px;
-      background: #fcfdff;
+      background: #FAFAF8;
     }}
     .card-header {{
       display: flex;
@@ -440,10 +438,10 @@ def render_html_report(
     }}
     .quote-list {{ margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }}
     .quote-list li {{ margin-bottom: 8px; }}
-    .quote-inline {{ color: #334e68; font-style: italic; font-size: 0.83rem; }}
+    .quote-inline {{ color: #33454F; font-style: italic; font-size: 0.83rem; }}
     .reason {{ color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }}
     .small-note {{ font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }}
-    code {{ background: #eef2f6; padding: 1px 5px; border-radius: 4px; font-size: 0.84em; }}
+    code {{ background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }}
   </style>
 </head>
 <body>
@@ -614,20 +612,20 @@ def render_html_report(
         return;
       }}
       const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
-        ? badgeHtml("DE_NOVO_UNMASKED", "#0F422D", "#D7F0E5")
-        : badgeHtml("PRIOR_MASKED", "#1E3A5F", "#DCE6F2");
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
 
       const claimsHtml = gene.claims.map(c => `
         <div class="evidence-card">
           <div class="card-header">
             <strong>${{escapeHtml(c.title || c.source_id)}}</strong>
-            ${{badgeHtml(c.source_type.toUpperCase(), "#1E3A5F", "#DCE6F2")}}
+            ${{badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}}
           </div>
           <p class="small-note" style="margin-bottom:6px;">
             <code>${{escapeHtml(c.source_id)}}</code> &nbsp;|&nbsp;
             verified=<strong>${{c.verified}}</strong> &nbsp;|&nbsp;
             confidence=${{c.confidence}}
-            ${{c.circularity ? ` &nbsp;|&nbsp; ${{badgeHtml(c.circularity, "#8A5A00", "#FDF4E3")}}` : ""}}
+            ${{c.circularity ? ` &nbsp;|&nbsp; ${{badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}}` : ""}}
           </p>
           <p style="margin:4px 0;">${{escapeHtml(c.claim_text)}}</p>
           <p class="quote-box">&ldquo;${{escapeHtml(c.verbatim_quote)}}&rdquo;</p>
@@ -658,13 +656,13 @@ def render_html_report(
 
       tbody.innerHTML = filtered.map(g => {{
         const provBadge = g.provenance === "DE_NOVO_UNMASKED"
-          ? badgeHtml("DE_NOVO", "#0F422D", "#D7F0E5")
-          : badgeHtml("PRIOR_MASKED", "#1E3A5F", "#DCE6F2");
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
         const vBadge = g.verdict === "PROMOTE"
-          ? badgeHtml("PROMOTE", "#14533A", "#E6F4EE")
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
           : g.verdict === "REJECT"
-          ? badgeHtml("REJECT", "#8B1E1E", "#FCEAEA")
-          : badgeHtml("REVISE", "#8A5A00", "#FDF4E3");
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
         const sel = g.symbol === selectedSymbol ? "selected" : "";
         return `
           <tr class="gene-row ${{sel}}" data-symbol="${{escapeHtml(g.symbol)}}">

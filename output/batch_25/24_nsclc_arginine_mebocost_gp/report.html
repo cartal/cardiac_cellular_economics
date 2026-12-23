@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: L-Arginine_metabolite_enzyme_sensor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: L-Arginine_metabolite_enzyme_sensor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Macrophage</code> &rarr;
+            <code>ADPRH, ASL / </code> &rarr;
+            <code>CD8+T</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> non-small cell lung carcinoma (<code>EFO:0003060</code>, <code>MONDO:0005233</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">8 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">8 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>8b5065c9c9404d...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (8 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (8)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: L-Arginine_metabolite_enzyme_sensor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: 10- Lymphoid rich stroma   |   Indication: non-small cell lung carcinoma (EFO:0003060 | MONDO:0005233)   |   Spec SHA-256: 8b5065c9c940</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Macrophage (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">CD8+T (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Macrophage</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">ADPRH</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="421"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="440.55">ASL</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">ADPRH, ASL -&gt; Receptor</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: A live</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  ClinicalTrials.gov v2 sweep of this</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  indication returns no trial in any ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] spatial or functional contradiction:</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  One of the two mediating enzymes the</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  programme names, ADPRH, cannot alter the ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">CD8+T</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="940" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="982.0" y="365.025">AVPR2</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1032" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1074.0" y="365.025">GPRC6A</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1124" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1166.0" y="365.025">SLC38A4</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1216" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1258.0" y="365.025">SLC7A1</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="940" y="382"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="982.0" y="399.025">SLC7A2</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1032" y="382"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1074.0" y="399.025">SLC7A3</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (5_to_10 donors): Niche-DE=0.91 (p=0.0016), Progression rho=0.62 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (8)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: 10- Lymphoid rich stroma <code>nanostring_cosmx_human_nsclc_10_lymphoid_rich_stroma</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_24_nsclc_arginine_mebocost_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=0.91 (empirical p=0.0016 at 30.0 um), progression Spearman rho=0.62&rdquo;</li><li><code>PMID:26449889</code> (verified=True): &ldquo;When hCAT-1 induction was suppressed via siRNA transfection, arginine uptake, and cellular proliferation were impaired.&rdquo;</li><li><code>PMID:38581685</code> (verified=True): &ldquo;Community C6:macrophages and T cells was characterized by increased densities of several CD4 and CD8 T-cell populations relative to other communities, including cytotoxic CD8 T cells and CD8 T resident memory (Trm) cells; however, enrichment of CD163− and CD163+CD206+ macrophage populations distinguished C6:macrophages and T cells from C2:T-cell enriched (Supplementary Fig.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Macrophage</strong> <code>CL:0000235</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (ADPRH, ASL) adjacent to CD8+T.</p>
+                <ul class="quote-list"><li><code>PMID:36377658</code> <span class="tag-ok">verified=True</span>: &ldquo;Here, we showed that neutrophil lineage cells and not monocytes or macrophages expressed ARG1 in human non–small cell lung cancer (NSCLC).&rdquo;</li><li><code>PMID:41847865</code> <span class="tag-ok">verified=True</span>: &ldquo;In our lung tumor growth models, IL-9–driven ARG1 expression in lung macrophages reduced both environmental and intracellular arginine levels while significantly increasing polyamine concentrations across extracellular and intracellular compartments.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>CD8+T</strong> <code>CL:0000625</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing  with intrinsic L-Arginine_metabolite_enzyme_sensor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:36377658</code> <span class="tag-ok">verified=True</span>: &ldquo;Here, we showed that neutrophil lineage cells and not monocytes or macrophages expressed ARG1 in human non–small cell lung cancer (NSCLC).&rdquo;</li><li><code>PMID:34367736</code> <span class="tag-ok">verified=True</span>: &ldquo;Total or myeloid-specific Arg1 deficiency improves antigen-specific T-cells proliferation in 3LL-tumor-bearing mice.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: L-Arginine_metabolite_enzyme_sensor_GP <code>metabolite_enzyme_sensor_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>ADPRH</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:32092898, verified=True] &ldquo;ADP-ribosylarginine hydrolase 1 (ARH1) catalyzes the cleavage of the ADP-ribose-arginine bond, regenerating (arginine)protein.&rdquo;</span></li><li><strong>ASL</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:28791021, verified=True] &ldquo;While ASS was not expressed in relevant amounts in activated T cells, when extracellular arginine was not limiting (i.e., at a supraphysiological concentration of 1,000 µM), it was induced upon reduction of arginine, reaching a maximal expression at 20 µM arginine.&rdquo;</span></li><li><strong>AVPR2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000126895, verified=True] &ldquo;tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=13&rdquo;</span></li><li><strong>GPRC6A</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000144843+ENSG00000126522+ENSG00000173612, verified=True] &ldquo;tractability SM [Structure with Ligand]; PR [Half-life Data]&rdquo;</span></li><li><strong>SLC38A4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000144843+ENSG00000126522+ENSG00000173612, verified=True] &ldquo;tractability SM [Structure with Ligand]; PR [Half-life Data]&rdquo;</span></li><li><strong>SLC7A1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:26449889, verified=True] &ldquo;When hCAT-1 induction was suppressed via siRNA transfection, arginine uptake, and cellular proliferation were impaired.&rdquo;</span></li><li><strong>SLC7A2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000144843+ENSG00000126522+ENSG00000173612, verified=True] &ldquo;tractability SM [Structure with Ligand]; PR [Half-life Data]&rdquo;</span></li><li><strong>SLC7A3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000144843+ENSG00000126522+ENSG00000173612, verified=True] &ldquo;tractability SM [Structure with Ligand]; PR [Half-life Data]&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>PMID:34344457</code> <span class="tag-ok">verified=True</span>: &ldquo;ARG2 expression by stroma fibroblasts (CAFs) was related to low TIL density.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (8 genes):</strong> ADPRH, ASL, AVPR2, GPRC6A, SLC38A4, SLC7A1, SLC7A2, SLC7A3</p>
+        <p><strong>Protein Asymmetric Boost:</strong> False &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core data (proteinatlas.org, retrieved 2026-12-22) give partial protein-level support at best. ASL and ADPRH have approved or enhanced antibody records and are broadly detected, but ASL lung enrichment is alveolar type 2 cells and neither is macrophage-specific. SLC7A1 is detected in many cell types and in immune cells at low specificity; SLC7A2, SLC7A3, SLC38A4 and GPRC6A are not detected in blood immune cells, and AVPR2 has no protein evidence in tissue. CPTAC and PaxDb are not reachable and are reported as a gap, not a negative. The asymmetric weighting for secreted ligands does not apply: the signal is a metabolite made by intracellular enzymes, so absence of secreted-protein evidence is not scored down, but the enzyme-level evidence is still non-specific. Atlas recurrence: NSCLC spatial and single-cell atlases show macrophage and CD8 T cell communities, but ARG1-type arginine catabolism maps to neutrophils, and no atlas retrieved reports macrophage ASL or ADPRH.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatial Architecture of Myeloid and T Cells Orchestrates Immune Evasion and Clinical Outcome in Lung Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In an imaging mass cytometry atlas of NSCLC, a spatial community of macrophages together with cytotoxic and resident-memory CD8 T cells recurs in LUAD tumours, so the sender-receiver pairing of the programme has spatial precedent, although no arginine measurement was made.</p>
+          <p class="quote-box"><code>PMID:38581685</code> (verified=True, confidence=0.60):
+          &ldquo;Community C6:macrophages and T cells was characterized by increased densities of several CD4 and CD8 T-cell populations relative to other communities, including cytotoxic CD8 T cells and CD8 T resident memory (Trm) cells; however, enrichment of CD163− and CD163+CD206+ macrophage populations distinguished C6:macrophages and T cells from C2:T-cell enriched (Supplementary Fig.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Phenotypic characterization of spatial immune infiltration niches in non-small cell lung cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In GeoMx spatial profiling of NSCLC, ARG1 tracks the granulocyte marker CD66b and not CD3, so the arginine-catabolising signal in lung stroma is attributed to granulocytes rather than macrophages, which argues against macrophage-centred attribution.</p>
+          <p class="quote-box"><code>PMID:37139184</code> (verified=True, confidence=0.60):
+          &ldquo;ARG1 and CD66b were poorly correlated with CD3 (Figure 4C) but clustered with FoxP3.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Annexin A2/TLR2/MYD88 pathway induces arginase 1 expression in tumor-associated neutrophils.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In human NSCLC tissue ARG1 is restricted to neutrophil-lineage cells, excluding monocytes and macrophages as the source of arginase-mediated arginine depletion; this contradicts macrophage attribution for the extracellular arginine pool.</p>
+          <p class="quote-box"><code>PMID:36377658</code> (verified=True, confidence=0.70):
+          &ldquo;This study clearly illustrates that ARG1 in human NSCLC is mainly restricted to cells of the neutrophil lineage while excluding a role for ARG1 in the mediation of monocyte and macrophage immunosuppression.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Suppression of Myeloid Cell Arginase Activity leads to Therapeutic Response in a NSCLC Mouse Model by Activating Anti-Tumor Immunity.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Reanalysis of a published patient lung-tumour single-cell dataset found very little ARG1 and broad ARG2 across cell types; no ASL or ADPRH macrophage signal was reported, so the single-cell atlas does not recover the arginine enzyme module in macrophages.</p>
+          <p class="quote-box"><code>PMID:30728077</code> (verified=True, confidence=0.55):
+          &ldquo;Single cell RNA-Seq of patient lung tumors showed very little ARG1 in general and was elevated mainly in B cells, myeloid cells or minor group of T cells in the tumor, while ARG2 was expressed across several cell types both in normal tissue and tumors [42].&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Macrophage-intrinsic and IL-9-dependent arginine metabolism promotes lung tumor growth.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In mouse lung tumour models macrophage ARG1 lowered environmental arginine and raised polyamines, giving mouse support that lung macrophages are an arginine sink, via ARG1 and not ASL or ADPRH; T-cell readouts were not shown to mediate the effect.</p>
+          <p class="quote-box"><code>PMID:41847865</code> (verified=True, confidence=0.50):
+          &ldquo;In our lung tumor growth models, IL-9–driven ARG1 expression in lung macrophages reduced both environmental and intracellular arginine levels while significantly increasing polyamine concentrations across extracellular and intracellular compartments.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Induced arginine transport via cationic amino acid transporter-1 is necessary for human T-cell proliferation.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Primary human CD8 T cells upregulate SLC7A1 (hCAT-1) on activation and SLC7A1 knockdown impairs arginine uptake and proliferation (functional evidence for the receiver transporter; abstract only; says nothing for SLC7A2, SLC7A3, SLC38A4, GPRC6A or AVPR2).</p>
+          <p class="quote-box"><code>PMID:26449889</code> (verified=True, confidence=0.60):
+          &ldquo;Both naïve and memory CD4(+) T cells as well as CD8(+) T cells specifically upregulated the human cationic amino acid transporter-1 (hCAT-1), with an enhanced and persistent expression under arginine starvation.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core record for ASL (proteinatlas.org/ENSG00000126522.json, retrieved 2026-12-22)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>HPA reports ASL protein by antibody (enhanced IHC reliability, cytosolic), but its tissue-enriched single-cell signal in lung is alveolar type 2 cells, with no macrophage enrichment; protein presence is therefore ubiquitous and not evidence of macrophage-specific ASL as a sender signal. Absent protein for a metabolite sensor sender is not a veto, but this record is neutral-to-adverse on attribution.</p>
+          <p class="quote-box"><code>HPA:ENSG00000126522</code> (verified=True, confidence=0.40):
+          &ldquo;&quot;RNA tissue cell type enrichment&quot;:[&quot;Kidney - Proximal tubular cells&quot;,&quot;Lung - Alveolar cells type 2&quot;]&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core record for ADPRH (proteinatlas.org/ENSG00000144843.json, retrieved 2026-12-22)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>HPA lists ADPRH protein as detected in all tissues with approved IHC antibody reliability, nuclear in location, and lists spleen macrophages among its enriched cell types; this shows macrophage expression is possible but the protein is intracellular and not shown to alter free arginine.</p>
+          <p class="quote-box"><code>HPA:ENSG00000144843</code> (verified=True, confidence=0.35):
+          &ldquo;&quot;RNA tissue cell type enrichment&quot;:[&quot;Adipose subcutaneous - Endothelial cells&quot;,&quot;Breast - Endothelial cells&quot;,&quot;Spleen - Macrophages&quot;]&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core record for SLC7A1 (proteinatlas.org/ENSG00000139514.json, retrieved 2026-12-22)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>HPA core data show SLC7A1 transcript in blood immune cells with low specificity and protein detected in many cell types (HPA evidence field itself is transcript level), consistent with a widely used receiver transporter in T cells; CPTAC and PaxDb were unavailable, so protein-level confirmation in CD8 T cells is a gap.</p>
+          <p class="quote-box"><code>HPA:ENSG00000139514</code> (verified=True, confidence=0.40):
+          &ldquo;&quot;RNA blood cell specificity&quot;:&quot;Low immune cell specificity&quot;,&quot;RNA blood cell distribution&quot;:&quot;Detected in some&quot;&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core record for SLC7A2 (proteinatlas.org/ENSG00000003989.json, retrieved 2026-12-22)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>HPA reports SLC7A2 not detected in immune cells (blood cell transcript data), with a single-antibody record without IHC reliability grade, so SLC7A2 is unlikely to be the T-cell arginine route in this programme; the same blood-cell calls apply to SLC7A3, SLC38A4 and GPRC6A in their own HPA records.</p>
+          <p class="quote-box"><code>HPA:ENSG00000003989</code> (verified=True, confidence=0.45):
+          &ldquo;&quot;RNA blood cell specificity&quot;:&quot;Not detected in immune cells&quot;,&quot;RNA blood cell distribution&quot;:&quot;Not detected&quot;&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>A live ClinicalTrials.gov v2 sweep of this indication returns no trial in any status that perturbs ADPRH, ASL or a cationic amino acid transporter, so the specified axis has never been tested as such; the matched trials test a drug class acting on the whole-body arginine pool. They run in both directions, and neither direction helps the programme. Against arginine availability: pegzilarginase plus pembrolizumab in extensive-disease small cell lung cancer (NCT03371979, phase 1/2, 42 enrolled) was terminated with the stop reason quoted here, which is a data-monitoring halt rather than an accrual or business decision, although the registry does not say whether toxicity or futility drove it and records that no efficacy analyses were performed; NCT01266018 (ADI-PEG 20 in relapsed small cell lung cancer) states &#x27;Lack of efficacy in Cohort 2; slow enrollment in Cohort 1&#x27;, which is part futility and part accrual and is in small cell, not non-small cell, disease; NCT05616624 (ADI-PEG 20 plus gemcitabine and docetaxel, non-small cell and small cell) was terminated with &#x27;Polaris has decided to close to accrual due to low enrollment&#x27; and NCT03498222 (ADI-PEG 20 with atezolizumab, pemetrexed and carboplatin in non-small cell lung carcinoma) was withdrawn at zero enrolment with &#x27;Funder and IMP manufacturer withdrew support&#x27;: both are business or accrual reasons that carry no biological information whatever. In the programme&#x27;s own direction, arginase inhibition raises arginine, and that has been taken to completion: NCT02903914 (INCB001158 alone and with pembrolizumab) ran a non-small cell lung carcinoma monotherapy cohort and a non-small cell lung carcinoma pembrolizumab cohort and is recorded as completed, and its publication reports a dose-dependent rise in plasma arginine with no attributable gene-expression change or immune activation in the tumour microenvironment. The second INCB001158 lung-eligible study, NCT03361228 (plus epacadostat, solid tumours, 5 enrolled), was terminated early &#x27;based on emerging data with epacadostat and pembrolizumab&#x27;, a strategy decision about a different drug. The registry therefore supplies no positive precedent for raising arginine in this indication and one completed null, while the stopped depletion trials stopped mostly for funding, accrual or strategy.</p>
+              <p class="quote-box"><code>NCT03371979</code> (verified=True):
+              &ldquo;halted early based on ongoing data monitoring&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Drop any implied therapeutic read-out from the registry. If a clinical frame is wanted, state plainly that the only completed clinical test in the programme&#x27;s own direction (arginase inhibition, with non-small cell lung carcinoma cohorts in NCT02903914) raised plasma arginine without detectable immune activation, that the stopped lung trials test the opposite direction and stopped mostly for funding, accrual or strategy, and that no trial has perturbed ADPRH, ASL or a cationic amino acid transporter. Pre-register the axis as a biomarker hypothesis, testable by paired spatial metabolomics and CosMx on the same resected non-small cell lung carcinoma sections, rather than as a tractable target.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>One of the two mediating enzymes the programme names, ADPRH, cannot alter the free L-arginine pool at all. Its documented reaction is hydrolysis of the ADP-ribose bond to an arginine residue that stays within an acceptor protein, so the arginine it &#x27;regenerates&#x27; is peptide-bound and never becomes an extracellular metabolite that a cationic amino acid transporter could import. ADPRH is in the programme because MEBOCOST&#x27;s enzyme-to-metabolite table keys on the string L-arginine in the reaction annotation, which is a prior-mask artefact rather than a biochemical route from macrophage to CD8+ T cell. The literature and causal workers noticed this and marked their ADPRH claims as non-supporting, while the orthogonal worker counted an ADPRH protein-expression record as support; ADPRH nonetheless remains half of the specified sender signal, so the programme as written rests on a single enzyme (ASL) that was never perturbed in any retrieved study.</p>
+              <p class="quote-box"><code>PMID:32092898</code> (verified=True):
+              &ldquo;ADP-ribosylarginine hydrolase 1 (ARH1) catalyzes the cleavage of the ADP-ribose-arginine bond, regenerating (arginine)protein.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Either remove ADPRH from the mediating-enzyme set and restate the programme as an ASL-only arginine-synthesis signal, or recast it as a protein mono-ADP-ribosylation programme (ART1/ADPRH acting on P2X7 and other surface proteins), which is a different mechanism with a different read-out. Then test the remaining leg directly: macrophage-specific ASL knockdown with measurement of extracellular arginine and of CD8+ T-cell proliferation in the same lymphoid-rich stroma.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The only retrieved study that measures the ASS1/ASL route inside macrophages reports the opposite flux to the one the programme needs. Activated macrophages import extracellular arginine and export the citrulline they generate, with under two per cent retained for recycling through Ass1 and Asl; the pathway is described as a fail-safe that sustains the macrophage&#x27;s own nitric oxide output once arginine is scarce, not as an export route that supplies neighbouring cells. On this evidence a macrophage carrying ASL is a net consumer of extracellular arginine, so a MEBOCOST edge drawn from macrophage ASL to CD8+ cationic amino acid transporters has the sign of the metabolite gradient reversed. The study is mouse mycobacterial infection biology at abstract depth, so it does not settle tumour macrophages, but it is the only direct measurement available and it points away from the specified direction.</p>
+              <p class="quote-box"><code>PMID:22980328</code> (verified=True):
+              &ldquo;Instead, we find that citrulline is exported from macrophages during early stages of NO production with &lt;2% retained for recycling via the Ass1-Asl pathway.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Measure the sign before asserting it: stable-isotope tracing of citrulline to arginine in sorted tumour macrophages from non-small cell lung carcinoma, with extracellular arginine quantified in the lymphoid-rich stroma, to establish whether macrophages in this niche are net exporters or net importers of arginine. Until that is done, state the programme as &#x27;macrophage arginine handling co-varies with CD8+ transporter expression&#x27;, with the direction unresolved.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The extracellular arginine pool in this tumour is contested by consumers that are larger and better evidenced than the proposed macrophage source, and one of them uses the very transporter the programme assigns to the receiver. KRAS-mutant non-small cell lung carcinoma cells silence ASS1, become arginine auxotrophs and depend on SLC7A1 to import extracellular arginine, and depleting SLC7A1 inhibits growth in organoid and xenograft models. SLC7A1 abundance in a CosMx field is therefore collinear with tumour-cell arginine demand, and the programme cannot separate a CD8+ receiver signal from a tumour-cell sink without cell-type-resolved deconvolution. The Phase A files add further competing sinks that are not macrophages: neutrophil-lineage ARG1 in human non-small cell lung carcinoma, cancer-associated fibroblast ARG2 in resected tumours, and, in breast cancer, cancer cells themselves as the primary arginine source. Systemic supply is a further uncontrolled upstream variable, since plasma arginine sets the baseline that any local enzyme modulates.</p>
+              <p class="quote-box"><code>PMID:38502865</code> (verified=True):
+              &ldquo;ASS1 suppression in KRAS-mutant NSCLC cells impaired the biosynthesis of arginine and rendered a dependency on the arginine transmembrane transporter SLC7A1 to import extracellular arginine.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Condition the receiver-intrinsic estimand on tumour-cell SLC7A1 and on KRAS status, and report the CD8+ transporter effect within strata of neighbouring tumour-cell density. Add a negative control niche with equal tumour density but low macrophage density, and test whether the CD8+ transporter signal survives adjustment for neutrophil and fibroblast arginase in the same 30 micrometre kernel.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Four of the six downstream sensor genes have no expression basis in CD8+ T cells, so the receiver module is mostly undetectable in the cell type to which it is assigned. SLC38A4 is reported as almost exclusively hepatic, and it is in any case a sodium-coupled neutral amino acid transporter rather than a cationic one. The programme&#x27;s own orthogonal file records SLC7A2 as not detected in immune cells in Human Protein Atlas blood-cell data, with the same calls applying to SLC7A3, SLC38A4 and GPRC6A. AVPR2 sits on kidney collecting-duct principal cells. That leaves SLC7A1 as the only member with human T-cell evidence, and even that evidence is abstract depth from activated bulk CD4 and CD8 cells, not tumour-infiltrating CD8+ T cells in lymphoid-rich stroma. A programme whose receiver side reduces to one gene should not be scored as a six-gene module.</p>
+              <p class="quote-box"><code>PMID:39807482</code> (verified=True):
+              &ldquo;While SLC38A4 is almost exclusively expressed in the liver, SLC38A2 is expressed in every tissue.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Report per-gene detection rates for AVPR2, GPRC6A, SLC38A4, SLC7A2 and SLC7A3 within CosMx-segmented CD8+ T cells in this niche, with negative-control cell types, before counting them as programme members. If only SLC7A1 is detected above background in CD8+ T cells, restate the programme as a single-transporter hypothesis and recompute the receiver-intrinsic effect on that gene alone.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>AVPR2 is in the sensor set through a name collision, not a mechanism. Its agonist is arginine-vasopressin, a cyclic nonapeptide hormone, and the receptor governs body water homeostasis from the basolateral membrane of kidney collecting-duct principal cells; it does not bind or sense free L-arginine. This matters clinically because AVPR2 is the only programme gene with an approved-drug tractability bucket and the only one with clinical candidates, so the single piece of apparent clinical precedence for the whole programme (terlipressin and vasopressin) comes from unrelated pharmacology. It also carries a known liability in the direction of agonism: V2 receptor stimulation drives aquaporin-2 mediated water reabsorption and is the canonical mechanism of drug-induced hyponatraemia, a toxicity of particular concern in lung cancer, where the syndrome of inappropriate antidiuresis is common. Open Targets records no safety liability for AVPR2 in this programme&#x27;s digest, which is an absence of records and not clearance.</p>
+              <p class="quote-box"><code>PMID:34020960</code> (verified=True):
+              &ldquo;The biological actions of arginine-vasopressin (AVP), a cyclic nonapeptide, are mediated through three G protein–coupled receptor (GPCR) subtypes, V1a, V1b, and V2 (1).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Remove AVPR2 from the L-arginine sensor set, or justify it with direct evidence that free L-arginine activates V2 receptor signalling at physiological concentrations. Recompute the programme&#x27;s tractability summary without AVPR2, which removes the only approved-drug bucket and the only clinical candidates, and state plainly that no member of the revised set has clinical precedence in non-small cell lung carcinoma.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme&#x27;s only positive in-vivo read-out for the downstream prediction, that raising arginine availability raises CD8+ infiltration and control of tumour growth, comes from a subcutaneous mouse model given oral arginine plus citrulline with anti-PD-1, and it does not replicate cleanly. An independent mouse study, in a CT26 colon carcinoma model rather than a lung model, found that oral L-arginine supplementation alone did not affect tumour growth, with benefit appearing only as a tendency when combined with cyclophosphamide. On the clinical side, the first-in-human arginase inhibitor trial raised plasma arginine without producing attributable immune activation and without tumour ARG1 predicting response. Taken together the chain from arginine availability to clinical CD8+ benefit is unsupported at every step beyond a combination-dependent mouse effect, so the programme&#x27;s functional prediction should not be presented as established.</p>
+              <p class="quote-box"><code>PMID:32426941</code> (verified=True):
+              &ldquo;Although supplementation of l‐arginine or l‐tryptophan alone did not affect the in vivo growth of CT26 tumors, l‐arginine supplementation showed a tendency to augment the antitumor effect of CP.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the downstream prediction as conditional on combination treatment and test it where it is claimed: an orthotopic or autochthonous non-small cell lung carcinoma model with macrophage-restricted ASL perturbation, extracellular arginine measured in situ, and CD8+ proliferation as the primary read-out, rather than systemic supplementation with tumour volume as the read-out.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>If the programme were read as a target hypothesis, the direction of intervention on its sender enzyme is unsafe on the available mouse genetics. ARH1, the protein encoded by ADPRH, behaves as a tumour suppressor: knockout and heterozygous mice develop tumours spontaneously, and the tumours that arise show loss of heterozygosity and mutations that reduce ARH1 activity. Open Targets records no safety liability for ADPRH, which is an absence of records rather than evidence of safety, so the programme&#x27;s tractability summary gives no warning of this. The severity is kept at MINOR because no intervention on ADPRH is proposed yet and the evidence is germline mouse genetics rather than pharmacology, but any promotion that names ADPRH as a handle must address it.</p>
+              <p class="quote-box"><code>PMID:26029825</code> (verified=True):
+              &ldquo;Previously, we showed that ARH1-knockout and ARH1 heterozygous mice spontaneously developed tumors.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Before ADPRH is carried forward as anything but a marker, check lung-tissue consequences of ARH1 loss and state in the dossier that ADPRH inhibition carries a tumour-suppressor liability in mouse genetics, so that the absence of Open Targets liability records is not read as clearance.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>0</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 3, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 8, &#x27;full_text_xml_sources&#x27;: 2, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 3 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "ADPRH", "ensembl_id": "ENSG00000144843", "role": "neighbourhood_source_enzyme", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:32092898", "source_type": "pubmed", "title": "ARH1 in Health and Disease.", "claim_text": "ARH1 (ADPRH) cleaves the ADP-ribose-arginine bond on ADP-ribosylated proteins, regenerating the arginine residue within the protein, so its known enzymology is protein de-ADP-ribosylation and does not establish it as a regulator of free extracellular L-arginine.", "verbatim_quote": "ADP-ribosylarginine hydrolase 1 (ARH1) catalyzes the cleavage of the ADP-ribose-arginine bond, regenerating (arginine)protein.", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:32092898", "source_type": "pubmed", "title": "ARH1 in Health and Disease.", "claim_text": "ADPRH (ARH1) acts on protein-bound ADP-ribosylarginine, not on free L-arginine, so it is not a known controller of the extracellular arginine pool that a transporter would sense; the metabolite-sensor framing for ADPRH lacks a mechanistic basis in this review.", "verbatim_quote": "ADP-ribosylarginine hydrolase 1 (ARH1) catalyzes the cleavage of the ADP-ribose-arginine bond, regenerating (arginine)protein.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:42201951", "source_type": "pubmed", "title": "Transition-state analysis of the arginine-specific human ADP-ribosyltransferase 1.", "claim_text": "Arginine-specific mono-ADP-ribosylation by ART1 of P2X7 on T cells causes NAD+-induced cell death and immune evasion in NSCLC, the reaction type that ADPRH (ARH1) reverses. It acts on a protein arginine residue and is not assigned to macrophages in the retrieved passage, so it does not show a macrophage-derived arginine signal; the sentence is cited background in a biochemistry paper.", "verbatim_quote": "Dysregulation of hsART1 activity has been shown to permit immune cell evasion in non\u2013small cell lung cancer through elevated mono-ADP ribosylation (MARylation) at Arg125 of purinergic type 2 receptor (P2X7) in P2X7-positive T cells, resulting in NAD+-induced cell death of tumor-penetrating immune cells.", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "ASL", "ensembl_id": "ENSG00000126522", "role": "neighbourhood_source_enzyme", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:28791021", "source_type": "pubmed", "title": "Reconstitution of T Cell Proliferation under Arginine Limitation: Activated Human T Cells Take Up Citrulline via L-Type Amino Acid Transporter 1 and Use It to Regenerate Arginine after Induction of Argininosuccinate Synthase Expression.", "claim_text": "Activated human T cells can regenerate arginine from citrulline via ASS and ASL, but ASS is induced only under arginine restriction and the route is T-cell intrinsic; this places ASL activity inside the receiver T cell rather than showing macrophage ASL supplying arginine, and ASL was not directly perturbed.", "verbatim_quote": "While ASS was not expressed in relevant amounts in activated T cells, when extracellular arginine was not limiting (i.e., at a supraphysiological concentration of 1,000 \u00b5M), it was induced upon reduction of arginine, reaching a maximal expression at 20 \u00b5M arginine.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:33979616", "source_type": "pubmed", "title": "Chromatin accessibility governs the differential response of cancer and T\u00a0cells to arginine starvation.", "claim_text": "ASS1 induction under arginine starvation is barely detectable in T cells, which cannot regenerate arginine from citrulline unless engineered, so T cells depend on supplied arginine or citrulline; elsewhere the paper shows ASS1 induction in the THP1 monocytic line (a cell line, not a tumour macrophage). This is indirect support for a myeloid arginine-regenerating route and does not test macrophage ASL.", "verbatim_quote": "Induction was barely detectable in T cells, but T cells genetically engineered to express ASS1 acquired the ability to proliferate in arginine-free medium using citrulline.", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "PMID:22980328", "source_type": "pubmed", "title": "Sustained generation of nitric oxide and control of mycobacterial infection requires argininosuccinate synthase 1.", "claim_text": "In activated mouse macrophages, Ass1 and Asl recycle citrulline to arginine to sustain nitric oxide, a macrophage ASL function; however the same study found citrulline mostly exported, the work is infection biology (abstract only), and ASL itself was not perturbed.", "verbatim_quote": "Thus, extracellular arginine fuels rapid NO production in activated macrophages, and citrulline recycling via Ass1 and Asl is a fail-safe system that sustains optimum NO production.", "verified": true, "circularity": null, "confidence": 0.4}]}, {"symbol": "AVPR2", "ensembl_id": "ENSG00000126895", "role": "self_target_sensor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000126895", "source_type": "opentargets", "title": "Open Targets Platform: AVPR2 tractability and clinical candidates", "claim_text": "AVPR2 has 13 clinical candidates (TERLIPRESSIN, VASOPRESSIN flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=13", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_24_nsclc_arginine_mebocost_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "L-Arginine_metabolite_enzyme_sensor_GP persists after compositional conditioning and correlates with myeloid_amino_acid_depletion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=0.91 (empirical p=0.0016 at 30.0 um), progression Spearman rho=0.62", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "GPRC6A", "ensembl_id": "ENSG00000173612", "role": "self_target_sensor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000144843+ENSG00000126522+ENSG00000173612", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "ADPRH, ASL, GPRC6A, SLC38A4, SLC7A1, SLC7A2, SLC7A3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand]; PR [Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_24_nsclc_arginine_mebocost_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "L-Arginine_metabolite_enzyme_sensor_GP persists after compositional conditioning and correlates with myeloid_amino_acid_depletion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=0.91 (empirical p=0.0016 at 30.0 um), progression Spearman rho=0.62", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "SLC38A4", "ensembl_id": "ENSG00000139209", "role": "self_target_sensor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000144843+ENSG00000126522+ENSG00000173612", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "ADPRH, ASL, GPRC6A, SLC38A4, SLC7A1, SLC7A2, SLC7A3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand]; PR [Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_24_nsclc_arginine_mebocost_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "L-Arginine_metabolite_enzyme_sensor_GP persists after compositional conditioning and correlates with myeloid_amino_acid_depletion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=0.91 (empirical p=0.0016 at 30.0 um), progression Spearman rho=0.62", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "SLC7A1", "ensembl_id": "ENSG00000139514", "role": "self_target_sensor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:26449889", "source_type": "pubmed", "title": "Induced arginine transport via cationic amino acid transporter-1 is necessary for human T-cell proliferation.", "claim_text": "Activated primary human CD4 and CD8 T cells induce hCAT-1 (SLC7A1), and SLC7A1 knockdown impairs arginine uptake and proliferation, the one proposed transporter with direct perturbation support in T cells; SLC7A2, SLC7A3, SLC38A4, GPRC6A and AVPR2 are not addressed.", "verbatim_quote": "When hCAT-1 induction was suppressed via siRNA transfection, arginine uptake, and cellular proliferation were impaired.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:28791021", "source_type": "pubmed", "title": "Reconstitution of T Cell Proliferation under Arginine Limitation: Activated Human T Cells Take Up Citrulline via L-Type Amino Acid Transporter 1 and Use It to Regenerate Arginine after Induction of Argininosuccinate Synthase Expression.", "claim_text": "Activated human T cells can regenerate arginine from citrulline via ASS and ASL, but ASS is induced only under arginine restriction and the route is T-cell intrinsic; this places ASL activity inside the receiver T cell rather than showing macrophage ASL supplying arginine, and ASL was not directly perturbed.", "verbatim_quote": "While ASS was not expressed in relevant amounts in activated T cells, when extracellular arginine was not limiting (i.e., at a supraphysiological concentration of 1,000 \u00b5M), it was induced upon reduction of arginine, reaching a maximal expression at 20 \u00b5M arginine.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:38502865", "source_type": "pubmed", "title": "Oncogenic KRAS Induces Arginine Auxotrophy and Confers a Therapeutic Vulnerability to SLC7A1 Inhibition in Non-Small Cell Lung Cancer.", "claim_text": "KRAS-mutant NSCLC cells suppress ASS1 and depend on SLC7A1 to import extracellular arginine, so tumour cells are a competing consumer of the same transporter-dependent arginine pool rather than CD8 T cells being its sole users.", "verbatim_quote": "ASS1 suppression in KRAS-mutant NSCLC cells impaired the biosynthesis of arginine and rendered a dependency on the arginine transmembrane transporter SLC7A1 to import extracellular arginine.", "verified": true, "circularity": null, "confidence": 0.7}]}, {"symbol": "SLC7A2", "ensembl_id": "ENSG00000003989", "role": "self_target_sensor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000144843+ENSG00000126522+ENSG00000173612", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "ADPRH, ASL, GPRC6A, SLC38A4, SLC7A1, SLC7A2, SLC7A3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand]; PR [Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "HPA:ENSG00000003989", "source_type": "registry", "title": "Human Protein Atlas core record for SLC7A2 (proteinatlas.org/ENSG00000003989.json, retrieved 2026-12-22)", "claim_text": "HPA reports SLC7A2 not detected in immune cells (blood cell transcript data), with a single-antibody record without IHC reliability grade, so SLC7A2 is unlikely to be the T-cell arginine route in this programme; the same blood-cell calls apply to SLC7A3, SLC38A4 and GPRC6A in their own HPA records.", "verbatim_quote": "\"RNA blood cell specificity\":\"Not detected in immune cells\",\"RNA blood cell distribution\":\"Not detected\"", "verified": true, "circularity": null, "confidence": 0.45}, {"source_id": "Fixture:nc_24_nsclc_arginine_mebocost_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "L-Arginine_metabolite_enzyme_sensor_GP persists after compositional conditioning and correlates with myeloid_amino_acid_depletion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=0.91 (empirical p=0.0016 at 30.0 um), progression Spearman rho=0.62", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "SLC7A3", "ensembl_id": "ENSG00000165349", "role": "self_target_sensor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000144843+ENSG00000126522+ENSG00000173612", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "ADPRH, ASL, GPRC6A, SLC38A4, SLC7A1, SLC7A2, SLC7A3 have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand]; PR [Half-life Data]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_24_nsclc_arginine_mebocost_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "L-Arginine_metabolite_enzyme_sensor_GP persists after compositional conditioning and correlates with myeloid_amino_acid_depletion_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=0.91 (empirical p=0.0016 at 30.0 um), progression Spearman rho=0.62", "verified": true, "circularity": null, "confidence": 0.92}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

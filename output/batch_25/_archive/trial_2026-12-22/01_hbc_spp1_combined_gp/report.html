@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: SPP1_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: SPP1_ligand_receptor_GP</h1>
+          <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 7 MAJOR adversarial findings.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Macrophage</code> &rarr;
+            <code>SPP1 / CD44, ITGA4, ITGA5, ITGA8, ITGA9, ITGAV, ITGB1, ITGB3, ITGB5, ITGB6, ITGB8, S1PR1</code> &rarr;
+            <code>EMT</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">13 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">24 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>b7267f27835704...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (13 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (24)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: SPP1_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: EMT-Mɸ   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: b7267f278357</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Macrophage (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">EMT (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Macrophage</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">SPP1</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">SPP1 -&gt; CD44 / ITGA4 / ITGA5 / ITGA8 / ITGA9 / ITGAV / ITGB1 / ITGB3 / ITGB5 / ITGB6 / ITGB8 / S1PR1</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety:</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  ClinicalTrials.gov v2 sweep, terminated</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  trial in this indication: the only CD4...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MINOR] clinical failure or safety: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  bivatuzumab mertansine phase I abstract</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  (PMID:17351401) documents mild ski...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">EMT</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">CD44</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">ITGA4</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">ITGA5</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=1.12 (p=0.0004), Progression rho=0.71 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (13)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: EMT-Mɸ <code>xenium_human_breast_cancer_emt_mɸ</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_01_hbc_spp1_combined_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.12 (empirical p=0.0004 at 30.0 um), progression Spearman rho=0.71&rdquo;</li><li><code>PMID:38982317</code> (verified=True): &ldquo;three crucial ligand–receptor pairs were identified: SPP1‐CD44, SPP1‐(ITGA4 + ITGB1) and SPP1‐(ITGA5 + ITGB1)&rdquo;</li><li><code>PMID:38824268</code> (verified=True): &ldquo;Inhibition of these specific L-R pairs effectively reversed EMT, migration, and invasion of each cancer cells.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Macrophage</strong> <code>CL:0000235</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (SPP1) adjacent to EMT.</p>
+                <ul class="quote-list"><li><code>PMID:38982317</code> <span class="tag-ok">verified=True</span>: &ldquo;three crucial ligand–receptor pairs were identified: SPP1‐CD44, SPP1‐(ITGA4 + ITGB1) and SPP1‐(ITGA5 + ITGB1)&rdquo;</li><li><code>PMID:38824268</code> <span class="tag-ok">verified=True</span>: &ldquo;Inhibition of these specific L-R pairs effectively reversed EMT, migration, and invasion of each cancer cells.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>EMT</strong> <code>CL:0001063</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing CD44, ITGA4, ITGA5, ITGA8, ITGA9, ITGAV, ITGB1, ITGB3, ITGB5, ITGB6, ITGB8, S1PR1 with intrinsic SPP1_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:38824268</code> <span class="tag-ok">verified=True</span>: &ldquo;Inhibition of these specific L-R pairs effectively reversed EMT, migration, and invasion of each cancer cells.&rdquo;</li><li><code>PMID:40092488</code> <span class="tag-ok">verified=True</span>: &ldquo;SPP1 protein amplified CRC cell migration and invasion, potentially mediating cellular crosstalk via the SPP1-CD44, SPP1-PTGER4, and SPP1-a4b1 complex axes.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: SPP1_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 7 MAJOR adversarial findings.</p>
+                  <ul class="quote-list"><li><strong>SPP1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38982317, verified=True] &ldquo;three crucial ligand–receptor pairs were identified: SPP1‐CD44, SPP1‐(ITGA4 + ITGB1) and SPP1‐(ITGA5 + ITGB1)&rdquo;</span></li><li><strong>CD44</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38982317, verified=True] &ldquo;three crucial ligand–receptor pairs were identified: SPP1‐CD44, SPP1‐(ITGA4 + ITGB1) and SPP1‐(ITGA5 + ITGB1)&rdquo;</span></li><li><strong>ITGA4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38982317, verified=True] &ldquo;three crucial ligand–receptor pairs were identified: SPP1‐CD44, SPP1‐(ITGA4 + ITGB1) and SPP1‐(ITGA5 + ITGB1)&rdquo;</span></li><li><strong>ITGA5</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38982317, verified=True] &ldquo;three crucial ligand–receptor pairs were identified: SPP1‐CD44, SPP1‐(ITGA4 + ITGB1) and SPP1‐(ITGA5 + ITGB1)&rdquo;</span></li><li><strong>ITGA8</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[Reactome:R-HSA-216083, verified=True] &ldquo;&quot;R-HSA-216083&quot;: {&quot;name&quot;: &quot;Integrin cell surface interactions&quot;&rdquo;</span></li><li><strong>ITGA9</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:10593924, verified=True] &ldquo;the linear sequence SVVYGLR directly binds to alpha(9)beta(1) and is responsible for alpha(9)beta(1)-mediated cell adhesion&rdquo;</span></li><li><strong>ITGAV</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:14517343, verified=True] &ldquo;21NT cells stably transfected with beta(3) showed significantly increased adhesion, migration, and invasion to OPN in vitro compared with vector control.&rdquo;</span></li><li><strong>ITGB1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38982317, verified=True] &ldquo;three crucial ligand–receptor pairs were identified: SPP1‐CD44, SPP1‐(ITGA4 + ITGB1) and SPP1‐(ITGA5 + ITGB1)&rdquo;</span></li><li><strong>ITGB3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:14517343, verified=True] &ldquo;21NT cells stably transfected with beta(3) showed significantly increased adhesion, migration, and invasion to OPN in vitro compared with vector control.&rdquo;</span></li><li><strong>ITGB5</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:14517343, verified=True] &ldquo;21NT cells stably transfected with beta(3) showed significantly increased adhesion, migration, and invasion to OPN in vitro compared with vector control.&rdquo;</span></li><li><strong>ITGB6</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:26134759, verified=True] &ldquo;Cell surface expression of β6 integrin was correlated with the invasive behavior of the breast cancer cell lines.&rdquo;</span></li><li><strong>ITGB8</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[Reactome:R-HSA-216083, verified=True] &ldquo;&quot;R-HSA-216083&quot;: {&quot;name&quot;: &quot;Integrin cell surface interactions&quot;&rdquo;</span></li><li><strong>S1PR1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[Reactome:R-HSA-216083, verified=True] &ldquo;&quot;R-HSA-216083&quot;: {&quot;name&quot;: &quot;Integrin cell surface interactions&quot;&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_01_hbc_spp1_combined_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.12 (empirical p=0.0004 at 30.0 um), progression Spearman rho=0.71&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (13 genes):</strong> SPP1, CD44, ITGA4, ITGA5, ITGA8, ITGA9, ITGAV, ITGB1, ITGB3, ITGB5, ITGB6, ITGB8, S1PR1</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Protein-level support for this programme is real but one-sided, and it is weighted asymmetrically as the contract requires. The sender arm is corroborated in situ: multiplex immunofluorescence for SPP1 with CD68 in fifteen human triple-negative breast carcinoma samples (PMID:41511527) shows SPP1 protein in macrophages in the correct tissue and disease, and Human Protein Atlas core data place SPP1 in the macrophage expression cluster with cell-type-enriched specificity to a tissue macrophage population. SPP1 is annotated in the Human Protein Atlas as secreted to blood, with antibody-based positivity in plasma and extracellular matrix and no breast epithelial signal; because SPP1 is a secreted paracrine ligand, that absence is expected and is not treated as a veto or scored against the programme. The receptor arm has protein evidence but no discriminating power: CD44 is recorded as having low cell-type specificity with cytoplasmic and membranous expression in most epithelial and lymphoid tissues, so protein data cannot localise the receiver. No CPTAC or Proteomic Data Commons quantification was obtained, because proteomic.datacommons.cancer.gov is not reachable from this environment; that gap is reported rather than substituted with an inferred figure.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatial and genomic profiling of residual breast cancer after neoadjuvant chemotherapy unveil divergent fates for each breast cancer subtype</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Treated as a module rather than gene by gene, the macrophage-to-cancer-cell SPP1 programme recurs as a measurable spatial unit in an independent single-cell spatial atlas of human breast carcinoma: across 88 fields of view and 116,193 cells profiled by CosMx in fifteen post-neoadjuvant triple-negative tumours, SPP1-positive macrophages co-localise preferentially with cancer cells rather than with lymphocytes.</p>
+          <p class="quote-box"><code>PMID:40482645</code> (verified=True, confidence=0.86):
+          &ldquo;SPP1+ Macs showed a significantly higher co-localization score with cancer cells compared to other Macs&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>SPP1+ macrophages in HR+ breast cancer are associated with tumor-infiltrating lymphocytes</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>The SPP1-positive macrophage state recurs as a discrete module in a second, independent human breast carcinoma cohort of 31 single-cell samples with paired Visium sections, and the module carries a coherent extracellular matrix remodelling programme consistent with an invasion-permissive niche.</p>
+          <p class="quote-box"><code>PMID:39349495</code> (verified=True, confidence=0.82):
+          &ldquo;pathways related to ECM remodeling, such as ECM degradation, collagen degradation, and ECM organization, were significantly enriched in SPP1 + macrophages&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>CA9+ cancer-associated fibroblasts cooperate with SPP1+ tumor-associated macrophages driving immune resistance in triple-negative breast cancer</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Protein-level corroboration of the programme&#x27;s sender arm in the correct tissue and disease: multiplex immunofluorescence for SPP1 together with the macrophage marker CD68 in fifteen human triple-negative breast carcinoma samples confirms SPP1 protein in macrophages in situ, moving the sender annotation beyond transcript evidence.</p>
+          <p class="quote-box"><code>PMID:41511527</code> (verified=True, confidence=0.84):
+          &ldquo;Multi-color immunofluorescence staining of CA9, FAP, SPP1, and CD68 was performed in 15 TNBC samples&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A single-cell and spatially resolved atlas of human breast cancers</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Evidence against recurrence: the reference single-cell and spatially resolved atlas of human breast cancers resolves six macrophage clusters and names them by CXCL10, EGR1, SIGLEC1, FABP5 and APOE, with no SPP1-defined macrophage state reported anywhere in the paper, so this programme&#x27;s sender state is not recovered as a named module in the most widely used breast atlas.</p>
+          <p class="quote-box"><code>PMID:34493872</code> (verified=True, confidence=0.72):
+          &ldquo;Notably, we identified two novel macrophage populations (LAM1:FABP5/c1 and LAM2:APOE/c2) outside of the conventional&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Stress-NRF2 response axis polarizes tumor macrophages and undermines immunotherapy</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>The SPP1-positive macrophage state behaves as a conserved, transferable module rather than a cohort artefact: re-analysis of roughly 384,000 cells across colon, pancreatic and glioblastoma single-cell datasets separates SPP1-positive from CXCL9-positive macrophages along a single stress-response gradient, although the breast evidence in this study is from a mouse model rather than human tissue.</p>
+          <p class="quote-box"><code>PMID:41176316</code> (verified=True, confidence=0.70):
+          &ldquo;reveals that SPP1 + macrophages have a higher NRF2-imprinted-TAM score&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell transcriptomics of the myeloid milieu reveals an angiogenic niche in triple-negative breast cancer</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A third independent human breast carcinoma single-cell plus spatial study recovers an SPP1-high macrophage state co-localised with epithelial cancer cells in a hypoxic niche, and reports the state as conserved in multiple murine models, which strengthens the programme as a reproducible spatial unit; the inferred function there is angiogenic rather than EMT-inducing.</p>
+          <p class="quote-box"><code>PMID:41203997</code> (verified=True, confidence=0.66):
+          &ldquo;Spatial transcriptomics revealed that they colocalized with epithelial cancer cells&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Study on the mechanism of heterogeneous tumor-associated macrophages in three subtypes of breast cancer through the integration of single-cell RNA sequencing and in vitro experiments</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>The only direct test of this programme&#x27;s exact sender-ligand-receptor-receiver axis in breast cancer pairs macrophage co-culture with SPP1 to CD44 and SPP1 to ITGB1 blockade and reports reversal of EMT, migration and invasion in three breast cell lines; the evidence is cell-line in vitro, not in situ, and a correction to this article has been published, so it should carry limited weight.</p>
+          <p class="quote-box"><code>PMID:38824268</code> (verified=True, confidence=0.50):
+          &ldquo;heterogeneous TAM were found to promote invasive migration and epithelial-mesenchymal transition (EMT)&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A multi-omics dissection of INHBA+ CAF-mediated epithelial-mesenchymal transition and immune suppression in colorectal cancer</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>On the same in situ platform family as this programme&#x27;s Xenium assay, SPP1-positive macrophages are placed inside invasive, EMT-positive tumour regions in colorectal carcinoma, which supports the general architecture of an SPP1 macrophage to EMT niche; the tissue is colorectal rather than breast, so this is cross-tissue transfer, not replication in the stated indication.</p>
+          <p class="quote-box"><code>PMID:42143353</code> (verified=True, confidence=0.55):
+          &ldquo;Spatial analysis further revealed that INHBA + myCAFs frequently clustered adjacent to SPP1 + macrophages&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas, SPP1 (secreted phosphoprotein 1), cell type RNA expression</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HUMAN_PROTEIN_ATLAS</span>
+          </div>
+          <p>Human Protein Atlas core single-cell data place SPP1 in the macrophage expression cluster and assign it cell-type-enriched specificity to a tissue macrophage population (Hofbauer cells), which independently corroborates the sender annotation of this programme outside any tumour dataset and outside the OmniPath prior.</p>
+          <p class="quote-box"><code>HPA:ENSG00000118785-SPP1</code> (verified=True, confidence=0.68):
+          &ldquo;Cell type enriched (Hofbauer cells)&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas, CD44, cell type RNA expression</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HUMAN_PROTEIN_ATLAS</span>
+          </div>
+          <p>Human Protein Atlas core data assign CD44 low cell-type specificity with cytoplasmic and membranous protein expression in most epithelial and lymphoid tissues, so the receptor arm of this programme is near-ubiquitous and contributes almost no information about which receiver cell the programme acts on.</p>
+          <p class="quote-box"><code>HPA:ENSG00000026508-CD44</code> (verified=True, confidence=0.72):
+          &ldquo;Low cell type specificity&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>The role of osteopontin in tumor progression and metastasis in breast cancer</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Pre-2019 anchor showing the programme&#x27;s membership was established as a unit long before spatial atlases: osteopontin was already described as a macrophage-secreted matricellular protein engaging CD44 and several integrins in breast cancer, which is the same receptor set this programme lists; the source is a narrative review, so it is weak and partly overlaps the curated interaction priors.</p>
+          <p class="quote-box"><code>PMID:17548669</code> (verified=True, confidence=0.40):
+          &ldquo;Osteopontin interacts with a variety of cell surface receptors, including several integrins and CD44.&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov v2 sweep, terminated trial in this indication: the only CD44-directed therapeutic taken into metastatic breast cancer, the CD44v6 antibody-maytansinoid conjugate bivatuzumab mertansine (Boehringer Ingelheim, NCT02254031), is recorded as TERMINATED with 8 actual enrolments and no stated reason. The registry record carries no results. The linked phase I paper (PMID:17351401, abstract read) attributes discontinuation to a fatal toxic epidermal necrolysis in a parallel study and reports 24 treated patients, so the registry count and the paper do not obviously describe one cohort. CD44-directed targeting therefore has a documented clinical safety liability and no efficacy precedent in breast carcinoma, although the agent is CD44v6 and payload specific and does not test SPP1 to CD44 signalling.</p>
+              <p class="quote-box"><code>NCT02254031</code> (verified=True):
+              &ldquo;&quot;overallStatus&quot;:&quot;TERMINATED&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Treat CD44 as a biomarker and mechanistic readout, not as the lead intervention node. Prioritise ligand-side (SPP1) or receiver-state counter-experiments, and state explicitly that no CD44 therapeutic has produced an objective response in breast carcinoma.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The bivatuzumab mertansine phase I abstract (PMID:17351401) documents mild skin toxicity in 75 percent of patients, no objective responses, 50 percent disease stabilisation, and a fatal toxic epidermal necrolysis in a parallel study as the stated reason for discontinuation. The mortality is documented but belongs to a different study, and the compound is CD44v6 specific with a maytansinoid payload. The skin signal is a genuine on-target or payload liability to carry forward for any CD44-directed modality.</p>
+              <p class="quote-box"><code>PMID:17351401</code> (verified=True):
+              &ldquo;As a consequence of one fatal toxic epidermal necrolysis that occurred in a study running in parallel, the clinical trials programme of bivatuzumab mertansine was discontinued.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Report the skin-toxicity liability alongside any CD44 tractability statement, and separate CD44v6 splice-variant evidence from pan-CD44 evidence before assigning clinical precedence to the programme receptor set.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>ClinicalTrials.gov v2 sweep: the multi-cancer 4SCAR-CD44v6 CAR-T study (Shenzhen Geno-Immune Medical Institute, NCT04427449), which names breast cancer among its CD44v6-positive targets, is recorded as TERMINATED with no stated reason and no posted results. Breast carcinoma is one of several tumour types and no breast-specific outcome is available, so this is an absence of CD44 cell-therapy precedent rather than evidence of harm.</p>
+              <p class="quote-box"><code>NCT04427449</code> (verified=True):
+              &ldquo;&quot;overallStatus&quot;:&quot;TERMINATED&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not count CD44v6 cell-therapy trials as clinical precedence for the programme; request the sponsor termination reason before citing.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>ClinicalTrials.gov v2 sweep: the first-in-human [68Ga]-FF58 study of alpha-v beta-3 and alpha-v beta-5 integrin imaging (Novartis, NCT04712721) planned 20 patients with breast cancer metastatic to the brain and was TERMINATED for business reasons with 14 actual enrolments in total; its expansion part never started. The stop was not attributed to safety, so this is a loss of prospective human evidence for the ITGAV, ITGB3 and ITGB5 arms in breast cancer rather than a negative result.</p>
+              <p class="quote-box"><code>NCT04712721</code> (verified=True):
+              &ldquo;&quot;whyStopped&quot;:&quot;Business reasons&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Treat alpha-v integrin engagement in breast carcinoma as untested in humans; the only clinical readout was withdrawn before expansion.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>ClinicalTrials.gov v2 sweep, withdrawn trial in this indication: a feasibility study of alpha-v beta-6 PET imaging in ER-negative metastatic breast cancer (Queen Mary University of London, NCT06978478) is WITHDRAWN with zero enrolment and the stated reason &#x27;EDGE Suspended 27/09/2022&#x27;. It is an administrative withdrawal of an imaging study, not a safety or efficacy finding, but it leaves ITGB6 without any prospective human measurement in breast carcinoma.</p>
+              <p class="quote-box"><code>NCT06978478</code> (verified=True):
+              &ldquo;&quot;whyStopped&quot;:&quot;EDGE Suspended 27/09/2022&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Demote ITGB6 to an inferred member of the receptor set until alpha-v beta-6 protein is measured in the target tissue.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>Class-level hit outside the indication (a solid-tumour basket, not breast specific; breast carcinoma is not named in the record): the anti-alpha5 beta1 integrin antibody PF-04605412 (Pfizer, NCT00915278, 33 enrolled) was TERMINATED because the risk-benefit assessment was no longer positive, and the posted results cite a potential recurrence of cytokine-mediated infusion reactions at higher doses. It bears on the ITGA5 plus ITGB1 arm only as a tractability caution.</p>
+              <p class="quote-box"><code>NCT00915278</code> (verified=True):
+              &ldquo;Potential re-occurrence of cytokine mediated infusion reaction at higher doses did not support further development.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Record the infusion-reaction liability for alpha5 beta1 antibodies in the tractability section and do not infer breast-specific precedent from the basket study.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>ClinicalTrials.gov v2 sweep, withdrawn trial in this indication: an observational study (registry study type OBSERVATIONAL) of CD24, CD44, CD326 and EPCR as prognostic markers for recurrence in stage 0 to II breast cancer (Baruch Padeh Medical Center, NCT01265225) was WITHDRAWN for lack of finance with zero enrolment. It is an administrative withdrawal with no data; it shows only that prospective clinical validation of CD44 as a prognostic marker in early breast cancer was not completed in this registration.</p>
+              <p class="quote-box"><code>NCT01265225</code> (verified=True):
+              &ldquo;&quot;whyStopped&quot;:&quot;no finance&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite CD44 expression as a validated prognostic readout for this programme without a completed prospective cohort.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>ClinicalTrials.gov v2 sweep, withdrawn trial in this indication: a Wake Forest study of hyaluronic acid synthesis (HAS2) and CD24-negative CD44-positive cancer stem cells in breast cancer bone metastasis (NCT02331212) was WITHDRAWN for logistical issues with zero enrolment. Hyaluronic acid is the dominant CD44 ligand, so the record marks a competing-ligand question that was registered and never answered; it provides no outcome data.</p>
+              <p class="quote-box"><code>NCT02331212</code> (verified=True):
+              &ldquo;&quot;whyStopped&quot;:&quot;Logistical Issues&quot;&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Control for hyaluronan synthesis genes (HAS2) when attributing CD44-positive receiver states to SPP1 signalling.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>A 2026 human triple-negative breast carcinoma study that combined spatial transcriptomics with multiplex immunofluorescence in clinical samples places hypoxic CA9-positive cancer-associated fibroblasts, not EMT-like malignant cells, as the strongest spatial and interaction partner of SPP1-positive macrophages, with a VEGFA/NRP2 rather than an integrin or CD44 read-out. The receiver named by this programme (EMT) is therefore the least corroborated element and competes with a validated alternative in the same disease.</p>
+              <p class="quote-box"><code>PMID:41511527</code> (verified=True):
+              &ldquo;ST and mIF analyses revealed a strong co-localization and interaction between CA9+CAF and SPP1+tumor-associated macrophages (SPP1+TAM)&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add CA9-positive CAF and other fibroblast states as explicit competing receivers in the niche model, and test whether the SPP1-high macrophage neighbourhood enriches EMT cells over fibroblasts after conditioning on cell-type composition at 15, 30 and 50 micrometres.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>In a second independent human breast cohort (31 single-cell samples with paired spatial sections, HR-positive disease) the spatially corroborated partners of SPP1-positive macrophages are CD8 and CD4 T cells, with FN1 and MIF signalling enhanced alongside SPP1, so the sender state replicates but the EMT receiver does not, and two further ligands share the same sender-receiver interface. The study is HR-positive, so subtype dependence of the receiver cannot be excluded.</p>
+              <p class="quote-box"><code>PMID:39349495</code> (verified=True):
+              &ldquo;Spatial transcriptomics data highlighted the close proximity of SPP1+ macrophages, CD8+ T-cells, and CD4+ T-cells in TIL-high HR+ breast cancer.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Stratify the receiver test by receptor-status subtype and include T-cell neighbours as a competing receiver class; include FN1 and MIF edges as covariates.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In murine breast cancer models (JCI 2026, full text PMC13367972 also read) a genetic loss-of-function dissection, with tumour-epithelial Spp1-knockout grafts and Spp1-null bone marrow chimeras, shows that myeloid SPP1 contributes only marginally compared with epithelial SPP1, and that SPP1 acts upstream of macrophage recruitment. This is the strongest interventional evidence against the assumption that the macrophage is the functionally relevant sender. It is a mouse model under hypoxia-inducing antiangiogenic therapy, so it does not refute the human spatial observation that macrophages carry SPP1 transcript and protein; it contests which cell supplies the active ligand.</p>
+              <p class="quote-box"><code>PMID:42454487</code> (verified=True):
+              &ldquo;showed that myeloid SPP1 contributed only marginally compared with epithelial SPP1.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add a sender-attribution experiment: compare SPP1 transcript by cell type in the same Xenium sections and test whether the receiver-intrinsic niche effect is driven by neighbouring macrophage SPP1 or by neighbouring epithelial SPP1; where tissue permits, use cell-type-restricted SPP1 perturbation in a syngeneic model.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>An independent 4T1 triple-negative mouse model (J Transl Med 2025) with OPN genetic inactivation or overexpression reports that tumour-derived osteopontin primarily drives macrophage enrichment, with macrophages acting downstream on fibroblasts. Together with the JCI 2026 dissection this gives two laboratories and two breast models with the tumour cell as ligand source. Mouse data only.</p>
+              <p class="quote-box"><code>PMID:40217301</code> (verified=True):
+              &ldquo;tumor-derived OPN primarily drives TAM enrichment in mouse cancer model&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Report both orientations of the SPP1 axis (epithelial to macrophage and macrophage to epithelial) as hypotheses to be separated by sender attribution.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>Full text of the Nature Communications osteopontin recurrence study (PMID:39448577, PMC11502809) shows that the receptor-bearing compartment responding to osteopontin in recurrent mammary tumours is the pro-tumorigenic macrophage, not the epithelial receiver named by this programme. The model is genetically engineered, with conditional beta1-integrin deficiency in the mammary epithelium, so the result is conditional on the mouse genotype.</p>
+              <p class="quote-box"><code>PMID:39448577</code> (verified=True):
+              &ldquo;The results showed that the pro-tumorigenic macrophages in MIC β1 integrin-deficient recurrent tumors expressed elevated levels of OPN receptors in response to their high-OPN TME&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Measure CD44 and integrin transcripts by neighbour cell type in the Xenium sections to see whether macrophages, not EMT cells, carry the receptor signal.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>A 2024 Cell Reports study (keywords include triple-negative breast cancer) identifies LYVE-1 as an osteopontin receptor on tissue-resident tumour-associated macrophages, absent from this programme&#x27;s receptor set, and shows tumour-cell osteopontin acting on macrophages through LYVE-1 and alpha4 beta1. A receptor outside the prior mask therefore carries osteopontin signal in macrophages, so the OmniPath-derived receptor list is incomplete and ITGA4 appears in a macrophage-directed role.</p>
+              <p class="quote-box"><code>PMID:39643970</code> (verified=True):
+              &ldquo;Mechanistically, we identified CEBPβ as a transcription factor downstream of IL-17A in tumor cells and LYVE-1 as an OPN receptor on TRM-TAMs.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Check LYVE-1 on the Xenium panel and include it as an additional macrophage-side receptor when separating epithelial from myeloid receivers.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In the single study that tests the programme&#x27;s sender, ligand, receptor and EMT axis directly (PMID:38824268), the abstract assigns three different ligand-receptor pairs to three different cell lines. On the abstract&#x27;s own ordering, MDA-MB-231 (the triple-negative line) is linked to VEGFA-VEGFR1 through p38 MAPK, while the two SPP1 pairs are linked to the luminal MCF-7 and HER2-positive SKBR3 lines. The claim text carried forward by Phase A applies both SPP1 pairs to the EMT axis in all three lines. Retrieval was abstract only, so the line-to-pair mapping should be confirmed against the full text.</p>
+              <p class="quote-box"><code>PMID:38824268</code> (verified=True):
+              &ldquo;through distinct VEGFA-VEGFR1, SPP1-CD44, and SPP1-ITGB1 L-R pairs&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Confirm the cell-line to pair mapping from the full text, then run SPP1 neutralisation against VEGFA-VEGFR1 blockade in a macrophage co-culture with an EMT-prone triple-negative line and score EMT markers, so the contribution of each competing ligand is separated.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>In Vitro To Clinical Gap</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The programme&#x27;s strongest functional support is a macrophage co-culture with three established breast cancer cell lines. PubMed records a published correction to this article (PMID:39514125; the correction record has no abstract, so its content was not read). A cell-line co-culture cannot show that the pair operates in situ in human invasive carcinoma.</p>
+              <p class="quote-box"><code>PMID:38824268</code> (verified=True):
+              &ldquo;Experimental verification of these pairs was conducted by co-culturing macrophages with three subtypes of BRCA cells.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Read the correction notice, then validate in primary human tumour explants or patient-derived organoids with macrophages before weighting this claim for promotion.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Uncontrolled Upstream Collinearity</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The CosMx residual-TNBC atlas that supplies the strongest spatial recurrence (PMID:40482645) describes SPP1-positive macrophage and cancer-cell interactions as driven by hypoxia signalling. The JCI 2026 full text additionally shows hypoxia inducing Spp1 mRNA in several human breast cancer lines. Hypoxia is therefore a shared upstream driver of SPP1 expression, of the spatial co-location of macrophages and cancer cells, and plausibly of EMT, so the niche association is uncontrolled for a common cause. The cohort is post-neoadjuvant residual disease and may not represent treatment-naive tumours.</p>
+              <p class="quote-box"><code>PMID:40482645</code> (verified=True):
+              &ldquo;SPP1+ macrophage-cancer cell interactions driven by hypoxia signaling correlate with poor prognosis&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Condition the receiver-intrinsic niche effect on a hypoxia signature and on distance to necrosis, and report whether the SPP1-neighbour effect on EMT-like expression survives; replicate in treatment-naive sections.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Uncontrolled Upstream Collinearity</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>In human breast cancer cells SLUG (SNAI2) up-regulation increases CD44 expression (PMID:20509143, abstract, in vitro). CD44 abundance in the receiver can therefore be a consequence of the EMT state rather than a determinant of SPP1 responsiveness, so CD44-high receivers and EMT cells are collinear by construction and a CD44 to EMT association cannot be read as ligand-driven.</p>
+              <p class="quote-box"><code>PMID:20509143</code> (verified=True):
+              &ldquo;SLUG up-regulation engenders breast cancer cells with stem cell-like properties including enhanced expression of CD44&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Model receptor expression as an outcome of EMT state (SNAI2, ZEB1) and test whether SPP1-neighbour exposure adds EMT shift beyond baseline CD44.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>A breast cancer CD44 review (PMID:31839599, abstract) states that CD44 is a co-receptor for many matrix ligands and that hyaluronic acid is the primary one. CD44 is the principal receptor in this programme, so CD44-high receivers cannot be attributed to SPP1 without controlling for hyaluronan. This source is a review and is used only for the established ligand hierarchy.</p>
+              <p class="quote-box"><code>PMID:31839599</code> (verified=True):
+              &ldquo;Several ligands, primarily hyaluronic acid (HA), can interact with CD44 and mediate its functions.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Include HAS1-3 and hyaluronidase expression as covariates and test SPP1 dependence by SPP1 neutralisation against HA competition.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The only breast carcinoma evidence for the ITGB6 arm (PMID:26134759, abstract) concerns fibronectin, a competing RGD ligand, and not osteopontin. Fibronectin and other matrix ligands are abundant in invasive breast carcinoma, so alpha-v and beta-6 expression in the receiver is not specific to SPP1 signalling. This challenge applies to every RGD-binding integrin in the set.</p>
+              <p class="quote-box"><code>PMID:26134759</code> (verified=True):
+              &ldquo;αvβ6 integrin binds with FN in an RGD-dependent manner and is associated with invasion and poor prognosis in many types of cancers.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add FN1 and VTN expression of the neighbourhood as competing-ligand covariates before attributing integrin signal to SPP1.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Prior Mask Annotation Artefact</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Commercial-licence OmniPath (queried 2026-12-22) lists SPP1 to S1PR1 with references LRdb:9488656, Ramilowski2015:9488656, talklr:9488656 and Cellinker:9488656 only, with no consensus direction or stimulation. PMID:9488656 is &#x27;Sphingosine-1-phosphate as a ligand for the G protein-coupled receptor EDG-1&#x27;, in which &#x27;SPP&#x27; abbreviates sphingosine-1-phosphate and not secreted phosphoprotein 1. The S1PR1 member of the programme therefore most plausibly arises from a gene-alias collision in aggregator databases, which establishes the artefact mechanism behind Phase A&#x27;s observation that no source reports osteopontin binding to S1PR1. Any Open Targets clinical precedence for S1PR1 would reflect sphingosine-1-phosphate receptor modulators (the fingolimod, siponimod and ozanimod trials surfaced by the registry sweep) and not an osteopontin axis.</p>
+              <p class="quote-box"><code>PMID:9488656</code> (verified=True):
+              &ldquo;The sphingolipid metabolite sphingosine-1-phosphate (SPP) has been implicated as a second messenger in cell proliferation and survival.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Remove S1PR1 from the programme&#x27;s receptor set and from any tractability or coverage count; report the alias collision upstream to the prior-database curators.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Evidence Scope Mismatch</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The Cancer Discovery CODEX paper (PMID:38552005, abstract) maps five macrophage populations in normal and malignant breast and colon tissue, but its SPP1-specific statements concern hypoxic and necrotic regions and a worse outcome in colon cancer. The abstract does not state that an SPP1-positive population was resolved in breast carcinoma, which is the sense in which Phase A used it. The claim should not count as breast-specific primary support or toward the primary-source floor for this indication.</p>
+              <p class="quote-box"><code>PMID:38552005</code> (verified=True):
+              &ldquo;portend worse outcome in colon cancer&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-read the full text for the breast SPP1-positive population before scoring, or reclassify the claim as cross-tissue.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Evidence Scope Mismatch</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>In the osteoblast conditioned-medium study (PMID:34976221, abstract; a correction is recorded at PMID:36593961) the tumour-suppressive and bone-protective effect is attributed to Hsp90ab1 and moesin, with osteopontin as an upstream carrier; the abstract does not test osteopontin itself. The claim that an osteopontin and CD44 axis is not uniformly pro-tumourigenic is not supported, so the claim neither supports nor contradicts the programme and is an off-axis bone-metastasis study with no macrophage sender.</p>
+              <p class="quote-box"><code>PMID:34976221</code> (verified=True):
+              &ldquo;The overexpression of Lrp5 upregulated osteopontin that enriched Hsp90ab1 (Hsp90 beta) and moesin (MSN) in Lrp5 CM.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Exclude this claim from the primary-source floor and from direction-of-effect scoring.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 WITHDRAWN trial NCT01265225: Prognostic Value of Stem Cell Related Markers</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT01265225</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN. whyStopped: no finance&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT01265225 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>5</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 11, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 24, &#x27;full_text_xml_sources&#x27;: 2, &#x27;depth_deficits&#x27;: []}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "SPP1", "ensembl_id": "ENSG00000118785", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38982317", "source_type": "pubmed", "title": "Single-cell transcriptome sequencing reveals SPP1-CD44-mediated macrophage-tumor cell interactions drive chemoresistance in TNBC", "claim_text": "In human triple-negative breast carcinoma, CellChat inference over the SPP1 signalling pathway resolves exactly three ligand to receptor pairs, SPP1 to CD44, SPP1 to the ITGA4 plus ITGB1 heterodimer and SPP1 to the ITGA5 plus ITGB1 heterodimer, which is the same receptor subset the programme assigns to the receiver compartment.", "verbatim_quote": "three crucial ligand\u2013receptor pairs were identified: SPP1\u2010CD44, SPP1\u2010(ITGA4 + ITGB1) and SPP1\u2010(ITGA5 + ITGB1)", "verified": true, "circularity": null, "confidence": 0.82}, {"source_id": "PMID:38824268", "source_type": "pubmed", "title": "Study on the mechanism of heterogeneous tumor-associated macrophages in three subtypes of breast cancer through the integration of single-cell RNA sequencing and in vitro experiments", "claim_text": "Co-culture of tumour-associated macrophages with MDA-MB-231, MCF-7 and SKBR3 breast carcinoma lines shows that the SPP1 to CD44 and SPP1 to ITGB1 pairs drive invasive migration and epithelial to mesenchymal transition, and that blocking those pairs reverses the transition, giving the programme its most direct functional support for the ligand to receptor to EMT axis.", "verbatim_quote": "Inhibition of these specific L-R pairs effectively reversed EMT, migration, and invasion of each cancer cells.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:39448577", "source_type": "pubmed", "title": "Osteopontin is a therapeutic target that drives breast cancer recurrence", "claim_text": "In genetically engineered mouse models of recurrent breast cancer, osteopontin and macrophages form a paracrine circuit in which macrophages in a high osteopontin microenvironment upregulate osteopontin receptors, which supports an SPP1 receptor axis in this tissue but places the tumour cell, not the macrophage, as the dominant ligand source, so it corroborates the receptor arm while contradicting the programme's sender assignment.", "verbatim_quote": "paracrine signaling between OPN and macrophages in tumors supporting recurrence", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "CD44", "ensembl_id": "ENSG00000026508", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38982317", "source_type": "pubmed", "title": "Single-cell transcriptome sequencing reveals SPP1-CD44-mediated macrophage-tumor cell interactions drive chemoresistance in TNBC", "claim_text": "In human triple-negative breast carcinoma, CellChat inference over the SPP1 signalling pathway resolves exactly three ligand to receptor pairs, SPP1 to CD44, SPP1 to the ITGA4 plus ITGB1 heterodimer and SPP1 to the ITGA5 plus ITGB1 heterodimer, which is the same receptor subset the programme assigns to the receiver compartment.", "verbatim_quote": "three crucial ligand\u2013receptor pairs were identified: SPP1\u2010CD44, SPP1\u2010(ITGA4 + ITGB1) and SPP1\u2010(ITGA5 + ITGB1)", "verified": true, "circularity": null, "confidence": 0.82}, {"source_id": "PMID:38824268", "source_type": "pubmed", "title": "Study on the mechanism of heterogeneous tumor-associated macrophages in three subtypes of breast cancer through the integration of single-cell RNA sequencing and in vitro experiments", "claim_text": "Co-culture of tumour-associated macrophages with MDA-MB-231, MCF-7 and SKBR3 breast carcinoma lines shows that the SPP1 to CD44 and SPP1 to ITGB1 pairs drive invasive migration and epithelial to mesenchymal transition, and that blocking those pairs reverses the transition, giving the programme its most direct functional support for the ligand to receptor to EMT axis.", "verbatim_quote": "Inhibition of these specific L-R pairs effectively reversed EMT, migration, and invasion of each cancer cells.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:39448577", "source_type": "pubmed", "title": "Osteopontin is a therapeutic target that drives breast cancer recurrence", "claim_text": "In genetically engineered mouse models of recurrent breast cancer, osteopontin and macrophages form a paracrine circuit in which macrophages in a high osteopontin microenvironment upregulate osteopontin receptors, which supports an SPP1 receptor axis in this tissue but places the tumour cell, not the macrophage, as the dominant ligand source, so it corroborates the receptor arm while contradicting the programme's sender assignment.", "verbatim_quote": "paracrine signaling between OPN and macrophages in tumors supporting recurrence", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "ITGA4", "ensembl_id": "ENSG00000115232", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38982317", "source_type": "pubmed", "title": "Single-cell transcriptome sequencing reveals SPP1-CD44-mediated macrophage-tumor cell interactions drive chemoresistance in TNBC", "claim_text": "In human triple-negative breast carcinoma, CellChat inference over the SPP1 signalling pathway resolves exactly three ligand to receptor pairs, SPP1 to CD44, SPP1 to the ITGA4 plus ITGB1 heterodimer and SPP1 to the ITGA5 plus ITGB1 heterodimer, which is the same receptor subset the programme assigns to the receiver compartment.", "verbatim_quote": "three crucial ligand\u2013receptor pairs were identified: SPP1\u2010CD44, SPP1\u2010(ITGA4 + ITGB1) and SPP1\u2010(ITGA5 + ITGB1)", "verified": true, "circularity": null, "confidence": 0.82}, {"source_id": "PMID:11513858", "source_type": "pubmed", "title": "Structural elements of the osteopontin SVVYGLR motif important for the interaction with alpha(4) integrins", "claim_text": "Peptide mutagenesis establishes that the osteopontin SVVYGLR motif engages ITGA4 containing integrins as well as ITGA9 and ITGB1, and that the free carboxylic acid exposed by thrombin cleavage is required, which independently supports the ITGA4 receptor arm and shows the axis is conditional on proteolytic processing of the ligand.", "verbatim_quote": "The osteopontin SVVYGLR motif binds the integrins alpha(4)beta(1) and alpha(9)beta(1).", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:40092488", "source_type": "pubmed", "title": "SPP1+ macrophages in colorectal cancer: Markers of malignancy and promising therapeutic targets", "claim_text": "In colorectal carcinoma, SPP1 positive macrophages carry raised transcriptional activity for epithelial to mesenchymal transition and hypoxia, and recombinant SPP1 protein increases tumour cell migration and invasion through SPP1 to CD44 and SPP1 to the alpha4 beta1 complex, giving cross-tissue, programme-level support for the same ligand and receptor set outside breast carcinoma.", "verbatim_quote": "SPP1 protein amplified CRC cell migration and invasion, potentially mediating cellular crosstalk via the SPP1-CD44, SPP1-PTGER4, and SPP1-a4b1 complex axes.", "verified": true, "circularity": null, "confidence": 0.58}]}, {"symbol": "ITGA5", "ensembl_id": "ENSG00000161638", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38982317", "source_type": "pubmed", "title": "Single-cell transcriptome sequencing reveals SPP1-CD44-mediated macrophage-tumor cell interactions drive chemoresistance in TNBC", "claim_text": "In human triple-negative breast carcinoma, CellChat inference over the SPP1 signalling pathway resolves exactly three ligand to receptor pairs, SPP1 to CD44, SPP1 to the ITGA4 plus ITGB1 heterodimer and SPP1 to the ITGA5 plus ITGB1 heterodimer, which is the same receptor subset the programme assigns to the receiver compartment.", "verbatim_quote": "three crucial ligand\u2013receptor pairs were identified: SPP1\u2010CD44, SPP1\u2010(ITGA4 + ITGB1) and SPP1\u2010(ITGA5 + ITGB1)", "verified": true, "circularity": null, "confidence": 0.82}, {"source_id": "Reactome:R-HSA-216083", "source_type": "reactome", "title": "Reactome release 99 pathway Integrin cell surface interactions (R-HSA-216083)", "claim_text": "Reactome places SPP1, CD44 and all eleven integrin subunits of the programme inside the single pathway Integrin cell surface interactions, while S1PR1 is absent from it, so the receptor set is pathway-coherent except for S1PR1.", "verbatim_quote": "\"R-HSA-216083\": {\"name\": \"Integrin cell surface interactions\"", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.6}, {"source_id": "OpenTargets:tractability:SPP1_programme", "source_type": "open_targets", "title": "Open Targets Platform tractability and clinical candidates for the SPP1 programme members, retrieved 2026-12-21", "claim_text": "Tractability is highly uneven across the programme: SPP1 itself is antibody-only with a single rheumatoid-arthritis candidate, CD44 reaches only phase 1 oncology, ITGAV, ITGB1, ITGB3, ITGB5 and ITGB6 carry advanced clinical or approved precedence, whereas ITGA8, ITGA9 and ITGB8 have no clinical candidates at all.", "verbatim_quote": "\"ITGA9\": {\"tractability\": {\"AB\": [\"GO CC high conf\", \"UniProt SigP or TMHMM\", \"Human Protein Atlas loc\"]}, \"drug_count\": 0", "verified": true, "circularity": null, "confidence": 0.88}]}, {"symbol": "ITGA8", "ensembl_id": "ENSG00000077943", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "Reactome:R-HSA-216083", "source_type": "reactome", "title": "Reactome release 99 pathway Integrin cell surface interactions (R-HSA-216083)", "claim_text": "Reactome places SPP1, CD44 and all eleven integrin subunits of the programme inside the single pathway Integrin cell surface interactions, while S1PR1 is absent from it, so the receptor set is pathway-coherent except for S1PR1.", "verbatim_quote": "\"R-HSA-216083\": {\"name\": \"Integrin cell surface interactions\"", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.6}, {"source_id": "OpenTargets:tractability:SPP1_programme", "source_type": "open_targets", "title": "Open Targets Platform tractability and clinical candidates for the SPP1 programme members, retrieved 2026-12-21", "claim_text": "Tractability is highly uneven across the programme: SPP1 itself is antibody-only with a single rheumatoid-arthritis candidate, CD44 reaches only phase 1 oncology, ITGAV, ITGB1, ITGB3, ITGB5 and ITGB6 carry advanced clinical or approved precedence, whereas ITGA8, ITGA9 and ITGB8 have no clinical candidates at all.", "verbatim_quote": "\"ITGA9\": {\"tractability\": {\"AB\": [\"GO CC high conf\", \"UniProt SigP or TMHMM\", \"Human Protein Atlas loc\"]}, \"drug_count\": 0", "verified": true, "circularity": null, "confidence": 0.88}, {"source_id": "Fixture:nc_01_hbc_spp1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "SPP1_ligand_receptor_GP persists after compositional conditioning and correlates with histological_desmoplastic_fibrosis_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.12 (empirical p=0.0004 at 30.0 um), progression Spearman rho=0.71", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ITGA9", "ensembl_id": "ENSG00000144668", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:10593924", "source_type": "pubmed", "title": "The integrin alpha(9)beta(1) binds to a novel recognition sequence (SVVYGLR) in the thrombin-cleaved amino-terminal fragment of osteopontin", "claim_text": "Site-directed mutagenesis and synthetic peptide competition show that the ITGA9 and ITGB1 heterodimer binds osteopontin directly through the linear SVVYGLR sequence exposed by thrombin cleavage, giving the ITGA9 receptor arm of the programme biochemical rather than database support.", "verbatim_quote": "the linear sequence SVVYGLR directly binds to alpha(9)beta(1) and is responsible for alpha(9)beta(1)-mediated cell adhesion", "verified": true, "circularity": null, "confidence": 0.85}, {"source_id": "PMID:11513858", "source_type": "pubmed", "title": "Structural elements of the osteopontin SVVYGLR motif important for the interaction with alpha(4) integrins", "claim_text": "Peptide mutagenesis establishes that the osteopontin SVVYGLR motif engages ITGA4 containing integrins as well as ITGA9 and ITGB1, and that the free carboxylic acid exposed by thrombin cleavage is required, which independently supports the ITGA4 receptor arm and shows the axis is conditional on proteolytic processing of the ligand.", "verbatim_quote": "The osteopontin SVVYGLR motif binds the integrins alpha(4)beta(1) and alpha(9)beta(1).", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "SIGNOR-253311", "source_type": "signor", "title": "SIGNOR 4.0 causal record: SPP1 up-regulates activity of the alpha-9/beta-1 integrin complex by binding (support PMID:24241034)", "claim_text": "SIGNOR 4.0 records macrophages themselves secreting osteopontin and expressing alpha-9/beta-1, which supports the ITGA9 plus ITGB1 arm but also shows the ligand and receptor can occupy the same cell, raising an autocrine alternative to the posited paracrine axis.", "verbatim_quote": "Synovial fibroblasts and macrophages obtained from patients with RA expressed", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.55}]}, {"symbol": "ITGAV", "ensembl_id": "ENSG00000138448", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:14517343", "source_type": "pubmed", "title": "Beta(3) integrin expression increases breast carcinoma cell responsiveness to the malignancy-enhancing effects of osteopontin", "claim_text": "Stable ITGB3 transfection of 21NT mammary carcinoma cells increases adhesion, migration and invasion towards osteopontin in vitro and shortens tumour latency in vivo, and the same study names ITGAV with ITGB3, ITGB5 and ITGB1 as osteopontin receptors, supporting the ITGAV, ITGB3, ITGB5 and ITGB1 arms of the programme in breast carcinoma specifically.", "verbatim_quote": "21NT cells stably transfected with beta(3) showed significantly increased adhesion, migration, and invasion to OPN in vitro compared with vector control.", "verified": true, "circularity": null, "confidence": 0.72}, {"source_id": "PMID:26134759", "source_type": "pubmed", "title": "Binding of MMP-9-degraded fibronectin to beta6 integrin promotes invasion via the FAK-Src-related Erk1/2 and PI3K/Akt/Smad-1/5/8 pathways in breast cancer", "claim_text": "ITGB6 is expressed in breast carcinoma tissue, marks poor prognosis and tracks with the invasive behaviour of breast cancer lines through FAK and Src signalling, which supports ITGB6 as a competent invasion receptor in this tissue, although the ligand interrogated is MMP-9-degraded fibronectin and not osteopontin, so the ITGB6 arm of this programme remains inferred rather than demonstrated.", "verbatim_quote": "Cell surface expression of \u03b26 integrin was correlated with the invasive behavior of the breast cancer cell lines.", "verified": true, "circularity": null, "confidence": 0.45}, {"source_id": "SIGNOR-77910", "source_type": "signor", "title": "SIGNOR 4.0 causal record: SPP1 up-regulates the alpha-V/beta-3 integrin complex by binding (support PMID:10835423)", "claim_text": "SIGNOR 4.0 records osteopontin-coated substrates supporting adhesion through alpha-V/beta-3, giving the ITGAV plus ITGB3 arm of the receptor set a curated, mechanism-level basis.", "verbatim_quote": "osteopontin (opn)-coated (15-20) substrates have been shown to support cell adhesion via avb3", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.6}]}, {"symbol": "ITGB1", "ensembl_id": "ENSG00000150093", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38982317", "source_type": "pubmed", "title": "Single-cell transcriptome sequencing reveals SPP1-CD44-mediated macrophage-tumor cell interactions drive chemoresistance in TNBC", "claim_text": "In human triple-negative breast carcinoma, CellChat inference over the SPP1 signalling pathway resolves exactly three ligand to receptor pairs, SPP1 to CD44, SPP1 to the ITGA4 plus ITGB1 heterodimer and SPP1 to the ITGA5 plus ITGB1 heterodimer, which is the same receptor subset the programme assigns to the receiver compartment.", "verbatim_quote": "three crucial ligand\u2013receptor pairs were identified: SPP1\u2010CD44, SPP1\u2010(ITGA4 + ITGB1) and SPP1\u2010(ITGA5 + ITGB1)", "verified": true, "circularity": null, "confidence": 0.82}, {"source_id": "PMID:38824268", "source_type": "pubmed", "title": "Study on the mechanism of heterogeneous tumor-associated macrophages in three subtypes of breast cancer through the integration of single-cell RNA sequencing and in vitro experiments", "claim_text": "Co-culture of tumour-associated macrophages with MDA-MB-231, MCF-7 and SKBR3 breast carcinoma lines shows that the SPP1 to CD44 and SPP1 to ITGB1 pairs drive invasive migration and epithelial to mesenchymal transition, and that blocking those pairs reverses the transition, giving the programme its most direct functional support for the ligand to receptor to EMT axis.", "verbatim_quote": "Inhibition of these specific L-R pairs effectively reversed EMT, migration, and invasion of each cancer cells.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:39448577", "source_type": "pubmed", "title": "Osteopontin is a therapeutic target that drives breast cancer recurrence", "claim_text": "In genetically engineered mouse models of recurrent breast cancer, osteopontin and macrophages form a paracrine circuit in which macrophages in a high osteopontin microenvironment upregulate osteopontin receptors, which supports an SPP1 receptor axis in this tissue but places the tumour cell, not the macrophage, as the dominant ligand source, so it corroborates the receptor arm while contradicting the programme's sender assignment.", "verbatim_quote": "paracrine signaling between OPN and macrophages in tumors supporting recurrence", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "ITGB3", "ensembl_id": "ENSG00000259207", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:14517343", "source_type": "pubmed", "title": "Beta(3) integrin expression increases breast carcinoma cell responsiveness to the malignancy-enhancing effects of osteopontin", "claim_text": "Stable ITGB3 transfection of 21NT mammary carcinoma cells increases adhesion, migration and invasion towards osteopontin in vitro and shortens tumour latency in vivo, and the same study names ITGAV with ITGB3, ITGB5 and ITGB1 as osteopontin receptors, supporting the ITGAV, ITGB3, ITGB5 and ITGB1 arms of the programme in breast carcinoma specifically.", "verbatim_quote": "21NT cells stably transfected with beta(3) showed significantly increased adhesion, migration, and invasion to OPN in vitro compared with vector control.", "verified": true, "circularity": null, "confidence": 0.72}, {"source_id": "SIGNOR-77910", "source_type": "signor", "title": "SIGNOR 4.0 causal record: SPP1 up-regulates the alpha-V/beta-3 integrin complex by binding (support PMID:10835423)", "claim_text": "SIGNOR 4.0 records osteopontin-coated substrates supporting adhesion through alpha-V/beta-3, giving the ITGAV plus ITGB3 arm of the receptor set a curated, mechanism-level basis.", "verbatim_quote": "osteopontin (opn)-coated (15-20) substrates have been shown to support cell adhesion via avb3", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.6}, {"source_id": "SIGNOR-282536", "source_type": "signor", "title": "SIGNOR 4.0 causal record: SPP1 up-regulates activity of ITGB3 by binding (support PMID:40993391)", "claim_text": "A 2025 SIGNOR entry records SPP1 engaging ITGB3 (CD61) specifically on mesenchymal tumour cells to induce a downstream transcriptional response, which is the closest curated analogue of the programme's receptor-to-receiver step.", "verbatim_quote": "SPP1 bound the CD61 receptor on mesenchymal PDAC cells to induce Bmp2 and Grem1 expression", "verified": true, "circularity": null, "confidence": 0.66}]}, {"symbol": "ITGB5", "ensembl_id": "ENSG00000082781", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:14517343", "source_type": "pubmed", "title": "Beta(3) integrin expression increases breast carcinoma cell responsiveness to the malignancy-enhancing effects of osteopontin", "claim_text": "Stable ITGB3 transfection of 21NT mammary carcinoma cells increases adhesion, migration and invasion towards osteopontin in vitro and shortens tumour latency in vivo, and the same study names ITGAV with ITGB3, ITGB5 and ITGB1 as osteopontin receptors, supporting the ITGAV, ITGB3, ITGB5 and ITGB1 arms of the programme in breast carcinoma specifically.", "verbatim_quote": "21NT cells stably transfected with beta(3) showed significantly increased adhesion, migration, and invasion to OPN in vitro compared with vector control.", "verified": true, "circularity": null, "confidence": 0.72}, {"source_id": "Reactome:R-HSA-216083", "source_type": "reactome", "title": "Reactome release 99 pathway Integrin cell surface interactions (R-HSA-216083)", "claim_text": "Reactome places SPP1, CD44 and all eleven integrin subunits of the programme inside the single pathway Integrin cell surface interactions, while S1PR1 is absent from it, so the receptor set is pathway-coherent except for S1PR1.", "verbatim_quote": "\"R-HSA-216083\": {\"name\": \"Integrin cell surface interactions\"", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.6}, {"source_id": "OpenTargets:tractability:SPP1_programme", "source_type": "open_targets", "title": "Open Targets Platform tractability and clinical candidates for the SPP1 programme members, retrieved 2026-12-21", "claim_text": "Tractability is highly uneven across the programme: SPP1 itself is antibody-only with a single rheumatoid-arthritis candidate, CD44 reaches only phase 1 oncology, ITGAV, ITGB1, ITGB3, ITGB5 and ITGB6 carry advanced clinical or approved precedence, whereas ITGA8, ITGA9 and ITGB8 have no clinical candidates at all.", "verbatim_quote": "\"ITGA9\": {\"tractability\": {\"AB\": [\"GO CC high conf\", \"UniProt SigP or TMHMM\", \"Human Protein Atlas loc\"]}, \"drug_count\": 0", "verified": true, "circularity": null, "confidence": 0.88}]}, {"symbol": "ITGB6", "ensembl_id": "ENSG00000115221", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:26134759", "source_type": "pubmed", "title": "Binding of MMP-9-degraded fibronectin to beta6 integrin promotes invasion via the FAK-Src-related Erk1/2 and PI3K/Akt/Smad-1/5/8 pathways in breast cancer", "claim_text": "ITGB6 is expressed in breast carcinoma tissue, marks poor prognosis and tracks with the invasive behaviour of breast cancer lines through FAK and Src signalling, which supports ITGB6 as a competent invasion receptor in this tissue, although the ligand interrogated is MMP-9-degraded fibronectin and not osteopontin, so the ITGB6 arm of this programme remains inferred rather than demonstrated.", "verbatim_quote": "Cell surface expression of \u03b26 integrin was correlated with the invasive behavior of the breast cancer cell lines.", "verified": true, "circularity": null, "confidence": 0.45}, {"source_id": "Reactome:R-HSA-216083", "source_type": "reactome", "title": "Reactome release 99 pathway Integrin cell surface interactions (R-HSA-216083)", "claim_text": "Reactome places SPP1, CD44 and all eleven integrin subunits of the programme inside the single pathway Integrin cell surface interactions, while S1PR1 is absent from it, so the receptor set is pathway-coherent except for S1PR1.", "verbatim_quote": "\"R-HSA-216083\": {\"name\": \"Integrin cell surface interactions\"", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.6}, {"source_id": "OpenTargets:tractability:SPP1_programme", "source_type": "open_targets", "title": "Open Targets Platform tractability and clinical candidates for the SPP1 programme members, retrieved 2026-12-21", "claim_text": "Tractability is highly uneven across the programme: SPP1 itself is antibody-only with a single rheumatoid-arthritis candidate, CD44 reaches only phase 1 oncology, ITGAV, ITGB1, ITGB3, ITGB5 and ITGB6 carry advanced clinical or approved precedence, whereas ITGA8, ITGA9 and ITGB8 have no clinical candidates at all.", "verbatim_quote": "\"ITGA9\": {\"tractability\": {\"AB\": [\"GO CC high conf\", \"UniProt SigP or TMHMM\", \"Human Protein Atlas loc\"]}, \"drug_count\": 0", "verified": true, "circularity": null, "confidence": 0.88}]}, {"symbol": "ITGB8", "ensembl_id": "ENSG00000105855", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "Reactome:R-HSA-216083", "source_type": "reactome", "title": "Reactome release 99 pathway Integrin cell surface interactions (R-HSA-216083)", "claim_text": "Reactome places SPP1, CD44 and all eleven integrin subunits of the programme inside the single pathway Integrin cell surface interactions, while S1PR1 is absent from it, so the receptor set is pathway-coherent except for S1PR1.", "verbatim_quote": "\"R-HSA-216083\": {\"name\": \"Integrin cell surface interactions\"", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.6}, {"source_id": "OmniPath:interactions:SPP1:license=commercial", "source_type": "omnipath", "title": "OmniPath commercial-licence interactions for SPP1, retrieved 2026-12-21", "claim_text": "Under a commercial licence OmniPath returns SPP1 edges for eleven of the twelve declared receptors but none for ITGB8, and the SPP1 to S1PR1 edge rests only on aggregator resources with no curated directed mechanism, so two members of the receptor set are weaker than the rest.", "verbatim_quote": "\"S1PR1\": [\"Cellinker\", \"Fantom5_LRdb\", \"LRdb\", \"Ramilowski2015\", \"iTALK\", \"talklr\"]", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.8}, {"source_id": "OpenTargets:tractability:SPP1_programme", "source_type": "open_targets", "title": "Open Targets Platform tractability and clinical candidates for the SPP1 programme members, retrieved 2026-12-21", "claim_text": "Tractability is highly uneven across the programme: SPP1 itself is antibody-only with a single rheumatoid-arthritis candidate, CD44 reaches only phase 1 oncology, ITGAV, ITGB1, ITGB3, ITGB5 and ITGB6 carry advanced clinical or approved precedence, whereas ITGA8, ITGA9 and ITGB8 have no clinical candidates at all.", "verbatim_quote": "\"ITGA9\": {\"tractability\": {\"AB\": [\"GO CC high conf\", \"UniProt SigP or TMHMM\", \"Human Protein Atlas loc\"]}, \"drug_count\": 0", "verified": true, "circularity": null, "confidence": 0.88}]}, {"symbol": "S1PR1", "ensembl_id": "ENSG00000170989", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "Reactome:R-HSA-216083", "source_type": "reactome", "title": "Reactome release 99 pathway Integrin cell surface interactions (R-HSA-216083)", "claim_text": "Reactome places SPP1, CD44 and all eleven integrin subunits of the programme inside the single pathway Integrin cell surface interactions, while S1PR1 is absent from it, so the receptor set is pathway-coherent except for S1PR1.", "verbatim_quote": "\"R-HSA-216083\": {\"name\": \"Integrin cell surface interactions\"", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.6}, {"source_id": "OmniPath:interactions:SPP1:license=commercial", "source_type": "omnipath", "title": "OmniPath commercial-licence interactions for SPP1, retrieved 2026-12-21", "claim_text": "Under a commercial licence OmniPath returns SPP1 edges for eleven of the twelve declared receptors but none for ITGB8, and the SPP1 to S1PR1 edge rests only on aggregator resources with no curated directed mechanism, so two members of the receptor set are weaker than the rest.", "verbatim_quote": "\"S1PR1\": [\"Cellinker\", \"Fantom5_LRdb\", \"LRdb\", \"Ramilowski2015\", \"iTALK\", \"talklr\"]", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.8}, {"source_id": "OpenTargets:tractability:SPP1_programme", "source_type": "open_targets", "title": "Open Targets Platform tractability and clinical candidates for the SPP1 programme members, retrieved 2026-12-21", "claim_text": "Tractability is highly uneven across the programme: SPP1 itself is antibody-only with a single rheumatoid-arthritis candidate, CD44 reaches only phase 1 oncology, ITGAV, ITGB1, ITGB3, ITGB5 and ITGB6 carry advanced clinical or approved precedence, whereas ITGA8, ITGA9 and ITGB8 have no clinical candidates at all.", "verbatim_quote": "\"ITGA9\": {\"tractability\": {\"AB\": [\"GO CC high conf\", \"UniProt SigP or TMHMM\", \"Human Protein Atlas loc\"]}, \"drug_count\": 0", "verified": true, "circularity": null, "confidence": 0.88}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

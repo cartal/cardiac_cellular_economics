@@ -11,6 +11,7 @@ import respx
 
 from nichecompass_agent.clients.clinical_trials import (
     CT_GOV_V2_STUDIES,
+    reports_safety_signal,
     search_terminated_trials_v2,
 )
 from nichecompass_agent.clients.http_cache import CachedAsyncHTTPClient
@@ -133,3 +134,23 @@ async def test_clinicaltrials_v2_parses_terminated_safety_trial(tmp_path: Path) 
     assert challenges[0].source_id == "ClinicalTrials:NCT01358903"
     assert challenges[0].severity == Severity.CRITICAL
     assert challenges[0].verified_substring is True
+
+
+@pytest.mark.parametrize(
+    ("why_stopped", "expected"),
+    [
+        (
+            "A business decision was made to discontinue further enrollment. "
+            "There were no safety concerns that contributed to this decision.",
+            False,
+        ),
+        ("Terminated due to safety toxicity and lack of clinical efficacy.", True),
+        ("Stopped early after two patient deaths.", True),
+        ("The sponsor stopped the study; this was not due to safety.", False),
+        ("Business reasons.", False),
+        ("Reason not specified in registry.", False),
+        ("Funding withdrawn. Separately, grade 4 adverse events were reported.", True),
+    ],
+)
+def test_safety_signal_ignores_negated_wording(why_stopped: str, expected: bool) -> None:
+    assert reports_safety_signal(why_stopped) is expected

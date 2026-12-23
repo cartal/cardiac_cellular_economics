@@ -40,6 +40,7 @@ from nichecompass_agent.schemas import (
     EvidenceClaim,
     HierarchicalDossier,
     OrthogonalEvaluationResult,
+    PreRegisteredTestSpec,
     Severity,
     WeakEvidenceLink,
 )
@@ -51,10 +52,35 @@ def run_from_research_bundle(
     output_dir: str | Path = "output",
     run_live_integrity_checks: bool = False,
     fdr_ledger_path: str | Path | None = None,
+    require_de_novo_addon_programme: bool = True,
+    sealed_spec_path: str | Path | None = None,
 ) -> tuple[HierarchicalDossier, dict[str, str]]:
-    """Deterministically verify, screen retractions, adjudicate, and render a bundle."""
+    """Deterministically verify, screen retractions, adjudicate, and render a bundle.
+
+    ``require_de_novo_addon_programme`` is sealed into the specification digest,
+    so waiving the de novo coverage floor is itself part of the pre-registered
+    record rather than a silent change of mind after seeing a result.
+    """
     nc_input = load_fixture(fixture_path)
-    spec = compile_and_seal_spec(nc_input)
+    spec = compile_and_seal_spec(
+        nc_input, require_de_novo_addon_programme=require_de_novo_addon_programme
+    )
+    if sealed_spec_path is not None:
+        # The specification is compiled and sealed before any evidence is
+        # gathered. created_utc is part of the digest, so recompiling here would
+        # produce a different hash from the one that was pre-registered. Load
+        # the sealed record instead, refuse it if it has been altered, and
+        # refuse it if the fixture no longer compiles to the same mechanism.
+        sealed = PreRegisteredTestSpec.model_validate_json(
+            Path(sealed_spec_path).read_text(encoding="utf-8")
+        )
+        if not sealed.verify_hash():
+            raise ValueError(f"Sealed specification {sealed_spec_path} fails its SHA-256 check")
+        if sealed.quadruple != spec.quadruple:
+            raise ValueError(
+                f"Sealed specification {sealed_spec_path} no longer matches the fixture"
+            )
+        spec = sealed
     bundle: dict[str, Any] = json.loads(Path(bundle_path).read_text(encoding="utf-8"))
 
     lit_claims: list[EvidenceClaim] = []
@@ -69,7 +95,7 @@ def run_from_research_bundle(
             verbatim_quote=item["verbatim_quote"],
             source_passage=item["source_passage"],
             retrieval_depth=item.get("retrieval_depth", "abstract"),
-            supports_mechanism=True,
+            supports_mechanism=bool(item.get("supports_mechanism", True)),
             confidence=float(item.get("confidence", 0.85)),
             target_genes=list(item.get("target_genes", [])),
             target_cell_types=list(item.get("target_cell_types", [])),
@@ -89,8 +115,9 @@ def run_from_research_bundle(
             claim_text=item["claim_text"],
             verbatim_quote=item["verbatim_quote"],
             source_passage=item["source_passage"],
+            retrieval_depth=item.get("retrieval_depth", "abstract"),
             circularity_flag=c_flag,
-            supports_mechanism=True,
+            supports_mechanism=bool(item.get("supports_mechanism", True)),
             confidence=float(item.get("confidence", 0.82)),
             target_genes=list(item.get("target_genes", [])),
             target_cell_types=list(item.get("target_cell_types", [])),
@@ -108,7 +135,8 @@ def run_from_research_bundle(
             claim_text=item["claim_text"],
             verbatim_quote=item["verbatim_quote"],
             source_passage=item["source_passage"],
-            supports_mechanism=True,
+            retrieval_depth=item.get("retrieval_depth", "abstract"),
+            supports_mechanism=bool(item.get("supports_mechanism", True)),
             confidence=float(item.get("confidence", 0.85)),
             target_genes=list(item.get("target_genes", [])),
             target_cell_types=list(item.get("target_cell_types", [])),
@@ -209,7 +237,7 @@ def run_from_research_bundle(
         svg_path=svg_path,
         html_path=html_path,
         offline_mode=False,
-        synthesis_engine_override="Antigravity Gemini Parallel Research Swarm + Deterministic Verifier",
+        synthesis_engine_override=str(bundle.get("synthesis_engine", "Parallel research subagents + Deterministic Verifier")),
     )
 
     ledger = OnlineFDRLedger(fdr_path)

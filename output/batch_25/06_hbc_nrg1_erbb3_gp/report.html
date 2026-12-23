@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: NRG1_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: NRG1_ligand_receptor_GP</h1>
+          <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 11 MAJOR adversarial findings.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Fibroblast</code> &rarr;
+            <code>NRG1 / EGFR, ERBB2, ERBB3, ERBB4, ITGAV, ITGB3, PTK2</code> &rarr;
+            <code>Epithelial</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">8 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">12 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>77b1261bb985ed...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (8 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (12)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: NRG1_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: FB-Epi   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: 77b1261bb985</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Fibroblast (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Epithelial (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Endothelial (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Fibroblast</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">NRG1</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">NRG1 -&gt; EGFR / ERBB2 / ERBB3 / ERBB4 / ITGAV / ITGB3 / PTK2</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: The only</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  randomised, placebo-controlled test of</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  blocking the NRG1 (heregulin) ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: In this</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  exact indication the ligand-selected test</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  was never completed. SHERBOC...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Epithelial</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">EGFR</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">ERBB2</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">ERBB3</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=1.15 (p=0.0005), Progression rho=0.72 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (8)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: FB-Epi <code>xenium_human_breast_cancer_fb_epi</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_06_hbc_nrg1_erbb3_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.15 (empirical p=0.0005 at 30.0 um), progression Spearman rho=0.72&rdquo;</li><li><code>PMID:33692466</code> (verified=True): &ldquo;This indicates that the stromal cells are the major contributors of NRG1 expression in breast tumour tissue and suggests that activation of the HER3 pathway in tumour cells preferentially happens in a paracrine manner.&rdquo;</li><li><code>PMID:34385295</code> (verified=True): &ldquo;NRG1 and the conditioned media (CM) from CAFs phosphorylated HER3 and AKT in cancer cells and mediated trastuzumab resistance.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (NRG1) adjacent to Epithelial.</p>
+                <ul class="quote-list"><li><code>PMID:33692466</code> <span class="tag-ok">verified=True</span>: &ldquo;This indicates that the stromal cells are the major contributors of NRG1 expression in breast tumour tissue and suggests that activation of the HER3 pathway in tumour cells preferentially happens in a paracrine manner.&rdquo;</li><li><code>PMID:34385295</code> <span class="tag-ok">verified=True</span>: &ldquo;NRG1 and the conditioned media (CM) from CAFs phosphorylated HER3 and AKT in cancer cells and mediated trastuzumab resistance.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Epithelial</strong> <code>CL:0000066</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing EGFR, ERBB2, ERBB3, ERBB4, ITGAV, ITGB3, PTK2 with intrinsic NRG1_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:33692466</code> <span class="tag-ok">verified=True</span>: &ldquo;This indicates that the stromal cells are the major contributors of NRG1 expression in breast tumour tissue and suggests that activation of the HER3 pathway in tumour cells preferentially happens in a paracrine manner.&rdquo;</li><li><code>PMID:34385295</code> <span class="tag-ok">verified=True</span>: &ldquo;NRG1 and the conditioned media (CM) from CAFs phosphorylated HER3 and AKT in cancer cells and mediated trastuzumab resistance.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: NRG1_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 11 MAJOR adversarial findings.</p>
+                  <ul class="quote-list"><li><strong>NRG1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:33692466, verified=True] &ldquo;This indicates that the stromal cells are the major contributors of NRG1 expression in breast tumour tissue and suggests that activation of the HER3 pathway in tumour cells preferentially happens in a paracrine manner.&rdquo;</span></li><li><strong>EGFR</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:40341770, verified=True] &ldquo;We then compared ERBB signaling of fibroblasts across phenotypic states using multiple regression and ANOVA and found that ERBB ligand upregulation (especially NRG1/2 and HBEGF) was commensurate with a shift in fibroblast differentiation to a highly mesenchymal phenotype in both the discovery and validation cohorts (Figs. 3C and EV3B,C).&rdquo;</span></li><li><strong>ERBB2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:33692466, verified=True] &ldquo;This indicates that the stromal cells are the major contributors of NRG1 expression in breast tumour tissue and suggests that activation of the HER3 pathway in tumour cells preferentially happens in a paracrine manner.&rdquo;</span></li><li><strong>ERBB3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:33692466, verified=True] &ldquo;This indicates that the stromal cells are the major contributors of NRG1 expression in breast tumour tissue and suggests that activation of the HER3 pathway in tumour cells preferentially happens in a paracrine manner.&rdquo;</span></li><li><strong>ERBB4</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:40341770, verified=True] &ldquo;We then compared ERBB signaling of fibroblasts across phenotypic states using multiple regression and ANOVA and found that ERBB ligand upregulation (especially NRG1/2 and HBEGF) was commensurate with a shift in fibroblast differentiation to a highly mesenchymal phenotype in both the discovery and validation cohorts (Figs. 3C and EV3B,C).&rdquo;</span></li><li><strong>ITGAV</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42938825, verified=True] &ldquo;Additional exploratory Kaplan–Meier analyses of overall survival suggested that high ITGB1 expression was associated with poorer prognosis in TNBC patients (HR = 3.26, p = 0.015), whereas ITGAV and ITGB3 showed no significant associations.&rdquo;</span></li><li><strong>ITGB3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42938825, verified=True] &ldquo;Additional exploratory Kaplan–Meier analyses of overall survival suggested that high ITGB1 expression was associated with poorer prognosis in TNBC patients (HR = 3.26, p = 0.015), whereas ITGAV and ITGB3 showed no significant associations.&rdquo;</span></li><li><strong>PTK2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:16275754, verified=True] &ldquo;ErbB-2/3–induced oncogenic transformation is FAK–Src–MAPK dependent, whereas ErbB-2/3–induced cell invasion is FAK–Src dependent.&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Endothelial</strong> <code>CL:0000115</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_06_hbc_nrg1_erbb3_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.15 (empirical p=0.0005 at 30.0 um), progression Spearman rho=0.72&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (8 genes):</strong> NRG1, EGFR, ERBB2, ERBB3, ERBB4, ITGAV, ITGB3, PTK2</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core data (reachable): the receiver side has protein-level support, ERBB3 protein is detected by immunohistochemistry with Approved reliability at the plasma membrane and ERBB3, ERBB2 and ERBB4 are scored medium in normal breast glandular cells, while EGFR is only low in breast; ITGAV and PTK2 localise to focal adhesions but are broadly expressed (low cell type specificity), so they do not discriminate this module. The sender side is the asymmetric case: NRG1 is a secreted growth factor, HPA finds no NRG1 protein in normal breast by immunohistochemistry (antibody reliability Uncertain) and does not score fibroblasts in breast, so absent protein for a secreted paracrine ligand in the sender cell is NOT treated as a veto and is not scored down; the asymmetric boost is applied on the receptor-side protein evidence alone. HPA breast data are normal tissue, not invasive carcinoma. CPTAC and PaxDb were not reachable and are reported as a gap, not a negative result. HPA TCGA-derived prognostics were not used.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Cell-resolved spatial mapping of antibody-drug conjugate targets in breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a single-cell resolved spatial breast tumour specimen (CosMx, with Xenium cross-checks for other targets), ERBB3 and ERBB2 transcripts were enriched in tumour epithelium, so the receiver half of the module is present in the epithelial compartment; RNA level only and ERBB3 was not on the Xenium panel.</p>
+          <p class="quote-box"><code>PMID:42863323</code> (verified=True, confidence=0.60):
+          &ldquo;HER2 (ERBB2), TROP2 (TACSTD2), HER3 (ERBB3), NECTIN4 and MUC1 were enriched in tumor epithelium.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Multi-omics integration uncovers key transcriptional regulators in triple-negative breast cancer spatial heterogeneity.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Single-cell plus spatial transcriptomic analysis of one triple-negative tumour (CID44971) highlighted NRG1_ERBB4 as a tumour-region receptor-ligand pair; this is an inferred database-based interaction (partly PRIOR_RECOVERY of curated ligand-receptor lists), names ERBB4 rather than ERBB3, and does not identify fibroblasts as the NRG1 source.</p>
+          <p class="quote-box"><code>PMID:40969325</code> (verified=True, confidence=0.40):
+          &ldquo;Further analysis of receptor-ligand interactions highlighted the roles of KNG1_BDKRB2 and NRG1_ERBB4 signaling in promoting tumor aggression, suggesting potential therapeutic targets.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Blocking cancer-fibroblast mutualism inhibits proliferation of endocrine therapy resistant breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Serial single-nucleus profiles of endocrine-treated patient breast tumours showed fibroblast-to-cancer ERBB communication consistently increased on treatment, a patient-level recurrence of the fibroblast to epithelial ERBB-ligand module; dissociated data without spatial context, and NRG1 specifically is not isolated.</p>
+          <p class="quote-box"><code>PMID:40341770</code> (verified=True, confidence=0.60):
+          &ldquo;Across patient tumors, fibroblast-to-cancer cell ERBB communication was consistently increased via various ERBB receptors (Fig. 3B).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Patritumab deruxtecan in HER2-negative breast cancer: part B results of the window-of-opportunity SOLTI-1805 TOT-HER3 trial and biological determinants of early response.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a window-of-opportunity trial of HER2-negative breast cancer, HER3 protein measured by immunohistochemistry was mostly high at the membrane (79% of 24 evaluated patients), giving protein-level support that the ERBB3 receptor is present on tumour cells; the same paper reports no relationship between HER3 level and HER3-DXd efficacy.</p>
+          <p class="quote-box"><code>PMID:38992028</code> (verified=True, confidence=0.55):
+          &ldquo;HER3 protein expression was evaluated in 24 patients (65%) and most demonstrated high overall HER3 membrane expression (79%).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Stromal NRG1 in luminal breast cancer defines pro-fibrotic and migratory cancer-associated fibroblasts.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In four laser-capture microdissected breast cancer datasets NRG1 was higher in the stromal than the epithelial compartment, orthogonal compartment-level support that stroma is the NRG1 source; compartment is not cell type, and the same paper shows NRG1 is lower overall and highest in basal-like tumours by bulk expression.</p>
+          <p class="quote-box"><code>PMID:33692466</code> (verified=True, confidence=0.60):
+          &ldquo;In all LCM datasets explored, expression of NRG1 was higher in the stromal compartment (Fig. 1B).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Phase Ib study evaluating safety and clinical activity of the anti-HER3 antibody lumretuzumab combined with the anti-HER2 antibody pertuzumab and paclitaxel in HER3-positive, HER2-low metastatic breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In a phase Ib trial of lumretuzumab with pertuzumab and paclitaxel in HER3-positive HER2-low metastatic breast cancer, heregulin (NRG1) mRNA in screening biopsies was generally too low (n = 8 tested) to link to clinical activity, so ligand abundance in patient tumours was not shown to track with HER3-directed benefit and the cellular source was not resolved.</p>
+          <p class="quote-box"><code>PMID:29349598</code> (verified=True, confidence=0.40):
+          &ldquo;HRG mRNA expression was generally too low to enable an association to clinical activity.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data record for ERBB3</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HUMAN_PROTEIN_ATLAS</span>
+          </div>
+          <p>Human Protein Atlas core data: ERBB3 protein is detected in many cell types by immunohistochemistry with an Approved antibody reliability and localises to the plasma membrane, consistent with a surface receptor on epithelial cells; normal-tissue data, not tumour-specific.</p>
+          <p class="quote-box"><code>HPA:ENSG00000065361:ERBB3</code> (verified=True, confidence=0.50):
+          &ldquo;&quot;Reliability (IH)&quot;:&quot;Approved&quot;,&quot;Reliability (Mouse Brain)&quot;:null,&quot;Reliability (IF)&quot;:&quot;Supported&quot;,&quot;Subcellular location&quot;:[&quot;Plasma membrane&quot;,&quot;Actin filaments&quot;]&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data record for NRG1</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HUMAN_PROTEIN_ATLAS</span>
+          </div>
+          <p>Human Protein Atlas core data: in normal breast, NRG1 transcript is cell-type enriched in myoepithelial cells, not fibroblasts, which does not support a fibroblast source in normal tissue; the same record gives no NRG1 protein detection by immunohistochemistry (Uncertain antibody reliability) and scores only adipocytes, glandular and myoepithelial cells in breast, so absent protein for a secreted ligand is not a veto and fibroblasts are simply not assessed.</p>
+          <p class="quote-box"><code>HPA:ENSG00000157168:NRG1</code> (verified=True, confidence=0.35):
+          &ldquo;&quot;RNA tissue cell type enrichment&quot;:[&quot;Breast - Breast myoepithelial cells&quot;&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The only randomised, placebo-controlled test of blocking the NRG1 (heregulin) to ERBB3 axis in a heregulin-selected population, SHERLOC (NCT02387216, phase 2, n = 153 actual), was terminated after an interim analysis whose result the final analysis confirmed. Seribantumab (MM-121) added to docetaxel gave a median progression-free survival of 3.4 months (95% CI 1.9 to 5.7) against 4.1 months (95% CI 2.7 to 6.3) for docetaxel alone, and median overall survival of 7.7 against 8.4 months, both numerically worse in the experimental arm. The programme&#x27;s reasoning is that fibroblast-derived NRG1 drives an actionable ERBB3 dependency in the receiver cell; the one trial that enriched for high ligand found no benefit from neutralising it. The indication is non-small cell lung cancer rather than invasive breast carcinoma, so this does not refute the breast axis outright, but it removes the main therapeutic corollary that Phase A rests on and shows that ligand abundance does not identify a tractable dependency.</p>
+              <p class="quote-box"><code>NCT02387216</code> (verified=True):
+              &ldquo;Based on the preliminary results seen during interim analysis, which were confirmed in the final analysis, the Sponsor terminated the study&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Reframe the programme as a correlative niche signalling module rather than a therapeutic dependency, and state explicitly that ligand-high selection has already failed to predict benefit from ERBB3 ligand blockade. The decisive counter-experiment is a randomised trial, or a patient-derived xenograft panel stratified by measured fibroblast NRG1 in situ, testing whether NRG1 neutralisation changes tumour-cell proliferation only where fibroblast NRG1 is spatially high.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In this exact indication the ligand-selected test was never completed. SHERBOC (NCT03241810), a randomised double-blind phase 2 of seribantumab plus fulvestrant in postmenopausal women with heregulin-positive, hormone receptor-positive, HER2-negative metastatic breast cancer, closed with 22 patients actually enrolled and its posted primary progression-free survival analysis reduced to a single month in each arm; the sponsor&#x27;s own posted limitation is a business decision. Patritumab plus trastuzumab and paclitaxel in HER2-positive metastatic breast cancer (NCT01512199) was terminated at 29 patients, and MM-111, the HER2 to HER3 bispecific, was stopped on data monitoring board advice for want of efficacy. Taken with the lumretuzumab phase Ib that Phase A already cites, there is no completed positive trial of NRG1 to ERBB3 blockade in invasive breast carcinoma, and the one combination that was pushed furthest had a therapeutic window too narrow to continue. Phase A treats the clinical candidate lists as precedence without recording that the ligand-selected arm of that pipeline has been abandoned.</p>
+              <p class="quote-box"><code>NCT03241810</code> (verified=True):
+              &ldquo;Sponsor (Merrimack Pharmaceuticals, INC.) terminated the trial early due to business decision&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Record in the causal section that the ligand-selected breast trial of this axis stopped at 22 of a planned cohort and is uninformative, that patritumab in HER2-positive metastatic breast cancer and the MM-111 bispecific were also stopped, and that no positive controlled trial of NRG1 to ERBB3 blockade exists in this indication. Demote any claim that rests on clinical candidate counts from support to context.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The fibroblast-to-epithelium evidence that Phase A leans on hardest does not isolate NRG1. In the endocrine-therapy cohort the fibroblast ERBB signalling score was built by averaging the expression of a block of fourteen ERBB-pathway genes, NRG1 to NRG3 together with EGF, AREG, HBEGF, TGFA and others. A rise in that composite is therefore consistent with any of these ligands, several of which bind EGFR or ERBB4 rather than ERBB3, and AREG and HBEGF in particular are well-established fibroblast products in breast stroma. This is uncontrolled upstream collinearity: the specified mediator NRG1 carries no more weight in the score than thirteen competing ligands, and no claim in Phase A reports a NRG1-specific coefficient or a competitive ligand control. The same programme also lists seven receptors, so the claimed signal can be reproduced with none of the specified ligand-receptor pairing intact.</p>
+              <p class="quote-box"><code>PMID:40341770</code> (verified=True):
+              &ldquo;We then extracted the fibroblast scRNAseq gene expression of ERBB ligand genes detected in the communication analysis (NRG1-3, EGF, AREG, HBEGF, TGFA, EMA4D, HLA-A, EFNB1, ICAM1, GNAI2, CDH1, AREG, ANXA1, ADAM17).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-estimate the fibroblast-to-epithelium effect with NRG1 entered alone and with each competing ligand (AREG, HBEGF, EGF, TGFA, NRG2, NRG3) as a covariate, and report the NRG1-specific coefficient and its confidence interval. In the Xenium data, test whether receiver-intrinsic differential expression tracks fibroblast NRG1 counts after conditioning on fibroblast AREG and HBEGF counts in the same kernel.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The sender and receiver assignment is not established against two competing attributions. First, a breast cancer intravasation study places NRG1 production in the tumour cells themselves and ERBB3 on macrophages, exactly reversing both halves of the specified fibroblast-to-epithelium axis; Phase A records this but never reconciles it with the stromal-source claims. Second, the stromal-source evidence is compartment-level, not cell-type level: laser-capture microdissection separates stroma from epithelium and cannot distinguish fibroblasts from the other stromal residents, while the Human Protein Atlas core data place normal-breast NRG1 transcript enrichment in myoepithelial cells, which are neither fibroblasts nor tumour epithelium and are routinely captured in the stromal fraction. Taken together, a higher stromal NRG1 signal is compatible with a myoepithelial, perivascular or autocrine tumour source, and no Phase A claim provides a fibroblast-resolved in situ measurement of NRG1 protein or transcript in the receiver&#x27;s neighbourhood.</p>
+              <p class="quote-box"><code>PMID:29636067</code> (verified=True):
+              &ldquo;Neuregulin (NRG1) produced by tumor cells binds to ErbB3 on macrophages, stimulating production of the Notch ligand jagged 1 (JAG1).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Replace the compartment-level argument with a cell-resolved one: quantify NRG1 transcripts per segmented fibroblast, myoepithelial cell, macrophage and tumour cell in the Xenium sections, and show that fibroblast NRG1 exceeds the others before asserting a fibroblast sender. Pair this with an ERBB3 receptor map that includes macrophages so the receiver is contested rather than assumed.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The spatial support for the epithelial receiver does not come from the platform the programme was called on, and is misattributed in two Phase A claims. The cell-resolved mapping paper states that only four antibody-drug conjugate targets were represented in the Xenium panel, ERBB2, TACSTD2, MUC1 and EGFR; ERBB3 was not among them. The ERBB3 tumour-epithelial enrichment therefore comes from the whole-transcriptome CosMx specimen, not from Xenium, yet one literature claim asserts that Xenium sections show ERBB3 enriched in tumour epithelium and one causal claim folds Xenium and CosMx together. Of the Xenium targets that were measured, EGFR was detected as often or more often in non-tumour cells, highest in myoepithelial cells, which contradicts the EGFR arm of the receiver set. The same CosMx specimen&#x27;s neighbourhood analysis gives a strong negative spatial association between tumour epithelium and fibroblast or stromal cells, so the one cell-resolved specimen that supplies the receiver evidence also argues against the fibroblast-to-epithelium geometry the niche requires.</p>
+              <p class="quote-box"><code>PMID:42863323</code> (verified=True):
+              &ldquo;Four ADC targets were represented in the Xenium panel: ERBB2, TACSTD2, MUC1, and EGFR.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the platform for each spatial claim, and if ERBB3 is absent from the Xenium panel used here, say so as a measurement gap rather than citing CosMx as Xenium evidence. Then test the niche geometry directly: report the fibroblast-to-tumour-epithelium neighbour enrichment at the 15, 30 and 50 micrometre kernels in these sections, and drop or qualify the EGFR arm, which the same atlas shows is not tumour restricted.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The ERBB4 arm is carried at the wrong sign. Three Phase A claims cite an inferred NRG1 to ERBB4 interaction as promoting tumour aggression, but NRG1 stimulation of ERBB4 is also an established pro-death signal: NRG1 drives cleavage and mitochondrial retention of the HER4 intracellular domain with reactive oxygen species production and PARP cleavage, and the authors treat this as the NRG1 tumour suppressor mechanism acting through the HER4 JMa/CYT1 isoform. The reported cells are cervical and ovarian rather than breast, so this does not refute the breast axis, but it means the specified NRG1 to ERBB4 edge has no agreed sign and that an inferred ligand-receptor pair from a curated list cannot be assumed stimulatory. The programme&#x27;s prior-derived OmniPath record already shows that the sign is recorded as stimulatory for ERBB4 while six of ten edges carry no sign at all.</p>
+              <p class="quote-box"><code>PMID:32415868</code> (verified=True):
+              &ldquo;Neuregulin 1 (NRG1) induces cell death in human epidermal growth factor receptor 4 (HER4)‐expressing C‐33A and COV318 cancer cells.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Either drop ERBB4 from the mediating receptor set for this programme or resolve its sign in breast cells directly, by measuring whether NRG1 stimulation of ERBB4-expressing breast epithelial cells increases or decreases proliferation and whether HER4 isoform usage (JMa/CYT1 against JMb) decides the outcome.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Receptor presence is used as evidence of pathway dependence, but the one window-of-opportunity trial in this indication reports the opposite. In HER2-negative breast cancer treated with a single dose of patritumab deruxtecan, activity was not directly correlated with baseline ERBB3 or HER3 level. High membrane HER3 in most evaluated patients therefore shows only that the receptor is expressed; it does not show that the receiver cell depends on ligand-driven ERBB3 signalling, which is what the programme asserts. The same logical gap runs through the Human Protein Atlas ERBB3 claim, where detection of the protein across many normal cell types is read as support for an epithelial receiver, and through the lumretuzumab phase Ib, where tumour HER2 and HER3 protein were not associated with clinical response. Expression-level corroboration cannot be substituted for evidence that the specified signal is functionally active in the receiver.</p>
+              <p class="quote-box"><code>PMID:38992028</code> (verified=True):
+              &ldquo;Patritumab deruxtecan (HER3-DXd) exhibits promising efficacy in breast cancer, with its activity not directly correlated to baseline ERBB3/HER3 levels.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Separate presence from dependence. Support the receiver with a readout of pathway activity, such as phospho-HER3 or a NRG1-responsive transcriptional signature measured in situ in tumour epithelium, and test whether that readout, not ERBB3 abundance, tracks fibroblast NRG1 in the neighbourhood.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The integrin arm is specified backwards and sourced from the wrong cell. The programme lists ITGAV and ITGB3 as receptors that carry a fibroblast NRG1 signal into epithelium, but the breast evidence cited runs the other way: in MDA-MB-231 and Hs578T derivatives the cells themselves overexpress heregulin, and blocking that autocrine heregulin lowers alpha(v)beta(3) expression, with CYR61 as the intermediate. Here alpha(v)beta(3) is a transcriptional consequence of tumour-cell heregulin, not a receptor transmitting a fibroblast signal, and the ligand source is the tumour cell. The companion integrin claim at abstract depth is the same reference OmniPath already cites for the ITGAV to ITGB3 edge, so it recovers the prior mask, yet it is flagged as prior recovery in one Phase A file and left unflagged in another. Independently, an exploratory survival analysis in luminal A and triple-negative cohorts found no prognostic association for ITGAV or ITGB3.</p>
+              <p class="quote-box"><code>PMID:15782133</code> (verified=True):
+              &ldquo;only alpha(v)beta(3) expression was noticeably decreased by blockade of HRG expression in the 231/ASPOOL, 231/AS31 and Hs578T/AS15 cells&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Remove ITGAV and ITGB3 from the mediating receptor set, or restate them as downstream effectors induced by NRG1 in the receiver rather than as receptors for the fibroblast ligand, and mark the abstract-depth integrin reference as prior recovery consistently across files. The decisive test is whether blocking alpha(v)beta(3) abolishes the receiver-intrinsic response to fibroblast-derived, rather than autocrine, NRG1.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 WITHDRAWN trial NCT01288092: BEZ235 Trial in Patients With HER2-(Human Epidermal Growth Factor Receptor 2 Negative) /HR+ (Hormonal Receptor Positive) Metastatic Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT01288092</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN. whyStopped: Reason not specified in registry.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT01288092 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT05932667: Milademetan and Fulvestrant in GATA3-mutant, ER+HER- Advanced or Metastatic Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT05932667</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Financial partner providing study drug could no longer support the trial&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT05932667 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT03786094: Pivotal Study in HER2 Negative, Locally Recurrent or Metastatic Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT03786094</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: The study was halted early due to failure to meet the primary endpoint.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT03786094 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 WITHDRAWN trial NCT07150767: A Clinical Study to Explore the Safety, Tolerability, and Efficacy of Recombinant Human nsIL12 Oncolytic Adenovirus Injection (BioTTT001) Combined With Neoadjuvant Treatment for Locally Advanced Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT07150767</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN. whyStopped: The applicant voluntarily withdrew the case&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT07150767 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>3</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 7, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 12, &#x27;full_text_xml_sources&#x27;: 5, &#x27;depth_deficits&#x27;: []}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "NRG1", "ensembl_id": "ENSG00000157168", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:33692466", "source_type": "pubmed", "title": "Stromal NRG1 in luminal breast cancer defines pro-fibrotic and migratory cancer-associated fibroblasts.", "claim_text": "In breast tumour tissue, stromal cells (laser-capture microdissected datasets and primary CAFs) are the main NRG1 source, implying paracrine HER3 activation in luminal cancer cells.", "verbatim_quote": "This indicates that the stromal cells are the major contributors of NRG1 expression in breast tumour tissue and suggests that activation of the HER3 pathway in tumour cells preferentially happens in a paracrine manner.", "verified": true, "circularity": null, "confidence": 0.85}, {"source_id": "PMID:34385295", "source_type": "pubmed", "title": "Preclinical and Clinical Characterization of Fibroblast-derived Neuregulin-1 on Trastuzumab and Pertuzumab Activity in HER2-positive Breast Cancer.", "claim_text": "In HER2-positive breast cancer models, NRG1 and conditioned medium from patient-derived CAFs phosphorylate HER3 and AKT in cancer cells and drive trastuzumab resistance (abstract-level evidence).", "verbatim_quote": "NRG1 and the conditioned media (CM) from CAFs phosphorylated HER3 and AKT in cancer cells and mediated trastuzumab resistance.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:40341770", "source_type": "pubmed", "title": "Blocking cancer-fibroblast mutualism inhibits proliferation of endocrine therapy resistant breast cancer.", "claim_text": "Serial single-cell profiles of endocrine-treated human breast tumours show fibroblast-to-cancer-cell ERBB ligand signalling (notably NRG1/2) rising as fibroblasts become more mesenchymal, with fibroblasts the main source of added ERBB ligands.", "verbatim_quote": "We then compared ERBB signaling of fibroblasts across phenotypic states using multiple regression and ANOVA and found that ERBB ligand upregulation (especially NRG1/2 and HBEGF) was commensurate with a shift in fibroblast differentiation to a highly mesenchymal phenotype in both the discovery and validation cohorts (Figs. 3C and EV3B,C).", "verified": true, "circularity": null, "confidence": 0.8}]}, {"symbol": "EGFR", "ensembl_id": "ENSG00000146648", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:40341770", "source_type": "pubmed", "title": "Blocking cancer-fibroblast mutualism inhibits proliferation of endocrine therapy resistant breast cancer.", "claim_text": "Serial single-cell profiles of endocrine-treated human breast tumours show fibroblast-to-cancer-cell ERBB ligand signalling (notably NRG1/2) rising as fibroblasts become more mesenchymal, with fibroblasts the main source of added ERBB ligands.", "verbatim_quote": "We then compared ERBB signaling of fibroblasts across phenotypic states using multiple regression and ANOVA and found that ERBB ligand upregulation (especially NRG1/2 and HBEGF) was commensurate with a shift in fibroblast differentiation to a highly mesenchymal phenotype in both the discovery and validation cohorts (Figs. 3C and EV3B,C).", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:42863323", "source_type": "pubmed", "title": "Cell-resolved spatial mapping of antibody-drug conjugate targets in breast cancer.", "claim_text": "Xenium breast cancer sections show ERBB3 (HER3) and ERBB2 enriched in tumour epithelium, supporting the epithelial receiver, whereas EGFR was not tumour restricted.", "verbatim_quote": "HER2 and TROP2 tumor enrichment recurred in both Xenium specimens, whereas EGFR was not tumor restricted.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:24044505", "source_type": "pubmed", "title": "An heregulin-EGFR-HER3 autocrine signaling axis can mediate acquired lapatinib resistance in HER2+ breast cancer models.", "claim_text": "In HER2-positive breast cancer models, acquired lapatinib resistance relies on cancer-cell autocrine HRG (NRG1) driving EGFR-HER3 signalling, so the ligand source is the tumour cell rather than fibroblasts.", "verbatim_quote": "Here, we show that acquired therapeutic resistance to lapatinib in models of HER2+ breast cancer can be mediated by autocrine induction of the membrane-bound form of the HER3 ligand heregulin (HRG).", "verified": true, "circularity": null, "confidence": 0.7}]}, {"symbol": "ERBB2", "ensembl_id": "ENSG00000141736", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:33692466", "source_type": "pubmed", "title": "Stromal NRG1 in luminal breast cancer defines pro-fibrotic and migratory cancer-associated fibroblasts.", "claim_text": "In breast tumour tissue, stromal cells (laser-capture microdissected datasets and primary CAFs) are the main NRG1 source, implying paracrine HER3 activation in luminal cancer cells.", "verbatim_quote": "This indicates that the stromal cells are the major contributors of NRG1 expression in breast tumour tissue and suggests that activation of the HER3 pathway in tumour cells preferentially happens in a paracrine manner.", "verified": true, "circularity": null, "confidence": 0.85}, {"source_id": "PMID:34385295", "source_type": "pubmed", "title": "Preclinical and Clinical Characterization of Fibroblast-derived Neuregulin-1 on Trastuzumab and Pertuzumab Activity in HER2-positive Breast Cancer.", "claim_text": "In HER2-positive breast cancer models, NRG1 and conditioned medium from patient-derived CAFs phosphorylate HER3 and AKT in cancer cells and drive trastuzumab resistance (abstract-level evidence).", "verbatim_quote": "NRG1 and the conditioned media (CM) from CAFs phosphorylated HER3 and AKT in cancer cells and mediated trastuzumab resistance.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:40341770", "source_type": "pubmed", "title": "Blocking cancer-fibroblast mutualism inhibits proliferation of endocrine therapy resistant breast cancer.", "claim_text": "Serial single-cell profiles of endocrine-treated human breast tumours show fibroblast-to-cancer-cell ERBB ligand signalling (notably NRG1/2) rising as fibroblasts become more mesenchymal, with fibroblasts the main source of added ERBB ligands.", "verbatim_quote": "We then compared ERBB signaling of fibroblasts across phenotypic states using multiple regression and ANOVA and found that ERBB ligand upregulation (especially NRG1/2 and HBEGF) was commensurate with a shift in fibroblast differentiation to a highly mesenchymal phenotype in both the discovery and validation cohorts (Figs. 3C and EV3B,C).", "verified": true, "circularity": null, "confidence": 0.8}]}, {"symbol": "ERBB3", "ensembl_id": "ENSG00000065361", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:33692466", "source_type": "pubmed", "title": "Stromal NRG1 in luminal breast cancer defines pro-fibrotic and migratory cancer-associated fibroblasts.", "claim_text": "In breast tumour tissue, stromal cells (laser-capture microdissected datasets and primary CAFs) are the main NRG1 source, implying paracrine HER3 activation in luminal cancer cells.", "verbatim_quote": "This indicates that the stromal cells are the major contributors of NRG1 expression in breast tumour tissue and suggests that activation of the HER3 pathway in tumour cells preferentially happens in a paracrine manner.", "verified": true, "circularity": null, "confidence": 0.85}, {"source_id": "PMID:34385295", "source_type": "pubmed", "title": "Preclinical and Clinical Characterization of Fibroblast-derived Neuregulin-1 on Trastuzumab and Pertuzumab Activity in HER2-positive Breast Cancer.", "claim_text": "In HER2-positive breast cancer models, NRG1 and conditioned medium from patient-derived CAFs phosphorylate HER3 and AKT in cancer cells and drive trastuzumab resistance (abstract-level evidence).", "verbatim_quote": "NRG1 and the conditioned media (CM) from CAFs phosphorylated HER3 and AKT in cancer cells and mediated trastuzumab resistance.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:40341770", "source_type": "pubmed", "title": "Blocking cancer-fibroblast mutualism inhibits proliferation of endocrine therapy resistant breast cancer.", "claim_text": "Serial single-cell profiles of endocrine-treated human breast tumours show fibroblast-to-cancer-cell ERBB ligand signalling (notably NRG1/2) rising as fibroblasts become more mesenchymal, with fibroblasts the main source of added ERBB ligands.", "verbatim_quote": "We then compared ERBB signaling of fibroblasts across phenotypic states using multiple regression and ANOVA and found that ERBB ligand upregulation (especially NRG1/2 and HBEGF) was commensurate with a shift in fibroblast differentiation to a highly mesenchymal phenotype in both the discovery and validation cohorts (Figs. 3C and EV3B,C).", "verified": true, "circularity": null, "confidence": 0.8}]}, {"symbol": "ERBB4", "ensembl_id": "ENSG00000178568", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:40341770", "source_type": "pubmed", "title": "Blocking cancer-fibroblast mutualism inhibits proliferation of endocrine therapy resistant breast cancer.", "claim_text": "Serial single-cell profiles of endocrine-treated human breast tumours show fibroblast-to-cancer-cell ERBB ligand signalling (notably NRG1/2) rising as fibroblasts become more mesenchymal, with fibroblasts the main source of added ERBB ligands.", "verbatim_quote": "We then compared ERBB signaling of fibroblasts across phenotypic states using multiple regression and ANOVA and found that ERBB ligand upregulation (especially NRG1/2 and HBEGF) was commensurate with a shift in fibroblast differentiation to a highly mesenchymal phenotype in both the discovery and validation cohorts (Figs. 3C and EV3B,C).", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:41476674", "source_type": "pubmed", "title": "Neuregulin-1 Secreted by Cancer-Associated Fibroblasts Promotes Growth of Triple-Negative Breast Cancer.", "claim_text": "In TNBC, CAF-derived NRG1 is required for the full tumour-promoting effect of CAF conditioned medium in xenografts; the work uses bulk tissue and conditioned medium and does not test receptors or localise NRG1 spatially.", "verbatim_quote": "Conversely, tumors treated with conditioned medium derived from NRG1-knockdown CAFs (siNRG1-CAF-CM) showed significantly reduced growth compared with CAF-CM\u2013treated tumors (p < 0.01), indicating that NRG1 is required for the full tumor-promoting effect of CAFs.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:40969325", "source_type": "pubmed", "title": "Multi-omics integration uncovers key transcriptional regulators in triple-negative breast cancer spatial heterogeneity.", "claim_text": "Single-cell plus spatial transcriptomics of TNBC computationally infers elevated NRG1-ERBB4 receptor-ligand activity in the tumour region; the interaction is inferred, not tested, and the sender cell is not resolved.", "verbatim_quote": "Further analysis of receptor-ligand interactions highlighted the roles of KNG1_BDKRB2 and NRG1_ERBB4 signaling in promoting tumor aggression, suggesting potential therapeutic targets.", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "ITGAV", "ensembl_id": "ENSG00000138448", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42938825", "source_type": "pubmed", "title": "Defined Extracellular Matrix Contexts Rewire 3D Breast Cancer Cell Models: Effects of Sulfated Hyaluronan in the Expression of Matrix Effector and Matrix-Based Cell Functional Properties.", "claim_text": "In bulk survival analyses of luminal A and TNBC cohorts, ITGAV and ITGB3 expression showed no significant prognostic association, giving no support for an integrin arm of the programme.", "verbatim_quote": "Additional exploratory Kaplan\u2013Meier analyses of overall survival suggested that high ITGB1 expression was associated with poorer prognosis in TNBC patients (HR = 3.26, p = 0.015), whereas ITGAV and ITGB3 showed no significant associations.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:20682778", "source_type": "pubmed", "title": "Direct binding of the EGF-like domain of neuregulin-1 to integrins ({alpha}v{beta}3 and {alpha}6{beta}4) is involved in neuregulin-1/ErbB signaling.", "claim_text": "NRG1 binds integrins (alpha v beta 3, alpha 6 beta 4) and integrin-binding-defective NRG1 mutants signal poorly through ErbB3, supporting an integrin arm in breast cancer cell lines (abstract-level, in vitro).", "verbatim_quote": "This suggests that WT NRG1 induces integrin-NRG1-ErbB3 ternary complex formation.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:15782133", "source_type": "pubmed", "title": "AlphaVbeta3 integrin regulates heregulin (HRG)-induced cell proliferation and survival in breast cancer.", "claim_text": "Heregulin induces alpha v beta 3 integrin overexpression via CYR61 in breast cancer cell lines (abstract-level, in vitro), supporting an NRG1-integrin link in tumour cells but not a fibroblast source.", "verbatim_quote": "Remarkably, downregulation of CYR61 drastically decreased the levels of alpha(v)beta(3) in the 231/CYR61-5 and 231/CYR61-8 cells, providing further evidence of a key role for CYR61 in HRG-dependent alpha(v)beta(3) overexpression.", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "ITGB3", "ensembl_id": "ENSG00000259207", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42938825", "source_type": "pubmed", "title": "Defined Extracellular Matrix Contexts Rewire 3D Breast Cancer Cell Models: Effects of Sulfated Hyaluronan in the Expression of Matrix Effector and Matrix-Based Cell Functional Properties.", "claim_text": "In bulk survival analyses of luminal A and TNBC cohorts, ITGAV and ITGB3 expression showed no significant prognostic association, giving no support for an integrin arm of the programme.", "verbatim_quote": "Additional exploratory Kaplan\u2013Meier analyses of overall survival suggested that high ITGB1 expression was associated with poorer prognosis in TNBC patients (HR = 3.26, p = 0.015), whereas ITGAV and ITGB3 showed no significant associations.", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "PMID:20682778", "source_type": "pubmed", "title": "Direct binding of the EGF-like domain of neuregulin-1 to integrins ({alpha}v{beta}3 and {alpha}6{beta}4) is involved in neuregulin-1/ErbB signaling.", "claim_text": "NRG1 binds integrins (alpha v beta 3, alpha 6 beta 4) and integrin-binding-defective NRG1 mutants signal poorly through ErbB3, supporting an integrin arm in breast cancer cell lines (abstract-level, in vitro).", "verbatim_quote": "This suggests that WT NRG1 induces integrin-NRG1-ErbB3 ternary complex formation.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:15782133", "source_type": "pubmed", "title": "AlphaVbeta3 integrin regulates heregulin (HRG)-induced cell proliferation and survival in breast cancer.", "claim_text": "Heregulin induces alpha v beta 3 integrin overexpression via CYR61 in breast cancer cell lines (abstract-level, in vitro), supporting an NRG1-integrin link in tumour cells but not a fibroblast source.", "verbatim_quote": "Remarkably, downregulation of CYR61 drastically decreased the levels of alpha(v)beta(3) in the 231/CYR61-5 and 231/CYR61-8 cells, providing further evidence of a key role for CYR61 in HRG-dependent alpha(v)beta(3) overexpression.", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "PTK2", "ensembl_id": "ENSG00000169398", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:16275754", "source_type": "pubmed", "title": "FAK signaling is critical for ErbB-2/ErbB-3 receptor cooperation for oncogenic transformation and invasion.", "claim_text": "In engineered fibroblast and breast cancer cell models, ErbB-2/ErbB-3 transformation and heregulin-stimulated invasion depend on FAK and Src, linking the receptors to PTK2; the ligand is added exogenously and no NRG1 source is identified.", "verbatim_quote": "ErbB-2/3\u2013induced oncogenic transformation is FAK\u2013Src\u2013MAPK dependent, whereas ErbB-2/3\u2013induced cell invasion is FAK\u2013Src dependent.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "PMID:16275754", "source_type": "pubmed", "title": "FAK signaling is critical for ErbB-2/ErbB-3 receptor cooperation for oncogenic transformation and invasion.", "claim_text": "ErbB-2/ErbB-3 induced oncogenic transformation and invasion depend on FAK (FAK-Src-MAPK for transformation, FAK-Src for invasion) in engineered fibroblast lines and invasive human breast cancer cells, supporting PTK2 as a downstream effector of the receptor pair.", "verbatim_quote": "We demonstrate that ErbB-induced oncogenic transformation and cell invasion are dependent on FAK.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "OmniPath:interactions/NRG1", "source_type": "database", "title": "OmniPath ligand-receptor edges for NRG1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 10 directed edges from NRG1 to the programme receptors; 4 are stimulatory (ERBB2, ERBB3, ERBB4, PTK2) and 6 carry no sign (EGFR, ERBB2_ERBB3, ERBB2_ERBB4, ITGAV, ITGAV_ITGB3, ITGB3). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "NRG1\tERBB2\tligand_to_receptor\tTrue\tFalse\t13", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

@@ -41,6 +41,21 @@ Write that exact returned HTML string to `<artifact_dir>/pipeline_live_status.ht
 ### Step 1: Inspect Fixture & Seal Pre-Registration
 Read the NicheCompass JSON fixture and confirm niche metadata, EFO/MONDO indication, cellular composition, `prior_masked_genes`, and `de_novo_addon_genes`. Update `pipeline_live_status.html` to mark Ingestion, OLS4 Normalisation, and SHA-256 Pre-Registration as `DONE` and Phase A subagents as `RUNNING`.
 
+### Step 1b: Compute the Spatial Statistics Before Any Literature Search
+The fixture's `aggregate_statistics` block is an input field, not a measurement. Never run the research tiers on declared values: compile the sealed spatial specification, run the executor, and use the fixture it writes from here on.
+
+```bash
+python3 -m nichecompass_agent.main simulate-cohort --out data/cohorts/toy_cohort.npz
+python3 -m nichecompass_agent.main spatial-test \
+    --fixture data/toy_nichecompass_fixture.json \
+    --cohort data/cohorts/toy_cohort.npz \
+    --output-dir <artifact_dir>
+```
+
+Substitute a real cohort for the simulated one whenever there is one. Segmentation spillover, z-plane overlap and ambient background are assumed to have been corrected upstream, before ingestion: do not re-derive them, and do not turn on `test_segmentation_spillover` unless the data is known to be raw. The specification is sealed with a SHA-256 digest before the cohort is opened, so never edit a threshold after seeing a result: `assert_sealed` will refuse the run, and that refusal is the point. If the spatial verdict is `REFUTED`, report that and stop. Do not spend research-subagent calls arguing for a programme whose composition gate has already failed.
+
+Every later step runs on `<artifact_dir>/fixture_with_computed_statistics.json`, whose statistics carry `spatial_provenance.kind = COMPUTED`.
+
 ### Step 2: Two-Phase Audited Multi-Agentic Cross-Examination
 Record every subagent's `conversation_id`, `delegation_contract`, `queries_executed`, and verified/rejected claim counts into `agent_audit_trail`:
 
@@ -56,9 +71,9 @@ Record every subagent's `conversation_id`, `delegation_contract`, `queries_execu
 2. Run the deterministic Python verifier, retraction/deduplication/snippet integrity gate, ClinicalTrials.gov v2 check, rule-bound adjudicator, online-FDR ledger, `agent_audit_trail.json`, `integrity_audit.json`, RO-Crate 1.3 bundler, and BioRender SVG/PNG renderer:
    ```bash
    source env/load_env.sh agent
-   python3 -c "from nichecompass_agent.skill_runner import run_from_research_bundle; d, p = run_from_research_bundle('data/toy_nichecompass_fixture.json', 'output/deep_research_bundle.json', 'output', run_live_integrity_checks=True); print(d.overall_verdict, p['integrity_audit'], p['ro_crate_metadata'])"
+   python3 -c "from nichecompass_agent.skill_runner import run_from_research_bundle; d, p = run_from_research_bundle('output/fixture_with_computed_statistics.json', 'output/deep_research_bundle.json', 'output', run_live_integrity_checks=True); print(d.overall_verdict, p['integrity_audit'], p['ro_crate_metadata'])"
    ```
-3. Confirm `unverified_quotes_rejected == 0`, `retracted_sources_blocked == []`, and `snippet_only_claims_blocked == 0` (or inspect and resolve any flagged records).
+3. Confirm the dossier's evidence passage names the computed spatial provenance rather than declared values, and that `unverified_quotes_rejected == 0`, `retracted_sources_blocked == []`, and `snippet_only_claims_blocked == 0` (or inspect and resolve any flagged records).
 
 ### Step 4: Publish Visualisation-First Explorer Directly Inside Antigravity
 Follow the `generative_ui` skill to publish a standalone, theme-adaptive HTML Artifact (`UserFacing: true`, `RequestFeedback: false`) featuring:

@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: VEGFA_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: VEGFA_ligand_receptor_GP</h1>
+          <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 10 MAJOR adversarial findings.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>EMT</code> &rarr;
+            <code>VEGFA / CD44, CDH5, EPHB2, FLT1, GPC1, ITGA9, ITGB1, KDR, NOS3, NRP1, NRP2</code> &rarr;
+            <code>Endothelial</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">12 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">108 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>6ddf8be0249e15...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (12 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (108)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: VEGFA_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: EMT-Endo   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: 6ddf8be0249e</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">EMT (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Endothelial (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">EMT</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">VEGFA</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">VEGFA -&gt; CD44 / CDH5 / EPHB2 / FLT1 / GPC1 / ITGA9 / ITGB1 / KDR / NOS3 / NRP1 / NRP2</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety:</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  ROSE/TRIO-12 randomised 1,144 patients with</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  HER2-negative advanced breast carc...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MINOR] clinical failure or safety: A 2026</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  phase III trial of benmelstobart (anti-</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  PD-L1) with anlotinib, an anti-a...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Endothelial</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">CD44</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">CDH5</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">EPHB2</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=1.02 (p=0.0009), Progression rho=0.66 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (12)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: EMT-Endo <code>xenium_human_breast_cancer_emt_endo</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_05_hbc_vegfa_combined_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.02 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66&rdquo;</li><li><code>PMID:41203997</code> (verified=True): &ldquo;the niches bearing SPP1^hi^ Mφs and APLN^hi^ tip cells showed high levels of VEGFA&rdquo;</li><li><code>PMID:38824268</code> (verified=True): &ldquo;through distinct VEGFA-VEGFR1, SPP1-CD44, and SPP1-ITGB1 L-R pairs&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>EMT</strong> <code>CL:0001063</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (VEGFA) adjacent to Endothelial.</p>
+                <ul class="quote-list"><li><code>PMID:38824268</code> <span class="tag-ok">verified=True</span>: &ldquo;through distinct VEGFA-VEGFR1, SPP1-CD44, and SPP1-ITGB1 L-R pairs&rdquo;</li><li><code>PMID:39352757</code> <span class="tag-ok">verified=True</span>: &ldquo;VEGF/NRP2 signaling induces nitric oxide synthase 2 (NOS2) transcription by a mechanism dependent on Gli1&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Endothelial</strong> <code>CL:0000115</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing CD44, CDH5, EPHB2, FLT1, GPC1, ITGA9, ITGB1, KDR, NOS3, NRP1, NRP2 with intrinsic VEGFA_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:41203997</code> <span class="tag-ok">verified=True</span>: &ldquo;the niches bearing SPP1^hi^ Mφs and APLN^hi^ tip cells showed high levels of VEGFA&rdquo;</li><li><code>PMID:42667514</code> <span class="tag-ok">verified=True</span>: &ldquo;including TIE-1, MMP-9, VE-cadherin, ANG-2, VEGF, and VEGFR1&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: VEGFA_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Deferred to revision cycle 1 to refine hypothesis scope in light of 10 MAJOR adversarial findings.</p>
+                  <ul class="quote-list"><li><strong>VEGFA</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41203997, verified=True] &ldquo;the niches bearing SPP1^hi^ Mφs and APLN^hi^ tip cells showed high levels of VEGFA&rdquo;</span></li><li><strong>CD44</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38824268, verified=True] &ldquo;through distinct VEGFA-VEGFR1, SPP1-CD44, and SPP1-ITGB1 L-R pairs&rdquo;</span></li><li><strong>CDH5</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42667514, verified=True] &ldquo;including TIE-1, MMP-9, VE-cadherin, ANG-2, VEGF, and VEGFR1&rdquo;</span></li><li><strong>EPHB2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42143313, verified=True] &ldquo;EPHB2 silencing inhibited proliferation, colony formation, migration, and capillary-like network formation&rdquo;</span></li><li><strong>FLT1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38824268, verified=True] &ldquo;through distinct VEGFA-VEGFR1, SPP1-CD44, and SPP1-ITGB1 L-R pairs&rdquo;</span></li><li><strong>GPC1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/VEGFA, verified=True] &ldquo;VEGFA	KDR	True&rdquo;</span></li><li><strong>ITGA9</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41938137, verified=True] &ldquo;upregulates integrin alpha 9 (ITGA9), activating the FAK-ERK1/2 signaling pathway and enhancing the expression of angiogenic cytokines such as VEGFA&rdquo;</span></li><li><strong>ITGB1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38824268, verified=True] &ldquo;through distinct VEGFA-VEGFR1, SPP1-CD44, and SPP1-ITGB1 L-R pairs&rdquo;</span></li><li><strong>KDR</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42065063, verified=True] &ldquo;vascular endothelial growth factor-A(VEGF-A) rs833061 and vascular endothelial growth factor receptor-2 (VEGFR-2) rs1870377&rdquo;</span></li><li><strong>NOS3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:39352757, verified=True] &ldquo;VEGF/NRP2 signaling induces nitric oxide synthase 2 (NOS2) transcription by a mechanism dependent on Gli1&rdquo;</span></li><li><strong>NRP1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:29880492, verified=True] &ldquo;inhibited VEGF-induced phosphorylation of VEGFR2 (VEGF receptor tyrosine kinase)/KDR (kinase domain insert receptor)&rdquo;</span></li><li><strong>NRP2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:39352757, verified=True] &ldquo;VEGF/NRP2 signaling induces nitric oxide synthase 2 (NOS2) transcription by a mechanism dependent on Gli1&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_05_hbc_vegfa_combined_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.02 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (12 genes):</strong> VEGFA, CD44, CDH5, EPHB2, FLT1, GPC1, ITGA9, ITGB1, KDR, NOS3, NRP1, NRP2</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">VEGFA is a secreted paracrine ligand (HPA secretome annotation: secreted to blood), so absent sender-cell-specific protein evidence is not scored down and no veto is applied. Protein-level reading (HPA core IHC, v26): VEGFA is detected in breast cancer by four independent antibodies (CAB005429 11 of 11 high; CAB039240 10 of 11 detected; HPA069116 12 of 12 detected; CAB069907 11 of 11 detected), but bulk tumour staining cannot identify the EMT sender state. KDR (12 of 12 not detected), FLT1 (not detected in 36 of 37 breast cancer samples across four antibodies) and NOS3 (12 of 12 not detected) are negative in malignant breast cells, consistent with endothelial paracrine receivers; HPA text places KDR, FLT1 and NOS3 protein in endothelial cells (NOS3 specifically in tumour stroma endothelium), though no HPA record gives a breast-tumour endothelium reading. CDH5 is detected in 11 of 12 breast cancers without cell-type attribution; EPHB2, ITGB1 and CD44 are broadly detected in tumour cells and do not discriminate the receiver; GPC1 has no IHC entry; NRP1 is low to medium in tumour cells and NRP2 is mostly negative. Not established: CPTAC or PaxDb proteomic support for VEGFA, KDR, FLT1 or NRP1 in breast tumours (hosts refused, and the CPTAC breast papers read do not report these proteins); this is a gap, not a negative result. Transcriptomic and spatial recurrence: the receiver side recurs well (TNBC tumour endothelial cells express KDR, FLT1, NRP1 with Xenium validation; tip-like endothelial states in the 26-tumour atlas; endothelial cells in Xenium breast; IMC vascular TME structures), and a VEGFA to endothelial module recurs in TNBC spatial data (VEGFA-high neutrophils beside APLN-high tip cells, VEGFA raised in invasive IDC regions, 1995 in situ hybridisation of tumour VEGF with endothelial flt-1 and kdr). The EMT-state tumour sender is supported only indirectly (EMT and angiogenesis signatures co-vary in tumour cells in 2017 single-cell data; EMT cancer states share an ecotype with angiogenic macrophages in 2026 TNBC data), and competing VEGFA sources (neutrophils, angiogenic macrophages, perivascular-like cells) are reported in published TNBC data.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Ecotypes of triple-negative breast cancer in response to chemotherapy</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A 101-patient TNBC single-cell atlas defines a tumour endothelial cell state that expresses the programme receptors KDR, FLT1 and NRP1, and the same passage reports in situ Xenium validation of this stromal state (the verbatim quote covers the receptor expression, not the Xenium sentence).</p>
+          <p class="quote-box"><code>PMID:42129561</code> (verified=True, confidence=0.80):
+          &ldquo;tumour endothelial cells (TECs) expressing angiogenesis-related genes (HECW2, PLXND1) and vascular endothelial growth factor receptors (KDR, FLT1, NRP1)&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatial Mapping of the Precancer-to-Cancer Transition in Breast and Prostate</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Multi-platform spatial profiling (Xenium, CODEX, CosMx, Visium HD) of one breast carcinoma specimen with DCIS and IDC regions reports VEGFA among the angiogenesis genes raised in invasive IDC regions relative to DCIS; this is region-level and single-specimen evidence, and the sender cell state is not resolved.</p>
+          <p class="quote-box"><code>PMID:41997105</code> (verified=True, confidence=0.55):
+          &ldquo;IDC regions exhibited upregulation of genes associated with proliferation (TCIM and MKI67; ref. 21), angiogenesis (VEGFA and CP; refs. 22, 31, 32), and metabolism (GLUL and FASN; refs. 33, 34)&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell transcriptomics of the myeloid milieu reveals an angiogenic niche in triple-negative breast cancer</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In TNBC, spatial transcriptomics places VEGFA-high neutrophils and SPP1-high macrophages beside APLN-high endothelial tip cells in a hypoxic region, with strong VEGF signalling inferred towards the tip cells; this recovers a VEGFA to endothelial module but attributes the VEGFA source to myeloid cells, not to EMT-state tumour cells.</p>
+          <p class="quote-box"><code>PMID:41203997</code> (verified=True, confidence=0.60):
+          &ldquo;With regard to the interactions between VEGFAhi neutrophils and APLNhi tip cells, we found strong VEGF signaling, which was proposed as an inducer of APLNhi tip cell development&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatial gene expression analysis reveals drivers of extremely early lymph node metastasis in breast cancer</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Spatial ROI cell-cell communication analysis of breast cancer lymph nodes calls VEGFA to KDR signalling as specific to metastatic nodes; this is a metastatic-site observation with the sender cell type not stated in the quoted text, so it is weak support for the primary-tumour EMT to endothelial niche.</p>
+          <p class="quote-box"><code>PMID:41578129</code> (verified=True, confidence=0.40):
+          &ldquo;Metastatic lymph nodes uniquely exhibited coinhibitory ligand–receptor interactions, such as VEGFA–KDR and CD86–CTLA4&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A single-cell and spatially resolved atlas of human breast cancers</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>The 26-tumour breast cancer atlas resolves three endothelial states in primary tumours, including DLL4-high tip-like cells and a state expressing angiogenesis regulators (CXCL12, VEGFC); this establishes the endothelial receiver compartment but does not itself test VEGFA to KDR signalling.</p>
+          <p class="quote-box"><code>PMID:34493872</code> (verified=True, confidence=0.55):
+          &ldquo;which both had elevated expression of DLL4, a marker reported for endothelial tip-like cells&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In the 10x Xenium human breast dataset, endothelial cells are resolved in situ and are slightly more numerous in the invasive region of interest; this confirms the receiver cell type is measurable on the platform the programme was derived from, without testing VEGFA signalling.</p>
+          <p class="quote-box"><code>PMID:38114474</code> (verified=True, confidence=0.50):
+          &ldquo;endothelial cells were found in slightly larger numbers within the invasive ROI&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Breast tumor microenvironment structures are associated with genomic features and clinical outcome</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Imaging mass cytometry of 693 METABRIC breast tumours finds recurrent protein-level TME structures that differ in vascular content, including a quiescent vascularised stroma; this is protein-level support for an endothelial compartment in breast cancer, not for the VEGFA axis specifically.</p>
+          <p class="quote-box"><code>PMID:35437329</code> (verified=True, confidence=0.40):
+          &ldquo;We identified ten recurrent TME structures, including quiescent vascularized stroma&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell RNA-seq enables comprehensive tumour and immune cell profiling in primary breast cancer</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In primary breast tumour single-cell data, carcinoma cells show positively correlated EMT, stemness and angiogenesis signatures, with rare cells high for all three; this is signature-level support that EMT-state tumour cells carry a pro-angiogenic programme, and it does not name VEGFA.</p>
+          <p class="quote-box"><code>PMID:28474673</code> (verified=True, confidence=0.45):
+          &ldquo;Notably, EMT, stemness and angiogenesis signatures had positive correlations (Fig. 4b), and rare cells with concurrent high expression were identified.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Expression of vascular permeability factor (vascular endothelial growth factor) and its receptors in breast cancer</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In situ hybridisation of breast carcinomas shows VEGF (VPF) mRNA at high level in tumour cells and flt-1 (FLT1) and kdr (KDR) mRNA in endothelial cells of adjacent small vessels, which is the sender to receiver topology of this programme; the data are mRNA-level from 1995 and the abstract only was read.</p>
+          <p class="quote-box"><code>PMID:7821921</code> (verified=True, confidence=0.70):
+          &ldquo;Vascular permeability factor receptor mRNA was strongly expressed in endothelial cells of small vessels adjacent to malignant tumor cells in DCIS, infiltrating ductal carcinoma, and metastatic ductal carcinoma.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas immunohistochemistry record for VEGFA, antibody CAB005429 (cancer summary)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>HPA antibody CAB005429 stains VEGFA protein strongly in cancer tissue generally; in the breast cancer subset of the record this worker tabulated 11 of 11 patient samples as high staining. Four independent HPA antibodies detect VEGFA in 44 of 45 tabulated breast cancer samples, but bulk tumour staining cannot resolve the EMT sender state.</p>
+          <p class="quote-box"><code>HPA:ENSG00000112715:VEGFA:CAB005429:cancer</code> (verified=True, confidence=0.65):
+          &ldquo;Most cancers showed strong cytoplasmic immunoreactivity.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas immunohistochemistry record for KDR, antibody CAB004028 (normal tissue summary)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>HPA antibody CAB004028 detects KDR (VEGFR2) protein in a subset of endothelial cells; in the same record malignant breast cells are not stained (12 of 12 breast cancer samples not detected, tabulated by this worker), which fits an endothelial paracrine receiver rather than a tumour-autocrine one.</p>
+          <p class="quote-box"><code>HPA:ENSG00000128052:KDR:CAB004028:tissue</code> (verified=True, confidence=0.70):
+          &ldquo;A subset of endothelial and inflammatory cells displayed distinct positivity.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas immunohistochemistry record for FLT1, antibody CAB068189 (normal tissue summary)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>HPA antibody CAB068189 detects FLT1 (VEGFR1) protein in endothelial cells of normal tissues; the record does not give a breast tumour endothelium reading, and breast cancer tumour-cell staining is negative (11 of 11 not detected, tabulated by this worker).</p>
+          <p class="quote-box"><code>HPA:ENSG00000102755:FLT1:CAB068189:tissue</code> (verified=True, confidence=0.60):
+          &ldquo;endothelial cells showed moderate to strong cytoplasmic positivity&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas immunohistochemistry record for NOS3, antibody CAB002168 (cancer summary)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>HPA antibody CAB002168 shows NOS3 (eNOS) protein in endothelial cells of tumour stroma while cancer cells are generally negative (12 of 12 breast cancer samples not detected in tumour cells, tabulated by this worker); the statement is pan-cancer rather than breast specific.</p>
+          <p class="quote-box"><code>HPA:ENSG00000164867:NOS3:CAB002168:cancer</code> (verified=True, confidence=0.70):
+          &ldquo;Distinct staining was observed in endothelial cells of tumor stroma.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas immunohistochemistry record for CDH5, antibody CAB028366 (cancer summary)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>HPA antibody CAB028366 detects CDH5 (VE-cadherin) protein in breast cancer tissue (11 of 12 samples detected, tabulated by this worker); the record does not state whether the signal lies in vessels or in tumour cells, so it corroborates presence of the member, not its receiver-cell assignment.</p>
+          <p class="quote-box"><code>HPA:ENSG00000179776:CDH5:CAB028366:cancer</code> (verified=True, confidence=0.50):
+          &ldquo;Breast cancer and several ovarian, lung and endometrial cancers showed moderate to strong cytoplasmic staining.&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ROSE/TRIO-12 randomised 1,144 patients with HER2-negative advanced breast carcinoma to docetaxel with ramucirumab (KDR/VEGFR-2 blockade) or placebo and reported no meaningful improvement in important clinical outcomes, with excess hypertension, febrile neutropenia and stomatitis. This is a negative efficacy result for the receiver-side receptor in the programme&#x27;s own indication. Phase A scored it as supporting evidence, and Open Targets tractability buckets describe druggability, not benefit.</p>
+              <p class="quote-box"><code>PMID:25185099</code> (verified=True):
+              &ldquo;Addition of ramucirumab to docetaxel in HER2-negative advanced breast cancer did not meaningfully improve important clinical outcomes.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the therapeutic claim as unproven in breast carcinoma. Any follow-up should test whether a VEGFA-high, KDR-positive niche (rather than unselected disease) identifies a responding subgroup, using the ROSE/TRIO-012 and E2100-type cohorts as a retrospective spatial test before any new perturbation.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>A 2026 phase III trial of benmelstobart (anti-PD-L1) with anlotinib, an anti-angiogenic multikinase inhibitor that includes KDR, in metastatic triple-negative breast carcinoma did not meet its primary endpoint and doubled grade 3 or worse treatment-related events relative to the comparator. It is truncated (147 of 322 planned) and combined with checkpoint blockade, so it is recorded as a recent replication of the older null results rather than a decisive refutation.</p>
+              <p class="quote-box"><code>PMID:43193535</code> (verified=True):
+              &ldquo;The primary endpoint, IRC-assessed progression-free survival (PFS), was not met.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Cite alongside ROSE/TRIO-012 as the 2024 to 2026 stratum of clinical evidence. Do not claim that KDR-directed therapy improves outcomes in triple-negative disease without a biomarker-defined subgroup analysis.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The only CD44-directed clinical programme in breast carcinoma, the anti-CD44v6 conjugate bivatuzumab mertansine, was discontinued by its sponsor after a fatal toxic epidermal necrolysis in a parallel study, with no objective responses among 24 breast carcinoma patients. This explains the terminated registry record cited in Phase A as &#x27;precedence&#x27;. It concerns the v6 variant conjugate, and the programme&#x27;s CD44 membership rests on SPP1 rather than VEGFA, hence MINOR.</p>
+              <p class="quote-box"><code>PMID:17351401</code> (verified=True):
+              &ldquo;As a consequence of one fatal toxic epidermal necrolysis that occurred in a study running in parallel, the clinical trials programme of bivatuzumab mertansine was discontinued.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Describe CD44 as having stopped clinical precedence with a documented, mortality-linked skin toxicity. If CD44 is retained, restrict it to an SPP1 axis hypothesis and screen for skin expression before any conjugate approach.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>Osteopontin (SPP1) is a ligand of integrin alpha9beta1, so the ITGA9 and ITGB1 members of this programme have an established competing ligand that is itself hypoxia-inducible in breast tumours. The OmniPath VEGFA edges to ITGA9, ITGB1 and CD44 are database curation and give no evidence that VEGFA, rather than SPP1, drives these receptors in situ.</p>
+              <p class="quote-box"><code>PMID:8910476</code> (verified=True):
+              &ldquo;This receptor has been identified as the alpha9beta1 integrin.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-fit the programme with SPP1, FN1 and collagen ligand terms as covariates, or split ITGA9, ITGB1 and CD44 into an SPP1 programme, and test whether the VEGFA effect survives.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>Neuropilin-1 is a semaphorin receptor that binds VEGF165 but not VEGF121, so NRP1 (and by extension NRP2) signal can reflect semaphorin input and VEGFA isoform composition. A single &#x27;VEGFA&#x27; ligand label hides both, and the Xenium panel cannot resolve isoforms.</p>
+              <p class="quote-box"><code>PMID:9529250</code> (verified=True):
+              &ldquo;a receptor for the collapsin/semaphorin family that mediates neuronal cell guidance&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add SEMA3A, SEMA3F and VEGFA isoform-aware terms (or a SEMA3 covariate) before attributing NRP1 and NRP2 signal to VEGFA.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>In triple-negative breast carcinoma, placental growth factor (PlGF) acting through VEGFR-1 (FLT1) is upregulated in hypoxic peri-necrotic regions where M2-polarised macrophages accumulate. PlGF is therefore a competing FLT1 ligand with a tumour-associated macrophage source, which weakens attribution of FLT1 signal to VEGFA from an EMT sender.</p>
+              <p class="quote-box"><code>PMID:36822023</code> (verified=True):
+              &ldquo;where placental growth factor (PlGF) and its ligand, vascular endothelial growth factor receptor-1 (VEGFR-1) were upregulated&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Include PGF and VEGFB expression as covariates in the receiver-intrinsic model, and report FLT1 separately from KDR.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The same TNBC study that Phase A cites for an angiogenic niche attributes the VEGFA source to VEGFA-high neutrophils and SPP1-high macrophages, not to an EMT-state tumour compartment. The authors infer VEGF signalling from neutrophils to APLN-high tip cells and conclude that VEGF-producing neutrophils create the proangiogenic environment. Phase A states that no study attributes VEGFA secretion to an EMT sender in human breast carcinoma, so the sender half of the EMT-Endo pairing remains unsupported and observational misattribution is the live risk.</p>
+              <p class="quote-box"><code>PMID:41203997</code> (verified=True):
+              &ldquo;ADM-producing SPP1hi Mφs and VEGF-producing VEGFAhi neutrophils create a proangiogenic environment that promotes the generation of endothelial-tip cells&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add a sender-resolution test: compare VEGFA transcript assigned to EMT-annotated tumour cells with VEGFA assigned to neutrophils, macrophages and perivascular cells within 15, 30 and 50 micrometre kernels, and re-annotate the niche as myeloid-Endo if the tumour contribution is minor.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>In the 101-patient TNBC ecotype atlas, the macrophage state defined by VEGFA and SPP1 (Mac-angio) co-occurs with EMT-related cancer cells (M10-EMT) and is spatially colocalised with them in Xenium niche N4. Colocalisation of an EMT tumour state with a VEGFA-expressing macrophage state means that spatial proximity cannot assign VEGFA to the tumour cell.</p>
+              <p class="quote-box"><code>PMID:42129561</code> (verified=True):
+              &ldquo;Ecotype-3 cells, including M10-EMT cancer cells and Mac-angio, were colocalized in niche N4&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Report VEGFA contribution by cell type inside niche N4 and test whether removing Mac-angio abolishes the EMT-Endo enrichment (a leave-one-sender-out analysis).</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>A 2026 Xenium Prime study of three TNBC tumours finds VEGFA upregulated in disseminated perivascular-like cells, a stromal state, alongside hypoxia and permeability genes. This is a third candidate VEGFA source (after neutrophils and macrophages) that is neither an EMT tumour cell nor an immune cell, and it comes from the programme&#x27;s own platform family. It is a three-tumour study, hence MINOR.</p>
+              <p class="quote-box"><code>PMID:42284597</code> (verified=True):
+              &ldquo;disseminated PVLs exhibited upregulation of genes related to vascular permeability, hypoxia signaling and apoptosis, such as NDRG1, VEGFA, LDHA, MFGE8, and YWHAZ&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Include perivascular and CAF annotations as candidate senders in the niche model, and report per-sender VEGFA fractions.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The NRP2 evidence that Phase A cites for the programme places VEGF binding to NRP2 on tumour cells (cancer stem cells), not on endothelium: the antibody isolates and constrains tumour cell function, with no endothelial readout. This is an autocrine or tumour-intrinsic receiver, so it contradicts the EMT to Endothelial direction of the programme for the NRP2 member, and it is preclinical (cell lines, organoids, xenografts).</p>
+              <p class="quote-box"><code>PMID:37134152</code> (verified=True):
+              &ldquo;blocking the binding of vascular endothelial growth factor (VEGF) to neuropilin-2 (NRP2) on tumor cells is a potential strategy to treat aggressive carcinomas&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Treat NRP2 as a tumour-cell receiver. Test whether a tumour-intrinsic VEGFA to NRP2 loop, rather than an EMT to endothelium signal, explains the NRP2 contribution to the programme score, for example by scoring NRP2 in tumour cells only.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>Immunostaining of 468 breast cancers found VEGFR-1 and VEGFR-2 immunoreactivity in invasive carcinoma cells themselves, with VEGF expression associated with both receptors. This conflicts with the Human Protein Atlas reading in Phase A (KDR and FLT1 absent from malignant breast cells) that was used to support an endothelium-restricted paracrine receiver, and it points instead to an autocrine loop. Antibody validation is not described in the abstract and the study is from 2012, hence MINOR.</p>
+              <p class="quote-box"><code>PMID:22690749</code> (verified=True):
+              &ldquo;VEGF, VEGFR-1 and VEGFR-2 immunoreactivities were observed in invasive breast carcinoma cells.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Resolve with a validated multiplexed protein or spatial assay (KDR with CD31 and pan-cytokeratin) and report the fraction of KDR signal outside CD31-positive vessels.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>In breast tumour models, VEGF blockade increases hypoxia, and hypoxia (not VEGF) drives epithelial SPP1, which recruits macrophages, raises VEGF output from epithelial and immune compartments and sustains an immunosuppressive loop. The functional direction of intervening on the VEGFA arm is therefore resistance through an SPP1 escape route. Phase A listed this source as a supporting claim, but it describes the intervention failing, and it is a murine model.</p>
+              <p class="quote-box"><code>PMID:42454487</code> (verified=True):
+              &ldquo;hypoxia consistently induced Spp1 mRNA, whereas VEGF alone did not&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Model SPP1 as a co-primary node of the niche and plan any VEGFA-axis perturbation with SPP1 readouts (or SPP1 co-blockade) rather than VEGFA alone.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>Bevacizumab and sunitinib increased the cancer stem cell fraction of human breast carcinoma xenografts through intratumoural hypoxia, so blocking the VEGFA to KDR arm can enlarge the stem-like and EMT-prone compartment that this programme names as its sender. It corroborates the SPP1 resistance finding in an independent xenograft model; severity is MINOR because it is preclinical.</p>
+              <p class="quote-box"><code>PMID:22308314</code> (verified=True):
+              &ldquo;the antiangiogenic agents sunitinib and bevacizumab increase the population of cancer stem cells&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add a hypoxia and stemness covariate to the niche model and test whether the EMT sender signature rises or falls under anti-VEGF exposure in treated cohorts.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Spatial Or Functional Contradiction</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>In this co-culture study the macrophages are the senders and the breast carcinoma cells (which undergo EMT) are the receivers of the VEGFA-VEGFR1 pair, the reverse of the programme&#x27;s EMT sender to endothelial receiver direction. Phase A scored it as supporting evidence for the VEGFA to FLT1 arm. It is also an abstract-only, cell line co-culture result.</p>
+              <p class="quote-box"><code>PMID:38824268</code> (verified=True):
+              &ldquo;heterogeneous TAM were found to promote invasive migration and epithelial-mesenchymal transition (EMT) in MDA-MB-231, MCF-7, and SKBR3 cells&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not count this source as support for EMT to endothelium. Record it as evidence for a macrophage to tumour-cell VEGFA-FLT1 axis and test that direction separately.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Uncontrolled Collinearity</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>KDR, FLT1 and NRP1 are defining markers of the tumour endothelial cell state, and CDH5 and NOS3 are endothelial identity genes. A programme score built from these genes will rise wherever endothelial density rises, regardless of VEGFA signalling. This is cell-type composition collinearity, and it must be removed by conditioning on endothelial abundance before the receiver-intrinsic effect can be read.</p>
+              <p class="quote-box"><code>PMID:42129561</code> (verified=True):
+              &ldquo;tumour endothelial cells (TECs) expressing angiogenesis-related genes (HECW2, PLXND1) and vascular endothelial growth factor receptors (KDR, FLT1, NRP1)&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Report the programme score after conditioning on local endothelial fraction and on CD31 or PECAM1 transcript density; accept the receiver-intrinsic effect only if it persists.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Observational Misattribution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The authors of a Xenium Prime TNBC study attribute marker overlap between endothelial cells and adjacent perivascular-like cells to spillover of transcripts from endothelial cells. For a programme whose receivers (KDR, FLT1, NRP1, CDH5, NOS3) are among the most abundant endothelial transcripts, segmentation spillover can create apparent receptor expression in neighbouring EMT or stromal cells and inflate sender-receiver adjacency effects.</p>
+              <p class="quote-box"><code>PMID:42284597</code> (verified=True):
+              &ldquo;The overlap of VWF, ENG, and CD34 for endothelial cells and imPVL can be attributed to the spillover of transcripts from endothelial cells.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Run the sealed segmentation-spillover gate on KDR, FLT1, NRP1, CDH5 and NOS3 specifically, and repeat the niche enrichment after masking boundary transcripts within 5 micrometres of a CD31-positive cell.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Uncontrolled Collinearity</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>Leptin, a single upstream stimulus, raised VEGF, VE-cadherin and VEGFR1 together in chick chorioallantoic membrane tumours and breast cancer cell cultures. Co-induction by a shared driver does not show that VEGFA regulates CDH5 or FLT1, and the evidence comes from a chick membrane and cell lines, not clinical specimens.</p>
+              <p class="quote-box"><code>PMID:42667514</code> (verified=True):
+              &ldquo;leptin increased the levels of several proteins associated with angiogenesis and VM, including TIE-1, MMP-9, VE-cadherin, ANG-2, VEGF, and VEGFR1&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Use a perturbation that isolates VEGFA (neutralising antibody or knockout) and read CDH5 and FLT1 in a human breast tumour explant, rather than inferring coupling from co-induction.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Paralogue Substitution</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The enzyme induced by VEGF/NRP2 signalling in this breast carcinoma study is NOS2 (inducible), a different gene from the endothelial NOS3 that belongs to the programme, and the cell type is the carcinoma cell. The claim therefore cannot be carried across to NOS3 or to endothelium.</p>
+              <p class="quote-box"><code>PMID:39352757</code> (verified=True):
+              &ldquo;VEGF/NRP2 signaling induces nitric oxide synthase 2 (NOS2) transcription by a mechanism dependent on Gli1.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Drop NOS3 from the VEGFA-specific claim, or show VEGFA-dependent NOS3 phosphorylation (serine 1177) in tumour endothelium.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Out Of Indication Extrapolation</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>EPHB2 is tied to EMT and capillary-like network formation in HeLa and SiHa cervical carcinoma cell lines and a SiHa xenograft. The tumour cells form the network themselves (vasculogenic mimicry), so the study speaks neither to breast carcinoma nor to an endothelial receiver, and it has no VEGFA component.</p>
+              <p class="quote-box"><code>PMID:42143313</code> (verified=True):
+              &ldquo;Gain- and loss-of-function assays in HeLa and SiHa cells evaluated proliferation, clonogenicity, migration, apoptosis, EMT marker expression, and Matrigel-based capillary-like network formation.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Withhold EPHB2 from the VEGFA-specific claim until breast tumour data link EPHB2 to VEGFA or to endothelial responses.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Out Of Indication Extrapolation</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>ITGA9 is placed upstream of FAK-ERK1/2 and VEGFA induction in a regenerative-medicine hydrogel model using human umbilical vein endothelial cells and a mouse subcutaneous implant. This is neither a tumour nor a ligand-receptor relation involving VEGFA binding.</p>
+              <p class="quote-box"><code>PMID:41938137</code> (verified=True):
+              &ldquo;In a mouse subcutaneous implantation model, the HCH dECM/GelMA hydrogel robustly induced vascularization by recruiting host endothelial cells&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Withhold ITGA9 from the VEGFA-specific claim until tumour-vessel data show an ITGA9 dependent VEGFA response.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>In Vitro To Clinical Gap</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>ITGB1 is shown to be needed for LMO2-driven endothelial migration in a microfluidic sprouting assay, with total ITGB1 unchanged by the manipulation; the dependency is on LMO2 and focal adhesion signalling, not on a VEGFA-ITGB1 interaction. It is an in vitro result using cultured endothelial cells.</p>
+              <p class="quote-box"><code>PMID:41639897</code> (verified=True):
+              &ldquo;Overexpressing LMO2 enhanced focal adhesion signaling, as indicated by increased activation of FAK, Src, and ERK, and promoted EC migration without altering total ITGB1 levels&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Replace with a VEGFA-dependent ITGB1 experiment in tumour endothelium, or classify ITGB1 as an adhesion-context member.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>In Vitro To Clinical Gap</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>The NRP1 and KDR coupling shown here uses adenoviral overexpression of C-terminal NRP1 fragments in cultured endothelial cells, coculture and aortic ring assays, an engineered perturbation that need not reflect tumour endothelium.</p>
+              <p class="quote-box"><code>PMID:29880492</code> (verified=True):
+              &ldquo;Transduction of endothelial cells with adenoviral constructs expressing NRP1 C-terminal domain fragments inhibited VEGF-induced phosphorylation of VEGFR2&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Confirm NRP1-KDR coupling in tumour endothelium with a proximity assay on breast tumour sections.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00281528, n=208); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00281528</code> (verified=True):
+              &ldquo;sufficient mature data to complete a final analysis&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00356681, n=282); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00356681</code> (verified=True):
+              &ldquo;Sponsor decision to close study&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00373113, n=482); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00373113</code> (verified=True):
+              &ldquo;See termination reason in detailed description.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00417885, n=6); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00417885</code> (verified=True):
+              &ldquo;See Detailed Description for Termination Reason&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>TERMINATED trial NCT00434356 (n=46) in breast carcinoma: ligand (bevacizumab) and receptor tyrosine kinase (sunitinib) were blocked together and the combination was judged poorly tolerated. Dual ligand and receptor blockade is the clinical analogue of treating the programme as a unit, and its tolerability in this indication is not established.</p>
+              <p class="quote-box"><code>NCT00434356</code> (verified=True):
+              &ldquo;Based on data collected, the combination appeared to be poorly tolearated.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Test single-node VEGFA or KDR perturbation in a biomarker-defined subgroup before any ligand-plus-receptor combination; review the full termination record first.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00450879, n=19); registry reason class: no_reason. No reason is recorded; the stop cannot be interpreted and should not be cited as precedence.</p>
+              <p class="quote-box"><code>NCT00450879</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Obtain the termination rationale from the sponsor or the results record before citing.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00461773, n=5); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00461773</code> (verified=True):
+              &ldquo;Lack of recrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00462865, n=18); registry reason class: safety. The registry gives a tolerability or safety reason, a regimen-specific signal that is recorded rather than weighted heavily.</p>
+              <p class="quote-box"><code>NCT00462865</code> (verified=True):
+              &ldquo;DSMB determined toxicity of regimen more than originally thought. Slow accrual.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Review the registry record and any published safety report before any co-targeting design; prefer single-node perturbation first.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00476827, n=16); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00476827</code> (verified=True):
+              &ldquo;Slow accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00481845, n=1); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00481845</code> (verified=True):
+              &ldquo;Low accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00517361, n=11); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00517361</code> (verified=True):
+              &ldquo;This study has been terminated due to poor accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00520975, n=96); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00520975</code> (verified=True):
+              &ldquo;Closed early due to slow accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00523809, n=5); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00523809</code> (verified=True):
+              &ldquo;Slow accrual.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00525161, n=11); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00525161</code> (verified=True):
+              &ldquo;Slow accrual and loss of funding&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00536939, n=2); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00536939</code> (verified=True):
+              &ldquo;Study has been terminated due to slow enrollment&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED observational study of patients receiving a VEGFA ligand agent in breast carcinoma (NCT00537173, n=11); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00537173</code> (verified=True):
+              &ldquo;Lack of Accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00570908, n=12); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00570908</code> (verified=True):
+              &ldquo;Due to poor accrual this study is being closed to accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00573755, n=4); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00573755</code> (verified=True):
+              &ldquo;lack of participant accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00576901, n=23); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00576901</code> (verified=True):
+              &ldquo;The sample for statistical analysis of results could not be recruited within the specified timeframe upon retirement of the original principal investigator.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00607438, n=16); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00607438</code> (verified=True):
+              &ldquo;Low accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00615524, n=0); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00615524</code> (verified=True):
+              &ldquo;Cancelled Before Enrollment&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00616122, n=32); registry reason class: safety. The registry gives a tolerability or safety reason, a regimen-specific signal that is recorded rather than weighted heavily.</p>
+              <p class="quote-box"><code>NCT00616122</code> (verified=True):
+              &ldquo;Risk to benefit ratio not acceptable&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Review the registry record and any published safety report before any co-targeting design; prefer single-node perturbation first.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00622466, n=20); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00622466</code> (verified=True):
+              &ldquo;Study sponsor requested that the study be permanently closed by letter.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00625898, n=3509); registry reason class: no_reason. No reason is recorded; the stop cannot be interpreted and should not be cited as precedence.</p>
+              <p class="quote-box"><code>NCT00625898</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Obtain the termination rationale from the sponsor or the results record before citing.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>TERMINATED trial NCT00632541 (n=18) in breast carcinoma: ligand (bevacizumab) and receptor tyrosine kinase (sorafenib) were blocked together and the study was stopped for significant toxicities. Dual ligand and receptor blockade is the clinical analogue of treating the programme as a unit, and its tolerability in this indication is not established.</p>
+              <p class="quote-box"><code>NCT00632541</code> (verified=True):
+              &ldquo;Significant Toxicities Experienced&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Test single-node VEGFA or KDR perturbation in a biomarker-defined subgroup before any ligand-plus-receptor combination; review the full termination record first.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED observational study of patients receiving a VEGFA ligand agent in breast carcinoma (NCT00674011, n=10); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00674011</code> (verified=True):
+              &ldquo;Slow accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00677326, n=1); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00677326</code> (verified=True):
+              &ldquo;Difficulty in recruiting&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00679029, n=15); registry reason class: safety. The registry gives a tolerability or safety reason, a regimen-specific signal that is recorded rather than weighted heavily.</p>
+              <p class="quote-box"><code>NCT00679029</code> (verified=True):
+              &ldquo;drug toxicity&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Review the registry record and any published safety report before any co-targeting design; prefer single-node perturbation first.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00694200, n=13); registry reason class: efficacy. The registry gives an efficacy-related reason, but the experimental contrast is not the VEGF-pathway agent itself.</p>
+              <p class="quote-box"><code>NCT00694200</code> (verified=True):
+              &ldquo;Not reached the statistical hypothesis at the interim analysis&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Read the sponsor&#x27;s interim result before citing; do not count it as support.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00722072, n=12); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00722072</code> (verified=True):
+              &ldquo;Sponsor pulled funding and low accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00752986, n=39); registry reason class: no_reason. No reason is recorded; the stop cannot be interpreted and should not be cited as precedence.</p>
+              <p class="quote-box"><code>NCT00752986</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Obtain the termination rationale from the sponsor or the results record before citing.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN trial testing a VEGFA ligand agent in breast carcinoma (NCT00774241, n=0); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00774241</code> (verified=True):
+              &ldquo;Study was put on hold then out of Medical Plan therefore cancelled&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00824538, n=13); registry reason class: safety. The registry gives a tolerability or safety reason, a regimen-specific signal that is recorded rather than weighted heavily.</p>
+              <p class="quote-box"><code>NCT00824538</code> (verified=True):
+              &ldquo;Closed prematurely due to emerging data on toxicity and competing trials.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Review the registry record and any published safety report before any co-targeting design; prefer single-node perturbation first.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00845910, n=22); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00845910</code> (verified=True):
+              &ldquo;To be confirmed&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00905021, n=4); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00905021</code> (verified=True):
+              &ldquo;Sponsor withdrew support&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN registry record NCT00914043 (n=0; VEGFR/KDR-family receptor hit): observational fatigue-biomarker companion to a sunitinib parent trial; sunitinib is not an intervention here. Recorded because the sweep matched it, but it carries no information about blocking the target; reason class: administrative.</p>
+              <p class="quote-box"><code>NCT00914043</code> (verified=True):
+              &ldquo;Withdrawn as NCI rescinded approval for parent study NSABP-B-45&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00925652, n=55); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00925652</code> (verified=True):
+              &ldquo;The study was terminated early due to slow accrual.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00937417, n=0); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00937417</code> (verified=True):
+              &ldquo;Withdrawn because SWOG no longer pursuing this study at this time&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00937482, n=18); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00937482</code> (verified=True):
+              &ldquo;Administratively complete.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN trial testing a VEGFA ligand agent in breast carcinoma (NCT00964704, n=0); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00964704</code> (verified=True):
+              &ldquo;No patients have been recruited therefore study has been cancelled&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT00964743, n=2); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00964743</code> (verified=True):
+              &ldquo;Low Accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT00979641, n=65); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT00979641</code> (verified=True):
+              &ldquo;Participants are no longer being examined. The results are published 2016 Anticancer Research 36: 6431-6438&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT01012362, n=31); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01012362</code> (verified=True):
+              &ldquo;PI left institution.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT01060514, n=8); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01060514</code> (verified=True):
+              &ldquo;Lack of timely accrual.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT01069796, n=64); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01069796</code> (verified=True):
+              &ldquo;The number of inclusion was reached normally&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED observational study of patients receiving a VEGFA ligand agent in breast carcinoma (NCT01096381, n=8); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01096381</code> (verified=True):
+              &ldquo;funding withdrawn due to fellow&#x27;s departure from VICC&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT01120158, n=46); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01120158</code> (verified=True):
+              &ldquo;Due to poor accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN trial testing a VEGFA ligand agent in breast carcinoma (NCT01156961, n=0); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01156961</code> (verified=True):
+              &ldquo;Absence of patient&#x27;s recruitment in the study due to administrative reasons&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN registry record NCT01159236 (n=0; VEGFA ligand hit): gene-signature triage study; bevacizumab is one possible regimen component. Recorded because the sweep matched it, but it carries no information about blocking the target; reason class: administrative.</p>
+              <p class="quote-box"><code>NCT01159236</code> (verified=True):
+              &ldquo;Recent developments lead to re-evaluation of study.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT01194869, n=25); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01194869</code> (verified=True):
+              &ldquo;Slow accrual, availability of other clinical options&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT01200212, n=432); registry reason class: safety. The registry gives a tolerability or safety reason, a regimen-specific signal that is recorded rather than weighted heavily.</p>
+              <p class="quote-box"><code>NCT01200212</code> (verified=True):
+              &ldquo;A planed interim analysis shows no benefits, but higher adverse event rates for the experimental arm.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Review the registry record and any published safety report before any co-targeting design; prefer single-node perturbation first.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN registry record NCT01265225 (n=0; CD44 hit): observational prognostic-marker study of CD44; no CD44-directed agent is given. Recorded because the sweep matched it, but it carries no information about blocking the target; reason class: administrative.</p>
+              <p class="quote-box"><code>NCT01265225</code> (verified=True):
+              &ldquo;no finance&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED observational study of patients receiving a VEGFA ligand agent in breast carcinoma (NCT01277133, n=83); registry reason class: no_reason. No reason is recorded; the stop cannot be interpreted and should not be cited as precedence.</p>
+              <p class="quote-box"><code>NCT01277133</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Obtain the termination rationale from the sponsor or the results record before citing.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT01303679, n=117); registry reason class: efficacy. The registry gives an efficacy-related reason, but the experimental contrast is not the VEGF-pathway agent itself.</p>
+              <p class="quote-box"><code>NCT01303679</code> (verified=True):
+              &ldquo;Not reveal any significant difference between the 2 treatment arms&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Read the sponsor&#x27;s interim result before citing; do not count it as support.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT01392352, n=31); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01392352</code> (verified=True):
+              &ldquo;Following DMC review, due to slow recruitment of evaluable patients.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT01394211, n=2); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01394211</code> (verified=True):
+              &ldquo;Slow accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT01407562, n=34); registry reason class: no_reason. No reason is recorded; the stop cannot be interpreted and should not be cited as precedence.</p>
+              <p class="quote-box"><code>NCT01407562</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Obtain the termination rationale from the sponsor or the results record before citing.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT01552434, n=116); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01552434</code> (verified=True):
+              &ldquo;\&lt; 75 % participation&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED observational study of patients receiving a VEGFA ligand agent in breast carcinoma (NCT01598285, n=26); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01598285</code> (verified=True):
+              &ldquo;Due to the low rate of recruitment.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT01690325, n=21); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01690325</code> (verified=True):
+              &ldquo;Therapy of HER2+ patients according to protocol was no longer appropriate. Patient enrolment behind planned schedule and challenges of site performance&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT01745367, n=30); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01745367</code> (verified=True):
+              &ldquo;low enrollment&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT01934335, n=12); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01934335</code> (verified=True):
+              &ldquo;Drugs unavailable&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT01985841, n=34); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT01985841</code> (verified=True):
+              &ldquo;Due to poor accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT02074878, n=3); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT02074878</code> (verified=True):
+              &ldquo;Poor accrual so the study was halted on May 16, 2017.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT02202746, n=178); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT02202746</code> (verified=True):
+              &ldquo;Sponsor decision to end monotherapy development of the compound in breast cancer.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT02250118, n=1); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT02250118</code> (verified=True):
+              &ldquo;Insufficient Recruitment&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a CD44 agent in breast carcinoma (NCT02254031, n=8); registry reason class: no_reason. No reason is recorded; the stop cannot be interpreted and should not be cited as precedence.</p>
+              <p class="quote-box"><code>NCT02254031</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Obtain the termination rationale from the sponsor or the results record before citing.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED registry record NCT02393833 (n=136; VEGFA ligand hit): serum biomarker substudy that measures VEGF as a readout; no VEGF-pathway agent is given. Recorded because the sweep matched it, but it carries no information about blocking the target; reason class: accrual.</p>
+              <p class="quote-box"><code>NCT02393833</code> (verified=True):
+              &ldquo;Sufficient statistical power cannot be met due to low samples size&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT02624700, n=13); registry reason class: no_reason. No reason is recorded; the stop cannot be interpreted and should not be cited as precedence.</p>
+              <p class="quote-box"><code>NCT02624700</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Obtain the termination rationale from the sponsor or the results record before citing.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT02915172, n=0); registry reason class: no_reason. No reason is recorded; the stop cannot be interpreted and should not be cited as precedence.</p>
+              <p class="quote-box"><code>NCT02915172</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Obtain the termination rationale from the sponsor or the results record before citing.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN trial testing a VEGFA ligand agent in breast carcinoma (NCT03175666, n=0); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT03175666</code> (verified=True):
+              &ldquo;Trial not initiated&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT03387085, n=9); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT03387085</code> (verified=True):
+              &ldquo;Study halted prematurely and will not resume; participants are no longer being examined or receiving intervention&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED registry record NCT03878524 (n=2; VEGFA ligand and VEGFR/KDR-family receptor hit): multi-drug precision-medicine umbrella protocol; bevacizumab is one of many options. Recorded because the sweep matched it, but it carries no information about blocking the target; reason class: accrual.</p>
+              <p class="quote-box"><code>NCT03878524</code> (verified=True):
+              &ldquo;Low accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT04335006, n=80); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT04335006</code> (verified=True):
+              &ldquo;Sponsor R \&amp; D Strategy Adjustment&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT04577963, n=52); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT04577963</code> (verified=True):
+              &ldquo;At the time of study termination, both fruquintinib and tislelizumab are commercially available in the United States.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN observational study of patients receiving a VEGFA ligand agent in breast carcinoma (NCT04889495, n=0); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT04889495</code> (verified=True):
+              &ldquo;The study was withdrawn due to global supply chain issue. Zirabev was not launching in Korea.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT05103826, n=3); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT05103826</code> (verified=True):
+              &ldquo;Sponsor R \&amp; D Strategy Adjustment&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFR/KDR-family receptor agent in breast carcinoma (NCT05176080, n=46); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT05176080</code> (verified=True):
+              &ldquo;Investigators&#x27; decision&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>TERMINATED trial testing a VEGFA ligand agent in breast carcinoma (NCT05180006, n=33); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT05180006</code> (verified=True):
+              &ldquo;Abandon of the partner, ROCHE&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN registry record NCT05238831 (n=0; VEGFA ligand hit): multi-drug precision-medicine umbrella protocol; bevacizumab is one of many options. Recorded because the sweep matched it, but it carries no information about blocking the target; reason class: administrative.</p>
+              <p class="quote-box"><code>NCT05238831</code> (verified=True):
+              &ldquo;Withdrawn due to a change in therapeutic interventions.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN trial testing a VEGFA ligand agent in breast carcinoma (NCT05359874, n=0); registry reason class: administrative. Stopped for sponsor, funding, supply or portfolio reasons; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT05359874</code> (verified=True):
+              &ldquo;application has been withdrawn&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; the stop is not related to target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>WITHDRAWN trial testing a VEGFA ligand agent in breast carcinoma (NCT05431582, n=0); registry reason class: accrual. Stopped for accrual or recruitment; this is not evidence about target biology.</p>
+              <p class="quote-box"><code>NCT05431582</code> (verified=True):
+              &ldquo;No participants enrolled&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Do not cite as precedence either way; it is uninformative about target biology.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT02393833: IBCSG Trial 22-00 Serum Substudy</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT02393833</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Sufficient statistical power cannot be met due to low samples size&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT02393833 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 WITHDRAWN trial NCT05238831: SMMART Adaptive Clinical Treatment (ACT) Trial</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT05238831</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN. whyStopped: Withdrawn due to a change in therapeutic interventions.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT05238831 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT02202746: A Study to Assess the Safety and Efficacy of the VEGFR-FGFR-PDGFR Inhibitor, Lucitanib, Given to Patients With Metastatic Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT02202746</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Sponsor decision to end monotherapy development of the compound in breast cancer.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT02202746 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT00450879: Pazopanib in Treating Patients With Newly Diagnosed or Locally and/or Regionally Recurrent Breast Cancer That Can Be Removed By Surgery</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT00450879</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Reason not specified in registry.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT00450879 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>3</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 10, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 108, &#x27;full_text_xml_sources&#x27;: 1, &#x27;depth_deficits&#x27;: []}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "VEGFA", "ensembl_id": "ENSG00000112715", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41203997", "source_type": "pubmed", "title": "Single-cell transcriptomics of the myeloid milieu reveals an angiogenic niche in triple-negative breast cancer", "claim_text": "In human triple-negative breast carcinoma, spatial transcriptomics localises an angiogenic niche in which APLN-high endothelial tip cells sit in regions of high VEGFA expression, establishing that a VEGFA-rich microdomain and a receiver endothelial state are spatially coupled in this tumour type.", "verbatim_quote": "the niches bearing SPP1^hi^ M\u03c6s and APLN^hi^ tip cells showed high levels of VEGFA", "verified": true, "circularity": null, "confidence": 0.86}, {"source_id": "PMID:38824268", "source_type": "pubmed", "title": "Study on the mechanism of heterogeneous tumor-associated macrophages in three subtypes of breast cancer through the integration of single-cell RNA sequencing and in vitro experiments", "claim_text": "Single-cell inference followed by co-culture perturbation in three breast carcinoma subtypes shows that the VEGFA-FLT1 (VEGFR1) pair, alongside CD44 and ITGB1 pairs, is a functional axis whose blockade reverses epithelial-mesenchymal transition and invasion in breast carcinoma cells.", "verbatim_quote": "through distinct VEGFA-VEGFR1, SPP1-CD44, and SPP1-ITGB1 L-R pairs", "verified": true, "circularity": null, "confidence": 0.72}, {"source_id": "PMID:39352757", "source_type": "pubmed", "title": "Neuropilin-2-expressing breast cancer cells mitigate radiation-induced oxidative stress through nitric oxide signaling", "claim_text": "VEGF engagement of NRP2 on breast carcinoma cells drives transcription of a nitric oxide synthase and consequent nitric oxide output, giving a mechanistic basis for coupling VEGFA to nitric oxide signalling within this programme, although the enzyme shown is NOS2 rather than the endothelial NOS3 member of the programme.", "verbatim_quote": "VEGF/NRP2 signaling induces nitric oxide synthase 2 (NOS2) transcription by a mechanism dependent on Gli1", "verified": true, "circularity": null, "confidence": 0.7}]}, {"symbol": "CD44", "ensembl_id": "ENSG00000026508", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38824268", "source_type": "pubmed", "title": "Study on the mechanism of heterogeneous tumor-associated macrophages in three subtypes of breast cancer through the integration of single-cell RNA sequencing and in vitro experiments", "claim_text": "Single-cell inference followed by co-culture perturbation in three breast carcinoma subtypes shows that the VEGFA-FLT1 (VEGFR1) pair, alongside CD44 and ITGB1 pairs, is a functional axis whose blockade reverses epithelial-mesenchymal transition and invasion in breast carcinoma cells.", "verbatim_quote": "through distinct VEGFA-VEGFR1, SPP1-CD44, and SPP1-ITGB1 L-R pairs", "verified": true, "circularity": null, "confidence": 0.72}, {"source_id": "OmniPath:interactions/VEGFA", "source_type": "database", "title": "OmniPath interactions endpoint, partners=VEGFA, genesymbols=yes, license=commercial", "claim_text": "The commercial-licence OmniPath interactions endpoint returns directed VEGFA to receptor edges for FLT1, KDR, NRP1, NRP2, GPC1, ITGA9, ITGB1, CD44 and EPHB2, which is exactly the prior mask that defined this programme, so it supplies no independent support.", "verbatim_quote": "VEGFA\tKDR\tTrue", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.95}, {"source_id": "NCT02254031", "source_type": "clinicaltrials", "title": "Dose Escalation of Bivatuzumab Mertansine in Female Patients With CD44v6 Positive Recurrent or Metastatic Breast Cancer", "claim_text": "The only registered attempt to drug CD44 in recurrent or metastatic breast carcinoma, a phase 1 study of the anti-CD44v6 antibody-drug conjugate bivatuzumab mertansine, was terminated after enrolling 8 of its planned patients, so clinical precedence for the CD44 arm of this programme in this indication is a stopped study rather than a positive one.", "verbatim_quote": "CD44v6 Positive Recurrent or Metastatic Breast Cancer", "verified": true, "circularity": null, "confidence": 0.85}]}, {"symbol": "CDH5", "ensembl_id": "ENSG00000179776", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42667514", "source_type": "pubmed", "title": "FAK regulates leptin-induced angiogenesis and vasculogenic mimicry in breast cancer", "claim_text": "In MCF-7 and MDA-MB-231 breast carcinoma models, a pro-angiogenic stimulus raises VEGF together with VE-cadherin (CDH5) and VEGFR1 (FLT1) protein, placing CDH5 and FLT1 in the same induced vascular programme as the VEGFA ligand in breast carcinoma tissue.", "verbatim_quote": "including TIE-1, MMP-9, VE-cadherin, ANG-2, VEGF, and VEGFR1", "verified": true, "circularity": null, "confidence": 0.58}, {"source_id": "OpenTargets:ENSG00000118257", "source_type": "database", "title": "Open Targets Platform tractability assessment for NRP2", "claim_text": "NRP2 has no small-molecule tractability bucket satisfied at all and no known drugs, and the same pattern holds for CDH5, GPC1 and ITGA9, so most of the receiver-side receptors in this programme are at present antibody-only or undrugged.", "verbatim_quote": "\"approvedSymbol\":\"NRP2\",\"tractability\":[{\"label\":\"Approved Drug\",\"modality\":\"SM\",\"value\":false},{\"label\":\"Advanced Clinical\",\"modality\":\"SM\",\"value\":false},{\"label\":\"Phase 1 Clinical\",\"modality\":\"SM\",\"value\":false},{\"label\":\"Structure with Ligand\",\"modality\":\"SM\",\"value\":false}", "verified": true, "circularity": null, "confidence": 0.88}, {"source_id": "HPA:ENSG00000179776:CDH5:CAB028366:cancer", "source_type": "hpa", "title": "Human Protein Atlas immunohistochemistry record for CDH5, antibody CAB028366 (cancer summary)", "claim_text": "HPA antibody CAB028366 detects CDH5 (VE-cadherin) protein in breast cancer tissue (11 of 12 samples detected, tabulated by this worker); the record does not state whether the signal lies in vessels or in tumour cells, so it corroborates presence of the member, not its receiver-cell assignment.", "verbatim_quote": "Breast cancer and several ovarian, lung and endometrial cancers showed moderate to strong cytoplasmic staining.", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "EPHB2", "ensembl_id": "ENSG00000133216", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42143313", "source_type": "pubmed", "title": "EPHB2 drives EMT-linked vasculogenic mimicry and cervical cancer progression via an ERK-ETV4 transcriptional program", "claim_text": "Bidirectional perturbation of EPHB2 in carcinoma cells couples the epithelial-mesenchymal transition state to capillary-like network formation, which is the closest available functional evidence that EPHB2 links an EMT sender state to a vascular output, but it is obtained in cervical rather than breast carcinoma.", "verbatim_quote": "EPHB2 silencing inhibited proliferation, colony formation, migration, and capillary-like network formation", "verified": true, "circularity": null, "confidence": 0.4}, {"source_id": "OmniPath:interactions/VEGFA", "source_type": "database", "title": "OmniPath interactions endpoint, partners=VEGFA, genesymbols=yes, license=commercial", "claim_text": "The commercial-licence OmniPath interactions endpoint returns directed VEGFA to receptor edges for FLT1, KDR, NRP1, NRP2, GPC1, ITGA9, ITGB1, CD44 and EPHB2, which is exactly the prior mask that defined this programme, so it supplies no independent support.", "verbatim_quote": "VEGFA\tKDR\tTrue", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.95}, {"source_id": "Fixture:nc_05_hbc_vegfa_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "VEGFA_ligand_receptor_GP persists after compositional conditioning and correlates with microvessel_density_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.02 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "FLT1", "ensembl_id": "ENSG00000102755", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38824268", "source_type": "pubmed", "title": "Study on the mechanism of heterogeneous tumor-associated macrophages in three subtypes of breast cancer through the integration of single-cell RNA sequencing and in vitro experiments", "claim_text": "Single-cell inference followed by co-culture perturbation in three breast carcinoma subtypes shows that the VEGFA-FLT1 (VEGFR1) pair, alongside CD44 and ITGB1 pairs, is a functional axis whose blockade reverses epithelial-mesenchymal transition and invasion in breast carcinoma cells.", "verbatim_quote": "through distinct VEGFA-VEGFR1, SPP1-CD44, and SPP1-ITGB1 L-R pairs", "verified": true, "circularity": null, "confidence": 0.72}, {"source_id": "PMID:42667514", "source_type": "pubmed", "title": "FAK regulates leptin-induced angiogenesis and vasculogenic mimicry in breast cancer", "claim_text": "In MCF-7 and MDA-MB-231 breast carcinoma models, a pro-angiogenic stimulus raises VEGF together with VE-cadherin (CDH5) and VEGFR1 (FLT1) protein, placing CDH5 and FLT1 in the same induced vascular programme as the VEGFA ligand in breast carcinoma tissue.", "verbatim_quote": "including TIE-1, MMP-9, VE-cadherin, ANG-2, VEGF, and VEGFR1", "verified": true, "circularity": null, "confidence": 0.58}, {"source_id": "OmniPath:interactions/VEGFA", "source_type": "database", "title": "OmniPath interactions endpoint, partners=VEGFA, genesymbols=yes, license=commercial", "claim_text": "The commercial-licence OmniPath interactions endpoint returns directed VEGFA to receptor edges for FLT1, KDR, NRP1, NRP2, GPC1, ITGA9, ITGB1, CD44 and EPHB2, which is exactly the prior mask that defined this programme, so it supplies no independent support.", "verbatim_quote": "VEGFA\tKDR\tTrue", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.95}]}, {"symbol": "GPC1", "ensembl_id": "ENSG00000063660", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/VEGFA", "source_type": "database", "title": "OmniPath interactions endpoint, partners=VEGFA, genesymbols=yes, license=commercial", "claim_text": "The commercial-licence OmniPath interactions endpoint returns directed VEGFA to receptor edges for FLT1, KDR, NRP1, NRP2, GPC1, ITGA9, ITGB1, CD44 and EPHB2, which is exactly the prior mask that defined this programme, so it supplies no independent support.", "verbatim_quote": "VEGFA\tKDR\tTrue", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.95}, {"source_id": "OpenTargets:ENSG00000118257", "source_type": "database", "title": "Open Targets Platform tractability assessment for NRP2", "claim_text": "NRP2 has no small-molecule tractability bucket satisfied at all and no known drugs, and the same pattern holds for CDH5, GPC1 and ITGA9, so most of the receiver-side receptors in this programme are at present antibody-only or undrugged.", "verbatim_quote": "\"approvedSymbol\":\"NRP2\",\"tractability\":[{\"label\":\"Approved Drug\",\"modality\":\"SM\",\"value\":false},{\"label\":\"Advanced Clinical\",\"modality\":\"SM\",\"value\":false},{\"label\":\"Phase 1 Clinical\",\"modality\":\"SM\",\"value\":false},{\"label\":\"Structure with Ligand\",\"modality\":\"SM\",\"value\":false}", "verified": true, "circularity": null, "confidence": 0.88}, {"source_id": "Fixture:nc_05_hbc_vegfa_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "VEGFA_ligand_receptor_GP persists after compositional conditioning and correlates with microvessel_density_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.02 (empirical p=0.0009 at 30.0 um), progression Spearman rho=0.66", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ITGA9", "ensembl_id": "ENSG00000144668", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41938137", "source_type": "pubmed", "title": "Hepatic cavernous hemangioma decellularized extracellular matrix/GelMA composite hydrogel promotes angiogenesis via the ITGA9-FAK-ERK1/2 axis", "claim_text": "Loss-of-function work in human endothelial cells places ITGA9 upstream of FAK-ERK1/2 signalling and of VEGFA induction during angiogenesis, supporting ITGA9 as a functional member of a VEGFA-centred endothelial programme, though the model is a regenerative hydrogel and not breast carcinoma.", "verbatim_quote": "upregulates integrin alpha 9 (ITGA9), activating the FAK-ERK1/2 signaling pathway and enhancing the expression of angiogenic cytokines such as VEGFA", "verified": true, "circularity": null, "confidence": 0.45}, {"source_id": "OmniPath:interactions/VEGFA", "source_type": "database", "title": "OmniPath interactions endpoint, partners=VEGFA, genesymbols=yes, license=commercial", "claim_text": "The commercial-licence OmniPath interactions endpoint returns directed VEGFA to receptor edges for FLT1, KDR, NRP1, NRP2, GPC1, ITGA9, ITGB1, CD44 and EPHB2, which is exactly the prior mask that defined this programme, so it supplies no independent support.", "verbatim_quote": "VEGFA\tKDR\tTrue", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.95}, {"source_id": "OpenTargets:ENSG00000118257", "source_type": "database", "title": "Open Targets Platform tractability assessment for NRP2", "claim_text": "NRP2 has no small-molecule tractability bucket satisfied at all and no known drugs, and the same pattern holds for CDH5, GPC1 and ITGA9, so most of the receiver-side receptors in this programme are at present antibody-only or undrugged.", "verbatim_quote": "\"approvedSymbol\":\"NRP2\",\"tractability\":[{\"label\":\"Approved Drug\",\"modality\":\"SM\",\"value\":false},{\"label\":\"Advanced Clinical\",\"modality\":\"SM\",\"value\":false},{\"label\":\"Phase 1 Clinical\",\"modality\":\"SM\",\"value\":false},{\"label\":\"Structure with Ligand\",\"modality\":\"SM\",\"value\":false}", "verified": true, "circularity": null, "confidence": 0.88}]}, {"symbol": "ITGB1", "ensembl_id": "ENSG00000150093", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38824268", "source_type": "pubmed", "title": "Study on the mechanism of heterogeneous tumor-associated macrophages in three subtypes of breast cancer through the integration of single-cell RNA sequencing and in vitro experiments", "claim_text": "Single-cell inference followed by co-culture perturbation in three breast carcinoma subtypes shows that the VEGFA-FLT1 (VEGFR1) pair, alongside CD44 and ITGB1 pairs, is a functional axis whose blockade reverses epithelial-mesenchymal transition and invasion in breast carcinoma cells.", "verbatim_quote": "through distinct VEGFA-VEGFR1, SPP1-CD44, and SPP1-ITGB1 L-R pairs", "verified": true, "circularity": null, "confidence": 0.72}, {"source_id": "PMID:41639897", "source_type": "pubmed", "title": "Cytoplasmic LIM domain only 2 enhances tumor endothelial cell migration through integrin beta1-mediated focal adhesion signaling", "claim_text": "In a three-dimensional tumour sprouting model, migrating tumour endothelial cells raise VEGFR2 alongside a cytoplasmic LMO2-ITGB1 complex whose disruption abolishes migration, showing that ITGB1 is required for the VEGF-responsive migratory behaviour of the receiver endothelial cell.", "verbatim_quote": "Proteomic screening identified integrin \u03b21 (ITGB1) as a potential interactor with LMO2", "verified": true, "circularity": null, "confidence": 0.62}, {"source_id": "OmniPath:interactions/VEGFA", "source_type": "database", "title": "OmniPath interactions endpoint, partners=VEGFA, genesymbols=yes, license=commercial", "claim_text": "The commercial-licence OmniPath interactions endpoint returns directed VEGFA to receptor edges for FLT1, KDR, NRP1, NRP2, GPC1, ITGA9, ITGB1, CD44 and EPHB2, which is exactly the prior mask that defined this programme, so it supplies no independent support.", "verbatim_quote": "VEGFA\tKDR\tTrue", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.95}]}, {"symbol": "KDR", "ensembl_id": "ENSG00000128052", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42065063", "source_type": "pubmed", "title": "Bevacizumab and Paclitaxel in Advanced, Hormone Receptor-Positive Breast Cancer: Multifactor Dimensionality Reduction Methodology to Identify Best Overall Survival", "claim_text": "In a 168-patient metastatic breast carcinoma cohort treated with bevacizumab plus paclitaxel, germline variants in VEGFA and KDR (VEGFR-2) jointly stratify progression-free and overall survival, establishing clinical precedence for the VEGFA-KDR arm of this programme as a modifiable axis in this indication.", "verbatim_quote": "vascular endothelial growth factor-A(VEGF-A) rs833061 and vascular endothelial growth factor receptor-2 (VEGFR-2) rs1870377", "verified": true, "circularity": null, "confidence": 0.68}, {"source_id": "PMID:41639897", "source_type": "pubmed", "title": "Cytoplasmic LIM domain only 2 enhances tumor endothelial cell migration through integrin beta1-mediated focal adhesion signaling", "claim_text": "In a three-dimensional tumour sprouting model, migrating tumour endothelial cells raise VEGFR2 alongside a cytoplasmic LMO2-ITGB1 complex whose disruption abolishes migration, showing that ITGB1 is required for the VEGF-responsive migratory behaviour of the receiver endothelial cell.", "verbatim_quote": "Proteomic screening identified integrin \u03b21 (ITGB1) as a potential interactor with LMO2", "verified": true, "circularity": null, "confidence": 0.62}, {"source_id": "PMID:29880492", "source_type": "pubmed", "title": "VEGF (Vascular Endothelial Growth Factor) Induces NRP1 (Neuropilin-1) Cleavage via ADAMs (a Disintegrin and Metalloproteinase) 9 and 10 to Generate Novel Carboxy-Terminal NRP1 Fragments That Regulate Angiogenic Signaling", "claim_text": "Endothelial experiments show that NRP1 carboxy-terminal fragments suppress VEGF-induced KDR phosphorylation and endothelial motility, giving direct functional evidence that NRP1 and KDR act as a coupled receiving module for VEGFA in endothelial cells.", "verbatim_quote": "inhibited VEGF-induced phosphorylation of VEGFR2 (VEGF receptor tyrosine kinase)/KDR (kinase domain insert receptor)", "verified": true, "circularity": null, "confidence": 0.74}]}, {"symbol": "NOS3", "ensembl_id": "ENSG00000164867", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:39352757", "source_type": "pubmed", "title": "Neuropilin-2-expressing breast cancer cells mitigate radiation-induced oxidative stress through nitric oxide signaling", "claim_text": "VEGF engagement of NRP2 on breast carcinoma cells drives transcription of a nitric oxide synthase and consequent nitric oxide output, giving a mechanistic basis for coupling VEGFA to nitric oxide signalling within this programme, although the enzyme shown is NOS2 rather than the endothelial NOS3 member of the programme.", "verbatim_quote": "VEGF/NRP2 signaling induces nitric oxide synthase 2 (NOS2) transcription by a mechanism dependent on Gli1", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "SIGNOR:SIGNOR-112363", "source_type": "database", "title": "SIGNOR 4.0 causal interaction AKT1 up-regulates NOS3 activity by phosphorylation (PMID 11729179)", "claim_text": "NOS3 is not a direct VEGFA binding partner in any curated resource; SIGNOR 4.0 instead places it three steps downstream, activated by AKT phosphorylation at serine 1177, so its presence in the programme reflects indirect pathway membership rather than a ligand-receptor edge.", "verbatim_quote": "Phosphorylation by amp kinase, akt (or protein kinase b), or protein kinase a on serine 1179 (bovine) or serine 1177 (human) of enos leads to enhanced activity of the enzyme", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "HPA:ENSG00000164867:NOS3:CAB002168:cancer", "source_type": "hpa", "title": "Human Protein Atlas immunohistochemistry record for NOS3, antibody CAB002168 (cancer summary)", "claim_text": "HPA antibody CAB002168 shows NOS3 (eNOS) protein in endothelial cells of tumour stroma while cancer cells are generally negative (12 of 12 breast cancer samples not detected in tumour cells, tabulated by this worker); the statement is pan-cancer rather than breast specific.", "verbatim_quote": "Distinct staining was observed in endothelial cells of tumor stroma.", "verified": true, "circularity": null, "confidence": 0.7}]}, {"symbol": "NRP1", "ensembl_id": "ENSG00000099250", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:29880492", "source_type": "pubmed", "title": "VEGF (Vascular Endothelial Growth Factor) Induces NRP1 (Neuropilin-1) Cleavage via ADAMs (a Disintegrin and Metalloproteinase) 9 and 10 to Generate Novel Carboxy-Terminal NRP1 Fragments That Regulate Angiogenic Signaling", "claim_text": "Endothelial experiments show that NRP1 carboxy-terminal fragments suppress VEGF-induced KDR phosphorylation and endothelial motility, giving direct functional evidence that NRP1 and KDR act as a coupled receiving module for VEGFA in endothelial cells.", "verbatim_quote": "inhibited VEGF-induced phosphorylation of VEGFR2 (VEGF receptor tyrosine kinase)/KDR (kinase domain insert receptor)", "verified": true, "circularity": null, "confidence": 0.74}, {"source_id": "OmniPath:interactions/VEGFA", "source_type": "database", "title": "OmniPath interactions endpoint, partners=VEGFA, genesymbols=yes, license=commercial", "claim_text": "The commercial-licence OmniPath interactions endpoint returns directed VEGFA to receptor edges for FLT1, KDR, NRP1, NRP2, GPC1, ITGA9, ITGB1, CD44 and EPHB2, which is exactly the prior mask that defined this programme, so it supplies no independent support.", "verbatim_quote": "VEGFA\tKDR\tTrue", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.95}, {"source_id": "PMID:41592786", "source_type": "pubmed", "title": "NCEH1 promotes breast cancer progression by regulating NRP1 and activating the TNF-alpha/NF-kappaB signalling pathway", "claim_text": "NRP1 is shown by loss and gain of function in breast cancer cells to sit causally downstream of NCEH1 and upstream of TNF-alpha and NF-kappaB signalling, giving the NRP1 co-receptor of this programme an independent, non-VEGF route to malignant phenotype that complicates attributing its signal to VEGFA.", "verbatim_quote": "NCEH1 regulated Neuropilin-1 (NRP1) expression, and both promoted malignant phenotypes in breast cancer by activating the TNF-\u03b1/NF-\u03baB signalling pathway", "verified": true, "circularity": null, "confidence": 0.62}]}, {"symbol": "NRP2", "ensembl_id": "ENSG00000118257", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:39352757", "source_type": "pubmed", "title": "Neuropilin-2-expressing breast cancer cells mitigate radiation-induced oxidative stress through nitric oxide signaling", "claim_text": "VEGF engagement of NRP2 on breast carcinoma cells drives transcription of a nitric oxide synthase and consequent nitric oxide output, giving a mechanistic basis for coupling VEGFA to nitric oxide signalling within this programme, although the enzyme shown is NOS2 rather than the endothelial NOS3 member of the programme.", "verbatim_quote": "VEGF/NRP2 signaling induces nitric oxide synthase 2 (NOS2) transcription by a mechanism dependent on Gli1", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:37134152", "source_type": "pubmed", "title": "Inhibition of VEGF binding to neuropilin-2 enhances chemosensitivity and inhibits metastasis in triple-negative breast cancer", "claim_text": "A humanised antibody that blocks VEGF binding to NRP2 inhibits the epithelial-mesenchymal transition state and metastasis in triple-negative breast carcinoma models, providing interventional rather than correlative evidence that the VEGFA-NRP2 arm sustains the sender EMT phenotype.", "verbatim_quote": "inhibit CSC function and epithelial-to-mesenchymal transition", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "OmniPath:interactions/VEGFA", "source_type": "database", "title": "OmniPath interactions endpoint, partners=VEGFA, genesymbols=yes, license=commercial", "claim_text": "The commercial-licence OmniPath interactions endpoint returns directed VEGFA to receptor edges for FLT1, KDR, NRP1, NRP2, GPC1, ITGA9, ITGB1, CD44 and EPHB2, which is exactly the prior mask that defined this programme, so it supplies no independent support.", "verbatim_quote": "VEGFA\tKDR\tTrue", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.95}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
