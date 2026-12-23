@@ -42,8 +42,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
-BATCH = ROOT / "output" / "batch_25"
-DATA = ROOT / "data" / "batch_25"
+# A run set is a pair of directories: the fixtures it reads and the outputs it
+# writes. The batch of 25 breast and lung programmes is the default; another
+# set, such as the Steele 2026 skin niches, is selected with NC_RUN_SET or with
+# the two directory variables directly.
+RUN_SET = os.environ.get("NC_RUN_SET", "batch_25")
+BATCH = Path(os.environ.get("NC_BATCH_DIR") or ROOT / "output" / RUN_SET)
+DATA = Path(os.environ.get("NC_DATA_DIR") or ROOT / "data" / RUN_SET)
 OMNIPATH = ROOT / "data" / "gp_source" / "omnipath_interactions.tsv"
 LEDGER = BATCH / "online_fdr_ledger.json"
 STATUS = BATCH / "local_status.json"
@@ -59,8 +64,9 @@ def programme_ids(only: str | None) -> list[str]:
     ids = sorted(p.stem for p in DATA.glob("*.json"))
     if not only:
         return ids
-    wanted = {w.strip().zfill(2) for w in only.split(",") if w.strip()}
-    return [i for i in ids if i.split("_")[0] in wanted]
+    wanted = {w.strip() for w in only.split(",") if w.strip()}
+    numbers = {w.zfill(2) for w in wanted if w.isdigit()}
+    return [i for i in ids if i.split("_")[0] in numbers or i in wanted]
 
 
 # --------------------------------------------------------------------------- status file
@@ -99,8 +105,9 @@ def job_index_rebuild(pid: str) -> dict:
 
 
 def job_seal(pid: str) -> dict:
-    subprocess.run([sys.executable, str(HERE / "seal_spec.py"), str(DATA / f"{pid}.json"), str(BATCH / pid)],
-                   check=True, capture_output=True, text=True)
+    extra = ["--require-de-novo"] if os.environ.get("NC_REQUIRE_DE_NOVO") == "1" else []
+    subprocess.run([sys.executable, str(HERE / "seal_spec.py"), str(DATA / f"{pid}.json"), str(BATCH / pid),
+                    *extra], check=True, capture_output=True, text=True)
     return {"programme": pid}
 
 

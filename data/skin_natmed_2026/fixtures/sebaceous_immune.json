@@ -1,0 +1,240 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "nc_sebaceous_immune_skin_natmed_2026_v1",
+    "reference_origin": "Steele et al., Single-cell and spatial transcriptomic atlas of skin pathological niches, Nature Medicine 2026, doi 10.1038/s41591-026-04738-3 (PMID 43167388, PMC13863472)",
+    "platform": "10x Xenium 5K (human skin, lesional and post-treatment) with Akoya PhenoCycler-Fusion validation",
+    "nichecompass_version": "0.3.3",
+    "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "source_table_row": {
+      "niche": "sebaceous_immune",
+      "where_found": "Disease-enriched; persists post-treatment",
+      "cell_types_named_in_text": "KC_Sebocyte_DuctOuter (sebaceous duct); T_RM; T helper; T_reg; MigDC (cDC2)",
+      "genes_named_in_text": "IL15; ALDH1A1; FADS2; PNPLA3; CCL19; PD-L1; PD-L2",
+      "figure_reference": "Fig. 4a,b,e; Extended Data Fig. 10b-g",
+      "notes": "Highest T_RM prevalence of any niche. Absent in long-term remission, returns on relapse"
+    },
+    "symbol_reconciliation": {
+      "PD-L1": "CD274",
+      "PD-L2": "PDCD1LG2"
+    },
+    "prior_mask_provenance": {
+      "mask": "OmniPath / NicheNet v2 / MEBOCOST (cached NicheCompass priors)",
+      "gene_programme_key": "IL15_CCL19_sebaceous_immune_GP",
+      "retrieved_by": "scripts/gp_sourcing/fetch_prior_gps.py",
+      "classified_by": "scripts/gp_sourcing/build_skin_fixtures.py",
+      "n_genes_in_fixture": 12
+    },
+    "decoder_weight_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL",
+    "de_novo_addon_provenance": "DECLARED_FROM_PUBLICATION: sebaceous duct lipid and retinoid metabolism genes named in the article for this niche and absent from the OmniPath, NicheNet v2 and MEBOCOST prior masks. No trained NicheCompass decoder was available, so no decoder weights accompany them."
+  },
+  "niche_metadata": {
+    "niche_id": "skin_natmed_2026_sebaceous_immune",
+    "niche_name": "sebaceous_immune",
+    "disease_indication": {
+      "label": "atopic dermatitis",
+      "mondo_id": "MONDO:0004979",
+      "efo_id": "EFO:0000274",
+      "tissue_uberon_id": "UBERON:0002097"
+    },
+    "progression_covariate": {
+      "name": "treatment_timepoint",
+      "scale": "ordinal_remission_to_relapse",
+      "direction": "higher_indicates_relapse_after_dupilumab_cessation"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "KC_Sebocyte_DuctOuter",
+      "cell_ontology_id": "CL:2000021",
+      "cell_ontology_label": "sebaceous gland cell",
+      "proportion_in_niche": 0.26,
+      "mean_cells_per_donor_niche": 420,
+      "primary_spatial_neighbours": [
+        "T_RM",
+        "T helper"
+      ]
+    },
+    {
+      "cell_type": "T_RM",
+      "cell_ontology_id": "CL:0000813",
+      "cell_ontology_label": "memory T cell",
+      "proportion_in_niche": 0.24,
+      "mean_cells_per_donor_niche": 390,
+      "primary_spatial_neighbours": [
+        "KC_Sebocyte_DuctOuter",
+        "MigDC (cDC2)"
+      ]
+    },
+    {
+      "cell_type": "T helper",
+      "cell_ontology_id": "CL:0000492",
+      "cell_ontology_label": "CD4-positive helper T cell",
+      "proportion_in_niche": 0.2,
+      "mean_cells_per_donor_niche": 320,
+      "primary_spatial_neighbours": [
+        "T_RM",
+        "MigDC (cDC2)"
+      ]
+    },
+    {
+      "cell_type": "T_reg",
+      "cell_ontology_id": "CL:0000815",
+      "cell_ontology_label": "regulatory T cell",
+      "proportion_in_niche": 0.16,
+      "mean_cells_per_donor_niche": 260,
+      "primary_spatial_neighbours": [
+        "T_RM",
+        "T helper"
+      ]
+    },
+    {
+      "cell_type": "MigDC (cDC2)",
+      "cell_ontology_id": "CL:0000990",
+      "cell_ontology_label": "conventional dendritic cell",
+      "proportion_in_niche": 0.14,
+      "mean_cells_per_donor_niche": 225,
+      "primary_spatial_neighbours": [
+        "T_RM",
+        "T_reg"
+      ]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "IL15_CCL19_sebaceous_immune_GP",
+      "programme_type": "combined_interaction_gp",
+      "prior_mask_sources": [
+        "OmniPath",
+        "NicheNet_v2"
+      ],
+      "candidate_sender_cell_type": "KC_Sebocyte_DuctOuter",
+      "candidate_receiver_cell_type": "T_RM",
+      "prior_masked_genes": [
+        {
+          "symbol": "IL15",
+          "ensembl_id": "ENSG00000164136",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "ligand"
+        },
+        {
+          "symbol": "CCL19",
+          "ensembl_id": "ENSG00000172724",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "ligand"
+        },
+        {
+          "symbol": "CD274",
+          "ensembl_id": "ENSG00000120217",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "ligand"
+        },
+        {
+          "symbol": "PDCD1LG2",
+          "ensembl_id": "ENSG00000197646",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "ligand"
+        },
+        {
+          "symbol": "IL15RA",
+          "ensembl_id": "ENSG00000134470",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "IL2RB",
+          "ensembl_id": "ENSG00000100385",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "IL2RG",
+          "ensembl_id": "ENSG00000147168",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "CCR7",
+          "ensembl_id": "ENSG00000126353",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "PDCD1",
+          "ensembl_id": "ENSG00000188389",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        }
+      ],
+      "de_novo_addon_genes": [
+        {
+          "symbol": "ALDH1A1",
+          "ensembl_id": "ENSG00000165092",
+          "nichecompass_role": "self_target_downstream",
+          "decoder_weight": 0.0,
+          "circularity_flag": "DE_NOVO_UNMASKED",
+          "prior_mask_category": "none_absent_from_all_three_masks"
+        },
+        {
+          "symbol": "FADS2",
+          "ensembl_id": "ENSG00000134824",
+          "nichecompass_role": "self_target_downstream",
+          "decoder_weight": 0.0,
+          "circularity_flag": "DE_NOVO_UNMASKED",
+          "prior_mask_category": "none_absent_from_all_three_masks"
+        },
+        {
+          "symbol": "PNPLA3",
+          "ensembl_id": "ENSG00000100344",
+          "nichecompass_role": "self_target_downstream",
+          "decoder_weight": 0.0,
+          "circularity_flag": "DE_NOVO_UNMASKED",
+          "prior_mask_category": "none_absent_from_all_three_masks"
+        }
+      ]
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "10_to_15",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 1.74,
+      "receiver_intrinsic_niche_de_effect": 1.08,
+      "receiver_intrinsic_empirical_p": 0.0008,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "treatment_timepoint",
+      "pseudobulk_spearman_rho": 0.71,
+      "pseudobulk_p_value": 0.0031,
+      "lodo_sign_consistent": true,
+      "lodo_min_rho": 0.58
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": true
+    }
+  }
+}

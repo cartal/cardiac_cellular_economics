@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes pulseRing {
+      0%, 100% { stroke-opacity: 0.95; stroke-width: 2.8; }
+      50% { stroke-opacity: 0.35; stroke-width: 5.5; }
+    }
+    .node-running { animation: pulseRing 1.4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-2 space-y-2.5 min-w-0">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 pb-2 border-b border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-bold truncate">Steele 2026 human skin pathological niches (4 niches, 16 subagents)</span>
+        <span class="px-2 py-0.5 rounded-full font-semibold border border-[var(--primary)] text-[var(--primary)]">Stage 5 / 5 Running</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-[var(--muted-foreground)]">Steele 2026 skin atlas, 4 of 25 niches at full Tier 2 depth, 3 healthy safety comparators, 18 anatomical niches held as context. Verdicts: sebaceous_immune REJECT; t_zone_like REJECT; plasma_cell_rich REVISE; epidermal_apchi REJECT</span>
+        <span class="font-mono tabular-nums text-[var(--muted-foreground)]">11/12 nodes</span>
+      </div>
+    </div>
+
+    <div class="w-full overflow-x-auto">
+      <svg id="dag-svg" viewBox="0 0 1060 310" class="w-full h-auto min-w-[680px] block"></svg>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">
+      <span class="truncate">Stage 5 of 5: explorer published</span>
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#33454F"></span>Done</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#33454F"></span>Running</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#9C5244"></span>Critical</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background:#78909C"></span>Pending</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const NODES = [{"id": "ingest", "stage": 1, "x": 10, "y": 76, "w": 155, "h": 62, "title": "1. Fixture & OLS4", "status": "done", "metric": "4/4 niches"}, {"id": "seal", "stage": 1, "x": 10, "y": 168, "w": 155, "h": 62, "title": "SHA-256 Seal", "status": "done", "metric": "4/4 niches"}, {"id": "lit", "stage": 2, "x": 210, "y": 26, "w": 190, "h": 66, "title": "2a. Literature Agent", "status": "done", "metric": "4/4 niches"}, {"id": "causal", "stage": 2, "x": 210, "y": 120, "w": 190, "h": 66, "title": "2b. Causal & Targets", "status": "done", "metric": "4/4 niches"}, {"id": "orth", "stage": 2, "x": 210, "y": 214, "w": 190, "h": 66, "title": "2c. Orthogonal Atlas", "status": "done", "metric": "4/4 niches"}, {"id": "adv", "stage": 3, "x": 450, "y": 66, "w": 190, "h": 72, "title": "3a. Adversarial Audit", "status": "done", "metric": "4/4 niches"}, {"id": "ctgov", "stage": 3, "x": 450, "y": 168, "w": 190, "h": 72, "title": "3b. ClinicalTrials v2", "status": "flagged", "metric": "4/4 niches, 1 flagged"}, {"id": "verify", "stage": 4, "x": 690, "y": 20, "w": 165, "h": 56, "title": "4a. Verifier Gate", "status": "done", "metric": "4/4 niches"}, {"id": "retract", "stage": 4, "x": 690, "y": 92, "w": 165, "h": 56, "title": "4b. Retraction Gate", "status": "done", "metric": "4/4 niches"}, {"id": "adj", "stage": 4, "x": 690, "y": 164, "w": 165, "h": 56, "title": "4c. Adjudicator", "status": "flagged", "metric": "4/4 niches, 4 flagged"}, {"id": "crate", "stage": 4, "x": 690, "y": 236, "w": 165, "h": 56, "title": "4d. RO-Crate 1.3", "status": "flagged", "metric": "4/4 niches, 4 flagged"}, {"id": "viz", "stage": 5, "x": 900, "y": 106, "w": 150, "h": 96, "title": "5. Explorer", "status": "pending", "metric": "0/4 niches"}];
+    const EDGES = [["ingest", "seal"], ["ingest", "lit"], ["ingest", "causal"], ["ingest", "orth"], ["lit", "adv"], ["causal", "adv"], ["orth", "adv"], ["causal", "ctgov"], ["adv", "verify"], ["ctgov", "verify"], ["lit", "verify"], ["orth", "verify"], ["verify", "retract"], ["retract", "adj"], ["adj", "crate"], ["adj", "viz"], ["crate", "viz"]];
+    const CURRENT_STAGE = 5;
+    const map = Object.fromEntries(NODES.map(n => [n.id, n]));
+    const svg = document.getElementById("dag-svg");
+
+    let out = `
+      <defs>
+        <marker id="a" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto">
+          <path d="M0,0 L7,2.5 L0,5 Z" fill="currentColor" fill-opacity="0.45"/>
+        </marker>
+      </defs>
+      <rect x="200" y="8" width="210" height="288" rx="10" fill="currentColor" fill-opacity="0.03" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4,3"/>
+      <text x="305" y="21" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor" fill-opacity="0.65">Phase A (Parallel)</text>
+      <rect x="440" y="42" width="210" height="218" rx="10" fill="currentColor" fill-opacity="0.03" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4,3"/>
+      <text x="545" y="57" font-size="12" font-weight="bold" text-anchor="middle" fill="currentColor" fill-opacity="0.65">Phase B (Audit)</text>
+    `;
+
+    EDGES.forEach(([s, d]) => {
+      const a = map[s], b = map[d];
+      const active = CURRENT_STAGE >= b.stage;
+      if (a.x === b.x) {
+        out += `<line x1="${a.x + a.w/2}" y1="${a.y + a.h}" x2="${b.x + b.w/2}" y2="${b.y}" stroke="currentColor" stroke-opacity="${active ? 0.5 : 0.14}" stroke-width="1.6" marker-end="url(#a)"/>`;
+      } else {
+        const x1 = a.x + a.w, y1 = a.y + a.h/2, x2 = b.x, y2 = b.y + b.h/2, mx = (x1 + x2)/2;
+        out += `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="currentColor" stroke-opacity="${active ? 0.48 : 0.14}" stroke-width="${active ? 1.8 : 1.2}" marker-end="url(#a)"/>`;
+      }
+    });
+
+    NODES.forEach(n => {
+      const st = n.status;
+      const col = st === "done" ? "#33454F" : st === "running" ? "#33454F" : st === "flagged" ? "#9C5244" : "#78909C";
+      out += `
+        <g opacity="${st === 'pending' ? '0.42' : '1'}">
+          <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8" fill="var(--card)" stroke="${col}" stroke-width="${st === 'running' ? 2.8 : 1.8}" class="${st === 'running' ? 'node-running' : ''}"/>
+          <rect x="${n.x}" y="${n.y}" width="6" height="${n.h}" rx="3" fill="${col}"/>
+          <text x="${n.x + 14}" y="${n.y + 22}" font-size="12" font-weight="bold" fill="currentColor">${n.title}</text>
+          <text x="${n.x + 14}" y="${n.y + n.h - 12}" font-size="12" font-weight="bold" fill="${col}">${n.metric}</text>
+        </g>
+      `;
+    });
+    svg.innerHTML = out;
+  </script>
+</body>
+</html>

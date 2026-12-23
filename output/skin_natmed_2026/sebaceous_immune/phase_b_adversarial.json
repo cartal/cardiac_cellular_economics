@@ -1,0 +1,299 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The PD-L1/PD-L2 to PD-1 limb of this programme has now been tested clinically in the indication and in a second autoimmune indication, and both tests went against it. The phase 2a RESTORE-AD study of the PD-1 agonist JNJ-67484703 in moderate-to-severe atopic dermatitis missed its week-12 EASI-75 primary endpoint, with an observed treatment difference of about 13 per cent against the 40 per cent the trial was powered for. The live ClinicalTrials.gov v2 sweep I ran could not see that trial at all: a registry-wide term search for JNJ-67484703 returns only the rheumatoid arthritis study NCT04985812, because RESTORE-AD was registered in EudraCT (2022-001528-14) and not on ClinicalTrials.gov. The per-gene zero in prefetch.json for PDCD1, CD274 and PDCD1LG2 is therefore a registry-coverage artefact and must not be read as absence of clinical failure. Widening the sweep to the drug class rather than the gene recovers a harder signal: the only other PD-1 agonist antibody taken into a phase 2 autoimmune trial, peresolimab (LY3462817), was terminated by the sponsor for an unfavourable benefit-risk profile seen at interim analysis. Two of two phase 2 PD-1 agonist programmes in immune-mediated disease have therefore stopped, one for futility and one on benefit-risk, which is a poor basis for a therapeutic hypothesis built on checkpoint-ligand restraint of skin T_RM.",
+      "severity": "MAJOR",
+      "source_id": "NCT05516758",
+      "verbatim_quote": "Study terminated due to an unfavourable benefit-risk profile observed in interim data analysis.",
+      "source_passage": "NCT05516758 | A Study of Peresolimab (LY3462817) in Participants With Moderately-to-Severely Active Rheumatoid Arthritis | Overall status: TERMINATED | Phase: PHASE2 | Interventions: Peresolimab, Placebo | Why stopped: Study terminated due to an unfavourable benefit-risk profile observed in interim data analysis. | Brief summary: The main purpose of this study is to assess the safety and efficacy of peresolimab in adult participants with moderately-to-severely active rheumatoid arthritis. (ClinicalTrials.gov API v2, retrieved 23 December 2026)",
+      "suggested_revision": "Drop any claim of clinical precedence or clinical tractability for the CD274/PDCD1LG2 to PDCD1 limb, and state the registry gap explicitly: the decisive negative trial for this programme is EudraCT-only, so a ClinicalTrials.gov sweep by gene is structurally blind to it. If the limb is retained, the next experiment is not another agonist trial but a dose-and-exposure question, namely whether receptor occupancy sufficient to modulate skin T_RM was ever achieved; RESTORE-AD itself states that larger trials and a range of dosing regimens would be needed. The peresolimab benefit-risk termination should be treated as a class-level prior that any such trial must address before it starts.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_015",
+          "target_source_id": "OpenTargets:ENSG00000188389",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The Open Targets record is read as 26 clinical candidates with no safety record in this indication. In fact the two phase 2 PD-1 agonist programmes in immune-mediated disease both stopped, one on futility in atopic dermatitis and one on an unfavourable benefit-risk profile, and neither appears in a gene-level tractability count."
+        },
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "OpenTargets:ENSG00000120217",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Thirteen CD274 clinical candidates are almost all oncology checkpoint blockers, which act in the opposite pharmacological direction to the suppression this programme posits. Candidate counts in the wrong direction are not precedence for agonism."
+        },
+        {
+          "target_claim_id": "deep_orth_008",
+          "target_source_id": "PMID:40534582",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Expansion of CD103+PD-1+ T_RM correlating with EASI establishes that the receptor is present on the receiver and tracks severity; it does not establish that engaging it is therapeutic, and the one trial that engaged it did not deliver the powered effect."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The IL15 limb's receptor arm is IL15RA with IL2RB and IL2RG, and the programme's perturbation support for it comes from anti-CD122 (IL2RB) in mouse vitiligo and from anti-IL-15 antibody in ex vivo and murine atopic dermatitis. Human loss-of-function genetics set the on-target ceiling for the shared chains: IL2RG is the gene of X-linked severe combined immunodeficiency, and hypomorphic variants give combined immunodeficiency, so IL2RG is not an addressable target in an inflammatory skin disease at any dose, and IL2RB is shared with IL-2, which carries its own regulatory T cell liability. The class-widened registry sweep shows what happened when IL-15 itself was tried in skin: AMG 714, the anti-IL-15 antibody, completed a phase 2 multiple-dose study in moderate-to-severe psoriasis (NCT00443326, 2007 to 2010) and a phase 2 vitiligo study (NCT04338581, completed 2025), and no anti-IL-15 trial in atopic dermatitis is registered at all. The prefetch per-gene zero for IL15, IL15RA, IL2RB and IL2RG is therefore a true zero of stopped trials only because the class was never taken into this indication, not because it passed a test. That is an absence of evidence, and the programme should not draw tractability comfort from it.",
+      "severity": "MAJOR",
+      "source_id": "PMID:34248995",
+      "verbatim_quote": "X-linked severe combined immunodeficiency (X-SCID) is caused by mutations of IL2RG, the gene encoding the interleukin common gamma chain (IL-2Rγ or γc) of cytokine receptors for interleukin (IL)-2, IL-4, IL-7, IL-9, IL-15, and IL-21.",
+      "source_passage": "X-linked severe combined immunodeficiency (X-SCID) is caused by mutations of IL2RG, the gene encoding the interleukin common gamma chain (IL-2Rγ or γc) of cytokine receptors for interleukin (IL)-2, IL-4, IL-7, IL-9, IL-15, and IL-21. Hypomorphic mutations of IL2RG may cause combined immunodeficiencies with atypical clinical and immunological presentations. Here, we report a clinical, immunological, and functional characterization of a missense mutation in exon 1 (c.115G>A; p. Asp39Asn) of IL2RG in a 7-year-old boy. The patient suffered from recurrent sinopulmonary infections a",
+      "suggested_revision": "Restrict the receptor-side hypothesis to IL15RA, the only private chain, and state plainly that IL2RG and IL2RB are shared-chain targets whose systemic blockade is bounded by human immunodeficiency genetics. Any intervention claim should be framed as ligand-side or local, matching the anti-CD122 vitiligo work where local skin dosing was the durable route, and should be tested against infection and regulatory T cell endpoints, not severity scores alone. Report the absence of any registered anti-IL-15 trial in atopic dermatitis as a gap in clinical precedence rather than as a clean safety record.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_017",
+          "target_source_id": "OpenTargets:ENSG00000100385",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Ten IL2RB clinical candidates are counted without noting that IL2RB and IL2RG are shared gamma-chain components whose human loss of function causes severe combined immunodeficiency, which is the on-target safety ceiling for this limb."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:30021889",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Anti-CD122 reversing established mouse vitiligo is cross-indication, cross-species perturbation of a shared receptor chain. It supports IL-15 signalling in skin T_RM generically, not a sebaceous sender, not atopic dermatitis, and not a tolerable systemic therapeutic window."
+        },
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "PMID:43211924",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Anti-IL-15 efficacy is reported in ex vivo human skin and a murine model, at abstract depth only, and is not resolved to T_RM. The same abstract attributes lesional IL-15 to LAMP3+CCR7+ dendritic cells, so the efficacy it reports is evidence for the ligand, not for this programme's sender."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "Every established driver of atopic dermatitis with an approved drug sits upstream of this axis, and no Phase A claim conditions on any of them. Three specific collinearities are documented rather than hypothetical. First, IL-15 itself is an induced gene: the main inducer of IL-15 in human keratinocytes is IFN-gamma, and fibroblasts up-regulate it on long-term IL-4 exposure, so niche IL15 can be a readout of the type 1 and type 2 cytokine milieu rather than a sebocyte-intrinsic programme. Second, the receiver's own receptor chain is type 2 inducible: keratinocytes activated by IL-4 and IL-13 express IL-2R gamma, so both ends of the IL15 to IL15RA/IL2RB/IL2RG edge move with IL-4 and IL-13 tone. Third, and most damaging, the atlas's own remission cohort is a dupilumab cohort, that is patients under IL-4 and IL-13 receptor blockade for more than a year, and under that blockade the sebaceous_immune niche could not be identified at all, returning on relapse. The simplest reading of the atlas's own design is that the niche is a downstream readout of the IL-4 and IL-13 axis, which is exactly the burden the addendum places on this programme and which Phase A does not discharge. An independent atlas compounds this: the migratory mature dendritic cells that carry CD274, PDCD1LG2 and IL15 also carry the TSLP alarmin receptor CRLF2 and the CCR4 ligands CCL22 and CCL17, placing the whole ligand set inside the TSLP and type 2 chemokine programme. The trial record shows the asymmetry: non-type-2 mechanisms in atopic dermatitis fail on futility, for example anti-IL-17C MOR106 (NCT03568071, stopped for futility) and anti-IL-18 GSK1070806 (NCT05999799, stopped on a pre-defined futility criterion), while IL-4, IL-13, IL-31 and TSLP-directed agents carry the approvals.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42270466",
+      "verbatim_quote": "The main inducer for IL-15 in keratinocytes proved to be IFNγ, while fibroblasts showed responsiveness to long-term exposure to IL-4.",
+      "source_passage": "stimuli in order to assess their IL-15 expression and production, which were measured by qPCR and ELISA, respectively. RNAseq and PCR were performed from lesional and non-lesional atopic dermatitis (AD) biopsies. Results We tested a range of type I and type II response-associated cytokines and PAMPs on primary human fibroblasts and keratinocytes. The main inducer for IL-15 in keratinocytes proved to be IFNγ, while fibroblasts showed responsiveness to long-term exposure to IL-4. Transcriptomic analyses of AD skin biopsies confirmed that IL-15 was associated with a higher IFN signature and longer disease duration, and a significant correlation was observed between IL-15 and the TRM molecules CCR8 and CD69. Conclusion The epidermal compartment responds to IFNs with IL-15 expression. Analysis of patient-derived skin biopsies",
+      "suggested_revision": "The programme must be re-specified as conditional on upstream cytokine tone until an orthogonality test is done. The decisive and feasible experiment uses material the atlas already holds: test whether niche IL15, CCL19, CD274 and PDCD1LG2 expression in sebocytes and outer duct keratinocytes is independent of IL-4, IL-13, IFN-gamma and TSLP signalling, by comparing the dupilumab long-term-remission sections with relapse sections at the gene rather than the niche level, and by stimulating primary human sebocytes with IL-4, IL-13, IFN-gamma and TSLP and measuring the four ligands. If the ligands move with the stimulus, the niche is a readout and not a driver, and the hypothesis should be reformulated as a biomarker rather than a target axis.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_011",
+          "target_source_id": "PMID:42270466",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "This claim is read as support for the IL15 arm while its own quote shows IL-15 is induced by IFN-gamma in keratinocytes and by IL-4 in fibroblasts, which is the collinearity that undermines a cell-intrinsic sebaceous programme."
+        },
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:42270466",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "An IL-15-dependent T_RM niche in chronic atopic dermatitis is cited as module-level corroboration, but the same source makes IL-15 a cytokine-inducible gene in keratinocytes and fibroblasts and names no sebocyte, so it corroborates the upstream axis rather than this niche."
+        },
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Correctly marked as adverse, but its force is understated: the remission cohort in which the niche vanished was on dupilumab for more than a year, so the niche's disappearance is specifically disappearance under IL-4 and IL-13 receptor blockade, which is direct evidence that it is downstream of the approved axis."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:41741455",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The quoted mature migratory dendritic cell programme carries CD274, PDCD1LG2 and IL15 together with the TSLP receptor CRLF2 and the CCR4 ligands CCL22 and CCL17, so three of the four mediating ligands are embedded in the TSLP and type 2 chemokine module of another cell type."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The programme is specified as KC_Sebocyte_DuctOuter sending IL15, CCL19, CD274 and PDCD1LG2 to T_RM. For three of those four ligands the sender is contradicted by independent human data, and for two of the three the source atlas contradicts itself. Taking them in turn. CD274 and PDCD1LG2: the atlas states in its own words that within the sebaceous_immune niche the T_RM cells co-localised with migratory dendritic cells, cDC2s, that expressed the genes encoding PD-L1 and PD-L2, and immediately before that it concedes that the cellular partners expressing PD-L1 or PD-L2 are uncertain. The checkpoint-ligand limb is therefore attributed by the source itself to a cell type that is not the specified sender, and an independent multi-modal atlas places CD274 and PDCD1LG2 in mature migratory dendritic cells as part of an mregDC immunomodulatory programme. CCL19: an independent 2026 atlas assigns lesional CCL19 to CCL19+IL4I1+ and CCL19+APOE+ fibroblast subsets, 2023 spatial work assigns it to COL18A1+ fibroblasts, and the Steele atlas itself assigns constitutive CCL19 to FRC-like fibroblasts and pericytes of the healthy small_blood_vessel niche. CCL19 is a stromal chemokine in skin on every independent source examined. IL15: an independent 2026 study reports lesional IL-15 as primarily produced by LAMP3+CCR7+ dendritic cells, and 2020 immunostaining spreads it across keratinocytes, CD1a+ and CD11b+ dendritic cells, macrophages and fibroblasts, naming no sebocyte. Three Phase A workers converged on this independently and no worker found human evidence that sebocytes or sebaceous duct keratinocytes secrete CCL19, CD274 or PDCD1LG2 protein. Only IL15 retains any sebaceous-compartment support, and that rests on the source atlas's own transcript-level comparison plus a mouse hair follicle study. This is not a weakness in one claim; it refutes the sender as specified for three quarters of the mediating ligand set, and the co-localisation that remains is consistent with sebocytes being the anatomical setting of a dendritic-cell-driven and fibroblast-driven interaction rather than its sender.",
+      "severity": "CRITICAL",
+      "source_id": "PMID:43167388",
+      "verbatim_quote": "Skin TRM cell formation reportedly relies on PD-1, but the cellular partners that express PD-L1 or PD-L2 are uncertain33. Within the sebaceous_immune niche, TRM cells co-localized with MigDCs (cDC2s) that expressed genes encoding PD-L1 and PD-L2 (Supplementary Fig. 22a,b), suggesting that they might perform such a partner role.",
+      "source_passage": "fferentiation and/or maintenance29–32, including the key TRM cytokine IL15, the retinoic-acid-generating enzyme ALDH1A1 and genes linked to fatty acid synthesis compared to interfollicular keratinocytes (Fig. 4c–e and Methods). Skin TRM cell formation reportedly relies on PD-1, but the cellular partners that express PD-L1 or PD-L2 are uncertain33. Within the sebaceous_immune niche, TRM cells co-localized with MigDCs (cDC2s) that expressed genes encoding PD-L1 and PD-L2 (Supplementary Fig. 22a,b), suggesting that they might perform such a partner role.Fig. 4Hidden inflammatory skin niches within skin sebaceous and sweat glands.a, H&E-stained human skin tissue with overlying Xenium 5K data indicating position of the sebaceous_immune niche. Inset panels: zoomed-in regions of the H&E and the Xenium 5K data (colored by select cell types). Scale bar, 500 µm. b, Prevalence of TRM cells by niche (showing niches with highest prevalence). c, Schematic of genes involved in retinoic acid synthesis from lipid droplets. d, Dot plots of expression of genes linked to generation of TRM support fac",
+      "suggested_revision": "Re-specify the programme with its senders as the data give them: migratory cDC2 or mature migratory dendritic cells for CD274 and PDCD1LG2, CCL19+ fibroblasts for CCL19, and a shared epithelial and myeloid source for IL15, with KC_Sebocyte_DuctOuter retained only as the anatomical compartment and as a candidate IL15 and lipid source. The programme as written cannot be promoted. The test that would settle it is sender-resolved protein work in human skin, namely RNAscope or PhenoCycler co-staining of CCL19, PD-L1 and PD-L2 protein against a sebocyte marker such as PLIN2 or MGST1 and against CD1c, LAMP3 and PDPN in the same sections, with a quantified fraction of ligand-positive cells per compartment; and, for IL15, IL-15 or IL-15RA transpresentation staining on sebocytes specifically. Until those are in hand the sender limb is unsupported for CCL19, CD274 and PDCD1LG2.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The claim records the sender contradiction but still treats the limb as supported for the receiver. The source states the PD-L1 and PD-L2 partners are uncertain and then names migratory cDC2s, so there is no sebaceous sender for either checkpoint ligand, only spatial adjacency."
+        },
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Correctly marked adverse, but its weight should be decisive rather than contributory: this is the source atlas itself assigning two of the four mediating ligands to a non-sebaceous cell type within the very niche under test."
+        },
+        {
+          "target_claim_id": "deep_orth_007",
+          "target_source_id": "PMID:41741455",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Left as support on the grounds that the module's PD-L1 and PD-L2 arm is recovered, while the claim's own text says the source is migratory mature dendritic cells rather than sebocytes. Recovering a ligand in the wrong sender is not recovery of a sender-to-receiver programme."
+        },
+        {
+          "target_claim_id": "deep_causal_007",
+          "target_source_id": "PMID:32422638",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Marked as support in the causal file and as adverse in the literature file from the same quote. The quote names keratinocytes, dendritic cells, macrophages and fibroblasts and no sebocyte, so it dilutes rather than supports the specified sender."
+        },
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "PMID:41741455",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Correctly adverse. Taken with deep_orth_006 and deep_orth_010, three independent human datasets place skin CCL19 in fibroblast subsets, and no source places it in a sebocyte, so the CCL19 sender limb has no positive human evidence at all."
+        }
+      ]
+    },
+    {
+      "category": "homeostatic_overlap",
+      "description": "Every arm of this programme collides with a documented homeostatic function in normal skin, and the collision for CCL19 is computed inside the source atlas itself. The Steele atlas names CCL19 as a constitutive chemokine of the healthy small_blood_vessel niche, where FRC-like fibroblasts, perivascular fibroblasts and type 1 pericytes express CCL19, CXCL12 and CH25H as genes for chemotaxis and the maintenance of immune cells, and the same atlas contrasts that niche with the immune-sparse large_blood_vessel niche precisely because of this stromal chemokine programme. The same atlas also reports that most immune cell populations in human skin, and T cell subsets in particular, are restricted to three dermal niches, among them small_blood_vessel, so the physiological juxtaposition of T cells with CCL19-expressing stroma is itself a feature of normal dermis. A CCL19-directed or CCR7-directed intervention would therefore act on normal perivascular skin, where CCR7 with its ligands CCL19 and CCL21 guides lymphocytes into lymph nodes, so the predictable off-disease effects are loss of perivascular immune-cell maintenance and impaired dendritic cell and lymphocyte egress to draining nodes, that is a local tolerance and immune-surveillance liability rather than a selective anti-T_RM effect. The registry already shows what happens to chemokine-receptor antagonism in this indication: RPT193, an oral CCR4 antagonist in adults with atopic dermatitis, was terminated while on clinical hold by the FDA, which is the nearest class precedent for drugging a T cell chemokine receptor here. The lipid arm fares no better against the homeostatic comparator. The sebaceous gland is essential for skin homeostasis through sebum, independent spatial work concludes that sebaceous glands contribute to skin homeostasis with a cell-type-specific lipid metabolism and have a pivotal role in lipid metabolism in non-lesional skin, and ALDH1A1, FADS2 and PNPLA3 are the enzymes of that normal function, so inhibiting them is inhibiting sebaceous physiology. Finally, the designated homeostatic comparator for this niche is the sebaceous_duct niche, which the atlas reports as carrying the highest epidermal T_RM_IL13+ prevalence in long-term remission; T_RM accumulation at the sebaceous duct is thus a feature of clear, well-controlled skin, so the structure this programme proposes to disrupt is also a structure of the remitted state.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43167388",
+      "verbatim_quote": "The small_blood_vessel niche contained type 1 pericyte (Pericyte1) and fibroblast populations (F2/3_perivascular and F3_fibroblast reticular cell-like (FRC-like)), which expressed genes involved in chemotaxis and the maintenance of immune cells (CCL19+, CXCL12+, CH25H+).",
+      "source_passage": "he (Fig. 2c). The deeper reticular dermis contained fewer immune cells, predominantly mast cells and macrophages (Fig. 2c and Supplementary Fig. 16). Unlike the small_blood_vessel niche, the large_blood_vessel niche was immune sparse. We next asked whether this difference in immune cell abundance could be explained by stromal cellular differences. The small_blood_vessel niche contained type 1 pericyte (Pericyte1) and fibroblast populations (F2/3_perivascular and F3_fibroblast reticular cell-like (FRC-like)), which expressed genes involved in chemotaxis and the maintenance of immune cells (CCL19+, CXCL12+, CH25H+). By contrast, the large_blood_vessel niche contained predominantly Pericyte2_VSMCs (vascular smooth muscle cells), which expressed muscle-related genes (CASQ2+, MYH11+, SGCA+) (Extended Data Fig. 7e and Supplementary Fig. 15c). This finding suggests distinct adaptation of stromal cells to support specialized functions within these niches, achieving",
+      "suggested_revision": "Abandon systemic CCL19 or CCR7 antagonism as a hypothesis for this niche and say why: the chemokine is constitutive in healthy perivascular skin by the atlas's own measurement, and its receptor runs normal lymph node trafficking. If the CCL19 arm is kept at all, it must be framed as a local or context-dependent intervention and must carry a prespecified read-out in healthy comparator tissue, namely perivascular immune-cell density, plasma cell content and dendritic cell egress in the small_blood_vessel niche of non-lesional skin from the same donors. For the lipid arm, any ALDH1A1, FADS2 or PNPLA3 hypothesis needs a sebum-integrity and barrier endpoint, because these enzymes carry a homeostatic sebaceous function. Finally, add the sebaceous_duct comparator as an explicit control: an intervention that reduces T_RM at the sebaceous duct would act on remitted as well as lesional skin.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_006",
+          "target_source_id": "PMID:41741455",
+          "weakness_type": "homeostatic_on_target_liability",
+          "critique_summary": "CCL19 is treated as an atopic-dermatitis-lesional signal, but the same chemokine is constitutive in healthy perivascular skin in the source atlas and in secondary lymphoid stroma generally, so disease-enrichment alone does not create a therapeutic window."
+        },
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/IL15",
+          "weakness_type": "homeostatic_on_target_liability",
+          "critique_summary": "The prior-recovery edge CCL19 to CCR7 is cell-type agnostic by the worker's own admission, and the same edge is the physiological lymph-node homing axis, so the prior carries no information distinguishing a disease niche from normal trafficking."
+        },
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "homeostatic_on_target_liability",
+          "critique_summary": "The highest epidermal T_RM_IL13+ prevalence at the sebaceous duct is cited as support for a T_RM microenvironment, but it was measured in long-term remission on dupilumab, that is in clear skin, so it describes the homeostatic comparator rather than a disease mechanism."
+        }
+      ]
+    },
+    {
+      "category": "spatial_or_functional_contradiction",
+      "description": "The internal logic of the niche as a T_RM maintenance programme is contradicted by the atlas's own longitudinal arm. If sebocyte-derived IL15, retinoic acid and lipid supply maintain T_RM at the sebaceous duct, then the niche should be present wherever those T_RM persist. It is not. In long-term remission the sebaceous_immune niche could not be identified at all, yet in exactly that condition the sebaceous duct carried the highest epidermal T_RM_IL13+ prevalence of any epidermal site, and the niche reappeared only on relapse. The T_RM therefore persist at the sebaceous duct without the niche, which is the direct prediction-failure for a maintenance hypothesis and is better explained by the niche being a transient inflammatory assembly, in which infiltrating migratory dendritic cells and CCL19+ fibroblasts arrive alongside T_RM at a pre-existing sebaceous site, than by sebocyte-driven maintenance. The replication position is correspondingly thin. The programme is recovered in full by no independent dataset: the single independent spatial study in the Phase A set, a 55 micrometre-resolution Visium study, recovers only FADS2 and other lipid genes in sebaceous glands and reports no IL15, CCL19, ALDH1A1, PNPLA3 or T_RM partner, and its spot size cannot resolve cell-to-cell contact in any case; the independent multi-modal atlas recovers the ligands but in dendritic cells and fibroblasts; and the atlas's own Xenium 5K validation is a within-study replication by the same group on the same platform, not independent recovery. No independent human dataset was found that recovers a sebocyte-to-T_RM signalling niche as such.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43167388",
+      "verbatim_quote": "In long-term remission, we did not identify the sebaceous_immune niche (Extended Data Fig. 10h), suggesting that this niche is associated with active or recent skin inflammation. However, the sebaceous duct had the highest epidermal TRM_IL13+ prevalence in long-term remission AD skin (Fig. 4g), supporting this site as a unique microenvironment for TRM cells.",
+      "source_passage": "d a patient cohort of excellent AD responders in long-term remission on systemic treatment (dupilumab, >1 year clear skin; 29 tissue sections, 295,135 cells Xenium 5K). Then, to investigate how tissue changes upon disease relapse, the drug treatment was stopped, and tissue biopsy was performed when very mild disease signs became evident (Fig. 4f). In long-term remission, we did not identify the sebaceous_immune niche (Extended Data Fig. 10h), suggesting that this niche is associated with active or recent skin inflammation. However, the sebaceous duct had the highest epidermal TRM_IL13+ prevalence in long-term remission AD skin (Fig. 4g), supporting this site as a unique microenvironment for TRM cells. Upon disease relapse, the sebaceous_immune niche was observed with a high TRM_IL13+ prevalence (Fig. 4g,h and Extended Data Fig. 10h,i), and TRM_IL13+ cell prevalence",
+      "suggested_revision": "Restate the hypothesis as the data support it: the sebaceous duct is a persistent T_RM site and the sebaceous_immune niche is an inflammation-associated assembly at that site, so the niche is a correlate of active or recent inflammation and not the maintenance mechanism. The discriminating analysis is within reach of the published cohort and should be demanded before promotion, namely sebocyte-resolved IL15, ALDH1A1, FADS2 and PNPLA3 expression at the sebaceous duct in long-term remission versus relapse: if the sebocyte programme is unchanged while the niche comes and goes, the sebocyte is the stage and the immune infiltrate is the actor. Independent recovery should be sought in a non-Xenium human skin dataset at single-cell resolution, since the atlas's own validation shares the group and the platform.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_004",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The highest T_RM prevalence across niches is a co-localisation statistic from the declared niche assignments, and it is contradicted in time by the same study: the T_RM remain at the sebaceous duct in long-term remission when the niche is absent, so prevalence does not evidence maintenance."
+        },
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Raised sebocyte IL15 and ALDH1A1 are a transcript comparison against interfollicular keratinocytes within the source atlas, with no perturbation and no protein, and the comparison does not test the alternative that dendritic cells and fibroblasts in the same niche supply the same ligands at higher levels."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:38433843",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Offered as independent spatial recovery of the module, but it recovers one gene of six at 55 micrometre spot resolution, names no T_RM partner and cannot resolve cell contact, so it replicates sebaceous lipid metabolism and not a signalling niche."
+        }
+      ]
+    },
+    {
+      "category": "de_novo_member_support",
+      "description": "The three de novo members carry the de novo coverage floor for this programme and none of them has a functional link to resident memory T cells. The only source for all three is the atlas's own Methods annotation, which states that FADS2 is linked to fatty acid desaturation and PNPLA3 has been associated with lipid biosynthesis, and the surrounding passage makes clear that the gene sets were assembled from pathway lists, namely retinoic-acid-activating genes taken from distinct sources and fatty acid genes selected as reportedly associated with sebaceous lipogenesis. That is curated pathway membership, not evidence that these enzymes act on T_RM. Phase A found no independent evidence whatsoever for PNPLA3, and no ChEMBL target exists for it. FADS2 is recovered independently only at sebaceous-gland spot level in a Visium study with no T cell read-out, and its only ChEMBL bioactivity is early delta-6 desaturase biochemistry from 2009 with no clinical compound. ALDH1A1 is chemically tractable with a large bioactivity record but has no atopic dermatitis or T_RM test of any compound and carries an Open Targets drug-toxicity safety flag; the retinoic acid it generates has no measured direction of effect on skin T_RM in this programme, and retinoic acid is as plausibly tolerogenic as T_RM-supporting, so even the sign is unestablished. The nearest clinical read-out is the opposite of encouraging: retinoid trials in eczema have been terminated or withdrawn for non-efficacy reasons, for example ciclosporin versus alitretinoin in severe atopic hand dermatitis (NCT01231854), and no registered trial tests any ALDH1A1, FADS2 or PNPLA3 agent in atopic dermatitis.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43167388",
+      "verbatim_quote": "FADS2 is linked to fatty acid desaturation, and PNPLA3 has been associated with lipid biosynthesis74.",
+      "source_passage": "s70. Retinoic acid activating genes were taken from multiple, distinct sources71,72. For fatty acid genes, we selected genes reportedly associated with sebaceous lipogenesis73, with presentation of genes enriched in the sebaceous gland relative to interfollicular keratinocyte populations as well as genes associated with lipogenesis more broadly48. FADS2 is linked to fatty acid desaturation, and PNPLA3 has been associated with lipid biosynthesis74.",
+      "suggested_revision": "Record PNPLA3 as unsupported and remove it from the mechanistic claim, keeping it at most as a descriptive marker of the sebocyte state. Hold FADS2 and ALDH1A1 as sebocyte-state markers rather than as mechanism until the direction of effect is measured, which requires a functional experiment the literature does not yet contain: co-culture of primary human sebocytes with autologous skin T_RM under ALDH1A1 inhibition or FADS2 inhibition, reading T_RM survival, CD69 and CD103 retention and IL-13 output, with an all-trans retinoic acid add-back arm to establish the sign. Any intervention framing must also carry the sebum and barrier endpoint from challenge 5, since these are the enzymes of normal sebaceous function.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "The claim's own text concedes this is functional annotation and not perturbation evidence, yet it is counted as support and is the sole source covering FADS2 and PNPLA3 in the literature file. Pathway-list membership cannot establish a de novo programme member."
+        },
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "This claim states in its own text that the causal path for FADS2 and PNPLA3 is unestablished and that no perturbation or independent study was found, which is an adverse finding recorded as support."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "ChEMBL:CHEMBL3577",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Chemical tractability of ALDH1A1 is counted as support while the same entry records no atopic dermatitis or T_RM test of any compound and an Open Targets drug-toxicity flag. Ligandability is not evidence of a mechanism or of a direction of effect."
+        },
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "ChEMBL:CHEMBL6097",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "One hundred and four bioactivity records from 2009 delta-6 desaturase biochemistry, with no clinical compound and no ChEMBL target for PNPLA3 at all, is a tractability gap recorded as support."
+        },
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:38433843",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "RARRES1 alteration is an indirect echo of retinoic acid signalling in sebaceous glands and does not name ALDH1A1, so it cannot corroborate the retinoic-acid arm or fix its direction."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_lit_008": "The claim's own text places the IL-15 source in mouse hair follicle epithelium rather than the sebaceous duct, so it supports an epithelial appendage IL-15 axis in another species and another appendage, not the specified KC_Sebocyte_DuctOuter sender.",
+    "deep_lit_011": "The quoted finding makes keratinocyte IL-15 an IFN-gamma-induced and fibroblast IL-15 an IL-4-induced gene with no sebocyte named, so it argues for upstream cytokine control of the ligand rather than for a sebaceous sender.",
+    "deep_causal_003": "The claim text states that FADS2 and PNPLA3 have no functional link to T_RM, no perturbation and no independent study, which is an adverse finding on two of the three de novo members and should not count as support.",
+    "deep_causal_007": "The same quote from PMID:32422638 is marked adverse as deep_lit_012 and as support here; it names keratinocytes, dendritic cells, macrophages and fibroblasts and no sebocyte, so it contradicts the specified sender.",
+    "deep_causal_018": "The claim establishes that nine programme genes including all three de novo members have no clinical candidate recorded, which is an absence of clinical precedence and not support for the mechanism.",
+    "deep_orth_003": "The claim text itself says the source supports no sebocyte or outer-duct sender and is in vitro plus bulk-level, so it corroborates the IL-15 to T_RM arm only in a way that contradicts the programme's sender.",
+    "deep_orth_005": "The claim text itself says IL-15 was found in keratinocytes, dendritic cells, macrophages and fibroblasts and that sebocytes are not named, which contradicts the specified sender rather than supporting it.",
+    "deep_orth_007": "The claim text itself places CD274 and PDCD1LG2 in migratory mature dendritic cells rather than sebocytes, so recovering the ligands in the wrong sender contradicts the programme's sender attribution."
+  },
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "skin_natmed_2026_sebaceous_immune_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "ClinicalTrials.gov v2 query.intr=JNJ-67484703 (returns only NCT04985812, rheumatoid arthritis)",
+      "ClinicalTrials.gov v2 query.term=JNJ-67484703 registry-wide (returns only NCT04985812; the atopic dermatitis RESTORE-AD study is EudraCT 2022-001528-14 and is absent from ClinicalTrials.gov)",
+      "ClinicalTrials.gov v2 query.intr=PD-1 agonist (drug-class widening)",
+      "ClinicalTrials.gov v2 query.intr=peresolimab (yields NCT05516758, TERMINATED, unfavourable benefit-risk)",
+      "ClinicalTrials.gov v2 query.intr=AMG 714 (anti-IL-15 class across psoriasis, vitiligo, coeliac disease)",
+      "ClinicalTrials.gov v2 cond=atopic dermatitis OR eczema, intr=interleukin-15 OR IL-15 OR AMG 714 OR CD122 (zero studies)",
+      "ClinicalTrials.gov v2 cond=atopic dermatitis, intr=PD-1 OR PD-L1 OR nivolumab OR pembrolizumab OR rosnilimab (zero studies)",
+      "ClinicalTrials.gov v2 cond=atopic dermatitis OR psoriasis, intr=CCR7 OR CCL19 OR chemokine receptor antagonist (yields NCT05399368 RPT193, TERMINATED on FDA clinical hold)",
+      "ClinicalTrials.gov v2 cond=atopic dermatitis, intr=retinoid OR retinoic acid OR trifarotene OR tazarotene OR ALDH1A1",
+      "ClinicalTrials.gov v2 cond=atopic dermatitis, intr=desaturase OR FADS2 OR gamma-linolenic OR evening primrose OR borage",
+      "ClinicalTrials.gov v2 cond=atopic dermatitis, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED (full stopped-trial listing, 60 records reviewed)",
+      "ClinicalTrials.gov v2 cond=psoriasis, intr=IL-15 OR AMG 714",
+      "ClinicalTrials.gov v2 cond=atopic dermatitis, query.term=tissue resident memory",
+      "ClinicalTrials.gov v2 cond=atopic dermatitis, query.spons=Janssen",
+      "ClinicalTrials.gov v2 single-record fetches: NCT05516758, NCT05399368, NCT00443326, NCT04338581, NCT03568071, NCT05999799",
+      "index: JNJ-67484703 NCT number trial registration",
+      "index: trial registration number NCT / registered ClinicalTrials.gov / EudraCT registration",
+      "index: dupilumab reduces tissue resident memory T cells lesional skin",
+      "index: IL-13 IL-4 drives atopic dermatitis type 2 inflammation approved",
+      "index: TSLP thymic stromal lymphopoietin keratinocyte atopic dermatitis",
+      "index: IL-4 induces IL-15 expression fibroblast keratinocyte",
+      "index: keratinocytes IL-4 IL-13 express IL-2 receptor gamma chain",
+      "index: CCR7 required for dendritic cell migration to lymph node tolerance",
+      "index: CCR7 binds CCL19 CCL21 guides lymphocytes into lymph nodes",
+      "index: ALDH1A1 retinoic acid regulatory T cell tolerance dendritic cell",
+      "index: CCL19 healthy normal skin perivascular constitutive expression",
+      "index: small_blood_vessel niche Pericyte1 F3 FRC-like CCL19 CXCL12 CH25H",
+      "index: sebaceous gland antimicrobial lipid homeostasis barrier function",
+      "index: sebaceous glands contribute to skin homeostasis cell type-specific lipid metabolism",
+      "index: X-linked severe combined immunodeficiency IL2RG mutations common gamma chain",
+      "index: did not identify the sebaceous_immune niche long-term remission",
+      "index: sebaceous duct highest epidermal TRM IL13 prevalence long-term remission",
+      "index: immune cell populations T cell subsets restricted to three dermal niches",
+      "direction-opposed: no effect sebocyte IL15 secretion failed to detect",
+      "direction-opposed: sebocyte T cell interaction niche human skin single cell (no independent human dataset recovering a sebocyte-to-T_RM niche)",
+      "direction-opposed: sebaceous gland immune privilege T cells"
+    ],
+    "era_strata": {
+      "2024_2026": 4,
+      "2019_2023": 2,
+      "pre_2019": 1
+    },
+    "claims_returned": 7,
+    "claims_rejected_by_self": 2,
+    "notes": "Seven challenges, covering all four required dimensions. Dimension 1: the per-gene zero in prefetch.json is confirmed as a true zero for the sealed genes as intervention terms, but it is misleading. Widening to the drug class, the decisive negative, the phase 2a RESTORE-AD study of the PD-1 agonist JNJ-67484703 in atopic dermatitis, is registered only in EudraCT (2022-001528-14) and cannot be found by any ClinicalTrials.gov v2 query, including a registry-wide term search for the compound, which returns only the rheumatoid arthritis study NCT04985812. The published report therefore stands verified against the literature but is unverifiable against ClinicalTrials.gov, and I report that as a registry-coverage gap rather than as a failed verification. Class widening did return a hard stopped trial: NCT05516758, peresolimab, the only other PD-1 agonist antibody in a phase 2 autoimmune trial, terminated for an unfavourable benefit-risk profile at interim analysis. For the IL-15 class the zero is genuine but uninformative, since anti-IL-15 (AMG 714) was taken into psoriasis and vitiligo and never into atopic dermatitis. For the chemokine class, NCT05399368 (RPT193, CCR4 antagonist) was terminated on an FDA clinical hold. Dimension 4 is the most severe finding and is raised as the single CRITICAL challenge: the sender attribution is refuted for three of the four mediating ligands, with CD274 and PDCD1LG2 placed on migratory cDC2s by the source atlas itself, CCL19 placed in fibroblast subsets by three independent human datasets, and IL15 placed on LAMP3+CCR7+ dendritic cells and on a broad keratinocyte, dendritic cell, macrophage and fibroblast set. No human evidence was found that sebocytes or sebaceous duct keratinocytes secrete CCL19, CD274 or PDCD1LG2, so only the IL15 limb retains sebaceous-compartment support and that rests on the source atlas's own transcript comparison plus a mouse hair follicle study. Shortfalls and gaps: no protein-level sender-resolved evidence exists for any ligand of this programme in human sebocytes; CPTAC and PaxDb are refused by the network policy and are reported as a gap, not as a negative; no independent human dataset recovering an equivalent sebocyte-to-T_RM signalling niche was found, and the atlas's own Xenium 5K validation shares the group and the platform, so it is a within-study replication; PNPLA3 has no independent evidence and no ChEMBL target; and the direction of effect of ALDH1A1-derived retinoic acid on skin T_RM is unmeasured, so even its sign is unknown. Two drafted challenges were dropped as duplicative of others: a separate CCL19-blockade-in-normal-perivascular-skin challenge, folded into the homeostatic challenge, and a separate cross-species challenge on the mouse evidence, folded into the IL-15 receptor-limb challenge. Every aggregate_statistics value was treated as a declared field and none was cited as a finding, per the addendum."
+  }
+}

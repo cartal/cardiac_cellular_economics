@@ -4,7 +4,7 @@ Writes the sealed specification and a research brief for the four Tier 2
 subagents. The brief is derived entirely from the fixture and the sealed spec,
 so a subagent cannot widen its own remit.
 
-Usage: python3 scripts/batch_25/seal_spec.py <fixture> <out_dir>
+Usage: python3 scripts/batch_25/seal_spec.py <fixture> <out_dir> [--require-de-novo]
 """
 
 from __future__ import annotations
@@ -22,10 +22,16 @@ def main() -> None:
     out_dir = Path(sys.argv[2])
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    # The 25 breast and lung fixtures carry no add-on gene programme, because no
+    # trained NicheCompass model was available, so the de novo coverage floor is
+    # waived by default and the waiver is sealed into the digest. A run set whose
+    # fixtures do carry de novo members, such as the Steele 2026 skin niches,
+    # passes --require-de-novo so that the floor is enforced and any niche
+    # without such a member records the deficit rather than having it waived.
+    require_de_novo = "--require-de-novo" in sys.argv[3:]
+
     nc_input = load_fixture(fixture_path)
-    # The 25 fixtures carry no add-on gene programme, because no trained
-    # NicheCompass model is available. The waiver is sealed into the digest.
-    spec = compile_and_seal_spec(nc_input, require_de_novo_addon_programme=False)
+    spec = compile_and_seal_spec(nc_input, require_de_novo_addon_programme=require_de_novo)
     assert spec.verify_hash()
 
     (out_dir / "pre_registered_spec.json").write_text(

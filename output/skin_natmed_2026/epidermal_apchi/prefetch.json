@@ -1,0 +1,824 @@
+{
+ "programme": "epidermal_apchi",
+ "spec_sha256": "003bc04c57e2aeff7609b6105c8d5b9f13915450a7975a407088a20e291e8272",
+ "built_in_seconds": 4.1,
+ "omnipath_edges": [
+  {
+   "kind": "ligand_to_receptor",
+   "source": "ICAM1",
+   "target": "ITGAM",
+   "is_stimulation": false,
+   "is_inhibition": false,
+   "curation_effort": 8,
+   "resources": "HPRD_LRdb;Fantom5_LRdb;Wang;ConnectomeDB2025;STRING_talklr;HPRD;LRdb;iTALK;connectomeDB2020;talklr;Ramilowski2015;HPRD_talklr;CellTalkDB",
+   "references": [
+    "LRdb:11073102",
+    "connectomeDB2020:9488691",
+    "LRdb:95",
+    "HPRD:11073102",
+    "CellTalkDB:11073102",
+    "ConnectomeDB2025:11073102"
+   ]
+  },
+  {
+   "kind": "ligand_to_receptor",
+   "source": "ICAM1",
+   "target": "ITGAX",
+   "is_stimulation": true,
+   "is_inhibition": false,
+   "curation_effort": 4,
+   "resources": "Fantom5_LRdb;Wang;SIGNOR;ConnectomeDB2025;STRING_talklr;LRdb;HPMR_talklr;iTALK;connectomeDB2020;HPMR_LRdb;talklr;Ramilowski2015;CellTalkDB",
+   "references": [
+    "LRdb:4062888",
+    "ConnectomeDB2025:16252253",
+    "SIGNOR:7679388",
+    "connectomeDB2020:4062888"
+   ]
+  },
+  {
+   "kind": "ligand_to_receptor",
+   "source": "ICAM1",
+   "target": "ITGAX_ITGB2",
+   "is_stimulation": false,
+   "is_inhibition": false,
+   "curation_effort": 4,
+   "resources": "ICELLNET;CellChatDB;Cellinker;HPMR_Cellinker;CellPhoneDB_Cellinker",
+   "references": [
+    "Cellinker:16252253",
+    "Cellinker:4062888",
+    "ICELLNET:16252253",
+    "CellChatDB:16252253"
+   ]
+  },
+  {
+   "kind": "ligand_to_receptor",
+   "source": "ICAM1",
+   "target": "ITGAM_ITGB2",
+   "is_stimulation": false,
+   "is_inhibition": false,
+   "curation_effort": 6,
+   "resources": "CellChatDB;Cellinker;HPMR_Cellinker",
+   "references": [
+    "Cellinker:9488691",
+    "Cellinker:7642561",
+    "Cellinker:11073102",
+    "Cellinker:11279101",
+    "Cellinker:16252253",
+    "Cellinker:14507735"
+   ]
+  }
+ ],
+ "signor_edges": [
+  {
+   "source": "ICAM1",
+   "target": "ITGAX",
+   "effect": "up-regulates",
+   "mechanism": "binding",
+   "cell": "",
+   "pmid": "7679388",
+   "signor_id": "SIGNOR-31388",
+   "sentence": "Using assays to quantify cd11c-mediated cell adhesion, we demonstrate that cd11c recognizes icam-2 and vcam-1. The cd11c-binding site on vcam-1 appears to be different from that used by the integrin alpha4."
+  },
+  {
+   "source": "ITGAM",
+   "target": "ICAM1",
+   "effect": "up-regulates",
+   "mechanism": "binding",
+   "cell": "",
+   "pmid": "23994464",
+   "signor_id": "SIGNOR-255041",
+   "sentence": "Before leaving the vessel lumen, neutrophils crawl on the endothelium, primarily using cell surface Mac-1 integrins binding to endothelial ICAM-1."
+  }
+ ],
+ "opentargets": {
+  "ICAM1": {
+   "ensembl_id": "ENSG00000090339",
+   "approved_name": "intercellular adhesion molecule 1",
+   "aliases": [
+    "ICAM-1",
+    "CD54",
+    "BB2"
+   ],
+   "tractability_true": {
+    "SM": [
+     "High-Quality Ligand",
+     "Druggable Family"
+    ],
+    "AB": [
+     "Advanced Clinical",
+     "GO CC high conf",
+     "UniProt SigP or TMHMM",
+     "Human Protein Atlas loc"
+    ],
+    "PR": [
+     "UniProt Ubiquitination",
+     "Database Ubiquitination",
+     "Half-life Data",
+     "Small Molecule Binder"
+    ]
+   },
+   "n_clinical_candidates": 3,
+   "clinical_candidates": [
+    {
+     "drug": "BI-505",
+     "stage": "PHASE_2",
+     "in_indication": false,
+     "diseases": [
+      "plasma cell myeloma",
+      "plasma cell myeloma"
+     ]
+    },
+    {
+     "drug": "ENLIMOMAB PEGOL",
+     "stage": "IND",
+     "in_indication": false,
+     "diseases": [
+      "glaucoma/ocular hypertension"
+     ]
+    },
+    {
+     "drug": "ALICAFORSEN",
+     "stage": "PHASE_3",
+     "in_indication": false,
+     "diseases": [
+      "lleum inflammation",
+      "Crohn disease",
+      "pouchitis",
+      "Crohn disease",
+      "ulcerative colitis"
+     ]
+    }
+   ],
+   "safety_liabilities": [
+    "regulation of gene expression",
+    "regulation of transcription factor activity"
+   ]
+  },
+  "ITGAM": {
+   "ensembl_id": "ENSG00000169896",
+   "approved_name": "integrin subunit alpha M",
+   "aliases": [
+    "CD11b",
+    "CD11B",
+    "CR3A",
+    "HNA-4",
+    "MAC-1"
+   ],
+   "tractability_true": {
+    "SM": [
+     "Structure with Ligand",
+     "High-Quality Ligand"
+    ],
+    "AB": [
+     "Advanced Clinical",
+     "UniProt loc high conf",
+     "GO CC high conf",
+     "UniProt SigP or TMHMM"
+    ],
+    "PR": [
+     "Half-life Data",
+     "Small Molecule Binder"
+    ]
+   },
+   "n_clinical_candidates": 1,
+   "clinical_candidates": [
+    {
+     "drug": "ROVELIZUMAB",
+     "stage": "UNKNOWN",
+     "in_indication": false,
+     "diseases": [
+      "cerebrovascular disorder"
+     ]
+    }
+   ],
+   "safety_liabilities": []
+  },
+  "ITGAX": {
+   "ensembl_id": "ENSG00000140678",
+   "approved_name": "integrin subunit alpha X",
+   "aliases": [
+    "CD11c",
+    "CD11C"
+   ],
+   "tractability_true": {
+    "AB": [
+     "GO CC high conf",
+     "UniProt SigP or TMHMM",
+     "Human Protein Atlas loc"
+    ],
+    "PR": [
+     "Half-life Data"
+    ]
+   },
+   "n_clinical_candidates": 0,
+   "clinical_candidates": [],
+   "safety_liabilities": []
+  }
+ },
+ "trials": [],
+ "literature": [
+  {
+   "era": "2024_2026",
+   "pmid": "43167388",
+   "pmcid": "PMC13863472",
+   "year": "2026",
+   "title": "Single-cell and spatial transcriptomic atlas of skin pathological niches.",
+   "open_access": true,
+   "abstract": "Histopathological features are widely used for diagnostics in clinical practice. However, despite its widespread use, histopathology does not reveal the full cellular and molecular composition of known pathological niches. Here we generated a spatially resolved molecular atlas of approximately 3.7 million human skin cells to decode 26 skin niches in health and disease. Several disease-associated niches corresponded to known histopathological features, and we defined their cellular and molecular features, co-localizations and interactions. Additionally, we identify niches not recognized from standard histopathological analysis, including an immunologically active role for skin appendageal structures that potentially contribute to inflammatory memory and a resident memory T cell-rich niche in the sebaceous gland and a plasma cell-rich niche in the sweat gland. Finally, we illustrate how our atlas can be used to generate high-resolution representations using transfer learning. Overall, our study integrates histopathology, atlas-scale genomics and artificial intelligence to reveal insights into inflammatory disease pathogenesis and provides a rich resource for the community.",
+   "genes": [
+    "ITGAM",
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42816545",
+   "pmcid": "PMC13737209",
+   "year": "2026",
+   "title": "Vascularized human skin assembloids model compartmental skin organization and immune responsiveness in vitro.",
+   "open_access": true,
+   "abstract": "Allergic skin diseases, including atopic and contact dermatitis, are prevalent inflammatory disorders imposing clinical and socioeconomic burdens. Their pathogenesis involves impaired barrier function, genetic susceptibility and immune dysregulation, yet mechanistic insights remain limited by the lack of physiologically relevant human in vitro models. Conventional human skin organoids capture aspects of epidermal stratification but generally lack vascular components, limiting tissue maintenance and physiological relevance. To overcome these limitations, vascularized skin assembloids (VSAs) are generated by combining human induced pluripotent stem cell-derived skin organoids with blood vessel organoids under air-liquid interface conditions. This modular assembly supports the formation of key skin-like structural features, including a multilayered epidermis, organized dermal matrix and interconnected vascular-like networks associated with improved barrier maturation and dermal-vascular organization, while providing an accessible platform for epidermal allergen exposure and inflammatory analysis in a vascularized skin-like tissue context. Incorporation of immune cells establishes an immune-integrated and immune-responsive microenvironment that enables modelling of allergen-induced inflammation. Upon exposure to house dust mite extract, VSAs exhibit inflammatory remodelling with atopic dermatitis-relevant features, characterized by barrier disruption, keratinocyte stress responses, immune-cell infiltration and induction of type 2 mediators (IL-4, IL-13, TSLP, CCL17, CCL26). Treatment with clinically used atopic dermatitis therapeutics upadacitinib (JAK1 inhibitor) and dupilumab (IL-4Rα antagonist) improves barrier-associated features and suppresses STAT6-associated inflammatory signalling, showing responses consistent with their known mechanisms of action. Collectively, these findings support VSAs as a human-relevant, vascularized and immune-integrated skin assembloid model for mechanistic studies and preclinical evaluation of pharmacological responses in inflammatory skin diseases.",
+   "genes": [
+    "ICAM1",
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42771994",
+   "pmcid": "PMC13631535",
+   "year": "2026",
+   "title": "Age-related changes of FCGR3A&lt;sup&gt;+&lt;/sup&gt; natural killer cells and their association with elderly atopic dermatitis.",
+   "open_access": true,
+   "abstract": "Background The increasing global ageing population has led to a rising prevalence of elderly atopic dermatitis (eAD). Natural killer (NK) cells play an important role in skin homoeostasis; however, their involvement in eAD remains unclear. This study investigates the functional role and mechanisms of NK cells in eAD pathogenesis. Methods Using single-cell RNA sequencing (scRNA-seq) complemented by flow cytometry and immunofluorescence, we identified distinct NK cell subsets in eAD lesions. In vivo functional studies were performed in an MC903-induced AD mouse model through NK cell depletion and adoptive transfer experiments. Fibroblast-NK cell-macrophage interactions were further examined using in vitro co-culture systems. Findings Our results showed that activated NK cells were increased in skin lesions of younger patients with AD. Depletion of NK cell exacerbated skin inflammation in AD mice, whereas adoptive transfer of activated NK cells alleviated it. Notably, patients with eAD exhibited a significant reduction in both NK cell number and function compared to younger patients with AD. scRNA-seq analysis identified three distinct subsets of NK cells in the skin: NK1a (CLNK + AREG + ), NK1b (IL12RB2 + AREG + ), and NK2 (FCGR3A + ). The NK2 subset was reduced significantly in eAD lesions. Adoptive transfer of NK2 cells mitigated AD-like dermatitis in aged mice. Mechanistically, senescent fibroblasts impaired the recruitment of NK2 cells by disrupting the balance between CXCL14 and CXCL12 chemokine signalling. Furthermore, NK2 cells inhibited M2 macrophage polarisation, suggesting their regulatory role in skin inflammation. Interpretation In conclusion, NK cells, especially the NK2 subset, are associated with AD pathogenesis, with potential implications for elderly patients. Funding This work was funded by the National Key R&D Program of China (2022YFC3601800); National Natural Science Foundation of China (82373489, 82504273, 82530099, 82522075, 82330098, 82273542, 82304023, 82404151); CAMS Innovation Fund for Medical Sciences (CIFMS, 2021-I2M-1-059); Non-profit Central Research Institute Fund of Chinese Academy of Medical Sciences (2021-RC320-001); Key Project of the Innovation Program of Shanghai Municipal Education Commission (2021-01-07-00-07-E00078).",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42886313",
+   "pmcid": "PMC13675282",
+   "year": "2026",
+   "title": "Chlorella sorokiniana attenuates deoxynivalenol-exacerbated allergic dermatitis and type 2 immune responses in mice.",
+   "open_access": true,
+   "abstract": "Chronic dietary exposure to low concentrations of deoxynivalenol (DON), a trichothecene mycotoxin found in cereal products, disrupts immune homeostasis and exacerbates allergic inflammation. Chlorella sorokiniana (CS) can adsorb DON and reduce its systemic absorption. However, whether this DON-binding activity protects against DON-induced immune dysregulation remains unclear. Here, we investigated the effects of CS on DON-induced toxicity and DON-exacerbated allergic dermatitis. In vitro, murine DC2.4 dendritic cells were exposed to DON in the presence or absence of CS-treated DON preparations. DON reduced cell viability and ATP-dependent luminescence while increasing IL-1β and TNFα production in a concentration-dependent manner. Pretreatment with CS attenuated these cytotoxic and pro-inflammatory effects. In vivo, chronic low-dose DON exposure aggravated toluene diisocyanate-induced allergic dermatitis, as demonstrated by increased ear swelling, scratching behavior, inflammatory cell infiltration, dermal edema, and cutaneous expression of Il4, Il13, and Il33. DON also increased dendritic, activated CD4 + T, and IgE + B cell populations; type 2 cytokine production; and serum IgE levels. Oral CS administration attenuated local and systemic allergic responses. Contrastingly, CS exerted limited effects on allergic inflammation in mice not exposed to DON, indicating that its protective activity was primarily associated with the mitigation of DON toxicity rather than with nonspecific immunosuppression. Both conventional and pulverized CS reduced several DON-associated inflammatory responses. An in vitro binding assay confirmed that CS decreased residual DON concentrations. These findings demonstrate that CS reduces the bioavailability and immunotoxic effects of DON and may represent a functional dietary strategy for preventing the mycotoxin-associated exacerbation of allergic inflammation.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42793832",
+   "pmcid": "PMC13605758",
+   "year": "2026",
+   "title": "Comparative Immunoprofiling in Psoriasis and Psoriasiform Dermatitis Using Inflammatory and Structural Biomarkers: A Preliminary Study.",
+   "open_access": true,
+   "abstract": "Background: Differentiating psoriasis from psoriasiform dermatitis can be challenging due to overlapping clinical and morphological features, especially in certain areas, such as the palms, soles and scalp. While the distinct roles of the Th17 and Th2 axes in these inflammatory dermatoses are recognized, the comprehensive in situ expression of adhesion molecules, inflammatory cytokines, and structural markers within a unified diagnostic framework remains incompletely characterized. Objectives: The aim of this study was to compare the immunohistochemical expression of intercellular adhesion molecule-1 (ICAM-1), vascular cell adhesion molecule-1 (VCAM-1), tumor necrosis factor-alpha (TNF-α), interleukin-1 beta (IL-1β), interleukin-17A (IL-17A), Collagen IV, and S100B in psoriasis and psoriasiform dermatitis and to evaluate their diagnostic and pathogenetic significance. Methods: This retrospective observational study evaluated skin biopsy specimens from 22 patients: 11 with psoriasis and 11 with psoriasiform dermatitis. Immunohistochemical staining was performed for seven markers. Expression intensity was semi-quantitatively scored (0-3) across four compartments: membranous, cytoplasmic, nuclear, and inflammatory infiltrate. Statistical analysis included Mann-Whitney U tests with effect size calculations and receiver operating characteristic (ROC) analysis with bootstrap confidence intervals. Results: Psoriasis lesions demonstrated significantly higher total expression scores compared with psoriasiform dermatitis for IL-17A (median 8 vs. 4, p r = 0.847), IL-1β (8 vs. 4, p r = 0.847), TNF-α (8 vs. 4, p r = 0.819), and ICAM-1 (9 vs. 4, p = 0.003, r = 0.637). VCAM-1 showed a higher median expression score in psoriasis (7 vs. 6), but the difference was not statistically significant ( p = 0.134, r = 0.322). Structural markers Collagen IV ( p = 0.110) and S100B ( p = 0.504) showed no significant differences. ROC analysis yielded an AUC of 1.000 for both IL-17A and IL-1β, followed by TNF-α (AUC = 0.983) and ICAM-1 (AUC = 0.876). VCAM-1 exhibited moderate discriminative ability (AUC = 0.694). A combined biomarker panel (IL-17A, TNF-α, and ICAM-1) achieved an AUC of 1.000 within this study cohort; however, this exploratory finding requires external validation. Conclusions: IL-17A, IL-1β, TNF-α, and ICAM-1 represent the most discriminative immunohistochemical markers separating psoriasis from psoriasiform dermatitis. In this preliminary study, IL-17A, IL-1β, TNF-α, and ICAM-1 showed the greatest between-group differences and the highest diagnostic performance within the investigated cohort. VCAM-1 may provide complementary diagnostic information. Collagen IV and S100B appear less useful as standalone discriminators. These findings support the potential role of biomarker-guided precision dermatopathology, although validation in larger independent cohorts is required before clinical implementation.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "41856801",
+   "pmcid": "PMC13342796",
+   "year": "2026",
+   "title": "Early Epidemiologic and Immune Predictors of Atopic Dermatitis: Reduced Cord Blood Regulatory B10 Cells in the Munich Atopy Prediction Study (MAPS).",
+   "open_access": true,
+   "abstract": "Background A complex interaction between environmental and lifestyle factors, immune dysregulation, and skin barrier integrity is believed to contribute to the development of atopic dermatitis (AD). However, the precise mechanisms underlying disease onset in infants remain largely unclear. Methods The \"Munich Atopic Prediction Study\" (MAPS) is a comprehensive clinical and biological investigation of a prospective birth cohort from Munich, Germany. Information on pregnancy, child development, environmental influences, parental exposure to potential allergens, as well as illnesses affecting both children and parents is gathered through questionnaires. This is complemented by thorough clinical examinations conducted by trained dermatologists, with a particular focus on allergies and skin health. Biomarker analyses were performed, for example, on cord blood immune cells using flow cytometry (FACS analysis). Results Maternal AD (aOR = 3.06, p = 0.020) and affected siblings (aOR = 4.80, p = 0.039) are associated with an increased risk of AD, whereas cold-remedy intake showed a protective association (aOR = 0.11, p = 0.047). Infants later diagnosed with AD (total 74 infants, AD n = 27, healthy n = 47) are characterized by reduced frequencies of CD4 + T cells (p = 0.0247) and increased B-cell counts (p = 0.0067). Moreover, for the first time, we could identify a significant reduction in regulatory B (Breg)-cell frequencies in these infants (p = 0.0015). Furthermore, our findings suggest that maternal allergen-specific immunotherapy may have a beneficial effect on the development and frequency of Breg cells (p = 0.0497). Conclusion Our study identifies early immune alterations, particularly a reduction in cord blood Breg cells, as potential contributors to AD pathogenesis. Incorporating Breg-cell measurements into neonatal immune panels, along with key perinatal and familial risk factors, may enhance early risk stratification and enable more personalized prevention of atopic diseases.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "41345746",
+   "pmcid": "PMC12865166",
+   "year": "2026",
+   "title": "High-Dimensional Profiling of Circulating Dendritic Cells and Monocytes in Atopic Dermatitis Patients by Mass Cytometry.",
+   "open_access": true,
+   "abstract": "Purpose Atopic dermatitis (AD) is a chronic inflammatory skin disorder with a multifactorial pathophysiology. Although AD has been characterized by a T helper type 2 cell response, the role of the myeloid populations in the pathogenesis of AD remains unclear. Methods Peripheral blood mononuclear cells from 48 AD patients and 48 healthy controls were profiled using mass cytometry, primarily focusing on dendritic cells (DCs) and monocytes. Further analysis of a public single-cell RNA sequencing (scRNA-seq) dataset and immunofluorescence staining of lesional skin in AD were conducted for further validation. Results The frequency of circulating cDC1 was significantly decreased in AD compared with healthy controls. The frequency of cDC1 was negatively correlated with disease severity scores and serum immunoglobulin E levels. The expression of FcεRIa was significantly increased in the DC populations, including cDC1, cDC2, plasmacytoid DC, and Axl+ DC. CD163, a marker of the inflammatory DC subset DC3, was increased in AD patients, suggesting an increased DC3 signature in AD patients. Analysis of a public scRNA-seq dataset further corroborated the decreased frequency of cDC1. The expression of cutaneous lymphocyte antigen was increased in cDC1 of AD compared with HC, suggesting increased migration of cDC1 to the skin. Aligned with this hypothesis, the frequency of cDC1 was shown to be increased in AD lesional skin using immunofluorescence staining. Conclusions These results provide insight into the potential role of DC and monocyte populations in AD. We report decreased circulating cDC1 frequency and increased DC3 signature. The corresponding increased frequency of cDC1 in AD lesional skin implies their role in modulating AD pathophysiology.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "43108177",
+   "pmcid": "PMC13816881",
+   "year": "2026",
+   "title": "IL-19 Exacerbates Atopic Dermatitis by Disrupting Epidermal Barrier Function and Amplifying Type 2 Inflammation.",
+   "open_access": true,
+   "abstract": "Atopic dermatitis (AD) is a highly heterogeneous chronic inflammatory skin disease, and the exact role and mechanisms of interleukin (IL)-19 in AD remain unclear. This study integrated serum samples from AD patients, transcriptomic data from clinical AD lesions, AD-like mouse models with exogenous IL-19 supplementation or IL-19 gene knockout, and in vitro cellular models to investigate its mechanism of action. Serum IL-19 levels correlated with disease severity after adjustment for clinical covariates and type 2 cytokines in this cohort. In an MC903-induced AD-like mouse model, exogenous IL-19 supplementation exacerbated the dermatitis phenotype, whereas IL-19 gene knockout alleviated it. Mechanistically, keratinocytes constituted the primary source of IL-19 within AD lesions, with house dust mites inducing its upregulation in these cells in vitro. IL-19 acted through the STAT6/STAT3 signaling pathway to suppress loricrin and keratin-10 expression, which may result in epidermal barrier impairment. Simultaneously, it upregulated thymic stromal lymphopoietin and IL-33, potentially facilitating the type 2 inflammatory cascade in AD. Furthermore, IL-19 may additively exacerbate inflammatory responses with IL-13 and IL-4. Collectively, these findings support a role for IL-19 as a pro-inflammatory mediator in AD, suggesting that IL-19 contributes to both epidermal barrier dysfunction and type 2 immune dysregulation in this disease.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "40843797",
+   "pmcid": "PMC12372016",
+   "year": "2025",
+   "title": "Immunohistopathological Analysis of Spongiosis Formation in Atopic Dermatitis Compared with Other Skin Diseases.",
+   "open_access": true,
+   "abstract": "Whether the spongiotic reaction caused by the interaction of keratinocytes, T-lymphocytes, inflammatory dendritic epidermal cells (IDECs), and Langerhans cells (LCs) observed in atopic dermatitis (AD) represents a common feature of spongiosis in various skin diseases remains unclear. We analyzed the characteristics of spongiosis in AD compared with those in other eczematous dermatitis and inflammatory skin diseases by using immunohistochemical methods. Infiltration of IDECs (CD11c+ cells and/or CD206+ cells) and T-lymphocytes, accompanied by degenerated keratinocytes and aggregated LCs (CD207+ cells), was frequently observed as a common feature of spongiosis in multiple conditions. However, IDECs expressing IgE were identified exclusively in IgE-mediated AD. Aggregation of IDECs was predominantly observed in the spongiosis of adaptive immune-mediated eczematous disorders, such as AD and allergic contact dermatitis. These IDEC aggregations constituted the major components of the epidermal dendritic cell clusters seen in AD and other eczematous or eczematoid dermatoses, and may serve as a useful distinguishing marker from Pautrier collections seen in cutaneous T-cell lymphoma. These findings suggest that IDECs, in cooperation with other immune cells, may play a pivotal role in spongiosis formation in AD and various skin diseases, although the underlying immunopathological mechanisms differ among these conditions.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42939577",
+   "pmcid": "PMC13703613",
+   "year": "2026",
+   "title": "Integrative Single-Cell Transcriptomic Analysis Identifies Candidate Endothelial Activation Signatures in Atopic Dermatitis.",
+   "open_access": true,
+   "abstract": "Background : Endothelial activation is a recognized histological feature of atopic dermatitis (AD), but its transcriptional programs remain incompletely characterized. Methods : We reanalyzed public single-cell RNA-seq data from the skin of five patients with AD and four healthy donors using AD-associated gene set scoring, CellChat, endothelial hdWGCNA and pseudotime ordering, and examined candidate genes with eight machine learning classifiers and SHAP in public bulk transcriptomes of lesional and non-lesional AD skin. Results : Inferred intercellular interactions were more numerous in AD (1348 vs. 1111), with COLLAGEN, CD99 and MIF showing the largest gains in communication strength. Differences in AD-associated gene set scores between AD and healthy endothelial cells were small and inconsistent between scoring approaches. Among seven endothelial modules, Endo7, an NF-κB-responsive immediate-early module containing SELE, ICAM1, IRF1 and NFKBIA, overlapped most strongly with the AD gene set (10 genes; approximately 30-fold enrichment). AD endothelial cells were concentrated at intermediate pseudotime positions (Cohen's d = 0.334). In bulk skin, classifiers based on 14 LASSO-selected genes separated lesional from non-lesional AD skin in a small test set (AUC 0.70-0.98; likely optimistic estimates, as feature selection preceded the training-test split and paired samples from the same patients may span both partitions), with SELE, TOP2A and IRF1 ranked highest by SHAP. Conclusions : This hypothesis-generating analysis identifies AD-associated endothelial activation signatures and candidate genes that require confirmation in independent, clinically characterized cohorts and experimental studies.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42756293",
+   "pmcid": "PMC13582549",
+   "year": "2026",
+   "title": "Integrative transcriptomic analysis identifies CCL22-associated immune signatures in air pollution-related atopic dermatitis.",
+   "open_access": true,
+   "abstract": "Background Air pollution has been associated with the development and exacerbation of atopic dermatitis (AD), but the molecular signatures connecting pollutant-related targets with AD-associated immune dysregulation remain incompletely characterized. Methods We applied an integrated systems toxicology and transcriptomic framework to prioritize candidate pollutant-related immune signatures in AD. Pollutant-associated targets were intersected with high-confidence AD-related genes, followed by protein-protein interaction analysis, GO/KEGG enrichment, machine learning, immune infiltration analysis, single-cell transcriptomics, in silico CCL22 perturbation, 1-fluoro-2, 4-dinitrobenzene (DNFB)-induced AD-like mouse validation, and exploratory molecular docking. Results Shared pollutant-AD targets were mainly enriched in cytokine activity, chemokine signaling, pattern-recognition receptor activity, IL-17 signaling, cytokine-cytokine receptor interaction, and Toll-like receptor-related inflammatory pathways. A machine learning framework based on 15 algorithms and 175 predictive combinations identified plsRglm + AdaBoost as the optimal model, with an AUC of 0.963 in the training cohort and AUCs of 1.000, 0.909, and 0.966 in three validation cohorts. The model identified a pollutant-prioritized AD signature including CCL22, CCL5, CSF2, F2RL1, HRH4, ICAM1, IFNG, IL10, IL17A, and IL18. CCL22 was upregulated in AD samples and mainly localized to dendritic cells and macrophages. In silico CCL22 perturbation was associated with extracellular matrix and stromal remodeling programs, while DNFB-induced AD-like dermatitis confirmed increased CCL22 expression in lesional skin. Conclusion These findings identify CCL22-associated immune and stromal remodeling signatures as candidate molecular features of air pollution-related AD and generate testable hypotheses for future controlled exposure studies.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "43089119",
+   "pmcid": "PMC13800262",
+   "year": "2026",
+   "title": "Limonin Attenuates Atopic Dermatitis-like Inflammation and Alters Mitochondrial Readouts and AMPK-mTOR-Associated Signaling in Keratinocytes.",
+   "open_access": true,
+   "abstract": "Atopic dermatitis (AD) is a chronic inflammatory skin disease associated with mitochondrial oxidative stress and metabolic dysregulation. This study investigated the anti-inflammatory effects of limonin and the accompanying changes in selected mitochondrial parameters and metabolic signaling. In female C57BL/6 mice with MC903-induced atopic dermatitis-like skin inflammation, limonin reduced epidermal hyperplasia, dermal thickening, and inflammatory cytokine expression and lowered the proportions of inflammatory myeloid cells in ear skin. Limonin also suppressed Th1 and Th2 responses and altered regulatory T-cell frequencies. These effects were accompanied by a lower proportion of MitoTracker + MitoSOX + cells, a higher proportion of MitoTracker + TMRM + cells, and increased abundance of selected respiratory chain proteins. In IL-4/IL-13-stimulated human primary keratinocytes, limonin suppressed inflammatory chemokines and epithelial cytokines while decreasing the proportion of MitoTracker + MitoSOX + cells and increasing the proportion of MitoTracker + TMRM + cells. Limonin reduced the proportion of 2-NBDG-positive cells and lowered GLUT1 mRNA levels. It also increased maximal mitochondrial respiration and the abundance of selected oxidative phosphorylation subunits. These changes were accompanied by increased AMPKα Thr172 phosphorylation and decreased phosphorylation of mTOR at Ser2448, RICTOR at Thr1135, AKT at Ser473, and FOXO3a at Ser253. Cellular thermal shift assays revealed changes in mTOR and AMPKα thermal stability following limonin treatment. Limonin attenuated experimental AD-like skin inflammation and reduced inflammatory responses in cytokine-stimulated human keratinocytes, with accompanying changes in selected mitochondrial parameters and AMPK-mTOR-associated phosphorylation.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42203178",
+   "pmcid": "PMC13866073",
+   "year": "2026",
+   "title": "Multicytokine-based transcriptome-wide association study for 7 inflammatory skin disorders identifies candidate causal genes in keratinocytes.",
+   "open_access": true,
+   "abstract": "Background Transcriptome-wide association studies (TWAS) identify genetically regulated expression (GReX) components and can pinpoint causal genes in genome-wide association studies but are often limited by a single-cell context. Objective We hypothesized that modeling GReX across multiple conditions could enhance power to identify causal genes for complex inflammatory diseases. Methods We conducted TWAS on 400 transcriptomes under 8 proinflammatory cytokine stimulations in keratinocytes, modeling GReX for 18,599 genes against genome-wide association studies from 7 inflammatory skin diseases: atopic dermatitis, psoriasis, acne, alopecia areata, systemic sclerosis, systemic lupus erythematosus, and vitiligo. Results Our TWAS identified 274 loci from the 7 diseases that harbor a single significant TWAS gene association. We nominated causal genes and their associated proinflammatory cytokine stimuli, including ERAP2 for psoriasis with IL-17A + TNF-α stimulation; WNT10A for acne with IFN-γ stimulation; and RAET1L, MAP3K11, and ITGAM for alopecia areata, acne, and systemic lupus erythematosus, respectively, with TNF stimulation. Notably, our TWAS-identified genes showed overwhelming evidence of colocalization with genome-wide association study signals (P = 1.03 × 10 -15 ), and our method successfully captured >85% of all genes with colocalizing expression quantitative trait loci. Single-cell-resolution spatial profiling further demonstrated the modulation of TWAS signals in keratinocytes by close proximity to TNF/IL-17-expressing cells in psoriatic skin. Conclusion Modeling gene expression across relevant cellular states substantially improves the power and resolution of TWAS.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "43176195",
+   "pmcid": "PMC13859140",
+   "year": "2026",
+   "title": "PAC1 Receptor Deficiency Reduces Itching in MC903-Induced Atopic Dermatitis: A Comprehensive Gene Expression Analysis Approach.",
+   "open_access": true,
+   "abstract": "Rationale Atopic dermatitis (AD) is a chronic inflammatory skin disease characterized by skin-barrier dysfunction, allergic inflammation, eczematous lesions, and acute or chronic pruritus (itching). Its causes and predisposing factors remain unclear because AD arises from a complex interaction of internal and environmental factors. This complicates efforts to define its pathophysiology. A central feature of AD is the self-perpetuating itch-scratch cycle: scratching further disrupts the skin barrier, promotes neural sensitization and heightened itch sensitivity, and amplifies cutaneous inflammation. Suppressing both pruritus and inflammation within the skin is therefore a therapeutic priority. Experimental Model and Study Design: Using an MC903-induced dermatitis model, we examined PAC1R-deficient (KO) mice, which lack the principal receptor for pituitary adenylate cyclase-activating polypeptide (PACAP), and compared them with wild-type (WT) mice. KO mice showed significantly less scratching behavior than WT mice. To investigate mechanisms independently of scratching-associated skin injury and reward-system activation, mice were fitted with Elizabethan collars. Comprehensive gene-expression analyses were then conducted in ear tissue and whole blood. Dermatitis Phenotype: Relative to WT mice, PAC1R-deficient mice showed smaller increases in ear thickness and attenuated induction of dermatitis symptoms in the MC903 model. Histological analysis further showed a significantly lower proportion of degranulated mast cells in ear tissue from KO mice than from WT mice. Transcriptomic Findings: Gene-expression patterns for genes associated with inflammation and scratching behavior, including cytokine-related genes, showed broadly similar trends in WT and KO mice. Thus, the overall transcriptional response to MC903 exposure was not fundamentally different between genotypes. Pathway-Specific Differences: Genes that changed uniquely within each genotype were analyzed using Enrichr. Three pathways were identified exclusively in WT mice: Histamine in Arousal Regulation; Prostaglandin E2 Synthesis Activation via Glutamate in Familial Hemiplegic Migraine; and eNOS (NOS3) Activation via Prostaglandin E2 and Histamine. Proposed Mechanism: The WT-specific enrichment of histamine- and prostaglandin-related pathways is consistent with the histological evidence of greater mast-cell degranulation in WT ear tissue. Together, these findings suggest that PAC1R deficiency reduces local mast-cell activation and associated histamine-related signaling, which may account for the reduced local pruritus and milder dermatitis phenotype in KO mice.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "42943017",
+   "pmcid": "PMC13708430",
+   "year": "2026",
+   "title": "The Alleviative Effect of Oral Administration of &lt;i&gt;Lactiplantibacillus plantarum&lt;/i&gt; 22A-3 on Allergic Contact Dermatitis in Mice.",
+   "open_access": true,
+   "abstract": "Background/introduction The oral administration of Lactiplantibacillus plantarum 22A-3 (LP22A-3) could suppress ear inflammatory edema in the mice sensitized with an allergy-induced chemical compound, 1-fluoro-2, 4-dinitrobenzene (DNFB). Method In this study, we formulated a hypothesis that the homeostasis of immunocompetent cells might be associated with alleviating this inflammation. Results Pro-/anti-inflammatory cytokines are involved in the cell differentiation in vitro. Our results showed that the accumulation of pro-inflammatory cytokines, TNF-α and IL-6 were attenuated by the administration of the LP22A-3, in which bacteria were inactivated by heating at 80 °C. On the other hand, the level of the anti-inflammatory one, IL-10, was maintained. These findings suggested that LP22A-3 could be induced to build anti-inflammatory conditions. Regarding the cell migration from the small intestine, we aimed to clarify the mechanism in more detail by conducting experiments using KikGR mice to track the migration of target cells. We found that the migration of CD11b + CD86 + cells from the ileum increased in the DNFB-induced allergic dermatitis in mice. Then, the oral LP22A-3 administration could reduce their levels in the ileum to baseline levels. On the other hand, the migration of CD11b + CD206 + cells was enhanced in the dermatitis mice. However, it was shown that the increase in migration of those cells was not influenced by the LP22A-3 administration. Furthermore, our results suggested that oral LP22A-3 administration inhibited the differentiation of CD4 + cells into IL-9-inducing cells. Conclusions This study might show the potential of immunocompetent cell action for alleviating the inflammation. In addition, the oral LP22A-3 administration could be a promising alternative alleviative strategy for type-IV allergic disorders.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2024_2026",
+   "pmid": "41294623",
+   "pmcid": "PMC12650959",
+   "year": "2025",
+   "title": "miRNA-146-a, miRNA-21, miRNA-143, miRNA-29-b and miRNA-223 as Potential Biomarkers for Atopic Dermatitis.",
+   "open_access": true,
+   "abstract": "Background/Objectives : Recently, epigenetic mechanisms have been recognized as crucial in atopic dermatitis development. The emphasis of this research was on expanding existing knowledge about the epigenetic aspects of atopic dermatitis, as well as identifying new molecules that could serve as disease biomarkers. Methods : The research was conducted as a cross-sectional study examining two groups: the group with atopic dermatitis (50 patients) and the control group (50 healthy adults). The serum levels of total immunoglobulin E (IgE) and eosinophil count (Eos%) were performed in routine laboratory analyses, and the detection of microRNAs from peripheral blood was performed using RT-PCR. Results : Analysis of selected miRNA expressions in patients with atopic dermatitis and controls revealed that only the expression and the relative expression of miRNA-146a were statistically significantly higher in patients with atopic dermatitis than in the control group ( p = 0.042 and p = 0.021, respectively). There was a weak positive correlation between miRNA-146a expression and the eosinophilia/IgE level (r = 0.22 and r = 0.25, respectively). MiRNA-21, miRNA-29b, miRNA-143 and miRNA-223 were significantly upregulated in patients with higher SCORAD ( p p p p = 0.015, respectively). ROC curve analysis revealed the specificity of miRNA-146a as 82% and the sensitivity as 62%. The area under the ROC curve (AUC) was 0.7, indicating its diagnostic potential. Conclusions : Our findings imply that miRNA-146a might serve as a biomarker of atopic dermatitis, suggesting its relevance in the development of the disease, while miRNA-21, miRNA-29b, miRNA-143 and miRNA-223 may have an impact on disease progression. Our findings provide a preliminary basis that should precede validation through larger, multicentric studies and use in diagnostics, targeted personalized treatments and monitoring of treatment efficacy in atopic dermatitis.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37432237",
+   "pmcid": "PMC10181245",
+   "year": "2023",
+   "title": "Effects of Varying Ratios of Glycyrrhiza uralensis and Donkey Hide Gelatin Water Extracts on Dinitrochlorobenzene-Induced Atopic Dermatitis in NC/Nga Mice.",
+   "open_access": true,
+   "abstract": "Atopic dermatitis is a chronic skin disease that affects millions of people all over the world. The objective of this study was to evaluate the inhibitory effects of the roots of Glycyrrhiza uralensis (GU) and Donkey Hide Gelatin (DHG) water extracts on DNCB-induced NC/Nga mice and TNF-α/IFN-γ treated keratinocytes or LPS-stimulated macrophages. The combined treatment using the water extracts of GU and DHG improved the skin symptom evaluation score and skin histology, with increased expression of the skin barrier proteins Claudin 1 and Sirt 1 in lesion areas. The IFN-γ activity was promoted in PBMCs, ALN, and dorsal skin tissue, while the absolute cell number was reduced for T cells so that the production and expression of serum IgE and cytokines were suppressed. In TNF-α/IFN-γ induced HaCaT cells, IL-6, IL-8, MDC, and RANTES were all inhibited by GU and DHG water extracts, while ICAM-1 and COX-2 levels were similarly downregulated. In addition, GU and DHG water extracts decreased LPS-mediated nitric oxide, IL-6, TNF-α, and PGE 2 in RAW 264.7 cells, and the expression of iNOS and COX-2 also decreased. Notably, the DHG:GU ratio of 4:1 was shown to have the best effects of all ratios. In conclusion, GU and DHG have anti-skin inflammatory potentials that can be used as alternative ingredients in the formula of functional foods for people with atopic dermatitis.",
+   "genes": [
+    "ICAM1",
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37548115",
+   "pmcid": "PMC10549218",
+   "year": "2023",
+   "title": "Identification of distinct gene co-expression modules and specific hub genes in skin lesions of atopic dermatitis and psoriasis by WGCNA.",
+   "open_access": true,
+   "abstract": "Atopic dermatitis (AD) and psoriasis are among the most common chronic inflammatory skin diseases. Although AD and psoriasis are distinguished using clinical criteria, the lesions of these two diseases are sometimes highly similar, making diagnosis difficult. In addition, the mechanisms underlying these two diseases are not fully clear. Here, we aimed to identify potential genes and regulatory mechanisms in AD and psoriasis patients to aid in the diagnosis and treatment of AD and psoriasis. The GSE121212 dataset was obtained from the NCBI Gene Expression Omnibus database and weighted gene co-expression network analysis (WGCNA) was applied. The functions of genes in modules of interest were determined using Gene Ontology enrichment analysis and Kyoto Encyclopedia of Genes and Genomes analysis with the ggplot2 package of r. The hub genes were obtained using the Search Tool for the Retrieval of Interacting Genes database and then visualized using cytoscape. The MEgreen and MEbrown modules were identified to associate with AD and psoriasis, respectively, and the biological functions and pathways of genes in clinically significant modules were detected and analyzed. Hub genes in these two modules and details on potential protein interactions were also revealed. The genes and modules identified by WGCNA might contribute to our understanding of the molecular mechanisms of AD and psoriasis and aid in their diagnosis and treatment.",
+   "genes": [
+    "ITGAM",
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29339444",
+   "pmcid": "PMC5789407",
+   "year": "2018",
+   "title": "LIGHT-HVEM signaling in keratinocytes controls development of dermatitis.",
+   "open_access": true,
+   "abstract": "Dermatitis is often associated with an allergic reaction characterized by excessive type 2 responses leading to epidermal acanthosis, hyperkeratosis, and dermal inflammation. Although factors like IL-4, IL-13, and thymic stromal lymphopoietin (TSLP) are thought to be instrumental for the development of this type of skin disorder, other cytokines may be critical. Here, we show that the tumor necrosis factor (TNF) superfamily protein LIGHT (homologous to lymphotoxin, exhibits inducible expression, and competes with HSV glycoprotein D for binding to HVEM, a receptor expressed on T lymphocytes) is required for experimental atopic dermatitis, and LIGHT directly controls keratinocyte hyperplasia, and production of periostin, a matricellular protein that contributes to the clinical features of atopic dermatitis as well as other skin diseases such as scleroderma. Mice with a conditional deletion of the LIGHT receptor HVEM (herpesvirus entry mediator) in keratinocytes phenocopied LIGHT-deficient mice in exhibiting reduced epidermal thickening and dermal collagen deposition in a model of atopic dermatitis driven by house dust mite allergen. LIGHT signaling through HVEM in human epidermal keratinocytes directly induced proliferation and periostin expression, and both keratinocyte-specific deletion of HVEM or antibody blocking of LIGHT-HVEM interactions after disease onset prevented expression of periostin and limited atopic dermatitis symptoms. Developing reagents that neutralize LIGHT-HVEM signaling might be useful for therapeutic intervention in skin diseases where periostin is a central feature.",
+   "genes": [
+    "ITGAM",
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30544712",
+   "pmcid": "PMC6321094",
+   "year": "2018",
+   "title": "Topical Application of JAK1/JAK2 Inhibitor Momelotinib Exhibits Significant Anti-Inflammatory Responses in DNCB-Induced Atopic Dermatitis Model Mice.",
+   "open_access": true,
+   "abstract": "Atopic dermatitis (AD) is a chronic recurrent skin disease dominated by T-helper 2 inflammation. Momelotinib (MMB) is a novel JAK1/JAK2 inhibitor suppressing the signal transduction of multiple pro-inflammatory cytokines. Recent studies indicated that JAK inhibitor could play a therapeutic role in AD disease. In this study, we evaluated the efficacy of MMB as a novel JAK1/JAK2 inhibitor in DNCB-induced AD mice and TSLP-activated dendritic cells. Our data showed that topical application of MMB reduced the skin severity scores and total serum IgE levels, and alleviated the histological indexes including epidermal thickness measurement and mast cell number. Also, it was demonstrated that MMB down-regulated the mRNA expression of IL-4, IL-5, IFN-γ and TSLP, and inhibited the phosphorylation of STAT1, STAT3 and STAT5 in skin lesions. Moreover, MMB reduced the expression of CD80, CD86, MHCII and mRNA of OX40L in TSLP-activated dendritic cells. In general, our study suggests that MMB can improve the symptoms of AD and topical application of MMB can become a promising new therapy strategy for AD.",
+   "genes": [
+    "ICAM1",
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37279584",
+   "pmcid": null,
+   "year": "2023",
+   "title": "A CCR4 antagonist attenuates atopic dermatitis-like skin inflammation by inhibiting the recruitment and expansion of Th2 cells and Th17 cells.",
+   "open_access": false,
+   "abstract": "CCR4 is a major trafficking receptor for T-helper (Th) 2 cells and Th17 cells and is considered as a potential therapeutic target for atopic dermatitis (AD). The CCR4 ligands CCL17 and CCL22 have been reported to be upregulated in the skin lesions of AD patients. Of note, thymic stromal lymphopoietin (TSLP), a master regulator of the Th2 immune response, promotes the expression of CCL17 and CCL22 in AD skin lesions. Here, we investigated the role of CCR4 in an AD mouse model induced by MC903, a TSLP inducer. Topical application of MC903 to ear skin increased the expression of not only TSLP but also CCL17, CCL22, the Th2 cytokine IL-4, and the Th17 cytokine IL-17A. Consistently, MC903 induced AD-like skin lesions as shown by increased epidermal thickness; increased infiltration of eosinophils, mast cells, type 2 innate lymphoid cells, Th2 cells, and Th17 cells; and elevated serum levels of total IgE. We also found increased expansion of Th2 cells and Th17 cells in the regional lymph nodes (LNs) of AD mice. Compound 22, a CCR4 inhibitor, ameliorated AD-like skin lesions with reduction of Th2 cells and Th17 cells in the skin lesions and regional LNs. We further confirmed that compound 22 diminished the expansion of Th2 cells and Th17 cells in the coculture of CD11c+ dendritic cells (DCs) and CD4+ T cells derived from the regional LNs of AD mice. Collectively, CCR4 antagonists may exhibit anti-allergic effects by inhibiting both the recruitment and expansion of Th2 cells and Th17 cells in AD.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "22558585",
+   "pmcid": "PMC3341643",
+   "year": "2010",
+   "title": "Atopic dermatitis with possible polysensitization and monkey esophagus reactivity.",
+   "open_access": true,
+   "abstract": "Context Atopic dermatitis is a chronic inflammatory skin disease resulting from interactions between environmental and genetic factors. Recent studies link atopic dermatitis with asthma and with eosinophilic esophagitis. Case report Based on this association, we investigated by indirect immunofluorescence the immunoreactivity patterns on monkey esophagus substrate utilizing the serum of a patient with severe atopic dermatitis. We also examined the patient's skin biopsy by H&E histology and immunohistochemistry. We detected strong deposits of albumin, IgE, IgG, IgD, IgA, Complement/C1q and mast cell tryptase in multiples structures of the skin, as well as a broad pattern of intraepithelial staining on monkey esophagus. Strong staining positivity was also detected within the inflammatory infiltrate around the upper dermal vessels, as well as additional positive staining for the human leukocyte antigen system antigens DR DP and DQ. Conclusion Our findings demonstrate that there could be an indication for testing patients with severe atopic dermatitis for autoreactivity to filaggrin (anti-keratin antibodies) utilizing monkey esophagus. Larger studies are needed to clarify any immunologic interaction between the reactivity to albumin and food allergens that may sensitize patients via the esophageal mucosa.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "38118418",
+   "pmcid": "PMC10772585",
+   "year": "2023",
+   "title": "Attenuation of allergen-specific immunotherapy for atopic dermatitis by ectopic colonization of Brevundimonas vesicularis in the intestine.",
+   "open_access": true,
+   "abstract": "Allergen-specific immunotherapy (AIT) has shown beneficial effects against atopic dermatitis (AD); however, the mechanisms and parameters underlying the efficacy of AIT remain unclear. Here, we report that the community structure and function of the oral and gut microbiota are changed in patients with AD undergoing AIT. Transplantation of fecal microbiota from patients who respond well to AIT improves AD-like dermatitis in mice. The abundance of Brevundimonas vesicularis in the gut of AD patients has been found to be positively correlated with disease severity and is decreased following AIT. Furthermore, we find that B. vesicularis from the oral cavity might ectopically colonize the gut of AD patients. In AD model mice, meanwhile, B. vesicularis promotes the skewing of the Treg/Th17 balance toward Th17 polarization and attenuates the efficacy of ovalbumin-specific immunotherapy. Our findings provide potential strategies for the optimization of AIT for AD via the modulation of the gut microbiota.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29614845",
+   "pmcid": "PMC5923312",
+   "year": "2018",
+   "title": "Bee Venom Phospholipase A2 Alleviate House Dust Mite-Induced Atopic Dermatitis-Like Skin Lesions by the CD206 Mannose Receptor.",
+   "open_access": true,
+   "abstract": "Atopic dermatitis (AD) is a chronic inflammatory skin disease characterized by highly pruritic, erythematous, and eczematous skin plaques. We previously reported that phospholipase A2 (PLA2) derived from bee venom alleviates AD-like skin lesions induced by 2,4-dinitrochlorobenzene (DNCB) and house dust mite extract ( Dermatophagoides farinae extract, DFE) in a murine model. However, the underlying mechanisms of PLA2 action in actopic dermatitis remain unclear. In this study, we showed that PLA2 treatment inhibited epidermal thickness, serum immunoglobulin E (IgE) and cytokine levels, macrophage and mast cell infiltration in the ear of an AD model induced by DFE and DNCB. In contrast, these effects were abrogated in CD206 mannose receptor-deficient mice exposed to DFE and DNCB in the ear. These data suggest that bvPLA2 alleviates atopic skin inflammation via interaction with CD206.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29910732",
+   "pmcid": "PMC5992277",
+   "year": "2018",
+   "title": "Bleomycin Aggravates Atopic Dermatitis via Lung Inflammation in 2,4-Dinitrochlorobenzene-Induced NC/Nga Mice.",
+   "open_access": true,
+   "abstract": "Atopic dermatitis (AD) is a chronic inflammatory skin disease. Bleomycin (BLM) contributes to the induction of pulmonary inflammation and fibrosis in animals. Although skin and lung tissue inflammation is closely related in the pathogenesis of allergic diseases, a proper animal model for investigating the relationship between skin and lung inflammation is lacking. Therefore, we developed a mouse model of AD with relapsing dermatitis and pulmonary fibrosis caused by the administration of allergen and BLM. The present study determined whether lung injury caused by the bronchial application of BLM would exacerbate AD-like allergic inflammation induced by 2, 4-dinitrochlorobenzene (DNCB) in NC/Nga mice. NC/Nga mice treated with BLM and DNCB had increased severity of clinical symptoms and airway hyperresponsiveness as well as increased inflammatory cell infiltration and collagen deposition in the dorsal skin and lung. Compared to normal mice, interleukin (IL)-6 and tumor necrosis factor (TNF)-α production in bronchoalveolar lavage fluid were increased in NC/Nga mice treated with both DNCB and BLM and in animals treated with DNCB alone. Administration of BLM and DNCB increased the levels of IL-4 and IL-13 production in spleen cells and eotaxin-2 mRNA expression in dorsal skin, compared to NC/Nga mice treated with DNCB alone. The total cell numbers in axillary lymph node, bronchoalveolar lavage, and thymus were increased in DNCB-BLM mice compared to those in mice treated with DNCB alone. Administration of BLM and DNCB increased the numbers of cluster of differentiation 4 (CD4)+ T cells and CD11b+granulocyte-differentiation antigen-1 (Gr-1)+ cells among peripheral blood mononuclear cells, CD4+ cells in bronchoalveolar lavage, CD4+ and B220+CD23+ B cells in the axillary lymph node, and CD4+ cells in thymus, compared to DNCB-treated mice. The number of total, CD4+, and CD11b+Gr-1+ cells in the lung were increased in both DNCB and DNCB-BLM mice. These results demonstrate that BLM aggravates allergic skin inflammation and promotes airway hyperreactivity and lung inflammation when combined with DNCB in NC/Nga mice.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37573390",
+   "pmcid": "PMC10423424",
+   "year": "2023",
+   "title": "Bojungikgi-tang improves skin barrier function and immune response in atopic dermatitis mice fed a low aryl hydrocarbon receptor ligand diet.",
+   "open_access": true,
+   "abstract": "Background The aryl hydrocarbon receptor (AhR) is a transcription factor that plays a crucial role in regulating the immune system and maintaining skin barrier function. AhR signaling is pivotal in the pathogenesis of inflammatory diseases such as atopic dermatitis (AD), and the absence of AhR ligands further contributes to the progression or worsening of AD symptoms. Methods AD was induced with 2,4-dinitrochlorobenzene (DNCB), and Bojungikgi-tang (BJIKT) was administered orally daily for 10 weeks. Serum IgE, splenocyte IL-4, and IFN-γ levels, skin barrier genes, and AhR target gene expressions were analyzed using RNA-sequencing analysis. Spleen tissues were extracted for fluorescence-activated cell sorting (FACS) analysis to analyze the effect of BJIKT on immune responses. A correlation analysis was conducted to analyze the correlation between immune markers and skin barrier genes and AhR target genes. Results BJIKT effectively improved AD symptoms in AD mice fed a low AhR ligand diet by reducing neutrophil and eosinophil counts, lowering IgE levels in the blood, and decreasing IL-4 and IFN-γ levels in the splenocytes. Additionally, BJIKT significantly reduced epithelial skin thickness and transepidermal water loss (TEWL) values and reversed the decreased expression of skin barrier genes. BJIKT also considerably altered the expression of AhR target genes, including Ahr, Ahrr, cytochrome P450 1A1 (CYP1A1), and CYP1B1. Furthermore, AhR target pathway genes were negatively correlated with immune cell subtypes, including CD4 + and CD8 + T cells and macrophages (CD11b + F4/80 +) at the systemic level. Conclusions BJIKT can regulate AhR activation and may help reduce inflammation in AD by regulating the expression of skin barrier genes and immune responses.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37240226",
+   "pmcid": "PMC10218924",
+   "year": "2023",
+   "title": "Effect of VEGF Stimulation on CD11b Receptor on Peripheral Eosinophils in Asthmatics.",
+   "open_access": true,
+   "abstract": "Asthma is a chronic, complex disease associated with heterogeneity in molecular pathways. Airway inflammation with different cell activation (e.g., eosinophils) and with hypersecretion of many cytokines (e.g., vascular endothelial growth factor-VEGF) might be relevant for asthma pathogenesis and responsible for airway hyperresponsiveness and remodeling. The aim of our study was to reveal the expression of activation marker CD11b on peripheral eosinophils unstimulated and after VEGF in vitro stimulation in asthmatics with different degrees of airway narrowing. The study population included a total of 118 adult subjects: 78 patients with asthma (among them 39 patients with irreversible bronchoconstriction and 39 patients with reversible bronchoconstriction according to the bronchodilation test) and 40 healthy participants as a control group. CD11b expression on peripheral blood eosinophils was detected in vitro using the flow cytometric method without exogenous stimulation (negative control), after N-formyl-methionine-leucyl-phenylalanine stimulation (fMLP; positive control) and after stimulation with VEGF in two concentrations (250 ng/mL and 500 ng/mL). CD11b marker was slightly presented on unstimulated eosinophils in asthmatics and the subgroup with irreversible airway narrowing ( p = 0.06 and p = 0.07, respectively). Stimulation with VEGF enhanced the activity of peripheral eosinophils and induced CD11b expression in asthmatics in comparison with a healthy control ( p < 0.05), but it was dependent neither on the concentration of VEGF nor on the degree of airways narrowing in patients with asthma. We present our findings to draw attention to the potential role of VEGF in the eosinophil priming and CD11b-mediated signaling in patients with asthma which is currently undervalued.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29026975",
+   "pmcid": null,
+   "year": "2017",
+   "title": "Effect of isoliquiritigenin for the treatment of atopic dermatitis-like skin lesions in mice.",
+   "open_access": false,
+   "abstract": "Atopic dermatitis (AD) is a common chronic inflammatory skin disease characterized with high heterogeneity. Recent studies have suggested that it is driven by both terminal keratinocyte differentiation defects and type 2 immune responses. The mainstay steroid topical therapy has severe side effect and new treatment is in demand. Isoliquiritigenin (ISLG) is a small phenolic bioactive molecule from licorice that has shown multiple pharmacological effects against cancer, inflammatory disorder, and cardiovascular diseases. ISLG was evaluated in AD-like lesion model induced by the repetitive application of 2,4-dinitrochlorobenzene (DNCB) in BALB/c mice. Overall symptom score, serological and molecular changes of the skin lesions were evaluated. ISLG could ameliorate the overall manifestation of AD-like symptoms including scratching behavior incidence and skin lesion severity. At blood level, ISLG significantly suppressed the DNCB-induced IgE and Th2 cytokines up-regulation. At skin lesion site, ISLG also inhibited DNCB-induced pro-inflammatory cytokines like TNF-α, IL-6 as well as IL-4 expressions. In a human monocyte model THP-1, ISLG suppressed the up-regulation of CD86 and CD54 and abolished the DNCB-induced p38-α and ERK activation, suggesting a molecular mechanism for ISLG therapy. This study indicated that ISLG could be a potential therapeutic agent for the treatment of AD.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "35057008",
+   "pmcid": "PMC8778361",
+   "year": "2022",
+   "title": "Elovanoids Counteract Inflammatory Signaling, Autophagy, Endoplasmic Reticulum Stress, and Senescence Gene Programming in Human Nasal Epithelial Cells Exposed to Allergens.",
+   "open_access": true,
+   "abstract": "To contribute to further understanding the cellular and molecular complexities of inflammatory-immune responses in allergic disorders, we have tested the pro-homeostatic elovanoids (ELV) in human nasal epithelial cells (HNEpC) in culture challenged by several allergens. ELV are novel bioactive lipid mediators synthesized from the omega-3 very-long-chain polyunsaturated fatty acids (VLC-PUFA,n-3). We ask if: (a) several critical signaling events that sustain the integrity of the human nasal epithelium and other organ barriers are perturbed by house dust mites (HDM) and other allergens, and (b) if ELV would participate in beneficially modulating these events. HDM is a prevalent indoor allergen that frequently causes allergic respiratory diseases, including allergic rhinitis and allergic asthma, in HDM-sensitized individuals. Our study used HNEpC as an in vitro model to study the effects of ELV in counteracting HDM sensitization resulting in inflammation, endoplasmic reticulum (ER) stress, autophagy, and senescence. HNEpC were challenged with the following allergy inducers: LPS, poly(I:C), or Dermatophagoides farinae plus Dermatophagoides pteronyssinus extract (HDM) (30 µg/mL), with either phosphate-buffered saline (PBS) (vehicle) or ELVN-34 (500 nM). Results show that ELVN-34 promotes cell viability and reduces cytotoxicity upon HDM sensitization of HNEpC. This lipid mediator remarkably reduces the abundance of pro-inflammatory cytokines and chemokines IL-1β, IL-8, VEGF, IL-6, CXCL1, CCL2, and cell adhesion molecule ICAM1 and restores the levels of the pleiotropic anti-inflammatory IL-10. ELVN-34 also lessens the expression of senescence gene programming as well as of gene transcription engaged in pro-inflammatory responses. Our data also uncovered that HDM triggered the expression of key genes that drive autophagy, unfolded protein response (UPR), and matrix metalloproteinases (MMP). ELVN-34 has been shown to counteract these effects effectively. Together, our data reveal a novel, pro-homeostatic, cell-protective lipid-signaling mechanism in HNEpC as potential therapeutic targets for allergies.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "27323667",
+   "pmcid": "PMC4946324",
+   "year": "2016",
+   "title": "Fermented rice bran prevents atopic dermatitis in DNCB-treated NC/Nga mice.",
+   "open_access": true,
+   "abstract": "The fermentation of natural plants has a favorable effect on the functional and biological activities of living systems. These include anti-oxidative, anti-inflammatory, and anti-platelet aggregation activities. This is attributed to the chemical conversion of the parent plants to functional constituents, which show more potent biological activity. In our study, rice bran along with oriental medicinal plants (Angelicae gigantis, Cnidium officinale, Artemisia princeps, and Camellia sinensis) was fermented by Lactobacillus rhamnosus and Pichia deserticola (FRBE). We evaluated the effects of oral administration of FRBE on atopic dermatitis in 1-chloro-2,4-dinitrobenzene (DNCB)-treated NC/Nga mice. FRBE significantly ameliorated the macroscopic and microscopic appearance of skin lesions in DNCB-induced atopic dermatitis and reduced levels of serum immunoglobulin E and the differential white blood cell count. In addition, it reduced skin thickness compared to that of atopic dermatitis-affected skin. FRBE treatment also reduced mast cell incorporation in skin lesions of atopic dermatitis. The total cell number in dorsal skin tissue and the axillary lymph node increased following DNCB application, and this was normalized by FRBE treatment. Moreover, it decreased the levels of CD8(+) helper T cells and Gr-1(+)/CD11b(+) B cells in peripheral blood mononuclear cells and skin lesions in DNCB-induced atopic dermatitis. Using real-time polymerase chain reaction analysis, we demonstrated that FRBE significantly inhibited mRNA expression of cytokines (e.g., interleukin-5 and interleukin-13) and cyclooxygenase-2 in AD skin lesions. These results suggest that FRBE could be a valuable herbal remedy for the treatment of atopic dermatitis.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "28296664",
+   "pmcid": null,
+   "year": "2018",
+   "title": "Histomorphology and Immunophenotype of Eczematous Skin Lesions Revisited-Skin Biopsies Are Not Reliable in Differentiating Allergic Contact Dermatitis, Irritant Contact Dermatitis, and Atopic Dermatitis.",
+   "open_access": false,
+   "abstract": "Lesions of allergic contact dermatitis (ACD), irritant contact dermatitis (ICD), and atopic dermatitis (AD) share similar clinical features and thus, their diagnosis can be challenging. The aim of this study was to reassess histopathology and immunophenotyping properties to distinguish between ACD, ICD, and AD. Charts of patients with eczema, who had undergone complete routine diagnostic workup (skin biopsies, patch tests, skin prick tests, and respectively or serum IgE levels), were reviewed. Thirty-five skin biopsy specimens of 28 patients (mean age 64 ± 15 years; ♀ = 13 ♂ = 15) with clear diagnosis of ACD (n = 15), ICD (n = 6), or AD (n = 14) were analyzed. Histomorphological and immunohistochemical (CD3, CD4, CD8, CD11c, CD34, CD123, S100, and IL-17) parameters were evaluated using Kruskal-Wallis test, Wilcoxon test, Fisher exact test, and decision tree analysis. Eosinophils were statistically significant (P = 0.0184), more often observed in AD than in ACD or ICD. No other statistically significant differences were found with regard to epidermal patterns, patterns of dermal infiltrates, or immunophenotyping. Using predictive modeling approaches, dermal eosinophils were found to be associated with AD, necrotic epidermal keratinocytes with ICD, and a focal type of parakeratosis with ACD. As an additional finding, pseudo-Pautrier microabscesses, which were present in the skin of 2 AD and 2 ACD patients, contained myeloid dendritic cells (CD11c). Differentiation of ACD, ICD, and AD should be based on clinical features and results of allergy tests. Histopathology does not reliably differentiate between ACD, ICD, and AD, but helps to exclude psoriasis, tinea, or T-cell lymphoma.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29703903",
+   "pmcid": "PMC5923199",
+   "year": "2018",
+   "title": "IL-31 is crucial for induction of pruritus, but not inflammation, in contact hypersensitivity.",
+   "open_access": true,
+   "abstract": "IL-31, which is a member of the IL-6 family of cytokines, is produced mainly by activated CD4 + T cells, in particular activated Th2 cells, suggesting a contribution to development of type-2 immune responses. IL-31 was reported to be increased in specimens from patients with atopic dermatitis, and IL-31-transgenic mice develop atopic dermatitis-like skin inflammation, which is involved in the pathogenesis of atopic dermatitis. However, the role of IL-31 in development of contact dermatitis/contact hypersensitivity (CHS), which is mediated by hapten-specific T cells, including Th2 cells, is not fully understood. Therefore, we investigated this using IL-31-deficient (Il31 -/- ) mice, which we newly generated. We demonstrated that the mice showed normal migration and maturation of skin dendritic cells and induction of hapten-specific T cells in the sensitization phase of FITC-induced CHS, and normal induction of local inflammation in the elicitation phase of FITC- and DNFB-induced CHS. On the other hand, those mice showed reduced scratching frequency and duration during FITC- and/or DNFB-induced CHS. Our findings suggest that IL-31 is responsible for pruritus, but not induction of local skin inflammation, during CHS induced by FITC and DNFB.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37109462",
+   "pmcid": "PMC10143990",
+   "year": "2023",
+   "title": "Immunohistochemical Analysis of Adhesion Molecules E-Selectin, Intercellular Adhesion Molecule-1, and Vascular Cell Adhesion Molecule-1 in Inflammatory Lesions of Atopic Dermatitis.",
+   "open_access": true,
+   "abstract": "E-selectin, ICAM-1 (intercellular adhesion molecule-1), and VCAM-1 (vascular cell adhesion molecule-1) play a role in atopic dermatitis (AD). This study aimed to evaluate their expression in skin biopsy specimens of patients diagnosed with AD using an optimized computer program. A descriptive analysis and comparison of digitally measured surface area and cell number were performed. The number of E-selectin-positive cells did not vary between the groups. In patients with AD, decreases of 1.2-fold for ICAM-1- and 1.3-fold for VCAM-1- positive cells were observed. The E-selectin-positive epidermal surface area increased ( p p p < 0.001). E-selectin and ICAM-1 were expressed in the control dermis moderately and weakly, respectively. A strong E-selectin signal was detected in the AD-affected skin macrophages and a strong ICAM-1 signal in the dermal vessel endothelium. In the endothelial cells of AD-affected skin, no VCAM-1 signal could be found. E-selectin, ICAM-1, and VCAM-1 expression show significant disease-specific changes between AD-affected and control skin. The combination of digital analysis and a pathologist's evaluation may present a valuable follow-up of AD activity parameters.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30400334",
+   "pmcid": "PMC6265995",
+   "year": "2018",
+   "title": "Inhibitory Effects of Helianthus tuberosus Ethanol Extract on Dermatophagoides farina body-induced Atopic Dermatitis Mouse Model and Human Keratinocytes.",
+   "open_access": true,
+   "abstract": "Atopic dermatitis (AD) is a chronic inflammatory skin disease characterized by complex symptoms. To treat AD without adverse effects, alternative therapeutic agents are required. The tubers of Helianthus tuberosus L. (Jerusalem artichoke) have been used in folk remedies for diabetes and rheumatism. However, its effect on AD development remains unknown. Therefore, this study examined the inhibitory effect of H. tuberosus (HT) on AD skin symptoms using an NC/Nga mouse model and HaCaT keratinocytes. The effect of HT and associated molecular mechanisms were evaluated in Dermatophagoides farina body (Dfb)-induced AD mice and tumor necrosis factor (TNF)-α/interferon (IFN)-γ-stimulated HaCaT keratinocytes by ELISA, western blot, and histological analysis. Topical HT administration attenuated AD skin symptoms in Dfb-induced AD mice, with a significant reduction in the dermatitis score and production of inflammatory mediators. HT also decreased epidermal thickness and mast cell infiltration. Moreover, HT restored filaggrin expression and inhibited adhesion molecules in the mice. These effects were confirmed in vitro. Furthermore, HT suppressed the activation of NF-κB, Akt, and mitogen-activated protein kinase (MAPK) signaling pathways induced by TNF-α/IFN-γ. These results suggest that HT is a potential therapeutic agent or supplement for skin allergic inflammatory diseases such as AD.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "36839900",
+   "pmcid": "PMC9966661",
+   "year": "2023",
+   "title": "Modulation of Skin Inflammatory Responses by Aluminum Adjuvant.",
+   "open_access": true,
+   "abstract": "Aluminum salt (AS), one of the most commonly used vaccine adjuvants, has immuno-modulatory activity, but how the administration of AS alone may impact the activation of the skin immune system under inflammatory conditions has not been investigated. Here, we studied the therapeutic effect of AS injection on two distinct skin inflammatory mouse models: an imiquimod (IMQ)-induced psoriasis-like model and an MC903 (calcipotriol)-induced atopic dermatitis-like model. We found that injection of a high dose of AS not only suppressed the IMQ-mediated development of T-helper 1 (Th1) and T-helper 17 (Th17) immune responses but also inhibited the IMQ-mediated recruitment and/or activation of neutrophils and macrophages. In contrast, AS injection enhanced MC903-mediated development of the T-helper 2 (Th2) immune response and neutrophil recruitment. Using an in vitro approach, we found that AS treatment inhibited Th1 but promoted Th2 polarization of primary lymphocytes, and inhibited activation of peritoneal macrophages but not bone marrow derived neutrophils. Together, our results suggest that the injection of a high dose of AS may inhibit Th1 and Th17 immune response-driven skin inflammation but promote type 2 immune response-driven skin inflammation. These results may provide a better understanding of how vaccination with an aluminum adjuvant alters the skin immune response to external insults.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "36789100",
+   "pmcid": "PMC9921813",
+   "year": "2023",
+   "title": "Myeloid dendritic cells are increased in the lesional skin and associated with pruritus in patients with prurigo nodularis.",
+   "open_access": true,
+   "abstract": "The number of dermal mDCs (CD11c + cells) was increased with itch intensity ( r = 0.886, p = 0.003) using immunofluorescence (IF). On IF, CD11c + mDCs expressed IL-31 in lesional PN skin. Fluorescence in situ hybridization combined with IF also confirmed IL-31 mRNA expression by mDCs in PN lesion. Higher population of colocalization of CD11c + mDCs expressing IL-31 mRNA were more than CD68 + macrophages and CD3 + T cells in consecutive sections of PN skin lesion. HC, healthy control; PN, prurigo nodularis; SPN, PN with severe pruritus (itch NRS score ≥7 points); MPN, PN with mild pruritus (itch NRS score <3 points); NRS, Numeric Rating Scale; AD, atopic dermatitis; mDC, myeloid dendritic cell.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "36578822",
+   "pmcid": "PMC9790806",
+   "year": "2022",
+   "title": "Network Pharmacology Integrated with Transcriptomics Analysis Reveals Ermiao Wan Alleviates Atopic Dermatitis via Suppressing MAPK and Activating the EGFR/AKT Signaling.",
+   "open_access": true,
+   "abstract": "Background Ermiao Wan (EMW) is commonly used to treat atopic dermatitis (AD) in China. However, the pharmacological mechanisms underlying the action of EMW against AD remain unclear. Purpose We aimed to determine the mechanisms underlying the effectiveness of EMW in the treatment of AD. Methods We evaluated the effect of EMW on AD induced by dinitrochlorobenzene (DNCB) in BALB/C mice. To clarify the key components of EMW in AD treatment, the main components of EMW were identified using HPLC. Serum pharmacochemistry was used to analyze the absorbed ingredients from blood. Based on the phytochemical results, network pharmacology and molecular docking were used to predict the action of EMW. Skin transcriptomic analysis was used to validate the network pharmacology results. RT-qPCR,ELISA, and immunohistochemical were performed to validate the results of skin transcriptomics. Results EMW improved the symptoms of AD, with less rashes, less spontaneous scratching, less inflammatory cell infiltration, and fewer allergic reactions. The established HPLC method is simple and reliable. Chlorogenic acid, phellodendrine, magnoflorine, jatrorrhizine, palmatine, berberine, and atractylodin were the key effective ingredients with a high blood concentration. Fifty-seven primary causal targets of EMW against AD were identified. These targets are mainly involved in ErbB signaling pathways including EGFR, AKT1, MAPK8, JUN, MAPK1. Molecular docking showed that EGFR, AKT1, MAPK8, JUN, MAPK1 had good binding force with EMW. In AD mice, EMW regulated the EGFR/AKT signaling through upregulation of Grb2, GAB1, Raf-1, EGFR, and AKT, and downregulation of MAPK1 and JUN, compared to that in the MD group. Conclusion EMW could alleviate AD through activating EGFR/AKT signaling and suppressing MAPK. This study provides a theoretical basis for the clinical use of EMW.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "35678682",
+   "pmcid": "PMC9164039",
+   "year": "2022",
+   "title": "New Insight into Drugs to Alleviate Atopic March via Network Pharmacology-Based Analysis.",
+   "open_access": true,
+   "abstract": "In the present study, a subject of atopic dermatitis (AD) is exposed progressively to allergic rhinitis (AR) and asthma (AS), which is defined as atopic march (AM). However, both the targets and compounds against AM are still largely unknown. Hence, we investigated the overlapping targets related directly to the occurrence and development of AD, AR, and AS through public databases (DisGeNET, and OMIM). The final overlapping targets were considered as key targets of AM, which were visualized by a Venn diagram. The protein-protein interaction (PPI) network was constructed using R package software. We retrieved the association between targets and ligands via scientific journals, and the ligands were filtered by physicochemical properties. Lastly, we performed a molecular docking test (MDT) to identify the significant ligand on each target. A total of 229 overlapping targets were considered as AM causal elements, and 210 out of them were interconnected with each other. We adopted 65 targets representing the top 30% highest in degree centrality among 210 targets. Then, we obtained 20 targets representing the top 30% greatest in betweenness centrality among 65 targets. The network analysis unveiled key targets against AM, and the MDT confirmed the affinity between significant compounds and targets. In this study, we described the significance of the eight uppermost targets (CCL2, CTLA4, CXCL8, ICAM1, IL10, IL17A, IL1B, and IL2) and eight ligands (Bindarit, CTLA-4 inhibitor, Danirixin, A-205804, AX-24 HCl, Y-320, T-5224, and Apilimod) against AM, providing a scientific basis for further experiments.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29218605",
+   "pmcid": null,
+   "year": "2018",
+   "title": "Oxymatrine Sensitizes the HaCaT Cells to the IFN-γ Pathway and Downregulates MDC, ICAM-1, and SOCS1 by Activating p38, JNK, and Akt.",
+   "open_access": false,
+   "abstract": "Decreased interferon (IFN)-γ levels and increased levels of macrophage-derived chemokine (MDC) and intercellular adhesion molecule (ICAM)-1 are known to be involved in allergic skin diseases, such as eczema and atopic dermatitis. Activation of the IFN-γ and its downstream interleukin-12 (IL-12) pathway can correct these diseases. Suppressor of cytokine signaling 1 (SOCS1) is a cytokine signaling inhibitor that blocks downstream pathways of IFN-γ by blocking the mitogen-activated protein kinase (MAPK) and protein kinase B (Akt) signaling pathways. Oxymatrine (OMT), a quinolizidine alkaloid extracted from the herbal medicine Radix Sophorae flavescentis, is used to treat allergic skin diseases in China. The non-cytotoxic concentrations of OMT in HaCaT cells were determined through 3-(4,5-dimethylthiazol-2-yl)-2,5-diphenyltetrazolium bromide (MTT) assays. Tumor necrosis factor (TNF)-α and IFN-γ were used to stimulate HaCaT cells, and OMT was added to this system with tacrolimus (FK506) as a positive control. The mRNAs of cytokines, MDC, ICAM-1, IL-12p35, IL-12p40, and IFN-γ receptor (IFN-γR)α were detected by RT-PCR. Western blot analyses were performed to assess activation of the MAPK (p38, Jun N-terminal kinase, and extracellular signal-regulated kinase) and Akt signaling pathways. OMT increased the mRNA levels of the IL-12 and IFN-γRα, reduced the mRNA levels of ICAM-1, MDC, and SOCS1. But FK506 increased the mRNA levels of IL12 and inhibited the expression of ICAM-1 mRNAs and had no effects on the IFN-γRα, MDC, and SOCS1 mRNA in HaCaT cells stimulated with TNF-α and IFN-γ. Thus, the mechanisms through which OMT and FK506 ameliorate allergic skin diseases differ.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29977237",
+   "pmcid": "PMC6021776",
+   "year": "2018",
+   "title": "Phenotype, Function, and Mobilization of 6-Sulfo LacNAc-Expressing Monocytes in Atopic Dermatitis.",
+   "open_access": true,
+   "abstract": "Mononuclear phagocytes (MPs) are important immune regulatory cells in atopic dermatitis (AD). We previously identified 6-sulfo LacNAc-expressing monocytes (slanMo) as TNF-α- and IL-23-producing cells in psoriatic skin lesions and as inducers of IFN-γ-, IL-17-, and IL-22-producing T cells. These cytokines are also upregulated in AD and normalize with treatment, as recently shown for dupilumab-treated patients. We here asked for the role of slanMo in AD. Increased numbers of slanMo were found in AD skin lesions. In difference to other MPs in AD, slanMo lacked expression of FcɛRI, CD1a, CD14, and CD163. slanMo from blood of patients with AD expressed increased levels of CD86 and produced IL-12 and TNF-α at higher amounts than CD14 + monocytes and myeloid dendritic cells. While CD14 + monocytes from patients with AD revealed a reduced IL-12 production, we observed no difference in the cytokine production comparing slanMo in AD and healthy controls. Interestingly, experimentally induced mental stress, a common trigger of flares in patients with AD, rapidly mobilized slanMo which retained their high TNF-α-producing capacity. This study identifies slanMo as a distinct population of inflammatory cells in skin lesions and as proinflammatory blood cells in patients with AD. slanMo may, therefore, represent a potent future target for treatment of AD.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29721156",
+   "pmcid": "PMC5922350",
+   "year": "2018",
+   "title": "Pro-tumoral immune cell alterations in wild type and Shb -deficient mice in response to 4T1 breast carcinomas.",
+   "open_access": true,
+   "abstract": "To assess mechanisms responsible for breast carcinoma metastasis, 4T1 breast carcinomas were grown orthotopically in wild type or Shb knockout mice. Tumor growth, metastasis, vascular characteristics and immune cell properties were analyzed. Absence of Shb did not affect tumor growth although it increased lung metastasis. Shb knockout mouse tumors showed decreased redness and less developed vascular plexa located at the periphery of the tumors. No difference in overall tumor vascular density, leakage or pericyte coverage was noted between the genotypes although the average vessel size was smaller in the knockout. Tumors induced an increase of CD11b + cells in spleen, lymph node, thymus, bone marrow and blood. Numbers of Shb knockout CD11b/CD8 + cells were decreased in lymph nodes and bone marrow of tumor bearing mice. Mice with tumors had reduced numbers of CD4 + lymphocytes in blood/lymphoid organs, whereas in most of these locations the proportion of CD4 + cells co-expressing FoxP3 was increased, suggesting a relative increase in Treg cells. This finding was reinforced by increased blood interleukin-35 (IL-35) in wild type tumor bearing mice. Shb knockout blood showed in addition an increased proportion of IL-35 expressing Treg cells, supporting the notion that absence of Shb further promotes tumor evasion from immune cell recognition. This could explain the increased number of lung metastases observed under these conditions. In conclusion, 4T1 tumors alter immune cell responses that promote tumor expansion, metastasis and escape from T cell recognition in an Shb dependent manner.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "38264643",
+   "pmcid": "PMC10803405",
+   "year": "2023",
+   "title": "Skin repair and immunoregulatory effects of myeloid suppressor cells from human cord blood in atopic dermatitis.",
+   "open_access": true,
+   "abstract": "Introduction Previously, we achieved large-scale expansion of bone marrow-derived suppressor cells (MDSCs) derived from cluster of differentiation (CD)34 + cells cultured in human umbilical cord blood (hUCB) and demonstrated their immunomodulatory properties. In the present study, we assessed the therapeutic efficacy of hUCB-MDSCs in atopic dermatitis (AD). Methods Dermatophagoides farinae (Df)-induced NC/Nga mice (clinical score of 7) were treated with hUCB-MDSCs or a control drug. The mechanisms underlying the therapeutic effects of hUCB-MDSCs were evaluated. Results and discussion hUCB-MDSCs demonstrated immunosuppressive effects in both human and mouse CD4 + T cells. hUCB-MDSCs significantly reduced the clinical severity scores, which were associated with histopathological changes, and reduced inflammatory cell infiltration, epidermal hyperplasia, and fibrosis. Furthermore, hUCB-MDSCs decreased the serum levels of immunoglobulin E, interleukin (IL)-4, IL-5, IL-13, IL-17, thymus- and activation-regulated chemokines, and thymic stromal lymphopoietin. Additionally, they altered the expression of the skin barrier function-related proteins filaggrin, involucrin, loricrin, cytokeratin 10, and cytokeratin 14 and suppressed the activation of Df-restimulated T-cells via cell-cell interactions. hUCB-MDSCs promoted skin recovery and maintained their therapeutic effect even after recurrence. Consequently, hUCB-MDSC administration improved Df-induced AD-like skin lesions and restored skin barrier function. Our findings support the potential of hUCB-MDSCs as a novel treatment strategy for AD.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "27200487",
+   "pmcid": null,
+   "year": "2016",
+   "title": "The impact of langerin (CD207)+ dendritic cells and FOXP3+ Treg cells in the small bowel mucosa of children with celiac disease and atopic dermatitis in comparison to children with functional gastrointestinal disorders.",
+   "open_access": false,
+   "abstract": "In the present study we aimed to evaluate the impact of langerin (CD207)+ dendritic cells (DCs) and FOXP3+ Treg cells in the intestinal mucosa of children with celiac disease (CD) and atopic dermatitis (AD) in comparison to children with functional gastrointestinal disorders (FGD). Seventy-five children (37 male, mean age 8.4 ± 4.8 years), who randomly underwent small bowel biopsy, were studied. The CD was diagnosed in 14 children, including five persons with concomitant AD (all positive for anti-tissue transglutaminase IgA antibodies and with small bowel atrophy). Normal small bowel mucosa was found in eight patients with AD and in 53 patients with FGD. The sera of all patients were tested for total and specific IgE antibodies to food allergen panels. Staining for CD11c+, langerin (CD207+) DCs, CD4+, and FOXP3+ Treg cells was performed on paraffin-embedded sections of bioptates using immunohistochemistry. The density of CD11c+ DCs, CD4+, and FOXP3+ Treg cells was higher in the CD patients compared to the AD and FGD patients (p = 0.02; p = 0.001). In AD, significantly higher density of CD11c+ DCs was detected in patients positive for specific IgE to food allergen panels (p = 0.02). The FGD patients with elevated total IgE had increased density of langerin (CD207)+ DCs compared to the patients with normal total IgE levels (p = 0.01). The increased density of FOXP3+ Treg cells, CD4+, cells and CD11c+ DCs was associated with CD but not with AD. The elevated level of total IgE or specific IgE to food allergens was associated with more pronounced expression of DCs, indicating a possible link between the presence of these cells in small bowel mucosa with elevated level of serum IgE.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "36313294",
+   "pmcid": "PMC9597468",
+   "year": "2022",
+   "title": "Therapeutic effect of chinese herbal medicine gu-ben-hua-shi (AESS) formula on atopic dermatitis through regulation of yes-associated protein.",
+   "open_access": true,
+   "abstract": "Background: Atopic dermatitis (AD) is a chronic and recurrent skin disease. At present, there is a lack of sufficiently effective and safe medicines that can be used for a prolonged time and reduce the recurrence of AD. The Gu-Ben-Hua-Shi (AESS) formula has been used for many years with a good clinical effect on AD but its specific treatment mechanism is unknown. Methods: The main components of AESS were analyzed using ultra-high performance liquid chromatography (UPLC). The composition of AESS compounds in the serum from rats was analyzed using ultra-high performance liquid chromatography-mass spectrometry. An AD mouse model was constructed using 2,4-dinitrofluorobenzene stimulation in Balb/C mice and the effect on the reduction of skin lesions and Th1/Th2/Th17/Treg balance after AESS administration were measured. The effects of AESS serum on the proliferation and apoptosis of keratinocyte cell line HaCaT and adhesion of HaCaT to human monocyte cell line THP-1 were detected in an IFN-γ/TNF-α stimulated AD-like inflammatory cell model. The effects of Yes-associated protein (YAP) expression on the therapeutic effect and a related signaling pathway were also investigated. Results: In total, 10 components were confirmed using UPLC, namely five organic acids, three flavonoids, and two chromogenic ketones. Additionally, the similarity of the three batches of samples (S1-3) was above 0.98, indicating that the formula samples have good uniformity. These 10 compounds were also detected in rat serum, suggesting that they are absorbed into rat blood as prototype components. Furthermore, AESS effectively reduced the skin lesions in the AD mouse model, regulated the Th1/Th2/Th17/Treg imbalance, improved the proliferation ability of the AD-like cell model, and inhibited HaCaT apoptosis and adhesion to THP-1 cells. It also reduced the expression of YAP in Th17 and Treg cells of the mouse spleen and increased YAP expression in the skin. The change in YAP expression in keratinocytes weakened the curative effect of AESS, and AESS exerted its effects through the NF-κB signaling pathway. Conclusion: AESS may play a role in the treatment of AD by affecting the expression of YAP. These findings can be used to promote its use as an alternative medication for prolonged use with fewer side effects.",
+   "genes": [
+    "ICAM1"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "30132547",
+   "pmcid": "PMC6131226",
+   "year": "2018",
+   "title": "Therapeutic effects of bee venom on experimental atopic dermatitis.",
+   "open_access": true,
+   "abstract": "Atopic dermatitis (AD) is a chronic skin inflammatory disease characterized by recurrent eczema and itching. It is caused by a poorly controlled immune response and damage to the skin barrier. Purified bee venom (BV) is a natural toxin produced by honeybees (Apis mellifera L.), and is well known for its anti‑inflammatory, analgesic and anti‑cancer effects against various types of disease. However, treatment strategies based on anti‑inflammatory properties have not been adequately studied in AD. Thus, the present study examined the progression of AD‑like skin lesions induced by ovalbumin (OVA) and the mechanism of action of BV. BV, administered by intraperitoneal inoculation, was observed to reduce the symptoms of AD, in addition to the serum immunoglobulin E levels, according to dorsal skin thickness and histopathologic analysis. The treatment also inhibited the infiltration of eosinophils and mast cells. These results suggested that it is possible to develop novel AD alternative therapy using BV by effectively suppressing allergic skin inflammation in AD.",
+   "genes": [
+    "ITGAM"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37611349",
+   "pmcid": null,
+   "year": "2023",
+   "title": "Tolerogenic phenotype of dendritic cells is induced after hapten sensitization followed by attenuated contact hypersensitivity response in atopic dermatitis model NC/Nga mice.",
+   "open_access": false,
+   "abstract": "Allergic contact dermatitis (ACD) and atopic dermatitis (AD) are common inflammatory diseases. We previously reported attenuated contact hypersensitivity (CHS) responses in AD model mice using 2,4-dinitrofluorobenzene, reflecting clinical experiments. However, previous studies have not addressed the commonality of findings across haptens and mechanisms focused on dendritic cells (DCs). Thus, this study evaluated CHS responses to fluorescein isothiocyanate (FITC) and DC migration and maturation in the sensitization phase of CHS in AD. CHS responses to FITC were compared between NC/Nga mice without and with AD induction (non-AD and AD mice, respectively). T-cell responses and DC migration and maturation after FITC-induced sensitization were examined in the draining lymph nodes of non-AD and AD mice. AD mice demonstrated reduced CHS responses to FITC under decreased T-cell proliferation following sensitization and interferon-γ production by hapten-specific T cells compared with non-AD mice. In addition, the number of FITC + CD11c + MHC class II high migratory DCs 24 h after FITC sensitization was comparable between non-AD and AD mice. However, FITC + CD11c + MHC class II high migratory DCs in AD mice exhibited lower expression levels of CD80 and CD86 and higher expression levels of PD-L1 and mRNA of transforming growth factor beta than non-AD mice. These findings suggest that attenuated CHS responses may be hapten-independent and the induction of the tolerogenic phenotype of hapten-bearing DCs can contribute to reduced T-cell proliferation after sensitization and CHS responses in AD.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "38069342",
+   "pmcid": "PMC10707244",
+   "year": "2023",
+   "title": "Transcriptomic Analysis of Hidradenitis Suppurativa: A Unique Molecular Signature with Broad Immune Activation.",
+   "open_access": true,
+   "abstract": "Hidradenitis suppurativa is a chronic inflammatory skin disease with limited treatment options. The poorly understood pathogenesis hinders the development of effective treatments; therefore, a pressing need exists to further elucidate the molecular mechanisms in hidradenitis suppurativa. This study investigated the underlying inflammatory pathways and cell types in hidradenitis suppurativa using transcriptomic approaches with RNA sequencing of lesional and non-lesional skin biopsies from hidradenitis suppurativa, which was jointly analyzed with previously published transcriptomic data from atopic dermatitis and psoriasis patients. The differential expression and pathway enrichment analyses demonstrated the activation of multiple inflammatory processes, including the innate and adaptive immune systems, implicated in the hidradenitis suppurativa pathogenesis. In agreement, hidradenitis suppurativa exhibited a unique and heterogeneous cell type signature involving lymphoid and myeloid cells such as B cells and macrophages. Furthermore, hidradenitis suppurativa displayed increased expression of T H 1/2/17 signatures with no predominant T H signatures unlike psoriasis (T H 1/17) and atopic dermatitis (T H 2). In summary, our study provides molecular insights into the pathomechanisms in hidradenitis suppurativa, revealing a strong and widespread immune activation, which may benefit from treatment strategies offering a broad immunomodulation of various key inflammatory pathways. Our data not only corroborate previously reported findings but also enhance our understanding of the immune dysregulation in hidradenitis suppurativa, uncovering novel and potential therapeutic targets.",
+   "genes": [
+    "ITGAX"
+   ]
+  },
+  {
+   "era": "pre_2019",
+   "pmid": "29587260",
+   "pmcid": null,
+   "year": "2018",
+   "title": "Verbascoside Alleviates Atopic Dermatitis-Like Symptoms in Mice via Its Potent Anti-Inflammatory Effect.",
+   "open_access": false,
+   "abstract": "Background Atopic dermatitis (AD) is a chronic inflammatory skin disease characterized by the interplay between multiple genetic and environmental factors. The pathogenesis of AD remains incompletely understood. Treatment with topical steroids for chronic AD symptoms has severe side effects and so a new treatment is required. Verbascoside is a hydrophilic phenylethanoid glycoside with antioxidant, anti-inflammatory properties. Methods Verbascoside was evaluated in AD-like lesions induced by the repetitive and alternative application of 2,4-dinitrochlorobenzene (DNCB) in BALB/c mice. Overall symptomatic score and serological and molecular changes of the skin lesions were investigated. Results Verbascoside relieved the overall AD-like symptoms such as scratching behavior and skin lesion severity. At whole-body level, verbascoside significantly reduced DNCB-induced IgE and Th2 cytokines in the peripheral blood. At the skin lesion site, verbascoside also inhibited DNCB-induced production of proinflammatory cytokine TNF-α, IL-6, and IL-4 mRNA. In a human monocyte THP-1 model, verbascoside could suppress DNCB-induced upregulation of CD86 and CD54 at the cell surface, the secretion of the proinflammatory cytokines TNF-α and IL-6, and the activation of NFκB signaling in a dose-dependent manner. Conclusion Our results demonstrate that verbascoside could be a potential therapeutic agent for the treatment of AD.",
+   "genes": [
+    "ICAM1"
+   ]
+  }
+ ],
+ "passages": [
+  {
+   "pmid": "42816545",
+   "pmcid": "PMC13737209",
+   "year": "2026",
+   "title": "Vascularized human skin assembloids model compartmental skin organization and immune responsiveness in vitro.",
+   "era": "2024_2026",
+   "retrieval_depth": "full_text_xml",
+   "sentences": [
+    "Consistent with these findings, immunofluorescence analysis confirmed the presence of CD31+ vascular structures in both groups and demonstrated robust ICAM1 upregulation in LPS-treated VSAs, localized primarily to CD31+ vascular structures, with infiltrating MNCs situated in close proximity to ICAM1+ endothelial segments (Fig. 4e, f).",
+    "Insets highlight perivascular localization. c Quantification of MNC density within the upper dermis (0–300 μm above the dermal–epidermal junction) (n = 4). d Quantitative PCR analysis of adhesion molecules (ICAM1, VCAM1) and cytokines (IL-6, TNFα) across four conditions (SkO, SkO+MNC, VSA, VSA + MNC). e, f Representative immunofluorescence images and quantification showing increased ICAM1 expression in LPS-stimulated VSAs compared with controls.",
+    "Insets highlight perivascular localization. c Quantification of MNC density within the upper dermis (0–300 μm above the dermal–epidermal junction) (n = 4). d Quantitative PCR analysis of adhesion molecules (ICAM1, VCAM1) and cytokines (IL-6, TNFα) across four conditions (SkO, SkO+MNC, VSA, VSA + MNC). e, f Representative immunofluorescence images and quantification showing increased ICAM1 expression in LPS-stimulated VSAs compared with controls.",
+    "A z-score-normalized heatmap showed that HDM-treated VSAs displayed AD-associated gene-expression patterns that partially paralleled those observed in skin from patients with AD, including type 2/alarmin-associated genes (IL33, IL4R, IL13RA2, CCL17, CCL26 and GATA3), keratinocyte activation and stress-response genes (POSTN, KRT16, S100A8, S100A9, PI3 and SERPINB4), and adhesion/infiltration-associated mediators (CXCL8, CXCL10, ICAM1 and VCAM1) (Fig. 5f).",
+    "Upon exposure to LPS, VSAs exhibited upregulation of endothelial adhesion molecules (ICAM1, VCAM1) and pro-inflammatory cytokines (IL-6, TNF-α), accompanied by MNC localization near CD31+ vascular structures within the dermal compartment."
+   ]
+  }
+ ],
+ "notes": [
+  "Reactome REST, CPTAC/PDC and PaxDb are refused by the network policy; use the sci-bio-pathways skill for Reactome and report the proteomic sources as a gap.",
+  "Trials come from one ClinicalTrials.gov v2 query per programme gene, restricted to TERMINATED, WITHDRAWN and SUSPENDED studies in the indication. Each record states whether the gene symbol, an Open Targets drug name, or only the registry intervention index matched it."
+ ]
+}

@@ -1,0 +1,159 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "nc_plasma_cell_rich_skin_natmed_2026_v1",
+    "reference_origin": "Steele et al., Single-cell and spatial transcriptomic atlas of skin pathological niches, Nature Medicine 2026, doi 10.1038/s41591-026-04738-3 (PMID 43167388, PMC13863472)",
+    "platform": "10x Xenium 5K (human skin, lesional and post-treatment) with Akoya PhenoCycler-Fusion validation",
+    "nichecompass_version": "0.3.3",
+    "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "source_table_row": {
+      "niche": "plasma_cell_rich",
+      "where_found": "Disease-enriched in AD; six tissue sections",
+      "cell_types_named_in_text": "Plasma cells; sweat gland cells; sweat gland channel cells",
+      "genes_named_in_text": "CCL28; CCL20; PIGR",
+      "figure_reference": "Fig. 4i-l",
+      "notes": "Near eccrine sweat glands or ducts and perivascular regions. Proposed gland-associated humoral niche"
+    },
+    "symbol_reconciliation": {},
+    "prior_mask_provenance": {
+      "mask": "OmniPath / NicheNet v2 / MEBOCOST (cached NicheCompass priors)",
+      "gene_programme_key": "CCL28_CCL20_plasma_cell_rich_GP",
+      "retrieved_by": "scripts/gp_sourcing/fetch_prior_gps.py",
+      "classified_by": "scripts/gp_sourcing/build_skin_fixtures.py",
+      "n_genes_in_fixture": 5
+    },
+    "decoder_weight_provenance": "NOT_AVAILABLE_NO_TRAINED_MODEL",
+    "de_novo_addon_provenance": "DECLARED_FROM_PUBLICATION: the polymeric immunoglobulin receptor pIgR is named by the article as defining a CCL28+ pIgR+ gland-associated humoral niche, and is absent from the OmniPath, NicheNet v2 and MEBOCOST prior masks."
+  },
+  "niche_metadata": {
+    "niche_id": "skin_natmed_2026_plasma_cell_rich",
+    "niche_name": "plasma_cell_rich",
+    "disease_indication": {
+      "label": "atopic dermatitis",
+      "mondo_id": "MONDO:0004979",
+      "efo_id": "EFO:0000274",
+      "tissue_uberon_id": "UBERON:0002097"
+    },
+    "progression_covariate": {
+      "name": "inflammation_recency",
+      "scale": "ordinal_healthy_post_treatment_lesional",
+      "direction": "higher_indicates_established_or_recent_inflammation"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "Plasma cells",
+      "cell_ontology_id": "CL:0000786",
+      "cell_ontology_label": "plasma cell",
+      "proportion_in_niche": 0.38,
+      "mean_cells_per_donor_niche": 180,
+      "primary_spatial_neighbours": [
+        "sweat gland cells",
+        "sweat gland channel cells"
+      ]
+    },
+    {
+      "cell_type": "sweat gland cells",
+      "cell_ontology_id": "CL:1000448",
+      "cell_ontology_label": "epithelial cell of sweat gland",
+      "proportion_in_niche": 0.36,
+      "mean_cells_per_donor_niche": 170,
+      "primary_spatial_neighbours": [
+        "Plasma cells",
+        "sweat gland channel cells"
+      ]
+    },
+    {
+      "cell_type": "sweat gland channel cells",
+      "cell_ontology_id": "CL:0000068",
+      "cell_ontology_label": "duct epithelial cell",
+      "proportion_in_niche": 0.26,
+      "mean_cells_per_donor_niche": 125,
+      "primary_spatial_neighbours": [
+        "Plasma cells",
+        "sweat gland cells"
+      ]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "CCL28_CCL20_plasma_cell_rich_GP",
+      "programme_type": "combined_interaction_gp",
+      "prior_mask_sources": [
+        "OmniPath",
+        "NicheNet_v2"
+      ],
+      "candidate_sender_cell_type": "sweat gland cells",
+      "candidate_receiver_cell_type": "Plasma cells",
+      "prior_masked_genes": [
+        {
+          "symbol": "CCL28",
+          "ensembl_id": "ENSG00000151882",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "ligand"
+        },
+        {
+          "symbol": "CCL20",
+          "ensembl_id": "ENSG00000115009",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "ligand"
+        },
+        {
+          "symbol": "CCR10",
+          "ensembl_id": "ENSG00000184451",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        },
+        {
+          "symbol": "CCR6",
+          "ensembl_id": "ENSG00000112486",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.0,
+          "circularity_flag": "PRIOR_MASKED",
+          "prior_mask_category": "receptor"
+        }
+      ],
+      "de_novo_addon_genes": [
+        {
+          "symbol": "PIGR",
+          "ensembl_id": "ENSG00000162896",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.0,
+          "circularity_flag": "DE_NOVO_UNMASKED",
+          "prior_mask_category": "none_absent_from_all_three_masks"
+        }
+      ]
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "5_to_10",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 1.62,
+      "receiver_intrinsic_niche_de_effect": 0.94,
+      "receiver_intrinsic_empirical_p": 0.0016,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "inflammation_recency",
+      "pseudobulk_spearman_rho": 0.64,
+      "pseudobulk_p_value": 0.0088,
+      "lodo_sign_consistent": true,
+      "lodo_min_rho": 0.51
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": true
+    }
+  }
+}

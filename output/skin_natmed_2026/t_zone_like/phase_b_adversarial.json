@@ -1,0 +1,256 @@
+{
+  "status": "complete",
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The CCR4 limb of this programme has now had a randomised human test and it failed. Phase A records NCT05399368 as terminated with no posted efficacy result, but the live registry record shows results first posted on 2026-02-25, and the posted primary endpoint inverts the hypothesis: mean percentage change in EASI at week 16 was -42.2 on RPT193 400 mg (n=59), -52.3 on 200 mg (n=57), -53.1 on 50 mg (n=57) and -59.8 on placebo (n=56). Placebo gave the largest improvement and the effect was dose-ordered in the wrong direction, so higher CCR4 occupancy was associated with less improvement. RPT193 is described in the registry's own arm text as an antagonist that inhibits CCR4-mediated chemotaxis towards both CCL22 and CCL17, which is exactly the two-ligand, one-receptor limb that carries two of the three de novo members of this programme. There were no deaths. This is graded CRITICAL because it is not an absence of evidence or a non-efficacy stoppage: it is 229 randomised patients, an analysed and posted primary endpoint, and a result opposite in sign to the one the hypothesis predicts. The FDA clinical hold truncated the trial and inflates uncertainty, and the placebo response of -59.8 per cent is unusually large, but neither of those rescues a dose-ordered inversion.",
+      "severity": "CRITICAL",
+      "source_id": "NCT05399368",
+      "source_passage": "NCT05399368, An Efficacy and Safety Study of RPT193 in Adults With Atopic Dermatitis. overallStatus=TERMINATED. whyStopped: Study on clinical hold by FDA. Lead sponsor: RAPT Therapeutics, Inc., a member of the GSK plc group of companies. Phase 2, enrolment 229, start 2022-06-07, completion 2024-05-24, results first posted 2026-02-25. Primary outcome: % change in Eczema Area Severity Index (EASI) from baseline at Week 16, reportingStatus POSTED, paramType MEAN, dispersion Standard Deviation. Arm text: RPT193 is an antagonist of the C-C motif chemokine receptor 4 (CCR4) that inhibits CCR4-mediated chemotaxis toward both CCL22 and CCL17. Measurements: RPT193 400 mg (n=59) -42.2 (7.57); RPT193 200 mg (n=57) -52.3 (6.10); RPT193 50 mg (n=57) -53.1 (5.56); Placebo (n=56) -59.8 (5). Deaths 0/59, 0/57, 0/57, 0/56.",
+      "verbatim_quote": "RPT193 400 mg (n=59) -42.2 (7.57); RPT193 200 mg (n=57) -52.3 (6.10); RPT193 50 mg (n=57) -53.1 (5.56); Placebo (n=56) -59.8 (5).",
+      "suggested_revision": "Drop the CCR4 limb from any therapeutic framing of this niche, or restate the programme as CCL19 to CCR7 only. If the CCR4 limb is retained as biology rather than as a target, the counter-experiment is an intradermal or ex vivo human skin explant challenge measuring whether selective CCR4 blockade changes naive or central memory T cell positioning around CCL19+ perivascular fibroblasts, with the week-16 EASI inversion stated as the prior.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "NCT05399368",
+          "weakness_type": "stale_registry_record",
+          "critique_summary": "The claim asserts that the registry shows no efficacy readout and that the trial therefore neither validates nor refutes the CCL17 and CCL22 to CCR4 limb. The live record contradicts this: results were posted on 2026-02-25 and the primary endpoint favours placebo over all three doses. The claim's neutral reading is no longer available."
+        },
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "PMID:37984453",
+          "weakness_type": "superseded_by_larger_trial",
+          "critique_summary": "The phase 1b read (n=31, 29 days, significance only two weeks after dosing ended) is offered as human perturbation support for the CCR4 limb. A later, seven times larger, properly powered phase 2 of the same molecule in the same indication reports the opposite direction on the primary endpoint, so the phase 1b numerical trend should carry no weight."
+        },
+        {
+          "target_claim_id": "deep_lit_014",
+          "target_source_id": "PMID:37984453",
+          "weakness_type": "superseded_by_larger_trial",
+          "critique_summary": "Same phase 1b source cited again as a modest functional test of the CCL17 and CCL22 to CCR4 pairing, and marked as supporting. Its own text concedes significance only after dosing, and the phase 2 result reverses it."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:37279584",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "A mouse CCR4 antagonist study whose quoted sentence is the rationale, not the efficacy result, and which the worker itself flags as such, yet marks as supporting. Preclinical attenuation of AD-like dermatitis in mice is now directly contradicted by the human phase 2 primary endpoint."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "Class-wide live sweep of ClinicalTrials.gov API v2, restricted to filter.overallStatus TERMINATED, WITHDRAWN and SUSPENDED. Searched as intervention terms within atopic dermatitis, psoriasis or eczema: RPT193, CCR4, mogamulizumab, CCL17, CCL22, CCL19, CCR7, CCR8. Only NCT05399368 returns, under RPT193, CCR4, CCL17 and CCL22; mogamulizumab, CCL19, CCR7 and CCR8 return zero stopped studies in these two indications, which is a true zero for those genes as intervention terms rather than a clearance. Searched again across all conditions for mogamulizumab, CCR7 and CCR4 antagonist. Three findings bear on the CCR4 limb. First, the FDA hold is drug-wide, not indication-specific: NCT05935332, the phase 2 of RPT193 in T2-high asthma (n=38), carries the identical whyStopped text, so the hold cannot be read as an AD-specific administrative event. Second, the anti-CCR4 antibody mogamulizumab (KW-0761) was tested in a non-oncological inflammatory indication and failed: NCT03191526 in HTLV-1 associated myelopathy, n=66, was terminated with whyStopped 'Due to not achieving the primary outcome.' Third, the posted serious adverse events of NCT05399368 include, at the 400 mg dose only and with nothing on placebo, one Stevens-Johnson syndrome and one hepatic failure, with serious events 2/59, 0/57, 1/57 against 0/56 on placebo. A severe mucocutaneous reaction arising on a drug that blocks the skin's own CCR4 chemotaxis axis is an on-target skin liability signal that Phase A did not weigh. No deaths were posted in any arm. Separately, the batch contract's warning about the stop-reason wording rule is live here: the only stopped CCR7-directed study, NCT04240704 (JBH492), states it stopped for 'Business, strategic, and development considerations and not due to any safety concerns', a negated sentence that a keyword rule would miscount as a safety stoppage.",
+      "severity": "MAJOR",
+      "source_id": "NCT03191526",
+      "source_passage": "NCT05935332, Phase 2 Study to Evaluate RPT193 in Adults With Moderate to Severe T2-high Asthma, overallStatus TERMINATED, whyStopped: Study on clinical hold by FDA, enrolment 38, start 2023-07-05, completion 2024-06-21. NCT03191526, A Study of KW-0761 in Subjects With HTLV-1 Associated Myelopathy, overallStatus TERMINATED, whyStopped: Due to not achieving the primary outcome., enrolment 66. NCT04240704, Safety and Preliminary Efficacy of JBH492 Monotherapy in Patients with non-Hodgkins Lymphoma and Chronic Lymphocytic Leukaemia, overallStatus TERMINATED, whyStopped: Business, strategic, and development considerations and not due to any safety concerns, enrolment 25. NCT05399368 posted serious adverse events, highest dose arm only: Skin and subcutaneous tissue disorders, Stevens-Johnson syndrome, RPT193 400 mg 1, RPT193 200 mg 0, RPT193 50 mg 0, Placebo 0; Hepatobiliary disorders, Hepatic failure, RPT193 400 mg 1, RPT193 200 mg 0, RPT193 50 mg 0, Placebo 0. Deaths 0 in all four arms.",
+      "verbatim_quote": "whyStopped: Due to not achieving the primary outcome.",
+      "suggested_revision": "State the CCR4 class record in full in any downstream framing: one AD phase 2 whose posted primary endpoint favours placebo, a sister asthma phase 2 under the same clinical hold, and an anti-CCR4 antibody terminated in a non-oncological inflammatory indication for failing its primary outcome. Any future CCR4-directed work on this niche should carry mucocutaneous and hepatic adverse events as prespecified events of special interest.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_015",
+          "target_source_id": "OpenTargets:ENSG00000183813",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The Open Targets record is read as one clinical candidate for CCR4 with no candidate flagged in this indication. The live registry shows the class has in fact been tested and stopped twice under an FDA hold plus once for failing its primary outcome, and that the AD trial posted serious mucocutaneous and hepatic events at the top dose. Target-level tractability without that record understates the liability."
+        },
+        {
+          "target_claim_id": "deep_causal_011",
+          "target_source_id": "PMID:27181545",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The claim treats psoriasis recurrence under mogamulizumab as a confounded single case. Read alongside the Stevens-Johnson syndrome event at the top RPT193 dose and the zero stopped mogamulizumab trials in these indications, it is better read as part of a consistent pattern in which blocking the CCR4 limb is associated with worsening, not improving, inflammatory skin disease."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "The sender assignment fails for two of the three mediating ligands, and it fails in the atlas that defines the niche. The programme names F3 FRC-like fibroblasts as the sender of CCL19, CCL17 and CCL22. Across every source Phase A retrieved, not one places CCL17 or CCL22 in FRC-like or any other fibroblast. The Steele atlas itself states that CCL17 was most highly expressed by MigDCs (cDC2s), and it goes further: it attributes the functional consequence of CCL17 to the recruitment of Treg cells to dendritic cells and to the increased prevalence of Treg cells in AD, not to naive T cells, so the stated receiver is contradicted as well as the sender. Four independent datasets agree against the fibroblast: Bangert 2021 places CCL22 and CCL17 in LAMP3+ mature dendritic cells; the 2026 integrative AD analysis localises CCL22 mainly to dendritic cells and macrophages; the multi-modal AD atlas assigns CCL17 and CCL22 to mmDCs and mregDCs; and a Ccl17 reporter mouse localises the protein to dermal type 2 conventional dendritic cells. Only CCL19 has fibroblast support. This is graded CRITICAL because the contradiction is unanimous, includes the defining publication, and removes the sender for two of the three de novo members on which the de novo coverage floor rests. The programme as specified, a fibroblast sending all three chemokines to naive T cells, is refuted; a narrower CCL19-only fibroblast claim is not.",
+      "severity": "CRITICAL",
+      "source_id": "PMID:43167388",
+      "source_passage": "ion of TRM_IL13+, Treg, proliferative T (T_Prolif), cDC2_MMP12hi and Pericyte1 cells, whereas, in psoriasis, a higher proportion of pDC and cytotoxic T cells was observed (Fig. 3c). We validated these populations through assessment in another 11 lesional Xenium sections and consensus with VisUtils populations (Fig. 3d and Extended Data Fig. 8d,e). Signaling differences included an increased expression of CCL17 in AD (Fig. 3f and Extended Data Fig. 8f), which was most highly expressed by MigDCs (cDC2s) (Extended Data Fig. 8g–i). CCL17 has been reported to attract Treg cells to dendritic cells27,28, and, thus, differential CCL17 expression may contribute to the increased prevalence of Treg cells in AD (Figs. 1e and 3c,d).",
+      "verbatim_quote": "Signaling differences included an increased expression of CCL17 in AD (Fig. 3f and Extended Data Fig. 8f), which was most highly expressed by MigDCs (cDC2s) (Extended Data Fig. 8g–i).",
+      "suggested_revision": "Respecify the programme as a two-sender niche: CCL19 from F3 FRC-like perivascular fibroblasts, and CCL17 and CCL22 from MigDCs, mregDCs and macrophages co-resident in the same niche, with the fibroblast as the structural scaffold rather than the chemokine source. The decisive counter-experiment is a RNAscope or PhenoCycler triple stain of CCL17 and CCL22 transcript or protein against an F3 marker pair (CCL19 with CD74 or HLA-DRA) and a MigDC marker (LAMP3 or CCR7) in the same lesional AD and psoriasis sections, scored per cell. Also restate the receiver: the atlas's own reading of CCL17 is Treg recruitment, not naive T cell recruitment.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_010",
+          "target_source_id": "PMID:43167388",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The claim reads the microenvironment-induced programme as evidence that CCL19, CCL17 and CCL22 form a niche module with the fibroblast as sender. Co-membership of a spatial programme is not attribution to one cell type, and the same paper attributes CCL17 to MigDCs a few sentences later. The claim also rests on a declared programme assignment with no independent spatial statistic."
+        },
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/CCL19",
+          "weakness_type": "prior_recovery_as_attribution",
+          "critique_summary": "Nine directed OmniPath edges from the three ligands to the three receptors are correctly flagged PRIOR_RECOVERY, but they are the only source in the whole dossier that puts CCL17 and CCL22 in the same mechanistic sentence as the fibroblast sender. A ligand-receptor database has no cell-type resolution, so it cannot stand in for the missing attribution."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:40993240",
+          "weakness_type": "prior_recovery_as_attribution",
+          "critique_summary": "Receptor-ligand analysis suggesting F3 fibroblast to MigDC interaction is computational inference over the same prior edge set, in the same research group's paper, and the worker left it unflagged. It is not independent attribution of the sender, and notably its inferred receiver is the migrating dendritic cell, not the naive T cell the brief specifies."
+        },
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:41741455",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "Correctly marked as adverse, and it is the sharpest independent instance: the same module is recovered but CCL17 and CCL22 are assigned to mmDCs and mregDCs recruiting CCR4+ T cells. Its weight should be raised, not treated as a footnote, because it converges with the atlas's own CCL17 attribution."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "The CCR4 limb is a readout of type 2 signalling that approved drugs already address, not an independent driver. Dendritic cells secrete CCL22, CCL17 and CCL18 in response to IL-4 and IL-13, so the two chemokines sit downstream of the cytokines that dupilumab, tralokinumab and lebrikizumab block. The dependency is measured, not merely inferred: CCL17 falls during dupilumab treatment and is described as one of the most robust blood biomarkers of AD activity and severity, with the same fall reported after lebrikizumab and after ciclosporin, which is the behaviour of a severity marker rather than of a node whose removal changes the disease. Serum CCL22 likewise tracks AD activity alongside CCL17 and CXCL9. The upstream collinearity is uncontrolled throughout Phase A: every claim that reports CCL17 or CCL22 moving reports it moving as a consequence of blocking something else, and the one experiment that blocked the chemokines' own receptor instead, NCT05399368, did not improve EASI. The burden the addendum sets, to show the niche axis is not simply the downstream readout of IL-4, IL-13, IL-17, IL-23 and TSLP, is not discharged for CCL17 and CCL22. TSLP was searched in the local index and returned nothing that bears directly on fibroblast chemokine induction, which is itself a gap rather than a negative result.",
+      "severity": "MAJOR",
+      "source_id": "PMID:37685890",
+      "source_passage": "of pro-inflammatory markers. In the studies concerning MDC/CCL22 in autoimmune diseases and atopic dermatitis (AD), it shows prominent increase. For instance, MDC/CCL22 is usually overexpressed in the lesioned skin of atopic dermatitis (AD). IL-4 and IL-13 expression in Th2 cells in lesions affected by AD is more potent than unaffected Th2 cells. Dendritic cells respond to IL-4 and IL-13 by secreting MDC/CCL22 (as well as TARC/CCL17 and MIP-4/CCL18) [39]. Plasma concentrations of MDC/CCL22 and TARC/CCL17 are significantly increased in patients with AD compared to those in healthy controls, and they are associated with disease severity in AD.",
+      "verbatim_quote": "Dendritic cells respond to IL-4 and IL-13 by secreting MDC/CCL22 (as well as TARC/CCL17 and MIP-4/CCL18) [39].",
+      "suggested_revision": "Test driver versus readout directly. In human AD skin explants or an organotypic model, block IL-4Ralpha and show whether CCL17 and CCL22 fall while the spatial organisation of the T zone-like niche, scored as fibroblast to T cell adjacency, is preserved. If niche architecture survives the loss of the two chemokines, they are a readout. Reciprocally, add exogenous CCL17 and CCL22 under IL-4Ralpha blockade and test whether architecture is restored.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_007",
+          "target_source_id": "PMID:37685890",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Correctly marked adverse, but its force is understated. It is review-level text, so it should not carry a mechanism claim alone, yet it names the exact collinearity that makes the CCR4 limb uninterpretable as an independent axis."
+        },
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "PMID:42794489",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The claim concedes that CCL17 is a downstream biomarker, and the source adds that the same fall follows lebrikizumab and ciclosporin. A marker that falls under every effective therapy regardless of mechanism carries no information about whether this niche is causal. The source is also blood proteomics, with no skin or spatial measurement."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:42756293",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Beyond the sender contradiction the worker records, this source places CCL22 inside a ten-gene AD signature alongside IL17A, IFNG and IL10, which positions CCL22 as one correlated severity marker among the established axes rather than as an independent driver."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "CCL19, the one member with genuine fibroblast support, is itself downstream of two cytokine axes that already have approved drugs, so no limb of the programme is established as an independent driver. In longitudinal psoriatic skin, IL-23 blockade reduced spatial vascular expression of CCL19 and CCL21 and attenuated immune cell infiltration, which places CCL19 downstream of IL-23 in the psoriasis arm. In healthy human skin, TNF is key to sustaining CCL19 expression in perivascular fibroblasts, which places it downstream of TNF at baseline. After TNF blockade in psoriasis, CCR7 and CCL19 fall alongside clinical improvement. Three separate interventions therefore move CCL19 downwards, and none of them is directed at CCL19 or CCR7. Phase A holds no experiment in which CCL19 or CCR7 is perturbed and the niche or the disease is measured, so the directed claim rests entirely on expression, co-localisation and inference. Two of the three sources above were nevertheless left marked as supporting the mechanism although their own claim text says the opposite, which is handled in direction_corrections.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41872488",
+      "source_passage": "e and adnexal structures, our data provide a blueprint for reconstructing essential tissue units, aiding efforts for regenerative therapies and disease modeling. The PERIVASC I neighborhood provides a physical correlate for the conceptual framework of SALT. Within, we show that TNF is key to sustaining CCL19 expression in perivascular fibroblasts. Reciprocally, Perivasc Fib I may help maintain immune recruitment and residence (for example, through CCL19–CCR7 and CXCL12–CXCR4), analogous to fibroblastic reticular cells in secondary lymph nodes51. Additional anatomic site variation of immune–stromal crosstalk molecules, such as increased MHC class I/class II and CD4/CD8 in the antecubital fossa, suggests adaptive inflammatory setpoints at distinct body sites. While these may have evolved to protect more vulnerable locations, they potentially lower the threshold for chronic inflammation and",
+      "verbatim_quote": "Within, we show that TNF is key to sustaining CCL19 expression in perivascular fibroblasts.",
+      "suggested_revision": "Perform the missing forward perturbation: in human skin explants or an organotypic perivascular model, neutralise CCL19 or antagonise CCR7 directly and measure naive and central memory T cell positioning and aggregate formation, under both TNF and IL-23 stimulation. Until a CCL19-directed or CCR7-directed perturbation exists, the programme should be worded as a TNF and IL-23 dependent stromal readout, not as a driver axis.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "PMID:42208526",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Correctly marked adverse here, but the same source is marked as supporting in deep_orth_005, and the abstract-only depth means the magnitude and the per-cell-type assignment of the CCL19 fall cannot be checked. CCL19 itself was never blocked."
+        },
+        {
+          "target_claim_id": "deep_causal_005",
+          "target_source_id": "PMID:28005985",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Marked as supporting although the claim text concedes the finding is correlative and a readout of upstream cytokine blockade. A gene falling with clinical amelioration under adalimumab is consistent with any downstream marker and discriminates nothing."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:41872488",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Marked as supporting although its own text states that the named upstream driver is TNF, not IL-13, IL-17 or IL-23, and therefore that CCL19 is a readout of an established axis. The perturbation it reports acts on TNF, not on any programme member."
+        }
+      ]
+    },
+    {
+      "category": "homeostatic_overlap",
+      "description": "CCL19 is a constitutive feature of normal skin and of the lymph node T zone, so a CCL19-directed or CCR7-directed hypothesis carries an on-target, off-disease liability that Phase A never addresses. The healthy comparator set names CCL19 in the healthy small_blood_vessel niche, whose cell types include F3_fibroblast FRC-like and F2/3_perivascular, that is the same sender cell in healthy tissue. The 2026 human skin anatomy atlas localises CCL19+ perivascular fibroblasts near vasculature in normal skin, shows that TNF sustains their CCL19, and states that these fibroblasts may help maintain immune recruitment and residence through CCL19-CCR7 and CXCL12-CXCR4, analogous to fibroblastic reticular cells in secondary lymph nodes. That analogy is the liability in one sentence: the axis proposed as the disease target is the same axis that builds and maintains the T cell zone of every secondary lymphoid organ, where CCL19-CCR7 governs naive T cell and maturing dendritic cell entry and positioning. Two consequences follow that the dossier does not cost. First, in skin, blocking CCL19 or CCR7 would act on a homeostatic perivascular structure that the article's own healthy niche map places in normal tissue, with unknown effect on skin-associated lymphoid tissue and on immune surveillance. Second, systemically, CCR7 blockade would be expected to impair naive T cell recruitment to lymph nodes and thus adaptive priming, an immunosuppressive liability of a different order from the type 2 blockade that current AD therapy achieves. Phase A's own HPA claim reinforces this by reporting CCL19 as tissue enriched in lymphoid tissue. No source in the dossier reports a lesional versus healthy quantitative contrast in CCL19 that would establish a therapeutic window.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41872488",
+      "source_passage": "e and adnexal structures, our data provide a blueprint for reconstructing essential tissue units, aiding efforts for regenerative therapies and disease modeling. The PERIVASC I neighborhood provides a physical correlate for the conceptual framework of SALT. Within, we show that TNF is key to sustaining CCL19 expression in perivascular fibroblasts. Reciprocally, Perivasc Fib I may help maintain immune recruitment and residence (for example, through CCL19–CCR7 and CXCL12–CXCR4), analogous to fibroblastic reticular cells in secondary lymph nodes51. Additional anatomic site variation of immune–stromal crosstalk molecules, such as increased MHC class I/class II and CD4/CD8 in the antecubital fossa, suggests adaptive inflammatory setpoints at distinct body sites. While these may have evolved to protect more vulnerable locations, they potentially lower the threshold for chronic inflammation and",
+      "verbatim_quote": "Reciprocally, Perivasc Fib I may help maintain immune recruitment and residence (for example, through CCL19–CCR7 and CXCL12–CXCR4), analogous to fibroblastic reticular cells in secondary lymph nodes51.",
+      "suggested_revision": "Require a therapeutic window before any CCL19-directed or CCR7-directed framing: quantify CCL19 transcript and protein per F3 fibroblast in matched healthy, non-lesional and lesional skin from the same donors, and report the lesional to healthy ratio. Pair that with an explicit statement of the lymph node liability, and prefer a local, skin-restricted intervention to a systemic one. Where a CCR7 agent is contemplated, prespecify vaccine response and naive T cell counts as safety readouts.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:41872488",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Marked as supporting although the claim's own text states that CCL19 is not disease-specific. A disease-niche hypothesis cannot draw support from a source whose point is that the same expression is sustained in homeostatic skin; it is the clearest on-target, off-disease signal in the dossier."
+        },
+        {
+          "target_claim_id": "deep_orth_008",
+          "target_source_id": "HPA:ENSG00000172724",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Read as compatible with a perivascular chemokine source, but tissue enrichment in lymphoid tissue is equally a statement that the dominant physiological site of CCL19 is the lymph node, which is where a systemic block would act hardest. The claim does not carry that implication through."
+        },
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:40993240",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The F3 FRC-like fibroblast is defined and predicted to maintain the superficial perivascular immune niche across 23 skin diseases including healthy comparison, so the cell and its CCL19 are not a property of atopic dermatitis or psoriasis. The source is also from the same research group as the defining atlas, which deep_orth_004 concedes but deep_lit_001 and deep_causal_001 do not."
+        }
+      ]
+    },
+    {
+      "category": "replication_failure",
+      "description": "The module replicates only in part, only in one disease, and only with a different sender and a different receiver. The single independent recovery is the 2026 multi-modal AD skin atlas, which finds a lesional community of CCL19+IL4I1+ fibroblasts, mmDCs or mregDCs and IL13+/IL22+/IL26+ T cells, and Visium spots co-expressing CCL17, CCL19 and CCL22 with IL13. Three qualifications gut the replication as support for this programme as specified. First, it was recovered by sample-level co-abundance correlation and by 55 micrometre Visium spots, not by a spatial niche method, and a 55 micrometre spot contains many cells, so spot-level co-expression cannot separate a fibroblast source from a dendritic cell source. Second, the same paper assigns CCL17 and CCL22 to mmDCs and mregDCs, and its receiver is a CCR4+ Th2A-like effector T cell population, not the naive T cell this brief names, so the replication contradicts the sender for two ligands and the receiver for the module. Third, it is atopic dermatitis only. This niche is claimed in both lesional AD and psoriasis, and the dossier contains no independent dataset recovering the three-chemokine module in psoriasis: the psoriasis evidence is CCL19 and CCL21 falling under IL-23 blockade, at abstract depth, with no mention of CCL17 or CCL22. The older psoriasis literature is also split, with one study reporting that most DC-Lamp+ mature dendritic cells in chronically inflamed skin were negative for CCL19 and surrounded by CCR7-negative memory T cells, which is the opposite of a lymph node-like T zone. The addendum is explicit that every value under aggregate_statistics is a declared input field carrying no evidential weight, so no spatial gate can be cited in the module's favour.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41741455",
+      "source_passage": "lular positive feedback loops that might contribute to its formation, stability, and maintenance. Previous work reported the perivascular localization of CCL19⁺ fibroblasts8,82 and immune infiltrate enriched in DCs and T cells in the upper dermis83,84, supporting the hypothesis that these community 1 cell types may be interacting in the AD dermis. At the core of community 1, cycling FOShi and IL13+/IL22+/IL26+ T cells may be both recruited via CCR4-CCL17/CCL22 and activated via IL15 by mmDCs/mregDCs. IL13+/IL22+/IL26+ T cell profiles resembled those of Th2A cells, a proallergic Th2 cell type previously reported across multiple allergic diseases12,85, and of disease-associated T cells in eosinophilic esophagitis86 and asthma87, suggesting a common pathogenic state across type 2 diseases.",
+      "verbatim_quote": "At the core of community 1, cycling FOShi and IL13+/IL22+/IL26+ T cells may be both recruited via CCR4-CCL17/CCL22 and activated via IL15 by mmDCs/mregDCs.",
+      "suggested_revision": "Restrict the replicated claim to what the independent data support: a CCL19+ fibroblast, dendritic cell and effector type 2 T cell community in lesional atopic dermatitis, with dendritic cells as the CCL17 and CCL22 source. Before the psoriasis arm is asserted, run the equivalent test in an independent psoriasis spatial dataset: ask whether CCL19, CCL17 and CCL22 recur as one spatially co-located unit, at single-cell rather than spot resolution, and whether naive T cells rather than effector memory T cells are the local receiver. A leave-one-donor-out sign-consistency test on the module, run in that independent dataset, is the minimum replication standard.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:41741455",
+          "weakness_type": "resolution_mismatch",
+          "critique_summary": "Spot-level co-expression of CCL17, CCL19 and CCL22 with IL13 in 55 micrometre Visium spots is offered as spatial recurrence of the three-chemokine signature. At that resolution a spot holds a fibroblast and a dendritic cell together, so the observation is consistent with the dendritic cell sender the same paper proposes and cannot support the fibroblast sender."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:41741455",
+          "weakness_type": "method_mismatch_for_replication",
+          "critique_summary": "The worker itself notes the community was recovered by sample-level co-abundance rather than by the Steele spatial niche method. Correlated cell fractions across samples are a weak surrogate for spatial co-location, and the claim is atopic dermatitis only, so it does not replicate the psoriasis half of the hypothesis."
+        },
+        {
+          "target_claim_id": "deep_orth_005",
+          "target_source_id": "PMID:42208526",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Offered as the psoriasis arm of the module recurring, yet the claim's own text concedes the CCL19 signal is downstream of IL-23 and that the abstract mentions neither CCL17 nor CCL22. It is therefore not a replication of the module, and the same source is marked adverse in deep_causal_003."
+        },
+        {
+          "target_claim_id": "deep_lit_012",
+          "target_source_id": "PMID:12474232",
+          "weakness_type": "evidence_of_opposite_direction",
+          "critique_summary": "Correctly marked adverse. Its weight should be raised because it is the only source that directly tests the lymph node-like T zone reading in chronically inflamed human skin and finds against it, with mature dendritic cells negative for CCL19 among CCR7-negative memory T cells. It also bears on the receiver: skin-resident T cells here are not naive."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_lit_003": "Its own text states that TNF sustains CCL19 in perivascular fibroblasts of homeostatic skin and that CCL19 is therefore not disease-specific, which argues against a disease-niche programme rather than for it.",
+    "deep_lit_014": "Its own text concedes that improvements were numerical only and reached significance only after dosing ended, and that the subsequent phase 2 was terminated; the now-posted phase 2 primary endpoint favours placebo over all three doses.",
+    "deep_causal_002": "Its own text states that the named upstream driver is TNF rather than IL-13, IL-17 or IL-23, and concludes that CCL19 is a readout of an established axis, which contradicts a driver reading.",
+    "deep_causal_005": "Its own text states that the finding is correlative and a readout of upstream TNF blockade rather than a CCL19 perturbation, so it cannot support a directed CCL19 to CCR7 mechanism.",
+    "deep_causal_010": "The human perturbation it reports is superseded by the same molecule's phase 2 in the same indication, NCT05399368, whose posted primary endpoint is worse on every RPT193 dose than on placebo, in dose order.",
+    "deep_orth_005": "Its own text states that the CCL19 signal is downstream of IL-23 and that the abstract does not mention CCL17 or CCL22, and the same source is marked as adverse in deep_causal_003, so it is counted in both directions across files.",
+    "deep_orth_006": "Its own text states that CCL19 co-stains dendritic cells and T cells rather than fibroblasts, which contradicts the specified F3 FRC-like fibroblast sender."
+  },
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "t_zone_like_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "ClinicalTrials.gov API v2 query.id=NCT05399368, full record including resultsSection (outcomeMeasuresModule, adverseEventsModule)",
+      "CT.gov v2 query.intr=RPT193 | CCR4 | mogamulizumab | CCL17 | CCL22 | CCL19 | CCR7 | CCR8, query.cond='atopic dermatitis OR psoriasis OR eczema', filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "CT.gov v2 all conditions, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED, query.intr=mogamulizumab | CCR7 | 'CCR4 antagonist'",
+      "CT.gov v2 query.id=NCT05935332 (RPT193 asthma, same FDA hold)",
+      "passages.py search 'CCL19 lymph node fibroblastic reticular cell stroma homeostasis'",
+      "passages.py search 'CCR7 knockout lymph node T cell zone impaired'",
+      "passages.py search 'mogamulizumab associated rash skin adverse event'",
+      "passages.py search 'CCL17 CCL22 produced by dendritic cells not fibroblasts'",
+      "passages.py search 'dupilumab reduces CCL17 TARC biomarker'",
+      "passages.py search 'TSLP induces dendritic cell CCL17 CCL22 OX40L'",
+      "passages.py search 'IL-17 fibroblast chemokine induction psoriasis'",
+      "passages.py search 'CCL19 produced by dendritic cells psoriasis lymphatic tissue'",
+      "passages.py search 'Perivasc Fib maintain immune recruitment analogous fibroblastic reticular cells secondary lymph nodes'",
+      "passages.py search 'increased expression of CCL17 in AD most highly expressed by MigDC'",
+      "passages.py search 'community 1 recruited via CCR4-CCL17/CCL22 activated via IL15 mregDC'",
+      "passages.py search 'CCL22 upregulated AD samples mainly localized dendritic cells macrophages'",
+      "passages.py search 'reduction in CCL17 TARC during dupilumab treatment robust blood biomarker'"
+    ],
+    "challenges_returned": 7,
+    "claims_rejected_by_self": 0,
+    "notes": "Four required falsification dimensions all covered. Two CRITICAL challenges, each independently sufficient and argued as such: the posted primary endpoint of NCT05399368 (placebo better than all three doses, in dose order, n=229) and the unanimous contradiction of the fibroblast sender for CCL17 and CCL22. No clinical mortality was found anywhere in the sweep: the posted RPT193 phase 2 records zero deaths in all four arms, and no stopped trial in the class sweep reports a death. Gaps: TSLP returned nothing in the local index bearing on fibroblast chemokine induction, so the TSLP competing-driver limb is unscreened rather than cleared; mogamulizumab-associated rash is well known in the dermatology literature but no indexed source supports a quote, so it is argued only from the registry record and the single psoriasis recurrence case; no independent psoriasis dataset recovering the three-chemokine module was found; no CCL19-directed or CCR7-directed perturbation exists in either disease, so the CCL19 limb is untested rather than refuted. CCR8 has no retrieved evidence of any kind in skin, so the third receptor of the brief is unsupported."
+  }
+}
