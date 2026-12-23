@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>NicheCompass portfolio of 25 programmes</title>
+<meta name="claude:search" content="__SEARCH_META__">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --page: #f9f9f9; --surface: #ffffff; --surface-2: #f2f3f3; --ink: #191919; --ink-2: #666666; --ink-3: #8a8a8a;
+  --grid: #e7e7e7; --axis: #c2c2c2; --line: #dedfe0;
+  --link: #0e5ec0; --focus: #33454f; --sand: #efebe1; --sand-line: #d9d1bd; --amber-ink: #8e5420;
+  --support: #257de0; --against: #f47230;
+  --good: #0aac23; --warn: #fbb315; --serious: #f18a59; --crit: #dc3c3d;
+  --h0: #eef5fd; --h1: #cce3fd; --h2: #8ebdf5; --h3: #2f6fc4; --h4: #0e3d7e;
+  --ht0: #191919; --ht1: #191919; --ht2: #191919; --ht3: #ffffff; --ht4: #ffffff;
+  --dn: #efefef; --dnt: #191919;
+  --ds1: #cce3fd; --ds2: #8ebdf5; --ds3: #2f6fc4; --dst1: #191919; --dst2: #191919; --dst3: #ffffff;
+  --da1: #fde0d0; --da2: #f7a77c; --da3: #c2490a; --dat1: #191919; --dat2: #191919; --dat3: #ffffff;
+  --shadow: 0 1px 2px rgba(25, 25, 25, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0b0b0b; --surface: #191919; --surface-2: #222324; --ink: #efefef; --ink-2: #9c9c9c; --ink-3: #7a7a7a;
+    --grid: #303030; --axis: #474747; --line: #333536;
+    --link: #6fb0f5; --focus: #c9d5db; --sand: #2d2a24; --sand-line: #4a4436; --amber-ink: #e3a460;
+    --support: #338ced; --against: #e76624;
+    --h0: #1b2a3b; --h1: #24476f; --h2: #2f6aa8; --h3: #7fb4f3; --h4: #b9d8fb;
+    --ht0: #efefef; --ht1: #efefef; --ht2: #efefef; --ht3: #0b0b0b; --ht4: #0b0b0b;
+    --dn: #383838; --dnt: #efefef;
+    --ds1: #24476f; --ds2: #2f6aa8; --ds3: #9cc9fa; --dst1: #efefef; --dst2: #efefef; --dst3: #0b0b0b;
+    --da1: #5a3220; --da2: #a8501f; --da3: #f7b08a; --dat1: #efefef; --dat2: #efefef; --dat3: #0b0b0b;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0b0b0b; --surface: #191919; --surface-2: #222324; --ink: #efefef; --ink-2: #9c9c9c; --ink-3: #7a7a7a;
+  --grid: #303030; --axis: #474747; --line: #333536;
+  --link: #6fb0f5; --focus: #c9d5db; --sand: #2d2a24; --sand-line: #4a4436; --amber-ink: #e3a460;
+  --support: #338ced; --against: #e76624;
+  --h0: #1b2a3b; --h1: #24476f; --h2: #2f6aa8; --h3: #7fb4f3; --h4: #b9d8fb;
+  --ht0: #efefef; --ht1: #efefef; --ht2: #efefef; --ht3: #0b0b0b; --ht4: #0b0b0b;
+  --dn: #383838; --dnt: #efefef;
+  --ds1: #24476f; --ds2: #2f6aa8; --ds3: #9cc9fa; --dst1: #efefef; --dst2: #efefef; --dst3: #0b0b0b;
+  --da1: #5a3220; --da2: #a8501f; --da3: #f7b08a; --dat1: #efefef; --dat2: #efefef; --dat3: #0b0b0b;
+  --shadow: none;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 56px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 15px/1.55 var(--sans); -webkit-text-size-adjust: 100%; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--surface); padding: 8px 12px; z-index: 20; }
+.skip:focus { left: 8px; top: 8px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.mono { font-family: var(--mono); font-size: 0.8125rem; }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.8125rem; }
+
+/* header and navigation */
+.top { padding: 26px 0 18px; }
+.kicker { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 500; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 8px 0 10px; font-weight: 600; letter-spacing: -0.01em; }
+.lede { max-width: 70ch; margin: 0; color: var(--ink-2); font-size: 1rem; }
+.toprow { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; padding: 5px 12px; font-size: 0.8125rem; cursor: pointer; color: var(--ink-2); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+nav.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--page) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); }
+nav.toc .wrap { display: flex; gap: 4px 18px; overflow-x: auto; padding-top: 9px; padding-bottom: 9px; white-space: nowrap; }
+nav.toc a { color: var(--ink-2); text-decoration: none; font-size: 0.8125rem; font-weight: 500; }
+nav.toc a:hover { color: var(--ink); text-decoration: underline; }
+
+/* blocks */
+section.block { margin: 44px 0 0; }
+.fig-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: flex-start; margin-bottom: 14px; }
+.fig-head h2 { margin: 0; font-size: 1.25rem; line-height: 1.3; font-weight: 600; max-width: 62ch; }
+.fig-num { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 500; display: block; margin-bottom: 3px; }
+.sub { color: var(--ink-2); margin: 4px 0 0; max-width: 78ch; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 12px; font-size: 0.8125rem; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--axis); }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; box-shadow: var(--shadow); }
+.cols2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.cols-mx { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 960px) { .cols2, .cols-mx { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 1.6rem; } }
+.card h3 { margin: 0 0 4px; font-size: 0.9375rem; font-weight: 600; }
+.card .sub { font-size: 0.8125rem; margin-bottom: 12px; }
+.prose p { margin: 0 0 12px; max-width: 78ch; }
+.prose p:last-child { margin-bottom: 0; }
+.note { border-left: 3px solid var(--amber-ink); background: var(--sand); padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 0.875rem; max-width: 80ch; }
+.note + .note { margin-top: 10px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat b { display: block; font-size: 1.75rem; line-height: 1.1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.8125rem; color: var(--ink-2); }
+
+/* chips and tags */
+.chip { --c: var(--ink-2); display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px 1px 7px; border-radius: 999px; border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 15%, var(--surface)); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; line-height: 1.6; }
+.chip svg { stroke: var(--c); flex: none; }
+.v-PROMOTE { --c: var(--good); } .v-REVISE { --c: var(--warn); } .v-REJECT { --c: var(--crit); }
+.s-CRITICAL { --c: var(--crit); } .s-MAJOR { --c: var(--serious); } .s-MINOR { --c: var(--ink-3); }
+.d-for { --c: var(--support); } .d-against { --c: var(--against); }
+.tag { display: inline-block; padding: 0 7px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); font-size: 0.75rem; color: var(--ink-2); line-height: 1.6; white-space: nowrap; }
+.tag.gene { font-family: var(--mono); color: var(--ink); }
+.ic { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; }
+
+/* figure 1 */
+.vrow { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 7.4rem; gap: 12px; align-items: center; margin: 10px 0; }
+@media (max-width: 600px) { .vrow { grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 16px 0; } }
+.vrow .lab { font-size: 0.875rem; font-weight: 500; }
+.vrow .lab small { display: block; color: var(--ink-2); font-weight: 400; }
+.vbar { display: flex; gap: 2px; height: 30px; }
+.vseg { min-width: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; border-radius: 0 4px 4px 0; cursor: default; }
+.vseg:first-child { border-radius: 0; }
+.seg-depth { background: var(--warn); color: #191919; }
+.seg-major { background: repeating-linear-gradient(135deg, var(--warn) 0 3px, color-mix(in srgb, var(--warn) 30%, var(--surface)) 3px 6px); color: #191919; }
+.seg-major span { background: var(--warn); color: #191919; padding: 0 6px; border-radius: 3px; }
+.seg-crit { background: var(--crit); color: #ffffff; }
+.vrow .zero { white-space: nowrap; font-size: 0.8125rem; color: var(--ink-2); display: flex; align-items: center; gap: 5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.8125rem; color: var(--ink-2); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid transparent; }
+.legend i.hollow { background: var(--surface); border: 2px solid var(--support); border-radius: 50%; width: 11px; height: 11px; }
+.legend i.solid { background: var(--support); border-radius: 50%; width: 11px; height: 11px; }
+.legend i.depth { background: var(--warn); } .legend i.major { background: repeating-linear-gradient(135deg, var(--warn) 0 3px, color-mix(in srgb, var(--warn) 30%, var(--surface)) 3px 6px); }
+.legend i.crit { background: var(--crit); } .legend i.pro { border-color: var(--good); }
+#wealth { width: 100%; }
+#wealth svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ax text { fill: var(--ink-2); font: 400 11px var(--sans); }
+.ax .grid { stroke: var(--grid); stroke-width: 1; }
+.ax .axis { stroke: var(--axis); stroke-width: 1; }
+.mark { cursor: pointer; }
+
+/* figure 2 */
+.rank { --cols: 1.6rem minmax(9rem, 13.5rem) minmax(11rem, 1fr) 8rem 7.4rem; overflow-x: auto; }
+.rhead, .rrow { display: grid; grid-template-columns: var(--cols); gap: 0 12px; align-items: center; min-width: 640px; }
+.rhead { font-size: 0.75rem; color: var(--ink-2); font-weight: 500; padding: 0 10px 6px; border-bottom: 1px solid var(--line); }
+.rhead .floorlab { position: relative; height: 1.2em; }
+.rhead .floorlab span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.rrow { width: 100%; height: 35px; padding: 0 10px; border: 0; border-bottom: 1px solid var(--grid); background: transparent; text-align: left; cursor: pointer; }
+.rrow:hover { background: var(--surface-2); }
+.rrow.sel { background: color-mix(in srgb, var(--focus) 10%, var(--surface)); box-shadow: inset 3px 0 0 var(--focus); }
+table.t tr.sel > * { background: color-mix(in srgb, var(--focus) 10%, var(--surface)); }
+table.t tr.sel > :first-child { box-shadow: inset 3px 0 0 var(--focus); }
+.rrow .rk { color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 0.8125rem; }
+.rrow .rp { font-size: 0.875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rrow .rp b { font-family: var(--mono); font-weight: 500; margin-right: 6px; }
+.rrow .rp small { color: var(--ink-2); margin-left: 8px; font-size: 0.75rem; }
+.rb { position: relative; height: 35px; }
+.rb .bar { position: absolute; left: 0; top: 9px; height: 16px; background: var(--support); border-radius: 0 4px 4px 0; min-width: 2px; }
+.rb .val { position: absolute; top: 7px; font-size: 0.8125rem; font-variant-numeric: tabular-nums; font-weight: 500; }
+.rb .floor { position: absolute; top: 0; bottom: 0; width: 0; background: repeating-linear-gradient(to bottom, var(--ink-2) 0 4px, transparent 4px 7px); width: 1.5px; margin-left: -0.75px; }
+.rm { position: relative; height: 35px; display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.rm .mbar { height: 8px; background: var(--ink-3); border-radius: 0 3px 3px 0; min-width: 2px; opacity: 0.75; }
+.rm .cflag { color: var(--crit); display: inline-flex; }
+.rv { display: flex; align-items: center; }
+
+/* inspector */
+.inspector { margin-top: 22px; }
+.ihead { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.ihead h3 { margin: 0; font-size: 1.125rem; }
+.ihead select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); max-width: 100%; }
+.reason { margin: 8px 0 0; max-width: 90ch; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 22px; margin: 16px 0; }
+.facts div { font-size: 0.875rem; }
+.facts dt { font-size: 0.75rem; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; }
+.facts dd { margin: 2px 0 0; }
+.facts dl { margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.mech { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--svg-fafaf8); max-width: 1120px; }
+details.mechbox { margin: 4px 0 16px; }
+details.mechbox > summary { cursor: pointer; font-weight: 600; font-size: 0.9375rem; margin-bottom: 8px; }
+.mech svg { display: block; width: 100%; height: auto; }
+.mech-cap { font-size: 0.75rem; color: var(--ink-2); margin: 6px 2px 0; }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 12px; overflow-x: auto; }
+.tabs button { border: 0; background: transparent; padding: 8px 14px; cursor: pointer; font-size: 0.875rem; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--focus); font-weight: 600; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; align-items: center; }
+.filters .grp { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.filters .grp > span { font-size: 0.75rem; color: var(--ink-2); margin-right: 2px; }
+.pill { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 1px 10px; font-size: 0.75rem; cursor: pointer; }
+.pill[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.colist { columns: 2 380px; column-gap: 14px; }
+.colist > .claim { break-inside: avoid; }
+.claim { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; background: var(--surface); }
+.claim.against { border-left: 3px solid var(--against); }
+.claim.for { border-left: 3px solid var(--support); }
+.claim .meta { display: flex; flex-wrap: wrap; gap: 5px 6px; align-items: center; margin-bottom: 5px; }
+.claim h4 { margin: 0 0 3px; font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+.claim p { margin: 0 0 6px; font-size: 0.875rem; }
+blockquote.q { margin: 6px 0; padding: 6px 10px; background: var(--sand); border-left: 3px solid var(--sand-line); font-size: 0.8125rem; border-radius: 0 6px 6px 0; overflow-wrap: anywhere; }
+blockquote.q::before { content: "\201C"; } blockquote.q::after { content: "\201D"; }
+.exact { font-size: 0.75rem; color: var(--ink-2); display: inline-flex; align-items: center; gap: 4px; }
+.exact svg { stroke: var(--good); }
+details.ctx summary { cursor: pointer; font-size: 0.75rem; color: var(--ink-2); }
+#ipanel p, .reason, .fix { overflow-wrap: anywhere; }
+details.ctx p { font-size: 0.8125rem; margin: 6px 0 0; color: var(--ink-2); overflow-wrap: anywhere; }
+details.ctx mark { background: color-mix(in srgb, var(--warn) 35%, var(--surface)); color: var(--ink); padding: 0 1px; }
+.weak { margin: 6px 0 0; padding: 6px 10px; border: 1px dashed var(--axis); border-radius: 6px; font-size: 0.8125rem; }
+.weak div + div { margin-top: 4px; }
+.fix { font-size: 0.8125rem; margin-top: 6px; color: var(--ink-2); }
+.fix b { color: var(--ink); font-weight: 600; }
+
+/* tables and matrices */
+.tablewrap { overflow-x: auto; }
+table.t, table.mx { border-collapse: collapse; width: 100%; font-size: 0.8125rem; }
+table.t th, table.t td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+table.t th.nw { white-space: nowrap; }
+table.t th { font-weight: 500; color: var(--ink-2); font-size: 0.75rem; position: sticky; top: 0; background: var(--surface); }
+table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.t td.nw { white-space: nowrap; }
+table.mx { border-spacing: 2px; border-collapse: separate; }
+table.mx th { font-weight: 500; font-size: 0.75rem; color: var(--ink-2); text-align: center; padding: 4px 6px; vertical-align: bottom; }
+table.mx th.rowh, table.mx td.rowh { text-align: left; white-space: nowrap; padding: 0 8px; background: var(--surface); position: sticky; left: 0; z-index: 1; }
+table.mx td { height: 26px; min-width: 52px; text-align: center; font-size: 0.8125rem; font-variant-numeric: tabular-nums; border-radius: 4px; font-weight: 500; }
+table.mx td.rowh button { border: 0; background: none; padding: 0; cursor: pointer; font-size: 0.8125rem; text-align: left; }
+table.mx td.rowh button:hover { text-decoration: underline; }
+table.mx td.rowh b { font-family: var(--mono); font-weight: 500; margin-right: 6px; }
+table.mx tr.sel td.rowh { box-shadow: inset 3px 0 0 var(--focus); background: color-mix(in srgb, var(--focus) 10%, var(--surface)); }
+.h0 { background: var(--h0); color: var(--ht0); } .h1 { background: var(--h1); color: var(--ht1); } .h2 { background: var(--h2); color: var(--ht2); }
+.h3 { background: var(--h3); color: var(--ht3); } .h4 { background: var(--h4); color: var(--ht4); }
+.dn { background: var(--dn); color: var(--dnt); }
+.ds1 { background: var(--ds1); color: var(--dst1); } .ds2 { background: var(--ds2); color: var(--dst2); } .ds3 { background: var(--ds3); color: var(--dst3); }
+.da1 { background: var(--da1); color: var(--dat1); } .da2 { background: var(--da2); color: var(--dat2); } .da3 { background: var(--da3); color: var(--dat3); }
+.gap { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--grid) 4px 5px); color: var(--ink-2); }
+.gap span { background: var(--surface); padding: 0 6px; border-radius: 3px; }
+.critcell { outline: 2px solid var(--crit); outline-offset: -2px; }
+.critcell .ic { stroke: var(--crit); width: 12px; height: 12px; margin-left: 3px; }
+.scale { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 10px 0 0; font-size: 0.75rem; color: var(--ink-2); }
+.scale i { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 20px; border-radius: 4px; font-style: normal; font-weight: 500; padding: 0 5px; }
+.hbars { display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr); gap: 7px 12px; align-items: center; font-size: 0.8125rem; }
+.hbars .b { position: relative; height: 16px; }
+.hbars .b i { position: absolute; left: 0; top: 0; height: 16px; background: var(--support); border-radius: 0 4px 4px 0; min-width: 2px; }
+.hbars .b em { position: absolute; top: -1px; font-style: normal; font-variant-numeric: tabular-nums; font-weight: 500; }
+.grid25 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.crate { border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--surface); text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.crate.ok { border-color: var(--good); }
+.crate .l { font-size: 0.75rem; color: var(--ink-2); line-height: 1.25; min-height: 2.5em; overflow: hidden; overflow-wrap: anywhere; }
+.crate .n { display: flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 0.8125rem; }
+.crate .n svg { stroke: var(--good); }
+.crate.bad .n svg { stroke: var(--crit); } .crate.bad { border-color: var(--crit); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--surface-2); }
+.tile b { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.tile span { font-size: 0.75rem; color: var(--ink-2); }
+.events { margin: 10px 0 0; padding: 0; list-style: none; font-size: 0.8125rem; color: var(--ink-2); }
+.events li { margin-bottom: 5px; }
+.tabs.small button { padding: 5px 12px; font-size: 0.8125rem; }
+.hint { font-size: 0.8125rem; color: var(--ink-2); margin: 8px 0 0; }
+footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.8125rem; }
+
+#tip { position: fixed; z-index: 50; pointer-events: none; max-width: 340px; background: var(--ink); color: var(--surface); border-radius: 8px; padding: 8px 11px; font-size: 0.8125rem; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
+#tip[hidden] { display: none; }
+#tip .lead { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#tip .lab { opacity: 0.85; margin-bottom: 4px; }
+#tip .row { display: flex; justify-content: space-between; gap: 14px; }
+#tip .row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/*__SVG_CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="wrap toprow">
+    <div>
+      <div class="kicker">Tier 2 audited architecture · revision 0 · sealed specifications</div>
+      <h1>Portfolio of 25 spatial gene programmes</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <div class="seg" role="group" aria-label="Colour theme" id="themeSeg">
+      <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#summary">Summary</a><a href="#fig1">1 Verdicts</a><a href="#fig2">2 Ranking and inspector</a><a href="#fig3">3 Orthogonal evidence</a><a href="#fig4">4 Clinical risk</a><a href="#fig5">5 Audit trail</a><a href="#limits">Limits</a>
+  </div>
+</nav>
+<main id="main" class="wrap">
+  <section class="block" id="summary" aria-labelledby="sumh">
+    <div class="fig-head"><div><span class="fig-num">Executive summary</span><h2 id="sumh">No programme was promoted at revision 0, and the reasons are structural as well as evidential</h2></div></div>
+    <div class="prose card" id="exec"></div>
+    <div class="stats" id="stats"></div>
+    <div class="card"><h3>Closest to a revision cycle</h3><p class="sub">The programmes that clear the depth floor and carry no CRITICAL finding. The lead objection is the first one listed by the cross-examiner.</p><div class="tablewrap" id="closest"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Why programmes were rejected</h3><p class="sub">Each rejection rests on one verified CRITICAL challenge. The quotation is an exact substring of the cited source.</p><div id="rejected"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Registry records behind the clinical objections</h3><p class="sub">A selection of the ClinicalTrials.gov records cited in challenges, chosen because the registry's own wording gives a termination, futility or safety reason. They test the drug class that acts on the programme's axis, not the programme itself. Figure 4 lists all of them.</p><div class="tablewrap" id="featured"></div></div>
+  </section>
+
+  <section class="block" id="fig1" aria-labelledby="f1h">
+    <div class="fig-head"><div><span class="fig-num">Figure 1</span><h2 id="f1h"></h2><p class="sub" id="f1s"></p></div><button class="btn" type="button" id="f1t" aria-pressed="false">Table view</button></div>
+    <div class="cols2" id="f1c">
+      <div class="card"><h3>Adjudication by tissue</h3><p class="sub">Programmes per verdict, with the rule that fired first.</p><div id="vbars"></div><div class="legend" id="vlegend"></div></div>
+      <div class="card"><h3>Online false discovery rate ledger</h3><p class="sub" id="wsub"></p><div id="wealth"></div><div class="legend" id="wlegend"></div></div>
+    </div>
+    <div class="cols2 hidden" id="f1tab"><div class="card"><div class="tablewrap" id="f1tab1"></div></div><div class="card"><div class="tablewrap" id="f1tab2"></div></div></div>
+  </section>
+
+  <section class="block" id="fig2" aria-labelledby="f2h">
+    <div class="fig-head"><div><span class="fig-num">Figure 2</span><h2 id="f2h"></h2><p class="sub" id="f2s"></p></div><button class="btn" type="button" id="f2t" aria-pressed="false">Table view</button></div>
+    <div class="card"><div class="rank" id="rank"></div><div class="tablewrap hidden" id="f2tab"></div>
+      <p class="hint">Select a programme to read its mechanism figure, verbatim quotations, challenges and audit record below.</p></div>
+    <div class="card inspector" id="inspector" aria-live="polite"></div>
+  </section>
+
+  <section class="block" id="fig3" aria-labelledby="f3h">
+    <div class="fig-head"><div><span class="fig-num">Figure 3</span><h2 id="f3h"></h2><p class="sub" id="f3s"></p></div><button class="btn" type="button" id="f3t" aria-pressed="false">Table view</button></div>
+    <div class="card"><div class="tablewrap" id="f3c"></div><div class="scale" id="f3scale"></div><div class="tablewrap hidden" id="f3tab"></div></div>
+    <div class="card" style="margin-top:14px" id="sharedcard"><h3>Orthogonal papers cited by three or more programmes</h3><p class="sub">The same atlas or proteomics paper can corroborate several programmes at once, which the corroboration gate counts separately each time.</p><div class="tablewrap" id="shared"></div></div>
+  </section>
+
+  <section class="block" id="fig4" aria-labelledby="f4h">
+    <div class="fig-head"><div><span class="fig-num">Figure 4</span><h2 id="f4h"></h2><p class="sub" id="f4s"></p></div><button class="btn" type="button" id="f4t" aria-pressed="false">Table view</button></div>
+    <div class="cols-mx">
+      <div class="card"><h3>Challenges per programme and category</h3><p class="sub" id="f4msub"></p><div class="tablewrap" id="f4c"></div><div class="scale" id="f4scale"></div><div class="tablewrap hidden" id="f4tab"></div></div>
+      <div class="card"><h3>What the cross-examiner found weak</h3><p class="sub">Weakness types attached to individual claims, grouped into families. One claim can carry several.</p><div class="hbars" id="weak"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>ClinicalTrials.gov records</h3><p class="sub" id="trialsub"></p>
+      <div class="tabs small" role="tablist" aria-label="Registry records" id="trialtabs"><button type="button" role="tab" aria-selected="true" data-k="cited">Cited in a challenge</button><button type="button" role="tab" aria-selected="false" data-k="all">All matched records</button></div>
+      <div class="filters" id="trialfilter"></div><div class="tablewrap" id="trials"></div></div>
+  </section>
+
+  <section class="block" id="fig5" aria-labelledby="f5h">
+    <div class="fig-head"><div><span class="fig-num">Figure 5</span><h2 id="f5h"></h2><p class="sub" id="f5s"></p></div><button class="btn" type="button" id="f5t" aria-pressed="false">Table view</button></div>
+    <div class="cols2">
+      <div class="card"><h3>Who researched what</h3><p class="sub" id="f5asub"></p><div class="tablewrap" id="f5a"></div><div class="scale" id="f5ascale"></div></div>
+      <div style="display:grid;gap:14px;align-content:start">
+        <div class="card"><h3>Retraction and quotation gates</h3><p class="sub" id="gsub"></p><div class="tiles" id="gate"></div></div>
+        <div class="card"><h3>RO-Crate integrity</h3><p class="sub" id="csub"></p><div class="grid25" id="crates"></div></div>
+        <div class="card"><h3>Measured worker cost</h3><p class="sub" id="costsub"></p><div class="hbars" id="cost"></div><div class="tablewrap" id="events" style="margin-top:12px"></div></div>
+      </div>
+    </div>
+    <div class="card hidden" id="f5tab" style="margin-top:14px"><div class="tablewrap" id="f5tabin"></div></div>
+  </section>
+
+  <section class="block" id="limits" aria-labelledby="lh">
+    <div class="fig-head"><div><span class="fig-num">Limits</span><h2 id="lh">What these verdicts do not establish</h2></div></div>
+    <div class="card prose" id="limitsbody"></div>
+  </section>
+  <footer id="foot"></footer>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+
+<script type="application/json" id="d-summary">__SUMMARY_JSON__</script>
+<script type="application/json" id="d-embed">__EMBED_JSON__</script>
+<script>
+(() => {
+'use strict';
+const S = JSON.parse(document.getElementById('d-summary').textContent);
+const EMB = JSON.parse(document.getElementById('d-embed').textContent);
+const P = S.programmes, M = S.meta, C = M.counts, T = M.totals;
+const byNum = Object.fromEntries(P.map(p => [p.num, p]));
+const state = { sel: S.defaultProgramme, tab: 'evidence', group: 'all', dir: 'all', trials: 'cited', tStatus: 'all', tProg: 'all', tLimit: 40 };
+const nf = new Intl.NumberFormat('en-GB');
+const kfmt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n);
+const pad = n => String(n).padStart(2, '0');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const TISSUE = { breast: 'Breast', lung: 'Lung' };
+const PLATFORM = { breast: 'Xenium', lung: 'CosMx' };
+const GROUPS = { A1: 'Literature', A2: 'Causal and tractability', A2r: 'Registry', A3: 'Orthogonal' };
+const SEV_RANK = { '': 0, MINOR: 1, MAJOR: 2, CRITICAL: 3 };
+
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k === 'vars') for (const [n, x] of Object.entries(v)) e.style.setProperty(n, x);
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(Infinity)) { if (kid == null || kid === false) continue; e.append(kid.nodeType ? kid : document.createTextNode(String(kid))); }
+  return e;
+}
+const NS = 'http://www.w3.org/2000/svg';
+function sv(tag, props, ...kids) {
+  const e = document.createElementNS(NS, tag);
+  if (props) for (const [k, v] of Object.entries(props)) { if (v == null || v === false) continue; if (k === 'class') e.setAttribute('class', v); else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }
+  for (const kid of kids.flat(Infinity)) { if (kid == null || kid === false) continue; e.append(kid.nodeType ? kid : document.createTextNode(String(kid))); }
+  return e;
+}
+const ICON = {
+  check: 'M3 8.5l3.2 3.2L13 4.5', cross: 'M4 4l8 8M12 4l-8 8', dash: 'M3.5 8h9',
+  revise: 'M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3h-3', alert: 'M8 2.2l6.3 11.3H1.7zM8 6.6v3.2M8 11.6v.1',
+  major: 'M4 5.5h8M4 10.5h8',
+};
+const icon = name => sv('svg', { viewBox: '0 0 16 16', class: 'ic', 'aria-hidden': 'true' }, sv('path', { d: ICON[name] }));
+const VICON = { PROMOTE: 'check', REVISE: 'revise', REJECT: 'cross' };
+const SICON = { CRITICAL: 'alert', MAJOR: 'major', MINOR: 'dash' };
+const vchip = (v, text) => h('span', { class: 'chip v-' + v }, icon(VICON[v]), text || v);
+const schip = s => h('span', { class: 'chip s-' + s }, icon(SICON[s]), s);
+const label = p => p.num + ' ' + p.label;
+const joinNums = ps => ps.map(p => p.num).join(', ');
+
+/* tooltips */
+const tip = $('#tip');
+let tipShownAt = 0;
+function bindTip(el, fn) {
+  const show = () => {
+    const t = fn(); if (!t) return; tipShownAt = performance.now();
+    tip.replaceChildren(h('div', { class: 'lead', text: t.lead }), t.label ? h('div', { class: 'lab', text: t.label }) : null,
+      ...(t.rows || []).map(r => h('div', { class: 'row' }, h('span', { text: r[0] }), h('b', { text: String(r[1]) }))));
+    tip.hidden = false;
+    const r = el.getBoundingClientRect(), tr = tip.getBoundingClientRect();
+    let x = r.left + r.width / 2 - tr.width / 2; x = Math.max(8, Math.min(x, innerWidth - tr.width - 8));
+    let y = r.top - tr.height - 8; if (y < 8) y = r.bottom + 8;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  const hide = () => { tip.hidden = true; };
+  el.addEventListener('pointerenter', show); el.addEventListener('focus', show);
+  el.addEventListener('pointerleave', hide); el.addEventListener('blur', hide);
+  return el;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tip.hidden = true; });
+window.addEventListener('scroll', () => { if (performance.now() - tipShownAt > 250) tip.hidden = true; }, { passive: true });
+
+/* selection */
+function select(num, jump) {
+  state.sel = num;
+  $$('[data-num]').forEach(el => el.classList.toggle('sel', el.dataset.num === num));
+  $$('.rrow').forEach(el => el.setAttribute('aria-pressed', el.dataset.num === num ? 'true' : 'false'));
+  renderInspector();
+  if (jump) $('#inspector').scrollIntoView({ block: 'start' });
+}
+const selectable = (el, num) => { el.dataset.num = num; return el; };
+
+/* figure titles and shared numbers */
+const nClear = P.filter(p => p.depth.primary >= M.floors.primary).length;
+const closest = P.filter(p => p.reasonClass === 'major').sort((a, b) => b.depth.primary - a.depth.primary || a.ch.MAJOR - b.ch.MAJOR);
+const allCorroborated = P.every(p => p.orth.corroborated);
+const catTotals = {}; P.forEach(p => { for (const [k, v] of Object.entries(p.ch.cat)) catTotals[k] = (catTotals[k] || 0) + v.n; });
+const topCat = Object.entries(catTotals).sort((a, b) => b[1] - a[1])[0];
+
+function renderHeadings() {
+  const nB = P.filter(p => p.tissue === 'breast').length, nL = P.filter(p => p.tissue === 'lung').length;
+  $('#lede').textContent = `${C.programmes} programmes (${nB} breast cancer on 10x Xenium, ${nL} non-small cell lung cancer on NanoString CosMx) were sealed, researched by independent agents, cross-examined, verified in code and adjudicated. Every figure below is computed from the saved dossiers.`;
+  $('#f1h').textContent = C.promote === 0 ? `None of the ${C.programmes} programmes reached PROMOTE: ${C.reviseDepth} stopped at the depth floor, ${C.reviseMajor} were deferred for MAJOR findings and ${C.reject} were rejected` : `${C.promote} of ${C.programmes} programmes reached PROMOTE`;
+  $('#f1s').textContent = `The wealth curve is the cumulative online false discovery rate ledger over the same ${M.ledger.tests} tests, run in programme order.`;
+  $('#f2h').textContent = `${nClear} programmes clear the depth floor of ${M.floors.primary} supporting primary sources, and no de novo target exists to rank`;
+  $('#f2s').textContent = 'Programmes are ranked by independent supporting primary sources, rejected programmes last. The add-on gene lists that a trained model would supply are empty for all 25, so the ranking is by programme, not by de novo target.';
+  $('#f3h').textContent = allCorroborated ? 'Orthogonal corroboration is reported for all 25 programmes, so this gate does not separate them' : 'Orthogonal evidence by programme and channel';
+  $('#f3s').textContent = 'Counts of claims from independent atlases, papers and Human Protein Atlas records that support (s) or contradict (a) the programme. Net support sets the colour.';
+  $('#f4h').textContent = `Every programme carries at least ${T.minMajor} MAJOR challenges, and ${S.categoryTitles[topCat[0]].toLowerCase()} is the largest category`;
+  $('#f4s').textContent = `${T.challenges} challenges in total: ${T.critical} CRITICAL, ${T.major} MAJOR and ${T.minor} MINOR. ${topCat[1]} of them concern ${S.categoryTitles[topCat[0]].toLowerCase()}.`;
+  $('#f5h').textContent = M.crates.ok === M.crates.programmes && M.crates.filesOk === M.crates.files ? `All ${M.crates.programmes} RO-Crates verify, with ${M.crates.filesOk} of ${M.crates.files} file digests matching` : `${M.crates.ok} of ${M.crates.programmes} RO-Crates verify`;
+  $('#f5s').textContent = 'Who produced each part of the record, what the code gates removed, and whether the packaged files still match their recorded SHA-256 digests.';
+  $('#sumh').textContent = C.promote === 0 ? 'No programme was promoted at revision 0, for structural as well as evidential reasons' : `${C.promote} programmes were promoted at revision 0`;
+}
+
+function renderSummary() {
+  $('#exec').innerHTML = S.executive;
+  const stats = [[C.programmes, 'programmes run'], [C.promote, 'PROMOTE'], [C.revise, 'REVISE'], [C.reject, 'REJECT'], [nf.format(T.claims), 'claims in the record'], [`${M.crates.filesOk}/${M.crates.files}`, 'digests recomputed']];
+  $('#stats').replaceChildren(...stats.map(([v, l]) => h('div', { class: 'stat' }, h('b', { text: v }), h('span', { text: l }))));
+  const rows = closest.map(p => h('tr', { 'data-num': p.num },
+    h('td', null, h('button', { class: 'btn', type: 'button', onclick: () => select(p.num, true), text: label(p) })),
+    h('td', { class: 'num', text: p.depth.primary }), h('td', { class: 'num', text: p.depth.fullText }), h('td', { class: 'num', text: p.ch.MAJOR }),
+    h('td', { text: p.headline })));
+  $('#featured').replaceChildren(table([{ h: 'Programme', nw: true }, { h: 'Record', nw: true }, { h: 'Severity' }, { h: 'Registry wording' }],
+    S.trials.featured.map(r => ({ attrs: { 'data-num': r.num }, cells: [label(byNum[r.num]), link(`https://clinicaltrials.gov/study/${r.nct}`, r.nct), schip(r.sev), r.quote] }))));
+  $('#rejected').replaceChildren(...S.rejected.map(c => h('div', { style: 'margin-bottom:10px' }, h('h4', { style: 'margin:0 0 6px;font-size:0.875rem', text: `${c.num} ${c.label}` }), challengeCard(c))));
+  $('#closest').replaceChildren(h('table', { class: 't' },
+    h('thead', null, h('tr', null, h('th', { text: 'Programme' }), h('th', { class: 'num', text: 'Supporting sources' }), h('th', { class: 'num', text: 'Full text' }), h('th', { class: 'num', text: 'MAJOR' }), h('th', { text: 'Lead objection' }))),
+    h('tbody', null, rows)));
+}
+
+/* figure 1 */
+function renderVerdicts() {
+  const groups = [['All programmes', P], ['Breast', P.filter(p => p.tissue === 'breast')], ['Lung', P.filter(p => p.tissue === 'lung')]];
+  const spec = [['depth', 'seg-depth', 'REVISE, below the depth floor first'], ['major', 'seg-major', 'REVISE, deferred for two or more MAJOR findings'], ['critical', 'seg-crit', 'REJECT, verified CRITICAL finding']];
+  const root = $('#vbars'); root.replaceChildren();
+  for (const [name, ps] of groups) {
+    const bar = h('div', { class: 'vbar' });
+    for (const [key, cls, text] of spec) {
+      const set = ps.filter(p => p.reasonClass === key); if (!set.length) continue;
+      const seg = h('div', { class: 'vseg ' + cls, style: `flex:${set.length} 1 0`, tabindex: '0', role: 'img', 'aria-label': `${text}: ${set.length}` }, h('span', { text: set.length }));
+      bindTip(seg, () => ({ lead: String(set.length), label: text, rows: [['Programmes', joinNums(set)]] }));
+      bar.append(seg);
+    }
+    const promoted = ps.filter(p => p.verdict === 'PROMOTE').length;
+    root.append(h('div', { class: 'vrow' }, h('div', { class: 'lab' }, name, h('small', { text: `${ps.length} programmes` })), bar,
+      h('div', { class: 'zero' }, icon('check'), `PROMOTE ${promoted}`)));
+  }
+  $('#vlegend').replaceChildren(
+    ...spec.map(([key, cls, text]) => h('span', null, h('i', { class: { depth: 'depth', major: 'major', critical: 'crit' }[key] }), `${text} (${P.filter(p => p.reasonClass === key).length})`)),
+    h('span', null, h('i', { class: 'pro' }), 'PROMOTE: none, shown as a zero beside each bar'));
+}
+let wealthWidth = 0;
+function renderWealth() {
+  const root = $('#wealth'); const L = S.ledger; const w = Math.max(300, Math.floor(root.clientWidth || 480)); wealthWidth = w;
+  const hgt = 290, m = { l: 56, r: 46, t: 14, b: 40 };
+  const maxW = Math.max(...L.map(r => r.wealth)); const ymax = Math.ceil(maxW / 0.05) * 0.05;
+  const x = i => m.l + (i - 1) / (L.length - 1) * (w - m.l - m.r); const y = v => hgt - m.b - v / ymax * (hgt - m.t - m.b);
+  const svg = sv('svg', { viewBox: `0 0 ${w} ${hgt}`, role: 'img', 'aria-label': `Cumulative alpha wealth over ${L.length} tests, ending at ${M.ledger.wealth.toFixed(3)}` });
+  const ax = sv('g', { class: 'ax' }); svg.append(ax);
+  for (let v = 0; v <= ymax + 1e-9; v += 0.05) { ax.append(sv('line', { class: 'grid', x1: m.l, x2: w - m.r, y1: y(v), y2: y(v) }), sv('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end', text: v.toFixed(2) })); }
+  ax.append(sv('line', { class: 'axis', x1: m.l, x2: w - m.r, y1: y(0), y2: y(0) }));
+  for (const i of [1, 5, 10, 15, 20, 25].filter(i => i <= L.length)) ax.append(sv('line', { class: 'axis', x1: x(i), x2: x(i), y1: y(0), y2: y(0) + 4 }), sv('text', { x: x(i), y: y(0) + 17, 'text-anchor': 'middle', text: i }));
+  ax.append(sv('text', { x: (m.l + w - m.r) / 2, y: hgt - 6, 'text-anchor': 'middle', text: 'Test number, in programme order' }));
+  ax.append(sv('text', { x: 11, y: (m.t + hgt - m.b) / 2, 'text-anchor': 'middle', transform: `rotate(-90 11 ${(m.t + hgt - m.b) / 2})`, text: 'Alpha wealth remaining' }));
+  svg.append(sv('polyline', { points: L.map(r => `${x(r.i)},${y(r.wealth)}`).join(' '), fill: 'none', stroke: 'var(--support)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+  const last = L[L.length - 1];
+  svg.append(sv('text', { x: x(last.i) + 9, y: y(last.wealth) + 4, fill: 'var(--ink)', style: 'font:600 12px var(--sans);fill:var(--ink)', text: last.wealth.toFixed(3) }));
+  for (const r of L) {
+    const g = sv('g', { class: 'mark', tabindex: '0', role: 'button', 'aria-label': `Test ${r.i}, programme ${r.num}, wealth ${r.wealth}` });
+    g.append(sv('circle', { cx: x(r.i), cy: y(r.wealth), r: 4.5, fill: r.rejected ? 'var(--support)' : 'var(--surface)', stroke: r.rejected ? 'var(--surface)' : 'var(--support)', 'stroke-width': 2 }),
+      sv('circle', { cx: x(r.i), cy: y(r.wealth), r: 12, fill: 'transparent' }));
+    g.addEventListener('click', () => select(r.num, true));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(r.num, true); } });
+    bindTip(g, () => ({ lead: r.wealth.toFixed(4), label: `Test ${r.i}: ${r.num} ${r.label}`, rows: [['Declared p-value', r.p], ['Allocated alpha', r.alpha], ['Below allocated alpha', r.rejected ? 'yes' : 'no']] }));
+    svg.append(g);
+  }
+  root.replaceChildren(svg);
+}
+function renderWealthText() {
+  $('#wsub').textContent = `${M.ledger.discoveries} of ${M.ledger.tests} declared p-values fall below their allocated alpha. Those p-values are hand-written fixture values (${M.ledger.pMin} to ${M.ledger.pMax}), so the curve is bookkeeping and carries no evidential weight.`;
+  $('#wlegend').replaceChildren(h('span', null, h('i', { class: 'solid' }), 'p-value below allocated alpha, counted as a discovery'), h('span', null, h('i', { class: 'hollow' }), 'not below'));
+}
+function table(cols, rows, cls = 't') {
+  const cc = c => (c.num ? 'num' : '') + (c.nw ? ' nw' : '');
+  return h('table', { class: cls }, h('thead', null, h('tr', null, cols.map(c => h('th', { class: cc(c), text: c.h })))),
+    h('tbody', null, rows.map(r => h('tr', r.attrs || null, cols.map((c, i) => { const v = r.cells[i]; return h('td', { class: cc(c) }, v); })))));
+}
+function renderFig1Table() {
+  $('#f1tab1').replaceChildren(table([{ h: 'Programme' }, { h: 'Tissue' }, { h: 'Verdict' }, { h: 'First rule that fired' }],
+    P.map(p => ({ attrs: { 'data-num': p.num }, cells: [label(p), TISSUE[p.tissue], vchip(p.verdict), p.reason] }))));
+  $('#f1tab2').replaceChildren(table([{ h: 'Test', num: true }, { h: 'Programme' }, { h: 'Declared p', num: true }, { h: 'Allocated alpha', num: true }, { h: 'Discovery' }, { h: 'Wealth', num: true }],
+    S.ledger.map(r => ({ cells: [r.i, `${r.num} ${r.label}`, r.p, r.alpha, r.rejected ? 'yes' : 'no', r.wealth.toFixed(4)] }))));
+}
+
+/* figure 2 */
+const rankOrder = [...P].sort((a, b) => (a.verdict === 'REJECT') - (b.verdict === 'REJECT') || b.depth.primary - a.depth.primary || a.ch.MAJOR - b.ch.MAJOR || a.num.localeCompare(b.num));
+function renderRank() {
+  const dom = Math.max(M.floors.primary + 2, Math.max(...P.map(p => p.depth.primary)) + 1); const mdom = Math.max(...P.map(p => p.ch.MAJOR));
+  const head = h('div', { class: 'rhead' }, h('span', { text: '#' }), h('span', { text: 'Programme' }),
+    h('span', { text: `Supporting primary sources (dashed line: floor of ${M.floors.primary})` }),
+    h('span', { text: 'MAJOR challenges' }), h('span', { text: 'Verdict' }));
+  const rows = rankOrder.map((p, i) => {
+    const row = h('button', { class: 'rrow', type: 'button', 'aria-pressed': 'false', onclick: () => select(p.num, true) });
+    row.dataset.num = p.num;
+    row.append(h('span', { class: 'rk', text: i + 1 }), h('span', { class: 'rp' }, h('b', { text: p.num }), p.label, h('small', { text: TISSUE[p.tissue] })),
+      h('span', { class: 'rb' }, h('i', { class: 'bar', style: `width:${p.depth.primary / dom * 100}%` }), h('i', { class: 'floor', style: `left:${M.floors.primary / dom * 100}%` }),
+        h('em', { class: 'val', style: `left:calc(${p.depth.primary / dom * 100}% + 6px);font-style:normal`, text: p.depth.primary })),
+      h('span', { class: 'rm' }, h('i', { class: 'mbar', style: `width:${p.ch.MAJOR / mdom * 70}px` }), h('span', { text: p.ch.MAJOR }), p.ch.CRITICAL ? h('span', { class: 'cflag', title: 'CRITICAL finding' }, icon('alert')) : null),
+      h('span', { class: 'rv' }, vchip(p.verdict)));
+    bindTip(row, () => ({ lead: `${p.depth.primary} supporting primary sources`, label: label(p), rows: [['Floor', M.floors.primary], ['Full-text sources', p.depth.fullText], ['MAJOR, MINOR, CRITICAL', `${p.ch.MAJOR}, ${p.ch.MINOR}, ${p.ch.CRITICAL}`], ['Tissue', `${TISSUE[p.tissue]}, ${PLATFORM[p.tissue]}`]] }));
+    return row;
+  });
+  $('#rank').replaceChildren(head, ...rows);
+  $('#f2tab').replaceChildren(table([{ h: '#', num: true }, { h: 'Programme' }, { h: 'Supporting sources', num: true }, { h: 'Full text', num: true }, { h: 'MAJOR', num: true }, { h: 'MINOR', num: true }, { h: 'CRITICAL', num: true }, { h: 'Verdict' }],
+    rankOrder.map((p, i) => ({ attrs: { 'data-num': p.num }, cells: [i + 1, label(p), p.depth.primary, p.depth.fullText, p.ch.MAJOR, p.ch.MINOR, p.ch.CRITICAL, vchip(p.verdict)] }))));
+}
+
+const detailCache = {}, svgCache = {};
+async function getDetail(num) {
+  if (EMB.detail[num]) return EMB.detail[num];
+  if (!detailCache[num]) detailCache[num] = fetch(`detail/${num}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  return detailCache[num];
+}
+async function getSvg(num) {
+  if (EMB.svg[num]) return EMB.svg[num];
+  if (!svgCache[num]) svgCache[num] = fetch(`svg/${num}.svg`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+  return svgCache[num];
+}
+function link(url, text) { return url ? h('a', { href: url, target: '_blank', rel: 'noopener', text }) : h('span', { class: 'mono', text }); }
+function passageNode(passage, quote) {
+  const at = quote ? passage.indexOf(quote) : -1;
+  if (at < 0) return h('p', { text: passage });
+  return h('p', null, passage.slice(0, at), h('mark', { text: quote }), passage.slice(at + quote.length));
+}
+function claimCard(c, corrections) {
+  const fix = corrections[c.id];
+  return h('article', { class: 'claim ' + (c.supports ? 'for' : 'against') },
+    h('div', { class: 'meta' }, h('span', { class: 'tag', text: GROUPS[c.group] }),
+      h('span', { class: 'chip ' + (c.supports ? 'd-for' : 'd-against') }, icon(c.supports ? 'check' : 'cross'), c.supports ? 'Supports' : 'Against'),
+      c.depth ? h('span', { class: 'tag', text: c.depth.replaceAll('_', ' ') }) : null,
+      c.flag ? h('span', { class: 'tag', text: String(c.flag).replaceAll('_', ' ').toLowerCase() }) : null,
+      h('span', { class: 'tag mono', text: c.id })),
+    h('h4', null, link(c.url, c.src), c.title ? ' · ' + c.title : ''),
+    h('p', { text: c.text }),
+    c.quote ? h('blockquote', { class: 'q', text: c.quote }) : null,
+    c.quote ? h('span', { class: 'exact' }, icon(c.exact ? 'check' : 'cross'), c.exact ? 'Exact substring of the stored source passage' : 'Not an exact substring') : null,
+    fix ? h('div', { class: 'fix' }, h('b', { text: 'Direction corrected by the cross-examiner: ' }), fix) : null,
+    c.passage ? h('details', { class: 'ctx' }, h('summary', { text: 'Source passage' }), passageNode(c.passage, c.quote)) : null,
+    c.genes.length ? h('div', { class: 'chips' }, c.genes.map(g => h('span', { class: 'tag gene', text: g }))) : null);
+}
+function challengeCard(c) {
+  return h('article', { class: 'claim' },
+    h('div', { class: 'meta' }, schip(c.sev), h('span', { class: 'tag', text: S.categoryTitles[c.cat] }), h('span', { class: 'tag mono', text: c.id }), h('span', { class: 'tag', text: c.catRaw.replaceAll('_', ' ') })),
+    h('p', { text: c.desc }),
+    h('div', { class: 'small muted' }, 'Source: ', link(c.url, c.src)),
+    c.quote ? h('blockquote', { class: 'q', text: c.quote }) : null,
+    c.quote ? h('span', { class: 'exact' }, icon(c.exact ? 'check' : 'cross'), c.exact ? 'Exact substring of the stored source passage' : 'Not an exact substring') : null,
+    c.fix ? h('div', { class: 'fix' }, h('b', { text: 'Suggested revision: ' }), c.fix) : null,
+    c.weak.length ? h('div', { class: 'weak' }, h('b', { text: 'Claims it targets' }), c.weak.map(w => h('div', null, h('span', { class: 'tag mono', text: w.id }), ' ', h('span', { class: 'tag', text: w.family }), ' ' + w.critique))) : null,
+    c.passage ? h('details', { class: 'ctx' }, h('summary', { text: 'Source passage' }), passageNode(c.passage, c.quote)) : null);
+}
+function paged(list, render, step) {
+  const box = h('div'), col = h('div', { class: 'colist' }); box.append(col);
+  let shown = 0;
+  const more = h('button', { class: 'btn', type: 'button', style: 'margin-top:8px' });
+  const draw = () => {
+    list.slice(shown, shown + step).forEach(x => col.append(render(x))); shown = Math.min(list.length, shown + step);
+    if (shown >= list.length) more.remove(); else { more.textContent = `Show ${Math.min(step, list.length - shown)} more (${list.length - shown} left)`; box.append(more); }
+  };
+  more.onclick = draw; draw(); return box;
+}
+function evidencePanel(p, d) {
+  const root = h('div');
+  const mkPills = (key, items, name) => h('div', { class: 'grp' }, h('span', { text: name }), items.map(([v, l]) => h('button', { class: 'pill', type: 'button', 'aria-pressed': String(state[key] === v), text: l, onclick: () => { state[key] = v; renderTab(p, d); } })));
+  root.append(h('div', { class: 'filters' }, mkPills('group', [['all', 'All'], ['A1', 'Literature'], ['A2', 'Causal'], ['A2r', 'Registry'], ['A3', 'Orthogonal']], 'Source'), mkPills('dir', [['all', 'Both'], ['for', 'Supporting'], ['against', 'Against']], 'Direction')));
+  const list = d.claims.filter(c => (state.group === 'all' || c.group === state.group) && (state.dir === 'all' || (state.dir === 'for') === c.supports));
+  root.append(h('p', { class: 'small muted', text: `${list.length} of ${d.claims.length} claims. Supporting ${p.ev.supporting}, against ${p.ev.total - p.ev.supporting}.` }));
+  root.append(paged(list, c => claimCard(c, d.corrections), 12));
+  return root;
+}
+function challengesPanel(p, d) {
+  const sorted = [...d.challenges].sort((a, b) => SEV_RANK[b.sev] - SEV_RANK[a.sev]);
+  return h('div', null, h('p', { class: 'small muted', text: `${d.challenges.length} challenges: ${p.ch.CRITICAL} CRITICAL, ${p.ch.MAJOR} MAJOR, ${p.ch.MINOR} MINOR. Ordered by severity.` }), paged(sorted, challengeCard, 12));
+}
+function genesPanel(p, d) {
+  const holder = h('div', { class: 'tablewrap' });
+  let limit = 12;
+  const draw = () => {
+    const core = d.genes.filter(g => g.role !== 'downstream'), down = d.genes.filter(g => g.role === 'downstream');
+    const rows = [...core, ...down.slice(0, limit)];
+    holder.replaceChildren(table([{ h: 'Gene' }, { h: 'Role' }, { h: 'Supporting claims', num: true }, { h: 'Claims against', num: true }, { h: 'Prior-recovery flags', num: true }],
+      rows.map(g => ({ cells: [h('span', { class: 'tag gene', text: g.gene }), g.role, g.support, g.against, g.prior] }))),
+      down.length > limit ? h('button', { class: 'btn', type: 'button', style: 'margin-top:8px', text: `Show ${Math.min(24, down.length - limit)} more downstream genes (${down.length - limit} left)`, onclick: () => { limit += 24; draw(); } }) : null);
+  };
+  draw();
+  return h('div', null, h('p', { class: 'small muted', text: 'Prior-masked genes only. De novo add-on genes do not exist for this programme, so none can be assessed or ranked. Counts are claims that name the gene; the downstream genes are listed only where a claim names them.' }), holder);
+}
+function auditPanel(p, d) {
+  const rows = p.agents.map(a => ({ cells: [a.role, `${a.agent}`, a.model + (a.effort ? ', effort ' + a.effort : ''), kfmt(a.tokens), a.toolUses, a.attempts, `${a.emitted} / ${a.rejected}`] }));
+  const g = p.gate, c = p.crate;
+  return h('div', null,
+    h('div', { class: 'tablewrap' }, table([{ h: 'Phase' }, { h: 'Agent' }, { h: 'Model' }, { h: 'Tokens', num: true }, { h: 'Tool calls', num: true }, { h: 'Attempts', num: true }, { h: 'Claims returned / dropped by the worker', num: true }], rows)),
+    h('div', { class: 'tiles', style: 'margin-top:12px' },
+      [[nf.format(g.pmids), 'PMIDs screened for retraction'], [nf.format(g.dois), 'DOIs screened'], [g.retracted, 'retracted sources blocked'], [g.collapsed, 'duplicates or preprints collapsed'], [g.snippet, 'snippet-only claims blocked'], [p.prior.unverified, 'quotations rejected'], [p.prior.flagged, 'prior-recovery claims flagged']]
+        .map(([v, l]) => h('div', { class: 'tile' }, h('b', { text: v }), h('span', { text: l })))),
+    h('p', { class: 'small muted', text: `RO-Crate: ${c.filesOk} of ${c.files} file digests match; specification re-sealed ${c.specOk ? 'and matches' : 'but does not match'}; ledger test ${c.ledgerTest}; declared version ${c.version}. Spec digest ${c.specSha}.` }),
+    ...Object.entries(d.agentNotes || {}).filter(([, n]) => n).map(([role, n]) => h('p', { class: 'small muted', text: `${role}: ${n}` })));
+}
+function renderTab(p, d) {
+  const panel = $('#ipanel'); if (!panel) return;
+  $$('#itabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.k === state.tab)));
+  const content = { evidence: evidencePanel, challenges: challengesPanel, genes: genesPanel, audit: auditPanel }[state.tab](p, d);
+  panel.replaceChildren(content);
+}
+const TABS = p => [['evidence', `Evidence (${p.ev.total})`], ['challenges', `Challenges (${p.ch.total})`], ['genes', 'Genes'], ['audit', 'Audit']];
+function buildTabs(p, d) {
+  return TABS(p).map(([k, l]) => h('button', { type: 'button', role: 'tab', 'data-k': k, 'aria-selected': String(state.tab === k), disabled: !d, text: l, onclick: () => { state.tab = k; renderTab(p, d); } }));
+}
+async function renderInspector() {
+  const p = byNum[state.sel], root = $('#inspector');
+  const picker = h('select', { 'aria-label': 'Choose a programme', onchange: e => select(e.target.value, false) }, P.map(q => h('option', { value: q.num, selected: q.num === p.num, text: `${q.num} ${q.label} (${TISSUE[q.tissue]})` })));
+  const chips = a => h('div', { class: 'chips' }, a.map(g => h('span', { class: 'tag gene', text: g })));
+  const fact = (t, ...v) => h('div', null, h('dl', null, h('dt', { text: t }), h('dd', null, ...v)));
+  root.replaceChildren(
+    h('div', { class: 'ihead' }, h('h3', { text: label(p) }), vchip(p.verdict), picker),
+    h('p', { class: 'reason', text: p.reason }),
+    h('div', { class: 'facts' },
+      fact('Disease', `${p.disease} `, h('span', { class: 'mono muted', text: `${p.efo} · ${p.mondo}` })),
+      fact('Niche and cells', `${p.niche}: ${p.sender} to ${p.receiver}`),
+      fact('Platform', p.platform),
+      fact('Ligands', chips(p.ligands)), fact('Receptors', chips(p.receptors)),
+      fact('Depth', `${p.depth.primary} supporting primary sources (floor ${M.floors.primary}), ${p.depth.fullText} full text (floor ${M.floors.fullText})`),
+      fact('Challenges', `${p.ch.total} in total: ${p.ch.CRITICAL} CRITICAL, ${p.ch.MAJOR} MAJOR, ${p.ch.MINOR} MINOR`)),
+    h('details', { class: 'mechbox', open: true }, h('summary', { text: 'Mechanism figure' }),
+      h('div', { class: 'mech', id: 'imech', role: 'img', 'aria-label': `Mechanism figure for programme ${label(p)}` }, h('p', { class: 'small muted', style: 'padding:14px', text: 'Loading the mechanism figure…' })),
+      h('p', { class: 'mech-cap', text: 'From the programme dossier: sender, ligand, receptor, receiver and the downstream prior-masked genes. Its SHA-256 digest is recorded in the programme RO-Crate.' })),
+    h('div', { class: 'tabs', role: 'tablist', id: 'itabs' }, buildTabs(p, null)),
+    h('div', { id: 'ipanel', role: 'tabpanel' }, h('p', { class: 'small muted', text: 'Loading the programme record…' })));
+  try {
+    const [d, svg] = await Promise.all([getDetail(p.num), getSvg(p.num)]);
+    if (state.sel !== p.num) return;
+    $('#imech').innerHTML = svg;
+    $('#itabs').replaceChildren(...buildTabs(p, d));
+    renderTab(p, d);
+  } catch (err) {
+    if (state.sel === p.num) $('#ipanel').replaceChildren(h('p', { class: 'small', text: 'The record for this programme could not be loaded: ' + err.message }));
+  }
+}
+
+/* figure 3 */
+function netClass(s, a) {
+  if (s + a === 0) return 'gap'; const n = s - a;
+  if (n === 0) return 'dn'; if (n > 0) return n >= 4 ? 'ds3' : n >= 2 ? 'ds2' : 'ds1'; return n <= -4 ? 'da3' : n <= -2 ? 'da2' : 'da1';
+}
+function renderChannels() {
+  const cols = ['Atlas and cohort papers', 'Human Protein Atlas protein', 'Secreted-ligand weighting', 'Proteomics (CPTAC, PaxDb)', 'Gate'];
+  const head = h('thead', null, h('tr', null, h('th', { class: 'rowh', text: 'Programme' }), cols.map(c => h('th', { text: c }))));
+  const body = h('tbody', null, P.map(p => {
+    const o = p.orth;
+    const cell = (s, a, name) => { const td = h('td', { class: netClass(s, a), tabindex: '0' }, s + a === 0 ? h('span', { text: 'none' }) : `${s} | ${a}`); bindTip(td, () => ({ lead: `${s} supporting, ${a} against`, label: `${label(p)}: ${name}`, rows: [['Net support', s - a]] })); return td; };
+    const asym = h('td', { class: 'dn', tabindex: '0' }, o.asymmetric ? icon('check') : '·');
+    bindTip(asym, () => ({ lead: o.asymmetric ? 'Applied' : 'Not applied', label: `${label(p)}: a secreted ligand without cell-resolved protein detection is not scored as a veto` }));
+    const prot = h('td', { class: o.proteomicsGap ? 'gap' : 'dn', tabindex: '0' }, h('span', { text: o.proteomicsGap ? 'gap' : 'not stated' })); bindTip(prot, () => ({ lead: o.proteomicsGap ? 'Not reachable' : 'Not stated', label: o.proteomicsGap ? `${label(p)}: CPTAC and PaxDb could not be retrieved, so this is a gap and not a negative result` : `${label(p)}: the orthogonal summary does not mention CPTAC or PaxDb` }));
+    const gate = h('td', { class: 'dn', tabindex: '0' }, o.corroborated ? icon('check') : icon('cross')); bindTip(gate, () => ({ lead: o.corroborated ? 'Corroborated' : 'Not corroborated', label: `${label(p)}: overall orthogonal gate` }));
+    const tr = h('tr', { 'data-num': p.num }, h('td', { class: 'rowh' }, h('button', { type: 'button', onclick: () => select(p.num, true) }, h('b', { text: p.num }), p.label)),
+      cell(o.atlasS, o.atlasA, 'atlas and cohort papers'), cell(o.hpaS, o.hpaA, 'Human Protein Atlas'), asym, prot, gate);
+    return tr;
+  }));
+  $('#f3c').replaceChildren(h('table', { class: 'mx' }, head, body));
+  const sw = (cls, t) => h('i', { class: cls, text: t });
+  $('#f3scale').replaceChildren(h('span', { text: 'Net support (s minus a):' }), sw('da3', '−4 or lower'), sw('da2', '−3 to −2'), sw('da1', '−1'), sw('dn', '0'), sw('ds1', '+1'), sw('ds2', '+2 to +3'), sw('ds3', '+4 or higher'), h('i', { class: 'gap' }, h('span', { text: 'no claims, or not retrievable' })));
+  $('#f3tab').replaceChildren(table([{ h: 'Programme' }, { h: 'Atlas s', num: true }, { h: 'Atlas a', num: true }, { h: 'HPA s', num: true }, { h: 'HPA a', num: true }, { h: 'Secreted-ligand weighting' }, { h: 'Corroborated' }],
+    P.map(p => ({ attrs: { 'data-num': p.num }, cells: [label(p), p.orth.atlasS, p.orth.atlasA, p.orth.hpaS, p.orth.hpaA, p.orth.asymmetric ? 'yes' : 'no', p.orth.corroborated ? 'yes' : 'no'] }))));
+  if (!S.shared.length) $('#sharedcard').classList.add('hidden');
+  else $('#shared').replaceChildren(table([{ h: 'Paper' }, { h: 'Title' }, { h: 'Programmes' }], S.shared.map(r => ({ cells: [link(r.url, r.src), r.title, r.programmes.join(', ')] }))));
+}
+
+/* figure 4 */
+const CATS = ['clinical', 'ligand', 'attribution', 'spatial', 'other'];
+const CAT_SHORT = { clinical: 'Clinical failure or safety', ligand: 'Competing ligand', attribution: 'Cell attribution', spatial: 'Spatial or functional', other: 'Other' };
+const binOf = n => n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 4 ? 3 : 4;
+function renderRisk() {
+  $('#f4msub').textContent = 'Number of challenges per category. A red outline marks a CRITICAL challenge in that cell.';
+  const head = h('thead', null, h('tr', null, h('th', { class: 'rowh', text: 'Programme' }), CATS.map(c => h('th', { text: CAT_SHORT[c], title: S.categoryTitles[c] })), h('th', { text: 'Total' })));
+  const body = h('tbody', null, P.map(p => {
+    const tds = CATS.map(c => {
+      const v = p.ch.cat[c]; const td = h('td', { class: 'h' + binOf(v.n) + (v.worst === 'CRITICAL' ? ' critcell' : ''), tabindex: '0' }, v.n ? String(v.n) : '·', v.worst === 'CRITICAL' ? icon('alert') : null);
+      bindTip(td, () => ({ lead: `${v.n} challenge${v.n === 1 ? '' : 's'}`, label: `${label(p)}: ${S.categoryTitles[c]}`, rows: [['Worst severity', v.worst || 'none']] })); return td;
+    });
+    return h('tr', { 'data-num': p.num }, h('td', { class: 'rowh' }, h('button', { type: 'button', onclick: () => select(p.num, true) }, h('b', { text: p.num }), p.label)), tds, h('td', { text: p.ch.total, style: 'font-weight:600' }));
+  }));
+  $('#f4c').replaceChildren(h('table', { class: 'mx' }, head, body));
+  const sw = (cls, t) => h('i', { class: cls, text: t });
+  $('#f4scale').replaceChildren(h('span', { text: 'Challenges in a cell:' }), sw('h0', '0'), sw('h1', '1'), sw('h2', '2'), sw('h3', '3 to 4'), sw('h4', '5 or more'), h('span', { class: 'critcell', style: 'padding:0 6px;border-radius:4px' }, 'CRITICAL present', icon('alert')));
+  $('#f4tab').replaceChildren(table([{ h: 'Programme' }, ...CATS.map(c => ({ h: S.categoryTitles[c], num: true })), { h: 'CRITICAL', num: true }],
+    P.map(p => ({ attrs: { 'data-num': p.num }, cells: [label(p), ...CATS.map(c => p.ch.cat[c].n), p.ch.CRITICAL] }))));
+  const max = Math.max(...S.weakness.map(w => w.n));
+  $('#weak').replaceChildren(...S.weakness.flatMap(w => [h('div', { text: w.family }), h('div', { class: 'b' }, h('i', { style: `width:calc(${w.n / max} * (100% - 3rem))` }), h('em', { style: `left:calc(${w.n / max} * (100% - 3rem) + 6px)`, text: w.n }))]));
+}
+function renderTrials() {
+  $('#trialsub').textContent = `${T.citedTrials} registry records are cited in a challenge. ${nf.format(T.digestTrials)} records matched the programme digests, mostly by drug class and not by the signalling axis. The live registry check ran for ${T.ctLive} of ${C.programmes} programmes.`;
+  const fl = $('#trialfilter');
+  const progSel = h('select', { 'aria-label': 'Programme', onchange: e => { state.tProg = e.target.value; state.tLimit = 40; drawTrials(); } }, h('option', { value: 'all', text: 'All programmes' }), P.map(p => h('option', { value: p.num, text: label(p) })));
+  fl.replaceChildren(progSel);
+  $$('#trialtabs button').forEach(b => b.onclick = () => { state.trials = b.dataset.k; state.tLimit = 40; $$('#trialtabs button').forEach(x => x.setAttribute('aria-selected', String(x === b))); drawTrials(); });
+  drawTrials();
+}
+async function drawTrials() {
+  const root = $('#trials'); const num = n => byNum[n];
+  if (state.trials === 'cited') {
+    const st0 = $('#trialfilter select[aria-label="Status"]'); if (st0) st0.classList.add('hidden');
+    const rows = S.trials.cited.filter(r => state.tProg === 'all' || r.num === state.tProg);
+    root.replaceChildren(table([{ h: 'Programme' }, { h: 'Record' }, { h: 'Severity' }, { h: 'Category' }, { h: 'Quoted passage' }],
+      rows.map(r => ({ cells: [label(num(r.num)), link(`https://clinicaltrials.gov/study/${r.nct}`, r.nct), schip(r.sev), CAT_SHORT[r.cat], r.quote] }))));
+    return;
+  }
+  root.replaceChildren(h('p', { class: 'small muted', text: 'Loading the registry records…' }));
+  try {
+    const all = EMB.digest || await (window.__digest ||= fetch('digest.json').then(r => r.json()));
+    const st = [...new Set(all.map(r => r.status))].sort();
+    const rows = all.filter(r => (state.tProg === 'all' || r.num === state.tProg) && (state.tStatus === 'all' || r.status === state.tStatus));
+    const statusSel = h('select', { 'aria-label': 'Status', onchange: e => { state.tStatus = e.target.value; state.tLimit = 40; drawTrials(); } }, h('option', { value: 'all', text: 'All statuses' }), st.map(s => h('option', { value: s, selected: s === state.tStatus, text: s.replaceAll('_', ' ').toLowerCase() })));
+    const fl = $('#trialfilter'); const old = $('select[aria-label="Status"]', fl); if (old) old.remove(); fl.append(statusSel);
+    const shown = rows.slice(0, state.tLimit);
+    root.replaceChildren(table([{ h: 'Programme' }, { h: 'Record' }, { h: 'Title' }, { h: 'Status' }, { h: 'Stopped because' }, { h: 'Cited' }],
+      shown.map(r => ({ cells: [label(num(r.num)), link(`https://clinicaltrials.gov/study/${r.nct}`, r.nct), r.title, r.status.replaceAll('_', ' ').toLowerCase(), r.why, r.cited ? 'yes' : ''] }))),
+      h('p', { class: 'hint', text: `${shown.length} of ${rows.length} records shown.` }), rows.length > shown.length ? h('button', { class: 'btn', type: 'button', text: 'Show 40 more', onclick: () => { state.tLimit += 40; drawTrials(); } }) : null);
+  } catch (err) { root.replaceChildren(h('p', { class: 'small', text: 'The registry records could not be loaded: ' + err.message })); }
+}
+
+/* figure 5 */
+function renderAudit() {
+  const roles = ['A1', 'A2', 'A3', 'B'];
+  const names = { A1: 'A1 Literature', A2: 'A2 Causal', A3: 'A3 Orthogonal', B: 'B Cross-examiner' };
+  const sample = P[0].agents.reduce((o, a) => (o[a.role] = a, o), {});
+  $('#f5asub').textContent = `Tokens reported by the worker whose file was used. Phase A ran as ${sample.A1 ? sample.A1.model : 'unrecorded'} at ${sample.A1 && sample.A1.effort ? sample.A1.effort + ' effort' : 'default effort'}; Phase B ran as ${sample.B ? sample.B.model : 'unrecorded'}. A multiplication sign marks a worker that had to be rerun.`;
+  const head = h('thead', null, h('tr', null, h('th', { class: 'rowh', text: 'Programme' }), roles.map(r => h('th', { text: names[r] }))));
+  const binTok = t => t === 0 ? 0 : t < 100e3 ? 1 : t < 130e3 ? 2 : t < 160e3 ? 3 : 4;
+  const body = h('tbody', null, P.map(p => h('tr', { 'data-num': p.num }, h('td', { class: 'rowh' }, h('button', { type: 'button', onclick: () => select(p.num, true) }, h('b', { text: p.num }), p.label)),
+    roles.map(r => {
+      const a = p.agents.find(x => x.role === r); if (!a) return h('td', { class: 'gap' }, h('span', { text: 'none' }));
+      const td = h('td', { class: 'h' + binTok(a.tokens), tabindex: '0', text: kfmt(a.tokens) + (a.attempts > 1 ? ` ×${a.attempts}` : '') });
+      bindTip(td, () => ({ lead: `${nf.format(a.tokens)} tokens`, label: `${label(p)}: ${a.agent}`, rows: [['Model', a.model], ['Tool calls', a.toolUses], ['Seconds', a.durationS], ['Attempts', a.attempts], ['Claims returned, dropped by the worker', `${a.emitted}, ${a.rejected}`]] })); return td;
+    }))));
+  $('#f5a').replaceChildren(h('table', { class: 'mx' }, head, body));
+  const sw = (cls, t) => h('i', { class: cls, text: t });
+  $('#f5ascale').replaceChildren(h('span', { text: 'Tokens:' }), sw('h1', 'under 100k'), sw('h2', '100k to 130k'), sw('h3', '130k to 160k'), sw('h4', '160k or more'));
+  const g = { pmids: T.pmids, dois: T.dois, retracted: T.retracted, collapsed: T.collapsed, snippet: T.snippet };
+  $('#gsub').textContent = `Every cited PMID and DOI was screened live against PubMed and Crossref, summed over programmes. The ClinicalTrials.gov sweep was live for ${T.ctLive} of ${C.programmes} programmes. Quotations that were not exact substrings of their source passage: ${T.quotesRejected}.`;
+  $('#gate').replaceChildren(...[[nf.format(g.pmids), 'PMIDs screened'], [nf.format(g.dois), 'DOIs screened'], [g.retracted, 'retracted sources blocked'], [g.collapsed, 'preprints or duplicates collapsed'], [g.snippet, 'snippet-only claims blocked'], [T.priorRecovery, 'prior-recovery claims flagged']].map(([v, l]) => h('div', { class: 'tile' }, h('b', { text: v }), h('span', { text: l }))));
+  const ver = M.crates.versions.join(', ');
+  $('#csub').textContent = `Every file digest was recomputed from disk, each sealed specification was re-hashed, and the ledger was rebuilt as it stood after each test. The crates declare RO-Crate version ${ver}; the brief asked for 1.3.`;
+  $('#crates').replaceChildren(...P.map(p => {
+    const c = p.crate; const b = h('button', { class: 'crate ' + (c.ok ? 'ok' : 'bad'), type: 'button', onclick: () => select(p.num, true) }, h('div', { class: 'n' }, icon(c.ok ? 'check' : 'cross'), p.num), h('div', { class: 'l', text: p.label }));
+    b.dataset.num = p.num;
+    bindTip(b, () => ({ lead: `${c.filesOk} of ${c.files} digests match`, label: label(p), rows: [['Specification re-sealed', c.specOk ? 'matches' : 'differs'], ['Ledger test', c.ledgerTest], ['Declared version', c.version]] })); return b;
+  }));
+  const byRole = M.cost.byRole; const maxT = Math.max(...Object.values(byRole).map(r => r.tokens));
+  $('#costsub').textContent = `${kfmt(M.cost.tokens)} tokens across ${M.cost.workers} worker runs, including reruns. Worker reports only; the orchestrating session is not counted.`;
+  $('#cost').replaceChildren(...Object.entries(byRole).flatMap(([r, v]) => [h('div', { text: `${names[r] || r} · ${v.workers} runs` }), h('div', { class: 'b' }, h('i', { style: `width:calc(${v.tokens / maxT} * (100% - 4rem))` }), h('em', { style: `left:calc(${v.tokens / maxT} * (100% - 4rem) + 6px)`, text: kfmt(v.tokens) }))]));
+  $('#events').replaceChildren(table([{ h: 'Pause', nw: true }, { h: 'What happened' }, { h: 'Tokens reported', num: true }], M.cost.events.map(e => ({ cells: [e.when, e.note, kfmt(e.tokens)] }))));
+  $('#f5tabin').replaceChildren(table([{ h: 'Programme' }, { h: 'Role' }, { h: 'Model' }, { h: 'Tokens', num: true }, { h: 'Tool calls', num: true }, { h: 'Attempts', num: true }, { h: 'Claims returned', num: true }, { h: 'Dropped by the worker', num: true }],
+    P.flatMap(p => p.agents.map(a => ({ attrs: { 'data-num': p.num }, cells: [label(p), a.role, a.model, nf.format(a.tokens), a.toolUses, a.attempts, a.emitted, a.rejected] })))));
+}
+
+function renderLimits() {
+  const items = [
+    ['Spatial statistics are declared, not computed. ', 'The cohort gates read hand-written fixture values, as agreed on 21 December. They pass for all 25 programmes and therefore separate nothing. The composition confound remains the live hard gate in code, but no programme here was tested against real spatial data.'],
+    ['The false discovery rate ledger is arithmetic. ', `Its p-values are fixture inputs between ${M.ledger.pMin} and ${M.ledger.pMax}. The wealth curve shows how the allocation rule behaves, not how strong the evidence is.`],
+    ['The depth floor counts support only. ', 'It counts unique primary sources from the literature agent that support the mechanism. A programme whose literature mostly contradicts it therefore reads as shallow even when the search was deep. This wording sits in the adjudicator and is reported here, not changed.'],
+    ['Some receptor sets contain database artefacts. ', 'Examples are S1PR1 in programme 01 through an abbreviation collision, EPOR in programme 13, MMP9 typed as a receptor in programme 17, and MAP3K14 and CD40 in programme 22. No literature search can repair these; they belong to the programme specification upstream.'],
+    ['No de novo target can be ranked. ', 'No trained model was available, so the add-on gene lists are empty and the de novo gate is waived in every sealed specification.'],
+    ['The audit trail records models but not prompt hashes. ', 'Worker prompts were not archived, so the prompt hash fields are blank. The committed worker contract defines each role. An earlier assembler fault labelled every worker as the stronger model; it was fixed, tested and all 25 programmes were verified again afterwards.'],
+    ['RO-Crate version. ', `The bundler writes version ${M.crates.versions.join(', ')} although its documentation and the brief say 1.3. This is reported and not altered.`],
+    ['Three usage-limit pauses interrupted the run. ', 'Workers cut off by a pause wrote nothing or partial files; partial files were finished by new workers and every phase file was checked before verification.'],
+  ];
+  $('#limitsbody').replaceChildren(...items.map(([b, t]) => h('p', null, h('b', { text: b }), t)));
+  $('#foot').textContent = `Generated ${S.meta.generated_utc.replace('T', ' ').replace('+00:00', ' UTC')} from output/batch_25 on branch claude/project-thread-6obg04 of cartal/cardiac_cellular_economics. Every number on this page is a count of what the pipeline recorded.`;
+}
+
+function wireToggles() {
+  const pairs = [['f1t', ['f1c'], ['f1tab']], ['f2t', ['rank'], ['f2tab']], ['f3t', ['f3c', 'f3scale'], ['f3tab']], ['f4t', ['f4c', 'f4scale'], ['f4tab']], ['f5t', [], ['f5tab']]];
+  for (const [btn, chart, tab] of pairs) {
+    const b = $('#' + btn);
+    b.onclick = () => {
+      const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Chart view' : 'Table view';
+      chart.forEach(id => $('#' + id).classList.toggle('hidden', on)); tab.forEach(id => $('#' + id).classList.toggle('hidden', !on));
+      if (!on && btn === 'f1t') renderWealth();
+    };
+  }
+  $$('#themeSeg button').forEach(b => b.onclick = () => {
+    const v = b.dataset.themeSet; if (v === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v;
+    $$('#themeSeg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+  let timer; window.addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(() => { const w = Math.floor($('#wealth').clientWidth); if (w && Math.abs(w - wealthWidth) > 8) renderWealth(); }, 120); });
+}
+
+renderHeadings(); renderSummary(); renderVerdicts(); renderWealthText(); renderWealth(); renderFig1Table(); renderRank(); renderChannels(); renderRisk(); renderTrials(); renderAudit(); renderLimits(); wireToggles();
+select(state.sel, false);
+})();
+</script>
+</body>
+</html>
