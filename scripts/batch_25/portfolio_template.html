@@ -268,6 +268,7 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--lin
 #tip .row { display: flex; justify-content: space-between; gap: 14px; }
 #tip .row b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .hidden { display: none !important; }
+.mt14 { margin-top: 14px; } .mt12 { margin-top: 12px; } .stack14 { display: grid; gap: 14px; align-content: start; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 /*__SVG_CSS__*/
 </style>
@@ -298,9 +299,10 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--lin
     <div class="fig-head"><div><span class="fig-num">Executive summary</span><h2 id="sumh">No programme was promoted at revision 0, and the reasons are structural as well as evidential</h2></div></div>
     <div class="prose card" id="exec"></div>
     <div class="stats" id="stats"></div>
+    <p class="note" id="glossary">PROMOTE means the programme cleared every gate and is retained with its MAJOR caveats listed. REVISE returns it for one revision cycle, either because a depth floor was missed or because two or more MAJOR findings defer it. REJECT stops it on a verified CRITICAL challenge. The cross-examiner is told to reserve CRITICAL for evidence that genuinely refutes the hypothesis, because a CRITICAL challenge forces REJECT; MAJOR and MINOR challenges weaken it by degrees.</p>
     <div class="card"><h3>Closest to a revision cycle</h3><p class="sub">The programmes that clear the depth floor and carry no CRITICAL finding. The lead objection is the first one listed by the cross-examiner.</p><div class="tablewrap" id="closest"></div></div>
-    <div class="card" style="margin-top:14px"><h3>Why programmes were rejected</h3><p class="sub">Each rejection rests on one verified CRITICAL challenge. The quotation is an exact substring of the cited source.</p><div id="rejected"></div></div>
-    <div class="card" style="margin-top:14px"><h3>Registry records behind the clinical objections</h3><p class="sub">A selection of the ClinicalTrials.gov records cited in challenges, chosen because the registry's own wording gives a termination, futility or safety reason. They test the drug class that acts on the programme's axis, not the programme itself. Figure 4 lists all of them.</p><div class="tablewrap" id="featured"></div></div>
+    <div class="card mt14"><h3>Why programmes were rejected</h3><p class="sub">Each rejection rests on one verified CRITICAL challenge. The quotation is an exact substring of the cited source.</p><div id="rejected"></div></div>
+    <div class="card mt14"><h3>Registry records behind the clinical objections</h3><p class="sub">A selection of the ClinicalTrials.gov records cited in challenges, chosen because the registry's own wording gives a termination, futility or safety reason. They test the drug class that acts on the programme's axis, not the programme itself. Figure 4 lists all of them.</p><div class="tablewrap" id="featured"></div></div>
   </section>
 
   <section class="block" id="fig1" aria-labelledby="f1h">
@@ -322,7 +324,7 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--lin
   <section class="block" id="fig3" aria-labelledby="f3h">
     <div class="fig-head"><div><span class="fig-num">Figure 3</span><h2 id="f3h"></h2><p class="sub" id="f3s"></p></div><button class="btn" type="button" id="f3t" aria-pressed="false">Table view</button></div>
     <div class="card"><div class="tablewrap" id="f3c"></div><div class="scale" id="f3scale"></div><div class="tablewrap hidden" id="f3tab"></div></div>
-    <div class="card" style="margin-top:14px" id="sharedcard"><h3>Orthogonal papers cited by three or more programmes</h3><p class="sub">The same atlas or proteomics paper can corroborate several programmes at once, which the corroboration gate counts separately each time.</p><div class="tablewrap" id="shared"></div></div>
+    <div class="card mt14" id="sharedcard"><h3>Orthogonal papers cited by three or more programmes</h3><p class="sub">The same atlas or proteomics paper can corroborate several programmes at once, which the corroboration gate counts separately each time.</p><div class="tablewrap" id="shared"></div></div>
   </section>
 
   <section class="block" id="fig4" aria-labelledby="f4h">
@@ -331,7 +333,7 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--lin
       <div class="card"><h3>Challenges per programme and category</h3><p class="sub" id="f4msub"></p><div class="tablewrap" id="f4c"></div><div class="scale" id="f4scale"></div><div class="tablewrap hidden" id="f4tab"></div></div>
       <div class="card"><h3>What the cross-examiner found weak</h3><p class="sub">Weakness types attached to individual claims, grouped into families. One claim can carry several.</p><div class="hbars" id="weak"></div></div>
     </div>
-    <div class="card" style="margin-top:14px"><h3>ClinicalTrials.gov records</h3><p class="sub" id="trialsub"></p>
+    <div class="card mt14"><h3>ClinicalTrials.gov records</h3><p class="sub" id="trialsub"></p>
       <div class="tabs small" role="tablist" aria-label="Registry records" id="trialtabs"><button type="button" role="tab" aria-selected="true" data-k="cited">Cited in a challenge</button><button type="button" role="tab" aria-selected="false" data-k="all">All matched records</button></div>
       <div class="filters" id="trialfilter"></div><div class="tablewrap" id="trials"></div></div>
   </section>
@@ -340,13 +342,13 @@ footer { margin: 56px 0 40px; padding-top: 16px; border-top: 1px solid var(--lin
     <div class="fig-head"><div><span class="fig-num">Figure 5</span><h2 id="f5h"></h2><p class="sub" id="f5s"></p></div><button class="btn" type="button" id="f5t" aria-pressed="false">Table view</button></div>
     <div class="cols2">
       <div class="card"><h3>Who researched what</h3><p class="sub" id="f5asub"></p><div class="tablewrap" id="f5a"></div><div class="scale" id="f5ascale"></div></div>
-      <div style="display:grid;gap:14px;align-content:start">
+      <div class="stack14">
         <div class="card"><h3>Retraction and quotation gates</h3><p class="sub" id="gsub"></p><div class="tiles" id="gate"></div></div>
         <div class="card"><h3>RO-Crate integrity</h3><p class="sub" id="csub"></p><div class="grid25" id="crates"></div></div>
-        <div class="card"><h3>Measured worker cost</h3><p class="sub" id="costsub"></p><div class="hbars" id="cost"></div><div class="tablewrap" id="events" style="margin-top:12px"></div></div>
+        <div class="card"><h3>Measured worker cost</h3><p class="sub" id="costsub"></p><div class="hbars" id="cost"></div><div class="tablewrap mt12" id="events"></div></div>
       </div>
     </div>
-    <div class="card hidden" id="f5tab" style="margin-top:14px"><div class="tablewrap" id="f5tabin"></div></div>
+    <div class="card hidden mt14" id="f5tab"><div class="tablewrap" id="f5tabin"></div></div>
   </section>
 
   <section class="block" id="limits" aria-labelledby="lh">
@@ -370,6 +372,8 @@ const state = { sel: S.defaultProgramme, tab: 'evidence', group: 'all', dir: 'al
 const nf = new Intl.NumberFormat('en-GB');
 const kfmt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(n);
 const pad = n => String(n).padStart(2, '0');
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const nw = (n, cap) => { const w = n >= 0 && n < 10 ? WORDS[n] : nf.format(n); return cap ? w.charAt(0).toUpperCase() + w.slice(1) : w; };
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const TISSUE = { breast: 'Breast', lung: 'Lung' };
@@ -383,6 +387,7 @@ function h(tag, props, ...kids) {
     if (v == null || v === false) continue;
     if (k === 'class') e.className = v;
     else if (k === 'text') e.textContent = v;
+    else if (k === 'style') e.style.cssText = v;
     else if (k === 'html') e.innerHTML = v;
     else if (k === 'vars') for (const [n, x] of Object.entries(v)) e.style.setProperty(n, x);
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
@@ -394,7 +399,7 @@ function h(tag, props, ...kids) {
 const NS = 'http://www.w3.org/2000/svg';
 function sv(tag, props, ...kids) {
   const e = document.createElementNS(NS, tag);
-  if (props) for (const [k, v] of Object.entries(props)) { if (v == null || v === false) continue; if (k === 'class') e.setAttribute('class', v); else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); }
+  if (props) for (const [k, v] of Object.entries(props)) { if (v == null || v === false) continue; if (k === 'class') e.setAttribute('class', v); else if (k === 'text') e.textContent = v; else if (k === 'style') e.style.cssText = v; else e.setAttribute(k, v); }
   for (const kid of kids.flat(Infinity)) { if (kid == null || kid === false) continue; e.append(kid.nodeType ? kid : document.createTextNode(String(kid))); }
   return e;
 }
@@ -453,13 +458,13 @@ const topCat = Object.entries(catTotals).sort((a, b) => b[1] - a[1])[0];
 function renderHeadings() {
   const nB = P.filter(p => p.tissue === 'breast').length, nL = P.filter(p => p.tissue === 'lung').length;
   $('#lede').textContent = `${C.programmes} programmes (${nB} breast cancer on 10x Xenium, ${nL} non-small cell lung cancer on NanoString CosMx) were sealed, researched by independent agents, cross-examined, verified in code and adjudicated. Every figure below is computed from the saved dossiers.`;
-  $('#f1h').textContent = C.promote === 0 ? `None of the ${C.programmes} programmes reached PROMOTE: ${C.reviseDepth} stopped at the depth floor, ${C.reviseMajor} were deferred for MAJOR findings and ${C.reject} were rejected` : `${C.promote} of ${C.programmes} programmes reached PROMOTE`;
+  $('#f1h').textContent = C.promote === 0 ? `None of the ${C.programmes} programmes reached PROMOTE: ${C.reviseDepth} stopped at the depth floor, ${nw(C.reviseMajor)} were deferred for MAJOR findings and ${nw(C.reject)} were rejected` : `${C.promote} of ${C.programmes} programmes reached PROMOTE`;
   $('#f1s').textContent = `The wealth curve is the cumulative online false discovery rate ledger over the same ${M.ledger.tests} tests, run in programme order.`;
-  $('#f2h').textContent = `${nClear} programmes clear the depth floor of ${M.floors.primary} supporting primary sources, and no de novo target exists to rank`;
+  $('#f2h').textContent = `${nw(nClear, true)} programmes clear the depth floor of ${nw(M.floors.primary)} supporting primary sources, and no de novo target exists to rank`;
   $('#f2s').textContent = 'Programmes are ranked by independent supporting primary sources, rejected programmes last. The add-on gene lists that a trained model would supply are empty for all 25, so the ranking is by programme, not by de novo target.';
   $('#f3h').textContent = allCorroborated ? 'Orthogonal corroboration is reported for all 25 programmes, so this gate does not separate them' : 'Orthogonal evidence by programme and channel';
   $('#f3s').textContent = 'Counts of claims from independent atlases, papers and Human Protein Atlas records that support (s) or contradict (a) the programme. Net support sets the colour.';
-  $('#f4h').textContent = `Every programme carries at least ${T.minMajor} MAJOR challenges, and ${S.categoryTitles[topCat[0]].toLowerCase()} is the largest category`;
+  $('#f4h').textContent = `Every programme carries at least ${nw(T.minMajor)} MAJOR challenges, and ${S.categoryTitles[topCat[0]].toLowerCase()} is the largest category`;
   $('#f4s').textContent = `${T.challenges} challenges in total: ${T.critical} CRITICAL, ${T.major} MAJOR and ${T.minor} MINOR. ${topCat[1]} of them concern ${S.categoryTitles[topCat[0]].toLowerCase()}.`;
   $('#f5h').textContent = M.crates.ok === M.crates.programmes && M.crates.filesOk === M.crates.files ? `All ${M.crates.programmes} RO-Crates verify, with ${M.crates.filesOk} of ${M.crates.files} file digests matching` : `${M.crates.ok} of ${M.crates.programmes} RO-Crates verify`;
   $('#f5s').textContent = 'Who produced each part of the record, what the code gates removed, and whether the packaged files still match their recorded SHA-256 digests.';
@@ -602,9 +607,10 @@ function claimCard(c, corrections) {
     c.passage ? h('details', { class: 'ctx' }, h('summary', { text: 'Source passage' }), passageNode(c.passage, c.quote)) : null,
     c.genes.length ? h('div', { class: 'chips' }, c.genes.map(g => h('span', { class: 'tag gene', text: g }))) : null);
 }
+const STD_CATS = new Set(['clinical_failure_or_safety', 'competing_ligand', 'cellular_attribution', 'spatial_or_functional_contradiction']);
 function challengeCard(c) {
   return h('article', { class: 'claim' },
-    h('div', { class: 'meta' }, schip(c.sev), h('span', { class: 'tag', text: S.categoryTitles[c.cat] }), h('span', { class: 'tag mono', text: c.id }), h('span', { class: 'tag', text: c.catRaw.replaceAll('_', ' ') })),
+    h('div', { class: 'meta' }, schip(c.sev), h('span', { class: 'tag', text: S.categoryTitles[c.cat] }), h('span', { class: 'tag mono', text: c.id }), STD_CATS.has(c.catRaw) ? null : h('span', { class: 'tag', text: c.catRaw.replaceAll('_', ' ') })),
     h('p', { text: c.desc }),
     h('div', { class: 'small muted' }, 'Source: ', link(c.url, c.src)),
     c.quote ? h('blockquote', { class: 'q', text: c.quote }) : null,

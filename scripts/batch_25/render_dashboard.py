@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -60,6 +61,27 @@ def stage_of(programme_dir: Path) -> int:
     return 1
 
 
+def programme_dirs(batch_dir: Path) -> list[Path]:
+    """Only the numbered programme folders: _archive, portfolio and the like are not programmes."""
+    return sorted(p for p in batch_dir.iterdir() if p.is_dir() and re.fullmatch(r"\d\d_.+", p.name))
+
+
+ROLE_LIST = {"A1": "literature_claims", "A2": "causal_claims", "A3": "orthogonal_claims", "B": "adversarial_challenges"}
+
+
+def file_state(path: Path, role: str) -> tuple[str, int | None]:
+    """The state and claim count that a worker's output file itself shows, or ('', None) if absent."""
+    if not path.exists():
+        return "", None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return "writing", None
+    if data.get("status") == "partial":
+        return "partial", len(data.get(ROLE_LIST[role], []))
+    return "done", len(data.get(ROLE_LIST[role], []))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("batch_dir")
@@ -74,7 +96,7 @@ def main() -> None:
     promote = revise = reject = 0
     retractions = snippets = unverified = 0
 
-    for programme_dir in sorted(p for p in batch_dir.iterdir() if p.is_dir()):
+    for programme_dir in programme_dirs(batch_dir):
         summary_path = programme_dir / "run_summary.json"
         verdict = ""
         note = ""
@@ -121,7 +143,7 @@ def main() -> None:
         "B": "phase_b_adversarial.json",
     }
     subagents: list[SubagentRow] = []
-    for programme_dir in sorted(p for p in batch_dir.iterdir() if p.is_dir()):
+    for programme_dir in programme_dirs(batch_dir):
         beats: dict[str, dict] = {}
         progress = programme_dir / "progress.jsonl"
         if progress.exists():
@@ -133,14 +155,15 @@ def main() -> None:
                 beats[beat["role"]] = beat
         for role, filename in roles.items():
             beat = beats.get(role)
-            done = (programme_dir / filename).exists()
-            if beat is None and not done:
+            file_status, file_count = file_state(programme_dir / filename, role)
+            done = file_status == "done"
+            if beat is None and not file_status:
                 continue
             subagents.append(SubagentRow(
                 programme_id=programme_dir.name.split("_")[0],
                 role=role,
-                state="done" if done else beat["state"],
-                claims=(beat or {}).get("claims"),
+                state=file_status if file_status else beat["state"],
+                claims=file_count if file_count is not None else (beat or {}).get("claims"),
                 note=(beat or {}).get("note", ""),
                 updated=(beat or {}).get("t", ""),
             ))
@@ -153,7 +176,7 @@ def main() -> None:
     local_rows: list[SubagentRow] = []
     if local_path.exists():
         for stage, info in json.loads(local_path.read_text(encoding="utf-8")).get("stages", {}).items():
-            finished = info["total"] > 0 and info["done"] >= info["total"]
+            finished = info["done"] >= info["total"]  # a stage with nothing to do is finished
             local_rows.append(SubagentRow(
                 programme_id="local", role=stage, state="done" if finished else "running",
                 claims=info["done"], total=info["total"], note=info.get("note", ""),

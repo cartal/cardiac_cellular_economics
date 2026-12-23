@@ -29,6 +29,7 @@ OUT = BATCH / "portfolio"
 TEMPLATE = Path(__file__).with_name("portfolio_template.html")
 STANDALONE = BATCH / "nichecompass_portfolio_25.html"
 
+WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 LABELS = {
     "01": "SPP1", "02": "PTPRC (CD45)", "03": "CXCL12", "04": "TGFB1", "05": "VEGFA",
     "06": "NRG1 → ERBB3", "07": "CCL5 → CCR5", "08": "CD274 → PDCD1", "09": "CSF1 → CSF1R",
@@ -360,7 +361,7 @@ def executive_html(summary: dict) -> str:
         f"{totals['minor']} MINOR). Every quotation, {totals['quotesExact']:,} in all, is an exact substring of its stored source passage, "
         f"and the pipeline's own verbatim check rejected {totals['quotesRejected']}.</p>"
         f"<p>Two rules explain the zero, and they should be read together. The adjudicator defers any programme with "
-        f"two or more MAJOR findings to a revision cycle, and every programme carries at least {totals['minMajor']}, so "
+        f"two or more MAJOR findings to a revision cycle, and every programme carries at least {WORDS[totals['minMajor']] if totals['minMajor'] < 10 else totals['minMajor']}, so "
         f"PROMOTE is reachable only after a revision. Separately, {counts['reviseDepth']} programmes missed the depth floor of six "
         f"independent supporting primary sources. That floor counts only literature that supports the mechanism, so a "
         f"programme whose sources mostly contradict it reads as shallow even when the research was deep: those "
