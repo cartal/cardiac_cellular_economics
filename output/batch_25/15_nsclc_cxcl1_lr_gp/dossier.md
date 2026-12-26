@@ -1,0 +1,74 @@
+# NicheCompass Mechanistic Target Discovery Dossier: CXCL1_ligand_receptor_GP
+
+- **Overall Verdict**: `REVISE`
+- **Adjudication Rationale**: Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 < 6); routed to revision cycle 1.
+- **Pre-Registered Specification SHA-256**: `2f8c1575c733dcd158a6eb9a0c2cc125fde97b07c6735e8c77d834c11b9c8de5`
+- **Revision Cycles Completed**: 0
+- **Directed Mechanistic Quadruple**: `Tumour` -> `CXCL1 / ACKR1, CXCR1, CXCR2` -> `Neutrophil` -> `CXCL1_ligand_receptor_GP`
+
+## 1. Niche Level
+### 7- Neutrophil expansion (`nanostring_cosmx_human_nsclc_7_neutrophil_expansion`)
+- **Disease Indication**: non-small cell lung carcinoma (`EFO:0003060`, `MONDO:0005233`)
+- **Verdict**: `REVISE` (Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 < 6); routed to revision cycle 1.)
+
+**Verified Evidence Quotes:**
+- [Fixture:nc_15_nsclc_cxcl1_lr_gp_v2] (verified=True): "receiver-intrinsic Niche-DE effect=1.21 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.73"
+- [PMID:40568194] (verified=True): "Single-cell mapping revealed complex interactions between cancer subpopulations and specific genes, showing significant alterations in the proportions of CXCL1 and SOX2 cancer subpopulations."
+- [PMID:42425715] (verified=True): "Notably, CX3CL1 was significantly elevated in patients who achieved pCR, whereas CXCL1, LIF, and neurotrophin-3 (NT-3) were significantly enriched in the non-pCR group, suggesting a potential association between these circulating factors and treatment resistance."
+
+## 2. Cell Types in Niche
+### Tumour (`CL:0001063`, 33% of niche)
+- **Mechanistic Role**: Sender Cell Type
+- **Verdict**: `REVISE` (Confirmed ligand-producing sender (CXCL1) adjacent to Neutrophil.)
+- **Quote** [PMID:37865804] (verified=True): "Importantly, this effect was counteracted when an anti-CXCL1 neutralizing antibody was added to the conditioned medium (Fig. 6A)."
+### Neutrophil (`CL:0000775`, 33% of niche)
+- **Mechanistic Role**: Receiver Cell Type
+- **Verdict**: `REVISE` (Confirmed receiver cell type expressing ACKR1, CXCR1, CXCR2 with intrinsic CXCL1_ligand_receptor_GP activation.)
+- **Quote** [PMID:41661642] (verified=True): "Our results showed that knockdown of CXCL1 decreased tumor size and suppressed the infiltration of CXCR1+/CXCR2+ neutrophils and NETosis (Fig. 6H–K)."
+
+#### 3. Gene Programme: CXCL1_ligand_receptor_GP (`combined_interaction_gp`)
+- **Verdict**: `REVISE` (Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 < 6); routed to revision cycle 1.)
+
+| Gene | Ensembl ID | Role | Weight | Provenance | Verdict | Verified Quote Source |
+| --- | --- | --- | ---: | --- | --- | --- |
+| CXCL1 | `ENSG00000163739` | neighbourhood_source_ligand | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:40568194 |
+| ACKR1 | `ENSG00000213088` | self_target_receptor | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:43116560 |
+| CXCR1 | `ENSG00000163464` | self_target_receptor | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:38025400 |
+| CXCR2 | `ENSG00000180871` | self_target_receptor | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:37865804 |
+
+##### 4. Gene-Level Verified Verbatim Quotes
+- **CXCL1** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:40568194, verified=True] "Single-cell mapping revealed complex interactions between cancer subpopulations and specific genes, showing significant alterations in the proportions of CXCL1 and SOX2 cancer subpopulations."
+- **ACKR1** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:43116560, verified=True] "ACKR1 is a decoy chemokine receptor and a marker of high endothelial venules (78) that is overexpressed in NSCLC IMECs (79)."
+- **CXCR1** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:38025400, verified=True] "The results indicated that all TAN subtypes, except N2, could be recruited by macrophages, such as CCL13_Macrophage, CCL3_Macrophage, CXCL9_Macrophage, MARCO_CXCL5_Macrophage, and MMP12_Macrophage (Figure 5B), through CXCL8-CXCR2, CXCL3-CXCR2, CXCL2-CXCR2, CXCL1-CXCR2, CXCL8-CXCR1, CXCL1-CXCR1, and CCL3-CCR1 axes (Figure 5C)."
+- **CXCR2** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:37865804, verified=True] "CXCL1 could bind to CXCR2 on MDSCs and promote their migration to the tumor microenvironment."
+### Fibroblast (`CL:0000057`, 33% of niche)
+- **Mechanistic Role**: Niche Context / Bystander Comparator
+- **Verdict**: `PROMOTE` (Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.)
+- **Quote** [Fixture:nc_15_nsclc_cxcl1_lr_gp_v2] (verified=True): "receiver-intrinsic Niche-DE effect=1.21 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.73"
+
+## 5. Orthogonal Programme-as-Unit Evaluation
+- **Evaluated Gene Set (4 genes)**: CXCL1, ACKR1, CXCR1, CXCR2
+- **HumanBase Tissue Co-expression Coherence**: None
+- **Protein Asymmetric Boost Applied**: True
+- **Protein Caveat**: Under asymmetric protein weighting for secreted paracrine ligands, limited intracellular accumulation of CXCL1 protein in sender tumour cells is expected owing to rapid chemokine secretion and does not veto the programme; secreted CXCL1 protein is directly corroborated in human NSCLC patient plasma by Olink proximity extension assay proteomics (PMID:42425715, n = 86 resectable NSCLC patients, enriched in non-pCR tumours with AUC = 0.673, though baseline plasma CXCL1 showed no significant association with OS [p = 0.65] or PFS [p = 0.66]). For the membrane receptors, multiplex immunofluorescence and flow cytometry in primary NSCLC tissue confirm CXCR2 protein co-localisation with LOX-1 on tumour-infiltrating neutrophils and lower CD181/CXCR1 surface protein on TANs than normal-adjacent neutrophils (PMID:36368318), Human Protein Atlas IHC validation has been reported for CXCR1 differentiation between LUAD and normal lung (PMID:37770496), and NSCLC tissue IHC/western blotting detected CXCR2 protein in 136 resected specimens with lymph-node enrichment, albeit scored in tumour cells rather than neutrophils (PMID:28928867). By contrast, ACKR1 is established as an endothelial decoy/transcytosis receptor overexpressed on NSCLC venous and tumour-associated high endothelial venules rather than neutrophils (PMID:41577803, PMID:43116560). Direct queries to Human Protein Atlas REST/JSON endpoints and CPTAC/PDC or PaxDb proteomic repositories were refused by the workspace network policy and are therefore recorded as an access gap rather than a negative protein finding.
+- [PMID:36368318] (verified=True): "Co-staining of LOX-1 and CXCR2 suggested LOX-1 as neutrophil marker (Figure S5C) (of note, CXCR2 also marks MDSCs67)."
+- [PMID:40568194] (verified=True): "Automated annotation via SingleR revealed 22 cell subpopulations, including T cells (CD4 Memory T, CD8 T, CD4 + Treg), myeloid cells (Neutrophils, Alveolar M, cDC2/moDCs, Lipid-associated M, pDCs), B cells (B cell, Plasma, B activated), malignant epithelial cells (SOX2 Cancer, CXCL1 Cancer, CDKN2A Cancer, Proliferating Cancer), normal epithelial cells (Alveolar, Ciliated), fibroblasts (SMC, CAF), other immune cell types (NK, Mast), and stressed/unknown cells (Figures 3D,E)."
+- [PMID:41704746] (verified=True): "CellChat analysis of CXCL family genes in the TME showed that S3‐macrophage interactions were particularly active in LUSC, whereas S4‐neutrophil interactions dominated in LUAD, implying that CXCL family genes mediate crosstalk between epithelial cells and major tumor‐infiltrating phagocytes (macrophages and neutrophils)."
+- [PMID:38025400] (verified=True): "The results indicated that all TAN subtypes, except N2, could be recruited by macrophages, such as CCL13_Macrophage, CCL3_Macrophage, CXCL9_Macrophage, MARCO_CXCL5_Macrophage, and MMP12_Macrophage (Figure 5B), through CXCL8-CXCR2, CXCL3-CXCR2, CXCL2-CXCR2, CXCL1-CXCR2, CXCL8-CXCR1, CXCL1-CXCR1, and CCL3-CCR1 axes (Figure 5C)."
+- [PMID:41577803] (verified=True): "ECs were classified into nine cell types (Fig. 2B), including arterial ECs expressing GJA5 and BMX; venous ECs expressing ACKR1, POSTN, and CCL14; capillary ECs marked with CA4; lymphatic ECs expressing PDPN and PROX1; tip cells expressing CXCR4, ESM1, PLVAP, and ENG; CXCL9+ ECs expressing CXCL9; liver sinusoidal and immature ECs expressing ENG and CLEC4G; ECs that underwent the endothelial‒mesenchymal transition (EndMT) and expressed ACTA2 and COL1A1; and MKI67-positive proliferating ECs, according to previous reports16,17."
+
+## 6. Adversarial Stress-Tests
+- **[MAJOR] clinical_safety_efficacy** (PMID:39478033, verified=True): Chronic genetic ablation of Cxcr2 under non-gnotobiotic conditions induces profound systemic neutrophilia, pulmonary and hepatic venular polymorphonuclear cell accumulation, and progressive retinal vascular and visual pathology, while UK Biobank PheWAS links CXCR2, CXCR1, and ACKR1 variants to retinal and vascular disease phenotypes. Relying on Open Targets target-level records lacking safety liabilities or on short-term clinical trials creates a clinical safety blind spot for chronic systemic CXCR1/2 inhibition. Quote: "Furthermore, PheWAS of CXCR2 CXCR1, and ACKR1 gene variants using data from UK Biobank participants suggest clinical associations with both retinal and vascular disease phenotypes."
+- **[MAJOR] clinical_safety_efficacy** (PMID:42425715, verified=True): In the SYSUCC resectable NSCLC neoadjuvant immunochemotherapy cohort (n = 86), baseline circulating CXCL1 yields only modest single-marker discrimination for pathological complete response (AUC = 0.673) and shows no statistically significant association with overall survival (p = 0.65) or progression-free survival (p = 0.66), nor in multivariable Cox regression (HR = 0.263, p = 0.0837), where LIF acts as the dominant resistance mediator. Externally, Phase 2 trial NCT03473925 evaluating the CXCR1/2 antagonist navarixin plus pembrolizumab closed early for lack of efficacy (0% objective response rate in 25 NSCLC patients). Quote: "Kaplan-Meier analyses demonstrated that baseline CXCL1 expression was not significantly associated with OS or PFS (OS: p=0.65; PFS: p=0.66; figure 3A,B)."
+- **[MAJOR] competing_ligands** (PMID:29200871, verified=True): CXCR2 exhibits high ligand redundancy across seven ELR+ chemokines (CXCL1, CXCL2, CXCL3, CXCL5, CXCL6, CXCL7/PPBP, and CXCL8/IL-8), preventing selective attribution of CXCR2-mediated neutrophil expansion to CXCL1 alone. In human NSCLC, elevated CXCL5 in serum and tumour tissue correlates with CD15+ neutrophil markers and significantly worse overall survival (HR = 1.16, p = 0.036), post-progression survival (HR = 1.49, p = 0.0024), and progression-free survival (HR = 1.25, p = 0.025) across 2,437 patients, while macrophage-derived CXCL8, CXCL3, and CXCL2 co-engage CXCR1 and CXCR2 (PMID:38025400). Quote: "The Kaplan–Meier curves from Cox univariate regression analysis indicated that patients with higher than median mRNA level of CXCL5 had shorter OS time (HR 1.16, 95% CI 1.01–1.33, P=0.036) (Figure 6A), post-progression survival (PPS) time (HR 1.49, 95% CI 1.15–1.93, P=0.0024) (Figure 6B), and progression-free survival (PFS) (HR 1.25, 95% CI 1.03–1.52, P=0.025) (Figure 6C)."
+- **[MAJOR] cellular_attribution** (PMID:28928867, verified=True): Supporting Phase A evidence misattributes both receiver and sender cell identities for the Tumour CXCL1 to Neutrophil (ACKR1, CXCR1, CXCR2) programme. Notably, PMID:28928867 explicitly scored CXCR2 immunohistochemistry inside 1,000 tumour cells rather than tumour-infiltrating neutrophils, conflating autocrine tumour-cell CXCR2 expression with neutrophil receiver signalling; furthermore, PMID:37865804 measured myeloid-derived suppressor cells rather than mature neutrophils, whereas NSCLC single-cell atlases map ACKR1 specifically to venous and tumour endothelial cells (PMID:41577803, PMID:43116560) and identify LUSC iCAFs and macrophages as major CXCL1 senders (PMID:41577803, PMID:38025400). Quote: "To evaluate β-arr2 and CXCR2 expressions, we counted 1,000 tumor cells in contiguous 400× microscopic fields."
+- **[MAJOR] spatial_contradiction** (PMID:21298036, verified=True): Direct tumour-versus-normal profiling in human NSCLC contradicts uniform upregulation and expansion of the CXCL1-CXCR1/2 axis in the tumour niche. Matched resected NSCLC specimens show overall transcriptional downregulation of CXCL1, CXCL2 (p < 0.01), and CXCR1 (p < 0.05) compared with paired normal lung tissue (PMID:21298036), an integrated NSCLC single-cell atlas shows higher CXCR1 and CXCR2 expression on normal-adjacent lung neutrophils than on tumour-associated neutrophils (PMID:36368318), and GSE131907 single-cell profiling (PMID:40568194) reports a decrease in myeloid cells relative to normal lung. Quote: "Densitometric analysis of the RT-PCR revealed a significant decrease in the expression of CXCL1, CXCL2 (p<0.01) and the CXCR1 receptor (p<0.05) in NSCLC tumour samples compared with normal (Figure 1C)."
+- **[MAJOR] spatial_contradiction** (PMID:37686093, verified=True): CXCR2 ligand signalling shows histological subtype divergence and functional contradiction across NSCLC compartments. Pan-cancer analysis demonstrates that CXCR2 ligand expression negatively correlates with proliferation in lung squamous cell carcinoma (LUSC), while subtype-resolved single-cell CellChat analysis (PMID:41704746) reveals that epithelial CXCL interactions engage macrophages predominantly in LUSC whereas neutrophil interactions dominate in LUAD, undermining a uniform pan-NSCLC Tumour CXCL1 to Neutrophil mechanism. Quote: "CXCR2 ligand expression was negatively correlated with proliferation in lung squamous cell carcinoma and brain tumors (lower grade glioma and glioblastoma multiforme)."
+
+## 7. Compliance and Provenance Audit
+- **sdc_airlock_status**: `NON_RECONSTRUCTABLE_AGGREGATES_ONLY`
+- **omnipath_licence_enforced**: `commercial`
+- **blocked_sources_used**: `[]`
+- **unverified_quotes_rejected**: `0`
+- **prior_recovery_claims_flagged**: `2`
+- **depth_audit**: `{'tier2_depth_floors_enforced': True, 'unique_primary_sources': 5, 'de_novo_gene_coverage_ratio': None, 'adversarial_challenges_audited': 6, 'full_text_xml_sources': 5, 'depth_deficits': ['primary literature sources 5 < 6']}`

@@ -1,0 +1,240 @@
+{
+  "adversarial_challenges": [
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The only agent ever directed at the programme's nominated receptor arm in this exact indication was terminated. ClinicalTrials.gov v2 records the Boehringer Ingelheim phase I dose escalation of the CD44v6 antibody-drug conjugate bivatuzumab mertansine in CD44v6-positive recurrent or metastatic breast cancer as TERMINATED after only 8 patients were enrolled, with no results posted and no reason given in the record; the wider programme was stopped after a documented fatal toxic epidermal necrolysis in a parallel study (the precedent the Phase A worker itself cites as PMID:17351401). The Phase A tractability claims nonetheless present the receptor arm through Open Targets counts of clinical candidates without registering that the one breast-cancer candidate failed on safety, so the programme's translational framing is blind to the only relevant clinical experience.",
+      "severity": "MAJOR",
+      "source_id": "NCT02254031",
+      "verbatim_quote": "Dose Escalation of Bivatuzumab Mertansine in Female Patients With CD44v6 Positive Recurrent or Metastatic Breast Cancer",
+      "source_passage": "NCT02254031 | Brief title: Dose Escalation of Bivatuzumab Mertansine in Female Patients With CD44v6 Positive Recurrent or Metastatic Breast Cancer | Official title: An Open Phase I Dose Escalation Study of Bivatuzumab Mertansine Administered Intravenously Once Per Week for Three Weeks in Female Patients With CD44v6 Positive Recurrent or Metastatic Breast Cancer With Repeated Administration Courses in Patients With Clinical Benefit | Sponsor: Boehringer Ingelheim (INDUSTRY) | Overall status: TERMINATED | Phase: PHASE1 | Enrolment: 8 (ACTUAL) | Start: 2003-07-01 | Primary completion: 2005-01-01 | Brief summary: maximum tolerated dose (MTD), safety, pharmacokinetics, efficacy of bivatuzumab mertansine (ClinicalTrials.gov API v2 record, retrieved 2026-12-22).",
+      "suggested_revision": "State plainly in the programme's translational section that CD44-directed therapy in breast cancer has one registry precedent and it was terminated on safety, and restrict any therapeutic framing to ligand-side (anti-SPP1) or spatially restricted intervention rather than receptor blockade. An appropriate counter-experiment is a tumour-cell-restricted CD44 knockdown in a human breast organoid plus autologous macrophage co-culture, reading out EMT score, to test whether receptor blockade on the receiver cell is needed at all.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_018",
+          "target_source_id": "OpenTargets:ENSG00000118785+ENSG00000026508+ENSG00000115232",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim reports absence of clinical candidates for SPP1, CD44 and most integrin subunits as neutral tractability information and is left as supporting the mechanism, although its own text says there is no clinical precedence. The registry shows the single CD44 breast-cancer candidate was terminated, so the absence is partly the residue of a failed programme, not an unexplored opportunity."
+        },
+        {
+          "target_claim_id": "deep_orth_010",
+          "target_source_id": "HPA:ENSG00000026508",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Receptor-side protein evidence for CD44 in breast tumour cells is drawn from immunohistochemistry with mutually disagreeing antibodies and is used to support the receiver arm, with no reference to the terminated clinical experience with CD44-directed therapy in the same indication."
+        }
+      ]
+    },
+    {
+      "category": "clinical_failure_or_safety",
+      "description": "The integrin half of the receptor set has a consistent record of clinical failure for efficacy, which no Phase A claim registers. ClinicalTrials.gov v2 shows the alpha5beta1 antibody volociximab terminated in metastatic melanoma for insufficient clinical activity (NCT00369395, 19 enrolled) and terminated in platinum-resistant ovarian cancer for lack of efficacy (NCT00516841, 16 enrolled); the alphavbeta3/alphavbeta5 inhibitor cilengitide has trials terminated with the reason 'Discontinuation of development program' (NCT01558687); and the only breast-cancer study targeting alphavbeta6, an imaging feasibility study in oestrogen-receptor-negative metastatic disease, is WITHDRAWN with zero actual enrolment (NCT06978478). Blocking SPP1's integrin receptors has therefore repeatedly failed to produce clinical activity in solid tumours, and has never been tested in breast cancer at all.",
+      "severity": "MAJOR",
+      "source_id": "NCT00369395",
+      "verbatim_quote": "Insufficient clinical activity",
+      "source_passage": "NCT00369395 | A Phase 2, Open-Label, Two-Stage Study of Volociximab (M200) for the Treatment of Subjects With Metastatic Melanoma | Intervention: volociximab (anti-alpha5beta1 integrin) | Overall status: TERMINATED | Why stopped: Insufficient clinical activity | Phase: PHASE2 | Enrolment: 19 (ACTUAL). Companion record NCT00516841 | A Phase 2, Single-Arm Study of Volociximab Monotherapy in Subjects With Platinum-Resistant Advanced Epithelial Ovarian Cancer or Primary Peritoneal Cancer | Overall status: TERMINATED | Why stopped: Decision to terminate recruitment based on lack of efficacy | Enrolment: 16 (ACTUAL). Companion record NCT06978478 | An Imaging Feasibility Study in Oestrogen Receptor Negative MEtastatic Breast Cancer by Targeting Integrin Alpha -v Beta 6 | Overall status: WITHDRAWN | Enrolment: 0 (ACTUAL) (ClinicalTrials.gov API v2 records, retrieved 2026-12-22).",
+      "suggested_revision": "Do not read Open Targets clinical-candidate counts for ITGAV, ITGB3, ITGA5 and ITGB1 as tractability in favour of this axis: the candidates exist and have failed for efficacy in other solid tumours. Reformulate the programme's claim as a niche marker rather than a drug target, or specify a combination experiment in which integrin blockade is tested only in the hypoxic SPP1-high compartment identified spatially, with EMT score as the primary readout.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_017",
+          "target_source_id": "OpenTargets:ENSG00000138448",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim counts nine ITGAV clinical candidates as tractability evidence and is left as support, without noting that the lead alphav agents were discontinued in oncology and that none has been tested against this axis in breast cancer."
+        },
+        {
+          "target_claim_id": "deep_causal_016",
+          "target_source_id": "OpenTargets:ENSG00000259207",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Eleven ITGB3 clinical candidates are reported as target-level tractability; the registry shows that the antagonists of this receptor family that reached oncology trials were terminated for insufficient activity, which the claim does not weigh."
+        },
+        {
+          "target_claim_id": "deep_causal_007",
+          "target_source_id": "PMID:10861844",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Blocking-antibody experiments in cell lines are used to support an integrin receptor path, yet the same claim concedes that the required integrin differs between lines; carried to the clinic, pan-integrin blockade has not produced activity."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligand",
+      "description": "In the single most relevant spatial dataset the Phase A orthogonal worker cites, SPP1 is not the dominant ligand in the macrophage-to-cancer-cell interaction it is invoked to explain. In the TNBC myeloid atlas (PMID:41203997) CellChat nominated MIF and CD44 as the ligand and receptor of the strongest predicted interaction between SPP1hi macrophages and cancer cells, and the same passage states that the two populations act as sources and targets for each other, which also contradicts the programme's one-way sender-to-receiver specification. CD44 is therefore shared between competing ligands, so a CD44-centred receiver signature cannot attribute signalling to SPP1 without a ligand-resolved perturbation.",
+      "severity": "MAJOR",
+      "source_id": "PMID:41203997",
+      "verbatim_quote": "Notably, the expression of MIF and CD44\u2014the ligand and receptor involved in the strongest predicted interactions\u2014was more enriched in hypoxic niches (Fig. 4i and Supplementary Fig. 5a).",
+      "source_passage": "r cells, we used CellChat65 (Fig. 4g, h). This revealed strong interactions between SPP1hi M\u03c6s and cancer cells, both acting as sources and targets for each other. Notably, the expression of MIF and CD44\u2014the ligand and receptor involved in the strongest predicted interactions\u2014was more enriched in hypoxic niches (Fig. 4i and Supplementary Fig. 5a). Overall, the spatial transcriptomics showed that SPP1hi M\u03c6s and cancer cells colocalize to form a hypoxic niche and probably interact closely.",
+      "suggested_revision": "Add MIF, and the other CD44 ligands including hyaluronan, as explicit collinear confounders of the receiver arm, and require a ligand-resolved test (SPP1 neutralisation or macrophage-restricted SPP1 knockout with MIF held constant) before the EMT response is attributed to SPP1. In the Xenium data, test whether the receiver EMT score tracks local SPP1 after conditioning on local MIF.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:41203997",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The claim is left as supporting the programme although its own text records MIF-CD44, not SPP1-CD44, as the strongest predicted macrophage-cancer-cell interaction and records bidirectional signalling between the two populations."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:38648200",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "A pan-cancer computational inference of SPP1-CD44 crosstalk cannot distinguish SPP1 from other CD44 ligands co-expressed in the same macrophage state, and the claim carries no such control."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "Two independent genetic dissections and one depletion experiment place the functional SPP1 source in the tumour epithelium, not the macrophage, including in a breast model. In 4T1 triple-negative mammary tumours, macrophage depletion with clodronate reduced fibrotic programming only in Spp1 wild-type tumours and had minimal or no effect in tumour-cell Spp1 knockout tumours, that is the macrophage acts downstream of tumour-cell-derived SPP1 rather than as its source. This agrees with the tumour-epithelial Spp1 knockout and Spp1-null bone marrow chimera experiments the Phase A workers themselves report (PMID:42454487) and with tumour-cell-derived osteopontin driving recurrence with macrophages as recipients (PMID:39448577). The programme's sender assignment rests entirely on observational single-cell and multiplex-immunofluorescence co-expression, which cannot separate the cell that transcribes SPP1 from the cell that supplies the functionally relevant protein pool for a diffusible, matrix-binding ligand.",
+      "severity": "MAJOR",
+      "source_id": "PMID:40217301",
+      "verbatim_quote": "However, macrophage depletion with CL had minimal or no effect on the expression of these fibrotic proteins in the 4T1Spp1 \u2212 KO tumors (Fig. 2A).",
+      "source_passage": "-C). Immunohistochemical staining revealed that, compared to 4T1Spp1 \u2212 KO tumors, 4T1WT tumors from PBS-treated mice exhibited significantly higher expression of fibrotic proteins such as FSP1, \u03b1SMA, PDPN, and collagen, which were markedly reduced, to the levels comparable to the 4T1Spp1 \u2212 KO tumors, in 4T1WT tumors from CL-treated mice (Fig. 2A). However, macrophage depletion with CL had minimal or no effect on the expression of these fibrotic proteins in the 4T1Spp1 \u2212 KO tumors (Fig. 2A). Furthermore, dual staining for CD90.2 and CD68 showed a clear positive correlation and spatial association between CD90.2+ fibroblasts and CD68+ TAMs, and both of which were significantly reduced in the 4T1WT tumors to the levels comparable to the 4T1Spp1 \u2212 KO tumors following macrophage depletion (Fig. 2B). Consistent with the immunohistochemical",
+      "suggested_revision": "Either restate the programme as a macrophage-associated SPP1 niche without asserting the macrophage as the causal sender, or supply source-resolved evidence in human tissue: SPP1 protein in situ by RNAscope plus immunofluorescence distinguishing macrophage from epithelial production, and a myeloid-restricted Spp1 deletion in a breast model with an EMT readout in the receiver compartment.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "PMID:38982317",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "Proximity of SPP1-positive macrophages to CD44-positive malignant cells is correlative and cannot establish the macrophage as the functional SPP1 source when tumour epithelium in the same tumours also transcribes SPP1 and genetic dissection elsewhere favours the epithelial source."
+        },
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:38982317",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "A ten-patient inference of SPP1+ macrophage to CD44 signalling carries the sender attribution for the whole programme; no perturbation separates macrophage SPP1 from epithelial SPP1."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:38982317",
+          "weakness_type": "observational_misattribution_of_sender",
+          "critique_summary": "The orthogonal recurrence of the module rests on the same single cohort as the literature and causal claims, so the three claims are not independent corroboration of the sender assignment."
+        }
+      ]
+    },
+    {
+      "category": "spatial_contradiction",
+      "description": "A large multi-platform spatial survey of metastatic breast cancer reports the opposite adjacency pattern to the one this programme requires: across all biopsies, macrophages preferentially co-localised with other macrophages and weakly avoided malignant cells, forming macrophage islands. A niche programme whose ligand is a contact-range and matrix-bound integrin or CD44 agonist requires macrophage-tumour apposition, and the strongest independent spatial dataset does not show it in metastatic lesions. The supporting spatial evidence in Phase A is confined to post-chemotherapy or hypoxic regions and to multicellular Visium spots, where colocalisation is inferred from deconvolution rather than measured at single-cell resolution.",
+      "severity": "MAJOR",
+      "source_id": "PMID:39478111",
+      "verbatim_quote": "Notably, across all biopsies, macrophages preferentially co-localized with other macrophages and weakly avoided malignant cells (Fig. 4e).",
+      "source_passage": "ods, we focused on macrophages, as they are present in most samples and are captured well by all methods. In general, Slide-seq, MERFISH and CODEX all captured short-range and long-range accumulations and intermixing of macrophages and other cell types similarly (Fig. 4c\u2013e). ExSeq was often the weakest at capturing accumulation patterns (Fig. 4c). Notably, across all biopsies, macrophages preferentially co-localized with other macrophages and weakly avoided malignant cells (Fig. 4e). Visual inspection of macrophage distributions relative to the matching H&E images showed a distinct long-range pattern with macrophage islands and more homogenous short-range and intermixing phenotypes (Fig. 4e).",
+      "suggested_revision": "Restrict the programme's spatial claim to treatment-exposed or hypoxic primary tumour regions and test it directly in the Xenium data: compute macrophage-to-EMT-cell neighbourhood enrichment against a permutation null, and report whether SPP1-high macrophages are apposed to EMT-state cells or segregated into macrophage islands, stratified by hypoxia.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:40482645",
+          "weakness_type": "spatial_contradiction",
+          "critique_summary": "Spot-level or region-level colocalisation after neoadjuvant chemotherapy is offered as an independent spatial recurrence of the niche, but single-cell-resolution spatial platforms in metastatic disease show macrophages avoiding malignant cells."
+        },
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:41203997",
+          "weakness_type": "spatial_contradiction",
+          "critique_summary": "Colocalisation inferred by cell2location from multicellular Visium spots cannot resolve apposition at the scale a contact-range ligand requires, as the claim's own text concedes with the word 'probably'."
+        }
+      ]
+    },
+    {
+      "category": "prior_mask_contamination",
+      "description": "At least one receptor in the programme's prior mask is an annotation artefact arising from an abbreviation collision. The OmniPath edge SPP1 to S1PR1 is supported only by references to PMID:9488656, which is the paper identifying sphingosine-1-phosphate, abbreviated SPP in that 1998 text, as the ligand for the receptor EDG-1 (S1PR1). That paper is about a sphingolipid, not about osteopontin, so the SPP1 to S1PR1 edge carries no evidence that osteopontin binds S1PR1, and S1PR1 should not be counted as a receptor of this programme. A related mis-mapping affects the alphav-beta1 entry, whose cited reference PMID:10673366 concerns alpha5beta1, and that paper also shows that osteopontin binding to this integrin occurred only after integrin activation and thrombin cleavage of the ligand, so constitutive engagement cannot be assumed.",
+      "severity": "MAJOR",
+      "source_id": "PMID:9488656",
+      "verbatim_quote": "SPP activated the heterotrimeric guanine nucleotide binding protein (G protein)-coupled orphan receptor EDG-1, originally cloned as Endothelial Differentiation Gene-1.",
+      "source_passage": "The sphingolipid metabolite sphingosine-1-phosphate (SPP) has been implicated as a second messenger in cell proliferation and survival. However, many of its biological effects are due to binding to unidentified receptors on the cell surface. SPP activated the heterotrimeric guanine nucleotide binding protein (G protein)-coupled orphan receptor EDG-1, originally cloned as Endothelial Differentiation Gene-1. EDG-1 bound SPP with high affinity (dissociation constant = 8.1 nM) and high specificity. Overexpression of EDG-1 induced exaggerated cell-cell aggregation, enhanced expression of cadherins, and formation of well-developed adherens junctions in a manner dependent on SPP and the small guanine nucleotide binding protein Rho.",
+      "suggested_revision": "Drop S1PR1 from the programme's receptor set, or recompute the programme membership with the S1PR1 edge removed and report whether the gene programme score and the niche assignment survive. Audit the remaining unsigned OmniPath edges against their primary references before any of them is described as a receptor of SPP1 in this niche.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/SPP1",
+          "weakness_type": "prior_recovery_not_independent",
+          "critique_summary": "The claim enumerates twenty directed SPP1 to receptor edges and is left as supporting the mechanism although its own text says it is not independent evidence; at least one edge, SPP1 to S1PR1, traces to a paper about sphingosine-1-phosphate rather than osteopontin."
+        },
+        {
+          "target_claim_id": "deep_causal_015",
+          "target_source_id": "OpenTargets:ENSG00000170989",
+          "weakness_type": "prior_recovery_not_independent",
+          "critique_summary": "Fourteen S1PR1 clinical candidates are reported as tractability for a receptor that probably does not belong in this programme at all, so the apparent druggability of the receptor set is inflated."
+        }
+      ]
+    },
+    {
+      "category": "functional_contradiction",
+      "description": "Three Phase A claims cite the abstract of PMID:40482645 for an association between SPP1-positive macrophage to cancer cell interaction and poor prognosis, but the body of the same paper reports the opposite for the signature-level test: higher SPP1-positive macrophage signatures were not associated with poor outcomes, while the contrasting CXCL9 macrophage signature was significantly protective with reported hazard ratios. An independent breast bone-metastasis study likewise found no prognostic value for a Mac-SPP1 signature in TCGA-BRCA, as Phase A itself records. The prognostic direction of this axis is therefore internally inconsistent in its own primary source, and the Phase A workers quoted the abstract sentence without the contradicting result from the results section.",
+      "severity": "MAJOR",
+      "source_id": "PMID:40482645",
+      "verbatim_quote": "Conversely, higher SPP1+ Mac signatures were not associated with poor outcomes.",
+      "source_passage": "se-free survival (RFS) (p = 0.00036, Figure S2B) consistent with our findings in post-treatment samples. Using a Cox regression model with CXCL9+ Mac signatures as a continuous variable, the hazard ratio for OS was 0.76 (95% CI: 0.59\u20130.98, p = 0.0364, Figure S2C), and, for RFS, the hazard ratio was 0.74 (95% CI: 0.55\u20130.99, p = 0.0409, Figure S2D). Conversely, higher SPP1+ Mac signatures were not associated with poor outcomes.",
+      "suggested_revision": "Remove the prognostic framing from the programme's narrative, or restate it as interaction-level and region-level only, explicitly noting that abundance-level SPP1 macrophage signatures were not prognostic in this cohort or in TCGA-BRCA. If prognosis is to be claimed, test the spatially resolved interaction score rather than the macrophage abundance signature, pre-specified and stratified by subtype.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:40482645",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The claim and its quote come from the abstract and assert a poor-prognosis association, while the paper's results section states that higher SPP1+ macrophage signatures were not associated with poor outcomes."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:40482645",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The same abstract sentence is reused as causal evidence; the within-paper signature analysis contradicts it, and no perturbation of the path is reported anywhere in the study."
+        },
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:40482645",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "Counted as an independent spatial recurrence of the module, this is the same cohort and the same abstract sentence as two other claims, with the contradicting result from the same paper omitted."
+        }
+      ]
+    },
+    {
+      "category": "receiver_state_unverified",
+      "description": "No claim in Phase A measures the specified receiver state. The programme asserts macrophage SPP1 acting on an EMT cell state, yet the strongest supporting source reads out chemotherapy resistance through a PDE3B pathway, the spatial atlases score hypoxia or prognosis, the co-culture abstract reads out growth, and the one EMT readout (Twist, Snail and Slug after aptamer blockade of extracellular osteopontin in MDA-MB-231 cells) is autocrine, in a cell line that makes its own osteopontin, with no macrophage present. The receiver arm of the hypothesis, that it is the EMT state specifically that responds, is therefore untested, and chemoresistance is not interchangeable with EMT even where the two co-occur.",
+      "severity": "MAJOR",
+      "source_id": "PMID:38982317",
+      "verbatim_quote": "potentially activating the PDE3B pathway within malignant cells via the integrin pathway, leading to chemotherapy resistance",
+      "source_passage": "ensive analyses involving copy number variation (CNV), pseudotime trajectory, cell\u2013cell interactions, pseudospace analysis, as well as transcription factor and functional enrichment are conducted specifically on macrophages and malignant cells. Furthermore, we performed validation experiments on clinical samples using multiplex immunofluorescence. We identified a subset of SPP1+ macrophages that secrete SPP1 signals interacting with CD44 on malignant cell surfaces, potentially activating the PDE3B pathway within malignant cells via the integrin pathway, leading to chemotherapy resistance. The abnormally enhanced SPP1 signal between macrophages and malignant cells may serve as a factor promoting chemotherapy resistance in TNBC patients.",
+      "suggested_revision": "Score an EMT programme in the Xenium receiver cells directly and test whether the SPP1 gene programme is enriched in EMT-state cells over other malignant states, with chemoresistance and hypoxia scores included as competing covariates. Until then, name the receiver as malignant epithelium rather than EMT, or report the EMT attribution as a hypothesis with no supporting measurement.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_010",
+          "target_source_id": "PMID:23619316",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Aptamer blockade of extracellular osteopontin lowering Twist, Snail and Slug in one cell line is the programme's only EMT measurement; it is autocrine, cell-line-based and abstract-level, and the claim's own text concedes it speaks to EMT regardless of cellular source."
+        },
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "PMID:34475044",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "An in vitro co-culture suggesting osteopontin as one of several macrophage-derived growth factors is left as support although its endpoint is growth, not EMT, and it is available at abstract depth only."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_lit_003": "The claim's quote is the abstract's poor-prognosis sentence, but the same paper's results section states that higher SPP1+ macrophage signatures were not associated with poor outcomes, so the claim's own source contradicts the sign it is cited for.",
+    "deep_causal_002": "Reuses the same abstract sentence as causal evidence for a poor-prognosis direction that the paper's own signature-level analysis contradicts, and reports no perturbation of the path.",
+    "deep_orth_002": "Counted as an independent spatial recurrence although it is the same cohort and sentence as deep_lit_003 and deep_causal_002, and the paper's results contradict the prognostic sign.",
+    "deep_orth_003": "Its own text records MIF-CD44, not SPP1-CD44, as the strongest predicted macrophage to cancer cell interaction and records the two populations acting as sources and targets for each other, which contradicts both the specified mediator and the one-way sender to receiver direction.",
+    "deep_lit_010": "The claim's own text says osteopontin drives EMT programmes regardless of cellular source, in a cell line that produces its own osteopontin with no macrophage present, so it carries no support for the specified macrophage sender.",
+    "deep_causal_013": "Left as support although its own text states that the OmniPath edges restate the prior mask and are not independent evidence, and at least one edge in it (SPP1 to S1PR1) traces to a paper about sphingosine-1-phosphate rather than osteopontin.",
+    "deep_causal_014": "Left as support although its own text states that the SIGNOR edges restate the prior mask with no cell-type resolution and are not independent evidence.",
+    "deep_causal_018": "Left as support although its own text states that there is no clinical precedence for these genes in this indication and that the record says nothing about which cell type carries the target."
+  },
+  "status": "complete",
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "conversation_id": "01_hbc_spp1_combined_gp_B",
+    "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+    "queries_executed": [
+      "ClinicalTrials.gov v2 query.intr=bivatuzumab|RO5429083|cilengitide|etaracizumab|intetumumab|abituzumab|volociximab|vitaxin|natalizumab|osteopontin|CD44 with query.cond=breast cancer and filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "ClinicalTrials.gov v2 query.intr=integrin|cilengitide|etaracizumab|GLPG0187|volociximab|intetumumab|ATN-161|MK-0429|abituzumab with query.cond=cancer and filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+      "ClinicalTrials.gov v2 full records NCT02254031, NCT00369395, NCT00516841, NCT06978478",
+      "passages.py search 'SPP1 macrophage signature not associated with poor outcome'",
+      "passages.py search 'osteopontin no effect on EMT markers'",
+      "passages.py search 'SPP1 knockdown did not change migration'",
+      "passages.py search 'macrophage depletion no effect tumour growth breast'",
+      "passages.py search 'CD44 standard isoform tumour suppressor breast metastasis'",
+      "passages.py search 'macrophage depletion clodronate fibrotic proteins 4T1 Spp1 KO tumors'",
+      "NCBI efetch PMID 9488656, 10673366 (OmniPath references behind SPP1 to S1PR1 and SPP1 to ITGAV_ITGB1)",
+      "Europe PMC EXT_ID:9488656 and EXT_ID:10673366 resultType=core for exact abstract text",
+      "fulltext.py verification of every PubMed quote in this file"
+    ],
+    "era_strata": {"2024_2026": 4, "2019_2023": 0, "pre_2019": 1, "registry_records": 3},
+    "claims_returned": 8,
+    "claims_rejected_by_self": 2,
+    "notes": "Eight challenges, all verified as byte-for-byte substrings of their passages; the five PubMed quotes were re-checked against the papers with fulltext.py (all found) and the PMID:9488656 quote was taken from the Europe PMC core abstract record, so that one is abstract depth, not full text. Registry passages for NCT02254031, NCT00369395 and its two companion records are field-by-field transcriptions of the ClinicalTrials.gov API v2 records retrieved on 2026-12-22, and the quotes are verbatim registry field values (brief title; why-stopped text). No CRITICAL challenge is raised: the sender-attribution counter-evidence is strong but rests on mouse genetic dissections, so it weakens rather than refutes a human spatial programme. Two further candidate challenges were dropped for want of a defensible quote: a competing-receptor challenge resting on CD44 isoform switching (no breast-specific passage found in the index), and a direct test of whether SPP1 engages ITGA8, ITGA9, ITGB8 or ITGB6 in breast epithelium, for which no primary evidence exists in any Phase A file or in the index, which is itself a gap worth recording: eight of the twelve nominated receptors have no evidence at all in this programme. The prefetch digest's terminated-trial section was empty, so the clinical sweep here is entirely from live ClinicalTrials.gov v2 queries. No tool was refused by permissions; git was not run and no other repository file was edited."
+  }
+}

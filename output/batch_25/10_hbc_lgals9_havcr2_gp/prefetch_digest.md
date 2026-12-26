@@ -1,5 +1,5 @@
 # Prefetch digest: 10_hbc_lgals9_havcr2_gp
-Spec SHA-256 41c1c5721bb683e9. Niche EMT-Immune; EMT to CD8+T; ligands LGALS9; receptors CD44, HAVCR2, PTPRC.
+Spec SHA-256 75551e1185471cb2. Niche EMT-Immune; EMT to CD8+T; ligands LGALS9; receptors CD44, HAVCR2, PTPRC.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -31,7 +31,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:42758782 PMC13588502 OA [LGALS9] Identification of Galectin-9 (Gal-9) as a B7-H4 binding partner and characterization of their glycosylation-dependent in
 - PMID:42490819 PMC13375428 OA [HAVCR2] Integrated Bioinformatics Analysis Identifies NCAPG2 as an Immune-Related Prognostic Biomarker in Breast Cancer.
 - PMID:43051595  -- [CD44] Intrapatient Cell Surface Receptor Normalization Refines Triple-Negative Breast Cancer (TNBC) Biomarker Profiling for Pr
-- PMID:43024334 PMC13773457 OA [HAVCR2] KLRB1 (CD161) as a context-dependent prognostic marker in breast cancer: An exploratory analysis of CD4+ memory T cell i
 - PMID:42667332  -- [CD44] KS79356, a novel kynureninase inhibitor, suppresses triple-negative breast cancer progression by attenuating the TNF-α/N
 - PMID:43042434 PMC13773640 OA [PTPRC] Metastatic Triple-Negative Male Breast Carcinoma of Occult Primary With Axillary Nodal and Cutaneous Metastases.
 - PMID:42666385 PMC13522128 OA [CD44] MicroRNA cluster 7/17/155 as a potential driver for high-grade breast tumors transformation through EGFR-associated EMT.
@@ -39,6 +38,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:41332036 PMC12550319 OA [PTPRC] Occult lobular breast carcinoma presenting as bilateral ovarian masses: A case report.
 - PMID:42473531 PMC13380832 OA [PTPRC] Primary Myeloid Sarcoma of the Breast Mimicking Carcinoma: Aberrant Expression of PAX5 and KMT2A::MLLT10 Fusion.
 - PMID:42988846  -- [CD44] RHBDL2 promotes cancer stemness and chemoresistance in triple-negative breast cancer through EGFR/PI3K/AKT/mTOR/c-Myc pa
+- PMID:40859036 PMC12489074 OA [HAVCR2] TIM-3 and γδ T cells: new players in breast cancer dissemination.
 - PMID:41443412 PMC12856319 OA [HAVCR2] TIM-3 inhibition enhances breast tumor progression and metastasis: A paradoxical immune checkpoint response.
 - PMID:42500577 PMC13397360 OA [HAVCR2] Tumour-Derived sEVs Promote Triple-Negative Breast Cancer Progression Associated with HAVCR2 Upregulation in Macrophages
 - PMID:42566729 PMC13465709 OA [PTPRC] Using Disease-Agnostic Genomic Liquid Biopsy in Complex Diagnoses: Real-Life Example of cfChIP-Seq in a Fever of Unknown

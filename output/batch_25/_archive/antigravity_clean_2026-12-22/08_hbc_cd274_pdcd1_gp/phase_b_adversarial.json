@@ -1,0 +1,226 @@
+{
+ "adversarial_challenges": [
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "The programme's clinical support rests entirely on chemotherapy combination trials in PD-L1 CPS-high triple-negative disease. The only randomised test of PD-1 blockade as a single agent in metastatic triple-negative breast cancer, KEYNOTE-119 (622 patients, phase 3), missed its primary overall-survival endpoint in every PD-L1 stratum, including CPS 10 or more. If an epithelial CD274 to CD8+ T cell PD-1 brake were the dominant constraint on the receiver cell, releasing it pharmacologically should produce a survival signal on its own in the PD-L1-enriched stratum, and it did not.",
+   "severity": "MAJOR",
+   "source_id": "PMID:33676601",
+   "verbatim_quote": "(hazard ratio [HR] 0·78 [95% CI 0·57-1·06]; log-rank p=0·057)",
+   "source_passage": "Median overall survival in patients with a PD-L1 CPS of 10 or more was 12·7 months (95% CI 9·9-16·3) for the pembrolizumab group and 11·6 months (8·3-13·7) for the chemotherapy group (hazard ratio [HR] 0·78 [95% CI 0·57-1·06]; log-rank p=0·057). In participants with a CPS of 1 or more, median overall survival was 10·7 months (9·3-12·5) for the pembrolizumab group and 10·2 months (7·9-12·6) for the chemotherapy group (HR 0·86 [95% CI 0·69-1·06]; log-rank p=0·073). In the overall population, me",
+   "suggested_revision": "Restate the programme's clinical precedence as combination-dependent rather than axis-validating, and require any promotion to rest on evidence that separates the epithelial CD274 contribution from the chemotherapy backbone, for example a neoadjuvant window cohort with paired pre- and post-blockade spatial profiling of epithelial PD-L1 to CD8+ T cell contacts.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_014",
+     "target_source_id": "PMID:35857659",
+     "weakness_type": "clinical_evidence_overreach",
+     "critique_summary": "KEYNOTE-355 is read as clinical support for the axis, but its benefit requires a chemotherapy backbone and a CPS cutoff that counts immune cells; the matched monotherapy trial in the same disease was negative."
+    },
+    {
+     "target_claim_id": "deep_causal_010",
+     "target_source_id": "PMID:35857659",
+     "weakness_type": "clinical_evidence_overreach",
+     "critique_summary": "The same trial is counted a second time as causal validation of PD-1/PD-L1, without weighing the negative monotherapy randomisation that isolates the axis."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "No Phase A claim records the harm side of blocking this axis in breast cancer beyond a bare grade 3 to 5 rate in the positive trial. In KEYNOTE-119 one in five patients given pembrolizumab had a serious adverse event and one treatment-related death was recorded, with no overall-survival gain in any stratum. Open Targets clinical-candidate counts (deep_causal_015 to deep_causal_018) are listed as precedence while the claims themselves concede that absence of safety records is not clearance, so the programme carries a safety blind spot rather than safety support.",
+   "severity": "MAJOR",
+   "source_id": "PMID:33676601",
+   "verbatim_quote": "Three (<1%) of 601 participants had treatment-related adverse events that led to death",
+   "source_passage": "61 (20%) patients in the pembrolizumab group and 58 (20%) patients in the chemotherapy group had serious adverse events. Three (<1%) of 601 participants had treatment-related adverse events that led to death (one [<1%] in the pembrolizumab group due to circulatory collapse; two [1%] in the chemotherapy group, one [<1%] due to pancytopenia and sepsis and one [<1%] haemothorax).",
+   "suggested_revision": "Add an explicit harm statement to the programme: toxicity of PD-1/PD-L1 blockade in breast carcinoma is incurred irrespective of epithelial CD274 status, so a cell-type-resolved biomarker must be shown to enrich benefit before the module is offered as a therapeutic rationale. Cite trial-level immune-related adverse event tables rather than target-level candidate counts.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_015",
+     "target_source_id": "OpenTargets:ENSG00000188389",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "A count of 26 PDCD1 clinical candidates is recorded as precedence with no adverse-event evidence attached, and the record has no cell-type resolution at all."
+    },
+    {
+     "target_claim_id": "deep_causal_016",
+     "target_source_id": "OpenTargets:ENSG00000120217",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The CD274 candidate count is likewise target-level; it cannot speak to the epithelial sender and carries no safety data."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "The programme is specified for invasive breast carcinoma as a whole (EFO:0000305), but every positive clinical datum cited is from PD-L1 CPS-high triple-negative disease. A phase 2 trial of pembrolizumab in metastatic hormone-receptor-positive breast cancer was stopped at the first stage of a two-stage design for want of any sign of activity. Hormone-receptor-positive tumours are the majority of invasive breast carcinoma and of the Xenium breast panel cohorts, so the indication label is broader than the evidence.",
+   "severity": "MAJOR",
+   "source_id": "NCT03051672",
+   "verbatim_quote": "the study ended at stage 1 with no evidence of promise based on pre-specified decision rule",
+   "source_passage": "NCT03051672 | A Phase II Study Of Pembrolizumab In Combination With Palliative Radiotherapy For Metastatic Hormone Receptor Positive Breast Cancer | phase PHASE2 | enrolment 8 | overallStatus=TERMINATED | whyStopped: Based on two-stage design, the study ended at stage 1 with no evidence of promise based on pre-specified decision rule.",
+   "suggested_revision": "Narrow the programme's disease scope to PD-L1-high triple-negative breast carcinoma, or test the epithelial CD274 to CD8+ T cell module separately in hormone-receptor-positive Xenium sections and report whether the sender-receiver contact frequency differs by receptor subtype.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_016",
+     "target_source_id": "OpenTargets:ENSG00000120217",
+     "weakness_type": "indication_scope_mismatch",
+     "critique_summary": "CD274 clinical candidates flagged in this indication are approved only for triple-negative disease, not for invasive breast carcinoma generally."
+    },
+    {
+     "target_claim_id": "deep_lit_014",
+     "target_source_id": "PMID:35857659",
+     "weakness_type": "indication_scope_mismatch",
+     "critique_summary": "KEYNOTE-355 enrolled advanced triple-negative disease with CPS 10 or more and cannot be generalised to the invasive breast carcinoma label the brief specifies."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligands",
+   "description": "CD80 is listed as a receiver-side receptor for the epithelial CD274 signal, and the OmniPath edge CD274 to CD80 is recorded as stimulatory. The interaction is in fact a cis heterodimerisation between PD-L1 and CD80 on the surface of one and the same cell, and its effect is to block PD-1 engagement while preserving CD28 co-stimulation. The CD80 arm is therefore mis-signed and mis-assigned: it is not an epithelial-to-CD8+ T cell trans signal, and where it operates it opposes the suppressive direction the programme asserts. Human Protein Atlas core data (deep_orth_003) independently place CD80 on antigen-presenting cells, not on breast epithelium.",
+   "severity": "MAJOR",
+   "source_id": "PMID:38382468",
+   "verbatim_quote": "PD-L1 can also bind CD80 on the same cell via cis interaction",
+   "source_passage": "In addition to binding to PD1 across cells via trans interaction, PD-L1 can also bind CD80 on the same cell via cis interaction.41 PD-L1:CD80 cis-heterodimerization inhibited both PD-L1:PD-1 and CD80:CTLA-4 interactions through distinct mechanisms, but preserved the ability of CD80 to activate the T cell co-stimulatory receptor CD28.42 Thus, PD-L1 on TAMs can also exert an immunostimulatory function by repressing the CTLA-4 axis.",
+   "suggested_revision": "Drop CD80 from the receiver receptor set, or re-specify it as a cis partner on the CD274-bearing cell with an inhibitory effect on PD-1 binding. If CD80 is retained, require Xenium evidence that CD80 transcript sits on the CD8+ T cell rather than on the CD274-positive cell.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OmniPath:interactions/CD274",
+     "weakness_type": "mis_signed_prior_edge",
+     "critique_summary": "The OmniPath edge CD274 to CD80 is counted as a stimulatory directed sender-to-receiver edge, but it is a cis interaction on one cell and antagonises PD-1 binding."
+    },
+    {
+     "target_claim_id": "deep_causal_017",
+     "target_source_id": "OpenTargets:ENSG00000121594",
+     "weakness_type": "unsupported_arm",
+     "critique_summary": "The claim concedes that no CD80 candidate is flagged in this indication yet is left as supporting the mechanism."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "A spatial histological study designed to ask which cell carries PD-L1 at the invasive margin of triple-negative breast cancer found PD-L1 on macrophages there, and attributed its induction to contact with CD8+ T cells rather than to the tumour epithelium. This is the same marginal compartment in which the programme places its epithelial sender, and it reverses both the carrier cell and the direction. Taken with the tumour-draining lymph node evidence that PD-L1 to PD-1 contacts are mainly made by dendritic cells, the epithelial sender assignment in this programme is the least supported of the available attributions.",
+   "severity": "MAJOR",
+   "source_id": "PMID:37792212",
+   "verbatim_quote": "The colocalization of CD8+ T cells in the marginal region indicates that PD-L1 expression in MΦs would be induced by interaction with CD8+ T cells.",
+   "source_passage": ". Most PD-L1+ cells were located within 50 μm of TNBC cells. PD-L1+ cells were indicated to interact with TNBC cells in the marginal region. PD-L1+CD68+ cells were located in the marginal region, while CD68+ macrophages (MΦs) were observed either in the marginal region or the core region. PD-L1 expression in MΦs was induced in the marginal region. The colocalization of CD8+ T cells in the marginal region indicates that PD-L1 expression in MΦs would be induced by interaction with CD8+ T cells. Because CD8+ T cells are positive for CCL2, CCL2 may induce PD-L1 expression in MΦs.",
+   "suggested_revision": "Re-run the NicheCompass attribution with myeloid cells admitted as candidate senders and report the fraction of CD274 signal assigned to epithelium once LAMP3+ dendritic cells and CD68+ macrophages are in the model. Segmentation spillover from adjacent myeloid cells into epithelial masks should be quantified on the Xenium sections before an epithelial sender is asserted.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_001",
+     "target_source_id": "PMID:39510069",
+     "weakness_type": "observational_sender_misattribution",
+     "critique_summary": "The colocalisation finding pools PD-L1-positive immune and tumour cells, and the same cohort found no association for the tumour proportion score, so it cannot establish an epithelial sender."
+    },
+    {
+     "target_claim_id": "deep_orth_008",
+     "target_source_id": "PMID:41315371",
+     "weakness_type": "inferred_interaction_not_observed",
+     "critique_summary": "Tumour to CD8+ T cell PD-1 interactions are scored from ligand-receptor inference on snRNA data, with no spatial contact and no named CD274 ligand, so myeloid-carried PD-L1 is not excluded."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "Where PD-L1 to PD-1 contacts have been enumerated directly rather than inferred, the ligand-bearing partner of the PD-1-positive CD8+ T cell is a dendritic cell, and PD-L1 deletion in dendritic cells but not in macrophages restored tumour immunity. The programme's epithelial sender is thus competing against a myeloid attribution that has both contact-level and genetic-perturbation support, while the epithelial assignment has neither in this tissue.",
+   "severity": "MAJOR",
+   "source_id": "PMID:38382468",
+   "verbatim_quote": "PD-L1:PD1 interactions are mainly established between PD1+ CD8+ T cells and PD-L1+ DCs",
+   "source_passage": "Recent studies demonstrated that the immunoregulatory roles of PD-L1 expression on macrophages and DCs might be largely different. By using an animal tumor model with PD-L1-specific knockout in DCs or macrophages, it has been shown that PD-L1 knockout in DCs but not in macrophages induced effective tumor immunity.43 Within tumor-draining lymph nodes from melanoma patients, PD-L1:PD1 interactions are mainly established between PD1+ CD8+ T cells and PD-L1+ DCs, whereas PD-L1+ macrophages rarely interacted with T cells.44 Together with our findings described here, these data suggest that the functional significance of PD-L1 expression on TAMs might not be immunosuppressive against PD1+ T cells.",
+   "suggested_revision": "Specify the sender as a mixed CD274 compartment and test the epithelial component against a dendritic-cell component head to head, for example by conditioning the Xenium neighbourhood model on LAMP3 or CD11c positive cells and asking whether the epithelial CD274 to CD8+ T cell PD-1 pairing survives.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_orth_001",
+     "target_source_id": "HPA:ENSG00000120217",
+     "weakness_type": "sparse_protein_support_read_as_support",
+     "critique_summary": "The Human Protein Atlas passage states that remaining cancers were mainly negative and that only a few breast cases stained, which is weak evidence against, not for, an epithelial sender."
+    },
+    {
+     "target_claim_id": "deep_lit_003",
+     "target_source_id": "PMID:36609566",
+     "weakness_type": "receiver_side_only",
+     "critique_summary": "PD-1-high T cells bordering tumour cells says nothing about which neighbouring cell carries the ligand, and the same atlas reports the highest CD274 on migratory dendritic cells."
+    }
+   ]
+  },
+  {
+   "category": "functional_direction_contradiction",
+   "description": "The only mechanistic perturbation work cited for epithelial CD274 regulation in breast cancer runs in the opposite direction to the programme: soluble IFN-gamma from activated CD8+ T cells drives STAT1 and IRF1 and induces CD274 in breast carcinoma cells without contact, and in tissue greater CD8+ T cell infiltration goes with higher PD-L1. Epithelial CD274 in a Xenium section is therefore expected wherever CD8+ T cells have already arrived, so colocalisation of the two is predicted by the reverse edge alone. This is uncontrolled upstream collinearity: the niche programme cannot distinguish an epithelial signal sent to CD8+ T cells from an epithelial response to them. Worker A2 nevertheless recorded this claim as supporting the specified direction.",
+   "severity": "MAJOR",
+   "source_id": "PMID:43195055",
+   "verbatim_quote": "In breast tumour tissues, greater CD8 + T-cell infiltration was associated with higher IRF1 and PD-L1 expression.",
+   "source_passage": "onses. Cell-free conditioned medium from activated, primed CD8 + T cells increased IRF1, CD274, CXCL9 and CXCL10 expression in both cell lines. IRF1 knockdown reduced IFN-γ-induced PD-L1, CXCL9 and CXCL10 protein levels and CD274 promoter activity. In TCGA-BRCA, IRF1 expression correlated positively with STAT1, CD274, CXCL9, CXCL10, CD8A and CD8B. In breast tumour tissues, greater CD8 + T-cell infiltration was associated with higher IRF1 and PD-L1 expression. Conclusion These findings extend the established IFN-γ/JAK/STAT1- IRF1 pathway to a contact-independent breast cancer cell-CD8 + T-cell setting. Soluble signals from activated CD8 + T cells induced an interferon-responsive programme, with IFN-γ contributing to the response and IRF1 contributing to CD274 promoter regulation.",
+   "suggested_revision": "Add an interferon-response covariate (STAT1, IRF1, CXCL9, CXCL10, GBP1) to the programme and report whether epithelial CD274 retains any association with CD8+ T cell neighbourhood membership once it is conditioned out. A directional test needs paired pre- and post-treatment or interferon-blockade material, not a cross-sectional spatial correlation.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_002",
+     "target_source_id": "PMID:43195055",
+     "weakness_type": "reverse_direction_counted_as_support",
+     "critique_summary": "The claim's own text establishes CD8+ T cell to epithelium induction of CD274, which is the reverse of the specified sender-to-receiver edge, yet it is marked as supporting the mechanism."
+    },
+    {
+     "target_claim_id": "deep_lit_005",
+     "target_source_id": "PMID:39929822",
+     "weakness_type": "opposite_functional_sign",
+     "critique_summary": "CD8+ T cells within 20 micrometres of tumour cells predict better pathological response and survival, which is the opposite sign to a suppressive epithelial PD-L1 brake acting on contact."
+    }
+   ]
+  },
+  {
+   "category": "spatial_contradiction",
+   "description": "The one imaging study that locates PD-L1-positive breast tumour epithelium in a defined spatial neighbourhood places it with hypoxic carbonic-anhydrase-positive cells inside a mural-cell-rich, fibrotic neighbourhood that marked worse transcriptomic risk, while the immune-enriched neighbourhoods in the same tumours had low mural content. The epithelial CD274 niche as observed is therefore an immune-excluded one, which is incompatible with a contact-dependent epithelial-to-CD8+ T cell signalling programme. Visium and multiplex work in triple-negative disease agrees that direct PD-1 to PD-L1 contacts are rare and not epithelial.",
+   "severity": "MAJOR",
+   "source_id": "PMID:42810342",
+   "verbatim_quote": "CN14 captured hypoxic carbonic anhydrase+, PD-L1+ tumor cells embedded within a mural cell-rich neighborhood",
+   "source_passage": "At baseline, tumors with worse transcriptomic risk scores exhibited neighborhoods enriched in PDGFRB+ and SMA+ “mural cells,” indicative of fibrotic remodeling (Figures 6A and 6B). For example, CN15 represented an almost exclusively mural cell-dominant environment, while CN14 captured hypoxic carbonic anhydrase+, PD-L1+ tumor cells embedded within a mural cell-rich neighborhood (Figure 6D). In contrast, patients with better outcomes demonstrated CNs with low mural cell content, such as CN6 and CN12, as well as immune-enriched CNs like CN2, CN7, and CN23 (Figures 6B and 6C). Notably, CN23 displayed hallmarks of a functional tertiary lymphoid structure (TLS)-like organization,31 including spatially organized clusters of CD20+ CD27+ CD4",
+   "suggested_revision": "Report, on the Xenium sections themselves, the distance distribution between CD274-positive epithelial cells and PDCD1-positive CD8+ T cells against a permuted null, and state the proportion of CD274-positive epithelial cells with any PDCD1-positive CD8+ T cell inside a plausible contact radius. If that proportion is small, the programme should be reformulated as a hypoxic epithelial niche rather than a ligand-receptor module.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_006",
+     "target_source_id": "PMID:42810342",
+     "weakness_type": "spatial_evidence_contradicts_claim",
+     "critique_summary": "The claim is recorded as support although its own passage places PD-L1-positive tumour cells in a mural-cell-rich, poor-outcome neighbourhood with no CD8+ T cell receiver in it."
+    },
+    {
+     "target_claim_id": "deep_causal_003",
+     "target_source_id": "PMID:39510069",
+     "weakness_type": "contact_not_demonstrated",
+     "critique_summary": "Proximity of PD-1-positive T cells to any PD-L1-positive cell is treated as contact-dependent signalling from epithelium, but the ligand cell is unresolved and the tumour-cell measure was null in the same cohort."
+    }
+   ]
+  }
+ ],
+ "direction_corrections": {
+  "deep_causal_002": "The claim's own text shows CD8+ T cell derived IFN-gamma inducing epithelial CD274 through STAT1/IRF1, which is the reverse of the specified epithelial sender to CD8+ T cell receiver edge, so it cannot count as support for the programme's direction.",
+  "deep_lit_002": "The quoted result is that a multi-interaction score significantly outperformed average epithelial PD-L1 in predicting anti-PD-1 response, that is, epithelial CD274 was the weaker readout; the same finding is recorded as not supporting the mechanism in deep_orth_010.",
+  "deep_lit_006": "The passage places PD-L1-positive tumour cells in a hypoxic, mural-cell-rich neighbourhood associated with worse transcriptomic risk and separate from the immune-enriched neighbourhoods, so it contradicts rather than supports an epithelial-to-CD8+ T cell contact programme.",
+  "deep_causal_013": "The claim records the CD274 to CD80 edge as stimulatory and sender-to-receiver, but PD-L1 binds CD80 in cis on the same cell and thereby blocks PD-1 engagement, so the sign and the cell assignment of that edge are wrong, and the claim text itself states it is not independent evidence.",
+  "deep_causal_017": "The claim's own text records no CD80 clinical candidate flagged in this indication and Human Protein Atlas data in deep_orth_003 place CD80 on antigen-presenting cells rather than breast epithelium, so the CD80 arm is left unsupported while being counted as support.",
+  "deep_causal_018": "The claim states plainly that PDCD1LG2 has no clinical candidate recorded and therefore no clinical precedence in this indication, which is an absence of support rather than support.",
+  "deep_orth_001": "The Human Protein Atlas passage states that remaining cancers were mainly negative and that moderate to strong membranous staining was seen in only a few breast cancer cases, which weighs against, not for, the epithelial CD274 sender assignment."
+ },
+ "status": "complete",
+ "agent_audit_trail": {
+  "agent_role": "adversarial_cross_examiner",
+  "conversation_id": "08_hbc_cd274_pdcd1_gp_B",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+  "queries_executed": [
+   "ClinicalTrials.gov v2 live: query.cond=breast cancer, query.intr=pembrolizumab OR atezolizumab OR durvalumab OR nivolumab OR avelumab, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED (103 records reviewed)",
+   "ClinicalTrials.gov v2 live: full records for NCT03051672, NCT03225547, NCT04331067",
+   "Europe PMC: TITLE:\"KEYNOTE-119\" AND TITLE:\"pembrolizumab\"",
+   "Europe PMC: KEYNOTE-119 pembrolizumab metastatic triple-negative breast cancer",
+   "passages.py search: PD-L1 binds CD80 on the same cell via cis interaction",
+   "passages.py search: PD-L1 expression in macrophages induced by interaction with CD8 T cells marginal region",
+   "passages.py search: CD8 T cells induce PD-L1 expression in interacting cells",
+   "passages.py search: greater CD8 T cell infiltration associated with higher IRF1 and PD-L1 expression",
+   "passages.py search: PD-L1 PD1 interactions mainly between PD1 CD8 T cells and PD-L1 dendritic cells draining lymph nodes",
+   "passages.py search: no difference in survival PD-L1 tumour cell expression negative result",
+   "passages.py search: PD-L1 tumour cell expression not associated with response",
+   "passages.py search: PD-L1 positive cells are antigen presenting cells not tumour cells spatial",
+   "passages.py search: PD-L1 expressing cells distant from T cells exclusion"
+  ],
+  "era_strata": {
+   "2024_2026": 2,
+   "2019_2023": 2,
+   "pre_2019": 0
+  },
+  "claims_returned": 8,
+  "claims_rejected_by_self": 3,
+  "notes": "Eight challenges, all MAJOR; none is CRITICAL because no single retrieved result refutes the existence of a PD-L1 to PD-1 axis in breast carcinoma, only the epithelial sender assignment, the CD80 arm and the direction. The live ClinicalTrials.gov v2 sweep returned 103 terminated, withdrawn or suspended breast cancer trials of PD-1/PD-L1 agents; almost all stopped for accrual, funding or portfolio reasons rather than for efficacy or safety, so only NCT03051672 (futility at stage 1 in hormone-receptor-positive disease) is used. NCT03225547 (terminated, whyStopped 'side effects (rash)', pembrolizumab plus mifepristone, 24 patients) and NCT04331067 were inspected and judged too confounded by the partner drug to cite. NCT03498716 is already carried by deep_causal_012 and was not duplicated. Three further candidate challenges were dropped by self-review: the PD-L2 competing-ligand argument (already covered as counter-evidence by three Phase A claims), the NeoTRIP imaging result (supplied in the Phase A counter-evidence list rather than retrieved by me), and a fourth clinical-futility trial whose stopping reason was commercial. Gaps: I could not find any study that directly measures epithelial CD274 to CD8+ T cell PDCD1 contact frequency on a Xenium breast panel, so the programme's central spatial premise remains untested rather than refuted; and no breast-specific conditional knockout of epithelial Cd274 exists in the retrieved literature."
+ }
+}

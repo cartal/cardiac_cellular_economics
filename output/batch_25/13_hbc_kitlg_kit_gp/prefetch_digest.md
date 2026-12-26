@@ -1,18 +1,18 @@
 # Prefetch digest: 13_hbc_kitlg_kit_gp
-Spec SHA-256 28b0cb2ab35109eb. Niche Mast-Stromal; Fibroblast to Mast; ligands KITLG; receptors EPOR, KIT, STAT3.
+Spec SHA-256 5df1c188e1eccef6. Niche Mast-Stromal; Fibroblast to Mast; ligands KITLG; receptors EPOR, KIT, STAT3.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
 - OmniPath KITLG -> KIT (ligand_to_receptor, sign +, curation 43, refs HINT:36943885, SPIKE:1375232, ProtMapper:26358753)
 - OmniPath KITLG -> EPOR (ligand_to_receptor, sign ?, curation 4, refs Cellinker:11124255, LRdb:11124255, CellTalkDB:11124255)
 - OmniPath KITLG -> STAT3 (ligand_to_receptor, sign +, curation 2, refs ProtMapper:11071637, ProtMapper:24116056)
-- SIGNOR SIGNOR-21193 KITLG -> KIT: up-regulates, PMID 1698556
 - SIGNOR SIGNOR-254946 KITLG -> KIT: up-regulates activity, PMID 17259966
-- SIGNOR SIGNOR-102641 KIT -> KIT: up-regulates activity, PMID 12824176
-- SIGNOR SIGNOR-102633 KIT -> KIT: up-regulates activity [BTO:0001271], PMID 12824176
+- SIGNOR SIGNOR-21193 KITLG -> KIT: up-regulates, PMID 1698556
 - SIGNOR SIGNOR-68643 KIT -> KIT: up-regulates, PMID 10377264
 - SIGNOR SIGNOR-102637 KIT -> KIT: up-regulates activity, PMID 12824176
 - SIGNOR SIGNOR-68647 KIT -> KIT: up-regulates, PMID 10377264
+- SIGNOR SIGNOR-102641 KIT -> KIT: up-regulates activity, PMID 12824176
+- SIGNOR SIGNOR-102633 KIT -> KIT: up-regulates activity [BTO:0001271], PMID 12824176
 
 ## Tractability and clinical precedence (Open Targets)
 - KITLG (KIT ligand; also MGF, SCF, sKITLG, SF, Kitl): SM Med-Quality Pocket; AB UniProt loc high conf,GO CC high conf; 0 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
@@ -48,10 +48,10 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:42473531 PMC13380832 OA [KIT] Primary Myeloid Sarcoma of the Breast Mimicking Carcinoma: Aberrant Expression of PAX5 and KMT2A::MLLT10 Fusion.
 - PMID:41375075 PMC12691455 OA [EPOR] Rethinking EPO: A Paradigm Shift in Oncology?
 - PMID:42997858 PMC13743160 OA [KITLG] Unintended coverage: how standard breast radiotherapy irradiates the internal mammary nodes.
-### 2019_2023: 22 candidates
+### 2019_2023: 23 candidates
 - PMID:37920370 PMC10619349 OA [KIT,KITLG] Secretory Breast Carcinoma: Report of Two Cases and Literature Review.
-- PMID:38188613 PMC10766821 OA [KIT,KITLG] The prognostic value of stem cell markers in triple-negative breast cancer.
 - PMID:37821959 PMC10568766 OA [STAT3] A novel STAT3/ NFκB p50 axis regulates stromal-KDM2A to promote M2 macrophage-mediated chemoresistance in breast cancer.
+- PMID:None PMC10402376 OA [KITLG] BSBM-15 SYSTEMIC AND LOCAL IMMUNE RESPONSES FOLLOWING STEREOTACTIC RADIOSURGERY TO BRAIN METASTASES FROM HER2-AMPLIFIED 
 - PMID:37198611 PMC10193700 OA [KIT] Breast cancer with scalp metastases: a case report.
 - PMID:38313212 PMC10834766 OA [KIT] Case report: The first case of concurrent breast myeloid sarcoma and borderline phyllodes tumor with malignant features.
 - PMID:31749871 PMC6855147 OA [EPOR] Clinicopathological factors associated with novel prognostic markers for patients with triple negative breast cancer.
@@ -70,6 +70,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:37938564 PMC10632515 OA [KITLG] SCF βTrCP -mediated degradation of SHARP1 in triple-negative breast cancer.
 - PMID:38107057 PMC10724500 OA [STAT3] STAT4 facilitates PD-L1 level via IL-12R/JAK2/STAT3 axis and predicts immunotherapy response in breast cancer.
 - PMID:37830552 PMC10571791 OA [STAT3] The Cell-Autonomous Pro-Metastatic Activities of PD-L1 in Breast Cancer Are Regulated by N-Linked Glycosylation-Dependen
+- PMID:38188613 PMC10766821 OA [KIT] The prognostic value of stem cell markers in triple-negative breast cancer.
 - PMID:35048182 PMC11072821 -- [EPOR] ZBTB28 inhibits breast cancer by activating IFNAR and dual blocking CD24 and CD47 to enhance macrophages phagocytosis.
 ### pre_2019: 24 candidates
 - PMID:30324115 PMC6175593 -- [STAT3] A Survey on the Role of Interleukin-10 in Breast Cancer: A Narrative.

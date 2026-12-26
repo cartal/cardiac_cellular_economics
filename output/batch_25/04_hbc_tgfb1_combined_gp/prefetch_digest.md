@@ -1,5 +1,5 @@
 # Prefetch digest: 04_hbc_tgfb1_combined_gp
-Spec SHA-256 d5cca5d312a725ed. Niche FB-EMT; Macrophage to Fibroblast; ligands TGFB1; receptors ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, EGFR, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, MTOR, NOS2, PDGFRA, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN.
+Spec SHA-256 b49d993e131ffeb8. Niche FB-EMT; Macrophage to Fibroblast; ligands TGFB1; receptors ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, EGFR, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, MTOR, NOS2, PDGFRA, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -35,9 +35,6 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath TGFB1 -> ACVR1_TGFBR2 (ligand_to_receptor, sign ?, curation 0, refs )
 - OmniPath TGFB1 -> PDGFRA (ligand_to_receptor, sign -, curation 11, refs ACSN:20519943, ACSN:21900405, ACSN:14557817)
 - OmniPath TGFB1 -> MTOR (ligand_to_receptor, sign +, curation 2, refs ProtMapper:24670043, ProtMapper:22815997)
-- SIGNOR SIGNOR-196022 TGFB1 -> TGFBR1: up-regulates activity, PMID 22326956
-- SIGNOR SIGNOR-74384 MMP2 -> TGFB1: up-regulates, PMID 10652271
-- SIGNOR SIGNOR-255030 TGFB1 -> TGFBR2: up-regulates, PMID 26194464
 - SIGNOR SIGNOR-148605 TGFB1 -> TGFB1: up-regulates activity, PMID 16885528
 - SIGNOR SIGNOR-117386 ITGB8 -> TGFB1: up-regulates, PMID 11970960
 - SIGNOR SIGNOR-74461 MMP9 -> TGFB1: up-regulates, PMID 10652271
@@ -45,9 +42,18 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-236080 TGFB1 -> TGFBR2: up-regulates activity [BTO:0004055], PMID 1310899
 - SIGNOR SIGNOR-249548 TGFB1 -> TGFBR1: up-regulates activity, PMID 22703233
 - SIGNOR SIGNOR-255960 TGFB1 -> TGFBR1: up-regulates activity, PMID 22326956
+- SIGNOR SIGNOR-196022 TGFB1 -> TGFBR1: up-regulates activity, PMID 22326956
+- SIGNOR SIGNOR-74384 MMP2 -> TGFB1: up-regulates, PMID 10652271
+- SIGNOR SIGNOR-255030 TGFB1 -> TGFBR2: up-regulates, PMID 26194464
 - SIGNOR SIGNOR-279490 TGFBR1 -> ACVR1: up-regulates activity, PMID 29376829
-- SIGNOR SIGNOR-256350 MMP2 -> DCN: down-regulates quantity by destabilization, PMID 9148753
 - SIGNOR SIGNOR-256349 MMP2 -> DCN: down-regulates quantity by destabilization, PMID 9148753
+- SIGNOR SIGNOR-256350 MMP2 -> DCN: down-regulates quantity by destabilization, PMID 9148753
+- SIGNOR SIGNOR-236523 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236479 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
+- SIGNOR SIGNOR-236531 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
+- SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-235951 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236483 EGFR -> EGFR: up-regulates activity, PMID 10653583
 - SIGNOR SIGNOR-235956 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
@@ -55,26 +61,20 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-236527 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236475 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-251093 EGFR -> EGFR: up-regulates activity, PMID 10635327
-- SIGNOR SIGNOR-236523 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236479 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-236531 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
-- SIGNOR SIGNOR-75394 MTOR -> MTOR: up-regulates activity [BTO:0000782], PMID 10702316
 - SIGNOR SIGNOR-235427 MTOR -> MTOR: up-regulates activity [BTO:0000944], PMID 20022946
+- SIGNOR SIGNOR-75394 MTOR -> MTOR: up-regulates activity [BTO:0000782], PMID 10702316
+- SIGNOR SIGNOR-249716 PDGFRA -> PDGFRA: up-regulates activity, PMID 9546424
 - SIGNOR SIGNOR-250252 PDGFRA -> PDGFRA: up-regulates activity [BTO:0004007], PMID 7535778
 - SIGNOR SIGNOR-250250 PDGFRA -> PDGFRA: up-regulates activity [BTO:0004007], PMID 7535778
-- SIGNOR SIGNOR-249716 PDGFRA -> PDGFRA: up-regulates activity, PMID 9546424
-- SIGNOR SIGNOR-246732 TGFBR2 -> TGFBR1: up-regulates activity, PMID 8576253
 - SIGNOR SIGNOR-255961 TGFBR2 -> TGFBR1: up-regulates activity, PMID 8576253
 - SIGNOR SIGNOR-32744 TGFBR2 -> TGFBR1: up-regulates activity, PMID 7774578
 - SIGNOR SIGNOR-255032 TGFBR2 -> TGFBR1: up-regulates, PMID 26194464
 - SIGNOR SIGNOR-246728 TGFBR2 -> TGFBR1: up-regulates activity, PMID 8576253
 - SIGNOR SIGNOR-255962 TGFBR2 -> TGFBR1: up-regulates activity, PMID 8576253
 - SIGNOR SIGNOR-32748 TGFBR2 -> TGFBR1: up-regulates activity, PMID 7774578
-- SIGNOR SIGNOR-246737 TGFBR2 -> TGFBR2: down-regulates activity [BTO:0000972], PMID 9155023
-- SIGNOR SIGNOR-48859 TGFBR2 -> TGFBR2: up-regulates activity, PMID 9169454
+- SIGNOR SIGNOR-246732 TGFBR2 -> TGFBR1: up-regulates activity, PMID 8576253
+- SIGNOR SIGNOR-48863 TGFBR2 -> TGFBR2: up-regulates activity, PMID 9169454
+- SIGNOR SIGNOR-48867 TGFBR2 -> TGFBR2: up-regulates activity, PMID 9169454
 - ... 5 more SIGNOR edges in prefetch.json
 
 ## Tractability and clinical precedence (Open Targets)
@@ -105,53 +105,9 @@ Open prefetch.json only for a record this digest points at.
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
-### drug lapatinib: 9 trials
-- NCT00225758 TERMINATED: Lapatinib in Metastatic Breast Cancer Resistant to Hormone Therapy | why: slow accrual
-- NCT00251433 TERMINATED: GW572016 With Docetaxel and Trastuzumab for the Treatment Of Untreated ErbB2 Over-Expressing Metastatic Breast | why: EGF100161 (NCT00251433) was terminated in Phase I (Phase II expansion portion of the study was never initiated) by sponsor decision.
-- NCT00272987 TERMINATED: ErbB2 Over-expressing Metastatic Breast Cancer Study Using Paclitaxel, Trastuzumab, and Lapatinib | why: Enrollment was closed after the open label stage due to poor recruitment rate (randomized stage never opened).
-- NCT00479856 TERMINATED: Lapatinib In Combination With Chemotherapy In Subjects With Relapsed Breast Cancer | why: Study was terminated due to difficulty in identifying eligible subjects
-- NCT00634088 TERMINATED: Phase I Study of Ixabepilone Plus Lapatinib With or Without Capecitabine in the Treatment of Human Epidermal G | why: Slow Accrual
-- NCT00759642 TERMINATED: Lapatinib in Women With Metastatic Breast Cancer Who Have Failed Prior Antihormone Therapy | why: IRB decision
-- NCT00968968 TERMINATED: Continued HER2 Suppression With Lapatinib Plus Trastuzumab Versus Trastuzumab Alone | why: Reason not specified in registry.
-- NCT01272141 TERMINATED: A Study of Lapatinib in Combination With Everolimus in Patients With Advanced, Triple Negative Breast Cancer | why: Slow accrual, Funding stopped
-- NCT01479179 WITHDRAWN: Trastuzumab in Combination With AMG 479 in HER-2 Overexpressing MBC Progressing on Trastuzumab | why: Drug sponsor decision to discontinue study.
-### gene EGFR: 8 trials
-- NCT00343759 WITHDRAWN: Presurgical Therapy With Lapatinib to Explore Molecular Determinants of Response to EGFR/erbB2 Targeted Therap | why: Reason not specified in registry.
-- NCT00739063 TERMINATED: Phase II Study of Erlotinib, an EGFR Inhibitor in Metastatic EGFR-positive 'Triple Receptor-negative' Breast C | why: Poor Accrual
-- NCT00820924 TERMINATED: Study of Lapatinib in Breast Cancer Patients With HER-2 Non-amplified Primary Tumors and HER-2 Positive or EGF | why: Reason not specified in registry.
-- NCT01953926 TERMINATED: Basket Study of Neratinib in Participants With Solid Tumors Harboring Somatic HER2 or EGFR Exon 18 Mutations | why: The study was terminated to align with the sponsor's current development plans for neratinib. The decision was not based on any new efficacy
-- NCT02833766 TERMINATED: Anti-EGFR-immunoliposomes Loaded With Doxorubicin in Patients With Advanced Triple Negative EGFR Positive Brea | why: the trial was prematurely terminated as per SAKK board decision from 14th of November 2020. The trial is to be terminated after primary endp
-- NCT04172597 TERMINATED: A Study of Poziotinib in Patients With Epidermal Growth Factor Receptor (EGFR) or Human Epidermal Growth Facto | why: Strategic business decision (unrelated to safety)
-- NCT04460430 TERMINATED: Targeting EGFR/ERBB2 With Neratinib in Hormone Receptor (HR)-Positive/HER2-negative HER2-enriched Advanced/Met | why: premature termination due to lack of funding
-- NCT04464967 WITHDRAWN: Safety and Preliminary Efficacy of SNK01 in Combination With Trastuzumab or Cetuximab in Subjects With Advance | why: Trial not initiated
-### drug erlotinib: 6 trials
-- NCT00503841 TERMINATED: Erlotinib in Treating Women Undergoing Surgery For Stage I, Stage II, or Stage III Breast Cancer | why: All enrolled participants were screen failures, no data were collected for outcome measures.
-- NCT00597597 TERMINATED: Phase II Open-Label Trial of Tarceva in Women With Metastatic, Hormone- and HER2-Negative Breast Cancer | why: not enough patients enrolled
-- NCT00611715 TERMINATED: Ph II Letrozole + OSI-774 (Tarceva) in Post-menopausal, w/ ER and/or PR-positive Met Breast Cancer. | why: low accrual
-- NCT01013506 WITHDRAWN: Phase 2, Endocrine Therapy + OSI-906 With or Without Erlotinib for Hormone-sensitive Metastatic Breast Cancer | why: Study was abandoned before opening to accrual. Replaced by another study.
-- NCT01205685 TERMINATED: Endocrine Therapy + OSI-906 With or Without Erlotinib for Hormone-Sensitive Metastatic Breast Cancer | why: PI closed study early, all patients experienced severe toxicities and progressed
-- NCT05827614 TERMINATED: Study of the CHK1 Inhibitor BBI-355, an ecDNA-directed Therapy (ecDTx), and the RNR Inhibitor BBI-825, in Subj | why: Decision was made to halt the study based on overall clinical experience and market considerations. This decision was not driven by any safe
-### gene APP: 3 trials
-- NCT03953326 TERMINATED: HeartPhone Cancer Survivors Trial 2019 | why: Futility in recruitment
-- NCT05425550 TERMINATED: Evaluation of the Medidux™ Digital Health Application in Patients With HER2-positive Breast Cancer. | why: The study was discontinued due to low recruitment rates. Despite various measures, such as training courses and workshops, recruitment rates
-- NCT05488145 TERMINATED: A Feasibility Trial of a Web Based App Intervention in Hormone Positive Breast Cancer Patients to Improve Adhe | why: Insufficient Staff
-### gene MTOR: 2 trials
-- NCT00473005 TERMINATED: Phase I Oral mTOR Inhibitor RAD001 in Combo w/ Capecitabine for Metastatic Breast | why: Principal Investigator (Dr. Guardino) left Stanford
-- NCT01658176 WITHDRAWN: Study Of PF-04691502 (PI3K/mTOR Inhibitor) In Combination With Exemestane Compared With Exemestane Alone In Pa | why: Reason not specified in registry.
-### drug neratinib: 2 trials
-- NCT03289039 TERMINATED: Neratinib +/- Fulvestrant in HER2+, ER+ Metastatic Breast Cancer | why: Slow accrual
-- NCT05760612 TERMINATED: Adjuvant Trastuzumab Plus Neratinib in Hormone Receptor-Positive/Human Epidermal Growth Factor Receptor 2-Posi | why: Poor accrual
-### drug afatinib: 1 trials
-- NCT03878524 TERMINATED: Serial Measurements of Molecular and Architectural Responses to Therapy (SMMART) PRIME Trial | why: Low accrual
-### drug pyrotinib: 1 trials
-- NCT04066790 TERMINATED: Pyrotinib or Trastuzumab Plus Nab-paclitaxel as Neoadjuvant Therapy in HER2-positive Breast Cancer | why: We terminated this trial and initiated a new one including pertuzumab.
-### drug famitinib: 1 trials
-- NCT05176080 TERMINATED: Famitinib Plus SHR6390 and Endocrine Therapy in the Treatment of HR-positive, HER2-negative Advanced Breast Ca | why: Investigators' decision
-### drug panitumumab: 1 trials
-- NCT05177796 WITHDRAWN: Panitumumab and Pembrolizumab in Combination With Neoadjuvant Chemotherapy for the Treatment of Stage III-IV T | why: 0 participants recruited
 
 ## Primary-study candidates by era (title, PMID, open access)
-### 2024_2026: 132 candidates
+### 2024_2026: 133 candidates
 - PMID:43116110 PMC13818280 OA [PDGFRA,TGFBR2,TGFBR3] Conservation of the transition of breast stroma into CAFs.
 - PMID:42938825 PMC13702652 OA [ITGAV,ITGB1,ITGB3] Defined Extracellular Matrix Contexts Rewire 3D Breast Cancer Cell Models: Effects of Sulfated Hyaluronan in the Express
 - PMID:43073382 PMC13793148 OA [ITGA8,ITGB8] "Molecular divergence shapes lung- and liver-preferential metastasis in HER2-positive breast cancer".
@@ -161,7 +117,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:42666385 PMC13522128 OA [APP,EGFR] MicroRNA cluster 7/17/155 as a potential driver for high-grade breast tumors transformation through EGFR-associated EMT.
 - PMID:42498519 PMC13638338 OA [PDGFRA,TGFBR2] Potential advantage of clinical exome sequencing in &lt;i&gt;BRCA1/2&lt;/i&gt;-negative families: a retrospective study 
 - PMID:43105298 PMC13812568 OA [MMP2,MMP9] Stress Hormone-Induced Remodeling of the MMP/TIMP System in Breast Cancer Cells of Different Malignant Potential.
-- PMID:43028145 PMC13764460 OA [ACVR1,ACVR1C] Upregulated SMURF1 and miR-520d-5p in Basal Cell Carcinoma: Possible Implications for TGF-β/SMAD Signalling.
 - PMID:43140815 PMC13834572 OA [TGFB1] &lt;i&gt;RAD51C&lt;/i&gt; as a prognostic and immune-associated biomarker in breast cancer.
 - PMID:42317904 PMC13274782 OA [ACVRL1] A Rare Case of Pulmonary Arterial Hypertension in a Patient With Breast Cancer Treated With Trastuzumab Emtansine.
 - PMID:43173969 PMC13858373 OA [APP] A Reminder App Aiming to Reduce Radiation Dermatitis in Breast Cancer Patients-Results of a Phase III Trial (DAI-BREAC).
@@ -176,6 +131,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:43083616 PMC13808585 OA [NOS2] Benzo[a]Pyrene Exposure Is Associated With Increased Oxidative Stress and Alterations in NOX2 and iNOS-Related Cellular 
 - PMID:42153635  -- [MMP2] Berberine Chloride Induces Apoptosis and Inhibits Adhesion, Migration, and Invasion in MDA-MB-231 and 4T1 Breast Cancer 
 - PMID:41373732 PMC12692321 OA [TGFB1] Bioinformatic Approach to Identify Positive Prognostic &lt;i&gt;TGFB2&lt;/i&gt;-Dependent and Negative Prognostic &lt;i&
+- PMID:43218767 PMC13889907 OA [ACVR1C] Biologically Informed Deep Learning Framework Decoding Immune Cell Differentiation for Patient Representation.
 - PMID:41864108  -- [MMP9] Biomimic colloidal self-assembly of epirubicin/ferric ion multi-enzyme delivery for synergistic photothermal therapy of 
 ### 2019_2023: 134 candidates
 - PMID:37333824 PMC10272747 OA [ACVR1,ACVR1B,ACVR1C,ACVRL1,TGFBR1] Aberrant expression of bone morphogenetic proteins in the disease progression and metastasis of breast cancer.

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: TNFSF13B_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: TNFSF13B_ligand_receptor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Macrophage</code> &rarr;
+            <code>TNFSF13B / CD40, MAP3K14, TNFRSF13B, TNFRSF13C, TNFRSF17</code> &rarr;
+            <code>Plasmablast</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> non-small cell lung carcinoma (<code>EFO:0003060</code>, <code>MONDO:0005233</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">6 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">8 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>4cc0206e67f57f...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (6 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (8)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: TNFSF13B_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: 9- Plasmablast rich stroma   |   Indication: non-small cell lung carcinoma (EFO:0003060 | MONDO:0005233)   |   Spec SHA-256: 4cc0206e67f5</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Macrophage (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Plasmablast (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Macrophage</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">TNFSF13B</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">TNFSF13B -&gt; CD40 / MAP3K14 / TNFRSF13B / TNFRSF13C / TNFRSF17</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical safety efficacy: Clinical</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  development of programme receptors in non-</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  small cell lung carcinoma f...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical safety efficacy: Targeting</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  TNFRSF17 (BCMA) carries severe on-target</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  clinical toxicities, includ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Plasmablast</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">CD40</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">MAP3K14</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">TNFRSF13B</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (5_to_10 donors): Niche-DE=1.09 (p=0.0006), Progression rho=0.69 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (6)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: 9- Plasmablast rich stroma <code>nanostring_cosmx_human_nsclc_9_plasmablast_rich_stroma</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_22_nsclc_tnfsf13b_tnfrsf17_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.09 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69&rdquo;</li><li><code>PMID:40687263</code> (verified=True): &ldquo;In the MPE samples, we observed an increase in specific ligands, such as TNFSF13B, SELPLG, PTPRC, MIF, LGALS9, HLA, and CD22, between B cells and myeloid cells (Figure 7D).&rdquo;</li><li><code>PMID:42440361</code> (verified=True): &ldquo;MPR tumors exhibited significant upregulation of genes involved in T- and B-cell activation and signaling (e.g., CD8A, CD8B, TRAC, TRBC1/2, CD27, CD69, IL2RB, PDCD1, IL32, JAK3, PTPRC, SH2B2, WIPF1, CD48, CD19, CD22, CD37, CD79A, POU2AF1, TNFRSF13B, and TNFRSF13C), antigen presentation (HLA-C, HLA-E, CD74, NLRC5, and CD40), and tumor-specific antigens (MAGEA3/4/6 and CTAG1B).&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Macrophage</strong> <code>CL:0000235</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (TNFSF13B) adjacent to Plasmablast.</p>
+                <ul class="quote-list"><li><code>PMID:40687263</code> <span class="tag-ok">verified=True</span>: &ldquo;In the MPE samples, we observed an increase in specific ligands, such as TNFSF13B, SELPLG, PTPRC, MIF, LGALS9, HLA, and CD22, between B cells and myeloid cells (Figure 7D).&rdquo;</li><li><code>PMID:31137630</code> <span class="tag-ok">verified=True</span>: &ldquo;TAMs and CAFs were positive for BAFFR in all samples, whereas TILs expressed BAFFR in 83% of the cases.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Plasmablast</strong> <code>CL:0000980</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing CD40, MAP3K14, TNFRSF13B, TNFRSF13C, TNFRSF17 with intrinsic TNFSF13B_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:41137079</code> <span class="tag-ok">verified=True</span>: &ldquo;BCMA signals through NF-kB upon BAFF/APRIL binding, upregulating genes that control B-cell maturation and MM cell survival [5, 6].&rdquo;</li><li><code>PMID:41137079</code> <span class="tag-ok">verified=True</span>: &ldquo;Single-cell RNA-seq confirmed that BCMA expression is highest in plasmablasts, with low levels in memory B-cells and none in T-cells or CD34+ progenitors (Fig. 1A).&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: TNFSF13B_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>TNFSF13B</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:40687263, verified=True] &ldquo;In the MPE samples, we observed an increase in specific ligands, such as TNFSF13B, SELPLG, PTPRC, MIF, LGALS9, HLA, and CD22, between B cells and myeloid cells (Figure 7D).&rdquo;</span></li><li><strong>CD40</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42440361, verified=True] &ldquo;MPR tumors exhibited significant upregulation of genes involved in T- and B-cell activation and signaling (e.g., CD8A, CD8B, TRAC, TRBC1/2, CD27, CD69, IL2RB, PDCD1, IL32, JAK3, PTPRC, SH2B2, WIPF1, CD48, CD19, CD22, CD37, CD79A, POU2AF1, TNFRSF13B, and TNFRSF13C), antigen presentation (HLA-C, HLA-E, CD74, NLRC5, and CD40), and tumor-specific antigens (MAGEA3/4/6 and CTAG1B).&rdquo;</span></li><li><strong>MAP3K14</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41570465, verified=True] &ldquo;To corroborate the RNA-seq results, we conducted real-time PCR to confirm the expression of key genes involved in the NF-κB pathway: (a) Mitogen-activated protein kinase 14 (MAP3K14) (NF-kappa-B-inducing kinase (NIK)) (NIK), (b) Baculoviral IAP Repeat Containing 3 (BRIC3) ((Cellular Inhibitors of Apoptosis 2 (c-IAP2)), (c) NF-κB2, and (d) v-rel reticuloendotheliosis viral oncogene homolog B (RELB) (Fig. 5c).&rdquo;</span></li><li><strong>TNFRSF13B</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42440361, verified=True] &ldquo;MPR tumors exhibited significant upregulation of genes involved in T- and B-cell activation and signaling (e.g., CD8A, CD8B, TRAC, TRBC1/2, CD27, CD69, IL2RB, PDCD1, IL32, JAK3, PTPRC, SH2B2, WIPF1, CD48, CD19, CD22, CD37, CD79A, POU2AF1, TNFRSF13B, and TNFRSF13C), antigen presentation (HLA-C, HLA-E, CD74, NLRC5, and CD40), and tumor-specific antigens (MAGEA3/4/6 and CTAG1B).&rdquo;</span></li><li><strong>TNFRSF13C</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:42440361, verified=True] &ldquo;MPR tumors exhibited significant upregulation of genes involved in T- and B-cell activation and signaling (e.g., CD8A, CD8B, TRAC, TRBC1/2, CD27, CD69, IL2RB, PDCD1, IL32, JAK3, PTPRC, SH2B2, WIPF1, CD48, CD19, CD22, CD37, CD79A, POU2AF1, TNFRSF13B, and TNFRSF13C), antigen presentation (HLA-C, HLA-E, CD74, NLRC5, and CD40), and tumor-specific antigens (MAGEA3/4/6 and CTAG1B).&rdquo;</span></li><li><strong>TNFRSF17</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41663648, verified=True] &ldquo;TNFRSF17, also known as B-cell maturation antigen (BCMA), is another B-cell–restricted TNF receptor that engages BAFF and APRIL to promote plasma cell survival via NF-κB, JNK, and p38 MAPK signaling.&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_22_nsclc_tnfsf13b_tnfrsf17_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.09 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (6 genes):</strong> TNFSF13B, CD40, MAP3K14, TNFRSF13B, TNFRSF13C, TNFRSF17</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Protein-level corroboration is partial and reveals cellular attribution caveats. Because TNFSF13B (BAFF) is a secreted paracrine ligand, absent intracellular protein staining in macrophage sender cells is not a veto and is weighted asymmetrically. Direct immunohistochemistry in resected human NSCLC confirms protein overexpression of TNFRSF17 (BCMA) in 28/38 tumours and TNFRSF13B (TACI) in 29/38 tumours (PMID:27900003), and detects CD40 and TNFRSF13C (BAFFR) protein in 119 NSCLC specimens (PMID:31137630). However, BAFFR protein is ubiquitous in tumour-associated macrophages (100%) and cancer-associated fibroblasts (100%) as well as tumour cells, and CD40 is detected in 96.6% of macrophages and 97.5% of fibroblasts versus only 5% of tumour-infiltrating lymphocytes, indicating broader stromal and myeloid receptor expression than a strictly plasmablast-restricted module. Core Human Protein Atlas single-cell transcriptomics confirms plasmablast restriction of TNFRSF17 in healthy peripheral blood (PMID:41137079); direct Human Protein Atlas web API queries and CPTAC/PDC lookups were blocked by sandbox network policy and remain an assay gap.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Retrospective prognostic evaluation and single-cell transcriptomic analyses of non-small cell lung carcinoma with malignant pleural effusion.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Single-cell RNA sequencing of human non-small cell lung carcinoma primary tumours and malignant pleural effusions shows enriched BAFF pathway information flow and increased TNFSF13B ligand signalling between myeloid cells and B cells.</p>
+          <p class="quote-box"><code>PMID:40687263</code> (verified=True, confidence=0.86):
+          &ldquo;In the MPE samples, we observed an increase in specific ligands, such as TNFSF13B, SELPLG, PTPRC, MIF, LGALS9, HLA, and CD22, between B cells and myeloid cells (Figure 7D).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Divergent Tumor Immune Microenvironment and Response to Neoadjuvant Chemoimmunotherapy in Resectable Non-Small Cell Lung Cancer: A Single-Arm Phase II Trial.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>GeoMx spatial transcriptomics of resected non-small cell lung carcinoma tumour beds demonstrates coordinated spatial upregulation of programme receptors TNFRSF13B, TNFRSF13C, and CD40 alongside B-cell and plasma-cell enrichment in major pathologic response tumours.</p>
+          <p class="quote-box"><code>PMID:42440361</code> (verified=True, confidence=0.85):
+          &ldquo;MPR tumors exhibited significant upregulation of genes involved in T- and B-cell activation and signaling (e.g., CD8A, CD8B, TRAC, TRBC1/2, CD27, CD69, IL2RB, PDCD1, IL32, JAK3, PTPRC, SH2B2, WIPF1, CD48, CD19, CD22, CD37, CD79A, POU2AF1, TNFRSF13B, and TNFRSF13C), antigen presentation (HLA-C, HLA-E, CD74, NLRC5, and CD40), and tumor-specific antigens (MAGEA3/4/6 and CTAG1B).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>B cell maturation antigen is a novel target for immunotherapy of acute myeloid leukemia.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Core Human Protein Atlas peripheral blood single-cell RNA sequencing data confirm that TNFRSF17 (BCMA) expression is highest in plasmablasts, with minimal levels in memory B cells and absent expression in T cells or progenitors.</p>
+          <p class="quote-box"><code>PMID:41137079</code> (verified=True, confidence=0.82):
+          &ldquo;Single-cell RNA-seq confirmed that BCMA expression is highest in plasmablasts, with low levels in memory B-cells and none in T-cells or CD34+ progenitors (Fig. 1A).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Expression of Immune System-Related Membrane Receptors CD40, RANK, BAFFR and LTβR is Associated with Clinical Outcome of Operated Non-Small-Cell Lung Cancer Patients.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Immunohistochemistry of 119 resected human non-small cell lung cancer specimens demonstrates ubiquitous BAFFR (TNFRSF13C) protein expression in tumour-associated macrophages and cancer-associated fibroblasts alongside carcinoma cells, contradicting exclusive attribution to plasmablast receivers.</p>
+          <p class="quote-box"><code>PMID:31137630</code> (verified=True, confidence=0.88):
+          &ldquo;TAMs and CAFs were positive for BAFFR in all samples, whereas TILs expressed BAFFR in 83% of the cases.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>APRIL, BCMA and TACI proteins are abnormally expressed in non-small cell lung cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Immunohistochemistry in 38 resected human non-small cell lung cancer specimens versus 9 normal lung tissues confirms protein-level overexpression of TNFRSF17 (BCMA) and TNFRSF13B (TACI) in tumour tissue, although without plasmablast-specific cellular resolution.</p>
+          <p class="quote-box"><code>PMID:27900003</code> (verified=True, confidence=0.80):
+          &ldquo;BCMA was positive in 28/38 cases of cancer and in 3/9 normal lung tissues, while TACI was positive in 29/38 cases of cancer and in 2/9 normal lung tissues.&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Safety Efficacy</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Clinical development of programme receptors in non-small cell lung carcinoma faces both lack of indication-specific efficacy precedent and premature trial terminations: CD40 agonist trials in NSCLC or solid tumours (NCT02376699 evaluating SEA-CD40 with pembrolizumab or chemotherapy; NCT04491084 evaluating CDX-1140 with FLT3 ligand and radiotherapy) were terminated for portfolio prioritisation and low accrual, Open Targets records a gene-expression regulation safety liability for CD40, and no clinical trials have tested TNFSF13B, TNFRSF17, TNFRSF13B, TNFRSF13C, or MAP3K14 blockade for NSCLC efficacy (with Open Targets belimumab flags reflecting autoimmune diseases rather than NSCLC).</p>
+              <p class="quote-box"><code>NCT02376699</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Study closed due to portfolio prioritization&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Restrict clinical tractability claims to repurposing hypotheses until prospective biomarker-stratified NSCLC studies directly test whether TNFSF13B or CD40 modulation alters intratumoural plasmablast function without compromising antitumour immunity.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Safety Efficacy</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Targeting TNFRSF17 (BCMA) carries severe on-target clinical toxicities, including cytokine release syndrome observed in 74% (14/19) of evaluable patients in BCMA-directed CAR-T myeloma trials (PMID:29058636), prolonged hypogammaglobulinaemia from plasma-cell depletion (PMID:41137079), and the regulatory withdrawal of belantamab mafodotin (OpenTargets:ENSG00000048462), while ablating plasma cells in NSCLC risks impairing humoral antitumour responses that correlate with major pathological response after chemoimmunotherapy (PMID:42440361).</p>
+              <p class="quote-box"><code>PMID:29058636</code> (verified=True):
+              &ldquo;CRS was observed in 14 (74%) patients.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Evaluate whether selective blockade of Macrophage-derived TNFSF13B (or local stromal modulation) avoids systemic CRS and prolonged humoral depletion compared with direct TNFRSF17-depleting biologics, and clarify whether plasmablast infiltration in NSCLC is protective or immunosuppressive.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>TNFRSF17 (BCMA) and TNFRSF13B (TACI) are shared receptors for the competing ligand APRIL (TNFSF13), while CD40 is canonically activated by CD40LG rather than TNFSF13B; in human NSCLC tissues and cell lines, APRIL is produced by alveolar macrophages, B cells, neutrophils, and alveolar epithelial cells (PMID:27047662) and drives carcinoma proliferation, migration, and ERK1/2 signalling via TACI and BCMA (PMID:29312608, PMID:27900003), confounding attribution to Macrophage-derived TNFSF13B.</p>
+              <p class="quote-box"><code>PMID:27047662</code> (verified=True):
+              &ldquo;Regulation of B-cell homeostasis involves two members of the TNF-alpha family: B-cell Activating Factor (BAFF) and A proliferation-inducing ligand (APRIL, TNFSF13, TRDL-1, TNF-related death ligand-1), which share two receptors (B-cell maturation antigen (BCMA) and transmembrane activator and calcium-modulator and cyclophilin ligand interactor (TACI).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Perform ligand-specific neutralisation (anti-TNFSF13B versus anti-TNFSF13 and anti-CD40LG) in NSCLC macrophage-plasmablast co-cultures and measure spatial TNFSF13 and CD40LG co-expression within CosMx Niche 9.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Immunohistochemistry across 119 resected human NSCLC specimens refutes plasmablast-restricted expression of programme receptors: CD40 protein was detected in 96.6% of tumour-associated macrophages, 97.5% of cancer-associated fibroblasts, and 99% of carcinoma cell cytoplasms versus only 5% of tumour-infiltrating lymphocytes, while TNFRSF13C (BAFFR) protein was positive in 100% of TAMs, CAFs, and carcinoma cell cytoplasms (PMID:31137630), and TNFRSF17/MAP3K14 function intrinsically in NSCLC epithelial cells (PMID:41663648, PMID:41570465).</p>
+              <p class="quote-box"><code>PMID:31137630</code> (verified=True):
+              &ldquo;CD40 staining was positive in 5, 96.6 and 97.5% of the cases in TILs, TAMs and CAFs, respectively.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Use multiplexed protein and single-cell spatial co-detection (including plasma-cell markers SDC1/CD138 and MZB1 alongside macrophage CD68/CD163) to distinguish plasmablast-intrinsic receptor signalling from autocrine macrophage, CAF, and carcinoma receptor expression.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Sender attribution exclusively to macrophages and receiver attribution to plasmablasts is further challenged by functional in vivo evidence in lung carcinoma showing that activin A-stimulated dendritic cells (rather than macrophages) produce TNFSF13B (BAFF) and APRIL to drive BAFF-R- and TACI-mediated cytotoxic T-cell antitumour immunity (PMID:27364554), whereas NSCLC scRNA-seq (PMID:40687263) resolves only broad myeloid-to-B-cell interactions without macrophage-to-plasmablast specificity.</p>
+              <p class="quote-box"><code>PMID:27364554</code> (verified=True):
+              &ldquo;BAFF and APRIL derived from activin A-treated DCs upregulate proliferation and survival of T cells expressing the corresponding receptors, BAFF-R and TACI.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Deconvolve macrophage versus dendritic-cell TNFSF13B secretion and plasmablast versus T-cell or naive B-cell reception in primary NSCLC single-cell datasets before assigning causal sender-receiver edges.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The primary single-cell study cited for enriched myeloid-to-B-cell TNFSF13B signalling in NSCLC (PMID:40687263) reveals a spatial and cellular contradiction: BAFF pathway and TNFSF13B enrichment occurred specifically in malignant pleural effusion (MPE) relative to primary tumours (PT), yet MPE exhibited a reduction in plasma cells, an increase in naive B cells, and lower macrophage abundance compared with primary tumours, while GeoMx spatial profiling (PMID:42440361) links plasma-cell receptor upregulation to favourable lymphoid-enriched response rather than poorer myeloid-enriched outcomes.</p>
+              <p class="quote-box"><code>PMID:40687263</code> (verified=True):
+              &ldquo;Compared to PT, the reduction in plasma cells and the increase in naive B cells were observed in MPE (Figure 6B).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Directly quantify spatial co-localisation and ligand-receptor transcript colocalisation between Macrophage TNFSF13B and Plasmablast TNFRSF17/TNFRSF13B/TNFRSF13C within primary NSCLC CosMx stroma versus tertiary lymphoid structures, separating lymphoid-enriched from myeloid-enriched trajectories.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT02376699: Safety Study of SEA-CD40 in Cancer Patients</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT02376699</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Study closed due to portfolio prioritization&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT02376699 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT04491084: FLT3 Ligand, CD40 Agonist Antibody, and Stereotactic Radiotherapy</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT04491084</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Low accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT04491084 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>2</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 3, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 8, &#x27;full_text_xml_sources&#x27;: 3, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 3 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "TNFSF13B", "ensembl_id": "ENSG00000102524", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:40687263", "source_type": "pubmed", "title": "Retrospective prognostic evaluation and single-cell transcriptomic analyses of non-small cell lung carcinoma with malignant pleural effusion.", "claim_text": "Single-cell transcriptomics of non-small cell lung carcinoma samples showed that myeloid cells acted as the principal signal senders and receivers, with enriched BAFF pathway information flow and upregulated TNFSF13B signalling between myeloid cells and B lymphocytes.", "verbatim_quote": "In the MPE samples, we observed an increase in specific ligands, such as TNFSF13B, SELPLG, PTPRC, MIF, LGALS9, HLA, and CD22, between B cells and myeloid cells (Figure 7D).", "verified": true, "circularity": null, "confidence": 0.85}, {"source_id": "PMID:41234593", "source_type": "pubmed", "title": "Association between soluble immune mediators and outcomes in patients with unresectable stage III non-small cell lung cancer treated with concurrent chemoradiotherapy followed by durvalumab.", "claim_text": "In unresectable stage III non-small cell lung cancer patients receiving chemoradiotherapy with or without durvalumab, elevated baseline circulating TNFSF13B protein in plasma was associated with worse progression-free and overall survival without cellular attribution to macrophages or plasmablasts.", "verbatim_quote": "When the prognosis was analyzed by dividing the patients into two groups according to the cutoff levels of each of these nine factors, the group with higher plasma levels of CCL23, CCL3, IL-1b, IL-6, CXCL8, CXCL9, TNFSF13B, IL-1ra, and IL-10 had a worse prognosis in terms of PFS and OS in both cohorts A and B (Figures S1,S2).", "verified": true, "circularity": null, "confidence": 0.82}, {"source_id": "PMID:36308553", "source_type": "pubmed", "title": "Comprehensive analysis of the immunological implication and prognostic value of CXCR4 in non-small cell lung cancer.", "claim_text": "Bulk transcriptomic co-expression analysis in TCGA lung adenocarcinoma and squamous cell carcinoma cohorts identified TNFSF13B, TNFRSF13B, and TNFRSF17 among CXCR4-correlated immunostimulators enriched in cytokine receptor interaction and IgA immune network pathways.", "verbatim_quote": "To further elucidate the immune properties of CXCR4, we identified 19 immunostimulators (CD27, CD40LG, CD28, CD48, ENTPD1, CD86, IL2RA, ICOS, TNFSF13B, TNFRSF13B, TNFRSF17, CD80, LTA, TNFRSF9, TNFRSF4, TMIGD2, C10orf54, CXCL12) and 11 immunoinhibitors (CD96, HAVCR2, BTLA, CTLA4, TIGIT, CSF1R, PDCD1, PDCD1LG2, LAG3, CD244, IL10) that were significantly related to CXCR4 in LUAD as well as LUSC (Fig. 4A, B).", "verified": true, "circularity": null, "confidence": 0.76}]}, {"symbol": "CD40", "ensembl_id": "ENSG00000101017", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42440361", "source_type": "pubmed", "title": "Divergent Tumor Immune Microenvironment and Response to Neoadjuvant Chemoimmunotherapy in Resectable Non-Small Cell Lung Cancer: A Single-Arm Phase II Trial.", "claim_text": "Spatial transcriptomics of resectable non-small cell lung cancer after neoadjuvant chemoimmunotherapy demonstrated significant upregulation of TNFRSF13B, TNFRSF13C, and CD40 alongside plasma cell and B-cell enrichment in tumours achieving major pathological response.", "verbatim_quote": "MPR tumors exhibited significant upregulation of genes involved in T- and B-cell activation and signaling (e.g., CD8A, CD8B, TRAC, TRBC1/2, CD27, CD69, IL2RB, PDCD1, IL32, JAK3, PTPRC, SH2B2, WIPF1, CD48, CD19, CD22, CD37, CD79A, POU2AF1, TNFRSF13B, and TNFRSF13C), antigen presentation (HLA-C, HLA-E, CD74, NLRC5, and CD40), and tumor-specific antigens (MAGEA3/4/6 and CTAG1B).", "verified": true, "circularity": null, "confidence": 0.88}, {"source_id": "PMID:31137630", "source_type": "pubmed", "title": "Expression of Immune System-Related Membrane Receptors CD40, RANK, BAFFR and LT\u03b2R is Associated with Clinical Outcome of Operated Non-Small-Cell Lung Cancer Patients.", "claim_text": "Immunohistochemical and transcriptomic profiling of 119 resected non-small cell lung cancer specimens showed broad receptor expression across carcinoma cells, cancer-associated fibroblasts, and macrophages with opposing prognostic directions between CD40 (improved survival) and TNFRSF13C (BAFFR; worse adenocarcinoma survival).", "verbatim_quote": "CD40 gene overexpression was correlated with improved five-year overall survival (OS) (p < 0.001), while increased BAFFR and LT\u03b2R mRNA levels were associated with worse OS in patients with adenocarcinomas (p < 0.001 and p < 0.001, respectively).", "verified": true, "circularity": null, "confidence": 0.87}, {"source_id": "OmniPath:interactions/TNFSF13B", "source_type": "database", "title": "OmniPath ligand-receptor edges for TNFSF13B (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 5 directed edges from TNFSF13B to the programme receptors; 4 are stimulatory (MAP3K14, TNFRSF13B, TNFRSF13C, TNFRSF17) and 1 carry no sign (CD40). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TNFSF13B\tMAP3K14\tligand_to_receptor\tTrue\tFalse\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "MAP3K14", "ensembl_id": "ENSG00000006062", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41570465", "source_type": "pubmed", "title": "NF-\u03baB activation as a pro-survival signal from pharmacological inhibition of pyruvate dehydrogenase kinase 1 in non-small-cell lung carcinoma cell models.", "claim_text": "Pharmacological inhibition of PDK1 in NCI-H1975 and NCI-H1650 non-small cell lung carcinoma epithelial cells induced dose-dependent upregulation of MAP3K14 (NIK), NFKB2, RELB, and BIRC3 as a tumour-cell-intrinsic pro-survival response rather than a plasmablast-specific signal.", "verbatim_quote": "To corroborate the RNA-seq results, we conducted real-time PCR to confirm the expression of key genes involved in the NF-\u03baB pathway: (a) Mitogen-activated protein kinase 14 (MAP3K14) (NF-kappa-B-inducing kinase (NIK)) (NIK), (b) Baculoviral IAP Repeat Containing 3 (BRIC3) ((Cellular Inhibitors of Apoptosis 2 (c-IAP2)), (c) NF-\u03baB2, and (d) v-rel reticuloendotheliosis viral oncogene homolog B (RELB) (Fig. 5c).", "verified": true, "circularity": null, "confidence": 0.79}, {"source_id": "OmniPath:interactions/TNFSF13B", "source_type": "database", "title": "OmniPath ligand-receptor edges for TNFSF13B (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 5 directed edges from TNFSF13B to the programme receptors; 4 are stimulatory (MAP3K14, TNFRSF13B, TNFRSF13C, TNFRSF17) and 1 carry no sign (CD40). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TNFSF13B\tMAP3K14\tligand_to_receptor\tTrue\tFalse\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "SIGNOR-81360", "source_type": "signor", "title": "SIGNOR 4.0 causal interaction TNFSF13B -> TNFRSF13B (PMID:10956646)", "claim_text": "SIGNOR 4.0 records 4 curated directed edges among the programme genes, for example TNFSF13B to TNFRSF13B (up-regulates). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.", "verbatim_quote": "Tumor necrosis factor (tnf) receptor superfamily member taci is a high affinity receptor for tnf family members april and blys.", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "TNFRSF13B", "ensembl_id": "ENSG00000240505", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42440361", "source_type": "pubmed", "title": "Divergent Tumor Immune Microenvironment and Response to Neoadjuvant Chemoimmunotherapy in Resectable Non-Small Cell Lung Cancer: A Single-Arm Phase II Trial.", "claim_text": "Spatial transcriptomics of resectable non-small cell lung cancer after neoadjuvant chemoimmunotherapy demonstrated significant upregulation of TNFRSF13B, TNFRSF13C, and CD40 alongside plasma cell and B-cell enrichment in tumours achieving major pathological response.", "verbatim_quote": "MPR tumors exhibited significant upregulation of genes involved in T- and B-cell activation and signaling (e.g., CD8A, CD8B, TRAC, TRBC1/2, CD27, CD69, IL2RB, PDCD1, IL32, JAK3, PTPRC, SH2B2, WIPF1, CD48, CD19, CD22, CD37, CD79A, POU2AF1, TNFRSF13B, and TNFRSF13C), antigen presentation (HLA-C, HLA-E, CD74, NLRC5, and CD40), and tumor-specific antigens (MAGEA3/4/6 and CTAG1B).", "verified": true, "circularity": null, "confidence": 0.88}, {"source_id": "PMID:41663648", "source_type": "pubmed", "title": "Comprehensive analysis of diverse cytokine patterns in the prognosis and tumor microenvironment of lung adenocarcinoma.", "claim_text": "In lung adenocarcinoma, TNFRSF17 (BCMA) and TNFRSF13B (TACI) engage BAFF and APRIL to regulate plasma cell survival and B-cell homeostasis, and elevated TNFRSF17 expression in TCGA-LUAD tumours correlates with advanced pathological stage and nodal metastasis.", "verbatim_quote": "TNFRSF17, also known as B-cell maturation antigen (BCMA), is another B-cell\u2013restricted TNF receptor that engages BAFF and APRIL to promote plasma cell survival via NF-\u03baB, JNK, and p38 MAPK signaling.", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:36308553", "source_type": "pubmed", "title": "Comprehensive analysis of the immunological implication and prognostic value of CXCR4 in non-small cell lung cancer.", "claim_text": "Bulk transcriptomic co-expression analysis in TCGA lung adenocarcinoma and squamous cell carcinoma cohorts identified TNFSF13B, TNFRSF13B, and TNFRSF17 among CXCR4-correlated immunostimulators enriched in cytokine receptor interaction and IgA immune network pathways.", "verbatim_quote": "To further elucidate the immune properties of CXCR4, we identified 19 immunostimulators (CD27, CD40LG, CD28, CD48, ENTPD1, CD86, IL2RA, ICOS, TNFSF13B, TNFRSF13B, TNFRSF17, CD80, LTA, TNFRSF9, TNFRSF4, TMIGD2, C10orf54, CXCL12) and 11 immunoinhibitors (CD96, HAVCR2, BTLA, CTLA4, TIGIT, CSF1R, PDCD1, PDCD1LG2, LAG3, CD244, IL10) that were significantly related to CXCR4 in LUAD as well as LUSC (Fig. 4A, B).", "verified": true, "circularity": null, "confidence": 0.76}]}, {"symbol": "TNFRSF13C", "ensembl_id": "ENSG00000159958", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:42440361", "source_type": "pubmed", "title": "Divergent Tumor Immune Microenvironment and Response to Neoadjuvant Chemoimmunotherapy in Resectable Non-Small Cell Lung Cancer: A Single-Arm Phase II Trial.", "claim_text": "Spatial transcriptomics of resectable non-small cell lung cancer after neoadjuvant chemoimmunotherapy demonstrated significant upregulation of TNFRSF13B, TNFRSF13C, and CD40 alongside plasma cell and B-cell enrichment in tumours achieving major pathological response.", "verbatim_quote": "MPR tumors exhibited significant upregulation of genes involved in T- and B-cell activation and signaling (e.g., CD8A, CD8B, TRAC, TRBC1/2, CD27, CD69, IL2RB, PDCD1, IL32, JAK3, PTPRC, SH2B2, WIPF1, CD48, CD19, CD22, CD37, CD79A, POU2AF1, TNFRSF13B, and TNFRSF13C), antigen presentation (HLA-C, HLA-E, CD74, NLRC5, and CD40), and tumor-specific antigens (MAGEA3/4/6 and CTAG1B).", "verified": true, "circularity": null, "confidence": 0.88}, {"source_id": "PMID:41292522", "source_type": "pubmed", "title": "Association of Immune Cells, Inflammatory Cytokines, and Lung Cancer: A Mediating Mendelian Randomization Study.", "claim_text": "Mendelian randomisation analysis in lung adenocarcinoma indicated that genetically predicted elevation of TNFRSF13C (BAFF-R) expression on IgD+ CD24+ B cells increased lung adenocarcinoma risk, partially mediated by macrophage migration inhibitory factor (MIF).", "verbatim_quote": "Our data indicated that the elevated BAFF-R expression on IgD+ CD24+ B cells increased the LUAD risk (OR, 1.0168 [95% CI, 1.0006\u22121.0332]), with 14.2% (95% CI, 0.00008\u22120.0046) of this effect mediated by MIF.", "verified": true, "circularity": null, "confidence": 0.78}, {"source_id": "PMID:31137630", "source_type": "pubmed", "title": "Expression of Immune System-Related Membrane Receptors CD40, RANK, BAFFR and LT\u03b2R is Associated with Clinical Outcome of Operated Non-Small-Cell Lung Cancer Patients.", "claim_text": "Immunohistochemical and transcriptomic profiling of 119 resected non-small cell lung cancer specimens showed broad receptor expression across carcinoma cells, cancer-associated fibroblasts, and macrophages with opposing prognostic directions between CD40 (improved survival) and TNFRSF13C (BAFFR; worse adenocarcinoma survival).", "verbatim_quote": "CD40 gene overexpression was correlated with improved five-year overall survival (OS) (p < 0.001), while increased BAFFR and LT\u03b2R mRNA levels were associated with worse OS in patients with adenocarcinomas (p < 0.001 and p < 0.001, respectively).", "verified": true, "circularity": null, "confidence": 0.87}]}, {"symbol": "TNFRSF17", "ensembl_id": "ENSG00000048462", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41663648", "source_type": "pubmed", "title": "Comprehensive analysis of diverse cytokine patterns in the prognosis and tumor microenvironment of lung adenocarcinoma.", "claim_text": "In lung adenocarcinoma, TNFRSF17 (BCMA) and TNFRSF13B (TACI) engage BAFF and APRIL to regulate plasma cell survival and B-cell homeostasis, and elevated TNFRSF17 expression in TCGA-LUAD tumours correlates with advanced pathological stage and nodal metastasis.", "verbatim_quote": "TNFRSF17, also known as B-cell maturation antigen (BCMA), is another B-cell\u2013restricted TNF receptor that engages BAFF and APRIL to promote plasma cell survival via NF-\u03baB, JNK, and p38 MAPK signaling.", "verified": true, "circularity": null, "confidence": 0.8}, {"source_id": "PMID:36308553", "source_type": "pubmed", "title": "Comprehensive analysis of the immunological implication and prognostic value of CXCR4 in non-small cell lung cancer.", "claim_text": "Bulk transcriptomic co-expression analysis in TCGA lung adenocarcinoma and squamous cell carcinoma cohorts identified TNFSF13B, TNFRSF13B, and TNFRSF17 among CXCR4-correlated immunostimulators enriched in cytokine receptor interaction and IgA immune network pathways.", "verbatim_quote": "To further elucidate the immune properties of CXCR4, we identified 19 immunostimulators (CD27, CD40LG, CD28, CD48, ENTPD1, CD86, IL2RA, ICOS, TNFSF13B, TNFRSF13B, TNFRSF17, CD80, LTA, TNFRSF9, TNFRSF4, TMIGD2, C10orf54, CXCL12) and 11 immunoinhibitors (CD96, HAVCR2, BTLA, CTLA4, TIGIT, CSF1R, PDCD1, PDCD1LG2, LAG3, CD244, IL10) that were significantly related to CXCR4 in LUAD as well as LUSC (Fig. 4A, B).", "verified": true, "circularity": null, "confidence": 0.76}, {"source_id": "PMID:29312608", "source_type": "pubmed", "title": "APRIL promotes non-small cell lung cancer growth and metastasis by targeting ERK1/2 signaling.", "claim_text": "In primary non-small cell lung cancer tissues and A549 and H1299 carcinoma cell lines, the competing ligand APRIL (TNFSF13) rather than TNFSF13B engaged tumour-expressed TNFRSF17 (BCMA) and TNFRSF13B (TACI) to drive epithelial proliferation, migration, and invasion via TACI-dependent ERK1/2 signalling.", "verbatim_quote": "Using cell lines in vitro, we confirmed that ectopic APRIL promoted cancer proliferation, and BCMA or TACI silencing reduced migration and invasion of A549 and H1299 cells.", "verified": true, "circularity": null, "confidence": 0.86}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 # Prefetch digest: 08_hbc_cd274_pdcd1_gp
-Spec SHA-256 c62fb47256d6b0be. Niche Epi-Immune; Epithelial to CD8+T; ligands CD274; receptors CD80, PDCD1, PDCD1LG2.
+Spec SHA-256 9bd1a4988bcca6fc. Niche Epi-Immune; Epithelial to CD8+T; ligands CD274; receptors CD80, PDCD1, PDCD1LG2.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -16,48 +16,6 @@ Open prefetch.json only for a record this digest points at.
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
-### drug pembrolizumab: 13 trials
-- NCT02952989 TERMINATED: A Safety Study of SGN-2FF for Patients With Advanced Solid Tumors | why: Due to overall benefit/risk profile
-- NCT03051672 TERMINATED: Phase II PEMBROLIZUMAB + PALLIATIVE RADIOTHERAPY IN BC | why: Based on two-stage design, the study ended at stage 1 with no evidence of promise based on pre-specified decision rule.
-- NCT03632941 TERMINATED: A Study to Evaluate Concurrent VRP-HER2 Vaccination and Pembrolizumab for Patients With Breast Cancer | why: Enrollment issue
-- NCT03644589 WITHDRAWN: Effect of Pembrolizumab and Cisplatin on Metastatic, Locally Recurrent or Inoperable Triple-Negative Breast Ca | why: No participants enrolled.
-- NCT04060342 TERMINATED: GB1275 Monotherapy and in Combination With an Anti-PD1 Antibody in Patients With Specified Advanced Solid Tumo | why: No clear benefit of GB1275 was observed either as monotherapy or in combination with pembrolizumab.
-- NCT04191135 TERMINATED: Study of Olaparib Plus Pembrolizumab Versus Chemotherapy Plus Pembrolizumab After Induction With First-Line Ch | why: Business Reasons
-- NCT04244552 TERMINATED: A Phase 1b Trial of ATRC-101 in Adults With Advanced Solid Malignancies | why: Sponsor Decision
-- NCT04418219 WITHDRAWN: Breast Cancer Vaccine in Combination With Pembrolizumab for Treatment of Persistent, Recurrent, or Metastatic  | why: Funding Discontinued
-- NCT04789096 TERMINATED: Tucatinib Together With Pembrolizumab and Trastuzumab | why: Stopped on the recommendation of the BCT Independent Data and Monitoring Committee
-- NCT05233696 WITHDRAWN: Radiotherapy in Combo With Chemo and Immunotherapy in Patients With PD-L1 Positive Metastatic TNBC | why: Low Accrual
-- ... 3 more in prefetch.json
-### drug atezolizumab: 12 trials
-- NCT02543645 TERMINATED: A Study of Varlilumab and Atezolizumab in Patients With Advanced Cancer | why: Portfolio re-prioritization
-- NCT03292172 TERMINATED: A Study to Evaluate the Safety, Pharmacokinetics and Clinical Activity of RO6870810 and Atezolizumab (PD-L1 An | why: Portfolio prioritization
-- NCT03498716 TERMINATED: A Study Comparing Atezolizumab (Anti PD-L1 Antibody) In Combination With Adjuvant Anthracycline/Taxane-Based C | why: The study was terminated by the sponsor following interim analysis as the primary endpoint of iDFS crossed the pre-specified futility bounda
-- NCT03566485 TERMINATED: Atezolizumab and Cobimetinib or Idasanutlin in Participants With Stage IV or Unresectable Recurrent Estrogen R | why: Low accrual/Loss of funding
-- NCT03829501 TERMINATED: A Phase 1/2, Open-label, Multi-center Study of the Safety and Efficacy of Alomfilimab (KY1044) as Single Agent | why: Early discontinuation based on strategic sponsor decision not driven by any safety concerns.
-- NCT03894007 TERMINATED: Improving Pre-operative Systemic Therapy for Human Epidermal Growth Factor Receptor 2 (HER2) Amplified Breast  | why: Security and effect data from another ongoing study.
-- NCT04249167 WITHDRAWN: Cryoablation, Atezolizumab/Nab-paclitaxel for Locally Advanced or Metastatic Triple Negative Breast Cancer | why: study was dropped
-- NCT04639245 TERMINATED: Genetically Engineered Cells (MAGE-A1-specific T Cell Receptor-transduced Autologous T-cells) and Atezolizumab | why: Terminated due to slow accrual.
-- NCT04690855 TERMINATED: A Study to Evaluate TAlazoparib, Radiotherapy and Atezolizumab in gBRCA 1/2 Negative Patients With PD-L1+ Meta | why: This study has been terminated due to Lack of Accrual.
-- NCT04740918 TERMINATED: A Study of Trastuzumab Emtansine in Combination With Atezolizumab or Placebo as a Treatment for Participants W | why: Due to low enrollment, the Sponsor decided to prematurely terminate the study
-- ... 2 more in prefetch.json
-### drug avelumab: 6 trials
-- NCT02554812 TERMINATED: A Study Of Avelumab In Combination With Other Cancer Immunotherapies In Advanced Malignancies (JAVELIN Medley) | why: The study was terminated since there was no need for further safety or efficacy data to be collected. The participants having benefit from t
-- NCT03175666 WITHDRAWN: QUILT-3.049: NANT Triple Negative Breast Cancer (TNBC) Vaccine: Combination Immunotherapy in Subjects With TNB | why: Trial not initiated
-- NCT03330405 TERMINATED: Javelin Parp Medley: Avelumab Plus Talazoparib In Locally Advanced Or Metastatic Solid Tumors | why: The study was terminated since there was no need for further safety or efficacy data to be collected. The participants having benefit from t
-- NCT03387085 TERMINATED: QUILT-3.067: NANT Triple Negative Breast Cancer (TNBC) Vaccine: Molecularly Informed Integrated Immunotherapy  | why: Study halted prematurely and will not resume; participants are no longer being examined or receiving intervention
-- NCT04260802 TERMINATED: A Study to Evaluate the Safety and Pharmacokinetics of OC-001 in Patients With Locally Advanced or Metastatic  | why: Business Decision
-- NCT04551885 TERMINATED: FT516 in Combination With Monoclonal Antibodies in Advanced Solid Tumors | why: This study was terminated by the Sponsor.
-### drug bintrafusp alfa: 4 trials
-- NCT03579472 TERMINATED: M7824 and Eribulin Mesylate in Treating Patients With Metastatic Triple Negative Breast Cancer | why: Due to the fact that the sponsor decided not to move forward with the development of M7824
-- NCT04489940 TERMINATED: Bintrafusp Alfa in High Mobility Group AT-Hook 2 (HMGA2) Expressing Triple Negative Breast Cancer | why: The study was prematurely discontinued by the sponsor due to probability of success which was too low to justify the continuation of recruit
-- NCT04756505 WITHDRAWN: Immunotherapy (NHS-IL12 & Bintrafusp Alfa) and Radiation Therapy for the Treatment of Hormone Receptor Positiv | why: Per Sponsor Request-no longer manufacturing the study drug
-- NCT04789668 TERMINATED: Bintrafusp Alfa and Pimasertib for the Treatment of Patients With Brain Metastases | why: Insufficient accrual
-### drug durvalumab: 1 trials
-- NCT03982173 WITHDRAWN: Basket Trial for Combination Therapy With Durvalumab (Anti-PDL1) (MEDI4736) and Tremelimumab (Anti-CTLA4) in P | why: Similar clinical trials showed not very encouraging results, which made us decide, after several modifications to the protocol and numerous 
-### drug cemiplimab: 1 trials
-- NCT04916002 TERMINATED: A Trial To Find Out If Vidutolimod Together With Cemiplimab Is Safe And If It Works In Adult Participants With | why: Sponsor Decision related to study drug supply
-### drug zimberelimab: 1 trials
-- NCT07134556 WITHDRAWN: Phase II Trial Evaluating the Safety and Efficacy of the Combination of Zimberelimab, Domvanalimab and Sacituz | why: The interim analysis of the STAR-221 study showed that the domvanalimab combination did not improve overall survival compared to standard of
 
 ## Primary-study candidates by era (title, PMID, open access)
 ### 2024_2026: 23 candidates

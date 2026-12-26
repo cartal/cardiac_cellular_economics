@@ -74,7 +74,7 @@ def main() -> None:
     promote = revise = reject = 0
     retractions = snippets = unverified = 0
 
-    for programme_dir in sorted(p for p in batch_dir.iterdir() if p.is_dir()):
+    for programme_dir in sorted(p for p in batch_dir.iterdir() if p.is_dir() and not p.name.startswith("_")):
         summary_path = programme_dir / "run_summary.json"
         verdict = ""
         note = ""
@@ -121,7 +121,7 @@ def main() -> None:
         "B": "phase_b_adversarial.json",
     }
     subagents: list[SubagentRow] = []
-    for programme_dir in sorted(p for p in batch_dir.iterdir() if p.is_dir()):
+    for programme_dir in sorted(p for p in batch_dir.iterdir() if p.is_dir() and not p.name.startswith("_")):
         beats: dict[str, dict] = {}
         progress = programme_dir / "progress.jsonl"
         if progress.exists():

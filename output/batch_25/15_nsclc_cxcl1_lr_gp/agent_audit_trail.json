@@ -1,0 +1,88 @@
+[
+  {
+    "agent_role": "literature_researcher",
+    "phase": "A1",
+    "conversation_id": "7425a444-48d9-4ac5-b8ef-6411c0bc2317",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "CXCL1 neutrophil CXCR2 lung (2024-2026, full_text_xml)",
+      "CXCL1 non-small cell lung cancer neutrophil (2024-2026)",
+      "CXCL1 neutrophil CXCR1 CXCR2 lung (2019-2023)",
+      "CXCL1 CXCR2 non-small cell lung cancer (pre-2019)",
+      "ACKR1 DARC CXCL1 lung cancer (all eras)",
+      "macrophage fibroblast CXCL1 neutrophil recruitment (direction-opposed: alternative sender)",
+      "CXCL8 CXCL2 CXCL5 CXCR2 neutrophil lung (direction-opposed: competing ligands)",
+      "ACKR1 DARC decoy inhibit suppress chemokine (direction-opposed: decoy sequestration)",
+      "CXCR2 deficiency adverse no effect downregulated (direction-opposed: receptor loss and safety)"
+    ],
+    "claims_emitted": 10,
+    "claims_verified": 10,
+    "claims_rejected": 0,
+    "notes": "Ten full-text primary and single-cell atlas studies in non-small cell lung cancer were extracted across all three eras (4 from 2024 to 2026, 4 from 2019 to 2023, and 2 prior to 2019), covering CXCL1, ACKR1, CXCR1, and CXCR2. Five claims support tumour-derived CXCL1 or CXCR2 involvement in myeloid recruitment, therapy resistance, and lymph node metastasis, whereas five claims challenge the NicheCompass programme specification: LUSC inflammatory cancer-associated fibroblasts and macrophages act as major CXCL1 senders alongside tumour cells, ACKR1 localises to tumour endothelial cells as a non-signalling decoy receptor rather than neutrophils, tumour-associated neutrophils downregulate CXCR1 and CXCR2 relative to normal lung neutrophils, and matched NSCLC bulk tissue shows overall downregulation of CXCL1 and CXCR1/2 relative to normal lung. No downstream prior or de novo target genes were listed in the research brief.\n\nWorker record: {\"claims_returned\": 10, \"model_id\": \"gemini-flash\"}"
+  },
+  {
+    "agent_role": "causal_tractability_researcher",
+    "phase": "A2",
+    "conversation_id": "b6cd7e44-a90f-4283-831b-49d56922d920",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "CXCL1 knockdown neutrophil lung",
+      "CXCR2 inhibitor neutrophil lung tumor",
+      "ACKR1 DARC lung chemokine",
+      "TRIM28 CXCL1 myeloid",
+      "CXCL8 CXCL5 CXCR1 CXCR2 neutrophil lung",
+      "CXCR2 deficiency adverse OR failed OR opposite",
+      "NCT03473925 navarixin pembrolizumab NSCLC results"
+    ],
+    "claims_emitted": 4,
+    "claims_verified": 4,
+    "claims_rejected": 0,
+    "notes": "OmniPath edges, SIGNOR-277717, and Open Targets tractability/candidate records (reparixin, navarixin, ladarixin, SX-682 for CXCR1/CXCR2; none for CXCL1/ACKR1) are already scripted in registry_claims.json and excluded from this budget per contract. Direct perturbation in NSCLC establishes tumour CXCL1 -> MDSC recruitment (PMID:37865804), whereas direct CXCL1 knockdown plus reparixin/SX-517 perturbation on CXCR1+/CXCR2+ neutrophils was identified in a 2026 PDAC model (PMID:41661642). Counter-evidence from 2024 to 2026 full texts establishes endothelial decoy attribution for ACKR1 in NSCLC (PMID:43116560) and chronic vascular/retinal safety liabilities for CXCR2 loss (PMID:39478033). Web search indicated early termination of Phase 2 NCT03473925 (navarixin plus pembrolizumab) for lack of efficacy in NSCLC (0% objective response across 25 patients), but ClinicalTrials.gov v2 and Europe PMC outbound requests were blocked by sandbox network policy, so no unverified trial snippet claim was included.\n\nWorker record: {\"claims_returned\": 4, \"model_id\": \"gemini-flash\"}"
+  },
+  {
+    "agent_role": "orthogonal_atlas_researcher",
+    "phase": "A3",
+    "conversation_id": "e21849ce-8180-4709-a737-8e3ad011d13a",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "passages.py search output/batch_25/15_nsclc_cxcl1_lr_gp \"CXCL1 CXCR1 CXCR2 neutrophil lung cancer single-cell spatial\" --k 10",
+      "passages.py search output/batch_25/15_nsclc_cxcl1_lr_gp \"ACKR1 endothelial neutrophil lung cancer single-cell spatial\" --k 10",
+      "passages.py search output/batch_25/15_nsclc_cxcl1_lr_gp \"CXCL1 macrophage fibroblast tumour cell neutrophil lung\" --k 10",
+      "passages.py search output/batch_25/15_nsclc_cxcl1_lr_gp \"CXCL1 no effect negative failed spatial neutrophil\" --k 8",
+      "passages.py search output/batch_25/15_nsclc_cxcl1_lr_gp \"CXCL1-CXCR2 CXCL1-CXCR1 macrophage tumour neutrophil NSCLC\" --k 8",
+      "passages.py search output/batch_25/15_nsclc_cxcl1_lr_gp \"ACKR1 NSCLC endothelial tumour single cell\" --k 8 --since 2023",
+      "passages.py search output/batch_25/15_nsclc_cxcl1_lr_gp \"CXCR2 neutrophil NSCLC spatial CosMx Xenium Visium\" --k 8",
+      "fulltext.sqlite query across NSCLC atlas and proteomic PMIDs (36368318, 38025400, 41577803, 40568194, 41704746, 42425715, 43116560, 37770496, 28928867)",
+      "curl HPA API test (refused by network policy); web search proteinatlas.org CXCL1/CXCR1/CXCR2/ACKR1 lung neutrophil endothelial"
+    ],
+    "claims_emitted": 5,
+    "claims_verified": 5,
+    "claims_rejected": 0,
+    "notes": "All 5 returned claims derive from full_text_xml primary human NSCLC studies (3 from 2024 to 2026, 2 from 2019 to 2023). The core CXCL1->CXCR1/CXCR2 neutrophil axis recurs across multiple independent NSCLC single-cell atlases, including tumour-epithelial CXCL1 states (PMID:40568194, PMID:41704746), but orthogonal atlases also reveal two key boundary conditions: competing macrophage (PMID:38025400) and LUSC iCAF (PMID:41577803) senders for CXCL1, and restriction of ACKR1 to venous endothelial cells rather than neutrophils (PMID:41577803, PMID:43116560). No independent NanoString CosMx NSCLC spatial transcriptomics study validating this exact 4-gene module was present in the local corpus, and direct CPTAC/PDC, PaxDb, and HPA REST/JSON APIs were blocked by network policy.\n\nWorker record: {\"claims_rejected_by_self\": 0, \"claims_returned\": 5, \"delegation_contract\": \"scripts/batch_25/WORKER_CONTRACT.md#a3-orthogonal-programme-as-unit-researcher\", \"era_strata\": {\"2019_2023\": 2, \"2024_2026\": 3, \"pre_2019\": 0}, \"model_id\": \"gemini-flash\"}"
+  },
+  {
+    "agent_role": "adversarial_cross_examiner",
+    "phase": "B",
+    "conversation_id": "0abd80af-37c2-466d-81d4-32f4b56f4aaf",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "SQLite read-only audit across worker_passages_adv.json and fulltext.sqlite: competing_ligands_nsclc (CXCL5, CXCL8, CXCL2, CXCL3)",
+      "SQLite read-only audit: ackr1_endothelial and cxcl1_caf_mac_sender attribution checks",
+      "SQLite read-only audit: cxcl1_plasma_survival (PMID:42425715) and cxcr2_safety_trial (PMID:39478033)",
+      "SQLite read-only audit: tumour-cell IHC scoring (PMID:28928867), matched tumour-normal downregulation (PMID:21298036), and LUSC/LUAD divergence (PMID:37686093, PMID:41704746)",
+      "WebSearch ClinicalTrials.gov v2 sweep for navarixin, SX-682, reparixin, and ladarixin in NSCLC (identifying NCT03473925 early termination for lack of efficacy, NCT05570825, and NCT07322341; direct ClinicalTrials.gov API curl blocked by policy)"
+    ],
+    "claims_emitted": 6,
+    "claims_verified": 6,
+    "claims_rejected": 0,
+    "notes": "Audited all 19 Phase A claims across phase_a_literature.json, phase_a_causal.json, registry_claims.json, and phase_a_orthogonal.json. Returned 6 MAJOR adversarial challenges spanning clinical_safety_efficacy (2), competing_ligands (1), cellular_attribution (1), and spatial_contradiction (2), plus 1 direction_correction (deep_orth_001). Every verbatim_quote is verified byte-for-byte against fulltext.sqlite. Direct outbound API access to ClinicalTrials.gov v2 was blocked by sandbox network policy, so NCT03473925 early-termination context was obtained via web search and recorded alongside verified full-text literature rather than fabricated as a registry quote.\n\nWorker record: {\"claims_returned\": 6, \"model_id\": \"gemini-flash\"}"
+  }
+]

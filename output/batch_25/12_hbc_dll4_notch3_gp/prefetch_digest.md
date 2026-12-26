@@ -1,5 +1,5 @@
 # Prefetch digest: 12_hbc_dll4_notch3_gp
-Spec SHA-256 f911f408069293cf. Niche FB-Endo; Endothelial to Fibroblast; ligands DLL4; receptors NOTCH1, NOTCH2, NOTCH3, NOTCH4.
+Spec SHA-256 5b6f77b5e888c48f. Niche FB-Endo; Endothelial to Fibroblast; ligands DLL4; receptors NOTCH1, NOTCH2, NOTCH3, NOTCH4.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -7,9 +7,9 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath DLL4 -> NOTCH1 (ligand_to_receptor, sign +, curation 30, refs Baccin2019:16219802, LRdb:16219802, SIGNOR:10837024)
 - OmniPath DLL4 -> NOTCH2 (ligand_to_receptor, sign +, curation 12, refs Baccin2019:30181175, ICELLNET:15137944, Cellinker:22353464)
 - OmniPath DLL4 -> NOTCH3 (ligand_to_receptor, sign +, curation 12, refs ICELLNET:15137944, CellTalkDB:18182388, Cellinker:22353464)
+- SIGNOR SIGNOR-112649 DLL4 -> NOTCH1: up-regulates activity [BTO:0000574], PMID 11739188
 - SIGNOR SIGNOR-209735 DLL4 -> NOTCH1: up-regulates activity [BTO:0000776], PMID 16140393
 - SIGNOR SIGNOR-77973 DLL4 -> NOTCH1: up-regulates activity [BTO:0000574], PMID 10837024
-- SIGNOR SIGNOR-112649 DLL4 -> NOTCH1: up-regulates activity [BTO:0000574], PMID 11739188
 - SIGNOR SIGNOR-149777 NOTCH1 -> NOTCH1: up-regulates quantity by expression [BTO:0000782], PMID 16990763
 
 ## Tractability and clinical precedence (Open Targets)

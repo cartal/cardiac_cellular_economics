@@ -59,9 +59,13 @@ def normalise_trace(raw: dict, programme: str, filename: str, n_claims: int) -> 
         "agent_role": str(raw.get("agent_role", filename)),
         "phase": PHASE[filename],
         "conversation_id": str(raw.get("conversation_id", "")),
-        "model_id": "claude-sonnet-5-5"
-        if (programme, filename) in SONNET_RERUNS
-        else "claude-opus-5",
+        "model_id": str(raw.get("model_id"))
+        if raw.get("model_id")
+        else (
+            "claude-sonnet-5-5"
+            if (programme, filename) in SONNET_RERUNS
+            else "claude-opus-5"
+        ),
         "queries_executed": [str(q) for q in raw.get("queries_executed", [])],
         "claims_emitted": returned,
         "claims_verified": returned,

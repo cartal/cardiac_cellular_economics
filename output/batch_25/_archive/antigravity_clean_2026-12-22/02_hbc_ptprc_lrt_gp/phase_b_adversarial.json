@@ -1,0 +1,242 @@
+{
+ "adversarial_challenges": [
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "The only programme receptor with published trans binding to the CD45 ectodomain is CD22, and that edge fails a genetic loss-of-function test. In CD45-deficient mice, CD22 still redistributes to sites of lymphocyte contact, so CD45 is not required for the trans engagement of CD22 at a cell-cell interface. The programme asserts PTPRC (CD45) on a CD8+ T cell as the ligand that engages CD22 on an EMT receiver cell; a knockout showing the contact behaviour of CD22 is CD45-independent removes the necessity of that edge in the very direction the programme specifies, and it does so in lymphocytes, the setting most favourable to the claim. Taken with the cis, intracellular or myeloid attribution of the remaining four receptors (CD247, CD4, DPP4, MRC1), the receiver side of this programme has no validated trans partner for CD45 in any cell type, let alone an EMT tumour cell.",
+   "severity": "CRITICAL",
+   "source_id": "PMID:15079087",
+   "verbatim_quote": "Surprisingly, CD45, proposed as both a cis and trans ligand of CD22, was not required for redistribution to sites of cell contact, given that redistribution of CD22 was independent of CD45 and was observed with lymphocytes from CD45-deficient mice.",
+   "source_passage": "nding to ligands in trans. Through immunofluorescence microscopy, however, we observed that CD22 on resting B cells redistributes to the site of contact with other B or T lymphocytes. Redistribution is mediated by interaction with trans ligands on the opposing cell because it does not occur with ligand-deficient lymphocytes from ST6GalI-null mice. Surprisingly, CD45, proposed as both a cis and trans ligand of CD22, was not required for redistribution to sites of cell contact, given that redistribution of CD22 was independent of CD45 and was observed with lymphocytes from CD45-deficient mice. Furthermore, CD45 is not required for CD22 masking as similar levels of masking were observed in the WT and null mice. Comparison of the widely used sialoside-polyacrylamide probe with a sialoside-streptavidin probe revealed that the latter bound a subset of B cells without sialidase treatment, suggesting that cis ligands differentially impacted t",
+   "suggested_revision": "Drop PTPRC as the sender-side ligand and re-specify the programme as a CD8+T proximity-associated transcriptional module rather than a directed PTPRC-to-receptor axis. If the directed edge is retained, it must be tested directly: co-culture of CD45-sufficient versus CD45-knockout CD8+ T cells with CD22-expressing or CD22-null breast tumour cells, reading out the downstream prior targets (for example BIRC3, BCL2L1, ATF3) in the tumour cell, with sialidase treatment as the orthogonal control for sialic-acid-dependent binding.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_006",
+     "target_source_id": "PMID:7537381",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "The claim is read as support for a PTPRC-to-CD22 edge, but the cited experiment used a soluble CD22-Ig fusion engaging CD45 on T cells, which makes CD22 the binder and CD45 the bound receiver, the reverse of the specified sender-to-receiver direction. A later knockout study finds the contact-site behaviour of CD22 does not require CD45 at all."
+    },
+    {
+     "target_claim_id": "deep_causal_009",
+     "target_source_id": "PMID:7537381",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "Same source, same reversal, and a soluble recombinant fusion protein is not evidence that a membrane CD45 on a CD8+ T cell engages CD22 on an apposed tumour cell."
+    },
+    {
+     "target_claim_id": "deep_causal_013",
+     "target_source_id": "OmniPath:interactions/PTPRC",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The OmniPath edge set is the prior mask itself and three of the five edges carry no sign; it cannot adjudicate a direction that a CD45-knockout experiment contradicts."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligands",
+   "description": "CD22 is a sialic-acid-binding lectin whose specificity is for alpha2,6-linked sialic acid, not for the CD45 polypeptide. CD45 was merely the first counter-receptor identified, and a soluble CD22 fusion protein recognises several further lymphocyte sialoglycoproteins. In an invasive breast carcinoma, hypersialylated tumour surface glycoproteins are abundant, so any CD22 engagement inferred in a Xenium section is attributable to the sialoglycan landscape rather than to PTPRC specifically. The programme's ligand assignment therefore has no specificity: a competing-ligand control is missing entirely, and the sialyltransferase dependence means that the same transcript co-expression pattern would arise with no CD45 involvement.",
+   "severity": "MAJOR",
+   "source_id": "PMID:8463234",
+   "verbatim_quote": "In the present work, we show that in addition to CD45, a soluble CD22-immunoglobulin fusion protein (CD22Rg) recognizes several other distinct lymphocyte sialoglycoproteins.",
+   "source_passage": "The B lymphocyte cell surface receptor CD22 is an adhesion molecule that can mediate binding to several leukocyte subsets. The first CD22 ligand to be identified was the receptor-linked phosphotyrosine phosphatase CD45, but several lines of evidence suggest that CD22 may interact with multiple counter receptors on adjacent lymphocytes. In the present work, we show that in addition to CD45, a soluble CD22-immunoglobulin fusion protein (CD22Rg) recognizes several other distinct lymphocyte sialoglycoproteins. CD22-mediated adhesion is dependent upon the presence of sialic acids on ligands. CD22Rg is observed to bind specifically to a 115-kDa sialoglycoprotein in COS cells transfected with an alpha-2,6-sialyltransferase cDNA, but not in COS cells transfected with unrelated cDNA clones, indicating that at least some CD22-mediated interactions require pre",
+   "suggested_revision": "Add an explicit competing-ligand analysis: score the sialyltransferase (ST6GAL1) and candidate sialoglycoprotein transcripts in the EMT receiver neighbourhood and test whether the PTPRC-CD22 co-expression signal survives conditioning on them. A CD22-Fc binding assay on breast tumour cells with and without sialidase, and with CD45 blockade, would separate glycan-driven from PTPRC-driven engagement.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_006",
+     "target_source_id": "PMID:7537381",
+     "weakness_type": "missing_competing_ligand_control",
+     "critique_summary": "Presented as direct binding evidence for the CD22-CD45 pair, but from the same laboratory and era in which CD45 is described as one of several sialoglycoprotein counter-receptors; no competing ligand was excluded."
+    },
+    {
+     "target_claim_id": "deep_causal_016",
+     "target_source_id": "OpenTargets:ENSG00000012124",
+     "weakness_type": "target_level_record_without_cell_attribution",
+     "critique_summary": "Eleven clinical candidates for CD22 are all directed at B-lineage disease and say nothing about a CD45-dependent interaction on an epithelial receiver cell."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligands",
+   "description": "MRC1 (CD206) is a C-type lectin whose binding is driven by terminal mannose, fucose and N-acetylglucosamine glycans, and even purpose-built mannose-analogue probes are not selective for CD206 against other mannose receptors such as CD209. Proposing MRC1 as the receiver of a PTPRC ligand therefore competes against the whole mannosylated glycoprotein repertoire of the tumour microenvironment, and CD45 is itself a heavily glycosylated protein, so any MRC1-CD45 contact is a lectin-glycan event rather than a specific ligand-receptor pair. No Phase A claim controls for this, and the two MRC1-CD45 papers that Phase A cites both run the interaction in the opposite orientation, with MRC1 as the binder inhibiting CD45 phosphatase activity on the T cell or macrophage.",
+   "severity": "MAJOR",
+   "source_id": "PMID:29116108",
+   "verbatim_quote": "However, mannose and its analogues are not specific for CD206: they also bind other mannose receptors, such as CD209 expressed in the skin and intestinal and genital mucosa17,18.",
+   "source_passage": "kewed macrophages (Säälik et al., unpublished). The Manocept™ family of multi-mannose analogue diagnostic imaging compounds targets the lectin domain of CD206. A 99mTc-labeled version of Manocept™, γ-Tilmanocept10, is FDA approved for imaging of lymph nodes that drain from a primary tumor and have the highest probability of harboring cancer cells. However, mannose and its analogues are not specific for CD206: they also bind other mannose receptors, such as CD209 expressed in the skin and intestinal and genital mucosa17,18. In addition, a nanobody that recognizes CD206 has been developed and its 99mTc and 18F-labeled versions have been used for PET imaging of MEMs in mice19,20. However, it is not known if the nanobody is internalized by the CD206-positive cells. Recently, a 10-mer peptide, RP-182, was reported to bind CD20621. RP-182 (sequence: KFRKAFKRFF) is compose",
+   "suggested_revision": "Re-specify the MRC1 edge with MRC1 as the sender-side binder on a myeloid cell and CD45 as the receiving phosphatase on the T cell, which is the orientation the published biochemistry supports, and test glycan dependence by enzymatic deglycosylation of CD45 before measuring MRC1 binding.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_005",
+     "target_source_id": "PMID:27601670",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "Left as support, but the passage places MRC1 on a dendritic cell acting on CD45 on the T cell, inverting both the cell assignment and the sign of the specified CD8+T-to-EMT edge."
+    },
+    {
+     "target_claim_id": "deep_causal_010",
+     "target_source_id": "PMID:27601670",
+     "weakness_type": "observational_misattribution_of_sender_cell",
+     "critique_summary": "The same paper is counted as a functionally validated PTPRC-MRC1 contact while its own MRC1-bearing partner is a dendritic cell, not an EMT tumour cell, so it validates a different axis."
+    },
+    {
+     "target_claim_id": "deep_orth_008",
+     "target_source_id": "HPA:ENSG00000260314",
+     "weakness_type": "cellular_attribution",
+     "critique_summary": "HPA places MRC1 protein in infiltrating macrophages with tumour cells negative, which is consistent with the lectin-glycan reading and inconsistent with an EMT receiver."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "The only Phase A evidence placing a programme receptor on breast tumour cells is CD22 immunohistochemistry in 97 TNBC specimens, and that assay cannot separate tumour-cell CD22 from CD22 on infiltrating B lymphocytes. Work on CD22 as a CAR target in another solid tumour states plainly that CD22 in intratumoural lymphocytes serves as the internal staining control, which is exactly the confound: a membranous or cytoplasmic score of 23.71 per cent in whole tumour sections is compatible with scattered B cells and plasmablasts rather than with carcinoma cells. No double stain against a B-cell lineage marker, and no single-cell or spatial confirmation, is reported. The receiver side of this programme thus rests on an assay whose positive signal has an immune-cell explanation that was not excluded.",
+   "severity": "MAJOR",
+   "source_id": "PMID:37817249",
+   "verbatim_quote": "As CD22 is always expressed in B cells, it should be noted that the expression of CD22 in lymphocytes within the tumor would be a good internal control for IHC staining quality.",
+   "source_passage": "Fig. 2B). Staining showed CD22 was strongly expressed in lymphnodules of tonsil carcinoma. In the enlarged picture, expression in the tumor cell membrane was obvious (Fig. 2C). In a second patient, CD22 was expressed mostly in the cytoplasm of tumor cells (Fig. 2D), while in some cases, CD22-positive lymphocytes were found in the stroma (Fig. 2E). As CD22 is always expressed in B cells, it should be noted that the expression of CD22 in lymphocytes within the tumor would be a good internal control for IHC staining quality.Fig. 2Expression of CD22 in tissue samples from ESCC patients. A Tonsil cancer specimens incubated with PBS without primary antibody (negative control). B CD22 expression in tonsil carcinoma incubated with primary antibody (positive control). C–E Expression of CD22 in ESCC patients. C Membranous CD22 expression. D Cytoplasmic CD22 expression. E CD22 expression in lymphocytes within the tumor. F–I Different le",
+   "suggested_revision": "Repeat the CD22 assessment as a dual immunofluorescence or multiplex stain, CD22 with pan-cytokeratin and CD19 or CD79A, and require that CD22-positive objects be cytokeratin-positive and CD19-negative. In the Xenium data, test whether CD22 transcripts assigned to EMT-state cells survive segmentation-aware transcript reassignment.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_012",
+     "target_source_id": "PMID:36768478",
+     "weakness_type": "observational_misattribution_of_sender_cell",
+     "critique_summary": "The claim concedes that tumour cells were not separated from infiltrating B cells, yet it is the load-bearing evidence for a receptor on the EMT receiver; without a lineage counterstain the 23.71 per cent membranous figure is uninterpretable for cell attribution."
+    },
+    {
+     "target_claim_id": "deep_orth_004",
+     "target_source_id": "PMID:41640877",
+     "weakness_type": "module_recurrence_not_shown",
+     "critique_summary": "Marked as support because sender and receiver states both exist in an atlas, but existence of two cell states is not evidence that the PTPRC module links them; the atlas tests neither PTPRC signalling nor any of the five receptors."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "In breast tissue, CD26/DPP4 is a marker that distinguishes interlobular from intralobular fibroblasts, and it is induced on fibroblasts with passage. Phase A separately reports that EMT-high neighbourhoods in metastatic breast cancer are depleted of malignant cells and enriched for fibroblasts, and HPA records DPP4 protein as not detected in ten of ten breast cancers. The three findings converge: DPP4 transcript in an EMT-high niche is most parsimoniously a cancer-associated fibroblast signal, not a receptor on an EMT-state carcinoma cell. The programme's receiver assignment for DPP4 is therefore confounded by stromal composition, and because the EMT state score and fibroblast content are collinear in these niches, the apparent PTPRC-DPP4 co-expression can be produced entirely by fibroblast abundance.",
+   "severity": "MAJOR",
+   "source_id": "PMID:27809866",
+   "verbatim_quote": "In the infant breast, fibroblasts surrounding developing epithelial structures are devoid of CD26 (DPPIV) and thus, distinct from interlobular CD26 (DPPIV)-positive fibroblasts [37].",
+   "source_passage": "eceive input from the lobular stromal microenvironment. Thus, they respond by clonal expansion and branching morphogenesis, including the formation of correctly polarized luminal epithelial cells. It cannot be excluded that the effect of intralobular fibroblasts reported here in the adult breast may reflect a similar function in early development. In the infant breast, fibroblasts surrounding developing epithelial structures are devoid of CD26 (DPPIV) and thus, distinct from interlobular CD26 (DPPIV)-positive fibroblasts [37]. We further demonstrate that morphogenesis can occur independently of the presence of myoepithelial cells. Interestingly, in vivo where stroma is amply present, lineage tracing in the mouse mammary gland shows that the luminal epithelial compartment expands exclusively by self-duplication [38]. By contrast, in culture deprived of stroma, luminal ep",
+   "suggested_revision": "Condition the PTPRC-DPP4 niche association on fibroblast fraction per bin and repeat the test within malignant-cell-pure segments only. A fibroblast-versus-carcinoma double stain for DPP4 in the same Xenium sections, or deconvolution against a CAF reference, is the minimum control before DPP4 can be called a receiver-cell receptor.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_004",
+     "target_source_id": "PMID:41618209",
+     "weakness_type": "in_vitro_to_clinical_gap",
+     "critique_summary": "MCF-7 monoculture shows DPP4 is present on a breast line, but cultured cells cannot speak to whether DPP4 in tissue belongs to carcinoma cells or to the CD26-positive fibroblasts that dominate breast stroma; HPA finds no DPP4 protein in breast tumour cells."
+    },
+    {
+     "target_claim_id": "deep_causal_002",
+     "target_source_id": "PMID:39478111",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The fibroblast enrichment of EMT-high niches reported here is the confounder for every receptor attribution in this programme and should be carried into the primary analysis, not left as a caveat."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "DPP4 is the one programme member with an approved drug class, and the direction of the published breast cancer pharmacology is harm, not benefit. The finding that DPP-4 inhibition accelerates mammary cancer metastasis through CXCL12/CXCR4/mTOR-driven EMT has been extended by the same group into chemoresistance and autophagy-mediated survival, and a subsequent study was designed specifically to mitigate DPP-4-inhibitor-induced metastasis with metformin. Phase A counted a single MCF-7 experiment in the opposite direction as support without reconciling it against this replicated in vivo literature. Because the programme nominates DPP4 as a receiver on an EMT state, the obvious translational reading, inhibit DPP4 to break the axis, is the intervention that preclinical breast models report as EMT-promoting, and the 2024 review Phase A cites says cohort studies have not resolved the question.",
+   "severity": "MAJOR",
+   "source_id": "PMID:32994182",
+   "verbatim_quote": "We reported that a dipeptidyl peptidase (DPP)-4 inhibitor accelerates mammary cancer metastasis by inducing epithelial-mesenchymal transition (EMT) through the CXCL12/CXCR4/mTOR axis.",
+   "source_passage": "tidiabetic drugs on cancer cells and diabetic cancer patients has not yet been completely elucidated. We reported that a dipeptidyl peptidase (DPP)-4 inhibitor accelerates mammary cancer metastasis by inducing epithelial-mesenchymal transition (EMT) through the CXCL12/CXCR4/mTOR axis. Metformin has been shown to inhibit the mTOR signaling pathway. In this study, we investigated whether metformin mitigates breast cancer metastasis induced by a DPP-4 inhibitor via suppression of mTOR signaling. In cultured mouse mammary and human breast cancer cells, metformin suppressed DPP-4 inhibitor KR62436 (KR)-induced EMT and cell migration via suppression of the mTOR pathway associated with AMPK activation. For the in vivo study, metformin intervention was performed in an allograft 4T1 breast cancer model mouse with or without KR. We also analyzed",
+   "suggested_revision": "State explicitly that the programme does not license DPP4 inhibition in this indication, and pre-register the direction of effect before any perturbation: test DPP4 knockdown and pharmacological inhibition in a CD8+T co-culture with an EMT-competent breast line, reading both the programme's downstream targets and an EMT panel, so that an EMT-promoting outcome is recorded as refutation rather than reinterpreted.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_004",
+     "target_source_id": "PMID:41618209",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "Left as support although its own claim text concedes the direction is opposite to the DPP4-inhibition-promotes-EMT reports; a single cell line result cannot outweigh an allograft model replicated across three follow-up papers."
+    },
+    {
+     "target_claim_id": "deep_causal_014",
+     "target_source_id": "OpenTargets:ENSG00000197635",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "Twenty-one clinical candidates are recorded with no candidate in this indication, and the record carries none of the breast-specific preclinical harm signal, so it reads as tractability where the literature reads as a safety caution."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "A live sweep of ClinicalTrials.gov v2 finds no interventional trial in breast cancer directed at PTPRC, CD22, MRC1, CD247 or CD4, and no oncology trial of a DPP4 inhibitor in breast cancer: the only current breast-adjacent DPP4-inhibitor studies are cardioprotection and diabetes studies. The closest target-engagement test of a programme receptor in a solid tumour, a CD206/MRC1-directed Tc-99m-tilmanocept imaging study in melanoma, was terminated after five patients because the tracer showed low uptake, and a second macrophage mannose receptor imaging trial was terminated for recruitment. CD22-directed agents terminate or withdraw only in B-lineage and autoimmune indications. There is thus no clinical precedence for engaging this axis in invasive breast carcinoma, and the one attempt to image a programme receptor in a solid tumour failed on target engagement, which Phase A's Open Targets claims record as absence of safety records rather than as absence of precedence.",
+   "severity": "MINOR",
+   "source_id": "NCT04663126",
+   "verbatim_quote": "after inclusion of 5 patients, tracer had low uptake",
+   "source_passage": "after inclusion of 5 patients, tracer had low uptake (kidney/liver)",
+   "suggested_revision": "Replace the Open Targets candidate counts with an indication-restricted statement: no agent against any of the five receptors, nor against PTPRC, has entered a breast cancer trial, and a CD206-directed tracer failed on uptake in melanoma. Any translational framing should name target engagement in breast tissue as the first feasibility question.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_016",
+     "target_source_id": "OpenTargets:ENSG00000012124",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The eleven CD22 clinical candidates are entirely haematological or autoimmune; counted at target level they imply a tractability that the breast cancer registry does not contain."
+    },
+    {
+     "target_claim_id": "deep_causal_017",
+     "target_source_id": "OpenTargets:ENSG00000081237+ENSG00000260314+ENSG00000198821",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "Marked as support while its own text says there is no clinical precedence for these targets in this indication; the live registry sweep confirms that, including a terminated CD206-directed imaging study."
+    }
+   ]
+  },
+  {
+   "category": "spatial_or_functional_contradiction",
+   "description": "The programme requires physical apposition of a CD8+ T cell and an EMT-state carcinoma cell, yet the immune-exclusion literature for breast cancer describes exactly the opposite spatial arrangement in the tumour phenotypes where mesenchymal and stromal programmes dominate: stromal and myeloid barriers and CAF-mediated matrix remodelling keep lymphocytes out of the tumour nest. Combined with the Phase A finding that EMT-high neighbourhoods are depleted of malignant cells and enriched for fibroblasts, and with lymphoid enrichment being mostly sample-specific in that atlas, the sender and receiver of this programme are least likely to be in contact precisely where the receiver state is strongest. A ligand-receptor programme inferred from a 10x Xenium panel without an explicit contact or distance test is therefore not distinguishable from co-occurrence within a bin that contains both excluded T cells at the margin and EMT cells in the nest.",
+   "severity": "MAJOR",
+   "source_id": "PMID:43088229",
+   "verbatim_quote": "the elevated T cell exclusion scores observed point toward physical, stromal, or myeloid-mediated barriers that limit lymphocyte entry",
+   "source_passage": "cell exclusion and elevated T cell dysfunction signatures compared to Clusters 1 and 3. Biologically, this profile suggests that while cytotoxic lymphocytes successfully infiltrate Cluster 2 tumors, their antitumor activity is restrained by functional exhaustion, a state theoretically amenable to reversal via anti-PD-1/PD-L1 checkpoint inhibition. Conversely in Clusters 1 and 3, the elevated T cell exclusion scores observed point toward physical, stromal, or myeloid-mediated barriers that limit lymphocyte entry. While these computational predictions provide orthogonal support for our hypothesis of phenotype-specific immunotherapy sensitivity, TIDE remains a transcriptomic estimation rather than clinical ground truth; therefore, prospective clinical trials and retrospective analyses of immunotherapy-treated cohorts remain essential to validate these therap",
+   "suggested_revision": "Require a direct contact test rather than a neighbourhood test: measure the distance from each EMT-state cell to its nearest CD8+ T cell and compare the observed distribution against a label-permuted null within the same tissue region, and report the programme score as a function of that distance. If the score does not decay with contact distance, the programme is co-occurrence, not signalling.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_orth_003",
+     "target_source_id": "PMID:39478111",
+     "weakness_type": "evidence_of_opposite_functional_direction",
+     "critique_summary": "Sample-specific lymphoid enrichment and malignant depletion of EMT-high niches already argue that the niche does not recur; the exclusion literature gives a mechanism for why it would not."
+    },
+    {
+     "target_claim_id": "deep_lit_004",
+     "target_source_id": "PMID:39478111",
+     "weakness_type": "in_vitro_to_clinical_gap",
+     "critique_summary": "The same paper is marked as support in the literature file and against the mechanism in the causal and orthogonal files; its malignant-lymphoid proximity test was run in 100 by 100 micrometre bins, which cannot establish cell-cell contact."
+    }
+   ]
+  }
+ ],
+ "direction_corrections": {
+  "deep_lit_004": "Marked as support in phase_a_literature.json while the same source (PMID:39478111) is marked against the mechanism in phase_a_causal.json (deep_causal_002) and phase_a_orthogonal.json (deep_orth_003); its own text concedes the study is neither CD8-specific nor tested for PTPRC signalling.",
+  "deep_lit_005": "Left as support although its own text places MRC1 on a dendritic cell binding CD45 on the T cell, which reverses both the specified sender-receiver assignment and the sign, since MRC1 inhibits rather than receives from CD45.",
+  "deep_lit_006": "Left as support although the experiment it describes has soluble CD22 engaging CD45 on T cells, making the T cell the receiver and CD22 the binder, the reverse of the specified PTPRC-sender to receptor-receiver direction.",
+  "deep_causal_009": "Left as support although its own text states the engagement runs from soluble CD22-Ig onto the extracellular domain of CD45 on T cells in a B-cell-to-T-cell context, contradicting a CD8+T-to-EMT direction.",
+  "deep_causal_010": "Left as support although its own text states the MRC1-bearing partner is a dendritic cell and that MRC1 inhibits CD45 phosphatase activity on the CD8 T cell, inverting the receiver and the sign of the specified edge.",
+  "deep_causal_004": "Left as support although its own text states the direction is opposite to the DPP4-inhibition-promotes-EMT reports and that CD45 was never tested as a partner, so it does not support the specified PTPRC-to-DPP4 edge.",
+  "deep_causal_013": "Left as support although its own text states that the OmniPath edge set restates the prior mask, carries no sender or receiver cell-type resolution and is not independent evidence, and that three of the five edges carry no sign.",
+  "deep_causal_017": "Left as support although its own text states there is no clinical precedence for these targets in this indication, which is a null record rather than evidence for the mechanism.",
+  "deep_orth_004": "Left as support although its own text states the atlas does not test PTPRC signalling or any of the five receptors, so recurrence of the programme as a module is not shown."
+ },
+ "status": "complete",
+ "counter_evidence_for_phase_b": [],
+ "agent_audit_trail": {
+  "agent_role": "adversarial_cross_examiner",
+  "conversation_id": "02_hbc_ptprc_lrt_gp_B",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+  "queries_executed": [
+   "ClinicalTrials.gov v2: query.cond=breast cancer x query.intr in {sitagliptin, DPP-4 inhibitor, epratuzumab, inotuzumab, CD22}, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED (all empty)",
+   "ClinicalTrials.gov v2 query.term sweeps, terminated/withdrawn/suspended: 'sitagliptin breast', 'saxagliptin cancer', 'epratuzumab', 'CD22 CAR solid tumor', 'CD206 tumor', 'anti-CD4 lymphoma solid', 'vildagliptin cancer'",
+   "ClinicalTrials.gov v2: query.cond=breast neoplasms x query.intr=dipeptidyl peptidase 4 inhibitor OR sitagliptin OR linagliptin OR saxagliptin, all statuses",
+   "ClinicalTrials.gov v2 get study NCT04663126 (detailed description and whyStopped)",
+   "passages.py search: CD45 no known extracellular ligand",
+   "passages.py search: CD22 binds alpha2,6-linked sialic acid ligands",
+   "passages.py search: mannose receptor binds mannosylated glycans and collagen",
+   "passages.py search: CD45 phosphatase intrinsic T cell receptor signalling no ligand",
+   "passages.py search: CD22 expression infiltrating B lymphocytes tumour specimens staining",
+   "passages.py search: CD8 T cells excluded from mesenchymal tumour regions immune exclusion",
+   "passages.py search: epithelial mesenchymal transition immune evasion CD8 T cell exclusion breast",
+   "passages.py search: cis ligands make CD22 functionally unavailable for binding to ligands in trans",
+   "passages.py search: DPP4 inhibitor use breast cancer no survival benefit cohort",
+   "passages.py search: DPP-4 inhibitors promote metastasis clinical cohort not confirmed",
+   "passages.py search: CD26 DPP4 inhibition promotes epithelial mesenchymal transition breast cancer risk",
+   "passages.py search: fibroblasts devoid of CD26 DPPIV interlobular fibroblasts breast stroma",
+   "passages.py search: Metformin mitigates DPP-4 inhibitor induced breast cancer metastasis mTOR",
+   "passages.py search: DPP-4 inhibitors could induce chemoresistance in breast cancer cells",
+   "passages.py search: CD22 lymphocytes internal control IHC staining quality",
+   "passages.py search: CAF-mediated ECM remodeling physical exclusion of T cells tumor nest"
+  ],
+  "challenges_returned": 8,
+  "notes": "Eight challenges, four categories, from six sources I retrieved myself that are not in Phase A (PMID:15079087 abstract, PMID:8463234 abstract, PMID:37817249 full_text_xml, PMID:27809866 full_text_xml, PMID:32994182 abstract, PMID:43088229 full_text_xml) plus PMID:29116108 full_text_xml and a live ClinicalTrials.gov v2 record (NCT04663126, registry_record). Every verbatim_quote was checked as a byte-for-byte substring of its source_passage; the CRITICAL quote (PMID:15079087) was additionally re-verified against the PubMed abstract by E-utilities, where it matches exactly once line wrapping is normalised (scripts/batch_25/fulltext.py returns found:false for it only because that helper searches the PMC body and this sentence is in the abstract). One CRITICAL is used: CD22 redistribution to lymphocyte contact sites is independent of CD45 in CD45-deficient mice, which removes the only trans-capable PTPRC-to-receptor edge by loss of function in the specified direction. Registry sweep found no interventional breast cancer trial for PTPRC, CD22, MRC1, CD247 or CD4 and no oncology DPP4-inhibitor breast trial, so the clinical-precedence challenge rests on an absence plus one terminated CD206-directed imaging study; it is graded MINOR for that reason. What I could not establish: no CPTAC or PaxDb protein evidence (refused by network policy, reported as a gap); no trial has ever engaged this axis, so there is no direct clinical refutation or confirmation; and I did not find a spatial study that explicitly measures CD8+T-to-EMT cell contact distance in breast carcinoma, which is the decisive missing experiment. No tool was refused by permissions."
+ }
+}

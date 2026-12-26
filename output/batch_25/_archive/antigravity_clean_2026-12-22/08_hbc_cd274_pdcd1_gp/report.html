@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: CD274_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: CD274_ligand_receptor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Epithelial</code> &rarr;
+            <code>CD274 / CD80, PDCD1, PDCD1LG2</code> &rarr;
+            <code>CD8+T</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">4 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">12 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>c62fb47256d6b0...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (4 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (12)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: CD274_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: Epi-Immune   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: c62fb47256d6</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Epithelial (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">CD8+T (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Fibroblast (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Epithelial</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">CD274</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">CD274 -&gt; CD80 / PDCD1 / PDCD1LG2</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: The</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  programme's clinical support rests entirely</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  on chemotherapy combination tr...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: No Phase</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  A claim records the harm side of blocking</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  this axis in breast cancer ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">CD8+T</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">CD80</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">PDCD1</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">PDCD1LG2</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=1.24 (p=0.0002), Progression rho=0.76 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (4)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: Epi-Immune <code>xenium_human_breast_cancer_epi_immune</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_08_hbc_cd274_pdcd1_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76&rdquo;</li><li><code>PMID:39510069</code> (verified=True): &ldquo;In particular, colocalizations of PD-1+ T cells with any PD-L1+ cell or with PD-L1+ tumor cells, as well as colocalization of PD-1+ CD8+ Tc cells with any PD-L1+ cell, were associated with pCR in both TN and HR+HER2− tumors.&rdquo;</li><li><code>PMID:36609566</code> (verified=True): &ldquo;However, some tumor subtypes did show spatial proximity to other cell types: hypoxic and apoptotic tumor cells had a higher likelihood of neighboring immune cells (box 4) and PD-1high T cells were more likely to border tumor cells than PD-1low T cells (box 5).&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Epithelial</strong> <code>CL:0000066</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (CD274) adjacent to CD8+T.</p>
+                <ul class="quote-list"><li><code>PMID:39510069</code> <span class="tag-ok">verified=True</span>: &ldquo;In particular, colocalizations of PD-1+ T cells with any PD-L1+ cell or with PD-L1+ tumor cells, as well as colocalization of PD-1+ CD8+ Tc cells with any PD-L1+ cell, were associated with pCR in both TN and HR+HER2− tumors.&rdquo;</li><li><code>PMID:38614094</code> <span class="tag-ok">verified=True</span>: &ldquo;In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 × 10−7) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F).&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>CD8+T</strong> <code>CL:0000625</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing CD80, PDCD1, PDCD1LG2 with intrinsic CD274_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:39510069</code> <span class="tag-ok">verified=True</span>: &ldquo;In particular, colocalizations of PD-1+ T cells with any PD-L1+ cell or with PD-L1+ tumor cells, as well as colocalization of PD-1+ CD8+ Tc cells with any PD-L1+ cell, were associated with pCR in both TN and HR+HER2− tumors.&rdquo;</li><li><code>PMID:38614094</code> <span class="tag-ok">verified=True</span>: &ldquo;In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 × 10−7) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F).&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: CD274_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>CD274</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:39510069, verified=True] &ldquo;In particular, colocalizations of PD-1+ T cells with any PD-L1+ cell or with PD-L1+ tumor cells, as well as colocalization of PD-1+ CD8+ Tc cells with any PD-L1+ cell, were associated with pCR in both TN and HR+HER2− tumors.&rdquo;</span></li><li><strong>CD80</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38382468, verified=True] &ldquo;PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction.&rdquo;</span></li><li><strong>PDCD1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:39510069, verified=True] &ldquo;In particular, colocalizations of PD-1+ T cells with any PD-L1+ cell or with PD-L1+ tumor cells, as well as colocalization of PD-1+ CD8+ Tc cells with any PD-L1+ cell, were associated with pCR in both TN and HR+HER2− tumors.&rdquo;</span></li><li><strong>PDCD1LG2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38382468, verified=True] &ldquo;PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction.&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_08_hbc_cd274_pdcd1_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.24 (empirical p=0.0002 at 30.0 um), progression Spearman rho=0.76&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (4 genes):</strong> CD274, CD80, PDCD1, PDCD1LG2</p>
+        <p><strong>Protein Asymmetric Boost:</strong> False &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core data (registry_record): PDCD1 protein sits on stromal immune cells (T-cells) and is absent from cancer cells, which supports the receiver side. CD274 protein is found on tumour-cell membranes in only a few breast cancer cases and mainly in immune cell subsets, so the epithelial sender is weakly supported at protein level. CD80 is negative in cancer tissue (immune cell product). PDCD1LG2 shows moderate cytoplasmic staining in most cancers, and the 2024 breast IHC study places PD-L2 mainly on cancer cells. CD274 is a membrane-bound (not a freely secreted paracrine) ligand, so absent protein in the sender is not treated as a veto, but here the protein and spatial data point to a myeloid rather than epithelial source for most PD-L1, so no asymmetric protein boost is applied. CPTAC and PaxDb were unreachable (GAP, not a negative result).</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: CD274 cancer protein staining summary (proteinatlas.org/ENSG00000120217-CD274/pathology)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core antibody staining finds PD-L1 protein on tumour-cell membranes in only a few breast cancer cases, and most cancers are mainly negative. Protein evidence for an epithelial CD274 sender is therefore present but sparse (cancer IHC summary only; the TCGA, GTEx, DepMap, OpenCell and BioPlex subsections were not used). HPA lists CD274 at protein level (antibodies HPA003528, CAB076385, CAB080537; IH reliability Enhanced) with high expression in subsets of immune cells.</p>
+          <p class="quote-box"><code>HPA:ENSG00000120217</code> (verified=True, confidence=0.45):
+          &ldquo;Moderate to strong membranous staining was observed in a few cases of melanoma, lung, urothelial, skin, cervical, breast and stomach cancer.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: PDCD1 cancer protein staining summary (proteinatlas.org/ENSG00000188389-PDCD1/pathology)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core antibody staining places PD-1 protein on stromal immune cells and not on cancer cells, with HPA protein cell-type data enriched in T-cells (PDCD1 single-cell RNA also highest in T-cells). This supports the receiver side of the module (PDCD1 on a T-cell compartment). HPA does not resolve the CD8 subset in tumour tissue, and CPTAC and PaxDb were not reachable.</p>
+          <p class="quote-box"><code>HPA:ENSG00000188389</code> (verified=True, confidence=0.70):
+          &ldquo;Distinct staining of immune cells was observed in the stroma of several cases.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas: CD80 cancer protein staining summary (proteinatlas.org/ENSG00000121594-CD80/pathology)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">REGISTRY</span>
+          </div>
+          <p>Human Protein Atlas core data show no CD80 protein in breast or most other cancer tissue, with expression confined to subsets of immune cells in lymphoid organs and gut (HPA single-cell RNA highest in conventional dendritic cells, B-cells and macrophages). The CD80 arm of the programme is therefore not supported as an epithelial-to-CD8+T signal, and CD80 is more plausibly an antigen-presenting-cell product.</p>
+          <p class="quote-box"><code>HPA:ENSG00000121594</code> (verified=True, confidence=0.60):
+          &ldquo;Cancer tissues were in general negative.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Divergent Cellular Expression Patterns of PD-L1 and PD-L2 Proteins in Breast Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Protein-level IHC of 32 prospectively collected breast cancers (ER+ and triple-negative) found PD-L1 mainly on immune cells (median 0.0% in cancer cells) while PD-L2 sat mainly on cancer cells, so the epithelial sender is better supported for PDCD1LG2 than for CD274. Small single-centre cohort.</p>
+          <p class="quote-box"><code>PMID:38793060</code> (verified=True, confidence=0.75):
+          &ldquo;PD-L1-positivity was higher in immune cells than in cancer cells (median = 5.0% vs. 0.0%; p = 0.001), whereas PD-L2-positivity was higher in cancer cells than immune cells (median = 30% vs. 5.0%; p = 0.001).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>PD-L1-expressing tumor-associated macrophages are immunostimulatory and associate with good clinical outcome in human breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Single-cell RNA-seq of untreated luminal breast tumours plus multiplex immunofluorescence and ex vivo assays place PD-L1 on macrophages that sit next to T cells, while PD-L1-negative macrophages sit next to cancer cells. This argues that the PD-L1 to PD-1 contact in breast tumours is carried by myeloid cells, not epithelial sender cells. Small scRNA-seq cohort (n = 4 plus 6 public) and low-abundance transcript dropout acknowledged by the authors.</p>
+          <p class="quote-box"><code>PMID:38382468</code> (verified=True, confidence=0.75):
+          &ldquo;These spatial differences indicate that PD-L1+ TAMs have a higher tendency to interact with T cells, while PD-L1– TAMs tend to interact more frequently with cancer cells.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatial Profile of Tumor Microenvironment in PD-L1-Negative and PD-L1-Positive Triple-Negative Breast Cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Visium spatial transcriptomics (six TNBC) and multiplex IHC (18 TNBC) found CD274 and PDCD1 co-expressed in very few spots, with PD-1 and PD-L1 contacts mostly involving M1 macrophages and not tumour epithelium, and more of them in SP142 PD-L1-negative tumours. A small single-centre study, but it directly tests spatial contact and finds it not epithelial.</p>
+          <p class="quote-box"><code>PMID:36674951</code> (verified=True, confidence=0.60):
+          &ldquo;Indeed, most of the cells in direct contact carrying the PD1 receptor and PD-L1 ligand are M1 macrophages or M1 macrophages and T lymphocytes and their number is greater in PD-L1-negative tumors.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Multi-platform biomarkers of response to an immune checkpoint inhibitor in the neoadjuvant I-SPY 2 trial for early-stage breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In pretreatment I-SPY 2 biopsies analysed by multiplex immunofluorescence, close proximity of PD-1+ T cells to PD-L1+ cells (immune and tumour cells pooled) is associated with pathological complete response to neoadjuvant pembrolizumab. This supports a functional PD-1 to PD-L1 spatial module in breast cancer, but it does not isolate an epithelial sender.</p>
+          <p class="quote-box"><code>PMID:39510069</code> (verified=True, confidence=0.70):
+          &ldquo;Measures of the spatial distributions of immune cells within the tumor microenvironment, in particular colocalization or close spatial proximity of PD-1+ T cells with PD-L1+ cells (immune and tumor cells), are significantly associated with response&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Cellular reprogramming during anti-PD-1 and chemotherapy treatment in early-stage primary hormone receptor-positive breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Single-nucleus multiome profiling of 20 early-stage HR+ breast cancers on neoadjuvant nab-paclitaxel plus pembrolizumab infers more tumour to CD8+ T cell PD-1 interactions at baseline in favourable responders, which supports recurrence of the epithelial to CD8+T PD-1 axis in an snRNA atlas. The interactions are inferred from ligand-receptor scoring, and the quote does not name CD274 as the ligand.</p>
+          <p class="quote-box"><code>PMID:41315371</code> (verified=True, confidence=0.55):
+          &ldquo;For example, we detected a higher number of interactions between tumor and CD8 + T cells via PD-1 in favorable responders compared to unfavorable responders at baseline.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>PD-L1 (B7-H1) expression and the immune tumor microenvironment in primary and metastatic breast carcinomas.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In 45 treatment-naive primary breast cancers, tumour-cell PD-L1 (present in only 21% of cases, mainly at the invasive front) was strongly associated with CD8+ T-cell infiltrates, so a minority of epithelial PD-L1-positive tumours show the sender and receiver together. Abstract only; 2016 single-institution cohort.</p>
+          <p class="quote-box"><code>PMID:26527522</code> (verified=True, confidence=0.50):
+          &ldquo;Eighty-nine percent of PD-L1(+) carcinomas contained brisk TIL infiltrates, compared to only 24% of PD-L1(-) carcinomas; this included CD3(+) (P = .02), CD4(+) (P = .04), CD8(+) (P = .002), and FoxP3(+) T cells (P = .02).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>A comprehensive single-cell breast tumor atlas defines epithelial and immune heterogeneity and interactions predicting anti-PD-1 therapy response.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In an integrated atlas of 236,363 cells from 119 breast tumour biopsies, a score built from predicted interactions between heterogeneous cancer epithelial cells and CD8+ T cells predicted anti-PD-1 response (AUC 0.82 and 0.83), while average PD-L1 expression on cancer epithelial cells did much worse (AUC 0.50 and 0.72). Epithelial to CD8+ T signalling recurs at atlas level, but the CD274 axis on its own is a weak readout.</p>
+          <p class="quote-box"><code>PMID:38614094</code> (verified=True, confidence=0.60):
+          &ldquo;T cell InteractPrint was predictive of response in both trials versus PD-L1 (AUC = 0.82, 0.83 vs. 0.50, 0.72).&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme&#x27;s clinical support rests entirely on chemotherapy combination trials in PD-L1 CPS-high triple-negative disease. The only randomised test of PD-1 blockade as a single agent in metastatic triple-negative breast cancer, KEYNOTE-119 (622 patients, phase 3), missed its primary overall-survival endpoint in every PD-L1 stratum, including CPS 10 or more. If an epithelial CD274 to CD8+ T cell PD-1 brake were the dominant constraint on the receiver cell, releasing it pharmacologically should produce a survival signal on its own in the PD-L1-enriched stratum, and it did not.</p>
+              <p class="quote-box"><code>PMID:33676601</code> (verified=True):
+              &ldquo;(hazard ratio [HR] 0·78 [95% CI 0·57-1·06]; log-rank p=0·057)&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Restate the programme&#x27;s clinical precedence as combination-dependent rather than axis-validating, and require any promotion to rest on evidence that separates the epithelial CD274 contribution from the chemotherapy backbone, for example a neoadjuvant window cohort with paired pre- and post-blockade spatial profiling of epithelial PD-L1 to CD8+ T cell contacts.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>No Phase A claim records the harm side of blocking this axis in breast cancer beyond a bare grade 3 to 5 rate in the positive trial. In KEYNOTE-119 one in five patients given pembrolizumab had a serious adverse event and one treatment-related death was recorded, with no overall-survival gain in any stratum. Open Targets clinical-candidate counts (deep_causal_015 to deep_causal_018) are listed as precedence while the claims themselves concede that absence of safety records is not clearance, so the programme carries a safety blind spot rather than safety support.</p>
+              <p class="quote-box"><code>PMID:33676601</code> (verified=True):
+              &ldquo;Three (&lt;1%) of 601 participants had treatment-related adverse events that led to death&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add an explicit harm statement to the programme: toxicity of PD-1/PD-L1 blockade in breast carcinoma is incurred irrespective of epithelial CD274 status, so a cell-type-resolved biomarker must be shown to enrich benefit before the module is offered as a therapeutic rationale. Cite trial-level immune-related adverse event tables rather than target-level candidate counts.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme is specified for invasive breast carcinoma as a whole (EFO:0000305), but every positive clinical datum cited is from PD-L1 CPS-high triple-negative disease. A phase 2 trial of pembrolizumab in metastatic hormone-receptor-positive breast cancer was stopped at the first stage of a two-stage design for want of any sign of activity. Hormone-receptor-positive tumours are the majority of invasive breast carcinoma and of the Xenium breast panel cohorts, so the indication label is broader than the evidence.</p>
+              <p class="quote-box"><code>NCT03051672</code> (verified=True):
+              &ldquo;the study ended at stage 1 with no evidence of promise based on pre-specified decision rule&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Narrow the programme&#x27;s disease scope to PD-L1-high triple-negative breast carcinoma, or test the epithelial CD274 to CD8+ T cell module separately in hormone-receptor-positive Xenium sections and report whether the sender-receiver contact frequency differs by receptor subtype.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>CD80 is listed as a receiver-side receptor for the epithelial CD274 signal, and the OmniPath edge CD274 to CD80 is recorded as stimulatory. The interaction is in fact a cis heterodimerisation between PD-L1 and CD80 on the surface of one and the same cell, and its effect is to block PD-1 engagement while preserving CD28 co-stimulation. The CD80 arm is therefore mis-signed and mis-assigned: it is not an epithelial-to-CD8+ T cell trans signal, and where it operates it opposes the suppressive direction the programme asserts. Human Protein Atlas core data (deep_orth_003) independently place CD80 on antigen-presenting cells, not on breast epithelium.</p>
+              <p class="quote-box"><code>PMID:38382468</code> (verified=True):
+              &ldquo;PD-L1 can also bind CD80 on the same cell via cis interaction&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Drop CD80 from the receiver receptor set, or re-specify it as a cis partner on the CD274-bearing cell with an inhibitory effect on PD-1 binding. If CD80 is retained, require Xenium evidence that CD80 transcript sits on the CD8+ T cell rather than on the CD274-positive cell.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>A spatial histological study designed to ask which cell carries PD-L1 at the invasive margin of triple-negative breast cancer found PD-L1 on macrophages there, and attributed its induction to contact with CD8+ T cells rather than to the tumour epithelium. This is the same marginal compartment in which the programme places its epithelial sender, and it reverses both the carrier cell and the direction. Taken with the tumour-draining lymph node evidence that PD-L1 to PD-1 contacts are mainly made by dendritic cells, the epithelial sender assignment in this programme is the least supported of the available attributions.</p>
+              <p class="quote-box"><code>PMID:37792212</code> (verified=True):
+              &ldquo;The colocalization of CD8+ T cells in the marginal region indicates that PD-L1 expression in MΦs would be induced by interaction with CD8+ T cells.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-run the NicheCompass attribution with myeloid cells admitted as candidate senders and report the fraction of CD274 signal assigned to epithelium once LAMP3+ dendritic cells and CD68+ macrophages are in the model. Segmentation spillover from adjacent myeloid cells into epithelial masks should be quantified on the Xenium sections before an epithelial sender is asserted.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Where PD-L1 to PD-1 contacts have been enumerated directly rather than inferred, the ligand-bearing partner of the PD-1-positive CD8+ T cell is a dendritic cell, and PD-L1 deletion in dendritic cells but not in macrophages restored tumour immunity. The programme&#x27;s epithelial sender is thus competing against a myeloid attribution that has both contact-level and genetic-perturbation support, while the epithelial assignment has neither in this tissue.</p>
+              <p class="quote-box"><code>PMID:38382468</code> (verified=True):
+              &ldquo;PD-L1:PD1 interactions are mainly established between PD1+ CD8+ T cells and PD-L1+ DCs&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Specify the sender as a mixed CD274 compartment and test the epithelial component against a dendritic-cell component head to head, for example by conditioning the Xenium neighbourhood model on LAMP3 or CD11c positive cells and asking whether the epithelial CD274 to CD8+ T cell PD-1 pairing survives.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Functional Direction Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The only mechanistic perturbation work cited for epithelial CD274 regulation in breast cancer runs in the opposite direction to the programme: soluble IFN-gamma from activated CD8+ T cells drives STAT1 and IRF1 and induces CD274 in breast carcinoma cells without contact, and in tissue greater CD8+ T cell infiltration goes with higher PD-L1. Epithelial CD274 in a Xenium section is therefore expected wherever CD8+ T cells have already arrived, so colocalisation of the two is predicted by the reverse edge alone. This is uncontrolled upstream collinearity: the niche programme cannot distinguish an epithelial signal sent to CD8+ T cells from an epithelial response to them. Worker A2 nevertheless recorded this claim as supporting the specified direction.</p>
+              <p class="quote-box"><code>PMID:43195055</code> (verified=True):
+              &ldquo;In breast tumour tissues, greater CD8 + T-cell infiltration was associated with higher IRF1 and PD-L1 expression.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add an interferon-response covariate (STAT1, IRF1, CXCL9, CXCL10, GBP1) to the programme and report whether epithelial CD274 retains any association with CD8+ T cell neighbourhood membership once it is conditioned out. A directional test needs paired pre- and post-treatment or interferon-blockade material, not a cross-sectional spatial correlation.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The one imaging study that locates PD-L1-positive breast tumour epithelium in a defined spatial neighbourhood places it with hypoxic carbonic-anhydrase-positive cells inside a mural-cell-rich, fibrotic neighbourhood that marked worse transcriptomic risk, while the immune-enriched neighbourhoods in the same tumours had low mural content. The epithelial CD274 niche as observed is therefore an immune-excluded one, which is incompatible with a contact-dependent epithelial-to-CD8+ T cell signalling programme. Visium and multiplex work in triple-negative disease agrees that direct PD-1 to PD-L1 contacts are rare and not epithelial.</p>
+              <p class="quote-box"><code>PMID:42810342</code> (verified=True):
+              &ldquo;CN14 captured hypoxic carbonic anhydrase+, PD-L1+ tumor cells embedded within a mural cell-rich neighborhood&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Report, on the Xenium sections themselves, the distance distribution between CD274-positive epithelial cells and PDCD1-positive CD8+ T cells against a permuted null, and state the proportion of CD274-positive epithelial cells with any PDCD1-positive CD8+ T cell inside a plausible contact radius. If that proportion is small, the programme should be reformulated as a hypoxic epithelial niche rather than a ligand-receptor module.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT04442126: A Study of NM21-1480 in Adult Patients With Advanced Solid Tumors</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT04442126</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: A business decision was made to discontinue further enrollment. There were no safety concerns that contributed to this decision.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT04442126 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT04244552: A Phase 1b Trial of ATRC-101 in Adults With Advanced Solid Malignancies</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT04244552</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Sponsor Decision&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT04244552 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 WITHDRAWN trial NCT03110445: Cancer/Testis Antigen Immunotherapy Phase I Study With 740-CTA Vaccinia Virus</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT03110445</code> (verified=True):
+              &ldquo;overallStatus=WITHDRAWN. whyStopped: not sufficiently staff available to perform trial&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT03110445 termination rationale prior to advancing this target modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>ClinicalTrials.gov API v2 TERMINATED trial NCT05742269: Molecular PD-L1 PET/CT Imaging With 89Zr-atezolizumab in Metastatic Triple Negative Breast Cancer</p>
+              <p class="quote-box"><code>ClinicalTrials:NCT05742269</code> (verified=True):
+              &ldquo;overallStatus=TERMINATED. whyStopped: Slow patient accrual; decreasing use of IMP.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Inspect ClinicalTrials.gov NCT05742269 termination rationale prior to advancing this target modality.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>2</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 5, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 12, &#x27;full_text_xml_sources&#x27;: 3, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 5 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "CD274", "ensembl_id": "ENSG00000120217", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:39510069", "source_type": "pubmed", "title": "Multi-platform biomarkers of response to an immune checkpoint inhibitor in the neoadjuvant I-SPY 2 trial for early-stage breast cancer.", "claim_text": "In the I-SPY2 pembrolizumab arm, close colocalisation of PD-1+ T cells (and PD-1+ CD8+ T cells) with PD-L1+ cells, including PD-L1+ tumour cells, was associated with pathological complete response, an exploratory spatial link; ligand-positive cells pooled tumour and immune sources.", "verbatim_quote": "In particular, colocalizations of PD-1+ T cells with any PD-L1+ cell or with PD-L1+ tumor cells, as well as colocalization of PD-1+ CD8+ Tc cells with any PD-L1+ cell, were associated with pCR in both TN and HR+HER2\u2212 tumors.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:38614094", "source_type": "pubmed", "title": "A comprehensive single-cell breast tumor atlas defines epithelial and immune heterogeneity and interactions predicting anti-PD-1 therapy response.", "claim_text": "A single-cell atlas score built from predicted interactions between heterogeneous cancer epithelial cells and CD8+ T cells predicted anti-PD-1 response better than average epithelial PD-L1 expression, supporting an epithelial-to-CD8 axis but computationally inferred, with no PD-1/PD-L1 proximity or function tested.", "verbatim_quote": "In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 \u00d7 10\u22127) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:36609566", "source_type": "pubmed", "title": "A comprehensive single-cell map of T cell exhaustion-associated immune environments in human breast cancer.", "claim_text": "Imaging mass cytometry in human breast tumours showed PD-1-high T cells more likely than PD-1-low T cells to border tumour cells, a spatial correlate of the receiver side of the axis without ligand attribution.", "verbatim_quote": "However, some tumor subtypes did show spatial proximity to other cell types: hypoxic and apoptotic tumor cells had a higher likelihood of neighboring immune cells (box 4) and PD-1high T cells were more likely to border tumor cells than PD-1low T cells (box 5).", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "CD80", "ensembl_id": "ENSG00000121594", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38382468", "source_type": "pubmed", "title": "PD-L1-expressing tumor-associated macrophages are immunostimulatory and associate with good clinical outcome in human breast cancer.", "claim_text": "PD-L1-high macrophages from breast tumours were immunostimulatory for CD8+ T cells ex vivo and PD-L1 blockade did not remove the effect, so PD-L1 on myeloid cells is not simply suppressive and cannot be assumed to act through PD-1.", "verbatim_quote": "PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "OmniPath:interactions/CD274", "source_type": "database", "title": "OmniPath ligand-receptor edges for CD274 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 3 directed edges from CD274 to the programme receptors; 2 are stimulatory (CD80, PDCD1) and 1 carry no sign (PDCD1LG2). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "CD274\tPDCD1\tligand_to_receptor\tTrue\tFalse\t30", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000121594", "source_type": "opentargets", "title": "Open Targets Platform: CD80 tractability and clinical candidates", "claim_text": "CD80 has 3 clinical candidates (no candidate flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; OC [Approved Drug]; clinical candidates n=3", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "PDCD1", "ensembl_id": "ENSG00000188389", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:39510069", "source_type": "pubmed", "title": "Multi-platform biomarkers of response to an immune checkpoint inhibitor in the neoadjuvant I-SPY 2 trial for early-stage breast cancer.", "claim_text": "In the I-SPY2 pembrolizumab arm, close colocalisation of PD-1+ T cells (and PD-1+ CD8+ T cells) with PD-L1+ cells, including PD-L1+ tumour cells, was associated with pathological complete response, an exploratory spatial link; ligand-positive cells pooled tumour and immune sources.", "verbatim_quote": "In particular, colocalizations of PD-1+ T cells with any PD-L1+ cell or with PD-L1+ tumor cells, as well as colocalization of PD-1+ CD8+ Tc cells with any PD-L1+ cell, were associated with pCR in both TN and HR+HER2\u2212 tumors.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:38614094", "source_type": "pubmed", "title": "A comprehensive single-cell breast tumor atlas defines epithelial and immune heterogeneity and interactions predicting anti-PD-1 therapy response.", "claim_text": "A single-cell atlas score built from predicted interactions between heterogeneous cancer epithelial cells and CD8+ T cells predicted anti-PD-1 response better than average epithelial PD-L1 expression, supporting an epithelial-to-CD8 axis but computationally inferred, with no PD-1/PD-L1 proximity or function tested.", "verbatim_quote": "In the I-SPY2 trial dataset, T cell InteractPrint (AUC = 83.02%, p = 8.1 \u00d7 10\u22127) demonstrated significant improvement (p = 0.034) over average PD-L1 expression on cancer epithelial cells (AUC = 72.33%, p = 0.001) in predicting response to anti-PD-1 therapy (Figure 4F).", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:36609566", "source_type": "pubmed", "title": "A comprehensive single-cell map of T cell exhaustion-associated immune environments in human breast cancer.", "claim_text": "Imaging mass cytometry in human breast tumours showed PD-1-high T cells more likely than PD-1-low T cells to border tumour cells, a spatial correlate of the receiver side of the axis without ligand attribution.", "verbatim_quote": "However, some tumor subtypes did show spatial proximity to other cell types: hypoxic and apoptotic tumor cells had a higher likelihood of neighboring immune cells (box 4) and PD-1high T cells were more likely to border tumor cells than PD-1low T cells (box 5).", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "PDCD1LG2", "ensembl_id": "ENSG00000197646", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38382468", "source_type": "pubmed", "title": "PD-L1-expressing tumor-associated macrophages are immunostimulatory and associate with good clinical outcome in human breast cancer.", "claim_text": "PD-L1-high macrophages from breast tumours were immunostimulatory for CD8+ T cells ex vivo and PD-L1 blockade did not remove the effect, so PD-L1 on myeloid cells is not simply suppressive and cannot be assumed to act through PD-1.", "verbatim_quote": "PD-L1 blocking antibody did not suppress the stimulatory of PD-L1+ monocyte/macrophages on T cell proliferation (Figure 7D) despite PD1 expression on T cells (Figure S11I), indicating that the stimulatory effects of PD-L1+/hi macrophages on T cell proliferation may not be mediated via PD-L1:PD1 interaction.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:38793060", "source_type": "pubmed", "title": "Divergent Cellular Expression Patterns of PD-L1 and PD-L2 Proteins in Breast Cancer.", "claim_text": "In a small breast cancer biopsy series, PD-L1 protein was mainly on stromal immune cells whereas PD-L2 was mainly on cancer cells, arguing against epithelial PD-L1 as the principal PD-1 ligand and pointing to PD-L2 as an alternative epithelial ligand.", "verbatim_quote": "While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:38793060", "source_type": "pubmed", "title": "Divergent Cellular Expression Patterns of PD-L1 and PD-L2 Proteins in Breast Cancer.", "claim_text": "In 32 breast tumours (23 ER+, 9 TNBC), PD-L1 protein was mainly on stromal immune cells whereas PD-L2 was mainly on cancer cells, and the two were uncorrelated; this contradicts the sender attribution for CD274 and shows PDCD1LG2 follows a different cellular pattern (small cohort, IHC).", "verbatim_quote": "While PD-L1 was predominantly expressed in stromal immune cells, PD-L2 was predominantly expressed in cancer cells.", "verified": true, "circularity": null, "confidence": 0.6}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

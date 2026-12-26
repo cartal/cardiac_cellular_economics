@@ -1,5 +1,5 @@
 # Prefetch digest: 09_hbc_csf1_csf1r_gp
-Spec SHA-256 f5dd530023629a90. Niche FB-Myeloid; Fibroblast to Macrophage; ligands CSF1; receptors CSF1R, CSF2RA, CSF3R.
+Spec SHA-256 ded326e3a66a3489. Niche FB-Myeloid; Fibroblast to Macrophage; ligands CSF1; receptors CSF1R, CSF2RA, CSF3R.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -7,16 +7,16 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath CSF1 -> CSF3R (ligand_to_receptor, sign +, curation 3, refs SIGNOR:16492764, SignaLink3:23331499, SignaLink3:16492764)
 - OmniPath CSF1 -> CSF1R (ligand_to_receptor, sign +, curation 34, refs Cellinker:7883784, DIP:22902366, Baccin2019:8355686)
 - OmniPath CSF1_IL34 -> CSF1R (ligand_to_receptor, sign ?, curation 1, refs ICELLNET:26095744)
-- SIGNOR SIGNOR-277713 CSF1 -> CSF1R: up-regulates activity [BTO:0000801], PMID 39416792
 - SIGNOR SIGNOR-144737 CSF1 -> CSF3R: up-regulates, PMID 16492764
 - SIGNOR SIGNOR-72455 CSF1 -> CSF2RA: up-regulates, PMID 10572088
 - SIGNOR SIGNOR-255568 CSF1 -> CSF1R: up-regulates activity [BTO:0000876], PMID 24890514
+- SIGNOR SIGNOR-277713 CSF1 -> CSF1R: up-regulates activity [BTO:0000801], PMID 39416792
+- SIGNOR SIGNOR-127540 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
+- SIGNOR SIGNOR-127536 CSF1R -> CSF1R: up-regulates, PMID 15297464
 - SIGNOR SIGNOR-127626 CSF1R -> CSF1R: down-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127614 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127622 CSF1R -> CSF1R: down-regulates [BTO:0001271], PMID 15297464
 - SIGNOR SIGNOR-127618 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
-- SIGNOR SIGNOR-127540 CSF1R -> CSF1R: up-regulates [BTO:0001271], PMID 15297464
-- SIGNOR SIGNOR-127536 CSF1R -> CSF1R: up-regulates, PMID 15297464
 
 ## Tractability and clinical precedence (Open Targets)
 - CSF1 (colony stimulating factor 1; also CSF-1, M-CSF, MCSF, PG-M-CSF, MGC31930): SM none; AB Advanced Clinical,UniProt loc high conf; 2 clinical candidates, 2 in breast cancer (MCS-110, PD-360324); safety: regulation of gene expression
@@ -81,6 +81,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:30956894 PMC6450396 OA [CSF1,CSF1R] A designer self-assembled supramolecule amplifies macrophage immune responses against aggressive cancer.
 - PMID:29930294 PMC6013474 OA [CSF1,CSF1R] CSF-1/CSF-1R axis is associated with epithelial/mesenchymal hybrid phenotype in epithelial-like inflammatory breast canc
 - PMID:26173622 PMC4648401 OA [CSF2RA] Analysis of gene expression of secreted factors associated with breast cancer metastases in breast cancer subtypes.
+- PMID:27599777  -- [CSF1] CSF1 is involved in breast cancer progression through inducing monocyte differentiation and homing.
 - PMID:29136508 PMC5827952 -- [CSF1] Cancer-Associated Fibroblasts Neutralize the Anti-tumor Effect of CSF1 Receptor Blockade by Inducing PMN-MDSC Infiltrati
 - PMID:26319120 PMC4721565 -- [CSF3R] Candidate early detection protein biomarkers for ER+/PR+ invasive ductal breast carcinoma identified using pre-clinical 
 - PMID:30061942 PMC6063050 -- [CSF1R] Colony stimulating factor-1 receptor promotes proliferation, migration and invasion in the human nasopharyngeal carcinom
@@ -90,7 +91,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:25429076 PMC4266931 -- [CSF1R] Invasive breast carcinoma cells from patients exhibit MenaINV- and macrophage-dependent transendothelial migration.
 - PMID:29187162 PMC5707794 OA [CSF2RA] Isolation and characterization of a new naturally immortalized human breast carcinoma cell line, KAIMRC1.
 - PMID:29552198 PMC5840650 OA [CSF3R] MicroRNA-10a/b are regulators of myeloid differentiation and acute myeloid leukemia.
-- PMID:29750999 PMC6127870 -- [CSF1] Modeling triple-negative breast cancer heterogeneity: Effects of stromal macrophages, fibroblasts and tumor vasculature.
 - PMID:24270800 PMC3898720 OA [CSF3R] Molecular changes in bone marrow, tumor and serum after conductive ablation of murine 4T1 breast carcinoma.
 - PMID:28737771 PMC6759922 -- [CSF2RA] Obesity alters the lung myeloid cell landscape to enhance breast cancer metastasis through IL5 and GM-CSF.
 - PMID:28008153 PMC5351620 OA [CSF2RA] PTEN mediates the cross talk between breast and glial cells in brain metastases leading to rapid disease progression.

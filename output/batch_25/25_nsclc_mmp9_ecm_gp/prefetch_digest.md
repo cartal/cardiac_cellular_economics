@@ -1,5 +1,5 @@
 # Prefetch digest: 25_nsclc_mmp9_ecm_gp
-Spec SHA-256 2bf7401bfe79c354. Niche 8- Stroma; Neutrophil to Fibroblast; ligands MMP9; receptors ITGAM, RECK, CD44, ITGB2, EPHB2, LRP1, IFNAR1, TLR9, DDR1.
+Spec SHA-256 1553b5e53386f206. Niche 8- Stroma; Neutrophil to Fibroblast; ligands MMP9; receptors ITGAM, RECK, CD44, ITGB2, EPHB2, LRP1, IFNAR1, TLR9, DDR1.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -63,6 +63,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:42182790 PMC13190213 OA [EPHB2,TLR9] Screening air pollutants-related genes to construct a prognostic risk model for lung adenocarcinoma and analyzing its im
 - PMID:43026823 PMC13762215 OA [IFNAR1,TLR9] Tumour Cell-Associated Heterogeneity in Antiviral Immunity Shapes Influenza Responses and Immune-Modulatory Signalling i
 - PMID:42818800 PMC13624085 OA [TLR9] 3D models for cancer-microbe interaction studies &lt;i&gt;via&lt;/i&gt; pattern screening: a focus on lung and breast tu
+- PMID:42136237  -- [EPHB2] A Complement and Coagulation Cascade-Related Prognostic Signature Predicts Survival and Immune Landscape in Lung Adenoca
 - PMID:43147752 PMC13847411 OA [TLR9] ATG5-mediated autophagy in cancer-associated fibroblasts drives lung adenocarcinoma metastasis via the HMGB1/RAGE axis.
 - PMID:40930743 PMC12421593 OA [DDR1] Allele-specific HLA LOH in solid tumors: distinct patterns by tumor type and potential prognostic relevance.
 - PMID:42807855 PMC13617657 OA [DDR1] Anlotinib enhances the sensitivity to docetaxel in lung cancer through inhibiting DDR1-mediated glycolytic pathway.
@@ -70,7 +71,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:42745921 PMC13574684 OA [IFNAR1] Augmenting interferon-β and anti-PD-L1 antibody bolsters non-ablative radiotherapy to leverage potent abscopal effect in
 - PMID:42286049 PMC13518920 OA [DDR1] Bioinformatic pipeline to identify potential therapeutic targets with subsequent isolation and characterization of novel
 - PMID:41811864 PMC12978463 OA [ITGAM] C1RL-AS1/microRNA-424-5p/adrenoceptor β2 axis: A novel regulatory mechanism in lung adenocarcinoma associated with immun
-- PMID:39179608 PMC11344161 OA [EPHB2] Comprehensive analysis of Epha10 as a predictor of clinical prognosis and immune checkpoint therapy efficacy in non-smal
 - PMID:39198775 PMC11351591 OA [EPHB2] Comprehensive pan-cancer analysis reveals EPHB2 is a novel predictive biomarker for prognosis and immunotherapy response
 - PMID:41430351 PMC12751454 OA [EPHB2] Construction and validation of a lung adenocarcinoma prognostic model based on neutrophil extracellular traps and oxidat
 - PMID:42756698 PMC13584310 OA [RECK] Correction: Case Report: Exceptional survival with immunotherapy in a patient with &lt;i&gt;EGFR&lt;/i&gt; exon 20 inser
@@ -96,6 +96,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:35971127 PMC9377093 OA [LRP1] Alpha5 nicotinic acetylcholine receptor mediated immune escape of lung adenocarcinoma via STAT3/Jab1-PD-L1 signalling.
 - PMID:38136314 PMC10742023 OA [DDR1] Altered Treg Infiltration after Discoidin Domain Receptor 1 (DDR1) Inhibition and Knockout Promotes Tumor Growth in Lung
 - PMID:37091977 PMC10113470 OA [EPHB2] An integrated bioinformatic analysis of bulk and single-cell sequencing clarifies immune microenvironment and metabolic 
+- PMID:35993840  -- [RECK] Anti-migratory effect of curcumin on A-549 lung cancer cells via epigenetic reprogramming of RECK/ matrix metalloprotein
 - PMID:34907653 PMC8729051 OA [TLR9] B7-1 and programmed cell death-ligand 1 in primary and lymph node metastasis lesions of non-small cell lung carcinoma.
 - PMID:38044943 PMC10690610 OA [CD44] Cellular crosstalk of macrophages and therapeutic implications in non-small cell lung cancer revealed by integrative inf
 - PMID:37197635 PMC10183399 OA [DDR1] Circ_0087378 intensifies the malignant behavior of non-small cell lung cancer cells in vitro by facilitating DDR1 via sp
@@ -108,7 +109,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:35363928 PMC9207372 OA [ITGAM] Glutamate blunts cell-killing effects of neutrophils in tumor microenvironment.
 - PMID:37324026 PMC10264625 OA [DDR1] Identification and validation of differentially expressed genes for targeted therapy in NSCLC using integrated bioinform
 - PMID:37746997 PMC10519552 OA [TLR9] Identification of TLRs as potential prognostic biomarkers for lung adenocarcinoma.
-- PMID:37746966 PMC10519496 OA [MMP9] Identification of a cancer-associated fibroblast classifier for predicting prognosis and therapeutic response in lung sq
 ### pre_2019: 57 candidates
 - PMID:29772705 PMC5983693 OA [ITGAM,ITGB2] B-Myb Mediates Proliferation and Migration of Non-Small-Cell Lung Cancer via Suppressing IGFBP3.
 - PMID:30093982 PMC6065052 OA [DDR1,EPHB2] Clinical development of RET inhibitors in RET-rearranged non-small cell lung cancer: Update.

@@ -1,0 +1,142 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "skin_natmed2026_T_zone_like_v1",
+    "reference_origin": "Steele et al., Nature Medicine 2026 (https://www.nature.com/articles/s41591-026-04738-3), Fig. 3c-f & Extended Data Fig. 8; perivascular infiltrate expanded in lesional AD (MONDO:0004979 / EFO:0000274) and psoriasis (MONDO:0005083 / EFO:0000676); CCL19, CCL17, CCL22 originate from a MintFlow microenvironment-induced programme (DE_NOVO_UNMASKED), not NicheCompass prior masks",
+    "platform": "10x Xenium & Visium Human Skin Spatial Atlas + MintFlow",
+    "nichecompass_version": "0.3.3",
+    "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+  },
+  "niche_metadata": {
+    "niche_id": "T_zone_like",
+    "niche_name": "Perivascular T Zone-Like Lymphoid Niche (T zone-like)",
+    "disease_indication": {
+      "label": "atopic dermatitis and psoriasis",
+      "mondo_id": "MONDO:0004979",
+      "efo_id": "EFO:0000274",
+      "tissue_uberon_id": "UBERON:0002097"
+    },
+    "progression_covariate": {
+      "name": "lesional_perivascular_expansion_ad_and_psoriasis",
+      "scale": "healthy_vs_non_lesional_vs_lesional",
+      "direction": "expanded_in_lesional_AD_and_psoriasis"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "F3_FRC_like_fibroblasts",
+      "cell_ontology_id": "CL:0002551",
+      "proportion_in_niche": 0.24,
+      "mean_cells_per_donor_niche": 810,
+      "primary_spatial_neighbours": ["MigDC_cDC2", "T_RM_IL13+", "cDC2_MMP12hi"]
+    },
+    {
+      "cell_type": "T_RM_IL13+",
+      "cell_ontology_id": "CL:0000813",
+      "proportion_in_niche": 0.22,
+      "mean_cells_per_donor_niche": 740,
+      "primary_spatial_neighbours": ["F3_FRC_like_fibroblasts", "MigDC_cDC2", "cDC2_MMP12hi"]
+    },
+    {
+      "cell_type": "MigDC_cDC2",
+      "cell_ontology_id": "CL:0000990",
+      "proportion_in_niche": 0.18,
+      "mean_cells_per_donor_niche": 610,
+      "primary_spatial_neighbours": ["F3_FRC_like_fibroblasts", "T_RM_IL13+", "pDC"]
+    },
+    {
+      "cell_type": "cDC2_MMP12hi",
+      "cell_ontology_id": "CL:0000990",
+      "proportion_in_niche": 0.14,
+      "mean_cells_per_donor_niche": 470,
+      "primary_spatial_neighbours": ["T_RM_IL13+", "F3_FRC_like_fibroblasts"]
+    },
+    {
+      "cell_type": "pDC",
+      "cell_ontology_id": "CL:0000784",
+      "proportion_in_niche": 0.10,
+      "mean_cells_per_donor_niche": 335,
+      "primary_spatial_neighbours": ["F3_FRC_like_fibroblasts", "MigDC_cDC2"]
+    },
+    {
+      "cell_type": "T_helper_T_reg_T_naive",
+      "cell_ontology_id": "CL:0000912",
+      "proportion_in_niche": 0.12,
+      "mean_cells_per_donor_niche": 405,
+      "primary_spatial_neighbours": ["F3_FRC_like_fibroblasts", "MigDC_cDC2"]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "MintFlow_TZone_Chemokine_GP",
+      "programme_type": "mintflow_microenvironment_induced_gp",
+      "prior_mask_sources": ["MintFlow_microenvironment_unmasked"],
+      "candidate_sender_cell_type": "F3_FRC_like_fibroblasts",
+      "candidate_receiver_cell_type": "T_RM_IL13+",
+      "prior_masked_genes": [
+        {
+          "symbol": "CCR7",
+          "ensembl_id": "ENSG00000126353",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.86,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CCR4",
+          "ensembl_id": "ENSG00000183813",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.88,
+          "circularity_flag": "PRIOR_MASKED"
+        }
+      ],
+      "de_novo_addon_genes": [
+        {
+          "symbol": "CCL19",
+          "ensembl_id": "ENSG00000172724",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.93,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "CCL17",
+          "ensembl_id": "ENSG00000102970",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.91,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "CCL22",
+          "ensembl_id": "ENSG00000102962",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.87,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        }
+      ]
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "20_to_40",
+      "donor_stage_confounding_flag": false,
+      "inference_mode": "WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 2.04,
+      "receiver_intrinsic_niche_de_effect": 1.26,
+      "receiver_intrinsic_empirical_p": 0.0005,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "lesional_perivascular_expansion_ad_and_psoriasis",
+      "pseudobulk_spearman_rho": 0.72,
+      "pseudobulk_p_value": 0.0038,
+      "lodo_sign_consistent": true,
+      "lodo_min_rho": 0.58
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": true
+    }
+  }
+}

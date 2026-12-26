@@ -1,5 +1,5 @@
 # Prefetch digest: 07_hbc_ccl5_ccr5_gp
-Spec SHA-256 19ee4571b3cb4ddd. Niche CD4+T; CD8+T to CD4+T; ligands CCL5; receptors ACKR1, ACKR2, ACKR4, CCR1, CCR3, CCR4, CCR5, CXCR3, DPP4, GPR75, SDC1.
+Spec SHA-256 f3c1faa6be6917bc. Niche CD4+T; CD8+T to CD4+T; ligands CCL5; receptors ACKR1, ACKR2, ACKR4, CCR1, CCR3, CCR4, CCR5, CXCR3, DPP4, GPR75, SDC1.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -34,8 +34,6 @@ Open prefetch.json only for a record this digest points at.
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
-### gene CCR5: 1 trials
-- NCT03838367 TERMINATED: Leronlimab (PRO 140) Combined With Carboplatin in Patients With Cytokine Chemokine Receptor 5 Positive (CCR5+) | why: Study terminated prematurely due to business reasons. Participants are no longer examined or receiving intervention.
 
 ## Primary-study candidates by era (title, PMID, open access)
 ### 2024_2026: 67 candidates
@@ -48,7 +46,9 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:42700039 PMC13549603 OA [SDC1] Accessory breast plasma cell mastitis managed with traditional Chinese medicine: A case report.
 - PMID:42141167 PMC13179327 OA [CCR1] Aging promotes a RAGE-dependent increase in breast cancer metastasis.
 - PMID:42550086 PMC13505304 -- [ACKR2] Association of chemokine and chemokine receptor gene variants with occurrence of multiple primary melanoma.
+- PMID:42121378  -- [CCL5] Astragaloside IV Enhances Anti-PD-L1 Immunotherapy in Triple-Negative Breast Cancer by Activating the cGAS-STING Pathway
 - PMID:39496762 PMC11535233 OA [ACKR2] Atypical chemokine receptor 2 expression is directly regulated by hypoxia inducible factor-1 alpha in cancer cells under
+- PMID:43223014  -- [CCR1] Bavachin remodels the tumor microenvironment in triple-negative breast cancer with reduced predicted Ccl7-Ccr1 signaling
 - PMID:42761386 PMC13586442 OA [CCR3] Breast and Contralateral Axillary Lymph Node Metastases After Ovarian Cancer Surgery: A Case Report.
 - PMID:41249124 PMC12623973 OA [ACKR4] Breast cancer remodels lymphatics in sentinel lymph nodes.
 - PMID:42942068 PMC13705437 OA [ACKR1] CAV1 as a Potential Regulator of Endothelial-Macrophage Communication Through the CD74/MIF Pathway in Breast Cancer.
@@ -62,8 +62,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:41225158 PMC12695653 OA [GPR75] Computationally efficient meta-analysis of gene-based tests using summary statistics in large-scale genetic studies.
 - PMID:43116110 PMC13818280 OA [DPP4] Conservation of the transition of breast stroma into CAFs.
 - PMID:42154046 PMC13388867 OA [ACKR2] Decoding circulating neutrophil phenotypes in triple-negative breast cancer via optimized single-cell RNA sequencing.
-- PMID:39858472 PMC11763923 OA [CCR5] Early-Stage Luminal B-like Breast Cancer Exhibits a More Immunosuppressive Tumor Microenvironment than Luminal A-like Br
-- PMID:42390481 PMC13336256 OA [CCR5] Effective treatment of human breast tumors by chimeric CCL2 and CCL8 diphtheria toxin cytotoxic peptides.
 ### 2019_2023: 59 candidates
 - PMID:37664667 PMC10472033 OA [ACKR1,ACKR2,ACKR4,CCR1,CCR5] Comprehensive analysis of ACKR family members in breast cancer using prognostic values.
 - PMID:37444610 PMC10341373 OA [CCL5,CCR1,CCR3,CCR5] Three-Dimensional Breast Cancer Model to Investigate CCL5/CCR1 Expression Mediated by Direct Contact between Breast Canc

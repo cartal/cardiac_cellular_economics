@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: TGFB1_ligand_receptor_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: TGFB1_ligand_receptor_GP</h1>
+          <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 &lt; 6); routed to revision cycle 1.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Macrophage</code> &rarr;
+            <code>TGFB1 / ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, EGFR, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, MTOR, NOS2, PDGFRA, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN</code> &rarr;
+            <code>Fibroblast</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> invasive breast carcinoma (<code>EFO:0000305</code>, <code>MONDO:0007254</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">0 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">24 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">8 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>d5cca5d312a725...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Claude research subagents (isolated, one programme each) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (24 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (8)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: TGFB1_ligand_receptor_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: FB-EMT   |   Indication: invasive breast carcinoma (EFO:0000305 | MONDO:0007254)   |   Spec SHA-256: d5cca5d312a7</text>
+  <rect fill="#EFEBE1" height="42" rx="2" ry="2" stroke="#9A8459" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9A8459" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REVISE</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="478.32" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="430.32" x="908.64" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Macrophage (33%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Fibroblast (33%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Endothelial (33%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Macrophage</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">TGFB1</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">TGFB1 -&gt; ACVR1 / ACVR1B / ACVR1C / ACVRL1 / APP / DCN / EGFR / ITGA8 / ITGAV / ITGB1 / ITGB3 / ITGB6 / ITGB8 / MMP2 / MMP9 / MTOR / NOS2 / PDGFRA / SDC2 / TGFBR1 / TGFBR2 / TGFBR3 / VASN</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [MAJOR] clinical failure or safety: A live</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  ClinicalTrials.gov v2 sweep of this</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  indication returns a breast cancer ...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [MAJOR] clinical failure or safety: The full</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  text of the trial publication that Phase A</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  cites as the clinical prec...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">Fibroblast</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">ACVR1</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">ACVR1B</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="427"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="446.375">ACVR1C</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (10_to_15 donors): Niche-DE=1.18 (p=0.0003), Progression rho=0.74 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial statistics were declared in the input file; no spatial test was executed, so the composition gate rests on the submitter's own numbers.</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (0)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (24)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: FB-EMT <code>xenium_human_breast_cancer_fb_emt</code></h2>
+          <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:nc_04_hbc_tgfb1_combined_gp_v2</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74&rdquo;</li><li><code>PMID:39846260</code> (verified=True): &ldquo;Secreted phosphoprotein 1 (SPP1) positive macrophages (SPP1 + Mφs) were closely localized to ecmCAFs and produced more transforming growth factor beta (TGFB1), interleukin 1 beta (IL1B), and SPP1 under hypoxic conditions.&rdquo;</li><li><code>PMID:40217301</code> (verified=True): &ldquo;Although macrophages can promote the activation of fibroblasts by secreting a variety of cytokines [37–41], among the cytokines secreted by OPN-enriched TAMs, the activation of CAFs is primarily dependent on TGFβ1, as blocking TGFβ1 action in the co-culture system of TAMs and CAFs inhibits the transcription and protein expression of fibrosis-related genes, such as αSMA, Fsp1, and Pdpn, in TAM-induced CAFs mostly (Fig. 3J and K).&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Macrophage</strong> <code>CL:0000235</code>
+                (33% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (TGFB1) adjacent to Fibroblast.</p>
+                <ul class="quote-list"><li><code>PMID:39846260</code> <span class="tag-ok">verified=True</span>: &ldquo;Secreted phosphoprotein 1 (SPP1) positive macrophages (SPP1 + Mφs) were closely localized to ecmCAFs and produced more transforming growth factor beta (TGFB1), interleukin 1 beta (IL1B), and SPP1 under hypoxic conditions.&rdquo;</li><li><code>PMID:40217301</code> <span class="tag-ok">verified=True</span>: &ldquo;Although macrophages can promote the activation of fibroblasts by secreting a variety of cytokines [37–41], among the cytokines secreted by OPN-enriched TAMs, the activation of CAFs is primarily dependent on TGFβ1, as blocking TGFβ1 action in the co-culture system of TAMs and CAFs inhibits the transcription and protein expression of fibrosis-related genes, such as αSMA, Fsp1, and Pdpn, in TAM-induced CAFs mostly (Fig. 3J and K).&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>Fibroblast</strong> <code>CL:0000057</code>
+                (33% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, EGFR, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, MTOR, NOS2, PDGFRA, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN with intrinsic TGFB1_ligand_receptor_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:39846260</code> <span class="tag-ok">verified=True</span>: &ldquo;Secreted phosphoprotein 1 (SPP1) positive macrophages (SPP1 + Mφs) were closely localized to ecmCAFs and produced more transforming growth factor beta (TGFB1), interleukin 1 beta (IL1B), and SPP1 under hypoxic conditions.&rdquo;</li><li><code>PMID:40217301</code> <span class="tag-ok">verified=True</span>: &ldquo;Although macrophages can promote the activation of fibroblasts by secreting a variety of cytokines [37–41], among the cytokines secreted by OPN-enriched TAMs, the activation of CAFs is primarily dependent on TGFβ1, as blocking TGFβ1 action in the co-culture system of TAMs and CAFs inhibits the transcription and protein expression of fibrosis-related genes, such as αSMA, Fsp1, and Pdpn, in TAM-induced CAFs mostly (Fig. 3J and K).&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: TGFB1_ligand_receptor_GP <code>combined_interaction_gp</code></h4>
+                    <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>
+                  </div>
+                  <p class="reason">Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 5 &lt; 6); routed to revision cycle 1.</p>
+                  <ul class="quote-list"><li><strong>TGFB1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:39846260, verified=True] &ldquo;Secreted phosphoprotein 1 (SPP1) positive macrophages (SPP1 + Mφs) were closely localized to ecmCAFs and produced more transforming growth factor beta (TGFB1), interleukin 1 beta (IL1B), and SPP1 under hypoxic conditions.&rdquo;</span></li><li><strong>ACVR1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>ACVR1B</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41501529, verified=True] &ldquo;For example, the total received signals of L-R pairs TGFB1- &gt; TGFBR2, TGFB1- &gt; TGFBR1, and TGFB1- &gt; ACVR1B recapitulated the expression domains of their respective receptors (Fig. 3b), supporting the interpretability of SCILD’s inference.&rdquo;</span></li><li><strong>ACVR1C</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503, verified=True] &ldquo;tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]&rdquo;</span></li><li><strong>ACVRL1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>APP</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>DCN</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>EGFR</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>ITGA8</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>ITGAV</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:34711823, verified=True] &ldquo;Our data reveal that cancer cells as a major source of latent TGF-β complex stored in the TME which is activated by Itgβ8pos Tregs.&rdquo;</span></li><li><strong>ITGB1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>ITGB3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>ITGB6</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>ITGB8</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:34711823, verified=True] &ldquo;In this work, we demonstrate that the expression of the integrin αvβ8 in Tregs is essential to efficiently activate TGF-β produced by cancer cells and promote tumor immune escape.&rdquo;</span></li><li><strong>MMP2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>MMP9</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>MTOR</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>NOS2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>PDGFRA</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>SDC2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li><li><strong>TGFBR1</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:41501529, verified=True] &ldquo;For example, the total received signals of L-R pairs TGFB1- &gt; TGFBR2, TGFB1- &gt; TGFBR1, and TGFB1- &gt; ACVR1B recapitulated the expression domains of their respective receptors (Fig. 3b), supporting the interpretability of SCILD’s inference.&rdquo;</span></li><li><strong>TGFBR2</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:38561380, verified=True] &ldquo;Reciprocally, silencing of TGFBRII in Detox-iCAF prevented the transition from Detox-iCAF to ECM-myCAF in the presence of cancer cells (Fig. 2Q, R), confirming that TGFBR2 is necessary for this transition.&rdquo;</span></li><li><strong>TGFBR3</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[PMID:27827906, verified=True] &ldquo;During these investigations, we discovered that a shared TGF-β component TGFBR3 (also known as Betaglycan) was downregulated in Cancer-Associated-Fibroblasts (CAFs) [10].&rdquo;</span></li><li><strong>VASN</strong> (<code>PRIOR_MASKED</code>, weight=0.00, <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">REVISE</span>): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. <br><span class="quote-inline">[OmniPath:interactions/TGFB1, verified=True] &ldquo;TGFB1	NOS2	ligand_to_receptor	False	True	2&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Endothelial</strong> <code>CL:0000115</code>
+                (33% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:nc_04_hbc_tgfb1_combined_gp_v2</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (24 genes):</strong> TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, EGFR, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, MTOR, NOS2, PDGFRA, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">Human Protein Atlas core data (registry_record only; TCGA, GTEx, DepMap, OpenCell and BioPlex subsections not used). TGFB1 is a predicted secreted protein with evidence at transcript level and a platelet-enhanced single-cell RNA signal; there is no protein-level localisation in macrophages. Because TGFB1 is a secreted paracrine ligand, absent or non-macrophage protein evidence in the sender cell is not scored down and is not a veto, so the asymmetric boost applies only to the receiver side. On the receiver side DCN (and PDGFRA, retrieved but not claimed) RNA is enriched in breast fibroblasts (HPA single-cell data), which supports a fibroblast compartment for part of the receptor list, but TGFBR2 has low cell-type specificity and ITGB8, TGFBR1 and EGFR are also broadly expressed, so the receptors do not single out fibroblasts. CPTAC/PDC and PaxDb are unreachable under network policy: reported as a gap, not a negative result. Net: weak, partial protein-level corroboration of the receiver compartment, none for the macrophage sender.</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Extracellular matrix cancer-associated fibroblasts promote stromal fibrosis and immune exclusion in triple-negative breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>An 18-patient single-cell study of triple-negative breast cancer places TGFB1-producing SPP1-positive macrophages next to ecmCAFs, so the macrophage-sender and fibroblast-receiver module recurs in a published human single-cell atlas; the abstract does not identify the receptor or show latent-ligand activation.</p>
+          <p class="quote-box"><code>PMID:39846260</code> (verified=True, confidence=0.60):
+          &ldquo;Secreted phosphoprotein 1 (SPP1) positive macrophages (SPP1 + Mφs) were closely localized to ecmCAFs and produced more transforming growth factor beta (TGFB1), interleukin 1 beta (IL1B), and SPP1 under hypoxic conditions.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Deciphering the spatial landscape and plasticity of immunosuppressive fibroblasts in breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A spatial transcriptomics and single-cell breast cancer study finds SPP1+ and TREM2+ tumour-associated macrophages enriched in ECM-myCAF and TGFβ-myCAF territories, supporting a macrophage-fibroblast niche; co-location is shown, not macrophage TGFB1 signalling to fibroblast receptors.</p>
+          <p class="quote-box"><code>PMID:38561380</code> (verified=True, confidence=0.65):
+          &ldquo;While FOLR2+ TAM are close to Detox-iCAF, TREM2+ and SPP1+ TAM are enriched in ECM-myCAF, IFNαβ-myCAF and TGFβ-myCAF-enriched niches.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Cancer-associated fibroblast spatial heterogeneity and EMILIN1 expression in the tumor microenvironment modulate TGF-β activity and CD8+ T-cell infiltration in breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Spatial transcriptomics of human breast tumours links myCAF territories to higher TGF-β signalling scores, supporting a fibroblast receiver state for the programme, but the study does not assign the ligand to macrophages and states that TGF-β activity is modulated by other CAF subsets (for example EMILIN1).</p>
+          <p class="quote-box"><code>PMID:38505604</code> (verified=True, confidence=0.50):
+          &ldquo;In the present study, spatial differences were mainly observed between the broad myCAF and iCAF subtypes, and myCAF were frequently spatially associated with higher TGF-β signaling.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Spatially resolved GR-TGFβ co-activation underlies cell-type-specific signalling in triple-negative breast cancer.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In spatial transcriptomics of triple-negative breast cancer, TGFBR2 (with GR) is most prominent in tumour cells and tumour-infiltrating immune cells, so the core receptor of the programme is not fibroblast-restricted and the receiver attribution is not unique.</p>
+          <p class="quote-box"><code>PMID:42972597</code> (verified=True, confidence=0.55):
+          &ldquo;Spatial co-localisation of GR and TGFBR2 – most prominent in tumour cells and tumour-infiltrating immune cells – was confirmed by confocal microscopy and supported by spatial gene correlation analyses.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Conservation of the transition of breast stroma into CAFs.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>A cross-species single-cell comparison of breast stroma and CAFs infers that TGF-β ligands from microenvironment cells act on receptor-expressing CAFs (PDGFRA, DCN and ACTA2 among CAF programme genes), consistent with the receiver side of the module; the sender is not resolved to macrophages and the inference is transcript-based.</p>
+          <p class="quote-box"><code>PMID:43116110</code> (verified=True, confidence=0.50):
+          &ldquo;Computational ligand-receptor analyses suggested a common mechanism for CAF education involving overexpression of TGF-β, PDGF, TNF, and NOTCH ligands in tumor microenvironment cells with reciprocal receptor expression in CAFs.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human breast cancer invasion and aggression correlates with ECM stiffening and immune cell infiltration.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Human breast tumour tissue analysis shows macrophage numbers, cellular TGF-β signalling and stromal stiffness covarying at the invasive front, which is module-level co-occurrence consistent with the hypothesis but not source tracing.</p>
+          <p class="quote-box"><code>PMID:25959051</code> (verified=True, confidence=0.40):
+          &ldquo;We also established that stroma stiffness and the level of cellular TGF beta signaling positively correlated with each other and with the number of infiltrating tumor-activated macrophages, which was highest in the more aggressive tumor subtypes.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data: TGFB1 gene record</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">DATABASE</span>
+          </div>
+          <p>In Human Protein Atlas core data TGFB1 is a predicted secreted protein with evidence at transcript level only and its enhanced single-cell RNA signal is in platelets, not macrophages; absent protein-level support for a secreted ligand in the sender cell is not a veto and is not scored down, but it does not corroborate macrophages as the source.</p>
+          <p class="quote-box"><code>HPA:ENSG00000105329</code> (verified=True, confidence=0.45):
+          &ldquo;RNA single cell type specific nCPM: {&quot;Platelets&quot;: &quot;2773.7&quot;}&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data: DCN gene record</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">DATABASE</span>
+          </div>
+          <p>Human Protein Atlas core data place DCN, a programme receptor-list member, in breast fibroblasts by RNA and as a protein secreted to the extracellular matrix with enhanced IHC reliability, supporting a fibroblast receiver compartment in normal breast; this is RNA cell-type enrichment, not protein localisation in tumour tissue.</p>
+          <p class="quote-box"><code>HPA:ENSG00000011465</code> (verified=True, confidence=0.55):
+          &ldquo;RNA tissue cell type enrichment: [&quot;Adrenal gland - Fibroblasts&quot;, &quot;Breast - Fibroblasts&quot;, &quot;Colon - Fibroblasts&quot;, &quot;Heart muscle - Fibroblasts&quot;, &quot;Kidney - Fibroblasts&quot;, &quot;Liver - Hepatic stellate cells&quot;, &quot;Pancreas - Fibroblasts&quot;, &quot;Pituitary gland - Fibroblasts&quot;, &quot;Prostate - Fibroblasts&quot;, &quot;Skin - Fibroblasts_2&quot;, &quot;Spleen - Smooth muscle cells&quot;, &quot;Stomach - Fibroblasts&quot;, &quot;Thyroid gland - Fibroblasts&quot;]&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas core data: TGFBR2 gene record</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">DATABASE</span>
+          </div>
+          <p>Human Protein Atlas core data show TGFBR2 protein evidence but low single-cell RNA cell-type specificity, with tissue cell-type enrichment in macrophages and endothelial cells and none in fibroblasts, so the central receptor is broadly expressed and does not mark fibroblasts as the unique receiver.</p>
+          <p class="quote-box"><code>HPA:ENSG00000163513</code> (verified=True, confidence=0.50):
+          &ldquo;RNA tissue cell type enrichment: [&quot;Heart muscle - Macrophages&quot;, &quot;Kidney - Endothelial cells&quot;, &quot;Pancreas - Endothelial cells&quot;, &quot;Pituitary gland - Endothelial cells&quot;, &quot;Stomach - Endothelial cells&quot;, &quot;Testis - Endothelial cells&quot;, &quot;Thyroid gland - Endothelial cells&quot;]&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>A live ClinicalTrials.gov v2 sweep of this indication returns a breast cancer trial of the TGF-β trap bintrafusp alfa that was halted on new sponsor safety data, not on accrual alone. No Phase A claim cites it. The programme proposes a macrophage TGFB1 to fibroblast axis as a therapeutic target, but the only clinical agents that neutralise this ligand in breast cancer have been stopped for safety and for sponsor withdrawal, and the registry gives no fibroblast or stromal readout at all, so therapeutic framing of the axis rests on no clinical evidence.</p>
+              <p class="quote-box"><code>NCT04296942</code> (verified=True):
+              &ldquo;the study was stopped due to new safety data from the company for M7824 and slow accrual&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> State the hypothesis as descriptive niche biology, not as a tractable target. If a therapeutic claim is retained, it must be tested with a stroma-directed readout (myCAF fraction, collagen alignment, αSMA by imaging mass cytometry) in a trial that doses intermittently, since every completed systemic TGF-β blockade trial in breast cancer so far reports either a safety stop or a sponsor stop.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The full text of the trial publication that Phase A cites as the clinical precedent reports an objective response rate of 9.1%, median progression-free survival of 1.3 months and one treatment-related death. Phase A quoted only the sentence that the drug was well tolerated, which is the authors&#x27; summary framing and not the safety table. A programme that nominates TGFB1 and its receptors as the actionable edge of this niche inherits a mortality signal and an essentially null efficacy signal.</p>
+              <p class="quote-box"><code>PMID:36568239</code> (verified=True):
+              &ldquo;There was 1 treatment-related death (dyspnea, hemolysis, and thrombocytopenia in a patient with extensive disease at trial entry).&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Rewrite the clinical section of the hypothesis so that the bintrafusp alfa cohort is recorded as a negative efficacy result with a fatal treatment-related event, and separate the question of whether the macrophage to fibroblast edge exists from the question of whether blocking it helps patients.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MINOR">
+              <div class="card-header">
+                <strong>Clinical Failure Or Safety</strong>
+                <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">MINOR</span>
+              </div>
+              <p>Phase A records only animal cardiac toxicity for the receptor arm (galunisertib). The ligand-neutralising arm carries a separate, histologically confirmed class effect in patients: cutaneous keratoacanthomas and squamous cell carcinoma under the anti-TGF-β antibody fresolimumab. The same lesions recur in the breast cohort of bintrafusp alfa, so this is a class liability of blocking the very ligand the programme nominates, and it is a pro-neoplastic effect in epithelium, which is the opposite of the tumour-restraining role the programme implicitly assigns to the pathway.</p>
+              <p class="quote-box"><code>PMID:25579378</code> (verified=True):
+              &ldquo;Based on central review, four patients developed lesions with histological characteristics of keratoacanthomas, and of these patients, a single case of well-differentiated squamous cell carcinoma was also found.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Add epithelial neoplasia as an expected on-target consequence of ligand-level TGF-β neutralisation to the safety section, and restrict any therapeutic reading of the programme to receptor- or integrin-level interventions that can be confined to the stromal compartment.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The programme reads a macrophage TGFB1 sender from transcript abundance, but functional TGF-β1 in the tumour microenvironment is dominated by a cell type that is absent from the Xenium panel and from every Phase A claim: platelets, which present latent TGF-β on GARP rather than secreting it. Phase A&#x27;s own protein evidence agrees, since the Human Protein Atlas places enhanced TGFB1 single-cell signal in platelets, yet that observation was used only as a missing-corroboration note and never as a competing source. Transcript-level attribution of the ligand to macrophages therefore does not establish who delivers active ligand to the fibroblast.</p>
+              <p class="quote-box"><code>PMID:28763790</code> (verified=True):
+              &ldquo;we found that platelets are the dominant source of functional TGFβ systemically as well as in the tumor microenvironment through constitutive expression of the TGFβ-docking receptor glycoprotein A repetitions predominant (GARP) rather than secretion of TGFβ per se&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Require an activity-level, not transcript-level, test of the sender: LAP or active TGF-β1 immunostaining with macrophage, platelet and tumour-cell markers in the same section, plus pSMAD2 in neighbouring fibroblasts, and a GARP (LRRC32) and integrin αvβ8 channel so that latent-ligand presentation by non-macrophage cells is measured rather than assumed away.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The strongest perturbation claim in Phase A comes from a study whose own causal variable is tumour-cell osteopontin, not macrophage TGFB1. The perturbation performed was Spp1 knockout in 4T1 tumour cells; macrophage enrichment and TGFβ1 secretion are downstream intermediates inferred from that upstream manipulation, and a second macrophage subset acts through CCL5 in the same model. Macrophage TGFB1 is therefore collinear with tumour OPN and with CCL5-mediated recruitment, and no experiment in the paper removes TGFB1 from macrophages specifically.</p>
+              <p class="quote-box"><code>PMID:40217301</code> (verified=True):
+              &ldquo;tumor-derived OPN predominantly drives the enrichment of TAMs in TNBC. Among them, Ly6C+CD206−/low TAMs secrete CCL5 to chemotaxis CAFS, while Ly6C−CD206high TAMs secrete TGFβ1 to activate CAFs&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Demand a macrophage-conditional Tgfb1 deletion (for example Lyz2-Cre Tgfb1 flox) with myCAF fraction and collagen alignment as endpoints, in a tumour model with intact Spp1, so that the sender edge is tested without the upstream tumour-cell variable, and in human tissue rather than 4T1 alone.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Competing Ligand</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Where a myeloid-to-fibroblast effect has been dissected experimentally in mammary carcinoma, the mediators that activate fibroblast migration were CXCL11, CXCL15, FGF2, IGF-I, IL1Ra, Resistin and Shh, with CXCL11 and FGF2 strongest, not TGF-β1. The same body of work perturbs TGF-β reception by myeloid cells rather than TGF-β1 production by them, which is the direction Phase A&#x27;s myeloid claims actually test. The myeloid-to-fibroblast edge in this tissue is thus populated by competing ligands outside the programme.</p>
+              <p class="quote-box"><code>PMID:25629162</code> (verified=True):
+              &ldquo;We have identified several CD11b+Gr1+ cell secreted proteins that activate fibroblast migration, including CXCL11, CXCL15, FGF2, IGF-I, IL1Ra, Resistin, and Shh.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Benchmark the programme against a competing-ligand null model: score CXCL11, FGF2, IGF1 and SHH ligand-receptor edges from the same myeloid cells to the same fibroblasts in the Xenium section and show that the TGFB1 edge survives, rather than reporting the TGFB1 edge alone.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The one human breast study in the Phase A set that actually ran spatially resolved ligand-receptor inference found the TGF-β edge into fibroblasts running from tumour cells through TGFB2 to TGFBR2 at the invasive margin, not from macrophages through TGFB1. Phase A cites the same figure three times, once as receiver-side support, once as co-location support and once as counter-evidence, so the atlas is being read in both directions at once. In the niche where the programme places its signal, the published spatial inference names a different sender and a different isoform.</p>
+              <p class="quote-box"><code>PMID:38561380</code> (verified=True):
+              &ldquo;tumor cells at the invasive margin, communicated with Detox-iCAF through the TGFβ2/TGFBR2 ligand-receptor pair&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Re-run the programme&#x27;s spatial inference with TGFB2 and TGFB3 as competing ligands and tumour cells as a competing sender in the same Xenium section, and report the macrophage TGFB1 to fibroblast edge only as the margin by which it exceeds the tumour TGFB2 edge. If the panel lacks TGFB2, record that as a panel-induced detection bias in favour of the hypothesis.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Genetic evidence in mammary carcinoma runs against the sign the programme assigns to the receiver arm. Deleting a single Tgfbr2 allele in fibroblasts produced earlier tumour formation, increased stromal cell accumulation and more lung metastasis, that is, fibroblast TGF-β reception restrains rather than drives malignant progression, and the escape mechanism ran through CXCL12 and CCL2. Together with the human CAF data in which TGFBR2 knockdown increased cancer cell growth and higher CAF TGFBR2 predicted better recurrence-free survival, the fibroblast receiver edge is of uncertain, and in these models opposite, sign for tumour phenotype.</p>
+              <p class="quote-box"><code>PMID:21374085</code> (verified=True):
+              &ldquo;Tgfbr2(hetFspKO) fibroblasts did not significantly increase tumor growth, but enhanced lung metastasis in PyVmT transgenic mice and in co-transplantation studies with PyVmT mammary carcinoma cells&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Separate the two claims the programme currently conflates: that macrophage TGFB1 induces a myofibroblastic state, and that this state is tumour-promoting. Test the second directly with fibroblast-restricted Tgfbr2 gain and loss of function in the same model, reading tumour and metastatic burden, and state the sign of the clinical association explicitly rather than assuming it is pro-tumour.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>2</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 5, &#x27;de_novo_gene_coverage_ratio&#x27;: None, &#x27;adversarial_challenges_audited&#x27;: 8, &#x27;full_text_xml_sources&#x27;: 3, &#x27;depth_deficits&#x27;: [&#x27;primary literature sources 5 &lt; 6&#x27;]}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "TGFB1", "ensembl_id": "ENSG00000105329", "role": "neighbourhood_source_ligand", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:39846260", "source_type": "pubmed", "title": "Extracellular matrix cancer-associated fibroblasts promote stromal fibrosis and immune exclusion in triple-negative breast cancer.", "claim_text": "In human triple-negative breast cancer single-cell data, SPP1-positive macrophages sit close to ecmCAFs, make more TGFB1 under hypoxia and promote differentiation of normal breast fibroblasts into ecmCAFs (abstract only; receptor and latent-ligand activation not tested).", "verbatim_quote": "Secreted phosphoprotein 1 (SPP1) positive macrophages (SPP1 + M\u03c6s) were closely localized to ecmCAFs and produced more transforming growth factor beta (TGFB1), interleukin 1 beta (IL1B), and SPP1 under hypoxic conditions.", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:40217301", "source_type": "pubmed", "title": "Tumor cell-derived osteopontin promotes tumor fibrosis indirectly via tumor-associated macrophages.", "claim_text": "In 4T1 mouse mammary tumours, macrophage-secreted TGF\u03b21 activates CAFs, since TGF\u03b21 blockade in TAM-CAF co-culture reduces \u03b1SMA, Fsp1 and Pdpn; the fibroblast receptor was not identified and the data are murine.", "verbatim_quote": "Although macrophages can promote the activation of fibroblasts by secreting a variety of cytokines [37\u201341], among the cytokines secreted by OPN-enriched TAMs, the activation of CAFs is primarily dependent on TGF\u03b21, as blocking TGF\u03b21 action in the co-culture system of TAMs and CAFs inhibits the transcription and protein expression of fibrosis-related genes, such as \u03b1SMA, Fsp1, and Pdpn, in TAM-induced CAFs mostly (Fig. 3J and K).", "verified": true, "circularity": null, "confidence": 0.7}, {"source_id": "PMID:41501529", "source_type": "pubmed", "title": "Advancing spatial cellular communication inference with ligand diffusion and transport model.", "claim_text": "A 2026 spatial cell-communication inference method predicts TGFB1 signalling to TGFBR2, TGFBR1 and ACVR1B that follows receptor expression domains in a spatial transcriptomic section; this is computational inference without sender cell attribution to macrophages or functional validation.", "verbatim_quote": "For example, the total received signals of L-R pairs TGFB1- > TGFBR2, TGFB1- > TGFBR1, and TGFB1- > ACVR1B recapitulated the expression domains of their respective receptors (Fig. 3b), supporting the interpretability of SCILD\u2019s inference.", "verified": true, "circularity": null, "confidence": 0.35}]}, {"symbol": "ACVR1", "ensembl_id": "ENSG00000115170", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "SIGNOR-246737", "source_type": "signor", "title": "SIGNOR 4.0 causal interaction TGFBR2 -> TGFBR2 (PMID:9155023)", "claim_text": "SIGNOR 4.0 records 45 curated directed edges among the programme genes, for example TGFBR2 to TGFBR2 (down-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.", "verbatim_quote": "Ser213, in the membrane-proximal segment outside the kinase domain, undergoes intra-molecular autophosphorylation which is essential for the activation of TbetaRII kinase activity, activation of TbetaRI and TGF-beta-induced growth inhibition", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "ACVR1B", "ensembl_id": "ENSG00000135503", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41501529", "source_type": "pubmed", "title": "Advancing spatial cellular communication inference with ligand diffusion and transport model.", "claim_text": "A 2026 spatial cell-communication inference method predicts TGFB1 signalling to TGFBR2, TGFBR1 and ACVR1B that follows receptor expression domains in a spatial transcriptomic section; this is computational inference without sender cell attribution to macrophages or functional validation.", "verbatim_quote": "For example, the total received signals of L-R pairs TGFB1- > TGFBR2, TGFB1- > TGFBR1, and TGFB1- > ACVR1B recapitulated the expression domains of their respective receptors (Fig. 3b), supporting the interpretability of SCILD\u2019s inference.", "verified": true, "circularity": null, "confidence": 0.35}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ACVR1C", "ensembl_id": "ENSG00000123612", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ACVRL1", "ensembl_id": "ENSG00000139567", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "APP", "ensembl_id": "ENSG00000142192", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "DCN", "ensembl_id": "ENSG00000011465", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "SIGNOR-246737", "source_type": "signor", "title": "SIGNOR 4.0 causal interaction TGFBR2 -> TGFBR2 (PMID:9155023)", "claim_text": "SIGNOR 4.0 records 45 curated directed edges among the programme genes, for example TGFBR2 to TGFBR2 (down-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.", "verbatim_quote": "Ser213, in the membrane-proximal segment outside the kinase domain, undergoes intra-molecular autophosphorylation which is essential for the activation of TbetaRII kinase activity, activation of TbetaRI and TGF-beta-induced growth inhibition", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "EGFR", "ensembl_id": "ENSG00000146648", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "SIGNOR-246737", "source_type": "signor", "title": "SIGNOR 4.0 causal interaction TGFBR2 -> TGFBR2 (PMID:9155023)", "claim_text": "SIGNOR 4.0 records 45 curated directed edges among the programme genes, for example TGFBR2 to TGFBR2 (down-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.", "verbatim_quote": "Ser213, in the membrane-proximal segment outside the kinase domain, undergoes intra-molecular autophosphorylation which is essential for the activation of TbetaRII kinase activity, activation of TbetaRI and TGF-beta-induced growth inhibition", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000146648", "source_type": "opentargets", "title": "Open Targets Platform: EGFR tractability and clinical candidates", "claim_text": "EGFR has 82 clinical candidates (TESEVATINIB, AFATINIB, BRIGATINIB, AFATINIB DIMALEATE, PANITUMUMAB, LAPATINIB, SAPITINIB, CANERTINIB DIHYDROCHLORIDE, BMS-690514, TUXOBERTINIB, PYROTINIB, NERATINIB, NERATINIB MALEATE, ERLOTINIB, CUDC-101, VARLITINIB, NAZARTINIB flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, High-Quality Pocket, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt loc med conf, UniProt SigP or TMHMM, Human Protein Atlas loc]; PR [Literature, UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Advanced Clinical]; clinical candidates n=82", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "ITGA8", "ensembl_id": "ENSG00000077943", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ITGAV", "ensembl_id": "ENSG00000138448", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:34711823", "source_type": "pubmed", "title": "Regulatory T cells promote cancer immune-escape through integrin \u03b1v\u03b28-mediated TGF-\u03b2 activation.", "claim_text": "Cell-type attribution against the sender: in mouse melanoma and breast models, cancer cells (not macrophages) are the major store of latent TGF-\u03b2, activated by integrin \u03b1v\u03b28 on Tregs.", "verbatim_quote": "Our data reveal that cancer cells as a major source of latent TGF-\u03b2 complex stored in the TME which is activated by Itg\u03b28pos Tregs.", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "ITGB1", "ensembl_id": "ENSG00000150093", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ITGB3", "ensembl_id": "ENSG00000259207", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ITGB6", "ensembl_id": "ENSG00000115221", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "ITGB8", "ensembl_id": "ENSG00000105855", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:34711823", "source_type": "pubmed", "title": "Regulatory T cells promote cancer immune-escape through integrin \u03b1v\u03b28-mediated TGF-\u03b2 activation.", "claim_text": "In mouse melanoma and breast cancer models, cancer cells supply the TGF-\u03b21 and regulatory T cells activate it through integrin \u03b1v\u03b28 (ITGB8), so ligand production and latent-ligand activation are attributed to cells other than macrophages, with T cells as the readout.", "verbatim_quote": "In this work, we demonstrate that the expression of the integrin \u03b1v\u03b28 in Tregs is essential to efficiently activate TGF-\u03b2 produced by cancer cells and promote tumor immune escape.", "verified": true, "circularity": null, "confidence": 0.65}, {"source_id": "PMID:34711823", "source_type": "pubmed", "title": "Regulatory T cells promote cancer immune-escape through integrin \u03b1v\u03b28-mediated TGF-\u03b2 activation.", "claim_text": "Cell-type attribution against the sender: in mouse melanoma and breast models, cancer cells (not macrophages) are the major store of latent TGF-\u03b2, activated by integrin \u03b1v\u03b28 on Tregs.", "verbatim_quote": "Our data reveal that cancer cells as a major source of latent TGF-\u03b2 complex stored in the TME which is activated by Itg\u03b28pos Tregs.", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}]}, {"symbol": "MMP2", "ensembl_id": "ENSG00000087245", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "SIGNOR-246737", "source_type": "signor", "title": "SIGNOR 4.0 causal interaction TGFBR2 -> TGFBR2 (PMID:9155023)", "claim_text": "SIGNOR 4.0 records 45 curated directed edges among the programme genes, for example TGFBR2 to TGFBR2 (down-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.", "verbatim_quote": "Ser213, in the membrane-proximal segment outside the kinase domain, undergoes intra-molecular autophosphorylation which is essential for the activation of TbetaRII kinase activity, activation of TbetaRI and TGF-beta-induced growth inhibition", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "MMP9", "ensembl_id": "ENSG00000100985", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "SIGNOR-246737", "source_type": "signor", "title": "SIGNOR 4.0 causal interaction TGFBR2 -> TGFBR2 (PMID:9155023)", "claim_text": "SIGNOR 4.0 records 45 curated directed edges among the programme genes, for example TGFBR2 to TGFBR2 (down-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.", "verbatim_quote": "Ser213, in the membrane-proximal segment outside the kinase domain, undergoes intra-molecular autophosphorylation which is essential for the activation of TbetaRII kinase activity, activation of TbetaRI and TGF-beta-induced growth inhibition", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "MTOR", "ensembl_id": "ENSG00000198793", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "SIGNOR-246737", "source_type": "signor", "title": "SIGNOR 4.0 causal interaction TGFBR2 -> TGFBR2 (PMID:9155023)", "claim_text": "SIGNOR 4.0 records 45 curated directed edges among the programme genes, for example TGFBR2 to TGFBR2 (down-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.", "verbatim_quote": "Ser213, in the membrane-proximal segment outside the kinase domain, undergoes intra-molecular autophosphorylation which is essential for the activation of TbetaRII kinase activity, activation of TbetaRI and TGF-beta-induced growth inhibition", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000198793", "source_type": "opentargets", "title": "Open Targets Platform: MTOR tractability and clinical candidates", "claim_text": "MTOR has 26 clinical candidates (GEDATOLISIB, BGT-226, SAMOTOLISIB, VISTUSERTIB, DACTOLISIB, SAPANISERTIB, VOXTALISIB, APITOLISIB, PF-04691502, RIDAFOROLIMUS, PKI-179, INDOXIMOD flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [UniProt loc high conf, GO CC high conf]; PR [UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; clinical candidates n=26", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "NOS2", "ensembl_id": "ENSG00000007171", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "PDGFRA", "ensembl_id": "ENSG00000134853", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "SIGNOR-246737", "source_type": "signor", "title": "SIGNOR 4.0 causal interaction TGFBR2 -> TGFBR2 (PMID:9155023)", "claim_text": "SIGNOR 4.0 records 45 curated directed edges among the programme genes, for example TGFBR2 to TGFBR2 (down-regulates activity). This restates the prior mask, with no cell-type resolution, so it is not independent evidence.", "verbatim_quote": "Ser213, in the membrane-proximal segment outside the kinase domain, undergoes intra-molecular autophosphorylation which is essential for the activation of TbetaRII kinase activity, activation of TbetaRI and TGF-beta-induced growth inhibition", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000134853", "source_type": "opentargets", "title": "Open Targets Platform: PDGFRA tractability and clinical candidates", "claim_text": "PDGFRA has 33 clinical candidates (SU-014813, FAMITINIB, CEDIRANIB, DOVITINIB, PAZOPANIB, SUNITINIB MALATE, SUNITINIB, PAZOPANIB HYDROCHLORIDE, NINTEDANIB, REGORAFENIB, MOTESANIB, FORETINIB, ENMD-981693, LINIFANIB, VATALANIB flagged in this indication). Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Approved Drug, Structure with Ligand, High-Quality Ligand, Druggable Family]; AB [Approved Drug, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [UniProt Ubiquitination, Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]; clinical candidates n=33", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "SDC2", "ensembl_id": "ENSG00000169439", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "TGFBR1", "ensembl_id": "ENSG00000106799", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:41501529", "source_type": "pubmed", "title": "Advancing spatial cellular communication inference with ligand diffusion and transport model.", "claim_text": "A 2026 spatial cell-communication inference method predicts TGFB1 signalling to TGFBR2, TGFBR1 and ACVR1B that follows receptor expression domains in a spatial transcriptomic section; this is computational inference without sender cell attribution to macrophages or functional validation.", "verbatim_quote": "For example, the total received signals of L-R pairs TGFB1- > TGFBR2, TGFB1- > TGFBR1, and TGFB1- > ACVR1B recapitulated the expression domains of their respective receptors (Fig. 3b), supporting the interpretability of SCILD\u2019s inference.", "verified": true, "circularity": null, "confidence": 0.35}, {"source_id": "PMID:26309397", "source_type": "pubmed", "title": "Clinical development of galunisertib (LY2157299 monohydrate), a small molecule inhibitor of transforming growth factor-beta signaling pathway.", "claim_text": "Review of galunisertib (TGFBR1/ALK5 kinase inhibitor) development states that continuous exposure caused cardiac toxicities in animals and required a PK/PD-based intermittent dosing strategy, a safety limit on therapeutically targeting TGFBR1 (secondary source, not a primary study).", "verbatim_quote": "Continuous long-term exposure to galunisertib caused cardiac toxicities in animals requiring adoption of a pharmacokinetic/pharmacodynamic-based dosing strategy to allow further development.", "verified": true, "circularity": null, "confidence": 0.6}, {"source_id": "PMID:25011545", "source_type": "pubmed", "title": "Myofibroblastic stromal reaction and lymph node status in invasive breast carcinoma: possible role of the TGF-\u03b21/TGF-\u03b2R1 pathway.", "claim_text": "Human invasive carcinoma immunohistochemistry found no TGF-\u03b2 expression in tumour stroma, which argues for tumour epithelium rather than stromal macrophages as the TGF-\u03b2 source; the same paper shows TGF-\u03b21 converts breast fibrocytes to SMA-positive myofibroblasts in vitro.", "verbatim_quote": "We found no expression of TGF-\u00df in normal breast tissue and tumor stroma.", "verified": true, "circularity": null, "confidence": 0.6}]}, {"symbol": "TGFBR2", "ensembl_id": "ENSG00000163513", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:38561380", "source_type": "pubmed", "title": "Deciphering the spatial landscape and plasticity of immunosuppressive fibroblasts in breast cancer.", "claim_text": "In primary human breast CAFs, TGFBR2 on the fibroblast is necessary for the Detox-iCAF to ECM-myCAF transition in the presence of cancer cells, supporting the receiver side; the ligand tested was TGF\u03b22 in a cancer-cell context, not macrophage TGFB1.", "verbatim_quote": "Reciprocally, silencing of TGFBRII in Detox-iCAF prevented the transition from Detox-iCAF to ECM-myCAF in the presence of cancer cells (Fig. 2Q, R), confirming that TGFBR2 is necessary for this transition.", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "PMID:41501529", "source_type": "pubmed", "title": "Advancing spatial cellular communication inference with ligand diffusion and transport model.", "claim_text": "A 2026 spatial cell-communication inference method predicts TGFB1 signalling to TGFBR2, TGFBR1 and ACVR1B that follows receptor expression domains in a spatial transcriptomic section; this is computational inference without sender cell attribution to macrophages or functional validation.", "verbatim_quote": "For example, the total received signals of L-R pairs TGFB1- > TGFBR2, TGFB1- > TGFBR1, and TGFB1- > ACVR1B recapitulated the expression domains of their respective receptors (Fig. 3b), supporting the interpretability of SCILD\u2019s inference.", "verified": true, "circularity": null, "confidence": 0.35}, {"source_id": "PMID:21041659", "source_type": "pubmed", "title": "Autocrine TGF-beta and stromal cell-derived factor-1 (SDF-1) signaling drives the evolution of tumor-promoting mammary stromal myofibroblasts.", "claim_text": "In a breast tumour xenograft model, autocrine TGF-\u03b2 (and SDF-1) signalling within the fibroblasts themselves initiates and maintains myofibroblast differentiation, so fibroblast-intrinsic ligand supply competes with a macrophage sender (abstract only).", "verbatim_quote": "These autocrine-signaling loops initiate and maintain the differentiation of fibroblasts into myofibroblasts and the concurrent tumor-promoting phenotype.", "verified": true, "circularity": null, "confidence": 0.65}]}, {"symbol": "TGFBR3", "ensembl_id": "ENSG00000069702", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "PMID:27827906", "source_type": "pubmed", "title": "T\u03b2RIII Expression in Human Breast Cancer Stroma and the Role of Soluble T\u03b2RIII in Breast Cancer Associated Fibroblasts.", "claim_text": "TGFBR3 is downregulated in breast CAFs and tumour stroma, which runs against a fibroblast-receiver role for TGFBR3 in the programme.", "verbatim_quote": "During these investigations, we discovered that a shared TGF-\u03b2 component TGFBR3 (also known as Betaglycan) was downregulated in Cancer-Associated-Fibroblasts (CAFs) [10].", "verified": true, "circularity": null, "confidence": 0.55}, {"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}]}, {"symbol": "VASN", "ensembl_id": "ENSG00000168140", "role": "self_target_receptor", "weight": 0.0, "provenance": "PRIOR_MASKED", "verdict": "REVISE", "reason": "Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity.", "claims": [{"source_id": "OmniPath:interactions/TGFB1", "source_type": "database", "title": "OmniPath ligand-receptor edges for TGFB1 (license=commercial)", "claim_text": "OmniPath (license=commercial) holds 32 directed edges from TGFB1 to the programme receptors; 9 are stimulatory (APP, EGFR, MMP2, MMP9, MTOR, TGFBR1, TGFBR1_TGFBR2, TGFBR2, TGFBR3) and 21 carry no sign (ACVR1, ACVR1B_TGFBR2, ACVR1C_TGFBR2, ACVR1_TGFBR1, ACVR1_TGFBR1_TGFBR2, ACVR1_TGFBR2, ACVRL1, DCN, H3BM21_ITGAV, ITGA8, ITGAV, ITGAV_ITGB1, ITGAV_ITGB3, ITGAV_ITGB6, ITGAV_ITGB8, ITGB1, ITGB3, ITGB6, ITGB8, SDC2, VASN). This restates the prior mask and carries no sender or receiver cell-type resolution, so it is not independent evidence.", "verbatim_quote": "TGFB1\tNOS2\tligand_to_receptor\tFalse\tTrue\t2", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.3}, {"source_id": "OpenTargets:ENSG00000105329+ENSG00000115170+ENSG00000135503", "source_type": "opentargets", "title": "Open Targets Platform: remaining programme genes, tractability and clinical candidates", "claim_text": "TGFB1, ACVR1, ACVR1B, ACVR1C, ACVRL1, APP, DCN, ITGA8, ITGAV, ITGB1, ITGB3, ITGB6, ITGB8, MMP2, MMP9, NOS2, SDC2, TGFBR1, TGFBR2, TGFBR3, VASN have no clinical candidate recorded in Open Targets, so there is no clinical precedence for them in this indication. Absence of safety records is absence of records, not clearance, and an Open Targets record is target-level, so it says nothing about which cell type carries the target.", "verbatim_quote": "tractability SM [Structure with Ligand, Med-Quality Pocket, Druggable Family]; AB [Advanced Clinical, UniProt loc high conf, GO CC high conf, UniProt SigP or TMHMM]; PR [Database Ubiquitination, Half-life Data, Small Molecule Binder]; OC [Approved Drug]", "verified": true, "circularity": null, "confidence": 0.5}, {"source_id": "Fixture:nc_04_hbc_tgfb1_combined_gp_v2", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "TGFB1_ligand_receptor_GP persists after compositional conditioning and correlates with epithelial_mesenchymal_transition_score across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=1.18 (empirical p=0.0003 at 30.0 um), progression Spearman rho=0.74", "verified": true, "circularity": null, "confidence": 0.92}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

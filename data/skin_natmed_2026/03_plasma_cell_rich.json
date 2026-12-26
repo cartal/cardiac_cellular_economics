@@ -1,0 +1,121 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "skin_natmed2026_plasma_cell_rich_v1",
+    "reference_origin": "Steele et al., Nature Medicine 2026 (https://www.nature.com/articles/s41591-026-04738-3), Fig. 4i-l & Supplementary Fig. 23; AD-enriched across 6 tissue sections near eccrine sweat glands/ducts and perivascular regions (proposed gland-associated humoral niche)",
+    "platform": "10x Xenium & Visium Human Skin Spatial Atlas",
+    "nichecompass_version": "0.3.3",
+    "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+  },
+  "niche_metadata": {
+    "niche_id": "plasma_cell_rich",
+    "niche_name": "Eccrine Sweat Gland-Associated Humoral Niche (plasma_cell_rich)",
+    "disease_indication": {
+      "label": "atopic dermatitis",
+      "mondo_id": "MONDO:0004979",
+      "efo_id": "EFO:0000274",
+      "tissue_uberon_id": "UBERON:0002097"
+    },
+    "progression_covariate": {
+      "name": "ad_gland_associated_humoral_infiltration",
+      "scale": "healthy_vs_lesional_AD_six_sections",
+      "direction": "enriched_in_lesional_AD_near_eccrine_sweat_glands"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "Sweat_gland_cells",
+      "cell_ontology_id": "CL:0000315",
+      "proportion_in_niche": 0.36,
+      "mean_cells_per_donor_niche": 420,
+      "primary_spatial_neighbours": ["Plasma_cells", "Sweat_gland_channel_cells"]
+    },
+    {
+      "cell_type": "Sweat_gland_channel_cells",
+      "cell_ontology_id": "CL:0000315",
+      "proportion_in_niche": 0.28,
+      "mean_cells_per_donor_niche": 330,
+      "primary_spatial_neighbours": ["Sweat_gland_cells", "Plasma_cells"]
+    },
+    {
+      "cell_type": "Plasma_cells",
+      "cell_ontology_id": "CL:0000786",
+      "proportion_in_niche": 0.36,
+      "mean_cells_per_donor_niche": 415,
+      "primary_spatial_neighbours": ["Sweat_gland_cells", "Sweat_gland_channel_cells"]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "CCL28_CCL20_PIGR_Humoral_GP",
+      "programme_type": "combined_interaction_gp",
+      "prior_mask_sources": ["OmniPath", "NicheNet_v2"],
+      "candidate_sender_cell_type": "Sweat_gland_cells",
+      "candidate_receiver_cell_type": "Plasma_cells",
+      "prior_masked_genes": [
+        {
+          "symbol": "CCL28",
+          "ensembl_id": "ENSG00000151882",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.91,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CCL20",
+          "ensembl_id": "ENSG00000115009",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.84,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CCR10",
+          "ensembl_id": "ENSG00000184451",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.87,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CCR6",
+          "ensembl_id": "ENSG00000112486",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.78,
+          "circularity_flag": "PRIOR_MASKED"
+        }
+      ],
+      "de_novo_addon_genes": [
+        {
+          "symbol": "PIGR",
+          "ensembl_id": "ENSG00000162896",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.88,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        }
+      ]
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "6_sections_AD_enriched",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 1.72,
+      "receiver_intrinsic_niche_de_effect": 0.96,
+      "receiver_intrinsic_empirical_p": 0.0024,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "ad_gland_associated_humoral_infiltration",
+      "pseudobulk_spearman_rho": 0.61,
+      "pseudobulk_p_value": 0.0185,
+      "lodo_sign_consistent": true,
+      "lodo_min_rho": 0.44
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": true
+    }
+  }
+}

@@ -1,5 +1,5 @@
 # Prefetch digest: 24_nsclc_arginine_mebocost_gp
-Spec SHA-256 8b5065c9c9404d9a. Niche 10- Lymphoid rich stroma; Macrophage to CD8+T; ligands ADPRH, ASL; receptors .
+Spec SHA-256 a296b4aabc48a6f6. Niche 10- Lymphoid rich stroma; Macrophage to CD8+T; ligands ADPRH, ASL; receptors .
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -18,12 +18,12 @@ Open prefetch.json only for a record this digest points at.
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
 
 ## Primary-study candidates by era (title, PMID, open access)
-### 2024_2026: 50 candidates
+### 2024_2026: 49 candidates
 - PMID:41507340 PMC12865201 OA [SLC7A1,SLC7A2,SLC7A3] Integrative pan-cancer analysis reveals the prognostic and immunological significance of SLC7 family cationic amino acid
 - PMID:39807482 PMC11725534 OA [SLC38A4,SLC7A3] A Review on the Role of Human Solute Carriers Transporters in Cancer.
+- PMID:40739558 PMC12308991 OA [SLC7A2,SLC7A3] A cost minimization analysis of the implementation of the international lung screening trial in Catalonia (Spain).
 - PMID:42201951 PMC13229280 OA [ADPRH,L-Arginine] Transition-state analysis of the arginine-specific human ADP-ribosyltransferase 1.
 - PMID:42138548 PMC13372427 -- [SLC7A1] A Combinatorial Model of Serum tsRNAs as a Diagnostic Biomarker for Non-Small Cell Lung Cancer.
-- PMID:40739558 PMC12308991 OA [SLC7A3] A cost minimization analysis of the implementation of the international lung screening trial in Catalonia (Spain).
 - PMID:41493844 PMC12772631 OA [GPRC6A] Abstracts of the 84&lt;sup&gt;th&lt;/sup&gt; Annual Meeting of the Japanese Cancer Association.
 - PMID:42216441  -- [ASL] Amivantamab in advanced non-small cell lung cancer with epidermal growth factor receptor exon 20 insertion mutations: Re
 - PMID:42569919 PMC13549385 OA [ASL] Association of sodium-glucose co-transport protein 2 inhibitor use with clinical outcomes in patients receiving immune c
@@ -40,10 +40,10 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:41515905 PMC12785662 OA [GPRC6A] First Report of Entrectinib as a Treatment Option for Pure Squamous Cell Carcinoma Harboring &lt;i&gt;ROS1&lt;/i&gt; Rea
 - PMID:43032618 PMC13760710 OA [AVPR2] Functional lung avoidance planning with combined ventilation-perfusion imaging versus individual functional imaging in l
 - PMID:38802575 PMC11217286 -- [ADPRH] Gerogenes and gerosuppression: the pillars of precision geromedicine.
-- PMID:39144431 PMC11320004 OA [SLC7A2] Identification and analysis of inflammation-related biomarkers in tetralogy of Fallot.
 - PMID:39236027 PMC11376552 OA [SLC38A4] Identifying crucial lncRNAs and mRNAs in hypoxia-induced A549 lung cancer cells and investigating their underlying mecha
 - PMID:43084026  -- [ASL] Immunomodulatory Effects of Lactiplantibacillus plantarum and Bacteroides fragilis Cell-Free Supernatants Favor Apoptosi
 - PMID:40801020 PMC12341593 OA [ADPRH] Inhibition of ARH2 by pH/ROS-responsive nanosystem for improved lung adenocarcinoma immunochemotherapy.
+- PMID:41422484 PMC13147325 OA [GPRC6A] LAT1/SLC7A5-mediated amino acid uptake is regulated by redox signals triggered by formyl-peptide receptor 2.
 ### 2019_2023: 54 candidates
 - PMID:36654811 PMC9842415 OA [L-Arginine] A Mechanism Exploration for the Yi-Fei-San-Jie Formula against Non-Small-Cell Lung Cancer Based on UPLC-MS/MS, Network P
 - PMID:33854592 PMC8040889 OA [ADPRH] ADPRH is a prognosis-related biomarker and correlates with immune infiltrates in low grade glioma.

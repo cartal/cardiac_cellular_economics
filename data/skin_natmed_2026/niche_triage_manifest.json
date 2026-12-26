@@ -1,0 +1,76 @@
+{
+  "source_paper": "Steele et al., Nature Medicine 2026 (https://www.nature.com/articles/s41591-026-04738-3)",
+  "indications": {
+    "atopic_dermatitis": {"mondo": "MONDO:0004979", "efo": "EFO:0000274"},
+    "psoriasis": {"mondo": "MONDO:0005083", "efo": "EFO:0000676"}
+  },
+  "total_rows": 25,
+  "partition": {
+    "tier2_disease_deep_dive": [
+      {
+        "niche": "sebaceous_immune",
+        "fixture_path": "data/skin_natmed_2026/01_sebaceous_immune.json",
+        "named_genes_mapped": ["IL15", "ALDH1A1", "FADS2", "PNPLA3", "CCL19", "CD274", "PDCD1LG2"],
+        "context": "Persists post-treatment, absent in long-term remission, returns on relapse; sebaceous_duct remission comparator (Fig. 4g)."
+      },
+      {
+        "niche": "T zone-like",
+        "fixture_path": "data/skin_natmed_2026/02_T_zone_like.json",
+        "named_genes_mapped": ["CCL19", "CCL17", "CCL22"],
+        "context": "Expanded in lesional AD and psoriasis; chemokines explicitly tagged DE_NOVO_UNMASKED (MintFlow microenvironment-induced programme, not NicheCompass prior masks)."
+      },
+      {
+        "niche": "plasma_cell_rich",
+        "fixture_path": "data/skin_natmed_2026/03_plasma_cell_rich.json",
+        "named_genes_mapped": ["CCL28", "CCL20", "PIGR"],
+        "context": "AD-enriched across 6 sections near eccrine sweat glands/ducts and perivascular regions; sweat_gland and sweat_gland_channel share CCL28/CCL20/PIGR."
+      },
+      {
+        "niche": "epidermal_APChi",
+        "fixture_path": "data/skin_natmed_2026/04_epidermal_APChi.json",
+        "named_genes_mapped": ["ITGAM", "ITGAX"],
+        "context": "AD focal spongiosis (cDC2_MMP12hi); explicitly encodes replication caveat: Not recovered in the validation dataset."
+      }
+    ],
+    "healthy_homeostatic_safety_comparators": [
+      {
+        "niche": "small_blood_vessel",
+        "cell_types": ["Pericyte1", "F2/3_perivascular", "F3_fibroblast FRC-like", "abundant immune cells including plasma cells"],
+        "genes": ["CCL19", "CXCL12", "CH25H"],
+        "safety_flag": "Shared CCL19 and F3_FRC-like fibroblasts with T zone-like and sebaceous_immune; homeostatic perivascular plasma cell and immune trafficking liability."
+      },
+      {
+        "niche": "large_blood_vessel",
+        "cell_types": ["Pericyte2_VSMCs"],
+        "genes": ["CASQ2", "MYH11", "SGCA"],
+        "safety_flag": "Immune-sparse vascular smooth muscle comparator; confirms vascular selectivity."
+      },
+      {
+        "niche": "perineural",
+        "cell_types": ["Schwann cells", "F5_NGFR+ fibroblasts", "Mac_CX3CR1+"],
+        "genes": ["CX3CR1", "P2RY12", "CD14"],
+        "safety_flag": "Homeostatic neuro-immune myeloid niche; safety comparator for myeloid/integrin targeting (ITGAM/ITGAX)."
+      }
+    ],
+    "anatomical_figure_only_context_18": [
+      "papillary_dermis",
+      "reticular_dermis",
+      "epidermis_basal",
+      "epidermis_mid",
+      "epidermis_upper",
+      "epidermisInflamm_mid",
+      "hypodermis",
+      "sweat_gland",
+      "sweat_gland_channel",
+      "HF_inner",
+      "HF_outer",
+      "HF_innermost",
+      "muscle",
+      "sebaceous_gland",
+      "sebaceous_duct",
+      "reticular_dermis_LErich",
+      "venule_muscle",
+      "KCinflamm_basal"
+    ]
+  }
+}

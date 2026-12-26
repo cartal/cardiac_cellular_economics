@@ -1,5 +1,5 @@
 # Prefetch digest: 18_nsclc_hgf_met_gp
-Spec SHA-256 8d0ed2f363b77a34. Niche 1- Tumor (stroma border); Fibroblast to Tumour; ligands HGF; receptors CD44, EGFR, FN1, MAPK1, MAPK3, MET, NRP1, SDC1, SDC2, STAT3.
+Spec SHA-256 9058048a95faef32. Niche 1- Tumor (stroma border); Fibroblast to Tumour; ligands HGF; receptors CD44, EGFR, FN1, MAPK1, MAPK3, MET, NRP1, SDC1, SDC2, STAT3.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -13,10 +13,14 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath HGF -> STAT3 (ligand_to_receptor, sign +, curation 2, refs ProtMapper:32722178, ProtMapper:23648337)
 - OmniPath HGF -> MAPK3 (ligand_to_receptor, sign -, curation 2, refs ProtMapper:16397249, ProtMapper:17667909)
 - OmniPath HGF -> MAPK1 (ligand_to_receptor, sign -, curation 2, refs ProtMapper:16397249, ProtMapper:17667909)
+- SIGNOR SIGNOR-281322 HGF -> MET: up-regulates activity [BTO:0000794], PMID 33905375
 - SIGNOR SIGNOR-278887 HGF -> MET: up-regulates activity, PMID 37450419
 - SIGNOR SIGNOR-38429 HGF -> MET: up-regulates, PMID 8380735
 - SIGNOR SIGNOR-251742 STAT3 -> HGF: up-regulates quantity by expression, PMID 11278729
-- SIGNOR SIGNOR-281322 HGF -> MET: up-regulates activity [BTO:0000794], PMID 33905375
+- SIGNOR SIGNOR-20549 MAPK3 -> EGFR: down-regulates, PMID 1651322
+- SIGNOR SIGNOR-235692 EGFR -> STAT3: up-regulates activity [BTO:0000150], PMID 22693070
+- SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
+- SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-235951 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236483 EGFR -> EGFR: up-regulates activity, PMID 10653583
 - SIGNOR SIGNOR-235956 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
@@ -30,10 +34,6 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-236531 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
 - SIGNOR SIGNOR-236487 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-20545 MAPK1 -> EGFR: down-regulates activity, PMID 1651322
-- SIGNOR SIGNOR-20549 MAPK3 -> EGFR: down-regulates, PMID 1651322
-- SIGNOR SIGNOR-235692 EGFR -> STAT3: up-regulates activity [BTO:0000150], PMID 22693070
-- SIGNOR SIGNOR-236516 EGFR -> EGFR: up-regulates activity [BTO:0002882], PMID 16122376
-- SIGNOR SIGNOR-236471 EGFR -> EGFR: up-regulates activity [BTO:0000567], PMID 10653583
 - SIGNOR SIGNOR-165350 FN1 -> MAPK3: up-regulates, PMID 20457810
 - SIGNOR SIGNOR-279635 MAPK1 -> STAT3: down-regulates activity, PMID 9872331
 - SIGNOR SIGNOR-249415 MAPK1 -> MAPK1: up-regulates activity, PMID 1712480
@@ -46,9 +46,9 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-182628 MAPK3 -> MAPK3: up-regulates activity, PMID 19060905
 - SIGNOR SIGNOR-249450 MAPK3 -> STAT3: up-regulates activity [BTO:0000007], PMID 14551213
 - SIGNOR SIGNOR-249471 MAPK3 -> MAPK3: up-regulates activity, PMID 1712480
+- SIGNOR SIGNOR-280041 MET -> STAT3: up-regulates activity, PMID 30143645
 - SIGNOR SIGNOR-37727 MET -> MET: up-regulates, PMID 8302603
 - SIGNOR SIGNOR-37723 MET -> MET: up-regulates, PMID 8302603
-- SIGNOR SIGNOR-280041 MET -> STAT3: up-regulates activity, PMID 30143645
 
 ## Tractability and clinical precedence (Open Targets)
 - HGF (hepatocyte growth factor; also SF, HPTA, F-TCF, HGFB): SM Structure with Ligand,High-Quality Pocket; AB Advanced Clinical,GO CC high conf; 2 clinical candidates, 2 in non-small cell lung cancer (FICLATUZUMAB, RILOTUMUMAB); safety: regulation of transcription factor activity
@@ -135,7 +135,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:43161619 PMC13853644 OA [STAT3] Association of expression of mitotic spindle positioning protein with clinicopathologic features and postoperative progn
 - PMID:42935941 PMC13697822 OA [MAPK3] BMP2, transcriptionally regulated by GATA6, accelerates the proliferation and invasion of lung squamous carcinoma cells.
 - PMID:42106797 PMC13156893 OA [HGF] CASK promotes non-small cell lung cancer growth through coordinated regulation of EGFR expression, trafficking, and p21 
-- PMID:43088534 PMC13802463 OA [STAT3] CCND2 Expression in Lung Adenocarcinoma and Lung Squamous Cell Carcinoma: Prognostic and Transcriptomic Associations in 
 - PMID:42719221 PMC13555595 OA [NRP1] CCT2 defines a highly cisplatin-resistant and poor-prognosis subtype of lung adenocarcinoma.
 - PMID:42885315 PMC13711147 OA [NRP1] CHCHD2 as a prognostic biomarker and therapeutic target in lung adenocarcinoma: Insights from pan‑cancer multi‑omics and
 - PMID:42000855 PMC13233825 OA [STAT3] Causal inference of glucocorticoid signaling in non-small cell lung cancer: integrating Mendelian randomization, single-
@@ -147,14 +146,14 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:42724414 PMC13559638 OA [STAT3] Expression of the NLRP12/NF-κB/iNOS axis in lung tissues across stages of non-small cell lung cancer and its mechanism i
 - PMID:43041748 PMC13771516 OA [FN1] Febuxostat inhibits non-small cell lung cancer cell proliferation under starvation conditions by modulating xanthine oxi
 - PMID:42398861  -- [EGFR] Focadhesin interacts with SALL4 to regulate EGFR signaling and oncogenesis in non-small cell lung cancer.
-### 2019_2023: 57 candidates
+- PMID:42477711 PMC13663042 OA [MAPK1] Genetic evidence for a potential role of cytoskeleton-associated protein 2 in lung squamous cell carcinoma: a bidirectio
+### 2019_2023: 58 candidates
 - PMID:36922519 PMC10017798 OA [EGFR,MAPK1,MAPK3] Comprehensive characterization of B7 family members in NSCLC and identification of its regulatory network.
 - PMID:36654811 PMC9842415 OA [MAPK1,MAPK3] A Mechanism Exploration for the Yi-Fei-San-Jie Formula against Non-Small-Cell Lung Cancer Based on UPLC-MS/MS, Network P
 - PMID:37171352 PMC10174420 OA [EGFR,FN1] Analysis of immune subtypes in non-small-cell lung cancer based on TCGA database.
 - PMID:36969247 PMC10033599 OA [MAPK3,STAT3] Differentiation-related genes in tumor-associated macrophages as potential prognostic biomarkers in non-small cell lung 
 - PMID:38204702 PMC10775106 OA [EGFR,MET] Genomic profiling and metastatic risk in early-stage non-small cell lung cancer.
 - PMID:37859622 PMC10620845 OA [MAPK1,MAPK3] Licochalcone A induces cell cycle arrest and apoptosis via suppressing MAPK signaling pathway and the expression of FBXO
-- PMID:37818081 PMC10560951 -- [NRP1,SDC1] SLC17A9 as a prognostic biomarker correlated with immune infiltrates in human non-small cell lung cancer.
 - PMID:38115703 PMC10731139 OA [CD44,FN1] Single-cell and spatial transcriptomics reveal POSTN + cancer-associated fibroblasts correlated with immune suppression 
 - PMID:38259849 PMC10800788 OA [HGF] A novel gene signature related to focal adhesions for distinguishing and predicting the prognosis of lung squamous cell 
 - PMID:37815661 PMC11797292 -- [STAT3] Alteration of serum bile acids in non-small cell lung cancer identified by a validated LC-MS/MS method.
@@ -173,6 +172,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:37795095 PMC10547148 OA [MET] Efficacy and safety of immunotherapy combined with single-agent chemotherapy as second- or later-line therapy for metast
 - PMID:38020306 PMC10660168 OA [EGFR] Efficacy of neoadjuvant therapy for lung squamous cell carcinoma and lung adenocarcinoma: A retrospective comparative st
 - PMID:37175885 PMC10179037 OA [MAPK3] Endocan Promotes Pro-Tumorigenic Signaling in Lung Cancer Cells: Modulation of Cell Proliferation, Migration and lncRNAs
+- PMID:37341056 PMC10701773 OA [SDC1] Expression of cancer-testis antigens in the immune microenvironment of non-small cell lung cancer.
 ### pre_2019: 58 candidates
 - PMID:27994498 PMC5165686 OA [EGFR,HGF] Association between survivin genetic polymorphisms and epidermal growth factor receptor mutation in non-small-cell lung 
 - PMID:29394946 PMC5797354 OA [HGF,MAPK1] Clinical value of miR-198-5p in lung squamous cell carcinoma assessed using microarray and RT-qPCR.

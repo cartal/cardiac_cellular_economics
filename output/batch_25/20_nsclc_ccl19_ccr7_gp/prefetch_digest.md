@@ -1,5 +1,5 @@
 # Prefetch digest: 20_nsclc_ccl19_ccr7_gp
-Spec SHA-256 ede0b45c9282a771. Niche 11- Lymphoid aggregates; Fibroblast to CD4+T; ligands CCL19; receptors ACKR2, ACKR4, CCR10, CCR7, CCRL2, CXCR3.
+Spec SHA-256 5d38a7772fc1fef0. Niche 11- Lymphoid aggregates; Fibroblast to CD4+T; ligands CCL19; receptors ACKR2, ACKR4, CCR10, CCR7, CCRL2, CXCR3.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -9,8 +9,8 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath CCL19 -> CXCR3 (ligand_to_receptor, sign +, curation 7, refs LRdb:9660793, Baccin2019:9660793, CellTalkDB:9660793)
 - OmniPath CCL19 -> CCR10 (ligand_to_receptor, sign +, curation 8, refs ConnectomeDB2025:10706668, InnateDB:10706668, LRdb:10706668)
 - OmniPath CCL19 -> ACKR2 (ligand_to_receptor, sign +, curation 6, refs SPIKE_LC:16189514, LRdb:10706668, CellTalkDB:10706668)
-- SIGNOR SIGNOR-268416 CCL19 -> ACKR4: up-regulates activity [BTO:0001938], PMID 23341447
 - SIGNOR SIGNOR-278123 CCL19 -> CCR7: up-regulates activity [BTO:0000007], PMID 19497875
+- SIGNOR SIGNOR-268416 CCL19 -> ACKR4: up-regulates activity [BTO:0001938], PMID 23341447
 
 ## Tractability and clinical precedence (Open Targets)
 - CCL19 (C-C motif chemokine ligand 19; also ELC, MIP-3-beta, MIP3B, SCYA19, MIP-3b): SM none; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
@@ -61,12 +61,12 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:36263088 PMC9576184 OA [CCL19,CCR7] Shared network pattern of lung squamous carcinoma and adenocarcinoma illuminates therapeutic targets for non-small cell 
 - PMID:38115703 PMC10731139 OA [CCL19,CCR7] Single-cell and spatial transcriptomics reveal POSTN + cancer-associated fibroblasts correlated with immune suppression 
 - PMID:37777155 PMC10641166 OA [CXCR3] BATF2 inhibits PD-L1 expression and regulates CD8+ T-cell infiltration in non-small cell lung cancer.
+- PMID:34956534 PMC8661166 -- [CCR10] CCR10/CCL27 crosstalk regulates cell metastasis via PI3K-Akt signaling axis in non-small-cell lung cancer.
 - PMID:37056937 PMC10086750 OA [ACKR2] CXCL14 promotes metastasis of non-small cell lung cancer through ACKR2-depended signaling pathway.
 - PMID:36389757 PMC9647047 OA [CCR7] Construction of a B cell-related gene pairs signature for predicting prognosis and immunotherapeutic response in non-sma
 - PMID:36385048 PMC9751725 OA [ACKR4] Development of Acute Adult T-cell Leukemia Following PD-1 Blockade Therapy for Lung Cancer.
 - PMID:37069494 PMC10111667 OA [CCRL2] EZH2 as a prognostic-related biomarker in lung adenocarcinoma correlating with cell cycle and immune infiltrates.
 - PMID:35733630 PMC9208940 OA [ACKR4] Exploration of Potential Targets and Mechanisms of Fisetin in the Treatment of Non-Small-Cell Lung Carcinoma via Network
-- PMID:36160018 PMC9500381 OA [CCR10] FOXP family DNA methylation correlates with immune infiltration and prognostic value in NSCLC.
 - PMID:37635349 PMC10464541 OA [ACKR4] Global research trends on B7-H3 for cancer immunotherapy: A bibliometric analysis (2012-2022).
 - PMID:38304459 PMC10830900 OA [CCL19] Gut microbiota and its metabolites in non-small cell lung cancer and brain metastasis: from alteration to potential micr
 - PMID:35993327 PMC9415445 OA [ACKR4] Identification of cancer risk assessment signature in patients with chronic obstructive pulmonary disease and exploratio

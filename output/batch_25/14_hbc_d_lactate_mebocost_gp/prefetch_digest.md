@@ -1,5 +1,5 @@
 # Prefetch digest: 14_hbc_d_lactate_mebocost_gp
-Spec SHA-256 b8cecb6cad041e5c. Niche Stromal; EMT to Macrophage; ligands HAGH, HAGHL; receptors .
+Spec SHA-256 5b68e196b5432ff5. Niche Stromal; EMT to Macrophage; ligands HAGH, HAGHL; receptors .
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -14,13 +14,14 @@ Open prefetch.json only for a record this digest points at.
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
 
 ## Primary-study candidates by era (title, PMID, open access)
-### 2024_2026: 29 candidates
-- PMID:42738259 PMC13564525 OA [HCAR1,SLC16A1] EIF3H Modulates Glycolysis Through LDHA Stabilization in Triple-Negative Breast Cancer.
+### 2024_2026: 30 candidates
+- PMID:43218568 PMC13889834 OA [SLC16A1] A lactate-fatty acid loop drives prostate cancer bone colonization by mediating metabolic interplay between tumor cells 
 - PMID:40252157 PMC12009256 OA [HAGHL] ADAMTSL2 is an independent predictor for the prognosis of gastric cancer.
 - PMID:41394877 PMC12696411 OA [HCAR1] CD155-based chimeric antigen receptor T cells: a promising immunotherapy for cervical and breast cancer.
 - PMID:43052738 PMC13779669 OA [D-Lactic acid] Chuining Formula Promotes Apoptosis and Inhibits Glycolysis in Pituitary Tumor by Inhibiting KIF20B.
 - PMID:41338184  -- [HAGH] Development of a high-affinity anti-ROR1 variable region for broad anti-cancer immunotherapy.
 - PMID:40710214 PMC12293708 OA [SLC16A1] Differential BACH1 Expression in Basal-like Breast Tumors of Black Women Identified via Immunohistochemistry.
+- PMID:42738259 PMC13564525 OA [HCAR1] EIF3H Modulates Glycolysis Through LDHA Stabilization in Triple-Negative Breast Cancer.
 - PMID:42712446 PMC13549885 OA [HAGHL] Editorial: Multi-omics interrogation of tumor-associated macrophages: paving the way for next-generation cancer immunoth
 - PMID:41179636 PMC12572701 -- [HAGHL] Exploring Breast Cancer-Associated Genes: A Comprehensive Analysis and Competitive Endogenous RNA Network Construction.
 - PMID:43119999 PMC13823776 OA [D-Lactic acid] Fucoidan restores age-associated intestinal homeostasis in aged mice.
@@ -39,7 +40,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:42743116 PMC13577351 OA [HAGHL] Prognostic value of melatonin-related signature genes in lung adenocarcinoma.
 - PMID:42609907 PMC13480980 OA [HAGH] Rectal Metastasis from Breast Cancer: A Case Report and Review of Literature.
 - PMID:42933573 PMC13815516 OA [HAGH] Sodium butyrate inhibits glyoxalase 1 to reverse D-lactate-associated drug resistance in cancer cells.
-- PMID:42202910  -- [SLC16A1] Syrosingopine enhances immune checkpoint blockade efficacy by inhibition of MCTs and metabolic reprogramming in triple-n
 ### 2019_2023: 29 candidates
 - PMID:36747547 PMC9898304 OA [HAGH,HAGHL] Identification and validation of a five-gene prognostic signature based on bioinformatics analyses in breast cancer.
 - PMID:36854517  -- [SLC16A1] 5-Oxoproline Enhances 4-Hydroxytamoxifen-induced Cytotoxicity by Increasing Oxidative Stress in MCF-7 Breast Cancer Cell
@@ -94,14 +94,21 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:29384543  -- [D-Lactic acid] The effect of fucoidan on intestinal flora and intestinal barrier function in rats with breast cancer.
 
 ## Exact full-text sentences (copy a sentence verbatim to use it as a quote)
-### PMC13564525 PMID:42738259 2026 EIF3H Modulates Glycolysis Through LDHA Stabilization in Triple-Negative Breast Cancer.
-- Kaplan–Meier analysis linked elevated LDHA expression to a trend toward worse overall survival in TNBC patients (Supplementary Figure S4C), with a similar pattern for SLC16A1 (Supplementary Figure S4D).
 ### PMC9898304 PMID:36747547 2023 Identification and validation of a five-gene prognostic signature based on bioinformatics analyses i
 - Finally, a five-gene prognostic model was constructed to predict prognosis with the following equation, risk score = 0.0151764285738641*the expression of FBXL19 + 0.0553017583288283*the expression of HAGHL-0.244035030263264*the expression of PHKG2 + 0.0111079001204152*the expression of PKMYT1+0.0191186055187776*the expression of TXNDC17.
 - Furthermore, survival analysis showed that low expressions of FBXL19, HAGHL, and TXNDC17 were significantly correlated with longer over survival (Fig.
 - This paper focused on the analysis of DEGs whose expression was different with significance between the breast normal tissue and tumor tissue, and determined 5 genes (FBXL19, HAGHL, PHKG2, PKMYT1, and TXNDC17) as prognostic biomarkers for BRCA by WGCNA and Lasso-cox methods.
 - Lastly, the expression levels of the above genes in BRCA were further verified by TCGA-BRCA, and it was found that the expressions of FBXL19, HAGHL, PHKG2, PKMYT1, TXNDC17 in BRCA tissues were significantly higher than those in adjacent tissues.
+### PMC13889834 PMID:43218568 2026 A lactate-fatty acid loop drives prostate cancer bone colonization by mediating metabolic interplay 
+- Among all the MCTs, we identified MCT1 (encoded by SLC16A1), a high affinity (3–6 mM) lactate transporter that has been reported to allow the import of lactate from circulation46, as the most preferential lactate transporter expressed in patients with BoM (Fig. 4A).
+- Furthermore, compared to tumor lesions in visceral organs, only BoM samples exhibited a strong positive correlation between calcineurin–NFAT signaling and MCT1/SLC16A1 expression, indicating that elevated SLC16A1 transcription is associated with the upregulation of calcium-induced NFAT activity in BoM (Supplementary Fig. 6B, C).
+- The expression of dominant-negative calcineurin (DN-CaN) preferentially and significantly reduced MCT1/SLC16A1 levels in the cancer–osteoblast coculture (Fig. 5B).
+- SLC16A1 expression in mono-cultured parental 22Rv1 without DN-CaN expression was normalized to 1.
+- E Normalized expression of SLC16A1 in 1-week 2D culture versus 2-week BICA cultures of parental 22Rv1.
+- F Normalized expression of SLC16A1 in BICA cultures treated with vehicle/vector control, FK506, or DN-CaN after 2 weeks of culture. (n = 3 technical replicates from one representative experiment, independently repeated three times with similar results).
 ### PMC12293708 PMID:40710214 2025 Differential BACH1 Expression in Basal-like Breast Tumors of Black Women Identified via Immunohistoc
 - Using a tissue microarray from a cohort of 130 patients, we assessed the expression of BACH1 and its known target gene, MCT1 (encoded by SLC16A1), through immunohistochemistry (IHC).
+### PMC13564525 PMID:42738259 2026 EIF3H Modulates Glycolysis Through LDHA Stabilization in Triple-Negative Breast Cancer.
+- Kaplan–Meier analysis linked elevated LDHA expression to a trend toward worse overall survival in TNBC patients (Supplementary Figure S4C), with a similar pattern for SLC16A1 (Supplementary Figure S4D).
 ### PMC12678957 PMID:41355917 2025 GPR81 nuclear transportation is critical for cancer growth: Interaction of lactate receptor signalin
 - The interaction between the lactate receptor GPR81 (also known as hydroxycarboxylic acid receptor 1, or HCAR1) and Splicing Factor Proline- and Glutamine-Rich protein promotes the tumor cell malignancy.

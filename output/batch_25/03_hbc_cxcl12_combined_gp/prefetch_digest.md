@@ -1,5 +1,5 @@
 # Prefetch digest: 03_hbc_cxcl12_combined_gp
-Spec SHA-256 9f9e07393ce91ce1. Niche FB-Lymphoid; Fibroblast to CD4+T; ligands CXCL12; receptors ACKR3, CD4, CXCR3, CXCR4, DPP4, ITGA4, ITGA5, ITGAV, ITGB1, ITGB3.
+Spec SHA-256 c2fc1d1c3950264e. Niche FB-Lymphoid; Fibroblast to CD4+T; ligands CXCL12; receptors ACKR3, CD4, CXCR3, CXCR4, DPP4, ITGA4, ITGA5, ITGAV, ITGB1, ITGB3.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -13,8 +13,8 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath CXCL12 -> ITGA5 (ligand_to_receptor, sign ?, curation 2, refs ConnectomeDB2025:29301984, connectomeDB2020:29301984)
 - OmniPath CXCL12 -> ITGAV (ligand_to_receptor, sign ?, curation 2, refs ConnectomeDB2025:29301984, connectomeDB2020:29301984)
 - OmniPath CXCL12 -> ITGB3 (ligand_to_receptor, sign ?, curation 2, refs ConnectomeDB2025:29301984, connectomeDB2020:29301984)
-- SIGNOR SIGNOR-115029 CXCL12 -> CXCR4: up-regulates, PMID 11859124
 - SIGNOR SIGNOR-139709 CXCL12 -> ACKR3: up-regulates [BTO:0000782], PMID 16107333
+- SIGNOR SIGNOR-115029 CXCL12 -> CXCR4: up-regulates, PMID 11859124
 
 ## Tractability and clinical precedence (Open Targets)
 - CXCL12 (C-X-C motif chemokine ligand 12; also SDF-1, hSDF-1, IRH, hIRH, PBSF): SM Structure with Ligand,High-Quality Ligand; AB GO CC high conf,UniProt loc med conf; 1 clinical candidates, 0 in breast cancer (); safety: no liability records (absence of records, not clearance)
@@ -67,6 +67,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:37888615 PMC10631766 OA [ITGA4] Acidosis promotes the metastatic colonization of lung cancer via remodeling of the extracellular matrix and vasculogenic
 - PMID:37681908 PMC10486747 OA [ITGA5] Adverse Crosstalk between Extracellular Matrix Remodeling and Ferroptosis in Basal Breast Cancer.
 - PMID:37823316 PMC10765221 OA [ITGA5] Aldo-keto Reductase 1B10 Restrains Cell Migration, Invasion, and Adhesion of Gastric Cancer via Regulating Integrin Subu
+- PMID:36302619 PMC9614398 OA [ITGA4] Antitumor effects of valdecoxib on hypopharyngeal squamous carcinoma cells.
 - PMID:36304731 PMC9547777 OA [CXCR4] Assessment the Effect of Human Umbilical Cord Wharton's Jelly Stem Cells on the Expression of Homing Genes; CXCR4 and VL
 - PMID:35633990 PMC9077654 OA [ITGA4] Bioinformatic Investigation of Micro RNA-802 Target Genes, Protein Networks, and Its Potential Prognostic Value in Breas
 - PMID:37234659 PMC10205526 OA [ITGAV] Bioinformatics and network biology approach to identifying type 2 diabetes genes and pathways that influence the progres
@@ -84,14 +85,13 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:37218983 PMC10204432 OA [DPP4] Differential Anti-Tumor Effects of IFN-Inducible Chemokines CXCL9, CXCL10, and CXCL11 on a Mouse Squamous Cell Carcinoma
 - PMID:37907650 PMC10618141 OA [DPP4] Down-regulation of DPP4 by TGFβ1/miR29a-3p inhibited proliferation and promoted migration of ovarian cancer cells.
 - PMID:38026936 PMC10653319 OA [DPP4] Editorial: Evolution of phytochemicals and phytotherapies in the treatment and management of cancer: targeted strategies
-- PMID:36799191 PMC9946808 OA [DPP4] Effect of DPP4/CD26 expression on SARS‑CoV‑2 susceptibility, immune response, adenosine (derivatives m 6 2 A and CD) reg
-### pre_2019: 59 candidates
+### pre_2019: 60 candidates
 - PMID:29257351 PMC5802168 OA [ACKR3,CXCL12,CXCR4] CXCR7 regulates breast tumor metastasis and angiogenesis in vivo and in vitro.
 - PMID:30382159 PMC6208346 OA [CD4,ITGAV,ITGB1] Identifying a miRNA signature for predicting the stage of breast cancer.
-- PMID:30233209 PMC6134948 OA [ITGA4,ITGAV] Absence of AIF1L contributes to cell migration and a poor prognosis of breast cancer.
 - PMID:29682200 PMC5908301 OA [CXCL12,CXCR4] Small molecule CXCR4 antagonists block the HIV-1 Nef/CXCR4 axis and selectively initiate the apoptotic program in breast
 - PMID:30042152  -- [ITGA5,ITGB3] miRNA-30 Family Members Inhibit Breast Cancer Invasion, Osteomimicry, and Bone Destruction by Directly Targeting Multipl
 - PMID:29162797 PMC5698427 OA [ITGB1] 3D collagen architecture induces a conserved migratory and transcriptional response linked to vasculogenic mimicry.
+- PMID:30233209 PMC6134948 OA [ITGAV] Absence of AIF1L contributes to cell migration and a poor prognosis of breast cancer.
 - PMID:30385729 PMC6238736 -- [ITGA4] Age-related tumor growth in mice is related to integrin α 4 in CD8+ T cells.
 - PMID:29882767 PMC6027397 OA [DPP4] Assessing Clinical Outcomes in Colorectal Cancer with Assays for Invasive Circulating Tumor Cells.
 - PMID:29541196 PMC5835901 OA [CXCR4] Assessment of CXC ligand 12-mediated calcium signalling and its regulators in basal-like breast cancer cells.
@@ -146,3 +146,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - Previous studies in our laboratory have shown that HIV-1 Nef protein is present in the plasma of HIV-1 infected patients in amounts sufficient to induce apoptosis; that the apoptotic activity of the HIV-1 Nef protein can be localized in two 10-amino acid regions called Motif 1 (M1) and Motif 2 (M2) and that the extracellular Nef protein targets CD4+ T lymphocytes for apoptosis by interacting with the chemokine receptor CXCR4 [14–17].
 - The gp120/CXCR4 axis mediates viral entry and the Nef/CXCR4 axis triggers apoptosis in uninfected bystander T cells [18, 15, 16].
 - Indeed, the over-expression of CXCR4 has been linked to over 20 different types of cancer and is associated with advanced metastatic disease and a poor clinical outcome.
+### PMC13834572 PMID:43140815 2026 &lt;i&gt;RAD51C&lt;/i&gt; as a prognostic and immune-associated biomarker in breast cancer.
+- Scatter-plot analysis (Figure 4E-4L) revealed negative correlations between RAD51C expression and CCL2 (r=−0.107; P=3.67×10⁻⁴), CCL5 (r=−0.127; P=2.57×10⁻⁵), CXCR3 (r=−0.167; P=2.54×10⁻⁸), CCR5 (r=−0.135; P=7.23×10⁻⁶), PDCD1 (r=−0.137; P=5.54×10⁻⁶), CD274 (r=−0.126; P=2.62×10⁻⁵), TGFB1 (r=−0.301; P<2.20×10⁻¹⁶), and TIGIT (r=−0.100; P=8.78×10⁻⁴).
+- Correlation between immunogenic factors and RAD51C expression across multiple cancer types. (A-D) Association of pan-cancer RAD51C expression with immune-cell chemokines (A), chemokine receptors (B), immunostimulators (C), and immunoinhibitors (D). (E-L) Scatter-plot analysis showing negative correlations between RAD51C expression and the following immune-related molecules: chemokines CCL2 (E) and CCL5 (F); chemokine receptors CXCR3 (G) and CCR5 (H); and immune checkpoint molecules PDCD1 (I), CD274 (J), TGFB1 (K), and TIGIT (L).
+- Meanwhile, high RAD51C expression coincided with the decreased expression of CCL5, CXCR3, CCR5, PDCD1, and CD274 (Figure 4F-4J).

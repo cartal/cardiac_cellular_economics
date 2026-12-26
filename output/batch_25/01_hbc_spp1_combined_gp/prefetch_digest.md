@@ -1,5 +1,5 @@
 # Prefetch digest: 01_hbc_spp1_combined_gp
-Spec SHA-256 178ca91c4b61c361. Niche EMT-Mɸ; Macrophage to EMT; ligands SPP1; receptors CD44, ITGA4, ITGA5, ITGA8, ITGA9, ITGAV, ITGB1, ITGB3, ITGB5, ITGB6, ITGB8, S1PR1.
+Spec SHA-256 62c93fff8e7c3596. Niche EMT-Mɸ; Macrophage to EMT; ligands SPP1; receptors CD44, ITGA4, ITGA5, ITGA8, ITGA9, ITGAV, ITGB1, ITGB3, ITGB5, ITGB6, ITGB8, S1PR1.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -73,10 +73,9 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:41434779  -- [S1PR1] Enhancing Breast Cancer Immunotherapy by Suppressing Sympathetic Nervous System-Driven T-Cell Exhaustion and Promoting T
 - PMID:42520796 PMC13484358 -- [SPP1] Environmentally induced cell stiffening shapes metastatic site selection by tuning the immune vulnerability of cancer ce
 - PMID:39911068 PMC12137001 -- [ITGA4] Evaluation of VLA-4 (Integrin α4β1) as a Shared Target for Radiopharmaceutical Therapy across Solid Tumors.
-### 2019_2023: 72 candidates
+### 2019_2023: 73 candidates
 - PMID:37121177 PMC10172997 OA [ITGA8,ITGA9,ITGB8] Metastatic breast tumors downregulate miR-145 regulating the hypoxia-induced vasculogenic mimicry.
 - PMID:37234659 PMC10205526 OA [ITGAV,SPP1] Bioinformatics and network biology approach to identifying type 2 diabetes genes and pathways that influence the progres
-- PMID:37835373 PMC10571671 OA [ITGA4,ITGB5] Glucocorticoid Receptor Activation in Lobular Breast Cancer Is Associated with Reduced Cell Proliferation and Promotion 
 - PMID:37109526 PMC10146727 OA [ITGA4,ITGA8] Identification of Hub Genes and Biological Mechanisms Associated with Non-Alcoholic Fatty Liver Disease and Triple-Negat
 - PMID:37861728 PMC10589178 OA [ITGA5,ITGA8] PIK3CD correlates with prognosis, epithelial-mesenchymal transition and tumor immune infiltration in breast carcinoma.
 - PMID:37898647 PMC10613289 OA [ITGB6] A circular RNA activated by TGFβ promotes tumor metastasis through enhancing IGF2BP3-mediated PDPN mRNA stability.
@@ -84,6 +83,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:37888615 PMC10631766 OA [ITGA4] Acidosis promotes the metastatic colonization of lung cancer via remodeling of the extracellular matrix and vasculogenic
 - PMID:37681908 PMC10486747 OA [ITGA5] Adverse Crosstalk between Extracellular Matrix Remodeling and Ferroptosis in Basal Breast Cancer.
 - PMID:37823316 PMC10765221 OA [ITGA5] Aldo-keto Reductase 1B10 Restrains Cell Migration, Invasion, and Adhesion of Gastric Cancer via Regulating Integrin Subu
+- PMID:36302619 PMC9614398 OA [ITGA4] Antitumor effects of valdecoxib on hypopharyngeal squamous carcinoma cells.
 - PMID:35633990 PMC9077654 OA [ITGA4] Bioinformatic Investigation of Micro RNA-802 Target Genes, Protein Networks, and Its Potential Prognostic Value in Breas
 - PMID:32923121 PMC7458605 OA [ITGA9] Blood eosinophilic relative count is prognostic for breast cancer and associated with the presence of tumor at diagnosis
 - PMID:38038865 PMC10692020 OA [CD44] Breast cancer stem cells generate immune-suppressive T regulatory cells by secreting TGFβ to evade immune-elimination.
@@ -93,14 +93,14 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:37964781 PMC10641555 OA [S1PR1] Decoding the molecular mechanism of stypoldione against breast cancer through network pharmacology and experimental vali
 - PMID:36920269  -- [SPP1] Decreased miR-127 promotes the occurrence of breast cancer via increasing the expression of SPP1.
 - PMID:36203416 PMC9530891 OA [ITGB5] Editorial: Molecules of the extracellular matrix as cancer targets.
+- PMID:37096960 PMC10193886 -- [ITGB8] Establishment and validation of a novel integrin-based prognostic gene signature that sub-classifies gliomas and effecti
 - PMID:32953793 PMC7475494 OA [ITGA8] Estrogen receptor α is involved in the regulation of ITGA8 methylation in estrogen receptor-positive breast cancer.
 - PMID:34908921 PMC8634378 OA [ITGB5] Evaluation of Colocasia esculenta Schott in anti-cancerous properties with proximity extension assays.
 - PMID:38205211 PMC10775012 OA [ITGB6] Exosomal ITGB6 from dormant lung adenocarcinoma cells activates cancer-associated fibroblasts by KLF10 positive feedback
 - PMID:36064446 PMC9446537 OA [SPP1] Expression of osteopontin-5 splice variant in the mouse primary and metastatic breast cancer cells.
 - PMID:37191822 PMC10188388 OA [ITGB1] FGFR2 Controls Growth, Adhesion and Migration of Nontumorigenic Human Mammary Epithelial Cells by Regulation of Integrin
-- PMID:38139195 PMC10744241 OA [ITGB1] Heart Failure Promotes Cancer Progression in an Integrin β1-Dependent Manner.
-### pre_2019: 72 candidates
-- PMID:30233209 PMC6134948 OA [ITGA4,ITGA8,ITGAV] Absence of AIF1L contributes to cell migration and a poor prognosis of breast cancer.
+### pre_2019: 73 candidates
+- PMID:30233209 PMC6134948 OA [ITGA8,ITGAV] Absence of AIF1L contributes to cell migration and a poor prognosis of breast cancer.
 - PMID:26273658 PMC4529967 OA [ITGB6,ITGB8] Deciphering the Correlation between Breast Tumor Samples and Cell Lines by Integrating Copy Number Changes and Gene Expr
 - PMID:30382159 PMC6208346 OA [ITGAV,ITGB1] Identifying a miRNA signature for predicting the stage of breast cancer.
 - PMID:28461975 PMC5406661 OA [ITGA5,ITGB5] Intratumoral Morphological Heterogeneity of Breast Cancer As an Indicator of the Metastatic Potential and Tumor Chemosen
@@ -147,7 +147,3 @@ Many match a receptor through an established class of drug (for example HER2 the
 ### PMC10205526 PMID:37234659 2023 Bioinformatics and network biology approach to identifying type 2 diabetes genes and pathways that i
 - Suppression of Integrin Subunit Alpha V (ITGAV) decreased cell proliferation, migration, and self-renewal in breast cancer cell lines through modifying BCL2 and PXN expression, and metastatic breast cancers with elevated ITGAV expression may be treated by targeting ITGAV [119].
 - Among Tamoxifen-treated women with ER+ breast cancer, high levels of secretory phosphoprotein 1 (SPP1) gene expression is linked to an elevated risk of distant recurrence [136].
-### PMC10571671 PMID:37835373 2023 Glucocorticoid Receptor Activation in Lobular Breast Cancer Is Associated with Reduced Cell Prolifer
-- We next examined expression of individual integrin genes from the RNA-Seq data and found that SUM44 GR+ cells treated with Dex had increased expression of the integrin-encoding genes ITGAV, ITGA6, ITGA5, ITGA4, and ITGB1 but decreased expression of ITGB5 and ITGA2 (FDR < 0.05) (Figure 3A).
-- Treatment of MM134 with Dex led to increased expression of ITGB5, ITGA6, ITGB4, ITGA10, and ITGA11 (FDR < 0.05) (Figure 3B).
-- These data are consistent with the increased expression of genes ITGA4, ITGA5, ITGA6, and ITGAV (Figure 3A), encoding integrin subunits (Figure 3C).

@@ -1,0 +1,1215 @@
+{
+  "dossier_id": "dossier__xenium_human_breast_cancer_emt_immune__LGALS9_ligand_receptor_GP__rev0",
+  "generated_utc": "2026-12-22T17:07:23+00:00",
+  "pre_registration_sha256": "41c1c5721bb683e9cae88a6eb16e2169c34d48cbf1cd8af4e4124a6de2d0d72c",
+  "revision_count": 0,
+  "overall_verdict": "REJECT",
+  "overall_reason": "Rejected owing to 1 verified CRITICAL adversarial finding(s): The sender side is contradicted by the sources Phase A uses to support it. In the only study that tested secretion, activation of the pathway moved galectin-9 to the tumour cell surface but no secretion of galectin-9 by tumour cells was observed, so a paracrine EMT to CD8+T ligand edge has no demonstrated release step; the protective effect in that paper was of the tumour cell itself, with TIM-3 on the tumour cell. Every cell-resolved breast dataset in this programme's own evidence base puts the ligand elsewhere: highest in macrophages in breast single-cell data, in interferon-stimulated neutrophils and mononuclear phagocytes in lymph node metastasis, and HPA's only cell-type-resolved protein field is enhanced in macrophages. Taken together this refutes the specified EMT sender rather than merely weakening it.",
+  "quadruple": {
+    "quadruple_id": "xenium_human_breast_cancer_emt_immune__LGALS9_ligand_receptor_GP__rev0",
+    "niche_name": "EMT-Immune",
+    "programme_name": "LGALS9_ligand_receptor_GP",
+    "sender_cell_type": "EMT",
+    "mediating_ligands": [
+      "LGALS9"
+    ],
+    "mediating_receptors": [
+      "CD44",
+      "HAVCR2",
+      "PTPRC"
+    ],
+    "receiver_cell_type": "CD8+T",
+    "downstream_prior_targets": [],
+    "downstream_de_novo_targets": [],
+    "disease_label": "invasive breast carcinoma",
+    "disease_efo_id": "EFO:0000305",
+    "disease_mondo_id": "MONDO:0007254",
+    "revision_number": 0,
+    "revision_notes": ""
+  },
+  "niche": {
+    "niche_id": "xenium_human_breast_cancer_emt_immune",
+    "niche_name": "EMT-Immune",
+    "disease_label": "invasive breast carcinoma",
+    "disease_efo_id": "EFO:0000305",
+    "disease_mondo_id": "MONDO:0007254",
+    "verdict": "REJECT",
+    "verdict_reason": "Rejected owing to 1 verified CRITICAL adversarial finding(s): The sender side is contradicted by the sources Phase A uses to support it. In the only study that tested secretion, activation of the pathway moved galectin-9 to the tumour cell surface but no secretion of galectin-9 by tumour cells was observed, so a paracrine EMT to CD8+T ligand edge has no demonstrated release step; the protective effect in that paper was of the tumour cell itself, with TIM-3 on the tumour cell. Every cell-resolved breast dataset in this programme's own evidence base puts the ligand elsewhere: highest in macrophages in breast single-cell data, in interferon-stimulated neutrophils and mononuclear phagocytes in lymph node metastasis, and HPA's only cell-type-resolved protein field is enhanced in macrophages. Taken together this refutes the specified EMT sender rather than merely weakening it.",
+    "evidence_claims": [
+      {
+        "claim_id": "cohort_agg_001",
+        "source_type": "cohort_aggregate",
+        "source_id": "Fixture:nc_10_hbc_lgals9_havcr2_gp_v2",
+        "title": "SDC-cleared spatial cohort enrichment and progression summary",
+        "claim_text": "LGALS9_ligand_receptor_GP persists after compositional conditioning and correlates with terminal_t_cell_dysfunction_index across leave-one-donor-out checks.",
+        "verbatim_quote": "receiver-intrinsic Niche-DE effect=0.81 (empirical p=0.0024 at 30.0 um), progression Spearman rho=0.58",
+        "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): LGALS9_ligand_receptor_GP shows niche enrichment log2FC=1.48, receiver-intrinsic Niche-DE effect=0.81 (empirical p=0.0024 at 30.0 um), progression Spearman rho=0.58 (p=0.0240, LODO sign consistent=True, min rho=0.44), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.92,
+        "retrieval_depth": "abstract",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "LGALS9",
+          "CD44",
+          "HAVCR2",
+          "PTPRC"
+        ],
+        "target_cell_types": [
+          "EMT",
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_lit_002",
+        "source_type": "pubmed",
+        "source_id": "PMID:31354733",
+        "title": "The Tim-3-Galectin-9 Pathway and Its Regulatory Mechanisms in Human Breast Cancer.",
+        "claim_text": "In human breast carcinoma cell co-culture, tumour-cell surface galectin-9 protected MCF-7 cells from T-cell (TALL-104, a leukaemia-derived line) induced death, consistent with tumour-derived LGALS9 suppressing cytotoxic T cells; TIM-3 dependence was not isolated and EMT state was not studied.",
+        "verbatim_quote": "Surface-based galectin-9 was able to protect MCF-7 cells against T cell-induced death.",
+        "source_passage": "y tissues. Breast cancer cell lines expressed all these components and biochemical studies were conducted using MCF-7 cells. Breast cancer cells were unable to secrete galectin-9, but were capable of maintaining its cell surface expression. The process of externalization was upregulated by exogenous FLRT3 most likely in a PLC/PKC-dependent manner. Surface-based galectin-9 was able to protect MCF-7 cells against T cell-induced death. Furthermore, we found that human cell lines originating from a wide range of different cancers express detectable amounts of both Tim-3 and galectin-9 proteins. The majority of these cell lines expressed at least one of the LPHN isoforms as well as FLRT3, suggesting that various types of solid and liquid tumors can in principle operate the FLRT3/L",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.6,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "LGALS9",
+          "HAVCR2"
+        ],
+        "target_cell_types": [
+          "Tumour epithelial",
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_causal_002",
+        "source_type": "pubmed",
+        "source_id": "PMID:33547304",
+        "title": "Galectin-9 interacts with PD-1 and TIM-3 to regulate T cell death and is a target for cancer immunotherapy.",
+        "claim_text": "In mouse tumour models anti-Gal-9 treatment expanded a TIM-3+ CD8 T cell subset that is sensitive to Gal-9-induced apoptosis, a perturbation supporting a LGALS9-to-TIM-3 effect on CD8 T cells; the models are mouse non-breast tumours and the Gal-9 source is not resolved to EMT cells.",
+        "verbatim_quote": "Consistent with the above data that CD8 T cells are sensitive to Gal-9-induced apoptosis",
+        "source_passage": "Consistent with the above data that CD8 T cells are sensitive to Gal-9-induced apoptosis (Supplementary Fig. 2), the frequency of the CD8 T_1 subset of CD8 T cells was increased by greater than two-fold after anti-Gal-9 treatment (Fig. 6e). Strikingly, the combination of anti-Gal-9 and anti-GITR further increased the frequency of the CD8 T_1 subset by about 4-fold (Fig. 6e, red vs. black). By contrast, the frequencies of the remaining subset of CD8 T cells (CD8 T_2) and total CD8 T cells was not significantly altered by any of the treatments (Fig. 6e). As a result of decreased Treg c",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.7,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "LGALS9",
+          "HAVCR2"
+        ],
+        "target_cell_types": [
+          "CD8+T"
+        ]
+      }
+    ],
+    "cell_types": [
+      {
+        "cell_type": "EMT",
+        "cell_ontology_id": "CL:0001063",
+        "role_in_mechanism": "Sender Cell Type",
+        "proportion_in_niche": 0.33,
+        "verdict": "REJECT",
+        "verdict_reason": "Confirmed ligand-producing sender (LGALS9) adjacent to CD8+T.",
+        "evidence_claims": [
+          {
+            "claim_id": "deep_causal_004",
+            "source_type": "pubmed",
+            "source_id": "PMID:41443412",
+            "title": "TIM-3 inhibition enhances breast tumor progression and metastasis: A paradoxical immune checkpoint response.",
+            "claim_text": "In a 4T1 murine breast tumour model (n=3 per group) anti-TIM-3 antibody accelerated tumour growth and liver metastasis despite increased CD8 T cell infiltration, opposing the expectation that blocking HAVCR2 relieves suppression; small, single model, abstract-level conclusions about EMT enhancement.",
+            "verbatim_quote": "Contrary to therapeutic expectations, administration of an anti-TIM-3 monoclonal antibody led to accelerated tumor growth and a significant increase in liver metastases.",
+            "source_passage": "mmune checkpoint receptor. Blocking immune checkpoint signals is a promising strategy for cancer immunotherapy. While TIM-3 blockade is currently under clinical investigation, its context-dependent role remains poorly understood. This study investigates the molecular consequences of TIM-3 inhibition using an experimental murine breast tumor model. Contrary to therapeutic expectations, administration of an anti-TIM-3 monoclonal antibody led to accelerated tumor growth and a significant increase in liver metastases. Flow cytometry revealed a paradoxical increase in tumor-infiltrating CD8+ T cells, accompanied by a reduction in CD3+ and Foxp3+ T cells. Cytokine profiling showed elevated levels of IFN-γ, TNF-α, and IL-17 in the serum, with increased IL-10 and IL-1β in tumors and altered cytokine expression in the spleen. Proteomic analysis identified 1371 dysre",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": false,
+            "confidence": 0.6,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "HAVCR2",
+              "CD44"
+            ],
+            "target_cell_types": [
+              "CD8+T",
+              "EMT"
+            ]
+          },
+          {
+            "claim_id": "deep_orth_002",
+            "source_type": "pubmed",
+            "source_id": "PMID:39120585",
+            "title": "Pan-cancer analysis of immune checkpoint receptors and ligands in various cells in the tumor immune microenvironment.",
+            "claim_text": "In a pan-cancer single-cell atlas with flow cytometry validation, LGALS9 expression in breast cancer was highest in macrophages and lower in other subsets, which attributes the ligand to myeloid cells rather than to an EMT tumour sender.",
+            "verbatim_quote": "The expression of LGALS9 cell subsets in the three tumors was quite different, with macrophages being the highest in breast cancer and lower in the rest of the cell subsets, and macrophages, epithelial cells, endothelial cells, and monocytes were all expressed more in colorectal cancer, while macrophages were only moderately expressed in lung cancer, and epithelial cells, endothelial cells, cDCs, CD8+ T cells, CD4+ T cells, and pDCs were all expressed higher (Figures 8E, 9E, 10E).",
+            "source_passage": "higher than those of other cell subsets (Figures 8C, 9C, 10C). The results of CD86 showed high expression on cDCs and macrophages, which were consistent with the results of bioinformatics analysis. In addition, pDCs were also found to moderately express CD86, and monocytes in colorectal cancer also moderately expressed CD86 (Figures 8D, 9D, 10D). The expression of LGALS9 cell subsets in the three tumors was quite different, with macrophages being the highest in breast cancer and lower in the rest of the cell subsets, and macrophages, epithelial cells, endothelial cells, and monocytes were all expressed more in colorectal cancer, while macrophages were only moderately expressed in lung cancer, and epithelial cells, endothelial cells, cDCs, CD8+ T cells, CD4+ T cells, and pDCs were all expressed higher (Figures 8E, 9E, 10E). PVR showed high expression on endothelial cells, epithelial cells, fibroblasts, and cDCs in all three tumors, but only in breast cancer showed significant differences from other cell subsets, and unlike the bioinformatics results, pDCs also expressed moderate amounts of PVR (Figures 8F, 9F, 10F). The results of the NECTIN2 were also similar to the",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": false,
+            "confidence": 0.6,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "LGALS9"
+            ],
+            "target_cell_types": [
+              "Macrophage",
+              "EMT"
+            ]
+          }
+        ],
+        "programmes": []
+      },
+      {
+        "cell_type": "CD8+T",
+        "cell_ontology_id": "CL:0000625",
+        "role_in_mechanism": "Receiver Cell Type",
+        "proportion_in_niche": 0.33,
+        "verdict": "REJECT",
+        "verdict_reason": "Confirmed receiver cell type expressing CD44, HAVCR2, PTPRC with intrinsic LGALS9_ligand_receptor_GP activation.",
+        "evidence_claims": [
+          {
+            "claim_id": "deep_lit_001",
+            "source_type": "pubmed",
+            "source_id": "PMID:42261224",
+            "title": "Single-cell profiling reveals peripheral blood immune landscape remodelling in breast cancer lymph node metastasis.",
+            "claim_text": "In breast cancer lymph node metastasis, single-cell profiling plus co-culture indicates that LGALS9 from interferon-stimulated neutrophils, not from tumour cells, drives HAVCR2-linked T/NK exhaustion; knockdown restored T-cell cytotoxicity against tumour cells. The functional LGALS9 to HAVCR2 step is supported but the sender is a myeloid cell, contradicting the EMT sender attribution.",
+            "verbatim_quote": "Correspondingly, neutralisation of LGALS9 via knockdown in neutrophils restored the tumouricidal function of co‐cultured T cells, leading to inhibition of MCF‐7 proliferation and migration (Figure 6H,I).",
+            "source_passage": "lls from LN donors and MCF‐7 BC cells, a clear relationship emerged. Flow cytometry first verified that T cells have been activated (Figure 6G), And the activated T cells exposed to OE‐LGALS9 neutrophils lost their capacity to suppress tumour growth, as evidenced by increased MCF‐7 viability, enhanced clonogenic survival and accelerated migration. Correspondingly, neutralisation of LGALS9 via knockdown in neutrophils restored the tumouricidal function of co‐cultured T cells, leading to inhibition of MCF‐7 proliferation and migration (Figure 6H,I). The above results might indicate that in Pos group NISG functioned as the starting point of LGALS9‒HAVCR2 to secrete LGALS9 binding to HAVCR2 on the surface of MPs and TandNK cells, which transformed the cells that were originally lethal to the tumour cells into an exhausted state without effector ability, thus forming an immunosuppressive environ",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": false,
+            "confidence": 0.7,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "LGALS9",
+              "HAVCR2"
+            ],
+            "target_cell_types": [
+              "Neutrophil",
+              "CD8+T",
+              "NK"
+            ]
+          },
+          {
+            "claim_id": "deep_lit_002",
+            "source_type": "pubmed",
+            "source_id": "PMID:31354733",
+            "title": "The Tim-3-Galectin-9 Pathway and Its Regulatory Mechanisms in Human Breast Cancer.",
+            "claim_text": "In human breast carcinoma cell co-culture, tumour-cell surface galectin-9 protected MCF-7 cells from T-cell (TALL-104, a leukaemia-derived line) induced death, consistent with tumour-derived LGALS9 suppressing cytotoxic T cells; TIM-3 dependence was not isolated and EMT state was not studied.",
+            "verbatim_quote": "Surface-based galectin-9 was able to protect MCF-7 cells against T cell-induced death.",
+            "source_passage": "y tissues. Breast cancer cell lines expressed all these components and biochemical studies were conducted using MCF-7 cells. Breast cancer cells were unable to secrete galectin-9, but were capable of maintaining its cell surface expression. The process of externalization was upregulated by exogenous FLRT3 most likely in a PLC/PKC-dependent manner. Surface-based galectin-9 was able to protect MCF-7 cells against T cell-induced death. Furthermore, we found that human cell lines originating from a wide range of different cancers express detectable amounts of both Tim-3 and galectin-9 proteins. The majority of these cell lines expressed at least one of the LPHN isoforms as well as FLRT3, suggesting that various types of solid and liquid tumors can in principle operate the FLRT3/L",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.6,
+            "retrieval_depth": "full_text_xml",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "LGALS9",
+              "HAVCR2"
+            ],
+            "target_cell_types": [
+              "Tumour epithelial",
+              "CD8+T"
+            ]
+          }
+        ],
+        "programmes": [
+          {
+            "programme_name": "LGALS9_ligand_receptor_GP",
+            "programme_type": "combined_interaction_gp",
+            "verdict": "REJECT",
+            "verdict_reason": "Rejected owing to 1 verified CRITICAL adversarial finding(s): The sender side is contradicted by the sources Phase A uses to support it. In the only study that tested secretion, activation of the pathway moved galectin-9 to the tumour cell surface but no secretion of galectin-9 by tumour cells was observed, so a paracrine EMT to CD8+T ligand edge has no demonstrated release step; the protective effect in that paper was of the tumour cell itself, with TIM-3 on the tumour cell. Every cell-resolved breast dataset in this programme's own evidence base puts the ligand elsewhere: highest in macrophages in breast single-cell data, in interferon-stimulated neutrophils and mononuclear phagocytes in lymph node metastasis, and HPA's only cell-type-resolved protein field is enhanced in macrophages. Taken together this refutes the specified EMT sender rather than merely weakening it.",
+            "evidence_claims": [
+              {
+                "claim_id": "cohort_agg_001",
+                "source_type": "cohort_aggregate",
+                "source_id": "Fixture:nc_10_hbc_lgals9_havcr2_gp_v2",
+                "title": "SDC-cleared spatial cohort enrichment and progression summary",
+                "claim_text": "LGALS9_ligand_receptor_GP persists after compositional conditioning and correlates with terminal_t_cell_dysfunction_index across leave-one-donor-out checks.",
+                "verbatim_quote": "receiver-intrinsic Niche-DE effect=0.81 (empirical p=0.0024 at 30.0 um), progression Spearman rho=0.58",
+                "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): LGALS9_ligand_receptor_GP shows niche enrichment log2FC=1.48, receiver-intrinsic Niche-DE effect=0.81 (empirical p=0.0024 at 30.0 um), progression Spearman rho=0.58 (p=0.0240, LODO sign consistent=True, min rho=0.44), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.92,
+                "retrieval_depth": "abstract",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "LGALS9",
+                  "CD44",
+                  "HAVCR2",
+                  "PTPRC"
+                ],
+                "target_cell_types": [
+                  "EMT",
+                  "CD8+T"
+                ]
+              },
+              {
+                "claim_id": "deep_orth_001",
+                "source_type": "pubmed",
+                "source_id": "PMID:42261224",
+                "title": "Single-cell profiling reveals peripheral blood immune landscape remodelling in breast cancer lymph node metastasis.",
+                "claim_text": "Breast cancer scRNA-seq (peripheral blood, lymph node metastasis) shows LGALS9-HAVCR2 interactions elevated and acting on T/NK cells, so the receptor side of the module recurs in a published atlas, but the sender is neutrophil/mononuclear phagocyte, not an EMT tumour cell, and the tissue is blood rather than tumour.",
+                "verbatim_quote": "LGALS9‒HAVCR2 checkpoint interactions were elevated in Pos group through the neutrophil/mononuclear phagocyte (MP)‒MP/TandNK axis, which was associated with an immunosuppressive microenvironment and metastatic status.",
+                "source_passage": "D2 with expressing interferon‐stimulated genes (ISG) and neutrophil_MMP9 with expressing pro‐angiogenic factors, and immunosuppressive CD4Treg_FOXP3 and cytotoxic‐exhausted TandNK cells CD8Teff_GZMH and NKT_GNLY; and anti‐metastatic CD8Teff_CCL5 in Neg group. Pos group showed expanded large clonal T cells expressing cytotoxicity markers GZMH/GNLY. LGALS9‒HAVCR2 checkpoint interactions were elevated in Pos group through the neutrophil/mononuclear phagocyte (MP)‒MP/TandNK axis, which was associated with an immunosuppressive microenvironment and metastatic status. These pro‐ and anti‐metastatic immune signatures and LGALS9‒HAVCR2 axis were confirmed by in vitro experiments and consistently observed in BC tissues. Furthermore, functional co‐culture assays established a causal relationship: interferon‐stimulated neutrophils secreted LGALS9 and impaired their cytotoxic function on T cells. Conversely, neutrali",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": false,
+                "confidence": 0.55,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "LGALS9",
+                  "HAVCR2"
+                ],
+                "target_cell_types": [
+                  "Neutrophil",
+                  "Macrophage",
+                  "CD8+T",
+                  "NK"
+                ]
+              },
+              {
+                "claim_id": "deep_orth_002",
+                "source_type": "pubmed",
+                "source_id": "PMID:39120585",
+                "title": "Pan-cancer analysis of immune checkpoint receptors and ligands in various cells in the tumor immune microenvironment.",
+                "claim_text": "In a pan-cancer single-cell atlas with flow cytometry validation, LGALS9 expression in breast cancer was highest in macrophages and lower in other subsets, which attributes the ligand to myeloid cells rather than to an EMT tumour sender.",
+                "verbatim_quote": "The expression of LGALS9 cell subsets in the three tumors was quite different, with macrophages being the highest in breast cancer and lower in the rest of the cell subsets, and macrophages, epithelial cells, endothelial cells, and monocytes were all expressed more in colorectal cancer, while macrophages were only moderately expressed in lung cancer, and epithelial cells, endothelial cells, cDCs, CD8+ T cells, CD4+ T cells, and pDCs were all expressed higher (Figures 8E, 9E, 10E).",
+                "source_passage": "higher than those of other cell subsets (Figures 8C, 9C, 10C). The results of CD86 showed high expression on cDCs and macrophages, which were consistent with the results of bioinformatics analysis. In addition, pDCs were also found to moderately express CD86, and monocytes in colorectal cancer also moderately expressed CD86 (Figures 8D, 9D, 10D). The expression of LGALS9 cell subsets in the three tumors was quite different, with macrophages being the highest in breast cancer and lower in the rest of the cell subsets, and macrophages, epithelial cells, endothelial cells, and monocytes were all expressed more in colorectal cancer, while macrophages were only moderately expressed in lung cancer, and epithelial cells, endothelial cells, cDCs, CD8+ T cells, CD4+ T cells, and pDCs were all expressed higher (Figures 8E, 9E, 10E). PVR showed high expression on endothelial cells, epithelial cells, fibroblasts, and cDCs in all three tumors, but only in breast cancer showed significant differences from other cell subsets, and unlike the bioinformatics results, pDCs also expressed moderate amounts of PVR (Figures 8F, 9F, 10F). The results of the NECTIN2 were also similar to the",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": false,
+                "confidence": 0.6,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "LGALS9"
+                ],
+                "target_cell_types": [
+                  "Macrophage",
+                  "EMT"
+                ]
+              },
+              {
+                "claim_id": "deep_lit_002",
+                "source_type": "pubmed",
+                "source_id": "PMID:31354733",
+                "title": "The Tim-3-Galectin-9 Pathway and Its Regulatory Mechanisms in Human Breast Cancer.",
+                "claim_text": "In human breast carcinoma cell co-culture, tumour-cell surface galectin-9 protected MCF-7 cells from T-cell (TALL-104, a leukaemia-derived line) induced death, consistent with tumour-derived LGALS9 suppressing cytotoxic T cells; TIM-3 dependence was not isolated and EMT state was not studied.",
+                "verbatim_quote": "Surface-based galectin-9 was able to protect MCF-7 cells against T cell-induced death.",
+                "source_passage": "y tissues. Breast cancer cell lines expressed all these components and biochemical studies were conducted using MCF-7 cells. Breast cancer cells were unable to secrete galectin-9, but were capable of maintaining its cell surface expression. The process of externalization was upregulated by exogenous FLRT3 most likely in a PLC/PKC-dependent manner. Surface-based galectin-9 was able to protect MCF-7 cells against T cell-induced death. Furthermore, we found that human cell lines originating from a wide range of different cancers express detectable amounts of both Tim-3 and galectin-9 proteins. The majority of these cell lines expressed at least one of the LPHN isoforms as well as FLRT3, suggesting that various types of solid and liquid tumors can in principle operate the FLRT3/L",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.6,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "LGALS9",
+                  "HAVCR2"
+                ],
+                "target_cell_types": [
+                  "Tumour epithelial",
+                  "CD8+T"
+                ]
+              },
+              {
+                "claim_id": "deep_causal_002",
+                "source_type": "pubmed",
+                "source_id": "PMID:33547304",
+                "title": "Galectin-9 interacts with PD-1 and TIM-3 to regulate T cell death and is a target for cancer immunotherapy.",
+                "claim_text": "In mouse tumour models anti-Gal-9 treatment expanded a TIM-3+ CD8 T cell subset that is sensitive to Gal-9-induced apoptosis, a perturbation supporting a LGALS9-to-TIM-3 effect on CD8 T cells; the models are mouse non-breast tumours and the Gal-9 source is not resolved to EMT cells.",
+                "verbatim_quote": "Consistent with the above data that CD8 T cells are sensitive to Gal-9-induced apoptosis",
+                "source_passage": "Consistent with the above data that CD8 T cells are sensitive to Gal-9-induced apoptosis (Supplementary Fig. 2), the frequency of the CD8 T_1 subset of CD8 T cells was increased by greater than two-fold after anti-Gal-9 treatment (Fig. 6e). Strikingly, the combination of anti-Gal-9 and anti-GITR further increased the frequency of the CD8 T_1 subset by about 4-fold (Fig. 6e, red vs. black). By contrast, the frequencies of the remaining subset of CD8 T cells (CD8 T_2) and total CD8 T cells was not significantly altered by any of the treatments (Fig. 6e). As a result of decreased Treg c",
+                "verified_substring": true,
+                "circularity_flag": null,
+                "supports_mechanism": true,
+                "confidence": 0.7,
+                "retrieval_depth": "full_text_xml",
+                "retracted": false,
+                "snippet_only_blocked": false,
+                "target_genes": [
+                  "LGALS9",
+                  "HAVCR2"
+                ],
+                "target_cell_types": [
+                  "CD8+T"
+                ]
+              }
+            ],
+            "genes": [
+              {
+                "symbol": "LGALS9",
+                "ensembl_id": "ENSG00000168961",
+                "nichecompass_role": "neighbourhood_source_ligand",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REJECT",
+                "verdict_reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_001",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:42261224",
+                    "title": "Single-cell profiling reveals peripheral blood immune landscape remodelling in breast cancer lymph node metastasis.",
+                    "claim_text": "In breast cancer lymph node metastasis, single-cell profiling plus co-culture indicates that LGALS9 from interferon-stimulated neutrophils, not from tumour cells, drives HAVCR2-linked T/NK exhaustion; knockdown restored T-cell cytotoxicity against tumour cells. The functional LGALS9 to HAVCR2 step is supported but the sender is a myeloid cell, contradicting the EMT sender attribution.",
+                    "verbatim_quote": "Correspondingly, neutralisation of LGALS9 via knockdown in neutrophils restored the tumouricidal function of co‐cultured T cells, leading to inhibition of MCF‐7 proliferation and migration (Figure 6H,I).",
+                    "source_passage": "lls from LN donors and MCF‐7 BC cells, a clear relationship emerged. Flow cytometry first verified that T cells have been activated (Figure 6G), And the activated T cells exposed to OE‐LGALS9 neutrophils lost their capacity to suppress tumour growth, as evidenced by increased MCF‐7 viability, enhanced clonogenic survival and accelerated migration. Correspondingly, neutralisation of LGALS9 via knockdown in neutrophils restored the tumouricidal function of co‐cultured T cells, leading to inhibition of MCF‐7 proliferation and migration (Figure 6H,I). The above results might indicate that in Pos group NISG functioned as the starting point of LGALS9‒HAVCR2 to secrete LGALS9 binding to HAVCR2 on the surface of MPs and TandNK cells, which transformed the cells that were originally lethal to the tumour cells into an exhausted state without effector ability, thus forming an immunosuppressive environ",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.7,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "LGALS9",
+                      "HAVCR2"
+                    ],
+                    "target_cell_types": [
+                      "Neutrophil",
+                      "CD8+T",
+                      "NK"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_002",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:31354733",
+                    "title": "The Tim-3-Galectin-9 Pathway and Its Regulatory Mechanisms in Human Breast Cancer.",
+                    "claim_text": "In human breast carcinoma cell co-culture, tumour-cell surface galectin-9 protected MCF-7 cells from T-cell (TALL-104, a leukaemia-derived line) induced death, consistent with tumour-derived LGALS9 suppressing cytotoxic T cells; TIM-3 dependence was not isolated and EMT state was not studied.",
+                    "verbatim_quote": "Surface-based galectin-9 was able to protect MCF-7 cells against T cell-induced death.",
+                    "source_passage": "y tissues. Breast cancer cell lines expressed all these components and biochemical studies were conducted using MCF-7 cells. Breast cancer cells were unable to secrete galectin-9, but were capable of maintaining its cell surface expression. The process of externalization was upregulated by exogenous FLRT3 most likely in a PLC/PKC-dependent manner. Surface-based galectin-9 was able to protect MCF-7 cells against T cell-induced death. Furthermore, we found that human cell lines originating from a wide range of different cancers express detectable amounts of both Tim-3 and galectin-9 proteins. The majority of these cell lines expressed at least one of the LPHN isoforms as well as FLRT3, suggesting that various types of solid and liquid tumors can in principle operate the FLRT3/L",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.6,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "LGALS9",
+                      "HAVCR2"
+                    ],
+                    "target_cell_types": [
+                      "Tumour epithelial",
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_003",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:33547304",
+                    "title": "Galectin-9 interacts with PD-1 and TIM-3 to regulate T cell death and is a target for cancer immunotherapy.",
+                    "claim_text": "Galectin-9 engages TIM-3 to induce death of T cells, but PD-1 binding to galectin-9 partly protects PD-1+TIM-3+ T cells, so receptor-level effects on CD8 T cells are context dependent; the breast evidence is bulk correlation and efficacy is in mouse models (EMT-6 and others), not human breast spatial data.",
+                    "verbatim_quote": "Here we show that PD-1 contributes to the persistence of PD-1+TIM-3+ T cells by binding to the TIM-3 ligand galectin-9 (Gal-9) and attenuates Gal-9/TIM-3-induced cell death.",
+                    "source_passage": "The two T cell inhibitory receptors PD-1 and TIM-3 are co-expressed during exhausted T cell differentiation, and recent evidence suggests that their crosstalk regulates T cell exhaustion and immunotherapy efficacy; however, the molecular mechanism is unclear. Here we show that PD-1 contributes to the persistence of PD-1+TIM-3+ T cells by binding to the TIM-3 ligand galectin-9 (Gal-9) and attenuates Gal-9/TIM-3-induced cell death. Anti-Gal-9 therapy selectively expands intratumoral TIM-3+ cytotoxic CD8 T cells and immunosuppressive regulatory T cells (Treg cells). The combination of anti-Gal-9 and an agonistic antibody to the co-stimulatory receptor GITR (glucocorticoid-induced tumor necrosis factor receptor-related protein) that depletes Treg cells induces synergistic anti",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.65,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "LGALS9",
+                      "HAVCR2"
+                    ],
+                    "target_cell_types": [
+                      "CD8+T"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "CD44",
+                "ensembl_id": "ENSG00000026508",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REJECT",
+                "verdict_reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_009",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:40293603",
+                    "title": "Mapping immune cell dynamics and macrophage plasticity in breast cancer tumor microenvironment through single-cell analysis.",
+                    "claim_text": "Reanalysis of breast tumour single-cell data predicts LGALS9 to CD44 signalling from macrophages towards tumour cells, a transcript-based inference that points to a myeloid sender and a tumour (not CD8 T cell) CD44 receiver.",
+                    "verbatim_quote": "Specifically, we identified five macrophage subclusters and elucidated key signaling networks, such as SPP1-CD44 and LGALS9-CD44, that mediate crosstalk between macrophages and tumor cells.",
+                    "source_passage": "nvironment dynamics in BRCA. Previous research has demonstrated the pivotal role of immune cells, particularly TAMs, in tumor progression and immune evasion in BRCA [55, 56]. Unlike conventional studies, which often rely on bulk RNA-seq, our study leverages scRNA-seq to reveal the heterogeneity and functional specialization of macrophage subtypes. Specifically, we identified five macrophage subclusters and elucidated key signaling networks, such as SPP1-CD44 and LGALS9-CD44, that mediate crosstalk between macrophages and tumor cells. Furthermore, our integration of CytoTRACE and Monocle provides novel insights into the plasticity and differentiation trajectories of macrophages. These findings not only enhance our understanding of BRCA TME but also pave the way for developing macrophage-targeted therapeutic strategies.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.5,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "LGALS9",
+                      "CD44"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "Tumour epithelial"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_012",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:43087710",
+                    "title": "A Reproducible CD36-Enriched Lipid-Associated Macrophage State in Lung Adenocarcinoma and Its Spatial Relationship to Exhausted CD8&lt;sup&gt;+&lt;/sup&gt; T Cells.",
+                    "claim_text": "In lung adenocarcinoma single-cell and spatial data, LGALS9 to PTPRC and CD44 on CD8 T cells is predicted from lipid-associated macrophages (not tumour cells), and the LGALS9-HAVCR2 pair was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8 T cells; a prediction in another tumour type, not breast evidence.",
+                    "verbatim_quote": "CellChat analysis of the dissociated discovery data predicted interactions from CD36-enriched LAM to CD8+ T cells that included LGALS9–CD45 (PTPRC), LGALS9–CD44, LGALS9–P4HB, MIF–(CD74 + CXCR4), MIF–(CD74 + CD44), SPP1–CD44, FN1–CD44 and CXCL16–CXCR6 (Figure 6A).",
+                    "source_passage": "CellChat analysis of the dissociated discovery data predicted interactions from CD36-enriched LAM to CD8+ T cells that included LGALS9–CD45 (PTPRC), LGALS9–CD44, LGALS9–P4HB, MIF–(CD74 + CXCR4), MIF–(CD74 + CD44), SPP1–CD44, FN1–CD44 and CXCL16–CXCR6 (Figure 6A). Because CellChat infers communication potential from the expression of ligands and receptors in dissociated cells, these are transcriptomic predictions rather than spatially resolved or functionally demonstrated interactions. Three observations argue against the specificity of the Galectin-9 and macrophage migration inhibitory factor (MIF) signals",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.45,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "LGALS9",
+                      "PTPRC",
+                      "CD44",
+                      "HAVCR2"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_causal_004",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:41443412",
+                    "title": "TIM-3 inhibition enhances breast tumor progression and metastasis: A paradoxical immune checkpoint response.",
+                    "claim_text": "In a 4T1 murine breast tumour model (n=3 per group) anti-TIM-3 antibody accelerated tumour growth and liver metastasis despite increased CD8 T cell infiltration, opposing the expectation that blocking HAVCR2 relieves suppression; small, single model, abstract-level conclusions about EMT enhancement.",
+                    "verbatim_quote": "Contrary to therapeutic expectations, administration of an anti-TIM-3 monoclonal antibody led to accelerated tumor growth and a significant increase in liver metastases.",
+                    "source_passage": "mmune checkpoint receptor. Blocking immune checkpoint signals is a promising strategy for cancer immunotherapy. While TIM-3 blockade is currently under clinical investigation, its context-dependent role remains poorly understood. This study investigates the molecular consequences of TIM-3 inhibition using an experimental murine breast tumor model. Contrary to therapeutic expectations, administration of an anti-TIM-3 monoclonal antibody led to accelerated tumor growth and a significant increase in liver metastases. Flow cytometry revealed a paradoxical increase in tumor-infiltrating CD8+ T cells, accompanied by a reduction in CD3+ and Foxp3+ T cells. Cytokine profiling showed elevated levels of IFN-γ, TNF-α, and IL-17 in the serum, with increased IL-10 and IL-1β in tumors and altered cytokine expression in the spleen. Proteomic analysis identified 1371 dysre",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.6,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HAVCR2",
+                      "CD44"
+                    ],
+                    "target_cell_types": [
+                      "CD8+T",
+                      "EMT"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "HAVCR2",
+                "ensembl_id": "ENSG00000135077",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REJECT",
+                "verdict_reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_001",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:42261224",
+                    "title": "Single-cell profiling reveals peripheral blood immune landscape remodelling in breast cancer lymph node metastasis.",
+                    "claim_text": "In breast cancer lymph node metastasis, single-cell profiling plus co-culture indicates that LGALS9 from interferon-stimulated neutrophils, not from tumour cells, drives HAVCR2-linked T/NK exhaustion; knockdown restored T-cell cytotoxicity against tumour cells. The functional LGALS9 to HAVCR2 step is supported but the sender is a myeloid cell, contradicting the EMT sender attribution.",
+                    "verbatim_quote": "Correspondingly, neutralisation of LGALS9 via knockdown in neutrophils restored the tumouricidal function of co‐cultured T cells, leading to inhibition of MCF‐7 proliferation and migration (Figure 6H,I).",
+                    "source_passage": "lls from LN donors and MCF‐7 BC cells, a clear relationship emerged. Flow cytometry first verified that T cells have been activated (Figure 6G), And the activated T cells exposed to OE‐LGALS9 neutrophils lost their capacity to suppress tumour growth, as evidenced by increased MCF‐7 viability, enhanced clonogenic survival and accelerated migration. Correspondingly, neutralisation of LGALS9 via knockdown in neutrophils restored the tumouricidal function of co‐cultured T cells, leading to inhibition of MCF‐7 proliferation and migration (Figure 6H,I). The above results might indicate that in Pos group NISG functioned as the starting point of LGALS9‒HAVCR2 to secrete LGALS9 binding to HAVCR2 on the surface of MPs and TandNK cells, which transformed the cells that were originally lethal to the tumour cells into an exhausted state without effector ability, thus forming an immunosuppressive environ",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.7,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "LGALS9",
+                      "HAVCR2"
+                    ],
+                    "target_cell_types": [
+                      "Neutrophil",
+                      "CD8+T",
+                      "NK"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_002",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:31354733",
+                    "title": "The Tim-3-Galectin-9 Pathway and Its Regulatory Mechanisms in Human Breast Cancer.",
+                    "claim_text": "In human breast carcinoma cell co-culture, tumour-cell surface galectin-9 protected MCF-7 cells from T-cell (TALL-104, a leukaemia-derived line) induced death, consistent with tumour-derived LGALS9 suppressing cytotoxic T cells; TIM-3 dependence was not isolated and EMT state was not studied.",
+                    "verbatim_quote": "Surface-based galectin-9 was able to protect MCF-7 cells against T cell-induced death.",
+                    "source_passage": "y tissues. Breast cancer cell lines expressed all these components and biochemical studies were conducted using MCF-7 cells. Breast cancer cells were unable to secrete galectin-9, but were capable of maintaining its cell surface expression. The process of externalization was upregulated by exogenous FLRT3 most likely in a PLC/PKC-dependent manner. Surface-based galectin-9 was able to protect MCF-7 cells against T cell-induced death. Furthermore, we found that human cell lines originating from a wide range of different cancers express detectable amounts of both Tim-3 and galectin-9 proteins. The majority of these cell lines expressed at least one of the LPHN isoforms as well as FLRT3, suggesting that various types of solid and liquid tumors can in principle operate the FLRT3/L",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": true,
+                    "confidence": 0.6,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "LGALS9",
+                      "HAVCR2"
+                    ],
+                    "target_cell_types": [
+                      "Tumour epithelial",
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_003",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:33547304",
+                    "title": "Galectin-9 interacts with PD-1 and TIM-3 to regulate T cell death and is a target for cancer immunotherapy.",
+                    "claim_text": "Galectin-9 engages TIM-3 to induce death of T cells, but PD-1 binding to galectin-9 partly protects PD-1+TIM-3+ T cells, so receptor-level effects on CD8 T cells are context dependent; the breast evidence is bulk correlation and efficacy is in mouse models (EMT-6 and others), not human breast spatial data.",
+                    "verbatim_quote": "Here we show that PD-1 contributes to the persistence of PD-1+TIM-3+ T cells by binding to the TIM-3 ligand galectin-9 (Gal-9) and attenuates Gal-9/TIM-3-induced cell death.",
+                    "source_passage": "The two T cell inhibitory receptors PD-1 and TIM-3 are co-expressed during exhausted T cell differentiation, and recent evidence suggests that their crosstalk regulates T cell exhaustion and immunotherapy efficacy; however, the molecular mechanism is unclear. Here we show that PD-1 contributes to the persistence of PD-1+TIM-3+ T cells by binding to the TIM-3 ligand galectin-9 (Gal-9) and attenuates Gal-9/TIM-3-induced cell death. Anti-Gal-9 therapy selectively expands intratumoral TIM-3+ cytotoxic CD8 T cells and immunosuppressive regulatory T cells (Treg cells). The combination of anti-Gal-9 and an agonistic antibody to the co-stimulatory receptor GITR (glucocorticoid-induced tumor necrosis factor receptor-related protein) that depletes Treg cells induces synergistic anti",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.65,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "LGALS9",
+                      "HAVCR2"
+                    ],
+                    "target_cell_types": [
+                      "CD8+T"
+                    ]
+                  }
+                ]
+              },
+              {
+                "symbol": "PTPRC",
+                "ensembl_id": "ENSG00000081237",
+                "nichecompass_role": "self_target_receptor",
+                "decoder_weight": 0.0,
+                "circularity_flag": "PRIOR_MASKED",
+                "verdict": "REJECT",
+                "verdict_reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.",
+                "evidence_claims": [
+                  {
+                    "claim_id": "deep_lit_012",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:43087710",
+                    "title": "A Reproducible CD36-Enriched Lipid-Associated Macrophage State in Lung Adenocarcinoma and Its Spatial Relationship to Exhausted CD8&lt;sup&gt;+&lt;/sup&gt; T Cells.",
+                    "claim_text": "In lung adenocarcinoma single-cell and spatial data, LGALS9 to PTPRC and CD44 on CD8 T cells is predicted from lipid-associated macrophages (not tumour cells), and the LGALS9-HAVCR2 pair was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8 T cells; a prediction in another tumour type, not breast evidence.",
+                    "verbatim_quote": "CellChat analysis of the dissociated discovery data predicted interactions from CD36-enriched LAM to CD8+ T cells that included LGALS9–CD45 (PTPRC), LGALS9–CD44, LGALS9–P4HB, MIF–(CD74 + CXCR4), MIF–(CD74 + CD44), SPP1–CD44, FN1–CD44 and CXCL16–CXCR6 (Figure 6A).",
+                    "source_passage": "CellChat analysis of the dissociated discovery data predicted interactions from CD36-enriched LAM to CD8+ T cells that included LGALS9–CD45 (PTPRC), LGALS9–CD44, LGALS9–P4HB, MIF–(CD74 + CXCR4), MIF–(CD74 + CD44), SPP1–CD44, FN1–CD44 and CXCL16–CXCR6 (Figure 6A). Because CellChat infers communication potential from the expression of ligands and receptors in dissociated cells, these are transcriptomic predictions rather than spatially resolved or functionally demonstrated interactions. Three observations argue against the specificity of the Galectin-9 and macrophage migration inhibitory factor (MIF) signals",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.45,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "LGALS9",
+                      "PTPRC",
+                      "CD44",
+                      "HAVCR2"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_lit_013",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:24337741",
+                    "title": "T cell Ig and mucin domain-containing protein 3 is recruited to the immune synapse, disrupts stable synapse formation, and associates with receptor phosphatases.",
+                    "claim_text": "Tim-3 colocalises with CD45 on T cells at the immune synapse and galectin-9 enhances this, a mechanistic link between HAVCR2 and PTPRC; abstract only, no breast or tumour setting, and it does not show CD45 as a direct galectin-9 receptor.",
+                    "verbatim_quote": "Finally, Tim-3 colocalizes with receptor phosphatases CD45 and CD148, an interaction that is enhanced in the presence of the Tim-3 ligand, galectin-9.",
+                    "source_passage": "T cell lipid rafts at the immunological synapse. Blocking Tim-3 resulted in a significantly greater number of stable synapses being formed between Tim-3(hi)CD8(+) T cells and target cells, suggesting that Tim-3 plays a functional role in synapse formation. Further, we confirmed that Tim-3 interacts with Lck, but not the phospho-active form of Lck. Finally, Tim-3 colocalizes with receptor phosphatases CD45 and CD148, an interaction that is enhanced in the presence of the Tim-3 ligand, galectin-9. Thus, Tim-3 interacts with multiple signaling molecules at the immunological synapse, and characterizing these interactions could aid in the development of therapeutics to restore Tim-3-mediated immune dysfunction.",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.45,
+                    "retrieval_depth": "abstract",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "HAVCR2",
+                      "PTPRC",
+                      "LGALS9"
+                    ],
+                    "target_cell_types": [
+                      "CD8+T"
+                    ]
+                  },
+                  {
+                    "claim_id": "deep_causal_005",
+                    "source_type": "pubmed",
+                    "source_id": "PMID:43087710",
+                    "title": "A Reproducible CD36-Enriched Lipid-Associated Macrophage State in Lung Adenocarcinoma and Its Spatial Relationship to Exhausted CD8&lt;sup&gt;+&lt;/sup&gt; T Cells.",
+                    "claim_text": "In lung adenocarcinoma single-cell and Xenium data, LGALS9 to CD8 T cell interactions were attributed to CD36-enriched macrophages and the HAVCR2 pair was not supported because HAVCR2 was in 16.7% of exhausted CD8 T cells; this is a different tumour type, a macrophage sender and a weak HAVCR2 receptor signal.",
+                    "verbatim_quote": "the T-cell immunoglobulin and mucin-domain containing-3 (TIM-3) pair (LGALS9–HAVCR2) is present in CellChatDB but was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8+ T cells",
+                    "source_passage": "lity to exhausted CD8+ T cells and CD36-enriched LAM for 25%, and MIF signaling came mainly from tumor epithelium (36%) and other T cells (29%), with CD36-enriched LAM contributing 7% (Figure 6B), in line with a single-cell study of LUAD progression in which MIF-related communication involved epithelial cells and cancer-associated fibroblasts [8]. Second, the T-cell immunoglobulin and mucin-domain containing-3 (TIM-3) pair (LGALS9–HAVCR2) is present in CellChatDB but was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8+ T cells, below the 25% expression threshold (Figure 6C); the Galectin-9–TIM-3 mechanism described in murine T helper 1 (Th1) cells [42] therefore cannot be assumed for the pairs predicted here. Third, within macrophages, LGALS9 covaried only weakly with the LAM program (cell-level Spearman ρ = 0.15; patient-level ρ = 0.50, p = 0.12) and MIF not at all (ρ = 0.09 and 0.08), and MIF was slightly lower in CD36-enriched LAM than in other macrophages. The CD36-dependent MIF expression reported for CD36+ cancer-associated fibroblasts in hepatoc",
+                    "verified_substring": true,
+                    "circularity_flag": null,
+                    "supports_mechanism": false,
+                    "confidence": 0.6,
+                    "retrieval_depth": "full_text_xml",
+                    "retracted": false,
+                    "snippet_only_blocked": false,
+                    "target_genes": [
+                      "LGALS9",
+                      "HAVCR2",
+                      "CD44",
+                      "PTPRC"
+                    ],
+                    "target_cell_types": [
+                      "Macrophage",
+                      "CD8+T"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "cell_type": "Fibroblast",
+        "cell_ontology_id": "CL:0000057",
+        "role_in_mechanism": "Niche Context / Bystander Comparator",
+        "proportion_in_niche": 0.33,
+        "verdict": "PROMOTE",
+        "verdict_reason": "Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.",
+        "evidence_claims": [
+          {
+            "claim_id": "cohort_agg_001",
+            "source_type": "cohort_aggregate",
+            "source_id": "Fixture:nc_10_hbc_lgals9_havcr2_gp_v2",
+            "title": "SDC-cleared spatial cohort enrichment and progression summary",
+            "claim_text": "LGALS9_ligand_receptor_GP persists after compositional conditioning and correlates with terminal_t_cell_dysfunction_index across leave-one-donor-out checks.",
+            "verbatim_quote": "receiver-intrinsic Niche-DE effect=0.81 (empirical p=0.0024 at 30.0 um), progression Spearman rho=0.58",
+            "source_passage": "SDC-cleared cohort aggregate (10_to_15 donors, WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK): LGALS9_ligand_receptor_GP shows niche enrichment log2FC=1.48, receiver-intrinsic Niche-DE effect=0.81 (empirical p=0.0024 at 30.0 um), progression Spearman rho=0.58 (p=0.0240, LODO sign consistent=True, min rho=0.44), and intrinsic persistence after compositional conditioning=True. These values were declared in the input file; no spatial test was executed.",
+            "verified_substring": true,
+            "circularity_flag": null,
+            "supports_mechanism": true,
+            "confidence": 0.92,
+            "retrieval_depth": "abstract",
+            "retracted": false,
+            "snippet_only_blocked": false,
+            "target_genes": [
+              "LGALS9",
+              "CD44",
+              "HAVCR2",
+              "PTPRC"
+            ],
+            "target_cell_types": [
+              "EMT",
+              "CD8+T"
+            ]
+          }
+        ],
+        "programmes": []
+      }
+    ]
+  },
+  "orthogonal_evaluation": {
+    "programme_name": "LGALS9_ligand_receptor_GP",
+    "evaluated_genes": [
+      "LGALS9",
+      "CD44",
+      "HAVCR2",
+      "PTPRC"
+    ],
+    "de_novo_genes_evaluated": [],
+    "rummagene_hits": [],
+    "rummageo_hits": [],
+    "l2s2_hits": [],
+    "humanbase_coexpression_score": null,
+    "hpa_protein_corroboration": {},
+    "paxdb_protein_abundance": {},
+    "protein_asymmetric_boost": true,
+    "protein_absence_caveat": "Human Protein Atlas core data (proteinatlas.org, retrieved 2026-12-22; TCGA-derived prognostic and cancer RNA fields excluded): all four genes (LGALS9, HAVCR2, CD44, PTPRC) have evidence at protein level. LGALS9 is a predicted secreted protein released to blood, so the asymmetric rule for secreted paracrine ligands applies: lack of protein evidence in an EMT sender cell is not a veto and was not scored down; HPA protein intensity for LGALS9 is highest in macrophages, which is an attribution caveat, not a veto. HAVCR2 protein is enriched in lymphoid tissue (IHC reliability enhanced), but HPA single-cell RNA enrichment lists myeloid, dendritic and NK cells rather than T cells (weak null). CD44 is a plasma membrane protein with broad expression and PTPRC is a pan-leukocyte marker with protein highest in T cells, so both receptors are present but non-discriminating. CPTAC/PDC and PaxDb are unreachable under the network policy and are reported as a gap, not a negative result. Published protein-level data (IHC, flow cytometry, GeoMx) place TIM-3 on CD8+ T cells and tumour-infiltrating lymphocytes in breast cancer, but no protein-level study resolves LGALS9 in an EMT tumour cell and its contact with a CD8+ T cell.",
+    "orthogonal_claims": [
+      {
+        "claim_id": "deep_orth_001",
+        "source_type": "pubmed",
+        "source_id": "PMID:42261224",
+        "title": "Single-cell profiling reveals peripheral blood immune landscape remodelling in breast cancer lymph node metastasis.",
+        "claim_text": "Breast cancer scRNA-seq (peripheral blood, lymph node metastasis) shows LGALS9-HAVCR2 interactions elevated and acting on T/NK cells, so the receptor side of the module recurs in a published atlas, but the sender is neutrophil/mononuclear phagocyte, not an EMT tumour cell, and the tissue is blood rather than tumour.",
+        "verbatim_quote": "LGALS9‒HAVCR2 checkpoint interactions were elevated in Pos group through the neutrophil/mononuclear phagocyte (MP)‒MP/TandNK axis, which was associated with an immunosuppressive microenvironment and metastatic status.",
+        "source_passage": "D2 with expressing interferon‐stimulated genes (ISG) and neutrophil_MMP9 with expressing pro‐angiogenic factors, and immunosuppressive CD4Treg_FOXP3 and cytotoxic‐exhausted TandNK cells CD8Teff_GZMH and NKT_GNLY; and anti‐metastatic CD8Teff_CCL5 in Neg group. Pos group showed expanded large clonal T cells expressing cytotoxicity markers GZMH/GNLY. LGALS9‒HAVCR2 checkpoint interactions were elevated in Pos group through the neutrophil/mononuclear phagocyte (MP)‒MP/TandNK axis, which was associated with an immunosuppressive microenvironment and metastatic status. These pro‐ and anti‐metastatic immune signatures and LGALS9‒HAVCR2 axis were confirmed by in vitro experiments and consistently observed in BC tissues. Furthermore, functional co‐culture assays established a causal relationship: interferon‐stimulated neutrophils secreted LGALS9 and impaired their cytotoxic function on T cells. Conversely, neutrali",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.55,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "LGALS9",
+          "HAVCR2"
+        ],
+        "target_cell_types": [
+          "Neutrophil",
+          "Macrophage",
+          "CD8+T",
+          "NK"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_002",
+        "source_type": "pubmed",
+        "source_id": "PMID:39120585",
+        "title": "Pan-cancer analysis of immune checkpoint receptors and ligands in various cells in the tumor immune microenvironment.",
+        "claim_text": "In a pan-cancer single-cell atlas with flow cytometry validation, LGALS9 expression in breast cancer was highest in macrophages and lower in other subsets, which attributes the ligand to myeloid cells rather than to an EMT tumour sender.",
+        "verbatim_quote": "The expression of LGALS9 cell subsets in the three tumors was quite different, with macrophages being the highest in breast cancer and lower in the rest of the cell subsets, and macrophages, epithelial cells, endothelial cells, and monocytes were all expressed more in colorectal cancer, while macrophages were only moderately expressed in lung cancer, and epithelial cells, endothelial cells, cDCs, CD8+ T cells, CD4+ T cells, and pDCs were all expressed higher (Figures 8E, 9E, 10E).",
+        "source_passage": "higher than those of other cell subsets (Figures 8C, 9C, 10C). The results of CD86 showed high expression on cDCs and macrophages, which were consistent with the results of bioinformatics analysis. In addition, pDCs were also found to moderately express CD86, and monocytes in colorectal cancer also moderately expressed CD86 (Figures 8D, 9D, 10D). The expression of LGALS9 cell subsets in the three tumors was quite different, with macrophages being the highest in breast cancer and lower in the rest of the cell subsets, and macrophages, epithelial cells, endothelial cells, and monocytes were all expressed more in colorectal cancer, while macrophages were only moderately expressed in lung cancer, and epithelial cells, endothelial cells, cDCs, CD8+ T cells, CD4+ T cells, and pDCs were all expressed higher (Figures 8E, 9E, 10E). PVR showed high expression on endothelial cells, epithelial cells, fibroblasts, and cDCs in all three tumors, but only in breast cancer showed significant differences from other cell subsets, and unlike the bioinformatics results, pDCs also expressed moderate amounts of PVR (Figures 8F, 9F, 10F). The results of the NECTIN2 were also similar to the",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.6,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "LGALS9"
+        ],
+        "target_cell_types": [
+          "Macrophage",
+          "EMT"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_004",
+        "source_type": "pubmed",
+        "source_id": "PMID:42391674",
+        "title": "Integrated multi-omics and single-cell analysis of galectins and immune associations in triple-negative breast cancer.",
+        "claim_text": "In TNBC, bulk correlations tie LGALS9 to immune checkpoint expression and CD8+ T cell infiltration and a single-cell layer shows galectin expression across malignant, immune and stromal compartments; this is co-occurrence at tissue level, with no cell-resolved EMT-to-CD8+T link and a treatment-dependent pCR association.",
+        "verbatim_quote": "Several galectins, including LGALS2, LGALS9, and LGALS10, exhibited positive correlations with immune checkpoint expression and enriched immune infiltration, particularly involving CD8⁺ T cells and tumor-infiltrating lymphocytes.",
+        "source_passage": "Galectin family members showed broad dysregulation in TNBC, with recurrent copy number alterations contributing to transcriptional heterogeneity. At the bulk level, LGALS2 was associated with favorable survival, while LGALS3 predicted poor prognosis. Several galectins, including LGALS2, LGALS9, and LGALS10, exhibited positive correlations with immune checkpoint expression and enriched immune infiltration, particularly involving CD8⁺ T cells and tumor-infiltrating lymphocytes. Single-cell analysis revealed distinct galectin expression across malignant, immune, and stromal compartments, suggesting heterogeneous transcriptomically inferred immune contexts. Galectin expression also differed by treatment response: pathological complete response (pCR) to neoadjuvant chemo-immunotherapy was associated with higher LGALS3 and l",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.45,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "LGALS9",
+          "HAVCR2"
+        ],
+        "target_cell_types": [
+          "CD8+T",
+          "EMT"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_005",
+        "source_type": "pubmed",
+        "source_id": "PMID:43087710",
+        "title": "A Reproducible CD36-Enriched Lipid-Associated Macrophage State in Lung Adenocarcinoma and Its Spatial Relationship to Exhausted CD8&lt;sup&gt;+&lt;/sup&gt; T Cells.",
+        "claim_text": "In a lung adenocarcinoma single-cell and spatial study, CellChat did not infer LGALS9-HAVCR2 to CD8+ T cells because HAVCR2 was detected in only 16.7% of exhausted CD8+ T cells; LGALS9-CD44 and LGALS9-CD45 were predicted but from macrophages. This is another disease, but it is a null for the HAVCR2 arm and a macrophage attribution for the ligand.",
+        "verbatim_quote": "Second, the T-cell immunoglobulin and mucin-domain containing-3 (TIM-3) pair (LGALS9–HAVCR2) is present in CellChatDB but was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8+ T cells, below the 25% expression threshold (Figure 6C); the Galectin-9–TIM-3 mechanism described in murine T helper 1 (Th1) cells [42] therefore cannot be assumed for the pairs predicted here.",
+        "source_passage": "lity to exhausted CD8+ T cells and CD36-enriched LAM for 25%, and MIF signaling came mainly from tumor epithelium (36%) and other T cells (29%), with CD36-enriched LAM contributing 7% (Figure 6B), in line with a single-cell study of LUAD progression in which MIF-related communication involved epithelial cells and cancer-associated fibroblasts [8]. Second, the T-cell immunoglobulin and mucin-domain containing-3 (TIM-3) pair (LGALS9–HAVCR2) is present in CellChatDB but was not inferred because HAVCR2 was detected in only 16.7% of exhausted CD8+ T cells, below the 25% expression threshold (Figure 6C); the Galectin-9–TIM-3 mechanism described in murine T helper 1 (Th1) cells [42] therefore cannot be assumed for the pairs predicted here. Third, within macrophages, LGALS9 covaried only weakly with the LAM program (cell-level Spearman ρ = 0.15; patient-level ρ = 0.50, p = 0.12) and MIF not at all (ρ = 0.09 and 0.08), and MIF was slightly lower in CD36-enriched LAM than in other macrophages. The CD36-dependent MIF expression reported for CD36+ cancer-associated fibroblasts in hepatoc",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.5,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "LGALS9",
+          "HAVCR2",
+          "CD44",
+          "PTPRC"
+        ],
+        "target_cell_types": [
+          "Macrophage",
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_006",
+        "source_type": "pubmed",
+        "source_id": "PMID:35572493",
+        "title": "Prognostic significance of the expression levels of T-cell immunoglobulin mucin-3 and its ligand galectin-9 for relapse-free survival in triple-negative breast cancer.",
+        "claim_text": "IHC protein data in TNBC show tumour-cell galectin-9 and TIM-3 on tumour-infiltrating lymphocytes both associated with better prognosis, so protein-level galectin-9 is present on tumour cells but its association runs against an immunosuppressive axis.",
+        "verbatim_quote": "Tumour cell galectin-9 expression was associated with a more favourable prognosis (P=0.027) as was TIM-3 expression on tumour-infiltrating lymphocytes (P=0.007).",
+        "source_passage": "eoadjuvant chemotherapy, were examined. Tissue microarrays were employed for immunohistochemistry to analyse associations of TIM-3 and galectin-9 expression and their impact on relapse-free survival relative to other poor prognostic risk factors. Galectin-9 expression was detected in 49 of 62 patient samples (79%), and TIM-3 in 30 of them (48.4%). Tumour cell galectin-9 expression was associated with a more favourable prognosis (P=0.027) as was TIM-3 expression on tumour-infiltrating lymphocytes (P=0.007). Multivariate analysis indicated that galectin-9- and TIM-3-double-positivity was significantly associated with a more favourable prognosis compared with galectin-9 and/or TIM-3 negativity (P=0.044). Thus, the TIM-3/galectin-9 signalling pathway may impact anticancer immune reactions in the tumour microenvironment of patients with TNBC. Further inv",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.5,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "LGALS9",
+          "HAVCR2"
+        ],
+        "target_cell_types": [
+          "Tumour cell",
+          "TIL"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_007",
+        "source_type": "pubmed",
+        "source_id": "PMID:43189228",
+        "title": "Spatial immune proteomics of residual triple-negative breast cancer after neoadjuvant chemotherapy: an exploratory biomarker study of 68 cases.",
+        "claim_text": "GeoMx spatial proteomics of 68 residual TNBC cases found Tim-3 protein more abundant in the tumour microenvironment of recurrent cases, a receptor-side protein signal, but the difference was lost after multiple-testing correction and Tim-3 is not resolved to CD8+ T cells.",
+        "verbatim_quote": "Among these proteins, T-cell immunoglobulin and mucin-domain containing-3 (Tim-3) stood out with the lowest p-value (Figure 1A).",
+        "source_passage": "Differential expression (DE) analysis revealed that FBN was more abundant in the TME of R cases than in the TME of NR cases, with the highest fold-change (FC) of 1.21. Several other proteins were also more abundant in R cases, but with lower FCs. Among these proteins, T-cell immunoglobulin and mucin-domain containing-3 (Tim-3) stood out with the lowest p-value (Figure 1A). Tim-3 was also more abundant in the TC compartment of R cases, compared to NR cases (FC = 0.85). Conversely, higher CD45 level was observed in NR than in R cases (Figure 1B, FC = -0.8). These differences were not statistically significant after correction for multiple testing (Supplementary Figures 6A, B).",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.3,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HAVCR2"
+        ],
+        "target_cell_types": [
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_008",
+        "source_type": "pubmed",
+        "source_id": "PMID:36271406",
+        "title": "High co-expression of immune checkpoint receptors PD-1, CTLA-4, LAG-3, TIM-3, and TIGIT on tumor-infiltrating lymphocytes in early-stage breast cancer.",
+        "claim_text": "Flow cytometry of tumour-infiltrating lymphocytes from early-stage breast cancer shows TIM-3 co-expressed with other checkpoint receptors on CD8+ T cells (32 patients), which gives protein-level support that the receiver cell type carries TIM-3 in breast cancer; it says nothing about LGALS9 or an EMT sender.",
+        "verbatim_quote": "Furthermore, various ICRs were found to be highly co-expressed with each other on TILs, including PD-1, CTLA-4, LAG-3, TIM-3, and TIGIT.",
+        "source_passage": "Our results suggest that CD16+CD56dim NK cells on TILs may play a major role in the immune response against HER2-positive or highly proliferating breast tumors in patients with early-stage breast cancer. Furthermore, various ICRs were found to be highly co-expressed with each other on TILs, including PD-1, CTLA-4, LAG-3, TIM-3, and TIGIT. These receptors may synergistically suppress the response to the tumor, which may trigger immune escape mechanisms in the early stage of carcinogenesis. However, ICR expressions other than TIM3 on PBLs were not found to accompany their counterparts on TILs.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": true,
+        "confidence": 0.4,
+        "retrieval_depth": "full_text_xml",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HAVCR2"
+        ],
+        "target_cell_types": [
+          "CD8+T"
+        ]
+      },
+      {
+        "claim_id": "deep_orth_009",
+        "source_type": "database",
+        "source_id": "HPA:ENSG00000168961",
+        "title": "Human Protein Atlas core data: LGALS9",
+        "claim_text": "HPA records LGALS9 at protein level and classifies it as a predicted secreted protein released to blood. For a secreted paracrine ligand, protein evidence in the sender cell is not required, so the absence of EMT-cell resolution here is not scored down; HPA protein intensity for this gene is enhanced in macrophages, which is a separate attribution caveat (see jia24 claim).",
+        "verbatim_quote": "HPA evidence: Evidence at protein level. Protein class: Predicted intracellular proteins, Predicted secreted proteins. Secretome location: Secreted to blood.",
+        "source_passage": "HPA core data record for LGALS9 (ENSG00000168961), retrieved 2026-12-22 from https://www.proteinatlas.org/ENSG00000168961.json (antibody-based and mass-spectrometry protein fields; the TCGA-derived prognostic and cancer RNA fields were not used). Gene: LGALS9. HPA evidence: Evidence at protein level. Protein class: Predicted intracellular proteins, Predicted secreted proteins. Secretome location: Secreted to blood. Reliability (IH): Approved. Subcellular location: Cytosol. Protein cell type specificity: Cell type enhanced (macrophages). Protein tissue specificity: Tissue enhanced (lymphoid tissue).",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.5,
+        "retrieval_depth": "registry_record",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "LGALS9"
+        ],
+        "target_cell_types": []
+      },
+      {
+        "claim_id": "deep_orth_010",
+        "source_type": "database",
+        "source_id": "HPA:ENSG00000135077",
+        "title": "Human Protein Atlas core data: HAVCR2",
+        "claim_text": "HPA records HAVCR2 protein as enriched in lymphoid tissue with enhanced IHC reliability, but its single-cell RNA enrichment lists dendritic cells, macrophages, monocytes and NK cells and does not list T cells. Absence from an enrichment list is not a measurement of low T-cell expression, so this is a weak null for CD8+ T cell attribution rather than a refutation.",
+        "verbatim_quote": "RNA single cell type specificity: Group enriched. RNA single cell type specific nCPM: cDCs 142.1; Hofbauer cells 202.3; Kupffer cells 196.5; Macrophages 185.3; Mast cells 63.4; Microglia 225.9; monocytes 170.9; NK-cells 176.9; Proximal tubule cells 62.4.",
+        "source_passage": "HPA core data record for HAVCR2 (ENSG00000135077), retrieved 2026-12-22 from https://www.proteinatlas.org/ENSG00000135077.json (antibody-based and single-cell RNA fields; the TCGA-derived prognostic and cancer RNA fields were not used). Gene: HAVCR2. HPA evidence: Evidence at protein level. Protein class: CD markers, Disease related genes, Predicted intracellular proteins, Predicted membrane proteins. Reliability (IH): Enhanced. Protein tissue specificity: Tissue enriched (lymphoid tissue). RNA single cell type specificity: Group enriched. RNA single cell type specific nCPM: cDCs 142.1; Hofbauer cells 202.3; Kupffer cells 196.5; Macrophages 185.3; Mast cells 63.4; Microglia 225.9; monocytes 170.9; NK-cells 176.9; Proximal tubule cells 62.4. RNA tissue cell type enrichment includes: Breast - Macrophages.",
+        "verified_substring": true,
+        "circularity_flag": null,
+        "supports_mechanism": false,
+        "confidence": 0.3,
+        "retrieval_depth": "registry_record",
+        "retracted": false,
+        "snippet_only_blocked": false,
+        "target_genes": [
+          "HAVCR2"
+        ],
+        "target_cell_types": [
+          "CD8+T"
+        ]
+      }
+    ],
+    "overall_programme_corroborated": true
+  },
+  "adversarial_challenges": [
+    {
+      "challenge_id": "deep_adv_001",
+      "category": "clinical_failure_or_safety",
+      "description": "The only clinical candidate Open Targets flags against a programme receptor in this indication, bivatuzumab mertansine against CD44v6, was tested in recurrent or metastatic breast carcinoma and the dose-escalation study was terminated; the wider programme was abandoned after a case of fatal toxic epidermal necrolysis and skin toxicity in 80 per cent of patients, because CD44 variants are carried by normal keratinocytes. A1 and A2 treat the CD44 arm as tractable clinical precedence, which is the opposite of what the registry and the published safety record show, and the toxicity arises precisely because CD44 is not restricted to the receiver cell the programme names.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42254025",
+      "verbatim_quote": "In a safety study involving seven HNSCC patients (20–140 mg/m² weekly), five achieved stable disease (SD); however, the trial was terminated following one case of fatal toxic epidermal necrolysis (116).",
+      "source_passage": "Bivatuzumab mertansine is a CD44v6-targeting ADC comprising bivatuzumab conjugated to the antitubulin agent mertansine via a disulfide bond. Upon internalization and cleavage, mertansine inhibits tubulin polymerization, inducing mitotic arrest and apoptosis. In a safety study involving seven HNSCC patients (20–140 mg/m² weekly), five achieved stable disease (SD); however, the trial was terminated following one case of fatal toxic epidermal necrolysis (116). Another Phase I study enrolling 31 HNSCC patients (starting at 25 mg/m²) reported three partial responses (PR), yielding an approximate ORR of 10%, which merely mirrors the baseline historical outcomes of standard salvage regimens. Notably, 80% of patients experienced skin-related adverse events, including erythema, maculopapular rash, blistering, and desquamation (Table 1) (117). Consequently, this prohibitive safety profile, coupled",
+      "verified_substring": true,
+      "suggested_revision": "Drop CD44 from the actionable part of the programme, or restate it as an adhesion co-receptor rather than a target; before any CD44-directed reasoning, quantify CD44 isoform expression on CD8+ T cells versus keratinocytes and normal breast epithelium in the same Xenium sections, and treat the terminated breast trial NCT02254031 as the prior on this receptor.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_015",
+          "target_source_id": "OpenTargets:ENSG00000026508",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "The claim records BIVATUZUMAB as a clinical candidate in this indication and is left as support. The breast dose-escalation trial of that very agent is terminated on ClinicalTrials.gov and the programme ended with a fatal skin toxicity, so the record is adverse precedence, not tractability."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_002",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov v2 shows the TIM-3 arm failing on both safety and efficacy. LY3415244, an anti-TIM-3 and anti-PD-L1 bispecific, was terminated during dose escalation because the risk to benefit ratio no longer favoured continued evaluation, and the sabatolimab programme was stopped for lack of efficacy after the randomised STIMULUS MDS-2 study. A2 reads the LY3321367 phase Ia/b abstract as acceptable safety with modest activity; a registry sweep of the whole target class gives a harsher reading, and no anti-TIM-3 trial has been conducted in invasive breast carcinoma at all.",
+      "severity": "MAJOR",
+      "source_id": "NCT03752177",
+      "verbatim_quote": "The study was terminated during dose escalation after a determination was made that the risk:benefit ratio no longer favored continued evaluation.",
+      "source_passage": "{\"protocolSection\":{\"identificationModule\":{\"nctId\":\"NCT03752177\",\"briefTitle\":\"A Study of LY3415244 in Participants With Advanced Solid Tumors\"},\"statusModule\":{\"overallStatus\":\"TERMINATED\",\"whyStopped\":\"The study was terminated during dose escalation after a determination was made that the risk:benefit ratio no longer favored continued evaluation.\"}}}",
+      "verified_substring": true,
+      "suggested_revision": "Remove any therapeutic framing of HAVCR2 blockade from the programme's claims, and state explicitly that there is no breast carcinoma trial of a TIM-3 agent; if the programme is to make a clinical prediction, it should be tested as a biomarker of CD8+ dysfunction rather than as a target rationale.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_012",
+          "target_source_id": "PMID:33514524",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "An abstract-level phase Ia/b safety statement for one anti-TIM-3 antibody is used as clinical precedence while the class record includes a dose-escalation termination for risk to benefit and a randomised efficacy failure."
+        },
+        {
+          "target_claim_id": "deep_causal_014",
+          "target_source_id": "OpenTargets:ENSG00000135077",
+          "weakness_type": "clinical_safety_blind_spot",
+          "critique_summary": "Three clinical candidates are counted for HAVCR2 without noting that none is in breast carcinoma and that several of their trials are terminated, including the sabatolimab programme stopped for lack of efficacy after the randomised STIMULUS MDS-2 study (NCT04878432)."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:33547304",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Anti-Gal-9 expansion of TIM-3+ CD8 T cells in mouse non-breast tumours is carried towards a human breast conclusion, while the randomised human tests of interrupting this checkpoint were stopped for risk to benefit and for lack of efficacy."
+        },
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "PMID:37781042",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Anthracycline plus anti-Gal-9 benefit in immune-competent mouse breast models supports a chemotherapy-induced, not an EMT-state, ligand source, and has no human counterpart."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_003",
+      "category": "competing_ligands",
+      "description": "Galectin-9 is a promiscuous lectin: the same review that frames it as a glyco-immune checkpoint lists more than a dozen T-cell glycoreceptors it binds, including PD-1, VISTA, 4-1BB, DR3, CD40, CD44, CD45, TLR4, CD206 and Dectin-1. A ligand that engages this many receptors on the same cell cannot be assigned to HAVCR2, CD44 and PTPRC as three independent edges, and the OmniPath edges the programme recovers carry no sign at all. One of those partners, PD-1, actively attenuates Gal-9 and TIM-3 induced death, so the net sign on a PD-1+TIM-3+ CD8 T cell is not even fixed in direction.",
+      "severity": "MAJOR",
+      "source_id": "PMID:40869319",
+      "verbatim_quote": "Examples of Gal-9-binding T-cell glycoreceptors include TIM-3, PD-1, V-domain Ig-containing suppressor of T cell activation (VISTA), 4-1BB, DR3, CD40, CD44, CD45, TLR4, CD206, Dectin-1, protein disulfide isomerase (PDI), and IgE",
+      "source_passage": "Tandem expression of two distinct CRDs permits Gal-9 interactions across a broad range of glycoprotein targets. To date, most studies of Gal-9–receptor interactions have concentrated on immune cell subsets, of which T-cells have predominated. Examples of Gal-9-binding T-cell glycoreceptors include TIM-3, PD-1, V-domain Ig-containing suppressor of T cell activation (VISTA), 4-1BB, DR3, CD40, CD44, CD45, TLR4, CD206, Dectin-1, protein disulfide isomerase (PDI), and IgE [15] (Figure 2). Additional Gal-9 interacting partners on other immune, non-immune, or cancer cell types include CD146, lysosome-associated membrane protein 2 (LAMP-2), and glucose transporter 2 (GLUT-2) [15] (Figure 2). A current imbalance exists within the galectin research space, which has tended to focus on cell surface Gal-9 glycoreceptor interactions over eq",
+      "verified_substring": true,
+      "suggested_revision": "Treat the three receptors as one glycan-dependent binding surface rather than three edges, and test specificity directly: block each receptor separately on primary human breast CD8+ T cells in the presence of recombinant galectin-9 and lactose as a carbohydrate-binding control, reporting whether any single receptor accounts for the effect.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_013",
+          "target_source_id": "OmniPath:interactions/LGALS9",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Four unsigned ligand-to-receptor edges from a prior database are left as support although none carries a sign and the claim's own text says it is not independent evidence; receptor promiscuity means the edges are not separable."
+        },
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:33547304",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The source's headline finding is that PD-1 competes for galectin-9 and attenuates Gal-9 and TIM-3 induced death, a competing receptor that blunts the specified sign, yet the claim is left as support."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_004",
+      "category": "competing_ligands",
+      "description": "CD44's dominant ligands in a breast tumour are hyaluronan and osteopontin, not galectin-9, and the very reanalysis Phase A cites for an LGALS9 to CD44 edge names SPP1 to CD44 in the same breath and from the same macrophage subclusters. Since SPP1 is among the most abundant transcripts in tumour-associated macrophages, any CD44 signal attributed to LGALS9 in a targeted panel is collinear with SPP1 and with hyaluronan, which is not measured at all. Likewise HAVCR2 has phosphatidylserine and CEACAM-1 as alternative ligands in breast cancer.",
+      "severity": "MAJOR",
+      "source_id": "PMID:30377566",
+      "verbatim_quote": "TIM-3 mediates its suppressive activity on immune cells via its ligands that include phosphatidylserine, CEACAM-1 and the widely expressed ligand galectin-9 23,24.",
+      "source_passage": "TIM-3 is an immune receptor discovered in 2002 that is expressed on a variety of immune cells including dendritic cells, macrophages, and T cells20-22. TIM-3 mediates its suppressive activity on immune cells via its ligands that include phosphatidylserine, CEACAM-1 and the widely expressed ligand galectin-9 23,24. TIM-3 is expressed on activated T cells and its signaling on cytotoxic T cells leads to an exhausted phenotype, characterized by a reduction in proliferation, decreased production of effector cytokines and apoptosis of effector T cells25. In addition, TIM-3+ TILs can co-express PD-1, with blockade of both receptors leading to a more pronounced tum",
+      "verified_substring": true,
+      "suggested_revision": "Fit the CD44 and HAVCR2 arms with SPP1, hyaluronan synthase and CEACAM1 as competing predictors in the same spatial model, and report the partial contribution of LGALS9 rather than its marginal association; a programme score that cannot separate LGALS9 from SPP1 at CD44 should not name CD44 as a mediating receptor.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_009",
+          "target_source_id": "PMID:40293603",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "The cited sentence pairs LGALS9-CD44 with SPP1-CD44 from the same macrophage subclusters towards tumour cells, so the CD44 edge is neither ligand-specific nor directed at CD8+ T cells."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_005",
+      "category": "cellular_attribution",
+      "description": "The receiver side is misattributed. In triple-negative breast cancer, the cell-resolved analysis with experimental validation finds HAVCR2 expressed mainly in macrophages regardless of subtype, where it marks an M2-like, poor-outcome state; in the one spatial study with these genes on panel, HAVCR2 was detected in only 16.7 per cent of exhausted CD8+ T cells. The Phase A support for a CD8+ receiver rests on an enrichment list and on flow cytometry of co-expressed checkpoint receptors, neither of which shows that CD8+ T cells, rather than macrophages, carry the dominant HAVCR2 signal in breast tissue. On a targeted Xenium panel without protein or cell-boundary certainty, HAVCR2 counts assigned to a CD8+ segment are a prime candidate for spill-over from adjacent myeloid cells.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42500577",
+      "verbatim_quote": "According to our analysis, HAVCR2 is expressed mainly in the macrophages of breast cancer tissues, regardless of subtype.",
+      "source_passage": "HAVCR2 has been reported to be associated with the regulation of immune responses in autoimmunity and tumours [50,57,58,59]. These reports are consistent with the results of this study. According to our analysis, HAVCR2 is expressed mainly in the macrophages of breast cancer tissues, regardless of subtype. Tumour-associated macrophages can simultaneously display both classically activated proinflammatory M1 (antitumour) and alternatively activated anti-inflammatory M2 (tumour-promoting) phenotypes [16]. Interestingly, our analysis and experiments revealed that HAVCR2 expression is upregulated in macrophages with upregulated M2-associated markers and",
+      "verified_substring": true,
+      "suggested_revision": "Re-score the receiver with myeloid cells included as a competing receiver, and require that HAVCR2 transcript density per segmented CD8+ cell exceed that of neighbouring CD68 or CD163 positive cells after a segmentation-error control; if it does not, the receiver should be stated as myeloid rather than CD8+T.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:39120585",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "A pan-cancer atlas showing HAVCR2 on CD8+ T cells above CD4+ T cells does not establish that CD8+ T cells are the dominant HAVCR2 compartment in breast tissue, where macrophages carry most of the signal."
+        },
+        {
+          "target_claim_id": "deep_orth_008",
+          "target_source_id": "PMID:36271406",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "Flow cytometry of checkpoint co-expression on TILs shows that some CD8+ T cells carry TIM-3; it says nothing about LGALS9, about the EMT sender, or about the relative myeloid contribution."
+        },
+        {
+          "target_claim_id": "deep_lit_013",
+          "target_source_id": "PMID:24337741",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "An abstract-only report that TIM-3 colocalises with the phosphatases CD45 and CD148 is left as support for a LGALS9 to PTPRC receptor edge, although the claim's own text concedes it does not show CD45 as a galectin-9 receptor."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_006",
+      "category": "cellular_attribution",
+      "description": "The sender side is contradicted by the sources Phase A uses to support it. In the only study that tested secretion, activation of the pathway moved galectin-9 to the tumour cell surface but no secretion of galectin-9 by tumour cells was observed, so a paracrine EMT to CD8+T ligand edge has no demonstrated release step; the protective effect in that paper was of the tumour cell itself, with TIM-3 on the tumour cell. Every cell-resolved breast dataset in this programme's own evidence base puts the ligand elsewhere: highest in macrophages in breast single-cell data, in interferon-stimulated neutrophils and mononuclear phagocytes in lymph node metastasis, and HPA's only cell-type-resolved protein field is enhanced in macrophages. Taken together this refutes the specified EMT sender rather than merely weakening it.",
+      "severity": "CRITICAL",
+      "source_id": "PMID:31354733",
+      "verbatim_quote": "Activation of this pathway facilitated the translocation of galectin-9 onto the tumor cell surface, however no secretion of galectin-9 by tumor cells was observed.",
+      "source_passage": "ast tissues of the same patients and that these proteins were co-localized. Increased levels of LPHN2 and expressions of LPHN3 as well as FLRT3 were also detected in breast tumor cells. Activation of this pathway facilitated the translocation of galectin-9 onto the tumor cell surface, however no secretion of galectin-9 by tumor cells was observed. Surface-based galectin-9 was able to protect breast carcinoma cells against cytotoxic T cell-induced death. Furthermore, we found that cell lines from brain, colorectal, kidney, blood/mast cell, liver, prostate, lung, and skin cancers expressed detectable amounts of both Tim-3 and galectin-9 proteins. The majority of cell lines expressed one of the LPHN isoforms and FLRT3. We conclude that the Tim-3-galectin-9 pathway is operated by a wide range of huma",
+      "verified_substring": true,
+      "suggested_revision": "Respecify the sender as a myeloid compartment, or restrict the programme to a contact-dependent, juxtacrine edge and demonstrate it: galectin-9 immunostaining or in situ protein detection on EMT-state tumour cells in the same Xenium sections, with a secretion assay on EMT-induced primary breast cells, and a myeloid-depleted or LGALS9 conditional-knockout control to show that the ligand reaching CD8+ T cells comes from the tumour cell at all.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:31354733",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The claim is left as a tumour-cell-sender functional result although the same passage states that no secretion of galectin-9 by tumour cells was observed and the TIM-3 side sat on the tumour cell, not on a CD8+ T cell."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:31354733",
+          "weakness_type": "in_vitro_to_clinical_gap",
+          "critique_summary": "Protection of MCF-7 cells from a leukaemia-derived TALL-104 line is a two-cell-line assay with no CD8+ primary T cells, no EMT state and no secretion, carried towards an in-tissue paracrine programme."
+        },
+        {
+          "target_claim_id": "deep_orth_009",
+          "target_source_id": "HPA:ENSG00000168961",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The HPA record is left as support for the module although its only cell-type-resolved protein field is enhanced in macrophages and its subcellular location is cytosol; the asymmetric allowance for secreted ligands cannot be invoked when the cited source reports no secretion by tumour cells."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_007",
+      "category": "spatial_or_functional_contradiction",
+      "description": "In breast carcinoma specifically the functional sign runs the other way. Galectin-9 positive breast tumours were antimetastatic in an 84-patient cohort, with distant metastasis almost confined to galectin-9 negative tumours; tumour-cell galectin-9 and TIM-3 positive TILs each predicted better relapse-free survival in triple-negative disease; and bulk LGALS9 correlates positively with CD8+ T cell infiltration rather than with its loss. A programme that specifies LGALS9 from EMT cells suppressing CD8+ T cells therefore predicts the opposite of the breast clinical association at every level at which it has been measured.",
+      "severity": "MAJOR",
+      "source_id": "PMID:15837748",
+      "verbatim_quote": "Tumors of 42 of the 84 patients were galectin-9 positive, and those of 19 of the 21 patients with distant metastasis were galectin-9 negative.",
+      "source_passage": "n formed tight clusters during proliferation in vitro, whereas a subclone (K10) with the lowest level of galectin-9 expression did not. However, K10 cells stably transfected with a galectin-9 expression vector aggregated in culture and in nude mice. Ectopic expression of galectin-9 also reduced MCF-7 cell adhesion to extracellular matrix proteins. Tumors of 42 of the 84 patients were galectin-9 positive, and those of 19 of the 21 patients with distant metastasis were galectin-9 negative. None of the 13 patients with galectin-9-positive tumors and lymph node metastasis up to level II manifested distant metastasis. The cumulative disease-free survival ratio for galectin-9-positive patients was more favorable than that for the galectin-9-negative group (P Conclusions Galectin-9 is a possible prognostic factor with antimetastatic pote",
+      "verified_substring": true,
+      "suggested_revision": "State the sign of the programme as unresolved in breast carcinoma and test it directly: relate programme activity in the Xenium sections to CD8+ cytotoxicity markers (GZMB, PRF1, IFNG) and to outcome in the same cohort, and report whether high programme activity accompanies fewer or more functional CD8+ T cells before any immunosuppressive label is applied.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:42391674",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The quoted correlation is positive between LGALS9 and CD8+ T cell infiltration, which argues against CD8+ depletion by this axis, yet the claim is left as support here while the same source is marked as not supporting in the literature file."
+        },
+        {
+          "target_claim_id": "deep_orth_007",
+          "target_source_id": "PMID:43189228",
+          "weakness_type": "opposite_functional_direction",
+          "critique_summary": "The Tim-3 abundance difference is left as receptor-side support although the claim's own text records that it did not survive correction for multiple testing, and the same figure shows CD45 higher in non-recurrent cases."
+        }
+      ]
+    },
+    {
+      "challenge_id": "deep_adv_008",
+      "category": "spatial_or_functional_contradiction",
+      "description": "There is no spatial evidence for this module anywhere, including in the one spatial study whose panel carries these genes. That study states plainly that the galectin-9 interactions were predicted from dissociated cells and lacked spatial support for the TIM-3 pair, and it ranks them below other candidates for that reason. Phase A's orthogonal recurrence rests on dissociated single-cell CellChat predictions and on bulk correlation; none of it establishes that EMT-state cells and CD8+ T cells are neighbours, which is the one thing a Xenium programme is positioned to test and has not been shown.",
+      "severity": "MAJOR",
+      "source_id": "PMID:43087710",
+      "verbatim_quote": "In particular, the Galectin-9 and MIF interactions were predicted from dissociated cells, were not specific to CD36-enriched LAM and lacked spatial support for the TIM-3 pair, so they are weaker candidates than CD36 itself.",
+      "source_passage": "Our results add a description of a reproducible human LUAD macrophage state with relative CD36 enrichment and of its spatial relationship to exhausted CD8+ T cells; the sequence from CD36-mediated lipid uptake through LXR to Galectin-9- or MIF-mediated T-cell suppression is a hypothesis, each step and link of which remains to be tested (Table 1). In particular, the Galectin-9 and MIF interactions were predicted from dissociated cells, were not specific to CD36-enriched LAM and lacked spatial support for the TIM-3 pair, so they are weaker candidates than CD36 itself. Galectin-9 is also not uniformly immunosuppressive: in triple-negative breast cancer, high Galectin-9 expression was associated with more stromal tumor-infiltrating lymphocytes and better overall survival [52].",
+      "verified_substring": true,
+      "suggested_revision": "Make the spatial test the primary evidence: measure the nearest-neighbour distance distribution between EMT-state tumour cells and CD8+ T cells against a permutation null in the same sections, and show that LGALS9 and HAVCR2 transcript density rises with proximity; without that, report the programme as a dissociated-data co-expression signature, not a niche interaction.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:42261224",
+          "weakness_type": "observational_sender_misattribution",
+          "critique_summary": "The atlas recurrence is in peripheral blood, not tumour tissue, and the axis there runs neutrophil and mononuclear phagocyte to T and NK cells, so it gives no spatial support for an in-tissue EMT to CD8+T niche."
+        },
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:42391674",
+          "weakness_type": "uncontrolled_upstream_collinearity",
+          "critique_summary": "Bulk tissue correlation between LGALS9 and checkpoint or infiltration measures cannot distinguish an EMT to CD8+T interaction from co-occurrence of myeloid and lymphoid infiltrate in the same tumours."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ctgov_v2_001",
+      "category": "clinical_failure_or_safety",
+      "description": "ClinicalTrials.gov API v2 WITHDRAWN trial NCT01265225: Prognostic Value of Stem Cell Related Markers",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT01265225",
+      "verbatim_quote": "overallStatus=WITHDRAWN. whyStopped: no finance",
+      "source_passage": "ClinicalTrials.gov registry record NCT01265225 (Prognostic Value of Stem Cell Related Markers): overallStatus=WITHDRAWN. whyStopped: no finance",
+      "verified_substring": true,
+      "suggested_revision": "Inspect ClinicalTrials.gov NCT01265225 termination rationale prior to advancing this target modality.",
+      "targeted_weak_claims": []
+    }
+  ],
+  "compliance_audit": {
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY",
+    "omnipath_licence_enforced": "commercial",
+    "blocked_sources_used": [],
+    "unverified_quotes_rejected": 0,
+    "prior_recovery_claims_flagged": 1,
+    "depth_audit": {
+      "tier2_depth_floors_enforced": true,
+      "unique_primary_sources": 1,
+      "de_novo_gene_coverage_ratio": null,
+      "adversarial_challenges_audited": 9,
+      "full_text_xml_sources": 1,
+      "depth_deficits": [
+        "primary literature sources 1 < 6"
+      ]
+    }
+  }
+}

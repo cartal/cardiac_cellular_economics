@@ -1,5 +1,5 @@
 # Prefetch digest: 02_hbc_ptprc_lrt_gp
-Spec SHA-256 c0cbebb21f7d8de7. Niche EMT-Immune; CD8+T to EMT; ligands PTPRC; receptors CD22, MRC1, DPP4, CD247, CD4.
+Spec SHA-256 3f64de0b102f4c89. Niche EMT-Immune; CD8+T to EMT; ligands PTPRC; receptors CD22, MRC1, DPP4, CD247, CD4.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -44,24 +44,6 @@ Open prefetch.json only for a record this digest points at.
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
-### gene BRCA1: 7 trials
-- NCT00700778 TERMINATED: Recombinant Human Chorionic Gonadotropin in Preventing Breast Cancer in Premenopausal Women With BRCA1 Mutatio | why: Unable to recruit volunteers
-- NCT00899145 WITHDRAWN: Breast Cancer Risk in Women Who Are BRCA1/BRCA2 Mutation Carriers | why: Reason not specified in registry.
-- NCT01990352 TERMINATED: Correlate BRCA1 Protein Expression With Response to DNA Damaging Chemotherapy | why: The PI determined that study specimens being obtained did not yield sufficient data to analyze the prespecified outcome measures and decided
-- NCT02203513 TERMINATED: A Phase II Single Arm Pilot Study of the Chk1/2 Inhibitor (LY2606368) in BRCA1/2 Mutation Associated Breast or | why: Eli Lilly prematurely terminated the study.
-- NCT02826512 TERMINATED: A Feasibility Study of Niraparib for Advanced, BRCA1-like, HER2-negative Breast Cancer Patients | why: Not enough eligble patient can be found, too many screen failures
-- NCT03499353 TERMINATED: Talazoparib For Neoadjuvant Treatment Of Germline BRCA1/2 Mutation Patients With Early Human Epidermal Growth  | why: This study was terminated based on Pfizer's change in clinical development strategy not related to safety and efficacy.
-- NCT05062174 WITHDRAWN: Breast Cancer BRCA1 Carriers: a Pilot Study | why: PI decision to cancel research
-### gene APP: 3 trials
-- NCT03953326 TERMINATED: HeartPhone Cancer Survivors Trial 2019 | why: Futility in recruitment
-- NCT05425550 TERMINATED: Evaluation of the Medidux™ Digital Health Application in Patients With HER2-positive Breast Cancer. | why: The study was discontinued due to low recruitment rates. Despite various measures, such as training courses and workshops, recruitment rates
-- NCT05488145 TERMINATED: A Feasibility Trial of a Web Based App Intervention in Hormone Positive Breast Cancer Patients to Improve Adhe | why: Insufficient Staff
-### drug oblimersen sodium: 1 trials
-- NCT00063934 TERMINATED: Oblimersen Plus Doxorubicin and Docetaxel in Treating Patients With Metastatic or Locally Advanced Breast Canc | why: Reason not specified in registry.
-### gene ADM: 1 trials
-- NCT01853436 TERMINATED: Impact of ADM in Reduction of Surgical Complexity of Breast Reconstructions With Implants (Nava) | why: Lifecell became part of Allergan; company deciscion
-### drug venetoclax: 1 trials
-- NCT03878524 TERMINATED: Serial Measurements of Molecular and Architectural Responses to Therapy (SMMART) PRIME Trial | why: Low accrual
 
 ## Primary-study candidates by era (title, PMID, open access)
 ### 2024_2026: 35 candidates

@@ -1,5 +1,5 @@
 # Prefetch digest: 21_nsclc_pvr_tigit_gp
-Spec SHA-256 1912015d4138d0db. Niche 5- Infiltrated tumor; Tumour to CD8+T; ligands PVR; receptors CD226, TIGIT, CD96, PVRIG, NECTIN3, KIR2DL5A, NECTIN4.
+Spec SHA-256 2495b02e58583c80. Niche 5- Infiltrated tumor; Tumour to CD8+T; ligands PVR; receptors CD226, TIGIT, CD96, PVRIG, NECTIN3, KIR2DL5A, NECTIN4.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -10,8 +10,8 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath PVR -> NECTIN3 (ligand_to_receptor, sign ?, curation 10, refs SPIKE_LC:16189514, ConnectomeDB2025:12011057, connectomeDB2020:12011057)
 - OmniPath PVR -> PVRIG (ligand_to_receptor, sign ?, curation 1, refs connectomeDB2020:30659055)
 - OmniPath PVR -> NECTIN4 (ligand_to_receptor, sign ?, curation 1, refs Cellinker:32589946)
-- SIGNOR SIGNOR-261424 PVR -> CD226: up-regulates activity [BTO:0000914], PMID 30591568
 - SIGNOR SIGNOR-261425 PVR -> TIGIT: up-regulates activity, PMID 30591568
+- SIGNOR SIGNOR-261424 PVR -> CD226: up-regulates activity [BTO:0000914], PMID 30591568
 
 ## Tractability and clinical precedence (Open Targets)
 - PVR (PVR cell adhesion molecule; also NECL-5, CD155, PVS, HVED, Necl-5): SM Structure with Ligand,Med-Quality Pocket; AB GO CC high conf,UniProt loc med conf; 0 clinical candidates, 0 in non-small cell lung cancer (); safety: no liability records (absence of records, not clearance)
@@ -119,7 +119,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:None PMC5260784 OA [PVRIG] 31st Annual Meeting and Associated Programs of the Society for Immunotherapy of Cancer (SITC 2016): late breaking abstra
 - PMID:None PMC5999783 OA [CD226] A Tribute to Alessandro Moretta (1953–2018). Living Without Alessandro
 - PMID:26317644 PMC4694801 OA [NECTIN4] A measles virus selectively blind to signaling lymphocytic activation molecule shows anti-tumor activity against lung ca
-- PMID:28753113 PMC6459012 -- [CD226] A potential therapy for chordoma via antibody-dependent cell-mediated cytotoxicity employing NK or high-affinity NK cell
 - PMID:28521301 PMC5564566 OA [CD96] Activation of signal transducer and activator of transcription 3 (STAT3) signaling in EGFR mutant non-small-cell lung ca
 - PMID:29757192 PMC5983325 -- [CD226] CD155 loss enhances tumor suppression via combined host and tumor-intrinsic mechanisms.
 - PMID:29708143 PMC5906241 -- [TIGIT] Combination immuno-oncology therapy with immune checkpoint blockers targeting PD-L1, PD-1 or CTLA4 and epigenetic drugs 
@@ -136,6 +135,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:29088286 PMC5663495 OA [PVR] High ECT2 expression is an independent prognostic factor for poor overall survival and recurrence-free survival in non-s
 - PMID:29805618 PMC5950544 -- [NECTIN4] High expression of Nectin-4 is associated with unfavorable prognosis in gastric cancer.
 - PMID:30008938 PMC6036325 OA [NECTIN3] Hub genes and key pathways of non-small lung cancer identified using bioinformatics.
+- PMID:30393610 PMC6193915 -- [CD96] Intraoperative molecular imaging-a bright navigator for thoracic surgeons in the era of limited resection.
 
 ## Exact full-text sentences (copy a sentence verbatim to use it as a quote)
 ### PMC13778077 PMID:43054156 2026 CD226 overexpression restrains NK92-associated IL-22 and limits an IL-22RA1-pSTAT3-CD155 circuit in 

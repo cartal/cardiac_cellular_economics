@@ -1,0 +1,62 @@
+[
+  {
+    "agent_role": "tier1_triage_lit",
+    "phase": "A1",
+    "conversation_id": "t1-lit",
+    "model_id": "open_citation_graph_t1",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "ADPRH ASL NSCLC lung"
+    ],
+    "claims_emitted": 3,
+    "claims_verified": 3,
+    "claims_rejected": 0,
+    "notes": "Tier 1 triage (shallow by design; depth floors block PROMOTE).\n\nWorker record: {\"claims_returned\": 3, \"model_id\": \"open_citation_graph_t1\"}"
+  },
+  {
+    "agent_role": "tier1_triage_causal",
+    "phase": "A2",
+    "conversation_id": "t1-cau",
+    "model_id": "open_citation_graph_t1",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "registry_claims.json"
+    ],
+    "claims_emitted": 0,
+    "claims_verified": 0,
+    "claims_rejected": 0,
+    "notes": "Scripted registry_claims.json appended automatically by assembler.\n\nWorker record: {\"claims_returned\": 0, \"model_id\": \"open_citation_graph_t1\"}"
+  },
+  {
+    "agent_role": "tier1_triage_orth",
+    "phase": "A3",
+    "conversation_id": "t1-ort",
+    "model_id": "open_citation_graph_t1",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "ADPRH ASL NSCLC lung spatial single-cell"
+    ],
+    "claims_emitted": 2,
+    "claims_verified": 2,
+    "claims_rejected": 0,
+    "notes": "Tier 1 orthogonal triage.\n\nWorker record: {\"claims_returned\": 2, \"model_id\": \"open_citation_graph_t1\"}"
+  },
+  {
+    "agent_role": "tier1_triage_adv",
+    "phase": "B",
+    "conversation_id": "t1-adv",
+    "model_id": "open_citation_graph_t1",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "ADPRH ASL NSCLC lung adversarial"
+    ],
+    "claims_emitted": 2,
+    "claims_verified": 2,
+    "claims_rejected": 0,
+    "notes": "Tier 1 adversarial triage.\n\nWorker record: {\"claims_returned\": 2, \"model_id\": \"open_citation_graph_t1\"}"
+  }
+]

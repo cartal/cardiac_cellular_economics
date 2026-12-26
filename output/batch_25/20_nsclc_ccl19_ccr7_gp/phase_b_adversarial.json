@@ -1,0 +1,208 @@
+{
+  "status": "complete",
+  "adversarial_challenges": [
+    {
+      "category": "clinical_safety_efficacy",
+      "description": "High baseline circulating CCR10+ CD4+ T cells predict significantly worse overall survival in advanced NSCLC patients receiving anti-PD-1 immunotherapy, whilst all seven programme genes lack clinical candidates or safety clearance in Open Targets and ClinicalTrials.gov v2 shows no target-specific NSCLC trials.",
+      "severity": "MAJOR",
+      "source_id": "PMID:35740564",
+      "verbatim_quote": "In our study, the survival of advanced lung cancer treated with immunotherapy was significantly reduced in those patients with high baseline levels of CCR9+ or CCR10+ CD4+ T cells, or CXCR4+ CD8+ T cells.",
+      "source_passage": "We report the first study showing that the chemokine receptor expression in PBMCs correlates with anticancer immunotherapy outcomes. In our study, the survival of advanced lung cancer treated with immunotherapy was significantly reduced in those patients with high baseline levels of CCR9+ or CCR10+ CD4+ T cells, or CXCR4+ CD8+ T cells. Our findings were specific to immunotherapy, since they were not observed in the control group that included patients with advanced malignancies who received a treatment other than immunotherapy.",
+      "suggested_revision": "Remove CCR10 from the putative protective CD4+ T-cell receptor panel or stratify CD4+ T-cell subsets (CCR7+ naive/central memory versus CCR10+ immunosuppressive or immunotherapy-refractory subsets) in NSCLC clinical cohorts before therapeutic prioritisation.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:42304365",
+          "weakness_type": "observational_or_germline_to_clinical_gap",
+          "critique_summary": "Plasma pQTL Mendelian randomisation links lifelong circulating CCL19 to lower NSCLC incidence, which does not predict post-diagnosis tumour-bed efficacy or account for immunotherapy survival detriment associated with CCR10+ CD4+ T cells."
+        },
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "PMID:42304365",
+          "weakness_type": "clinical_safety_efficacy_blind_spot",
+          "critique_summary": "Inferring therapeutic protection from circulating CCL19 genetics overlooks receptor-specific clinical hazards during checkpoint blockade and the complete absence of clinical candidates in NSCLC."
+        },
+        {
+          "target_claim_id": "deep_causal_007",
+          "target_source_id": "OpenTargets:ENSG00000172724+ENSG00000144648+ENSG00000129048",
+          "weakness_type": "absence_of_clinical_precedence",
+          "critique_summary": "Zero Open Targets clinical candidates and zero completed CCL19/CCR7-targeted NSCLC trials (ClinicalTrials.gov v2 shows only recruiting IL-7/CCL19-armoured CAR-T/CAR-NK constructs such as NCT03198052, NCT03932565, and NCT05410717) leave clinical safety and efficacy unestablished."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:42681847",
+          "weakness_type": "confounded_prognostic_extrapolation",
+          "critique_summary": "Bulk TCGA survival association for a 12-chemokine TLS signature in predominantly untreated surgical cohorts cannot be extrapolated to immunotherapy efficacy across heterogeneous receptor states."
+        }
+      ]
+    },
+    {
+      "category": "clinical_safety_efficacy",
+      "description": "Exogenous or stromal CCL19 can directly engage CCR7 on malignant NSCLC cells to drive Gi-protein-dependent 3D migration and Sp1/heparanase-mediated invasion (PMID:30518137, PMID:23649655), creating an on-target metastatic liability if CCL19 signalling is augmented without tumour-cell restriction.",
+      "severity": "MAJOR",
+      "source_id": "PMID:30518137",
+      "verbatim_quote": "H1299 cells imbedded in 3D collagen migrated only along CCL19 gradients if they express CCR7 (Figure 6A and Supplementary Videos 3 and 4).",
+      "source_passage": "As cancer cells can utilize CCR7 to metastasize in lymph nodes [11], we used the human non-small cell lung carcinoma cell line H1299 expressing CCR7-eGFP or not as model to study cancer cell migration. H1299 cells imbedded in 3D collagen migrated only along CCL19 gradients if they express CCR7 (Figure 6A and Supplementary Videos 3 and 4). Preventing Gi-protein signaling by incubating H1299 cells expressing CCR7-eGFP with PTx abolished directional migration towards CCL19 (Figure 6B). Finally, we exposed H1299 cells expressing CCR7-eGFP imbedded in 3D collagen to a gradient of CCL19-mRFP. CCR7-eGFP expressing H1299 cells persistently migrated along the CCL19-mRFP gradient (Figure 6C and Supplementary Video 5).",
+      "suggested_revision": "Quantify CCR7 expression on malignant epithelial cells versus CD4+ T cells in human NSCLC CosMx SMI data and test whether fibroblast-derived CCL19 promotes lymph-node metastasis in CCR7+ NSCLC tumour models before proposing CCL19 agonism.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:42449683",
+          "weakness_type": "unaddressed_tumour_intrinsic_risk",
+          "critique_summary": "Correlating high TLS scores containing CCL19 and CCR7 with neoadjuvant response ignores the competing risk that CCR7-expressing NSCLC cells migrate along CCL19 gradients towards lymph nodes."
+        },
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "PMID:42304365",
+          "weakness_type": "in_vitro_to_clinical_and_context_gap",
+          "critique_summary": "Germline plasma CCL19 protection against NSCLC incidence does not exclude CCR7-mediated lymphatic metastasis once malignant epithelial clones acquire CCR7 expression."
+        },
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:42870849",
+          "weakness_type": "weak_protein_and_retrospective_evidence",
+          "critique_summary": "Bulk CPTAC CCL19 protein elevation was only borderline (P = 0.06), consistent with non-significant ELISA under-expression in PMID:29861409, and retrospective mRNA signatures do not resolve tumour-intrinsic CCR7 metastatic signalling."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "The programme attributes six receptors (ACKR2, ACKR4, CCR10, CCR7, CCRL2, CXCR3) to CCL19 via OmniPath and SIGNOR priors, but ACKR4 and ACKR2 are atypical non-Gi-coupled chemokine scavengers and competing ligands (CCL21, CXCL14, CXCL9, CXCL10, CCL27) dominate receptor signalling in NSCLC.",
+      "severity": "MAJOR",
+      "source_id": "PMID:30518137",
+      "verbatim_quote": "ACKR4 (formerly also known as CCRL1 or CCX-CXR) is expressed by lymphatic endothelial cells lining the ceiling of the subcapsular sinus of lymph nodes and scavenges the CCR7 ligands CCL19 and CCL21, as well as CCL25 [26].",
+      "source_passage": "The generation and maintenance of local chemokine gradients is critical for efficient leukocyte trafficking. A family of atypical chemokine receptors (ACKRs) was recently identified to internalize and degrade chemokines, thereby ACKRs regulate the local availabilities of chemokines and shape chemokine gradients [23,24]. ACKRs share ligands and structure of typical chemokine receptors, but do not couple to Gi-proteins for signal transduction and hence fail to induce cell migration. However, ACKRs scavenge chemokines and deliver them for lysosomal degradation [25]. ACKR4 (formerly also known as CCRL1 or CCX-CXR) is expressed by lymphatic endothelial cells lining the ceiling of the subcapsular sinus of lymph nodes and scavenges the CCR7 ligands CCL19 and CCL21, as well as CCL25 [26]. In fact, ACKR4 has been shown to create CCL21 gradients across the sinus floor of lymph nodes and thereby enables directional migration of DCs [26].",
+      "suggested_revision": "Restrict the mechanistic receptor set to CCR7 (with explicit covariate adjustment for competing ligand CCL21) and reclassify ACKR4 as an antagonistic ligand-scavenging sink while removing ACKR2 (CXCL14), CXCR3 (CXCL9/CXCL10), CCR10 (CCL27), and unvalidated CCRL2 from the CCL19-driven edge.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_005",
+          "target_source_id": "OmniPath:interactions/CCL19",
+          "weakness_type": "prior_recovery_sign_and_ligand_conflation",
+          "critique_summary": "OmniPath represents all six receptors as stimulatory CCL19 edges despite ACKR4 lacking Gi-protein chemotactic signalling and ACKR2, CXCR3, and CCR10 being functionally driven in NSCLC by CXCL14, CXCL9/CXCL10, and CCL27."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "SIGNOR-268416",
+          "weakness_type": "prior_recovery_mechanistic_misrepresentation",
+          "critique_summary": "Curating CCL19 to ACKR4 as up-regulating activity based on beta-arrestin recruitment in transfected cell lines misrepresents lysosomal chemokine clearance as a CD4+ T-cell activation signal."
+        },
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:36263088",
+          "weakness_type": "uncontrolled_competing_ligand_collinearity",
+          "critique_summary": "Co-expression of CCL19, CCL21, and CCR7 in the LUAD yellow module cannot separate CCL19-specific activity from the co-expressed canonical CCR7 ligand CCL21."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "Sender and receiver cell-type specificity are weakly grounded: single-cell LUAD profiling attributes bidirectional CCL19/CCL21 regulation to MS4A2+ mast cells (PMID:40607924), GSE131907 scRNA-seq highlights CHRDL1 rather than CCL19 in fibroblasts (PMID:42870849), and the sole fibroblast ablation study measures CD8+ rather than CD4+ T cells (PMID:29391257).",
+      "severity": "MAJOR",
+      "source_id": "PMID:40607924",
+      "verbatim_quote": "Single-cell mapping localized MS4A2 to tumor-associated mast cells, where its bidirectional chemokine regulation – suppressing lymphoid homing (CCL19/CCL21) while amplifying myeloid recruitment (CCL20/CXCL8) – orchestrated leukocyte transendothelial migration.",
+      "source_passage": "Pan-cancer stratification revealed LUAD-specific prognostic dominance of MS4A2, with elevated expression reducing mortality risk (OS HR = 0.58, DSS HR = 0.61; all P < 0.05) and prolonging disease control (PFI HR = 0.59, DFI HR = 0.59; all P < 0.05). Single-cell mapping localized MS4A2 to tumor-associated mast cells, where its bidirectional chemokine regulation – suppressing lymphoid homing (CCL19/CCL21) while amplifying myeloid recruitment (CCL20/CXCL8) – orchestrated leukocyte transendothelial migration. Clinically, MS4A2 exhibited female-biased expression (P < 0.01) and stage-dependent attenuation (P < 0.01), correlating with enhanced sensitivity to 5-fluorouracil and axitinib (P < 0.05) in high-expressing tumors despite their immune-evasive traits.",
+      "suggested_revision": "Perform conditional cell-type attribution testing in NSCLC scRNA-seq and CosMx SMI comparing CCL19 expression across iCAFs, LAMP3+ dendritic cells, and MS4A2+ mast cells, and directly assay CD4+ T-cell (versus CD8+ T-cell and B-cell) recruitment following fibroblast-specific CCL19 perturbation.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_008",
+          "target_source_id": "PMID:29391257",
+          "weakness_type": "receiver_cell_type_mismatch",
+          "critique_summary": "This abstract-only study quantifies CD8+ T-cell accumulation rather than CD4+ T cells in both human tumour fibroblastic stromal cells and murine ablation experiments."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:29391257",
+          "weakness_type": "receiver_cell_type_mismatch",
+          "critique_summary": "Targeted ablation of CCL19+ fibroblastic stromal cells establishes a fibroblast sender role for CD8+ T-cell recruitment, leaving CD4+ T-cell causality unverified."
+        },
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:29391257",
+          "weakness_type": "receiver_cell_type_mismatch",
+          "critique_summary": "Orthogonal human FSC profiling correlates CCL19 mRNA with CD8+ T-cell infiltration and cannot substitute for CD4+ T-cell validation."
+        },
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:42870849",
+          "weakness_type": "sender_cell_type_omission",
+          "critique_summary": "In the 208,506-cell GSE131907 LUAD atlas cited here, fibroblast enrichment was reported for CHRDL1 rather than CCL19 (Figure 10B, 10C), providing no orthogonal scRNA-seq confirmation of fibroblast CCL19 specificity."
+        },
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:38115703",
+          "weakness_type": "untested_paracrine_pairing",
+          "critique_summary": "Although CCL19 marks iCAF subclusters and CCR7 marks naive/memory T cells, the study does not test whether iCAF CCL19 rather than mast-cell or dendritic-cell CCL19 drives CD4+ T-cell recruitment."
+        }
+      ]
+    },
+    {
+      "category": "spatial_contradiction",
+      "description": "NSCLC spatial transcriptomics (NanoString GeoMx) and patient-derived CAF-CD4+ T-cell co-cultures show that fibroblast-T-cell crosstalk induces Treg differentiation markers (STAT3, IKZF4, NT5E), IDO, Tim3 exhaustion, and adenosine-mediated stromal immune pathway downregulation (PMID:42530085), contradicting a purely immunostimulatory Fibroblast-to-CD4+ T-cell niche.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42530085",
+      "verbatim_quote": "In vitro, adenosine negatively impacts T cell proliferation, and spatial transcriptomics of CD73 high stromal areas shows a downregulation of immune related gene pathways, illustrating that the bidirectional signaling of CAFs and T cells is involved in adenosine mediated immunosuppression in NSCLC.",
+      "source_passage": "We have previously shown that NSCLC CAFs upregulate the expression of CD39 on T cells and that T cells upregulate CD73 expression on CAFs 5 and that CD39 and CD73 co-localize in the tumor stroma of NSCLC, and predict poor recurrence-free survival at 5 years in early treatment naïve NSCLC patients. 12 Therefore, we hypothesize that CAF-T cell crosstalk upregulates adenosine synthesis and adenosine-related T cell inhibition. We demonstrated that CAFs upregulate the expression of surface enzymes involved in canonical and non-canonical adenosine production in T cells, with reciprocal changes, culminating in an increased synthesis of AMP and adenosine following co-culture of CAFs and T cells. In vitro, adenosine negatively impacts T cell proliferation, and spatial transcriptomics of CD73 high stromal areas shows a downregulation of immune related gene pathways, illustrating that the bidirectional signaling of CAFs and T cells is involved in adenosine mediated immunosuppression in NSCLC.",
+      "suggested_revision": "Disaggregate fibroblast subsets spatially in CosMx SMI (CCL19+ iCAFs inside or bordering TLSs versus immunosuppressive POSTN+ or CD73-promoting CAFs) and distinguish helper CD4+ T cells from FOXP3+/CD39+/CD73+ regulatory or exhausted CD4+ T cells.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:38115703",
+          "weakness_type": "spatial_fibroblast_heterogeneity_contradiction",
+          "critique_summary": "Whereas CCL19 marks iCAFs, the same spatial atlas demonstrates that dominant POSTN+ CAFs encircle tumour nests and correlate negatively with CD4+ T-cell infiltration (R = -0.58, p < 0.0001), while GeoMx in PMID:42530085 shows CAF-CD4+ T-cell crosstalk drives adenosine immunosuppression."
+        },
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:38115703",
+          "weakness_type": "functional_sign_ambiguity_in_caf_t_crosstalk",
+          "critique_summary": "Equating fibroblast-CD4+ T-cell adjacency with immunostimulation overlooks NSCLC co-culture and GeoMx evidence that CAFs induce STAT3, IKZF4, NT5E, IDO, and HAVCR2 in CD4+ T cells."
+        }
+      ]
+    },
+    {
+      "category": "spatial_contradiction",
+      "description": "The primary Visium spatial transcriptomics study cited for NSCLC lymphoid aggregate colocalisation explicitly states that spot-level resolution cannot distinguish CD4+ from CD8+ T cells spatially, and places COL1-expressing fibroblasts predominantly outside rather than inside the TLS cluster (PMID:42449683).",
+      "severity": "MINOR",
+      "source_id": "PMID:42449683",
+      "verbatim_quote": "For CD4+ and CD8+ T cells, as well as M1 and M2 macrophages, the spatial transcriptomic data resolution is insufficient to distinguish them spatially.",
+      "source_passage": "For CD4+ and CD8+ T cells, as well as M1 and M2 macrophages, the spatial transcriptomic data resolution is insufficient to distinguish them spatially. Therefore, no further discussion is provided.",
+      "suggested_revision": "Use single-cell-resolved spatial proteomics or CosMx SMI cell segmentation to verify direct spatial proximity between CCL19+ fibroblasts and CCR7+ CD4+ T cells (separately from CD8+ T cells and B cells) within NSCLC lymphoid aggregates.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:42449683",
+          "weakness_type": "insufficient_spatial_resolution",
+          "critique_summary": "Visium spots aggregate B cells, CD4+ T cells, and CD8+ T cells within Cluster 6 while enriching COL1+ fibroblasts outside TLSs, preventing direct spatial verification of Fibroblast-to-CD4+ T-cell CCL19-CCR7 signalling."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:42449683",
+          "weakness_type": "insufficient_spatial_resolution",
+          "critique_summary": "The study explicitly concedes that CD4+ and CD8+ T cells cannot be resolved spatially, leaving the CD4+ T-cell receiver limb unresolved in this orthogonal spatial dataset."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {},
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "model_id": "gemini-flash",
+    "queries_executed": [
+      "fulltext.sqlite: CCL19 AND (dendritic OR LAMP3 OR mregDC OR DC)",
+      "fulltext.sqlite: CCL19 AND CCR7 AND (metastasis OR invasion OR lymph)",
+      "fulltext.sqlite: CAF AND (CD39 OR CD73 OR adenosine) AND CD4",
+      "fulltext.sqlite: ACKR2 OR ACKR4 OR CCRL2",
+      "fulltext.sqlite: CCL19 AND CCL21 AND CCR7",
+      "fulltext.sqlite: PMID:42530085 GeoMx OR CD4 OR Treg OR adenosine",
+      "fulltext.sqlite: PMID:38115703 CCL19 OR CCR7 OR CD4",
+      "fulltext.sqlite: PMID:30518137 H1299 OR migration OR CCR7",
+      "fulltext.sqlite: PMID:42449683 CD4 OR CD8 OR fibroblast",
+      "fulltext.sqlite: PMID:42304365 plasma OR limitation OR pleiotropy OR heterogeneity",
+      "fulltext.sqlite: PMID:42870849 CCL19 OR limitations OR retrospective",
+      "search_web (clinicaltrials.gov): NSCLC CCL19 CCR7 CXCR3 CCR10 AMG487 terminated withdrawn suspended",
+      "search_web (clinicaltrials.gov): NCT03198052 OR NCT03932565 OR NCT05410717 status"
+    ],
+    "claims_returned": 6,
+    "notes": "All 22 Phase A claims in phase_a_claim_table.md were audited; the seven counter-evidence claims already tagged supports_mechanism=false (deep_lit_004, deep_lit_007, deep_lit_009, deep_lit_010, deep_causal_003, deep_causal_004, deep_orth_005) were accurately flagged, so direction_corrections is empty. Six MAJOR/MINOR adversarial challenges span clinical_safety_efficacy (immunotherapy survival risk with CCR10+ CD4+ T cells; CCR7-driven H1299 migration liability; zero Open Targets clinical precedence or target-specific NSCLC trials), competing_ligands (ACKR4 scavenging; CCL21, CXCL14, CXCL9, CCL27 competition), cellular_attribution (MS4A2+ mast-cell CCL19 attribution; CD8+ rather than CD4+ readout in PMID:29391257; CHRDL1 rather than CCL19 fibroblast enrichment in PMID:42870849), and spatial_contradiction (CAF-CD4+ T-cell adenosine/Treg immunosuppression in GeoMx PMID:42530085; Visium inability to separate CD4+ from CD8+ T cells in PMID:42449683). Direct curl to ClinicalTrials.gov v2 was avoided per workspace network constraints and swept via site-restricted web search instead.",
+    "conversation_id": "df88b1f5-bcb9-42ea-be20-4326520252c5"
+  }
+}

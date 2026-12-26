@@ -1,0 +1,87 @@
+[
+  {
+    "agent_role": "literature_researcher",
+    "phase": "A1",
+    "conversation_id": "933d5b7b-9e05-45e6-ab9a-a1fb1f30ccc1",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "CXCL13 CXCR5 CD4 B cell breast cancer (2024_2026)",
+      "CXCL13 tertiary lymphoid structure B cell breast (2024_2026)",
+      "CXCL13 CXCR3 ACKR1 ACKR4 CCR10 breast (2024_2026)",
+      "CXCL13 CXCR5 B cell breast cancer (2019_2023)",
+      "CXCL13 CD4 follicular helper B cell breast (pre_2019)",
+      "CXCL13 CXCR5 breast cancer progression metastasis poor prognosis (direction-opposed)",
+      "CXCL13 CD8 T cell fibroblast macrophage breast (direction-opposed)",
+      "ACKR4 ACKR1 chemokine sequestration negative regulation breast (direction-opposed)"
+    ],
+    "claims_emitted": 10,
+    "claims_verified": 10,
+    "claims_rejected": 0,
+    "notes": "Era split across 10 unique primary PMIDs: 5 from 2024-2026 (50%), 3 from 2019-2023 (30%), and 2 from pre-2019 (20%); 9 full_text_xml and 1 abstract. Support vs counter-evidence split is 5 supporting and 5 contradicting or attribution-opposing claims. Shortfalls: (1) direct functional perturbation of human CD4+ Tfh CXCL13 secretion driving CXCR5+ B-cell effector activation in invasive breast carcinoma is rarely isolated in 2024-2026 primary studies, with recent mechanistic work attributing CXCL13 to CD8+ T cells and CXCR5 to tumour cells (PMID:42959908), and PMID:41858352 noting an inverse correlation between its five-gene pCR signature and naive B-cell or plasma-cell fractions despite Tfh elevation; (2) no primary breast carcinoma study in the index demonstrates functional CXCL13 signalling through ACKR1, ACKR4, or CCR10 on B cells, with CCR10 instead mediating CCL27-driven tumour-cell invasion (PMID:28830025) and ACKR1 showing conflicting prognostic directions across studies (PMID:37664667 vs PMID:42470222); (3) PMID:37664667 also contains an internal discrepancy reporting lower ACKR expression in breast carcinoma in the abstract but higher ACKR1/ACKR4 mRNA in UALCAN/GEPIA results.\n\nWorker record: {\"claims_returned\": 10, \"model_id\": \"gemini-flash\"}"
+  },
+  {
+    "agent_role": "causal_tractability_researcher",
+    "phase": "A2",
+    "conversation_id": "217c8d02-3f1a-474c-9ef6-bfdf65eedbb2",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "CXCL13 CXCR5 B cell infiltration breast --k 8 --depth full_text_xml",
+      "CXCL13 knockdown inhibitor silencing CXCR5 --k 8 --depth full_text_xml",
+      "CXCL13 CD4 Tfh B cell breast cancer --k 8 --depth full_text_xml",
+      "ACKR4 CCRL1 CXCL13 CXCR3 CCR10 --k 8 --depth full_text_xml",
+      "CXCL13 no effect failed negative terminated --k 8",
+      "CXCL13 regulatory B cell suppressive --k 8",
+      "CXCR5 tumor cell proliferation breast cancer --k 8",
+      "CXCL13 B cell CXCR5 breast cancer --k 10 --since 2024",
+      "CXCL13 inhibitor recombinant shRNA knockout --k 10"
+    ],
+    "claims_emitted": 4,
+    "claims_verified": 4,
+    "claims_rejected": 0,
+    "notes": "Era distribution of returned claims: 2024_2026 n=2 (PMID:42959908, PMID:41290589), 2019_2023 n=1 (PMID:38075694), pre_2019 n=1 (PMID:29844827); retrieval depths: 3 full_text_xml and 1 abstract. Registry records in registry_claims.json already document 5 OmniPath prior edges (PRIOR_RECOVERY) and 0 Open Targets clinical candidates or safety liabilities across CXCL13, ACKR1, ACKR4, CCR10, CXCR3, and CXCR5, with 0 breast cancer trials in prefetch.json. No direct perturbation study in the local index tested CD4+ T-cell-derived CXCL13 acting specifically on B_cells via ACKR4, CCR10, or CXCR3 in invasive breast carcinoma; available perturbation studies either implicate tumour-intrinsic CXCR5 and CD8+ T cells (PMID:42959908), endothelial ACKR1 in gastric cancer (PMID:41290589), or pro-tumoural CXCR5/ERK signalling reversed by CXCL13 inhibition (PMID:29844827). External Europe PMC and ClinicalTrials.gov v2 network queries returned empty responses under sandbox network policy.\n\nWorker record: {\"claims_returned\": 4, \"model_id\": \"gemini-flash\"}"
+  },
+  {
+    "agent_role": "orthogonal_atlas_researcher",
+    "phase": "A3",
+    "conversation_id": "d3382622-3989-4c97-8f35-18007d43a17e",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "SQLite fulltext index filter: (spatial OR Xenium OR Visium OR single-cell OR scRNA) AND CXCL13",
+      "SQLite fulltext index filter: (CXCL13 OR CXCR5) AND (B cell OR B-cell OR B lymphocyte OR TLS OR tertiary lymphoid OR Tfh OR CD4)",
+      "SQLite fulltext index filter: (Protein Atlas OR HPA OR CPTAC OR immunohistochemistry OR IHC) AND (CXCL13 OR CXCR5 OR ACKR1 OR ACKR4 OR CCR10 OR CXCR3)",
+      "Counter-attribution query: ACKR1 venule endothelial breast scRNA-seq (PMID:41776551); CXCL13-CXCR5 malignant cancer stem cell sender (PMID:37421907)",
+      "Europe PMC REST search (2024-2026 and 2019-2023) and HPA API query attempted via curl (unavailable in sandboxed environment); web search used only for orientation, zero snippets cited"
+    ],
+    "claims_emitted": 5,
+    "claims_verified": 5,
+    "claims_rejected": 0,
+    "notes": "Direct CPTAC/PDC and PaxDb retrieval is blocked by network policy and recorded as an access gap rather than a negative result. Two orthogonal breast scRNA-seq studies (PMID:39232806, PMID:36148946) corroborate CXCL13+ CD4+ Tfh cells and B-cell co-occurrence, and one cross-tumour gastric cancer spatial/scRNA TLS atlas (PMID:41290589) directly validates spatial co-localisation of CXCL13+CD4+ T cells and CXCR5+ germinal-centre B cells. Conversely, breast vascular scRNA-seq (PMID:41776551) refutes B_cells attribution for ACKR1, and PMID:37421907 attributes CXCL13-CXCR5 B-cell signalling to malignant cancer stem cells rather than CD4+T cells. No em dashes are present in authored fields.\n\nWorker record: {\"claims_returned\": 5, \"model_id\": \"gemini-flash\"}"
+  },
+  {
+    "agent_role": "adversarial_cross_examiner",
+    "phase": "B",
+    "conversation_id": "1e226cbd-c45b-4899-85c9-5f771046a932",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "phase_a_claim_table.md, phase_a_literature.json, phase_a_causal.json, phase_a_orthogonal.json, registry_claims.json full claim audit",
+      "fulltext.sqlite query: PMID:37958571 (EV_CXCL13 multivariate poor OS)",
+      "fulltext.sqlite query: PMID:42470222 (CXCL9-CXCR3 AMG487 and endothelial CCL5-ACKR1 scavenging)",
+      "fulltext.sqlite query: PMID:28713975 and PMID:41420480 (CCL28/CCL27-CCR10 and HLDA11 receptor profiling)",
+      "fulltext.sqlite query: PMID:41776551 and PMID:42959908 (venule endothelial ACKR1 restriction and CXCL13+CD8+ to tumour CXCR5)",
+      "fulltext.sqlite query: PMID:41858352 and PMID:37686617 (negative B-cell/plasma-cell correlation and metastatic B-cell loss)",
+      "ClinicalTrials.gov v2 curl check (blocked by network policy) and web search sweep for terminated/withdrawn breast cancer trials targeting CXCL13/CXCR5/CXCR3/CCR10/ACKR1/ACKR4 (0 matching trials)"
+    ],
+    "claims_emitted": 6,
+    "claims_verified": 6,
+    "claims_rejected": 0,
+    "notes": "All 21 Phase A claims were audited against research_brief.json, prefetch_digest.md, prefetch.json, and fulltext.sqlite. Zero CRITICAL challenges were issued because Open Targets records 0 clinical candidates and 0 safety liabilities across all six genes and ClinicalTrials.gov shows 0 terminated, withdrawn, or suspended target-directed breast cancer trials (no documented clinical mortality, severe on-target toxicity, or definitive Phase 2/3 failure of the primary axis). All Phase A direction calls were already marked honestly regarding sender, receiver, and sign, yielding an empty direction_corrections dictionary; cross-tumour and bulk-confounded caveats in deep_orth_001, deep_orth_002, deep_orth_003, deep_lit_001, deep_lit_002, deep_lit_003, deep_lit_008, deep_lit_009, deep_causal_003, deep_causal_005, and deep_causal_006 are captured in targeted_weak_claims across the six MAJOR challenges.\n\nWorker record: {\"claims_returned\": 6, \"model_id\": \"gemini-flash\"}"
+  }
+]

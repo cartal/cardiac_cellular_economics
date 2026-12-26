@@ -1,0 +1,81 @@
+# NicheCompass Mechanistic Target Discovery Dossier: CSF1_ligand_receptor_GP
+
+- **Overall Verdict**: `REVISE`
+- **Adjudication Rationale**: Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 < 6); routed to revision cycle 1.
+- **Pre-Registered Specification SHA-256**: `f5dd530023629a903c94c9855d066c3b17f95b52640876614183dbc688f06976`
+- **Revision Cycles Completed**: 0
+- **Directed Mechanistic Quadruple**: `Fibroblast` -> `CSF1 / CSF1R, CSF2RA, CSF3R` -> `Macrophage` -> `CSF1_ligand_receptor_GP`
+
+## 1. Niche Level
+### FB-Myeloid (`xenium_human_breast_cancer_fb_myeloid`)
+- **Disease Indication**: invasive breast carcinoma (`EFO:0000305`, `MONDO:0007254`)
+- **Verdict**: `REVISE` (Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 < 6); routed to revision cycle 1.)
+
+**Verified Evidence Quotes:**
+- [Fixture:nc_09_hbc_csf1_csf1r_gp_v2] (verified=True): "receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69"
+- [PMID:37726308] (verified=True): "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232."
+- [PMID:35930670] (verified=True): "Moreover, we found that production of the macrophage-specific growth factor CSF1 by fibroblasts was directly regulated by Hippo-YAP signaling in response to space limitation."
+
+## 2. Cell Types in Niche
+### Fibroblast (`CL:0000057`, 33% of niche)
+- **Mechanistic Role**: Sender Cell Type
+- **Verdict**: `REVISE` (Confirmed ligand-producing sender (CSF1) adjacent to Macrophage.)
+- **Quote** [PMID:37726308] (verified=True): "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232."
+### Macrophage (`CL:0000235`, 33% of niche)
+- **Mechanistic Role**: Receiver Cell Type
+- **Verdict**: `REVISE` (Confirmed receiver cell type expressing CSF1R, CSF2RA, CSF3R with intrinsic CSF1_ligand_receptor_GP activation.)
+- **Quote** [PMID:37726308] (verified=True): "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232."
+
+#### 3. Gene Programme: CSF1_ligand_receptor_GP (`combined_interaction_gp`)
+- **Verdict**: `REVISE` (Blocked from PROMOTE owing to insufficient Tier 2 research depth (primary literature sources 3 < 6); routed to revision cycle 1.)
+
+| Gene | Ensembl ID | Role | Weight | Provenance | Verdict | Verified Quote Source |
+| --- | --- | --- | ---: | --- | --- | --- |
+| CSF1 | `ENSG00000184371` | neighbourhood_source_ligand | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:37726308 |
+| CSF1R | `ENSG00000182578` | self_target_receptor | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:37726308 |
+| CSF2RA | `ENSG00000198223` | self_target_receptor | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:35121879 |
+| CSF3R | `ENSG00000119535` | self_target_receptor | 0.00 | `PRIOR_MASKED` | `REVISE` | PMID:27141367 |
+
+##### 4. Gene-Level Verified Verbatim Quotes
+- **CSF1** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:37726308, verified=True] "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232."
+- **CSF1R** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:37726308, verified=True] "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232."
+- **CSF2RA** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:35121879, verified=True] "However, in established brain metastases, compensatory CSF2Rb-STAT5-mediated pro-inflammatory TAM activation blunted the ultimate efficacy of CSF1R inhibition by inducing neuroinflammation gene signatures in association with wound repair responses that fostered tumor recurrence."
+- **CSF3R** (`PRIOR_MASKED`, `REVISE`): Prior-masked NicheCompass gene; OmniPath/NicheNet overlap classified as PRIOR_RECOVERY, supported by independent literature and cohort activity. [PMID:27141367, verified=True] "These results indicate that G-CSF promotes the anti-inflammatory phenotype of tumor-induced macrophages when CSF-1R is inhibited and therefore caution against the use of M-CSF/CSF-1R targeting agents in tumors with high G-CSF expression."
+### Endothelial (`CL:0000115`, 33% of niche)
+- **Mechanistic Role**: Niche Context / Bystander Comparator
+- **Verdict**: `PROMOTE` (Present at 33% niche proportion; tracked as swapped-sender and bystander comparator.)
+- **Quote** [Fixture:nc_09_hbc_csf1_csf1r_gp_v2] (verified=True): "receiver-intrinsic Niche-DE effect=1.07 (empirical p=0.0006 at 30.0 um), progression Spearman rho=0.69"
+
+## 5. Orthogonal Programme-as-Unit Evaluation
+- **Evaluated Gene Set (4 genes)**: CSF1, CSF1R, CSF2RA, CSF3R
+- **HumanBase Tissue Co-expression Coherence**: None
+- **Protein Asymmetric Boost Applied**: True
+- **Protein Caveat**: HPA core data (proteinatlas.org, tagged registry_record): CSF1R protein is cell-type enriched in macrophages (IHC, antibody HPA012323, reliability Approved) with macrophage-enriched single-cell RNA, which corroborates the receiver. CSF1 has HPA protein evidence but no cell-type protein detection and is classed as a secreted cytokine; for a secreted paracrine ligand this absence in the sender cell is not a veto and was not scored down (asymmetric weighting). CSF3R is neutrophil-enriched at RNA level and CSF2RA is group enriched in neutrophils and T cells at protein level, so these two receptors are not macrophage-specific. CPTAC/PDC and PaxDb were unreachable and are a gap, not a negative result. HPA evidence is normal-tissue and cell-type data, not breast carcinoma; GTEx, TCGA-based prognostic, DepMap, OpenCell and BioPlex subsections were not used.
+- [PMID:39448199] (verified=True): "Besides, we performed ST analysis of TNBC tissues from a public patient cohort (GSE210616)."
+- [PMID:38561380] (verified=True): "While FOLR2+ TAM are close to Detox-iCAF, TREM2+ and SPP1+ TAM are enriched in ECM-myCAF, IFNαβ-myCAF and TGFβ-myCAF-enriched niches."
+- [PMID:37726308] (verified=True): "This cluster included genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232."
+- [PMID:30930117] (verified=True): "Quantification of these three Br-TAM populations revealed enrichment in basal tumors compared with Her2 and luminal subtypes, while the three subsets were almost absent in tissues from prophylactic mastectomies"
+- [PMID:35930670] (verified=True): "These data demonstrate that fibroblast populations provide an important source of CSF1 for macrophages in vivo."
+- [PMID:40646332] (verified=True): "We found that TMEM doorway tumor cells secrete CSF-1, which binds to the CSF-1R on TMEM doorway macrophages (Fig. 6C)."
+- [PMID:34830923] (verified=True): "High carcinoma CSF-1R was significantly associated with poor survival in univariate and multivariate analyses."
+- [HPA:ENSG00000182578] (verified=True): "Protein cell type specificity: Cell type enriched. Protein cell type specific Intensity: {'Macrophages': '3127989.4'}"
+
+## 6. Adversarial Stress-Tests
+- **[MAJOR] clinical_failure_or_safety** (NCT04331067, verified=True): The only neoadjuvant trial that randomised an anti-CSF1R antibody against the same chemotherapy and anti-PD-1 backbone in triple-negative breast cancer, NCT04331067, dropped its cabiralizumab arm by protocol amendment and was then terminated at 15 participants. Its posted results show that adding cabiralizumab did what the programme predicts mechanistically yet failed functionally: tumour-associated macrophages fell by 38.7 per cent in the cabiralizumab arm against a 31.8 per cent rise without it, while the stromal tumour-infiltrating lymphocyte increase collapsed from 95.2 per cent to 1.63 per cent. Depleting the receiver compartment therefore removed, rather than released, the immune infiltrate, so a programme framed as a therapeutically actionable fibroblast to macrophage axis has a direct human counter-result in this indication. No Phase A claim cites this trial. Quote: "The study will no longer enroll to Arm B. Cabiralizumab will no longer be given."
+- **[MAJOR] clinical_failure_or_safety** (NCT06959537, verified=True): A live ClinicalTrials.gov v2 sweep of this axis in breast carcinoma returns near-complete attrition and no positive trial. Beyond the withdrawn MCS110 study already cited as deep_causal_012, NCT06959537 (axatilimab, an approved anti-CSF1R antibody, with retifanlimab and metronomic cyclophosphamide in metastatic triple-negative breast cancer) is suspended at PI request before any results, and NCT03742349, which carried an MCS110 arm in triple-negative breast cancer, was terminated at 64 participants by sponsor decision. Together with the halted I-SPY2 pexidartinib arm and the stopped pexidartinib-eribulin accrual, every breast-cancer trial of this ligand-receptor pair has stopped early or reported no efficacy gain. This is a precedence gap rather than refutation of the biology, so it is graded MAJOR, not CRITICAL. Quote: "overallStatus: SUSPENDED; whyStopped: PI Request"
+- **[MAJOR] competing_ligand** (PMID:39448199, verified=True): The single human spatial result that the programme leans on for a fibroblast to CSF1R-macrophage niche attributes the ligand to IL-34, not CSF1, and the authors themselves label the inference unverified. IL-34 is an independent high-affinity CSF1R ligand that does not require CSF1, so the receptor arm of this programme can be fully occupied with the programme's ligand absent. The same competing ligand recurs in breast-cancer brain metastasis, where IL34-deficient tumour cells fail to establish lesions (deep_causal_007). The Phase A orthogonal worker nonetheless recorded this passage's study as supporting the mechanism in deep_orth_001 while recording the IL-34 attribution from the same figure as against in deep_orth_007. Quote: "may exert an influence on macrophage through IL-34/CSF1R signaling, which requires further verifications."
+- **[MAJOR] competing_ligand** (OpenTargets:ENSG00000119535, verified=True): Two of the three specified receptors are mis-assigned. CSF1 is not a ligand of CSF2RA (the GM-CSF receptor alpha subunit) or of CSF3R (the G-CSF receptor); the OmniPath edges CSF1 to CSF2RA and CSF1 to CSF3R that seed the prior mask carry a curation effort of 3 against 34 for CSF1 to CSF1R and are family-level pathway annotations, not binding evidence. The Open Targets records make the consequence plain: every clinical candidate flagged for CSF3R in breast carcinoma is a granulocyte colony-stimulating factor agonist, and the CSF2RA candidate is sargramostim, a GM-CSF agonist. Standard breast-cancer care therefore deliberately stimulates these two receptors, which is the opposite sign to the stimulatory tumour-promoting edge the programme specifies, and the independent literature shows the CSF3 axis compensating against CSF1R blockade rather than acting with it. Quote: "BALUGRASTIM (APPROVAL; in this indication: True)"
+- **[MAJOR] cellular_attribution** (PMID:29796177, verified=True): Neither end of the axis is cell-type exclusive in breast tissue, and the programme reads a spatial transcriptomic co-occurrence as a directed fibroblast-to-macrophage edge. An independent human breast-cancer study states that CSF-1R is expressed by dendritic cells, Langerhans cells, B cells and granulocytes as well as macrophages, and that neutrophils themselves produce large amounts of CSF-1. With the CSF1R-positive carcinoma-cell compartment of the 2,384-patient cohort in deep_lit_007 and the several independent attributions of tumour-cell CSF1 (deep_causal_002, deep_causal_003, deep_orth_006), the fibroblast-sender and macrophage-receiver assignment is one of at least four compatible readings of the same co-expression, and a targeted Xenium panel with coarse cell segmentation cannot separate a fibroblast transcript from an adjacent carcinoma or neutrophil transcript. Quote: "Strikingly, the CSF-1R is not only expressed by macrophages, but also by dendritic cells (DCs), in Langerhans cells, B cells, and to some extent granulocytes including neutrophils"
+- **[MAJOR] spatial_or_functional_contradiction** (PMID:35930670, verified=True): The programme's strongest mechanistic support, the Hippo-YAP fibroblast study used three times across Phase A, contains a finding in the opposite direction to the proposed niche. In that work fibroblast Csf1 expression is inversely related to fibroblast density, so a dense desmoplastic fibroblast compartment is predicted to produce less CSF1 per cell, not more. Invasive breast carcinoma niches of the FB-Myeloid kind are defined by exactly such high local fibroblast density, so if this density-sensing mechanism carries over, the programme's own mechanistic precedent predicts CSF1 to be lowest where the programme scores highest. The study is also mouse liver and skin, not breast carcinoma, and its macrophage readout is homeostatic population size, not tumour-associated macrophage state. Quote: "the expression of Csf1 was inversely related to fibroblast density"
+- **[MAJOR] circularity_or_inference** (PMID:37726308, verified=True): The two claims that place CSF1 in the CAF-to-TAM channel in human breast cancer are not flagged as prior recovery although they are. Both quote the same sentence from the same paper, which lists Csf1 as a gene already known to mediate CAF-TAM interactions, and the ligand call itself comes from CellChat and NicheNet, tools whose ligand-receptor priors are built from the same curated interaction resources as the OmniPath mask that defined this programme. The gene symbols in the quoted sentence are mouse, and the study's own functional follow-up tested RARRES2-CMKLR1 rather than CSF1. As independent evidence for a CSF1 edge these claims are close to empty, and duplicating them across phase_a_literature.json and phase_a_orthogonal.json inflates the apparent independent-source count. Quote: "genes well known to mediate CAF-TAM interactions in cancer, such as Tgfb1, Csf1, and Ccl232"
+- **[MAJOR] clinical_failure_or_safety** (ClinicalTrials:NCT00095862, verified=True): ClinicalTrials.gov API v2 TERMINATED trial NCT00095862: Vaccine Therapy in Treating Patients With HER2/Neu Positive or Negative Stage IV Breast Cancer or Other HER2/Neu Positive Cancers Quote: "overallStatus=TERMINATED. whyStopped: Reason not specified in registry."
+- **[MAJOR] clinical_failure_or_safety** (ClinicalTrials:NCT03498716, verified=True): ClinicalTrials.gov API v2 TERMINATED trial NCT03498716: A Study Comparing Atezolizumab (Anti PD-L1 Antibody) In Combination With Adjuvant Anthracycline/Taxane-Based Chemotherapy Versus Chemotherapy Alone In Patients With Operable Triple-Negative Breast Cancer Quote: "overallStatus=TERMINATED. whyStopped: The study was terminated by the sponsor following interim analysis as the primary endpoint of iDFS crossed the pre-specified futility boundary of hazard ratio \> 1 in the Intent-to-Treat (ITT) population."
+- **[MAJOR] clinical_failure_or_safety** (ClinicalTrials:NCT03285607, verified=True): ClinicalTrials.gov API v2 WITHDRAWN trial NCT03285607: MCS110 Combined With Neoadjuvant Doxorubicin, Cyclophosphamide, and Weekly Paclitaxel in Patients With Hormone-Receptor Positive and HER2- Breast Cancer Quote: "overallStatus=WITHDRAWN. whyStopped: Drug provider decided not to move forward with the study."
+
+## 7. Compliance and Provenance Audit
+- **sdc_airlock_status**: `NON_RECONSTRUCTABLE_AGGREGATES_ONLY`
+- **omnipath_licence_enforced**: `commercial`
+- **blocked_sources_used**: `[]`
+- **unverified_quotes_rejected**: `0`
+- **prior_recovery_claims_flagged**: `2`
+- **depth_audit**: `{'tier2_depth_floors_enforced': True, 'unique_primary_sources': 3, 'de_novo_gene_coverage_ratio': None, 'adversarial_challenges_audited': 10, 'full_text_xml_sources': 3, 'depth_deficits': ['primary literature sources 3 < 6']}`

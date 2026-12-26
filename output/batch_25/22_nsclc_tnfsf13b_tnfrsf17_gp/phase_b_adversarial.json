@@ -1,0 +1,213 @@
+{
+  "status": "complete",
+  "adversarial_challenges": [
+    {
+      "category": "clinical_safety_efficacy",
+      "description": "Clinical development of programme receptors in non-small cell lung carcinoma faces both lack of indication-specific efficacy precedent and premature trial terminations: CD40 agonist trials in NSCLC or solid tumours (NCT02376699 evaluating SEA-CD40 with pembrolizumab or chemotherapy; NCT04491084 evaluating CDX-1140 with FLT3 ligand and radiotherapy) were terminated for portfolio prioritisation and low accrual, Open Targets records a gene-expression regulation safety liability for CD40, and no clinical trials have tested TNFSF13B, TNFRSF17, TNFRSF13B, TNFRSF13C, or MAP3K14 blockade for NSCLC efficacy (with Open Targets belimumab flags reflecting autoimmune diseases rather than NSCLC).",
+      "severity": "MAJOR",
+      "source_id": "NCT02376699",
+      "verbatim_quote": "overallStatus=TERMINATED. whyStopped: Study closed due to portfolio prioritization",
+      "source_passage": "ClinicalTrials.gov registry record NCT02376699 (Safety Study of SEA-CD40 in Cancer Patients): overallStatus=TERMINATED. whyStopped: Study closed due to portfolio prioritization",
+      "suggested_revision": "Restrict clinical tractability claims to repurposing hypotheses until prospective biomarker-stratified NSCLC studies directly test whether TNFSF13B or CD40 modulation alters intratumoural plasmablast function without compromising antitumour immunity.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_007",
+          "target_source_id": "OpenTargets:ENSG00000101017",
+          "weakness_type": "clinical_trial_termination_and_safety_gap",
+          "critique_summary": "Target-level CD40 clinical candidate counts mask terminated NSCLC-matched agonist trials (NCT02376699 and NCT04491084) and an Open Targets safety liability flag, providing no clinical efficacy proof for Macrophage-to-Plasmablast signalling."
+        },
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "OpenTargets:ENSG00000102524",
+          "weakness_type": "indication_mismatch_in_registry_flag",
+          "critique_summary": "The Open Targets in-indication flag for belimumab reflects autoimmune conditions rather than completed NSCLC oncology efficacy trials, and elevated baseline circulating TNFSF13B predicted worse survival in stage III NSCLC (PMID:41234593)."
+        },
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "OpenTargets:ENSG00000006062+ENSG00000240505+ENSG00000159958",
+          "weakness_type": "absence_of_clinical_precedence",
+          "critique_summary": "MAP3K14, TNFRSF13B, and TNFRSF13C have zero NSCLC clinical candidates, leaving three of five programme receptors clinically unvalidated in this disease."
+        }
+      ]
+    },
+    {
+      "category": "clinical_safety_efficacy",
+      "description": "Targeting TNFRSF17 (BCMA) carries severe on-target clinical toxicities, including cytokine release syndrome observed in 74% (14/19) of evaluable patients in BCMA-directed CAR-T myeloma trials (PMID:29058636), prolonged hypogammaglobulinaemia from plasma-cell depletion (PMID:41137079), and the regulatory withdrawal of belantamab mafodotin (OpenTargets:ENSG00000048462), while ablating plasma cells in NSCLC risks impairing humoral antitumour responses that correlate with major pathological response after chemoimmunotherapy (PMID:42440361).",
+      "severity": "MAJOR",
+      "source_id": "PMID:29058636",
+      "verbatim_quote": "CRS was observed in 14 (74%) patients.",
+      "source_passage": "B cell maturation antigen (BCMA) is an antigen target on myeloma cells. Currently, three trials on BCMA-targeted CAR-T cells are being done in r/r myeloma in China (Table 3). In one of the trials of CAR-T cells targeting BCMA in China, 19 patients with r/r multiple myeloma were evaluable and 7 of the patients were followed for more than 6 months at the time of the report [61]. CRS was observed in 14 (74%) patients. The ORRs were close to 100% in the evaluable r/r myeloma patients. The outcome from the preliminary report was highly encouraging. Complete response was also reported in a case of r/r myeloma patient who received autologous CTL019 cells, even though 99.95% of the myeloma cells were negative for CD19 [38, 62]. It appears therefore that multiple myeloma is highly sensitive to immunotherapy.",
+      "suggested_revision": "Evaluate whether selective blockade of Macrophage-derived TNFSF13B (or local stromal modulation) avoids systemic CRS and prolonged humoral depletion compared with direct TNFRSF17-depleting biologics, and clarify whether plasmablast infiltration in NSCLC is protective or immunosuppressive.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "PMID:41137079",
+          "weakness_type": "non_nsclc_model_and_on_target_toxicity",
+          "critique_summary": "Functional BCMA blockade experiments were performed in acute myeloid leukaemia and multiple myeloma models rather than NSCLC, and systemic BCMA targeting entails high CRS rates and prolonged hypogammaglobulinaemia."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "OpenTargets:ENSG00000048462",
+          "weakness_type": "on_target_safety_and_withdrawal_blind_spot",
+          "critique_summary": "Listing five myeloma BCMA agents obscures the withdrawal of belantamab mafodotin, zero NSCLC clinical testing, and severe CRS and humoral immunodeficiency liabilities."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:42440361",
+          "weakness_type": "unresolved_therapeutic_direction",
+          "critique_summary": "Because plasma-cell and B-cell enrichment with TNFRSF13B, TNFRSF13C, and CD40 upregulation correlates with favourable major pathological response in resectable NSCLC, depleting TNFRSF17-positive plasmablasts could antagonise chemoimmunotherapy efficacy."
+        }
+      ]
+    },
+    {
+      "category": "competing_ligands",
+      "description": "TNFRSF17 (BCMA) and TNFRSF13B (TACI) are shared receptors for the competing ligand APRIL (TNFSF13), while CD40 is canonically activated by CD40LG rather than TNFSF13B; in human NSCLC tissues and cell lines, APRIL is produced by alveolar macrophages, B cells, neutrophils, and alveolar epithelial cells (PMID:27047662) and drives carcinoma proliferation, migration, and ERK1/2 signalling via TACI and BCMA (PMID:29312608, PMID:27900003), confounding attribution to Macrophage-derived TNFSF13B.",
+      "severity": "MAJOR",
+      "source_id": "PMID:27047662",
+      "verbatim_quote": "Regulation of B-cell homeostasis involves two members of the TNF-alpha family: B-cell Activating Factor (BAFF) and A proliferation-inducing ligand (APRIL, TNFSF13, TRDL-1, TNF-related death ligand-1), which share two receptors (B-cell maturation antigen (BCMA) and transmembrane activator and calcium-modulator and cyclophilin ligand interactor (TACI).",
+      "source_passage": "Regulation of B-cell homeostasis involves two members of the TNF-alpha family: B-cell Activating Factor (BAFF) and A proliferation-inducing ligand (APRIL, TNFSF13, TRDL-1, TNF-related death ligand-1), which share two receptors (B-cell maturation antigen (BCMA) and transmembrane activator and calcium-modulator and cyclophilin ligand interactor (TACI). A third receptor, the BAFF receptor, only binds to BAFF [19]. BAFF and APRIL are key regulators of the immune response and are produced by myeloid leukocytes, lymphocytes and epithelial cells [20–25]. BAFF and APRIL both promote peripheral B-cell survival, maturation, and differentiation and play important roles in the production of antibodies. Serum levels of BAFF and APRIL are increased in several autoimmune diseases [26, 27].",
+      "suggested_revision": "Perform ligand-specific neutralisation (anti-TNFSF13B versus anti-TNFSF13 and anti-CD40LG) in NSCLC macrophage-plasmablast co-cultures and measure spatial TNFSF13 and CD40LG co-expression within CosMx Niche 9.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_005",
+          "target_source_id": "PMID:27900003",
+          "weakness_type": "competing_ligand_attribution_error",
+          "critique_summary": "PMID:27900003 actually investigates autocrine APRIL (TNFSF13) driving BCMA and TACI overexpression in NSCLC carcinoma cells rather than TNFSF13B (BAFF) signalling to plasmablasts."
+        },
+        {
+          "target_claim_id": "deep_lit_003",
+          "target_source_id": "PMID:41663648",
+          "weakness_type": "uncontrolled_competing_ligand_collinearity",
+          "critique_summary": "In PMID:41663648, TNFSF13 (APRIL) rather than TNFSF13B was selected among the five prognostic TNF genes in LUAD, and TNFRSF17 carried a negative LASSO coefficient (-0.034) in the high-risk TNF score."
+        },
+        {
+          "target_claim_id": "deep_lit_008",
+          "target_source_id": "PMID:36308553",
+          "weakness_type": "bulk_coexpression_and_competing_ligand_confounding",
+          "critique_summary": "Bulk TCGA co-expression includes CD40LG alongside TNFSF13B, TNFRSF13B, and TNFRSF17 without resolving whether TNFSF13B, TNFSF13, or CD40LG drives receptor activation."
+        },
+        {
+          "target_claim_id": "deep_causal_005",
+          "target_source_id": "OmniPath:interactions/TNFSF13B",
+          "weakness_type": "prior_recovery_without_ligand_specificity",
+          "critique_summary": "OmniPath prior edges omit APRIL competition on TNFRSF13B and TNFRSF17 and assign no stimulation sign to TNFSF13B -> CD40 (curation effort 3)."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "Immunohistochemistry across 119 resected human NSCLC specimens refutes plasmablast-restricted expression of programme receptors: CD40 protein was detected in 96.6% of tumour-associated macrophages, 97.5% of cancer-associated fibroblasts, and 99% of carcinoma cell cytoplasms versus only 5% of tumour-infiltrating lymphocytes, while TNFRSF13C (BAFFR) protein was positive in 100% of TAMs, CAFs, and carcinoma cell cytoplasms (PMID:31137630), and TNFRSF17/MAP3K14 function intrinsically in NSCLC epithelial cells (PMID:41663648, PMID:41570465).",
+      "severity": "MAJOR",
+      "source_id": "PMID:31137630",
+      "verbatim_quote": "CD40 staining was positive in 5, 96.6 and 97.5% of the cases in TILs, TAMs and CAFs, respectively.",
+      "source_passage": "CD40 staining was positive in 5, 96.6 and 97.5% of the cases in TILs, TAMs and CAFs, respectively. Cytoplasmic and membranous CD40 expression in carcinoma cells was positively associated with expression in CAFs (both p < 0.001). Moreover, CD40 staining in fibroblasts was positively correlated with its expression in TILs and macrophages (p = 0.006 and p = 0.011, respectively). Furthermore, cytoplasmic and membrane CD40 expression of carcinoma cells was positively correlated with each other (p = 0.017).",
+      "suggested_revision": "Use multiplexed protein and single-cell spatial co-detection (including plasma-cell markers SDC1/CD138 and MZB1 alongside macrophage CD68/CD163) to distinguish plasmablast-intrinsic receptor signalling from autocrine macrophage, CAF, and carcinoma receptor expression.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_004",
+          "target_source_id": "PMID:41292522",
+          "weakness_type": "receiver_cell_type_mismatch",
+          "critique_summary": "Mendelian randomisation measured BAFF-R on peripheral IgD+ CD24+ transitional/naive B cells (reporting an odds ratio of 1.0168 and noting BAFF-R overexpression impedes transitional B-cell differentiation) rather than intratumoural plasmablasts."
+        },
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "PMID:41292522",
+          "weakness_type": "receiver_cell_type_and_effect_size_weakness",
+          "critique_summary": "Genetic association in circulating IgD+ CD24+ B cells mediated partially (14.2%) by MIF does not establish Macrophage-to-Plasmablast TNFSF13B causal signalling in NSCLC stroma."
+        },
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:42440361",
+          "weakness_type": "bulk_roi_cellular_attribution_ambiguity",
+          "critique_summary": "GeoMx region-of-interest profiling aggregates tumour, fibroblast, macrophage, and lymphocyte transcripts, so TNFRSF13B, TNFRSF13C, and CD40 upregulation cannot be attributed exclusively to plasmablasts."
+        },
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:31137630",
+          "weakness_type": "receiver_misattribution_corroborated",
+          "critique_summary": "The ubiquitous IHC positivity of BAFFR and CD40 across TAMs, CAFs, and carcinoma cells confirms severe receptor promiscuity beyond plasmablasts."
+        }
+      ]
+    },
+    {
+      "category": "cellular_attribution",
+      "description": "Sender attribution exclusively to macrophages and receiver attribution to plasmablasts is further challenged by functional in vivo evidence in lung carcinoma showing that activin A-stimulated dendritic cells (rather than macrophages) produce TNFSF13B (BAFF) and APRIL to drive BAFF-R- and TACI-mediated cytotoxic T-cell antitumour immunity (PMID:27364554), whereas NSCLC scRNA-seq (PMID:40687263) resolves only broad myeloid-to-B-cell interactions without macrophage-to-plasmablast specificity.",
+      "severity": "MAJOR",
+      "source_id": "PMID:27364554",
+      "verbatim_quote": "BAFF and APRIL derived from activin A-treated DCs upregulate proliferation and survival of T cells expressing the corresponding receptors, BAFF-R and TACI.",
+      "source_passage": "The members of the TGFβ superfamily play a key role in regulating developmental and homeostasis programs by controlling differentiation, proliferation, polarization, and survival of different cell types. Although the role of TGFβ1 in inflammation and immunity is well evident, the contribution of other TGFβ family cytokines in the modulation of the antitumor immune response remains less documented. Here we show that activin A triggers SMAD2 and ERK1/2 pathways in dendritic cells (DC) expressing type I and II activin receptors, and upregulates production of the TNFα family cytokines BAFF (TALL-1, TNFSF13B) and APRIL (TALL-2, TNFSF13A), which is blocked by SMAD2 and ERK1/2 inhibitors, respectively. BAFF and APRIL derived from activin A-treated DCs upregulate proliferation and survival of T cells expressing the corresponding receptors, BAFF-R and TACI. In vivo, activin A-stimulated DCs demonstrate a significantly increased ability to induce tumor-specific CTLs and inhibit the growth of melanoma and lung carcinoma, which relies on DC-derived BAFF and APRIL, as knockdown of the BAFF and APRIL gene expression in activin A-treated DCs blocks augmentation of their antitumor potential. Although systemic administration of activin A, BAFF, or APRIL for the therapeutic purposes is not likely due to the pluripotent effects on malignant and nonmalignant cells, our data open a novel opportunity for improving the efficacy of DC vaccines. In fact, a significant augmentation of the antitumor activity of DC pretreated with activin A and the proven role of DC-derived BAFF and APRIL in the induction of antitumor immunity in vivo support this direction. Cancer Res; 76(17); 4959-69. ©2016 AACR.",
+      "suggested_revision": "Deconvolve macrophage versus dendritic-cell TNFSF13B secretion and plasmablast versus T-cell or naive B-cell reception in primary NSCLC single-cell datasets before assigning causal sender-receiver edges.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:40687263",
+          "weakness_type": "broad_lineage_aggregation",
+          "critique_summary": "CellChat inference aggregates monocytes, macrophages, and dendritic cells as myeloid cells and naive, memory, and plasma cells as B cells, leaving Macrophage-to-Plasmablast directionality unresolved."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:40687263",
+          "weakness_type": "broad_lineage_aggregation",
+          "critique_summary": "Orthogonal support from PMID:40687263 establishes myeloid-to-B-cell BAFF flow only at coarse lineage resolution and cannot exclude dendritic-cell senders or T-cell/naive B-cell receivers."
+        },
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:41137079",
+          "weakness_type": "healthy_blood_to_tme_extrapolation",
+          "critique_summary": "Human Protein Atlas peripheral blood scRNA-seq reflects healthy circulating plasmablasts, whereas the same paper demonstrates ectopic BCMA expression on 74.3% of myeloid leukaemia samples and select solid tumours."
+        }
+      ]
+    },
+    {
+      "category": "spatial_contradiction",
+      "description": "The primary single-cell study cited for enriched myeloid-to-B-cell TNFSF13B signalling in NSCLC (PMID:40687263) reveals a spatial and cellular contradiction: BAFF pathway and TNFSF13B enrichment occurred specifically in malignant pleural effusion (MPE) relative to primary tumours (PT), yet MPE exhibited a reduction in plasma cells, an increase in naive B cells, and lower macrophage abundance compared with primary tumours, while GeoMx spatial profiling (PMID:42440361) links plasma-cell receptor upregulation to favourable lymphoid-enriched response rather than poorer myeloid-enriched outcomes.",
+      "severity": "MAJOR",
+      "source_id": "PMID:40687263",
+      "verbatim_quote": "Compared to PT, the reduction in plasma cells and the increase in naive B cells were observed in MPE (Figure 6B).",
+      "source_passage": "B cells were identified as plasma cells, memory B cells, and naive B cells (Figure 6A). Compared to PT, the reduction in plasma cells and the increase in naive B cells were observed in MPE (Figure 6B). Despite lacking statistical significance, INTERFERON_ALPHA_RESPONSE showed a tendency of enrichment in B cells from MPE (Figure 6C). Several pathways were significantly enriched in B cells from PT, with TNFA_SIGNALING_VIA_NFKB showing the highest level of enrichment (Figure 6C). TF activity analysis revealed high activation of IRF9 in MPE-derived B cells, whereas FOSB, GATA1, JUNB, and ATF3 showed high activation in PT-derived B cells (Figure 6D).",
+      "suggested_revision": "Directly quantify spatial co-localisation and ligand-receptor transcript colocalisation between Macrophage TNFSF13B and Plasmablast TNFRSF17/TNFRSF13B/TNFRSF13C within primary NSCLC CosMx stroma versus tertiary lymphoid structures, separating lymphoid-enriched from myeloid-enriched trajectories.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_001",
+          "target_source_id": "PMID:40687263",
+          "weakness_type": "spatial_compartment_contradiction",
+          "critique_summary": "MPE samples where TNFSF13B/BAFF signalling increased actually showed depleted plasma cells and fewer macrophages relative to primary tumour tissues, contradicting a Macrophage-to-Plasmablast niche mechanism in primary NSCLC."
+        },
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:40687263",
+          "weakness_type": "spatial_compartment_contradiction",
+          "critique_summary": "Citing MPE BAFF pathway enrichment as orthogonal validation for primary-tumour plasmablast-rich stroma overlooks the concurrent depletion of plasma cells and macrophages in MPE."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:42440361",
+          "weakness_type": "divergent_niche_prognostic_direction",
+          "critique_summary": "Post-chemoimmunotherapy MPR tumours showed divergent lymphoid-enriched (favourable RFS) and myeloid-enriched (trend toward worse OS) spatial phenotypes, leaving unresolved whether macrophage-driven signalling opposes or supports plasma-cell antitumour immunity."
+        }
+      ]
+    }
+  ],
+  "direction_corrections": {
+    "deep_lit_003": "Worker marked supports_mechanism as true, yet the source passage attributes TNFRSF17 upregulation and functional proliferation, migration, and metastasis directly to lung adenocarcinoma tumour cells (via 25-hydroxycholesterol and ERbeta) rather than plasmablast receivers, and the underlying study assigns TNFRSF17 a negative coefficient (-0.034) in its LASSO risk score.",
+    "deep_lit_004": "Worker marked supports_mechanism as true, yet the source passage specifies IgD+ CD24+ transitional/naive B cells (stating that BAFF-R overexpression impedes transitional B-cell differentiation and induces B-lymphopenia) and cites A549/H2030 carcinoma cell lines, contradicting Macrophage-to-Plasmablast receiver identity.",
+    "deep_causal_002": "Worker marked supports_mechanism as true and tagged Plasmablast/Plasma cell, yet the source passage tests APRIL stimulation and BCMA blockade in acute myeloid leukaemia and multiple myeloma models rather than Macrophage-derived TNFSF13B on NSCLC plasmablasts, while its own claim notes prolonged hypogammaglobulinaemia toxicity.",
+    "deep_orth_005": "Worker marked supports_mechanism as true, yet PMID:27900003 measures autocrine APRIL (TNFSF13) rather than TNFSF13B (BAFF) activating BCMA and TACI in NSCLC carcinoma tissues and cell lines without macrophage or plasmablast resolution, directly mirroring the competing-ligand mechanism flagged against the hypothesis in deep_lit_009 and deep_causal_003."
+  },
+  "agent_audit_trail": {
+    "agent_role": "adversarial_cross_examiner",
+    "model_id": "gemini-flash",
+    "queries_executed": [
+      "Audit of phase_a_claim_table.md, phase_a_literature.json, phase_a_causal.json, phase_a_orthogonal.json, and registry_claims.json",
+      "Cross-check of prefetch.json terminated NSCLC trials (NCT02376699, NCT04491084) and Open Targets drugAndClinicalCandidates records",
+      "fulltext.sqlite FTS5: hypogammaglobulinemia OR \"cytokine release\" OR \"adverse event\" OR \"on-target\" AND (BCMA OR TNFRSF17 OR CD40 OR BAFF)",
+      "fulltext.sqlite FTS5: TNFSF13B AND (\"poor\" OR \"worse\" OR \"short\" OR \"negative\" OR \"inhibit\" OR \"antitumor\")",
+      "fulltext.sqlite FTS5: \"BAFF\" AND (\"dendritic\" OR \"neutrophil\" OR \"epithelial\" OR \"fibroblast\" OR \"CAF\")",
+      "fulltext.sqlite paragraph audit of PMID:27900003, PMID:40687263, PMID:42440361, PMID:41663648, PMID:41137079, PMID:31137630, PMID:29312608, PMID:27047662, PMID:29058636, PMID:41292522, PMID:36308553, PMID:36294477",
+      "Web search (ClinicalTrials.gov and safety literature): NSCLC CD40/BCMA/BAFF terminated trials, belantamab withdrawal, CRS, and CD40 agonist hepatotoxicity/CRS (used as leads only; all quotes verified from local fulltext.sqlite and prefetch.json)"
+    ],
+    "claims_returned": 6,
+    "notes": "Audited all 25 Phase A claims and 6 registry claims against fulltext.sqlite and prefetch.json. Direct HTTP GET calls to clinicaltrials.gov/api/v2/studies were blocked by sandbox network policy, so trial audit relies on prefetch.json (NCT02376699, NCT04491084) and Open Targets records alongside fulltext.sqlite primary sources. Four supports_mechanism=true Phase A claims (deep_lit_003, deep_lit_004, deep_causal_002, deep_orth_005) were flagged in direction_corrections for receiver-cell, competing-ligand, or model-system contradiction. Six MAJOR adversarial challenges span clinical_safety_efficacy (2), competing_ligands (1), cellular_attribution (2), and spatial_contradiction (1); no CRITICAL challenge was issued because the spatial co-localisation in CosMx Niche 9 is not directly refuted, though causal attribution and therapeutic direction remain unproven.",
+    "conversation_id": "111650bb-af37-4d28-9421-407a599196b1"
+  }
+}

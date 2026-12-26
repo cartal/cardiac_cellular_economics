@@ -1,0 +1,88 @@
+[
+  {
+    "agent_role": "literature_researcher",
+    "phase": "A1",
+    "conversation_id": "f5a89199-66f3-4a0e-bd5e-149dde04aee9",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "Pass 1 (2024-2026): TNFSF13B macrophage (fulltext.sqlite)",
+      "Pass 1 (2024-2026): plasmablast plasma cell TNFRSF17 (fulltext.sqlite)",
+      "Pass 1 (2024-2026): TNFRSF13B TNFRSF13C CD40 MAP3K14 NSCLC (fulltext.sqlite)",
+      "Pass 2 (2019-2023): TNFSF13B TNFRSF13C TNFRSF17 macrophage (fulltext.sqlite)",
+      "Pass 3 (pre-2019): BAFF APRIL BCMA TACI lung (fulltext.sqlite)",
+      "Direction-opposed: BAFF dendritic neutrophil epithelial tumor cell (fulltext.sqlite)",
+      "Direction-opposed: APRIL TNFSF13 BCMA TACI lung (fulltext.sqlite)",
+      "Direction-opposed: TNFSF13B BAFFR CD40 survival prognosis (fulltext.sqlite)",
+      "Web search: TNFSF13B OR BAFF macrophage plasma cell OR plasmablast non-small cell lung cancer"
+    ],
+    "claims_emitted": 10,
+    "claims_verified": 10,
+    "claims_rejected": 0,
+    "notes": "Evaluated 94 indexed primary studies across three eras (6 claims from 2024 to 2026, 2 from 2019 to 2023, and 2 pre-2019; 9 full_text_xml and 1 abstract across 10 unique PMIDs). All mediating genes (TNFSF13B, TNFRSF17, TNFRSF13B, TNFRSF13C, CD40, MAP3K14) are covered. Key evidence gap: no retrieved primary NSCLC study directly demonstrates macrophage-derived TNFSF13B acting specifically on plasmablasts via TNFRSF17 in situ; myeloid-to-B-cell TNFSF13B signalling (PMID:40687263) and plasma-cell enrichment with TNFRSF13B/TNFRSF13C/CD40 (PMID:42440361) are supported, whereas competing ligand APRIL (PMID:29312608), alternative senders such as dendritic cells (PMID:27364554), and non-plasmablast receptor expression on NSCLC epithelial cells, CAFs, and macrophages (PMID:31137630, PMID:41570465) represent substantial cellular-attribution and competing-ligand confounders.\n\nWorker record: {\"claims_returned\": 10, \"model_id\": \"gemini-flash\"}"
+  },
+  {
+    "agent_role": "causal_tractability_researcher",
+    "phase": "A2",
+    "conversation_id": "e2007c6d-eab7-4bd2-9dbb-a365be3279d5",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "TNFSF13B BAFF macrophage plasmablast B cell",
+      "TNFRSF17 BCMA TNFRSF13B TACI TNFRSF13C knockdown blockade",
+      "BAFF APRIL MAP3K14 NIK NF-kB activation",
+      "TNFSF13B myeloid macrophage B cell",
+      "plasmablast plasma cell BAFF BCMA",
+      "no effect failed terminated dendritic cell T cell BAFF (direction-opposed)",
+      "APRIL TNFSF13 TACI BCMA knockdown (direction-opposed competing ligand)",
+      "CD40 agonist NSCLC trial failed terminated (direction-opposed clinical)"
+    ],
+    "claims_emitted": 4,
+    "claims_verified": 4,
+    "claims_rejected": 0,
+    "notes": "Era distribution of returned literature claims: 2024_2026 n=2 (50%), 2019_2023 n=0, pre_2019 n=2. Scripted OmniPath, SIGNOR 4.0, and Open Targets records in registry_claims.json were not duplicated. Additional screened evidence not included as separate claims: PMID:33133263 (2020, full_text_xml) reported MAP3K14 shRNA sensitised LUSC SK-MES-1 cells to erlotinib in an EGFR-TKI resistance screen; PMID:31137630 (2019, full_text_xml) reported opposing prognostic associations for CD40 versus BAFFR protein in operated NSCLC; terminated CD40 agonist trials NCT02376699 (SEA-CD40) and NCT04491084 (CDX-1140) closed for portfolio prioritisation and low accrual rather than documented lack of efficacy, and no clinical trial in prefetch.json directly tests Macrophage-to-Plasmablast TNFSF13B blockade in NSCLC (Open Targets BELIMUMAB flag reflects non-oncology autoimmune indications). Direct outbound HTTP queries to ClinicalTrials.gov v2 and Europe PMC were blocked by sandbox policy, so all claims were retrieved from the 94-paper fulltext.sqlite index and prefetch.json. Key gap: no primary NSCLC perturbation study directly tests Macrophage-derived TNFSF13B acting on Plasmablast TNFRSF17, TNFRSF13B, or TNFRSF13C.\n\nWorker record: {\"claims_returned\": 4, \"model_id\": \"gemini-flash\"}"
+  },
+  {
+    "agent_role": "orthogonal_atlas_researcher",
+    "phase": "A3",
+    "conversation_id": "2f7cbfae-ef61-4065-9f03-82fa2ca5e822",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "TNFSF13B OR BAFF OR BLyS (fulltext.sqlite FTS5)",
+      "TNFRSF17 OR BCMA (fulltext.sqlite FTS5)",
+      "(macrophage OR myeloid) AND (plasmablast OR \"plasma cell\" OR \"B cell\") AND (BAFF OR TNFSF13B OR BCMA OR TNFRSF17) (fulltext.sqlite FTS5)",
+      "(spatial OR \"single-cell\" OR scRNA) AND (BAFF OR TNFSF13B OR BCMA OR TNFRSF17 OR TACI OR TNFRSF13B OR BAFFR OR TNFRSF13C) (fulltext.sqlite FTS5)",
+      "(\"Human Protein Atlas\" OR \"protein expression\" OR immunohistochemistry OR CPTAC OR proteomics) AND programme genes (fulltext.sqlite FTS5)",
+      "(TNFSF13B OR BAFF OR TNFRSF17 OR BCMA OR TNFRSF13C OR BAFFR OR CD40) AND (worse OR poor OR \"no association\" OR \"no significant\" OR negatively OR suppressive OR \"carcinoma cells\" OR \"tumor cells\") (fulltext.sqlite direction-opposed FTS5)"
+    ],
+    "claims_emitted": 5,
+    "claims_verified": 5,
+    "claims_rejected": 2,
+    "notes": "All five claims derive from full_text_xml sources spanning 2016 to 2026 (three from 2025 to 2026). No study directly replicates the full six-gene Macrophage-to-Plasmablast TNFSF13B module in NanoString CosMx SMI NSCLC data; PMID:40687263 captures myeloid-to-B-cell TNFSF13B signalling in NSCLC scRNA-seq, while PMID:42440361 captures spatial co-upregulation of TNFRSF13B, TNFRSF13C, and CD40 with plasma cells in GeoMx DSP. Direct curl requests to proteinatlas.org and Europe PMC were blocked by sandbox HTTP policy, and CPTAC/PDC is unavailable per policy; protein evidence relies on peer-reviewed NSCLC IHC cohorts and published Human Protein Atlas immune scRNA-seq figures.\n\nWorker record: {\"claims_rejected_by_self\": 2, \"claims_returned\": 5, \"delegation_contract\": \"scripts/batch_25/WORKER_CONTRACT.md#a3-orthogonal-programme-as-unit-researcher\", \"era_strata\": {\"2019_2023\": 1, \"2024_2026\": 3, \"pre_2019\": 1}, \"model_id\": \"gemini-flash\"}"
+  },
+  {
+    "agent_role": "adversarial_cross_examiner",
+    "phase": "B",
+    "conversation_id": "111650bb-af37-4d28-9421-407a599196b1",
+    "model_id": "gemini-flash",
+    "prompt_sha256": "",
+    "delegation_contract": null,
+    "queries_executed": [
+      "Audit of phase_a_claim_table.md, phase_a_literature.json, phase_a_causal.json, phase_a_orthogonal.json, and registry_claims.json",
+      "Cross-check of prefetch.json terminated NSCLC trials (NCT02376699, NCT04491084) and Open Targets drugAndClinicalCandidates records",
+      "fulltext.sqlite FTS5: hypogammaglobulinemia OR \"cytokine release\" OR \"adverse event\" OR \"on-target\" AND (BCMA OR TNFRSF17 OR CD40 OR BAFF)",
+      "fulltext.sqlite FTS5: TNFSF13B AND (\"poor\" OR \"worse\" OR \"short\" OR \"negative\" OR \"inhibit\" OR \"antitumor\")",
+      "fulltext.sqlite FTS5: \"BAFF\" AND (\"dendritic\" OR \"neutrophil\" OR \"epithelial\" OR \"fibroblast\" OR \"CAF\")",
+      "fulltext.sqlite paragraph audit of PMID:27900003, PMID:40687263, PMID:42440361, PMID:41663648, PMID:41137079, PMID:31137630, PMID:29312608, PMID:27047662, PMID:29058636, PMID:41292522, PMID:36308553, PMID:36294477",
+      "Web search (ClinicalTrials.gov and safety literature): NSCLC CD40/BCMA/BAFF terminated trials, belantamab withdrawal, CRS, and CD40 agonist hepatotoxicity/CRS (used as leads only; all quotes verified from local fulltext.sqlite and prefetch.json)"
+    ],
+    "claims_emitted": 6,
+    "claims_verified": 6,
+    "claims_rejected": 0,
+    "notes": "Audited all 25 Phase A claims and 6 registry claims against fulltext.sqlite and prefetch.json. Direct HTTP GET calls to clinicaltrials.gov/api/v2/studies were blocked by sandbox network policy, so trial audit relies on prefetch.json (NCT02376699, NCT04491084) and Open Targets records alongside fulltext.sqlite primary sources. Four supports_mechanism=true Phase A claims (deep_lit_003, deep_lit_004, deep_causal_002, deep_orth_005) were flagged in direction_corrections for receiver-cell, competing-ligand, or model-system contradiction. Six MAJOR adversarial challenges span clinical_safety_efficacy (2), competing_ligands (1), cellular_attribution (2), and spatial_contradiction (1); no CRITICAL challenge was issued because the spatial co-localisation in CosMx Niche 9 is not directly refuted, though causal attribution and therapeutic direction remain unproven.\n\nWorker record: {\"claims_returned\": 6, \"model_id\": \"gemini-flash\"}"
+  }
+]

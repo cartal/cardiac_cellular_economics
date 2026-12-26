@@ -57,7 +57,11 @@ cost. In your programme directory:
   therapy) rather than this axis; judge relevance, never count trials as
   evidence by number.
 * `fulltext.sqlite` is a local sentence index of the full text (or abstract) of
-  every candidate paper, built on the CPU. Ask it a question in a few words and
+  every candidate paper, built on the CPU under one uniform batch discovery
+  provider (`--discovery-provider open_citation_graph` via OpenAlex CC0 + Europe
+  PMC + 1-hop citation snowballing on Antigravity, or `--discovery-provider
+  undermind` on Claude when all programmes carry `undermind_dois.txt`; mixed
+  providers are blocked by `local_pipeline.py`). Ask it a question in a few words and
   it returns the best sentences, each with the paragraph around it:
   `python3 -I scripts/batch_25/passages.py search <programme dir> "words about the finding" --k 8 [--since 2019] [--depth full_text_xml]`.
   A hit already carries `source_id`, `title`, `year`, `retrieval_depth`,

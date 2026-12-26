@@ -1,5 +1,5 @@
 # Prefetch digest: 22_nsclc_tnfsf13b_tnfrsf17_gp
-Spec SHA-256 fe894665bd70d5f4. Niche 9- Plasmablast rich stroma; Macrophage to Plasmablast; ligands TNFSF13B; receptors CD40, MAP3K14, TNFRSF13B, TNFRSF13C, TNFRSF17.
+Spec SHA-256 4cc0206e67f57f55. Niche 9- Plasmablast rich stroma; Macrophage to Plasmablast; ligands TNFSF13B; receptors CD40, MAP3K14, TNFRSF13B, TNFRSF13C, TNFRSF17.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -8,9 +8,9 @@ Open prefetch.json only for a record this digest points at.
 - OmniPath TNFSF13B -> TNFRSF13B (ligand_to_receptor, sign +, curation 25, refs Baccin2019:10956646, Lit-BM-17:10801128, ConnectomeDB2025:10801128)
 - OmniPath TNFSF13B -> CD40 (ligand_to_receptor, sign ?, curation 3, refs CellTalkDB:32103204, HINT:16644731, HINT:17567982)
 - OmniPath TNFSF13B -> TNFRSF17 (ligand_to_receptor, sign +, curation 28, refs HINT:12571250, HINT:12721620, ConnectomeDB2025:10801128)
+- SIGNOR SIGNOR-81360 TNFSF13B -> TNFRSF13B: up-regulates, PMID 10956646
 - SIGNOR SIGNOR-133210 TNFSF13B -> TNFRSF13C: up-regulates activity [BTO:0000776], PMID 15644327
 - SIGNOR SIGNOR-135713 TNFSF13B -> TNFRSF13C: up-regulates activity [BTO:0000782], PMID 15851487
-- SIGNOR SIGNOR-81360 TNFSF13B -> TNFRSF13B: up-regulates, PMID 10956646
 - SIGNOR SIGNOR-167063 MAP3K14 -> MAP3K14: up-regulates activity, PMID 20651737
 
 ## Tractability and clinical precedence (Open Targets)
@@ -41,7 +41,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:41701405 PMC13018504 OA [TNFRSF13B] Downregulation of GNPNAT1 impaired proliferation and correlates with immune infiltration in lung adenocarcinoma.
 - PMID:42832554 PMC13638055 OA [MAP3K14] EffAtt-LungNet: An attention-guided EfficientNet framework for three-class lung histopathology classification.
 - PMID:42724414 PMC13559638 OA [MAP3K14] Expression of the NLRP12/NF-κB/iNOS axis in lung tissues across stages of non-small cell lung cancer and its mechanism i
-- PMID:42350046 PMC13311619 OA [CD40] FLT3L-secreting cDC1 in situ vaccination enhances antitumor immunity and synergizes with PD-1 blockade in murine non-sma
 - PMID:43181915 PMC13866465 OA [CD40] Genomic landscape of lung cancer brain metastasis reveals a TP53/EGFR-defined stratification with distinct clinical asso
 - PMID:41857107 PMC13139395 OA [CD40] ID1 in TAMs promoted the progression of non-small-cell carcinoma via increasing NF-κB/NPM1/SHP1/SHP2 signaling induced M
 - PMID:39963673 PMC11830816 OA [TNFRSF13C] Integrated analysis of M2 macrophage-related gene prognostic model and single-cell sequence to predict immunotherapy res
@@ -49,6 +48,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:41640653 PMC12867194 OA [TNFSF13B] Main Genes Linked to the Immune Microenvironment in High-Grade Serous Ovarian Cancer.
 - PMID:42092113 PMC13338245 OA [TNFSF13B] Muscle loss and pentraxin-3 as predictors of immunotherapy outcomes in non-small cell lung cancer: a prospective study.
 - PMID:41570465 PMC12859809 OA [MAP3K14] NF-κB activation as a pro-survival signal from pharmacological inhibition of pyruvate dehydrogenase kinase 1 in non-smal
+- PMID:41318120  -- [CD40] Potential Role of Tumor-derived &lt;i&gt;MIF&lt;/i&gt; in B-Cell Antigen Presentation in Lung Adenocarcinoma: Single-cel
 - PMID:41606221 PMC12923693 OA [TNFRSF13B] Prognostic model of immune -related immune models of ANLN single gene based on TCGA lung adenocarcinoma database.
 - PMID:40720248 PMC12591310 OA [MAP3K14] RKIP overexpression reduces lung adenocarcinoma aggressiveness and sensitizes cells to EGFR-targeted therapies.
 - PMID:40687263 PMC12268781 OA [TNFSF13B] Retrospective prognostic evaluation and single-cell transcriptomic analyses of non-small cell lung carcinoma with malign

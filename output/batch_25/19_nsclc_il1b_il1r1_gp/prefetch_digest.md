@@ -1,5 +1,5 @@
 # Prefetch digest: 19_nsclc_il1b_il1r1_gp
-Spec SHA-256 16b945a4a823ff15. Niche 6- Tumor-infiltrating neutrophils; Neutrophil to Fibroblast; ligands IL1B; receptors ADRB2, IL12RB2, IL1R1, IL1R2, IL1RAP, JAK2, TYK2.
+Spec SHA-256 f2a7b9d8e28bb244. Niche 6- Tumor-infiltrating neutrophils; Neutrophil to Fibroblast; ligands IL1B; receptors ADRB2, IL12RB2, IL1R1, IL1R2, IL1RAP, JAK2, TYK2.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)

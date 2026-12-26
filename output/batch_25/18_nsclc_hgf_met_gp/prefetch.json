@@ -1,7 +1,7 @@
 {
  "programme": "18_nsclc_hgf_met_gp",
- "spec_sha256": "8d0ed2f363b77a34df477ca75282a8289d821e8e40003fff4437e33aaef8e974",
- "built_in_seconds": 16.4,
+ "spec_sha256": "9058048a95faef326bb5bb85e750d2fe691bd455298c77a7435725025586b140",
+ "built_in_seconds": 16.7,
  "omnipath_edges": [
   {
    "kind": "ligand_to_receptor",
@@ -158,6 +158,16 @@
    "target": "MET",
    "effect": "up-regulates activity",
    "mechanism": "binding",
+   "cell": "BTO:0000794",
+   "pmid": "33905375",
+   "signor_id": "SIGNOR-281322",
+   "sentence": "ICAF mediator Hgf promotes PDAC and CRC metastatic tumor growth.  Hgf promotes tumor cell proliferation through Met receptor."
+  },
+  {
+   "source": "HGF",
+   "target": "MET",
+   "effect": "up-regulates activity",
+   "mechanism": "binding",
    "cell": "",
    "pmid": "37450419",
    "signor_id": "SIGNOR-278887",
@@ -184,14 +194,44 @@
    "sentence": "Coexpression of activated c-Src and Stat3 synergistically induced strong HGF promoter activity in SP1 cells"
   },
   {
-   "source": "HGF",
-   "target": "MET",
+   "source": "MAPK3",
+   "target": "EGFR",
+   "effect": "down-regulates",
+   "mechanism": "phosphorylation",
+   "cell": "",
+   "pmid": "1651322",
+   "signor_id": "SIGNOR-20549",
+   "sentence": "It is likely that the map2 and ert kinases account for the phosphorylation of the egf receptor at thr669 (egf receptor (krel veplt669psgeapnqallr)) observed in cultured cells.Phosphorylation at ser-695 is partial and occurs only if thr-693 is phosphorylated. Phosphorylation at thr-678 and thr-693 by prkd1 inhibits egf-induced mapk8/jnk1 activation."
+  },
+  {
+   "source": "EGFR",
+   "target": "STAT3",
    "effect": "up-regulates activity",
-   "mechanism": "binding",
-   "cell": "BTO:0000794",
-   "pmid": "33905375",
-   "signor_id": "SIGNOR-281322",
-   "sentence": "ICAF mediator Hgf promotes PDAC and CRC metastatic tumor growth.  Hgf promotes tumor cell proliferation through Met receptor."
+   "mechanism": "phosphorylation",
+   "cell": "BTO:0000150",
+   "pmid": "22693070",
+   "signor_id": "SIGNOR-235692",
+   "sentence": "The transcription factors stat1, stat3, and stat5 are directly phosphorylated by erbb-1, subsequent to which they dimerize through phosphotyrosine-sh2 domain interactions and translocate to the nucleus to activate gene trascription critical for proliferation."
+  },
+  {
+   "source": "EGFR",
+   "target": "EGFR",
+   "effect": "up-regulates activity",
+   "mechanism": "phosphorylation",
+   "cell": "BTO:0002882",
+   "pmid": "16122376",
+   "signor_id": "SIGNOR-236516",
+   "sentence": "EGFR possesses three major and two minor tyrosine autophosphorylation sites located at Y1068, Y1148, Y1173, and at Y992 and Y1086 respectively. In addition, EGFR Y1114 is preceded by glutamic acid (Figure 1), which should be preferred by the EGFR kinase as indicated in previous work"
+  },
+  {
+   "source": "EGFR",
+   "target": "EGFR",
+   "effect": "up-regulates activity",
+   "mechanism": "phosphorylation",
+   "cell": "BTO:0000567",
+   "pmid": "10653583",
+   "signor_id": "SIGNOR-236471",
+   "sentence": "After binding of epidermal growth factor (EGF), the EGF receptor (EGFR) becomes autophosphorylated via tyrosine."
   },
   {
    "source": "EGFR",
@@ -324,46 +364,6 @@
    "sentence": "A growth factor-stimulated protein kinase activity that phosphorylates the epidermal growth factor (EGF) receptor at Thr669 has been described  Anion-exchange chromatography demonstrated that this protein kinase activity was accounted for by two enzymes. The first peak of activity eluted from the column corresponded to the microtubule-associated protein 2 (MAP2) kinase"
   },
   {
-   "source": "MAPK3",
-   "target": "EGFR",
-   "effect": "down-regulates",
-   "mechanism": "phosphorylation",
-   "cell": "",
-   "pmid": "1651322",
-   "signor_id": "SIGNOR-20549",
-   "sentence": "It is likely that the map2 and ert kinases account for the phosphorylation of the egf receptor at thr669 (egf receptor (krel veplt669psgeapnqallr)) observed in cultured cells.Phosphorylation at ser-695 is partial and occurs only if thr-693 is phosphorylated. Phosphorylation at thr-678 and thr-693 by prkd1 inhibits egf-induced mapk8/jnk1 activation."
-  },
-  {
-   "source": "EGFR",
-   "target": "STAT3",
-   "effect": "up-regulates activity",
-   "mechanism": "phosphorylation",
-   "cell": "BTO:0000150",
-   "pmid": "22693070",
-   "signor_id": "SIGNOR-235692",
-   "sentence": "The transcription factors stat1, stat3, and stat5 are directly phosphorylated by erbb-1, subsequent to which they dimerize through phosphotyrosine-sh2 domain interactions and translocate to the nucleus to activate gene trascription critical for proliferation."
-  },
-  {
-   "source": "EGFR",
-   "target": "EGFR",
-   "effect": "up-regulates activity",
-   "mechanism": "phosphorylation",
-   "cell": "BTO:0002882",
-   "pmid": "16122376",
-   "signor_id": "SIGNOR-236516",
-   "sentence": "EGFR possesses three major and two minor tyrosine autophosphorylation sites located at Y1068, Y1148, Y1173, and at Y992 and Y1086 respectively. In addition, EGFR Y1114 is preceded by glutamic acid (Figure 1), which should be preferred by the EGFR kinase as indicated in previous work"
-  },
-  {
-   "source": "EGFR",
-   "target": "EGFR",
-   "effect": "up-regulates activity",
-   "mechanism": "phosphorylation",
-   "cell": "BTO:0000567",
-   "pmid": "10653583",
-   "signor_id": "SIGNOR-236471",
-   "sentence": "After binding of epidermal growth factor (EGF), the EGF receptor (EGFR) becomes autophosphorylated via tyrosine."
-  },
-  {
    "source": "FN1",
    "target": "MAPK3",
    "effect": "up-regulates",
@@ -485,6 +485,16 @@
   },
   {
    "source": "MET",
+   "target": "STAT3",
+   "effect": "up-regulates activity",
+   "mechanism": "phosphorylation",
+   "cell": "",
+   "pmid": "30143645",
+   "signor_id": "SIGNOR-280041",
+   "sentence": "It has been reported that c-Met can activate STAT3 at the endosome and phosphorylated STAT3 induced by c-Met is colocalized with EEA1, an early endosome marker."
+  },
+  {
+   "source": "MET",
    "target": "MET",
    "effect": "up-regulates",
    "mechanism": "phosphorylation",
@@ -502,16 +512,6 @@
    "pmid": "8302603",
    "signor_id": "SIGNOR-37723",
    "sentence": "Previous work has shown that autophosphorylation of p190met enhances its enzymatic activity and that the major phosphorylation site is tyr1235, located in the catalytic domainonly the replacement of both tyr1234 and tyr1235 yielded a mutant which completely lost the ability to be activated by autophosphorylation"
-  },
-  {
-   "source": "MET",
-   "target": "STAT3",
-   "effect": "up-regulates activity",
-   "mechanism": "phosphorylation",
-   "cell": "",
-   "pmid": "30143645",
-   "signor_id": "SIGNOR-280041",
-   "sentence": "It has been reported that c-Met can activate STAT3 at the endosome and phosphorylated STAT3 induced by c-Met is colocalized with EEA1, an early endosome marker."
   }
  ],
  "opentargets": {
@@ -3426,18 +3426,6 @@
   },
   {
    "era": "2024_2026",
-   "pmid": "43088534",
-   "pmcid": "PMC13802463",
-   "year": "2026",
-   "title": "CCND2 Expression in Lung Adenocarcinoma and Lung Squamous Cell Carcinoma: Prognostic and Transcriptomic Associations in TCGA and GEO Cohorts.",
-   "open_access": true,
-   "abstract": "CCND2 has context-dependent roles in cancer, but its prognostic relevance in the major histological subtypes of non-small cell lung cancer remains uncertain. We evaluated CCND2 separately in lung adenocarcinoma (LUAD) and lung squamous cell carcinoma (LUSC) using The Cancer Genome Atlas (TCGA)data from OncoLnc and the Genomic Data Commons, together with three independent Gene Expression Omnibus (GEO) cohorts. Continuous-expression overall survival (OS) models were prespecified as the principal survival analyses. In matched tumor-normal pairs, CCND2 expression was lower in LUAD tumors ( p p = 0.054). In TCGA-LUAD, higher CCND2 expression was associated with a lower mortality hazard after clinical adjustment (HR per SD = 0.839, 95% CI 0.722-0.975, p = 0.022; 0.841 without the pack-years-recorded indicator), with similar estimates in detailed-stage, EGFR-adjusted, and purity-adjusted models. The LUSC association was nonsignificant (HR = 0.888, 95% CI 0.776-1.017, p = 0.085), and a formal histology interaction test was nonsignificant ( p = 0.235). Adding CCND2 to clinical models yielded only a small, uncertain gain in the C-index. External associations were heterogeneous and partly probe-dependent, and pooled estimates were nonsignificant in both histologies. Gene correlations were small, and pathway enrichments described bulk-tissue association patterns. CCND2 is an exploratory prognostic candidate in LUAD that requires further validation before clinical application.",
-   "genes": [
-    "STAT3"
-   ]
-  },
-  {
-   "era": "2024_2026",
    "pmid": "42719221",
    "pmcid": "PMC13555595",
    "year": "2026",
@@ -3798,6 +3786,18 @@
   },
   {
    "era": "2024_2026",
+   "pmid": "42614905",
+   "pmcid": "PMC13482950",
+   "year": "2026",
+   "title": "Prognostic and therapeutic importance of TROP-2 and MUC-1 in non-small cell lung cancer: A systematic review and meta-analysis.",
+   "open_access": true,
+   "abstract": "Non-small cell lung cancer (NSCLC) represents ~85% of all lung cancer and is a leading cause of cancer-related mortality worldwide. Trophoblast cell surface antigen-2 (TROP-2) and mucin-1 (MUC-1) have emerged as potential prognostic biomarkers and therapeutic targets. There are no reports of their combined impact as a biomarker in NSCLC. The present systematic review/meta-analysis aimed to evaluate the expression patterns and prognostic implications of TROP-2 and MUC-1 in NSCLC. Following Preferred Reporting Items for Systematic Reviews and Meta-Analyses guidelines and the Population, Intervention, Comparison, and Outcome framework, 1,297 publications between 2019 and 2024 were systematically retrieved from PubMed, Scopus and EMBASE databases. A total of 12 studies (three for TROP-2 and nine for MUC-1) met the inclusion criteria and five (two for TROP-2 and three for MUC-1) were finally included in the final meta-analysis using fixed-effect models involving 1,159 patients. High TROP-2 [hazard ratio (HR) 1.43, 95% confidence interval (CI): 1.15-1.79; P=0.002] and MUC-1 (HR 2.25; 95% CI: 1.57-3.23, P<0.0001) were consistently overexpressed in NSCLC patient tissues. An exploratory pooled analysis of both biomarker groups demonstrated a significant association with poor clinical outcomes and short survival (HR 1.62; 95% CI: 1.34-1.96; P<0.00001), though this should not be interpreted as evidence of a true dual-biomarker effect. Mechanistically, both markers promote cancer cell proliferation, epithelial-mesenchymal transition, immune evasion and treatment resistance. In conclusion, TROP-2 and MUC-1 are valuable prognostic biomarkers in NSCLC. Their overexpression correlates with poor survival, supporting the development of targeted therapies in NSCLC.",
+   "genes": [
+    "STAT3"
+   ]
+  },
+  {
+   "era": "2024_2026",
    "pmid": "42905309",
    "pmcid": "PMC13687518",
    "year": "2026",
@@ -4131,19 +4131,6 @@
    "genes": [
     "MET",
     "STAT3"
-   ]
-  },
-  {
-   "era": "2019_2023",
-   "pmid": "37818081",
-   "pmcid": "PMC10560951",
-   "year": "2023",
-   "title": "SLC17A9 as a prognostic biomarker correlated with immune infiltrates in human non-small cell lung cancer.",
-   "open_access": false,
-   "abstract": "The vesicular nucleotide transporter (SLC17A9) has been overexpressed in various cancers. Nonetheless, little is known about its influence on non-small cell lung cancer (NSCLC), including human lung adenocarcinoma (LUAD) and lung squamous cell carcinoma (LUSC). Integrative bioinformatics analysis was performed to investigate the prognostic significance and underlying mechanisms of SLC17A9 in patients with NSCLC. Here, we found that SLC17A9 up-regulation was significantly correlated with overall survival in LUAD and LUSC ( P P + T cells, M1 macrophages, and T cell exhaustion checkpoints such as PD-1, CTLA4, and LAG3 in LUAD. Moreover, Real-time PCR, MTS assay, EdU assay, ATP production assays and cell cycle analysis were performed to validate SLC17A9 knockdown in LUAD cells. SLC17A9 knockdown significantly inhibited cell proliferation and ATP levels by affecting P2X1, Cytochrome C, and STAT3 expression in lung cancer cells. In conclusion, the present study suggested that SLC17A9 could potentially serve as a prognostic biomarker and correlated with immune infiltrates in LUAD and LUSC.",
-   "genes": [
-    "NRP1",
-    "SDC1"
    ]
   },
   {
@@ -4811,6 +4798,18 @@
   },
   {
    "era": "2019_2023",
+   "pmid": "37089135",
+   "pmcid": "PMC10115202",
+   "year": "2023",
+   "title": "Investigation of Diagnostic and Prognostic Value of CLEC4M of Non-Small Cell Lung Carcinoma Associated with Immune Microenvironment.",
+   "open_access": true,
+   "abstract": "Purpose C-type lectin domain family 4 member M (CLEC4M) has been found to be involved in the occurrence and development of cancer, but its role in NSCLC remains to be fully explored. Our work aims to evaluate the diagnostic and prognostic value of CLEC4M in NSCLC and to investigate the underlying mechanisms of CLEC4M in the immune microenvironment of NSCLC. Methods Integrating publicly accessible data and clinical tissue samples to verify the expression of CLEC4M in NSCLC. The diagnostic value of CLEC4M was determined by receiver operating characteristic (ROC) curve. Kaplan-Meier survival analysis, nomogram plot, univariate and multivariate Cox regression models were performed to evaluate the prognostic impact of CLEC4M on NSCLC patients. The correlation between CLEC4M and tumor immune infiltration was estimated using TIMER and UALCAN databases. Functional assessments including GO, KEGG pathway and GSEA analyses were implemented to illustrate the potential mechanisms of CLEC4M in NSCLC. Results CLEC4M was significantly downregulated in NSCLC tissue, as confirmed by immunohistochemistry of clinical tissues. The high AUC value of ROC curves demonstrated the diagnostic accuracy of CLEC4M in NSCLC. Additionally, low CLEC4M expression was associated with poor survival in NSCLC patients. Furthermore, CLEC4M was found to be significantly associated with tumor immune infiltration, and CLEC4M may be involved in immune activation and proliferation inhibition through the functional assessment, suggesting that CLEC4M may be a therapeutic target for NSCLC patients. Conclusion Our findings reveal CLEC4M is significantly downregulated in NSCLC tissues, and illustrate the diagnostic and prognostic value of CLEC4M in NSCLC, as well as its potential serve as an immune-related therapeutic target.",
+   "genes": [
+    "NRP1"
+   ]
+  },
+  {
+   "era": "2019_2023",
    "pmid": "37852974",
    "pmcid": "PMC10584983",
    "year": "2023",
@@ -4831,18 +4830,6 @@
    "abstract": "Lung squamous cell carcinoma (LUSC), a type of non-small cell lung carcinoma, has a poor therapeutic response, high relapse rate and poor prognosis. The present study was designed to reveal the key long non‑coding RNAs (lncRNAs) associated with the prognosis of LUSC. The lncRNA expression profiles of LUSC and adjacent samples were downloaded from The Cancer Genome Atlas database. Based on the edgeR and DEseq packages, the differentially expressed lncRNAs (DELs) between LUSC and adjacent samples were obtained and the intersecting DELs were regarded as significant DELs. Subsequently, a prognostic risk model was established using Cox regression analysis and its classification effect was detected by survival analysis. Using survival analysis, the effect of the prognostic risk model was assessed in the validation set and other types of cancer. Finally, the co‑expression genes of key lncRNAs were screened using the Multi‑Experiment Matrix tool and the STRING database, and their functions were predicted via enrichment analysis using the Database for Annotation, Visualization and Integrated Discovery tool. A total of 2,041 significant DELs between LUSC and adjacent samples were screened. The prognostic risk model consisting of RP5‑821D11.7, APCDD1L‑AS1 and RP11‑277P12.9 was established, which had a good classification effect. Cox multivariate regression analysis demonstrated that risk score may serve as an independent prognostic factor. Furthermore, certain co‑expression genes of RP5‑821D11.7 (including proliferating cell nuclear antigen), APCDD1L‑AS1 (including semaphorin 5A, semaphorin 6D, ADAMTS like 1, ADAM metallopeptidase with thrombospondin type 1 motif 6, slit guidance ligand 3, and tenascin C) and RP11‑277P12.9 (including Wnt family member 2B) were identified. Additionally, 'positive regulation of cell migration' and 'proteinaceous extracellular matrix' were enriched. In conclusion, the expression levels of the lncRNAs RP5‑821D11.7, APCDD1L‑AS1 and RP11‑277P12.9 may affect the prognosis of LUSC.",
    "genes": [
     "FN1"
-   ]
-  },
-  {
-   "era": "pre_2019",
-   "pmid": "26407999",
-   "pmcid": "PMC4582832",
-   "year": "2015",
-   "title": "Loss of the endothelial glycocalyx is associated with increased E-selectin mediated adhesion of lung tumour cells to the brain microvascular endothelium.",
-   "open_access": true,
-   "abstract": "Background Arrest of metastasising lung cancer cells to the brain microvasculature maybe mediated by interactions between ligands on circulating tumour cells and endothelial E-selectin adhesion molecules; a process likely to be regulated by the endothelial glycocalyx. Using human cerebral microvascular endothelial cells and non-small cell lung cancer (NSCLC) cell lines, we describe how factors secreted by NSCLC cells i.e. cystatin C, cathepsin L, insulin-like growth factor-binding protein 7 (IGFBP7), vascular endothelial growth factor (VEGF) and tumour necrosis factor-alpha (TNF-α), damage the glycocalyx and enhance initial contacts between lung tumour and cerebral endothelial cells. Methods Endothelial cells were treated with tumour secreted-proteins or lung tumour conditioned medium (CM). Surface levels of E-selectin were quantified by ELISA. Adhesion of A549 and SK-MES-1 cells was examined under flow conditions (1 dyne/cm(2)). Alterations in the endothelial glycocalyx were quantified by binding of fluorescein isothiocyanate-linked wheat germ agglutinin (WGA-FITC). Results A549 and SK-MES-1 CM and secreted-proteins significantly enhanced endothelial surface E-selectin levels after 30 min and 4 h and tumour cell adhesion after 30 min, 4 and 24 h. Both coincided with significant glycocalyx degradation; A549 and SK-MES-1 CM removing 55 ± 12 % and 58 ± 18.7 % of WGA-FITC binding, respectively. Inhibition of E-selectin binding by monoclonal anti-E-selectin antibody completely attenuated tumour cell adhesion. Conclusion These data suggest that metastasising lung cancer cells facilitate their own adhesion to the brain endothelium by secreting factors that damage the endothelial glycocalyx, resulting in exposure of the previously shielded adhesion molecules and engagement of the E-selectin-mediated adhesion axis.",
-   "genes": [
-    "SDC1"
    ]
   },
   {
@@ -5050,6 +5037,18 @@
    ]
   },
   {
+   "era": "pre_2019",
+   "pmid": "26456960",
+   "pmcid": null,
+   "year": "2016",
+   "title": "Recurrence of squamous cell lung carcinoma is associated with the co-presence of reactive lesions in tumor-adjacent bronchial epithelium.",
+   "open_access": false,
+   "abstract": "Recurrences occur in 30 % of lung cancer patients after radical therapy; however, known prognostic factors are not always effective. In this study, we investigated whether the frequency of squamous non-small cell lung cancer (NSCLC) recurrence depends on the presence of reactive lesions in tumor-adjacent bronchial epithelium. Specimens of adjacent lung tissue from 104 patients with squamous NSCLC were used for the determination of basal cell hyperplasia (BCH) and squamous metaplasia (SM) and for the analysis of the expression of Ki-67, p53, Bcl-2, and CD138. We found that recurrence was observed in 36.7 % of patients with BCH combined with SM (BCH + SM+) in the same bronchus, compared with 1.8 % in patients with isolated BCH (BCH + SM-; odds ratio (OR) 31.26, 95 % confidence interval (CI) 3.77-258.60; p = 0.00002). The percentage of Ki-67-positive cells was significantly higher in BCH + SM+ than in BCH + SM- (34.9 vs. 18.3 %; effect size 2.86, 95 % CI 2.23-3.47; p = 0.003). P53 expression was also more significant in BCH + SM+ than in BCH + SM- (14.4 vs. 9.6 %; effect size 1.22, 95 % CI 0.69-1.76; p = 0.0008). In contrast, CD138 expression was lower in BCH + SM+ than in BCH + SM- (21.8 vs. 38.5 %; effect size -6.26, 95 % CI -7.31 to -5.22; p = 0.003). Based on our results, we concluded that the co-presence of reactive bronchial lesions is associated with the development of recurrent squamous NSCLC and may be a negative prognostic indicator. In addition, significant differences in Ki-67, p53, and CD138 expression exist between isolated BCH and BCH combined with SM that probably reflect part of biological differences, which could relate to the mechanism of lung cancer recurrence.",
+   "genes": [
+    "SDC1"
+   ]
+  },
+  {
    "era": "2019_2023",
    "pmid": "37969361",
    "pmcid": "PMC10643965",
@@ -5071,6 +5070,18 @@
    "abstract": "Purpose To determine if inhibiting neuropilin-1 (NRP-1) affects the radiosensitivity of NSCLC cells through a vascular endothelial growth factor receptor 2 (VEGFR2)-independent pathway, and to assess the underlying mechanisms. Methods The expression of VEGFR2, NRP-1, related signaling molecules, abelson murine leukemia viral oncogene homolog 1 (ABL-1), and RAD51 were determined by RT-PCR and Western blotting, respectively. Radiosensitivity was assessed using the colony-forming assay, and the cell apoptosis were analyzed by flow cytometry. Results We selected two cell lines with high expression levels of VEGFR2, including Calu-1 cells that have high NRP-1 expression, and H358 cells that have low NRP-1 expression. Upon inhibition of p-VEGFR2 by apatinib in Calu-1 cells, the expression of NRP-1 protein and other related proteins in the pathway was still high. Upon NRP-1 siRNA treatment, the expression of both NRP-1 and RAD51 decreased (p Conclusions We demonstrated that when VEGFR2 was inhibited, NRP-1 appeared to regulate RAD51 expression through the VEGFR2-independent ABL-1 pathway, consequently regulating radiation sensitivity. In addition, the combined inhibition of VEGFR2 and NRP-1 appears to sensitize cancer cells to radiation.",
    "genes": [
     "NRP1"
+   ]
+  },
+  {
+   "era": "2019_2023",
+   "pmid": "37818081",
+   "pmcid": "PMC10560951",
+   "year": "2023",
+   "title": "SLC17A9 as a prognostic biomarker correlated with immune infiltrates in human non-small cell lung cancer.",
+   "open_access": false,
+   "abstract": "The vesicular nucleotide transporter (SLC17A9) has been overexpressed in various cancers. Nonetheless, little is known about its influence on non-small cell lung cancer (NSCLC), including human lung adenocarcinoma (LUAD) and lung squamous cell carcinoma (LUSC). Integrative bioinformatics analysis was performed to investigate the prognostic significance and underlying mechanisms of SLC17A9 in patients with NSCLC. Here, we found that SLC17A9 up-regulation was significantly correlated with overall survival in LUAD and LUSC ( P P + T cells, M1 macrophages, and T cell exhaustion checkpoints such as PD-1, CTLA4, and LAG3 in LUAD. Moreover, Real-time PCR, MTS assay, EdU assay, ATP production assays and cell cycle analysis were performed to validate SLC17A9 knockdown in LUAD cells. SLC17A9 knockdown significantly inhibited cell proliferation and ATP levels by affecting P2X1, Cytochrome C, and STAT3 expression in lung cancer cells. In conclusion, the present study suggested that SLC17A9 could potentially serve as a prognostic biomarker and correlated with immune infiltrates in LUAD and LUSC.",
+   "genes": [
+    "SDC1"
    ]
   },
   {

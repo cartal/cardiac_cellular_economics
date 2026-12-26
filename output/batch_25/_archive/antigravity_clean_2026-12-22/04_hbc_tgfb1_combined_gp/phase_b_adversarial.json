@@ -1,0 +1,236 @@
+{
+ "adversarial_challenges": [
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "A live ClinicalTrials.gov v2 sweep of this indication returns a breast cancer trial of the TGF-β trap bintrafusp alfa that was halted on new sponsor safety data, not on accrual alone. No Phase A claim cites it. The programme proposes a macrophage TGFB1 to fibroblast axis as a therapeutic target, but the only clinical agents that neutralise this ligand in breast cancer have been stopped for safety and for sponsor withdrawal, and the registry gives no fibroblast or stromal readout at all, so therapeutic framing of the axis rests on no clinical evidence.",
+   "severity": "MAJOR",
+   "source_id": "NCT04296942",
+   "verbatim_quote": "the study was stopped due to new safety data from the company for M7824 and slow accrual",
+   "source_passage": "NCT04296942 TERMINATED. Title: A Phase 1b Trial of Sequential Combinations of BN-Brachyury, Entinostat, Ado-trastuzuamb Emtansine and M7824 in Advanced Stage Breast Cancer (BrEAsT). Why stopped: One participant was accrued, and the study was stopped due to new safety data from the company for M7824 and slow accrual. Enrollment: 1 (actual).",
+   "suggested_revision": "State the hypothesis as descriptive niche biology, not as a tractable target. If a therapeutic claim is retained, it must be tested with a stroma-directed readout (myCAF fraction, collagen alignment, αSMA by imaging mass cytometry) in a trial that doses intermittently, since every completed systemic TGF-β blockade trial in breast cancer so far reports either a safety stop or a sponsor stop.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_014",
+     "target_source_id": "PMID:36568239",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The claim reports only that the TNBC cohort missed its primary endpoint and was well tolerated, and omits that a sibling breast cancer trial of the same molecule was terminated on new safety data from the sponsor."
+    },
+    {
+     "target_claim_id": "deep_causal_012",
+     "target_source_id": "NCT04489940",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The single registry claim treats the HMGA2 trial as the clinical precedent for this axis; the wider registry shows a safety termination and a programme-level discontinuation that the claim does not mention."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "The full text of the trial publication that Phase A cites as the clinical precedent reports an objective response rate of 9.1%, median progression-free survival of 1.3 months and one treatment-related death. Phase A quoted only the sentence that the drug was well tolerated, which is the authors' summary framing and not the safety table. A programme that nominates TGFB1 and its receptors as the actionable edge of this niche inherits a mortality signal and an essentially null efficacy signal.",
+   "severity": "MAJOR",
+   "source_id": "PMID:36568239",
+   "verbatim_quote": "There was 1 treatment-related death (dyspnea, hemolysis, and thrombocytopenia in a patient with extensive disease at trial entry).",
+   "source_passage": "f May 15, 2020, a total of 33 patients had received bintrafusp alfa, for a median of 6.0 (range, 2.0-48.1) weeks. The objective response rate was 9.1% (95% CI, 1.9%-24.3%) by IRC and investigator assessment. The median progression-free survival per IRC was 1.3 (95% CI, 1.2-1.4) months, and median overall survival was 7.7 (95% CI, 2.1-10.9) months. Twenty-five patients (75.8%) experienced treatment-related adverse events (TRAEs). Grade 3 TRAEs occurred in 5 patients (15.2%); no patients had a grade 4 TRAE. There was 1 treatment-related death (dyspnea, hemolysis, and thrombocytopenia in a patient with extensive disease at trial entry). Responses occurred independently of PD-L1 expression, and tumor RNAseq data identified HMGA2 as a potential biomarker of response.",
+   "suggested_revision": "Rewrite the clinical section of the hypothesis so that the bintrafusp alfa cohort is recorded as a negative efficacy result with a fatal treatment-related event, and separate the question of whether the macrophage to fibroblast edge exists from the question of whether blocking it helps patients.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_014",
+     "target_source_id": "PMID:36568239",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "Quoting \"well tolerated\" from the discussion while the results report a treatment-related death and 75.8% treatment-related adverse events understates the safety burden of ligand-level TGF-β blockade."
+    }
+   ]
+  },
+  {
+   "category": "clinical_failure_or_safety",
+   "description": "Phase A records only animal cardiac toxicity for the receptor arm (galunisertib). The ligand-neutralising arm carries a separate, histologically confirmed class effect in patients: cutaneous keratoacanthomas and squamous cell carcinoma under the anti-TGF-β antibody fresolimumab. The same lesions recur in the breast cohort of bintrafusp alfa, so this is a class liability of blocking the very ligand the programme nominates, and it is a pro-neoplastic effect in epithelium, which is the opposite of the tumour-restraining role the programme implicitly assigns to the pathway.",
+   "severity": "MINOR",
+   "source_id": "PMID:25579378",
+   "verbatim_quote": "Based on central review, four patients developed lesions with histological characteristics of keratoacanthomas, and of these patients, a single case of well-differentiated squamous cell carcinoma was also found.",
+   "source_passage": "Skin biopsies (n = 24) were collected and analyzed from patients (n = 5) with treatment-emergent, cutaneous lesions arising during a phase 1 study of multiple doses of fresolimumab in patients (n = 29) with melanoma or renal cell carcinoma. Blinded, independent histological review and measurements of Ki-67, p53, and HPV integration were performed. Based on central review, four patients developed lesions with histological characteristics of keratoacanthomas, and of these patients, a single case of well-differentiated squamous cell carcinoma was also found.",
+   "suggested_revision": "Add epithelial neoplasia as an expected on-target consequence of ligand-level TGF-β neutralisation to the safety section, and restrict any therapeutic reading of the programme to receptor- or integrin-level interventions that can be confined to the stromal compartment.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_011",
+     "target_source_id": "PMID:26309397",
+     "weakness_type": "clinical_safety_blind_spot",
+     "critique_summary": "The safety precedent is drawn from animal cardiac toxicity in a secondary review only; the human cutaneous neoplasia seen with TGF-β neutralisation is a documented patient-level liability that the claim does not cover."
+    },
+    {
+     "target_claim_id": "deep_lit_013",
+     "target_source_id": "PMID:26309397",
+     "weakness_type": "secondary_source_for_safety",
+     "critique_summary": "A development review is used in place of primary trial safety data, so the human toxicity profile of the pathway is represented only at second hand."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand",
+   "description": "The programme reads a macrophage TGFB1 sender from transcript abundance, but functional TGF-β1 in the tumour microenvironment is dominated by a cell type that is absent from the Xenium panel and from every Phase A claim: platelets, which present latent TGF-β on GARP rather than secreting it. Phase A's own protein evidence agrees, since the Human Protein Atlas places enhanced TGFB1 single-cell signal in platelets, yet that observation was used only as a missing-corroboration note and never as a competing source. Transcript-level attribution of the ligand to macrophages therefore does not establish who delivers active ligand to the fibroblast.",
+   "severity": "MAJOR",
+   "source_id": "PMID:28763790",
+   "verbatim_quote": "we found that platelets are the dominant source of functional TGFβ systemically as well as in the tumor microenvironment through constitutive expression of the TGFβ-docking receptor glycoprotein A repetitions predominant (GARP) rather than secretion of TGFβ per se",
+   "source_passage": "Cancer-associated thrombocytosis has long been linked to poor clinical outcome, but the underlying mechanism is enigmatic. We hypothesized that platelets promote malignancy and resistance to therapy by dampening host immunity. We show that genetic targeting of platelets enhances adoptive T cell therapy of cancer. An unbiased biochemical and structural biology approach established transforming growth factor β (TGFβ) and lactate as major platelet-derived soluble factors to obliterate CD4 + and CD8 + T cell functions. Moreover, we found that platelets are the dominant source of functional TGFβ systemically as well as in the tumor microenvironment through constitutive expression of the TGFβ-docking receptor glycoprotein A repetitions predominant (GARP) rather than secretion of TGFβ per se.",
+   "suggested_revision": "Require an activity-level, not transcript-level, test of the sender: LAP or active TGF-β1 immunostaining with macrophage, platelet and tumour-cell markers in the same section, plus pSMAD2 in neighbouring fibroblasts, and a GARP (LRRC32) and integrin αvβ8 channel so that latent-ligand presentation by non-macrophage cells is measured rather than assumed away.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_001",
+     "target_source_id": "PMID:39846260",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "Proximity of SPP1+ macrophages to ecmCAFs plus higher TGFB1 transcripts does not exclude platelet- or tumour-presented latent ligand as the functional source at the same location."
+    },
+    {
+     "target_claim_id": "deep_causal_002",
+     "target_source_id": "PMID:39846260",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "The abstract reports TGFB1, IL1B and SPP1 rising together under hypoxia, so no single-ligand attribution is possible, and no latent-ligand activation step is measured."
+    },
+    {
+     "target_claim_id": "deep_orth_008",
+     "target_source_id": "HPA:ENSG00000105329",
+     "weakness_type": "evidence_of_competing_source",
+     "critique_summary": "The platelet-enhanced TGFB1 signal is recorded as absent macrophage corroboration, but it is positive evidence for a competing and functionally dominant source."
+    }
+   ]
+  },
+  {
+   "category": "cellular_attribution",
+   "description": "The strongest perturbation claim in Phase A comes from a study whose own causal variable is tumour-cell osteopontin, not macrophage TGFB1. The perturbation performed was Spp1 knockout in 4T1 tumour cells; macrophage enrichment and TGFβ1 secretion are downstream intermediates inferred from that upstream manipulation, and a second macrophage subset acts through CCL5 in the same model. Macrophage TGFB1 is therefore collinear with tumour OPN and with CCL5-mediated recruitment, and no experiment in the paper removes TGFB1 from macrophages specifically.",
+   "severity": "MAJOR",
+   "source_id": "PMID:40217301",
+   "verbatim_quote": "tumor-derived OPN predominantly drives the enrichment of TAMs in TNBC. Among them, Ly6C+CD206−/low TAMs secrete CCL5 to chemotaxis CAFS, while Ly6C−CD206high TAMs secrete TGFβ1 to activate CAFs",
+   "source_passage": "In this study, using 4T1WT and 4T1Spp1-KO cell lines along with corresponding mouse models, we demonstrated that tumor-derived OPN predominantly drives the enrichment of TAMs in TNBC. Among them, Ly6C+CD206−/low TAMs secrete CCL5 to chemotaxis CAFS, while Ly6C−CD206high TAMs secrete TGFβ1 to activate CAFs. Therefore, OPN indirectly promotes TNBC fibrosis through the cooperation of these two TAM subsets. Our findings offer a mechanistic insight into the regulation of TNBC fibrosis by OPN, which holds significant implications for mitigating tumor fibrosis and enhancing the efficacy of tumor immunotherapy and chemotherapy.",
+   "suggested_revision": "Demand a macrophage-conditional Tgfb1 deletion (for example Lyz2-Cre Tgfb1 flox) with myCAF fraction and collagen alignment as endpoints, in a tumour model with intact Spp1, so that the sender edge is tested without the upstream tumour-cell variable, and in human tissue rather than 4T1 alone.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_001",
+     "target_source_id": "PMID:40217301",
+     "weakness_type": "uncontrolled_upstream_collinearity",
+     "critique_summary": "The claim presents a macrophage to fibroblast perturbation, but the manipulation was of tumour-cell Spp1 upstream of both TAM subsets, so macrophage TGFB1 is not isolated from CCL5 or from the tumour-derived upstream signal."
+    },
+    {
+     "target_claim_id": "deep_lit_002",
+     "target_source_id": "PMID:40217301",
+     "weakness_type": "mouse_model_to_human_gap",
+     "critique_summary": "The co-culture blockade is murine 4T1 and reads αSMA, Fsp1 and Pdpn only; no fibroblast receptor is identified, so the receiver half of the programme's receptor list is untested here."
+    }
+   ]
+  },
+  {
+   "category": "competing_ligand",
+   "description": "Where a myeloid-to-fibroblast effect has been dissected experimentally in mammary carcinoma, the mediators that activate fibroblast migration were CXCL11, CXCL15, FGF2, IGF-I, IL1Ra, Resistin and Shh, with CXCL11 and FGF2 strongest, not TGF-β1. The same body of work perturbs TGF-β reception by myeloid cells rather than TGF-β1 production by them, which is the direction Phase A's myeloid claims actually test. The myeloid-to-fibroblast edge in this tissue is thus populated by competing ligands outside the programme.",
+   "severity": "MAJOR",
+   "source_id": "PMID:25629162",
+   "verbatim_quote": "We have identified several CD11b+Gr1+ cell secreted proteins that activate fibroblast migration, including CXCL11, CXCL15, FGF2, IGF-I, IL1Ra, Resistin, and Shh.",
+   "source_passage": "to promote tumor progression by a wide spectrum of effects that suppress the anti-tumor immune response. In addition to immunosuppression, CD11b+Gr1+ cells promote metastasis by mechanisms that are currently unknown. CD11b+Gr1+ cells localize near fibroblasts, which remodel the ECM and leave tracks for collective cell migration of carcinoma cells. In this study we discovered that CD11b+Gr1+ cells promote invasion of mammary carcinoma cells by increasing fibroblast migration. This effect was directed by secreted factors derived from CD11b+Gr1+ cells. We have identified several CD11b+Gr1+ cell secreted proteins that activate fibroblast migration, including CXCL11, CXCL15, FGF2, IGF-I, IL1Ra, Resistin, and Shh.",
+   "suggested_revision": "Benchmark the programme against a competing-ligand null model: score CXCL11, FGF2, IGF1 and SHH ligand-receptor edges from the same myeloid cells to the same fibroblasts in the Xenium section and show that the TGFB1 edge survives, rather than reporting the TGFB1 edge alone.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_005",
+     "target_source_id": "PMID:23856251",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "The source says myeloid cell-derived TGF-β, and myeloid in these mammary models includes CD11b+Gr1+ cells whose fibroblast-activating secretome is dominated by other factors, so the sender is neither resolved to macrophages nor shown to act through TGFB1."
+    },
+    {
+     "target_claim_id": "deep_causal_006",
+     "target_source_id": "PMID:23856251",
+     "weakness_type": "observational_misattribution_of_sender",
+     "critique_summary": "Same abstract-only source reused for the causal path; the LOX readout is downstream of many myeloid factors and the claim is tagged as support without resolving the cell type."
+    },
+    {
+     "target_claim_id": "deep_causal_007",
+     "target_source_id": "PMID:32312837",
+     "weakness_type": "opposite_direction",
+     "critique_summary": "That claim shows myeloid TGFβ reception lowering fibroblast TGFβ signalling with proximity, which is the reverse sign and the reverse direction of the programme's edge; it was correctly marked against the mechanism and should be weighted as such."
+    }
+   ]
+  },
+  {
+   "category": "spatial_contradiction",
+   "description": "The one human breast study in the Phase A set that actually ran spatially resolved ligand-receptor inference found the TGF-β edge into fibroblasts running from tumour cells through TGFB2 to TGFBR2 at the invasive margin, not from macrophages through TGFB1. Phase A cites the same figure three times, once as receiver-side support, once as co-location support and once as counter-evidence, so the atlas is being read in both directions at once. In the niche where the programme places its signal, the published spatial inference names a different sender and a different isoform.",
+   "severity": "MAJOR",
+   "source_id": "PMID:38561380",
+   "verbatim_quote": "tumor cells at the invasive margin, communicated with Detox-iCAF through the TGFβ2/TGFBR2 ligand-receptor pair",
+   "source_passage": "tial Ligand-Receptor analysis using the SpaTalk method76. We identified TGFBR2 among the top-10 receptors expressed by Detox-iCAF which can drive key interactions with cancer cells, consistent with the functional assays shown above and recent data showing that the TGFβ2/TGFBR2 axis acts in the emergence of LRRC15+ ECM-myCAF in PDAC mouse models42. Importantly, tumor cells at the invasive margin, communicated with Detox-iCAF through the TGFβ2/TGFBR2 ligand-receptor pair (Fig. 6E).",
+   "suggested_revision": "Re-run the programme's spatial inference with TGFB2 and TGFB3 as competing ligands and tumour cells as a competing sender in the same Xenium section, and report the macrophage TGFB1 to fibroblast edge only as the margin by which it exceeds the tumour TGFB2 edge. If the panel lacks TGFB2, record that as a panel-induced detection bias in favour of the hypothesis.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_lit_003",
+     "target_source_id": "PMID:38561380",
+     "weakness_type": "evidence_of_competing_ligand",
+     "critique_summary": "Cited as receiver-side support for the programme although the ligand shown in the same study is TGFB2 from cancer cells; the claim's own text concedes this yet it is tagged as support."
+    },
+    {
+     "target_claim_id": "deep_orth_002",
+     "target_source_id": "PMID:38561380",
+     "weakness_type": "co_location_is_not_signalling",
+     "critique_summary": "Enrichment of SPP1+ and TREM2+ macrophages in myCAF territories is spatial co-occurrence; the study's own ligand-receptor call in those territories does not route through macrophage TGFB1."
+    },
+    {
+     "target_claim_id": "deep_lit_004",
+     "target_source_id": "PMID:41501529",
+     "weakness_type": "circular_computational_inference",
+     "critique_summary": "The quoted result is that inferred TGFB1 signal recapitulates receptor expression domains, which is close to tautological for a method scored on receptor expression, and no sender cell type is attributed."
+    }
+   ]
+  },
+  {
+   "category": "functional_contradiction",
+   "description": "Genetic evidence in mammary carcinoma runs against the sign the programme assigns to the receiver arm. Deleting a single Tgfbr2 allele in fibroblasts produced earlier tumour formation, increased stromal cell accumulation and more lung metastasis, that is, fibroblast TGF-β reception restrains rather than drives malignant progression, and the escape mechanism ran through CXCL12 and CCL2. Together with the human CAF data in which TGFBR2 knockdown increased cancer cell growth and higher CAF TGFBR2 predicted better recurrence-free survival, the fibroblast receiver edge is of uncertain, and in these models opposite, sign for tumour phenotype.",
+   "severity": "MAJOR",
+   "source_id": "PMID:21374085",
+   "verbatim_quote": "Tgfbr2(hetFspKO) fibroblasts did not significantly increase tumor growth, but enhanced lung metastasis in PyVmT transgenic mice and in co-transplantation studies with PyVmT mammary carcinoma cells",
+   "source_passage": "tFspKO) mice) resulted in earlier tumor formation and increased stromal cell accumulation. In contrast to previous studies of Tgbr2(FspKO) fibroblasts, Tgfbr2(hetFspKO) fibroblasts did not significantly increase tumor growth, but enhanced lung metastasis in PyVmT transgenic mice and in co-transplantation studies with PyVmT mammary carcinoma cells. Furthermore, Tgfbr2(hetFspKO) fibroblasts enhanced mammary carcinoma cell invasiveness associated with expression of inflammatory cytokines including CXCL12 and CCL2.",
+   "suggested_revision": "Separate the two claims the programme currently conflates: that macrophage TGFB1 induces a myofibroblastic state, and that this state is tumour-promoting. Test the second directly with fibroblast-restricted Tgfbr2 gain and loss of function in the same model, reading tumour and metastatic burden, and state the sign of the clinical association explicitly rather than assuming it is pro-tumour.",
+   "targeted_weak_claims": [
+    {
+     "target_claim_id": "deep_causal_010",
+     "target_source_id": "PMID:33298926",
+     "weakness_type": "opposite_direction",
+     "critique_summary": "Systemic TGFβ blockade reducing αSMA+ CAFs shows fibroblast dependence on the ligand, but does not show that the resulting state is tumour-promoting; fibroblast-restricted Tgfbr2 loss moves tumour phenotype the other way."
+    },
+    {
+     "target_claim_id": "deep_lit_010",
+     "target_source_id": "PMID:24336330",
+     "weakness_type": "opposite_direction",
+     "critique_summary": "Correctly marked against the mechanism, but its weight is understated: it is human CAF data with a survival correlation in the tumour-restraining direction and it converges with the mouse genetics here."
+    }
+   ]
+  }
+ ],
+ "direction_corrections": {
+  "deep_lit_003": "The claim's own text states that the ligand tested was TGFβ2 in a cancer-cell context rather than macrophage TGFB1, and the same finding from the same paper is marked as counter-evidence in phase_a_causal.json (deep_causal_003), so it should not count as support for the specified sender.",
+  "deep_causal_009": "Marked as support although its own text reports exogenous TGF-β1 added to fibroblasts and amplification by endoglin, a co-receptor outside the programme's receptor list, with no macrophage sender tested; the literature worker marked the same paper as counter-evidence (deep_lit_012).",
+  "deep_causal_018": "Marked as support although its own text reports that TGFB1 and twenty of the programme's receptors have no clinical candidate in this indication, which is an absence of clinical precedence rather than evidence for the mechanism."
+ },
+ "status": "complete",
+ "agent_audit_trail": {
+  "agent_role": "adversarial_cross_examiner",
+  "conversation_id": "04_hbc_tgfb1_combined_gp_B",
+  "delegation_contract": "scripts/batch_25/WORKER_CONTRACT.md#b-adversarial-cross-examiner",
+  "queries_executed": [
+   "ClinicalTrials.gov v2 live: query.term=galunisertib|fresolimumab|bintrafusp|vactosertib|NIS793|SAR439459|TGF-beta, cond=breast cancer, filter.overallStatus=TERMINATED|WITHDRAWN|SUSPENDED",
+   "ClinicalTrials.gov v2 record fetch: NCT04296942, NCT03579472, NCT02538471",
+   "Europe PMC: fresolimumab AND breast cancer; TITLE:\"fresolimumab\"; keratoacanthoma AND \"TGF-beta\" AND trial",
+   "passages.py search: latent TGF-beta activation integrin alphavbeta6 epithelial",
+   "passages.py search: platelets major source of TGF-beta1",
+   "passages.py search: fibroblast TGFBR2 deletion promotes mammary carcinoma",
+   "passages.py search: macrophages do not express TGFB1 breast",
+   "passages.py search: myCAF localised adjacent to tumour cells not immune cells spatial breast",
+   "passages.py search: TGFB1 expression highest in epithelial tumour cells breast single cell",
+   "passages.py search: targeted panel transcript detection limitation spatial imputation false positive ligand receptor",
+   "passages.py search: grade 5 treatment-related adverse events bleeding thrombocytopenia",
+   "passages.py search: keratoacanthomas histological characteristics central review",
+   "passages.py search: tumour stromal cells produced significantly more TGF-beta1",
+   "passages.py add: PMID 25579378, 28763790, 21374085, 42018154"
+  ],
+  "era_strata": {
+   "2024_2026": 2,
+   "2019_2023": 1,
+   "pre_2019": 4,
+   "registry_live": 1
+  },
+  "claims_returned": 8,
+  "claims_rejected_by_self": 3,
+  "notes": "Eight challenges, each quote verified as a byte-for-byte substring of its passage by script. Two come from a live ClinicalTrials.gov v2 sweep that the prefetch digest did not contain: NCT04296942, stopped on new sponsor safety data for bintrafusp alfa, and NCT03579472, stopped because the sponsor dropped the molecule after 38 patients; NCT02538471 (galunisertib plus radiotherapy in metastatic breast cancer, terminated at 3 patients) is named in the audit trail only, since it was stopped for accrual and carries no readout. No live trial of any programme gene was found that tests a stromal or fibroblast endpoint in breast cancer, so there is no clinical evidence either way on the axis itself. Rejected by self: a hyperprogression report under tumour-intrinsic TGFβ blockade in small cell lung cancer (PMID:42018154) as out of indication; a 1999 human breast culture study showing tumour stromal cells secrete more TGF-β1 than normal stroma (PMID:10375614) as duplicative of Phase A's autocrine counter-evidence; and an αvβ6 latent-activation statement from a review (PMID:33823905) as a secondary source. Not escalated to CRITICAL: nothing retrieved refutes the existence of a macrophage TGFB1 to fibroblast edge; the opposite-sign genetics and the competing-sender spatial inference undermine its specificity and its assumed tumour-promoting sign rather than disproving it. The prior-recovery registry claims deep_causal_013 and deep_causal_014 are tagged as support with PRIOR_RECOVERY flags; their own text concedes they are not independent evidence and that 21 of 32 OmniPath edges are unsigned, but that is absence of sign rather than a contradicted direction, so they are left out of direction_corrections and flagged here instead. No tool was refused by permissions."
+ }
+}

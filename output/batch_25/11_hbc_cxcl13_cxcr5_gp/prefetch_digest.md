@@ -1,5 +1,5 @@
 # Prefetch digest: 11_hbc_cxcl13_cxcr5_gp
-Spec SHA-256 98be8e20db40afef. Niche Epi-Bcells; CD4+T to B_cells; ligands CXCL13; receptors ACKR1, ACKR4, CCR10, CXCR3, CXCR5.
+Spec SHA-256 99727d7251966902. Niche Epi-Bcells; CD4+T to B_cells; ligands CXCL13; receptors ACKR1, ACKR4, CCR10, CXCR3, CXCR5.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -21,15 +21,16 @@ Open prefetch.json only for a record this digest points at.
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
 
 ## Primary-study candidates by era (title, PMID, open access)
-### 2024_2026: 33 candidates
-- PMID:42646619 PMC13515054 OA [ACKR4,CXCL13] A Small Natural Molecule Targeting IL-23/IL-17 Axis Exerts Dual Effects on T-Cell Function and Breast Cancer Cell Migrat
+### 2024_2026: 34 candidates
 - PMID:42959908 PMC13717742 OA [CXCL13,CXCR5] CXCR5 regulates CD8&lt;sup&gt;+&lt;/sup&gt;/GZMB&lt;sup&gt;+&lt;/sup&gt; T cell infiltration and apoptotic signaling in 
 - PMID:40853589 PMC12378275 OA [ACKR1,ACKR4] Investigating the interaction of ACKR1 and c-Myc in the breast carcinoma tumor microenvironment modulation.
 - PMID:43140815 PMC13834572 OA [CXCR3] &lt;i&gt;RAD51C&lt;/i&gt; as a prognostic and immune-associated biomarker in breast cancer.
+- PMID:42646619 PMC13515054 OA [ACKR4] A Small Natural Molecule Targeting IL-23/IL-17 Axis Exerts Dual Effects on T-Cell Function and Breast Cancer Cell Migrat
 - PMID:43074899 PMC13789670 OA [CXCR3] A TLS-associated immune-activation transcriptomic score is associated with prognosis and the immune landscape in breast 
 - PMID:42793257 PMC13605946 OA [CXCR5] A Versatile Anti-CXCR5 Monoclonal Antibody (Cx&lt;sub&gt;5&lt;/sub&gt;Mab-6) for Basic Research and Diagnosis.
 - PMID:41651922 PMC12987984 OA [CCR10] Adipocyte-driven STAT3-ANGPT2-PTGIS axis promotes cutaneous metastasis in breast cancer and represents a targetable path
 - PMID:42463566  -- [CXCL13] An immunogenic cell death-based signature predicts prognosis and immune landscape in triple-negative breast cancer.
+- PMID:41858352 PMC12995788 OA [CXCL13] Artificial neural network-based immune biomarker signature predicts pathological complete response to neoadjuvant chemot
 - PMID:42794931 PMC13604159 OA [CXCL13] Basal-like Phenotype Identifies Immunotherapy-Responsive Subset of HR+/HER2- Breast Cancer with Aggressive Clinical Beha
 - PMID:41249124 PMC12623973 OA [ACKR4] Breast cancer remodels lymphatics in sentinel lymph nodes.
 - PMID:42942068 PMC13705437 OA [ACKR1] CAV1 as a Potential Regulator of Endothelial-Macrophage Communication Through the CD74/MIF Pathway in Breast Cancer.
@@ -37,6 +38,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:41735286 PMC12966460 OA [CXCR3] CRMP2 inhibits metastasis formation by impairing ILF3-dependent stabilization of CXCL10 mRNA in breast cancer.
 - PMID:43105157 PMC13812694 OA [CCR10] CXCR2 enhances the migration-independent efficacy of pan-cancer CAR-T cells.
 - PMID:42882782 PMC13664318 OA [CXCR5] Evaluation of MRI Radiomic Features as Surrogates of Tumor Immune Status in Breast Cancer: A Pilot Study of MRI-Derived 
+- PMID:42852629 PMC13691586 OA [CXCR5] Expression of V‑domain Ig suppressor of T cell activation in ovarian cancer and its regulation of follicular regulatory 
 - PMID:41947824 PMC13051166 OA [ACKR4] Genes From Epithelial-Mesenchymal Transition Predict Overall Survival Effectively in Breast Cancer: A Novel Risk Model B
 - PMID:42793786 PMC13605403 OA [CXCL13] HPV DNA Detection and Genotyping in Basal-Like Breast Carcinoma: Insights into a Possible Viral Association.
 - PMID:42794881 PMC13604569 OA [CXCR3] HSP90AA1 Knockdown Enhances Doxorubicin Sensitivity by Promoting Immunogenic Cell Death-Related Signaling and Immune-Rel
@@ -45,8 +47,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:41718152 PMC12921763 OA [CCR10] Inflammatory Mediators of Alzheimer's Disease Characterized in a Mouse Model (APP/PS1).
 - PMID:43086915 PMC13810895 OA [CXCR3] Inflammatory macrophages promote metastatic potential in Triple-negative Breast Cancer through Integrated Stress Respons
 - PMID:42230537 PMC13443588 OA [CCR10] Low expression of ONECUT2 governs the POU6F2-beta-catenin axis to modulate cancer stemness and drives the CCL28-dependen
-- PMID:42607147 PMC13584615 -- [CXCR3] MERTK Inhibition Cooperates with Immunomodulatory Cyclophosphamide to Induce CXCL9+ Monocyte-Macrophage Programming and 
-- PMID:41925872 PMC13046905 OA [CXCR5] Metformin drives HIF-1α-mediated dual metabolic reprogramming to enhance γδ T cell therapy in triple-negative breast can
 ### 2019_2023: 29 candidates
 - PMID:37664667 PMC10472033 OA [ACKR1,ACKR4,CCR10,CXCL13] Comprehensive analysis of ACKR family members in breast cancer using prognostic values.
 - PMID:37958571 PMC10647725 OA [CXCL13,CXCR5] A Retrospective Exploratory Analysis for Serum Extracellular Vesicles Reveals APRIL (TNFSF13), CXCL13, and VEGF-A as Pro
@@ -68,11 +68,11 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:38069525 PMC10757146 OA [CXCR5] Immune checkpoint status and exhaustion-related phenotypes of CD8 + T cells from the tumor-draining regional lymph nodes
 - PMID:37296610 PMC10252797 OA [ACKR4] Insights into Gene Regulation under Temozolomide-Promoted Cellular Dormancy and Its Connection to Stemness in Human Glio
 - PMID:33927264 PMC8085076 OA [ACKR1] Investigation of triple-negative breast cancer risk alleles in an International African-enriched cohort.
+- PMID:37940345 PMC10632904 OA [CXCR3] MDR1-EXPRESSING CD4 + T CELLS WITH TH1.17 FEATURES RESIST TO NEOADJUVANT CHEMOTHERAPY AND ARE ASSOCIATED WITH BREAST CAN
 - PMID:37772977 PMC10953338 OA [CCR10] OMIP-096: A 24-color flow cytometry panel to identify and characterize CD4+ and CD8+ tissue-resident T cells in human sk
 - PMID:38156910 PMC10761756 OA [ACKR4] Redefining In-Breast Tumor Recurrence: Unveiling Metastatic Dynamics and Shifting the Focus to Overall Survival in Breas
 - PMID:36859111 PMC9976376 OA [CXCR5] Screening of prognosis-related Immune cells and prognostic predictors in Colorectal Cancer Patients.
 - PMID:36814925 PMC9939514 OA [ACKR1] Single-cell RNA datasets and bulk RNA datasets analysis demonstrated C1Q + tumor-associated macrophage as a major and an
-- PMID:37810210 PMC10558796 OA [ACKR1] Single-cell transcriptome profiling reveals immune and stromal cell heterogeneity in primary Sjögren's syndrome.
 ### pre_2019: 33 candidates
 - PMID:29497024 PMC6352880 OA [ACKR1,ACKR4] Atypical chemokine receptor CCRL2 is overexpressed in prostate cancer cells.
 - PMID:29482642 PMC5827982 OA [CXCL13,CXCR5] Prognostic impact of CD4-positive T cell subsets in early breast cancer: a study based on the FinHer trial patient popul
@@ -98,7 +98,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:30508942 PMC6283199 OA [CCR10] Long term use of bevacizumab in the treatment of triple negative breast cancer with giant tumor in chest wall: A case re
 - PMID:27811371 PMC5347752 OA [CXCL13] MDC and BLC are independently associated with the significant risk of early stage lung adenocarcinoma.
 - PMID:30075151  -- [CXCL13] Medullary Breast Carcinoma, a Triple-Negative Breast Cancer Associated with BCLG Overexpression.
-- PMID:30015868 PMC6065429 OA [ACKR4] NT21MP negatively regulates paclitaxel-resistant cells by targeting miR‑155‑3p and miR‑155-5p via the CXCR4 pathway in b
+- PMID:26527522 PMC4778421 -- [CXCL13] PD-L1 (B7-H1) expression and the immune tumor microenvironment in primary and metastatic breast carcinomas.
 
 ## Exact full-text sentences (copy a sentence verbatim to use it as a quote)
 ### PMC10472033 PMID:37664667 2023 Comprehensive analysis of ACKR family members in breast cancer using prognostic values.
@@ -108,8 +108,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - The mRNA expression levels of ACKR1 (Figs. 1A and 2A), ACKR3 (Figs. 1C and 2C) and ACKR4 (Figs. 1D and 2D) were demonstrated to be significantly upregulated in BRCA compared with normal tissues.
 - Data from the UALCAN database demonstrated that BC stage was markedly negatively correlated with the expression of ACKR1 (Fig. 5A), ACKR2 (Fig. 5B), ACKR3 (Fig. 5C), ACKR4 (Fig. 5D), ACKR5 (Fig. 5E) and ACKR6 (Fig. 5F).
 - A low expression of ACKR1 (Fig. 6A) was significantly correlated with a shorter DMFS in patients with BC.
-### PMC13515054 PMID:42646619 2026 A Small Natural Molecule Targeting IL-23/IL-17 Axis Exerts Dual Effects on T-Cell Function and Breas
-- Our results show that IL-23 expression is positively correlated with a range of inhibitory immune checkpoints, including PDCD1 (PD-1), CD274 (PD-L1), LAG3, ADORA2A (A2AR), TIGIT and CTLA4, as well as with immunosuppressive chemokines such as CCR4, CCL17, CCL22, CCL25, CCL5 and CXCL13.
 ### PMC13717742 PMID:42959908 2026 CXCR5 regulates CD8&lt;sup&gt;+&lt;/sup&gt;/GZMB&lt;sup&gt;+&lt;/sup&gt; T cell infiltration and apo
 - Emerging evidence associates CXCR5 expression with immunotherapy outcomes; however, the intrinsic role of tumor-derived CXCR5 in modulating chemo-immunotherapy sensitivity in triple-negative breast cancer (TNBC) remains uncharacterized.
 - Tumor cell CXCR5 expression was manipulated through overexpression or shRNA-mediated silencing.
@@ -145,3 +143,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - Expression of CXCL13, CD4, FOXP3, and the reference gene CALM2 mRNA were assessed in triplicates using the SuperScript III Platinum One-Step Quantitative RT-PCR System with ROX (Invitrogen, Karlsruhe, Germany) in a Versant kPCR system (Siemens, Erlangen, Germany).
 - We stratified the samples using the median breast tumor RNA expression as the cut-off value; 440 cancers had high and 442 had low CXCL13 expression (median, 34.46), 437 had high and 438 had low FOXP3 expression (median, 31.01), and 438 had high and 439 had low CD4 expression (median, 35.30).
 - When we stratified the samples using the median breast tumor CXCL13 expression as the cutoff value, 19 TNBCs had high and 19 had low CXCL13 expression (median, 34.21).
+### PMC13834572 PMID:43140815 2026 &lt;i&gt;RAD51C&lt;/i&gt; as a prognostic and immune-associated biomarker in breast cancer.
+- Scatter-plot analysis (Figure 4E-4L) revealed negative correlations between RAD51C expression and CCL2 (r=−0.107; P=3.67×10⁻⁴), CCL5 (r=−0.127; P=2.57×10⁻⁵), CXCR3 (r=−0.167; P=2.54×10⁻⁸), CCR5 (r=−0.135; P=7.23×10⁻⁶), PDCD1 (r=−0.137; P=5.54×10⁻⁶), CD274 (r=−0.126; P=2.62×10⁻⁵), TGFB1 (r=−0.301; P<2.20×10⁻¹⁶), and TIGIT (r=−0.100; P=8.78×10⁻⁴).
+- Correlation between immunogenic factors and RAD51C expression across multiple cancer types. (A-D) Association of pan-cancer RAD51C expression with immune-cell chemokines (A), chemokine receptors (B), immunostimulators (C), and immunoinhibitors (D). (E-L) Scatter-plot analysis showing negative correlations between RAD51C expression and the following immune-related molecules: chemokines CCL2 (E) and CCL5 (F); chemokine receptors CXCR3 (G) and CCR5 (H); and immune checkpoint molecules PDCD1 (I), CD274 (J), TGFB1 (K), and TIGIT (L).
+- Meanwhile, high RAD51C expression coincided with the decreased expression of CCL5, CXCR3, CCR5, PDCD1, and CD274 (Figure 4F-4J).

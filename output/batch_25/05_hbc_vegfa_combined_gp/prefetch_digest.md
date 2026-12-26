@@ -1,5 +1,5 @@
 # Prefetch digest: 05_hbc_vegfa_combined_gp
-Spec SHA-256 b29b752a6ae411c3. Niche EMT-Endo; EMT to Endothelial; ligands VEGFA; receptors CD44, CDH5, EPHB2, FLT1, GPC1, ITGA9, ITGB1, KDR, NOS3, NRP1, NRP2.
+Spec SHA-256 96ae1772a7313b4f. Niche EMT-Endo; EMT to Endothelial; ligands VEGFA; receptors CD44, CDH5, EPHB2, FLT1, GPC1, ITGA9, ITGB1, KDR, NOS3, NRP1, NRP2.
 Open prefetch.json only for a record this digest points at.
 
 ## Curated edges (all PRIOR_RECOVERY: they restate the prior mask)
@@ -18,18 +18,18 @@ Open prefetch.json only for a record this digest points at.
 - SIGNOR SIGNOR-121132 VEGFA -> FLT1: up-regulates [BTO:0004980], PMID 14704231
 - SIGNOR SIGNOR-157100 VEGFA -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244
 - SIGNOR SIGNOR-251124 EPHB2 -> EPHB2: up-regulates activity, PMID 10572014
-- SIGNOR SIGNOR-50834 FLT1 -> FLT1: up-regulates, PMID 9299537
-- SIGNOR SIGNOR-59754 FLT1 -> FLT1: up-regulates, PMID 9722576
 - SIGNOR SIGNOR-59750 FLT1 -> FLT1: up-regulates, PMID 9722576
 - SIGNOR SIGNOR-59758 FLT1 -> FLT1: up-regulates, PMID 9722576
 - SIGNOR SIGNOR-110850 FLT1 -> FLT1: up-regulates, PMID 11583921
 - SIGNOR SIGNOR-59762 FLT1 -> FLT1: up-regulates, PMID 9722576
-- SIGNOR SIGNOR-157093 KDR -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244
+- SIGNOR SIGNOR-50834 FLT1 -> FLT1: up-regulates, PMID 9299537
+- SIGNOR SIGNOR-59754 FLT1 -> FLT1: up-regulates, PMID 9722576
 - SIGNOR SIGNOR-157089 KDR -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244
 - SIGNOR SIGNOR-157097 KDR -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244
 - SIGNOR SIGNOR-66040 KDR -> KDR: up-regulates, PMID 10102632
 - SIGNOR SIGNOR-157081 KDR -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244
 - SIGNOR SIGNOR-157085 KDR -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244
+- SIGNOR SIGNOR-157093 KDR -> KDR: up-regulates [BTO:0000801;BTO:0000876], PMID 17658244
 
 ## Tractability and clinical precedence (Open Targets)
 - VEGFA (vascular endothelial growth factor A; also N-VEGF, L-VEGF, VPF, VEGF, VEGF-A): SM Structure with Ligand,High-Quality Ligand; AB Approved Drug,UniProt loc high conf; 13 clinical candidates, 2 in breast cancer (AFLIBERCEPT, BEVACIZUMAB); safety: Increase, Early Life Stage Mortality, gastrointestinal toxicity, grade 3 hypertension, hand-foot syndrome
@@ -47,14 +47,8 @@ Open prefetch.json only for a record this digest points at.
 
 ## Terminated, withdrawn or suspended breast cancer trials matched to a programme gene or its drugs
 Many match a receptor through an established class of drug (for example HER2 therapy) and do not test this axis. Judge relevance; do not count them as evidence for or against by number.
-### drug bevacizumab: 3 trials
-- NCT01552434 TERMINATED: Bevacizumab and Temsirolimus Alone or in Combination With Valproic Acid or Cetuximab in Treating Patients With | why: \< 75 % participation
-- NCT03878524 TERMINATED: Serial Measurements of Molecular and Architectural Responses to Therapy (SMMART) PRIME Trial | why: Low accrual
-- NCT05238831 WITHDRAWN: SMMART Adaptive Clinical Treatment (ACT) Trial | why: Withdrawn due to a change in therapeutic interventions.
 ### drug pazopanib hydrochloride: 1 trials
 - NCT00450879 TERMINATED: Pazopanib in Treating Patients With Newly Diagnosed or Locally and/or Regionally Recurrent Breast Cancer That  | why: Reason not specified in registry.
-### drug lucitanib: 1 trials
-- NCT02202746 TERMINATED: A Study to Assess the Safety and Efficacy of the VEGFR-FGFR-PDGFR Inhibitor, Lucitanib, Given to Patients With | why: Sponsor decision to end monotherapy development of the compound in breast cancer.
 
 ## Primary-study candidates by era (title, PMID, open access)
 ### 2024_2026: 70 candidates
@@ -121,7 +115,6 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:29617404 PMC5884522 OA [VEGFA] Angiogenic role of miR-20a in breast cancer.
 - PMID:30116312 PMC6090285 OA [NRP1] Anti-neuropilin-1 monoclonal antibody suppresses the migration and invasion of human gastric cancer cells via Akt dephos
 - PMID:30175411 PMC6157300 OA [NRP2] Association of miR-1247-5p expression with clinicopathological parameters and prognosis in breast cancer.
-- PMID:30423844 PMC6265740 OA [VEGFA] Biochemical and Anti-Triple Negative Metastatic Breast Tumor Cell Properties of Psammaplins.
 - PMID:27693459  -- [CDH5] Breast cancer-secreted miR-939 downregulates VE-cadherin and destroys the barrier function of endothelial monolayers.
 - PMID:29707264 PMC5906258 -- [ITGB1] Breast carcinoma is a multifactorial disease involving FOXN3, SINA3 and NEAT through repression of GATA3 and TJP.
 - PMID:29129754  -- [CD44] CD44 targeting hyaluronic acid coated lapatinib nanocrystals foster the efficacy against triple-negative breast cancer.
@@ -135,6 +128,7 @@ Many match a receptor through an established class of drug (for example HER2 the
 - PMID:29615825 PMC5882905 OA [EPHB2] Epigenetic alterations to Polycomb targets precede malignant transition in a mouse model of breast cancer.
 - PMID:29161296 PMC5697858 OA [KDR] Epithelial periostin expression is correlated with poor survival in patients with invasive breast carcinoma.
 - PMID:29609579 PMC5879811 OA [KDR] Euterpe oleracea extract inhibits tumorigenesis effect of the chemical carcinogen DMBA in breast experimental cancer.
+- PMID:27004211 PMC4779771 -- [GPC1] Glypican-1 in exosomes as biomarker for early detection of pancreatic cancer.
 
 ## Exact full-text sentences (copy a sentence verbatim to use it as a quote)
 ### PMC10641555 PMID:37964781 2023 Decoding the molecular mechanism of stypoldione against breast cancer through network pharmacology a
