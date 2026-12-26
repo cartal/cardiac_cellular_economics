@@ -1,0 +1,292 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "sci_human_2026_10_addon_79_fibrotic_bm_scar_stromal",
+    "reference_origin": "De novo NicheCompass Add-on_79_GP (fibrotic basement-membrane scar axis in Stromal-inflammation). Empirical 5/5-donor expression-to-latent reconstruction (empty .varm; unpublished checkpoint).",
+    "platform": "10x Xenium Prime 5K Human (5,001 genes, ProSeg v3.1.0)",
+    "nichecompass_version": "0.2.3",
+    "upstream_artefacts_status": "SPILLOVER_ASSUMED_CORRECTED_UPSTREAM__COMPOSITION_TESTED_IN_PIPELINE",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+  },
+  "niche_metadata": {
+    "niche_id": "stromal_inflammation",
+    "niche_name": "Stromal-inflammation",
+    "disease_indication": {
+      "label": "spinal cord injury",
+      "mondo_id": "MONDO:0005570",
+      "efo_id": "EFO:0004260",
+      "tissue_uberon_id": "UBERON:0002240"
+    },
+    "progression_covariate": {
+      "name": "time_post_injury_ordinal_stage",
+      "scale": "ordinal_0_to_4_6d_to_5.6m",
+      "direction": "higher_indicates_later_post_injury_remodelling_6.1d_to_5.6m"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "Endothelial cells",
+      "cell_ontology_id": "CL:0000115",
+      "proportion_in_niche": 0.2035,
+      "mean_cells_per_donor_niche": 3273,
+      "primary_spatial_neighbours": [
+        "Microglia",
+        "Oligodendrocytes",
+        "Fibroblasts"
+      ]
+    },
+    {
+      "cell_type": "Microglia",
+      "cell_ontology_id": "CL:0000129",
+      "proportion_in_niche": 0.1538,
+      "mean_cells_per_donor_niche": 2472,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Oligodendrocytes",
+        "Fibroblasts"
+      ]
+    },
+    {
+      "cell_type": "Oligodendrocytes",
+      "cell_ontology_id": "CL:0000128",
+      "proportion_in_niche": 0.1515,
+      "mean_cells_per_donor_niche": 2437,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Fibroblasts"
+      ]
+    },
+    {
+      "cell_type": "Fibroblasts",
+      "cell_ontology_id": "CL:0000057",
+      "proportion_in_niche": 0.1315,
+      "mean_cells_per_donor_niche": 2115,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "Astrocyte",
+      "cell_ontology_id": "CL:0000127",
+      "proportion_in_niche": 0.1039,
+      "mean_cells_per_donor_niche": 1670,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "Myeloid",
+      "cell_ontology_id": "CL:0000763",
+      "proportion_in_niche": 0.0652,
+      "mean_cells_per_donor_niche": 1048,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "Pericytes",
+      "cell_ontology_id": "CL:0000669",
+      "proportion_in_niche": 0.0636,
+      "mean_cells_per_donor_niche": 1023,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "T cells",
+      "cell_ontology_id": "CL:0000084",
+      "proportion_in_niche": 0.0364,
+      "mean_cells_per_donor_niche": 585,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "OPCs",
+      "cell_ontology_id": "CL:0002453",
+      "proportion_in_niche": 0.0356,
+      "mean_cells_per_donor_niche": 573,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "Myeloid_lipid",
+      "cell_ontology_id": "CL:0000235",
+      "proportion_in_niche": 0.0332,
+      "mean_cells_per_donor_niche": 533,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "Inhibitory neurons",
+      "cell_ontology_id": "CL:0000498",
+      "proportion_in_niche": 0.0218,
+      "mean_cells_per_donor_niche": 350,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "Add-on_79_GP",
+      "programme_type": "de_novo_addon_gp",
+      "prior_mask_sources": [
+        "NicheCompass_AddOn_Empirical_Latent_Deconvolution"
+      ],
+      "candidate_sender_cell_type": "Fibroblasts",
+      "candidate_receiver_cell_type": "Endothelial cells",
+      "prior_masked_genes": [
+        {
+          "symbol": "COL4A1",
+          "ensembl_id": "ENSG00000187498",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.651,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "PDGFRB",
+          "ensembl_id": "ENSG00000113721",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.523,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CD44",
+          "ensembl_id": "ENSG00000026508",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.539,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "HSPG2",
+          "ensembl_id": "ENSG00000142798",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.55,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "COL4A2",
+          "ensembl_id": "ENSG00000134871",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.523,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CTHRC1",
+          "ensembl_id": "ENSG00000164932",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.494,
+          "circularity_flag": "PRIOR_MASKED"
+        }
+      ],
+      "de_novo_addon_genes": [
+        {
+          "symbol": "EPAS1",
+          "ensembl_id": "ENSG00000116016",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.634,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "CFH",
+          "ensembl_id": "ENSG00000000971",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.539,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "TFPI",
+          "ensembl_id": "ENSG00000003436",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.501,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "IFITM1",
+          "ensembl_id": "ENSG00000185885",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.564,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "ENG",
+          "ensembl_id": "ENSG00000106991",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.615,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        }
+      ]
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "5_to_10",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_CONTACT_CONDITIONED_MATCHED_CONTRAST"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 0.16294530825816694,
+      "receiver_intrinsic_niche_de_effect": 0.35630088148561345,
+      "receiver_intrinsic_empirical_p": 0.001,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "time_post_injury_ordinal_stage",
+      "pseudobulk_spearman_rho": 0.8999999999999998,
+      "pseudobulk_p_value": 0.03738607346849874,
+      "lodo_sign_consistent": true,
+      "lodo_min_rho": 0.7999999999999999
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": false
+    },
+    "spatial_provenance": {
+      "kind": "COMPUTED",
+      "spec_sha256": "313084d13daf7068bae02bacd63db486a9e3d3fc8dd3e8c9a09a76ce9e80f872",
+      "dataset_id": "Burnside_et_al_H_sapiens_SCI_Xenium5K_12sections_v1",
+      "dataset_sha256": "3decb10f14fe8c6fc6823e025634f58ac99525494b13a9e0bde6c1abe4f618f4",
+      "executed_utc": "2026-12-26T14:42:51+00:00",
+      "n_cells": 767855,
+      "n_donors": 5,
+      "contact_effect": -0.06753278110040697,
+      "contact_empirical_p": 0.002,
+      "spillover_tested": false,
+      "spillover_gate_passed": true,
+      "spillover_decontaminated_retention": 0.0,
+      "moran_i": 0.40786239101645366,
+      "moran_empirical_p": 0.005,
+      "gates_passed": [
+        "spatial_autocorrelation",
+        "progression_association",
+        "donor_sign_consistency"
+      ],
+      "gates_failed": [
+        "contact_effect",
+        "composition_confound"
+      ],
+      "spatial_verdict": "REFUTED",
+      "verdict_reason": "refuted on a hard gate: composition_confound. The niche-level signal is log2 0.16, but it does not survive the contrast between contacting and matched non-contacting Endothelial cells cells (effect -0.07, p=0.0020). Meanwhile the Fibroblasts fraction changes by log2 -0.50 per unit of the covariate against Oligodendrocytes (95% CI -0.53 to -0.46), and composition explains 81% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+    }
+  }
+}

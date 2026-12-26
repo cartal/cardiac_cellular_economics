@@ -1,0 +1,86 @@
+{
+  "spec_sha256": "f8e89083f1bf069b62b4ba216647a577d3fb782d46094f4e9dd60d03a0937283",
+  "programme_name": "GRN_ligand_receptor_target_gene_GP",
+  "niche": "Reactive lesion border",
+  "executed_utc": "2026-12-26T14:44:19+00:00",
+  "dataset_id": "Burnside_et_al_H_sapiens_SCI_Xenium5K_12sections_v1",
+  "dataset_sha256": "3decb10f14fe8c6fc6823e025634f58ac99525494b13a9e0bde6c1abe4f618f4",
+  "n_cells": 767855,
+  "n_donors": 5,
+  "arms": [
+    {
+      "arm": "primary",
+      "matrix": "whole_cell",
+      "n_contact": 3404,
+      "n_matched_control": 3404,
+      "effect": 0.09598952964976903,
+      "effect_ci_low": 0.02765274691213833,
+      "effect_ci_high": 0.12102813187590654,
+      "empirical_p": 0.001,
+      "n_donors_contributing": 5,
+      "donor_sign_agreement": 1.0,
+      "donor_sign_consistent": true,
+      "notes": "mean of 5 within-donor matched contrasts; 100% of donors agree on the direction"
+    }
+  ],
+  "composition": {
+    "reference_cell_type": "Oligodendrocytes",
+    "sender_log2_fold_change": -0.26555925873283953,
+    "sender_ci_low": -0.29366976870008754,
+    "sender_ci_high": -0.23796295873967022,
+    "sender_shift_credible": true,
+    "receiver_log2_fold_change": -0.057119516964869645,
+    "receiver_ci_low": -0.08391142209076854,
+    "receiver_ci_high": -0.02915569542489166,
+    "receiver_shift_credible": true,
+    "niche_level_effect": -0.0080612592186344,
+    "matched_within_cell_type_effect": 0.09598952964976903,
+    "variance_explained_by_composition": 0.009999999999999998,
+    "intrinsic_signal_persists_after_conditioning": false,
+    "verdict_reason": "The niche-level signal is log2 -0.01, but it does not survive the contrast between contacting and matched non-contacting Astrocyte cells (effect 0.10, p=0.0010). Meanwhile the Microglia fraction changes by log2 -0.27 per unit of the covariate against Oligodendrocytes (95% CI -0.29 to -0.24), and composition explains 1% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+  },
+  "spillover": {
+    "tested": false,
+    "whole_cell_effect": 0.09598952964976903,
+    "nucleus_only_effect": 0.0,
+    "decontaminated_effect": 0.0,
+    "nucleus_only_retention": 0.0,
+    "decontaminated_retention": 0.0,
+    "spillover_index": 0.0,
+    "survives_spillover_gate": true,
+    "verdict_reason": "segmentation spillover was not tested: the scope assumption is that imaging artefacts were corrected upstream, before ingestion"
+  },
+  "moran": {
+    "moran_i": 0.3090823637341235,
+    "moran_i_z": 167.00627475734015,
+    "empirical_p": 0.005,
+    "null_model": "permutation within cell-type by niche strata",
+    "exceeds_composition_matched_null": true
+  },
+  "progression": {
+    "tested": true,
+    "covariate": "time_post_injury_ordinal_stage",
+    "n_donors": 5,
+    "n_donors_dropped_by_floor": 0,
+    "pseudobulk_spearman_rho": -0.6,
+    "pseudobulk_p_value": 0.28475697986529386,
+    "lodo_sign_consistent": true,
+    "lodo_min_rho": -0.19999999999999998,
+    "donor_stage_confounding_flag": true,
+    "not_tested_reason": ""
+  },
+  "target_niche_vs_rest_log2fc": -0.0080612592186344,
+  "receiver_intrinsic_niche_de_effect": 0.805962786800021,
+  "receiver_intrinsic_empirical_p": 0.001,
+  "gates_passed": [
+    "spatial_autocorrelation",
+    "donor_sign_consistency"
+  ],
+  "gates_failed": [
+    "contact_effect",
+    "composition_confound",
+    "progression_association"
+  ],
+  "overall_spatial_verdict": "REFUTED",
+  "verdict_reason": "refuted on a hard gate: composition_confound. The niche-level signal is log2 -0.01, but it does not survive the contrast between contacting and matched non-contacting Astrocyte cells (effect 0.10, p=0.0010). Meanwhile the Microglia fraction changes by log2 -0.27 per unit of the covariate against Oligodendrocytes (95% CI -0.29 to -0.24), and composition explains 1% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+}

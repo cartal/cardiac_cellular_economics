@@ -1,0 +1,198 @@
+[
+  {
+    "agent_role": "Phase A1 Literature Researcher",
+    "phase": "Phase A",
+    "conversation_id": "44ff9df0-6179-4a02-8640-924244c09e84",
+    "model_id": "Antigravity Gemini (Isolated Phase A1)",
+    "prompt_sha256": "11f6eedcd40c1199",
+    "delegation_contract": {
+      "objective": "Literature Researcher",
+      "allowed_sources": [
+        "fulltext.sqlite via scripts/batch_25/passages.py search"
+      ],
+      "excluded_sources": [
+        "SemMedDB",
+        "Enrichr",
+        "ARCHS4",
+        "DisGeNET",
+        "KEGG",
+        "COSMIC",
+        "OncoKB",
+        "Human Cytokine Dictionary",
+        "snippet_only"
+      ],
+      "max_tool_calls": 12,
+      "era_stratified_retrieval": true
+    },
+    "queries_executed": [
+      "TNC tenascin-C ITGB1 ITGAV ITGA3 oligodendrocyte OPC astrocyte spinal cord",
+      "CDH2 N-cadherin CADM3 astrocyte border scar spinal cord",
+      "GAP43 MAP1B TUBB2B astrocyte reactive spinal cord injury",
+      "SERPINA3 CLIC4 astrocyte reactive spinal cord injury",
+      "tenascin-C TNC protective beneficial regeneration myelin oligodendrocyte",
+      "reactive astrocyte border scar beneficial axon regeneration spinal cord",
+      "SERPINA3 protective OR failed OR no effect OR dispensable spinal cord",
+      "TNC tenascin-C",
+      "ITGA3 ITGAV ITGB1 integrin",
+      "CADM3",
+      "CDH2 N-cadherin",
+      "GAP43",
+      "SERPINA3",
+      "TUBB2B",
+      "MAP1B",
+      "CLIC4",
+      "tenascin-C inhibitory regeneration oligodendrocyte",
+      "glial scar beneficial protective axon regeneration",
+      "SERPINA3 neuroprotective detrimental reactive astrocyte",
+      "tenascin-C knockout mice recovery spinal cord",
+      "N-cadherin CDH2 reactive astrocyte glial scar",
+      "tenascin",
+      "Necl-1 SynCAM3 IGSF4B CADM3",
+      "ITGA3 ITGAV alpha3 alphav",
+      "integrin beta1 astrocyte scar",
+      "GAP-43 astrocyte oligodendrocyte spinal cord",
+      "Serpina3n antichymotrypsin astrocyte",
+      "TUBB2B tubulin spinal cord axon",
+      "MAP1B spinal cord astrocyte oligodendrocyte",
+      "CLIC4 astrocyte ECM TNC TGF",
+      "oligodendrocyte precursor OPC scar border astrocyte",
+      "integrin blockade deletion knockout astrocyte scar",
+      "astrocyte scar ablation dispensable promotes axon",
+      "CLIC4 ECM TNC mesenchymal",
+      "integrin alpha-v beta-8 beta-1 astrocyte",
+      "TUBB2B microtubule cytoskeleton",
+      "CADM3 cell adhesion molecule myelin oligodendrocyte",
+      "GAP43 oligodendrocyte astrocyte",
+      "SERPINA3 oligodendrocyte astrocyte progression",
+      "MAP1B cytoskeleton axon",
+      "oligodendrocyte OPC differentiation myelin scar"
+    ],
+    "claims_emitted": 12,
+    "claims_verified": 12,
+    "claims_rejected": 0,
+    "notes": "Corpus audit for Add-on_77_GP (Astrocyte TNC to OPCs via ITGA3/ITGAV/ITGB1; prior targets CADM3 and CDH2; de novo targets GAP43, SERPINA3, TUBB2B, MAP1B, and CLIC4 in the reactive lesion border of human SCI). All 12 claims draw from 12 unique primary PMIDs retrieved exclusively from fulltext.sqlite (11 full_text_xml and 1 abstract; 6 from 2024-2026, 5 from 2019-2023, and 1 pre-2019). Four claims provide direction-opposed or mechanistically qualifying evidence: protective wound containment and axonal scaffolding by the reactive astrocyte border (PMID:42286677), neuroprotective granzyme B inhibition by Serpina3n in EAE (PMID:33436375), dispensability of MAP1B for overall regeneration magnitude despite branch cytoskeletal roles (PMID:35215230), and projection-neuron restriction of TUBB2B in larval Xenopus raising spatial spillover or ectopic-expression caveats (PMID:35873659). Explicit corpus evidence gaps identified: CADM3 (including aliases Necl-1, SynCAM3, and IGSF4B) and ITGA3 returned zero direct hits in fulltext.sqlite. For TNC, PMID:36756246 was excluded as an acronym collision (trigeminal nucleus caudalis); within valid tenascin-C hits, PMID:39595145 documents strong co-expression of CLIC4 with TNC (r = 0.782) and ITGB1 (r = 0.796) in human CNS glioma ECM remodelling, whilst PMID:42439612 additionally notes that regenerative zebrafish PDGFRbeta+ cells upregulate tenascin-C as a pro-growth matrix component and that perilesional astrocyte alphavbeta8 integrin (Itgb8) licenses TGF-beta-driven myofibroblast expansion in mammalian CNS injury."
+  },
+  {
+    "agent_role": "Phase A2 Causal & Tractability Researcher",
+    "phase": "Phase A",
+    "conversation_id": "18ad28e9-db58-4e2d-9868-1f33764ffe3f",
+    "model_id": "Antigravity Gemini (Isolated Phase A2)",
+    "prompt_sha256": "404547ed09930f09",
+    "delegation_contract": {
+      "objective": "Causal & Tractability Researcher",
+      "allowed_sources": [
+        "registry_evidence.json (commercial OmniPath, SIGNOR 4.0, Open Targets v4)",
+        "fulltext.sqlite via scripts/batch_25/passages.py search"
+      ],
+      "excluded_sources": [
+        "SemMedDB",
+        "Enrichr",
+        "ARCHS4",
+        "DisGeNET",
+        "KEGG",
+        "COSMIC",
+        "OncoKB"
+      ],
+      "max_tool_calls": 12,
+      "era_stratified_retrieval": true
+    },
+    "queries_executed": [
+      "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"tenascin-C TNC knockout deficient spinal cord injury\" --k 6",
+      "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"integrin ITGB1 ITGAV blocking antibody spinal cord injury\" --k 6",
+      "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"GAP43 SERPINA3 CDH2 N-cadherin knockout overexpression spinal cord injury\" --k 6",
+      "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"tenascin-C TNC astrocyte oligodendrocyte\" --k 6",
+      "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"SERPINA3 integrin blocking antibody inhibition\" --k 6",
+      "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"tenascin\" --k 4",
+      "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"SERPINA3\" --k 4",
+      "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"N-cadherin\" --k 4"
+    ],
+    "claims_emitted": 10,
+    "claims_verified": 10,
+    "claims_rejected": 0,
+    "notes": "[\"All commercial OmniPath edges are explicitly tagged with circularity_flag='PRIOR_RECOVERY'; standalone signor_4_edges in registry_evidence.json is empty.\", \"Direct mammalian TNC knockout perturbation studies in spinal cord injury were not retrieved in fulltext.sqlite; the sole tenascin-C passage in the indexed corpus (PMID:42439612, PMC13359628) describes zebrafish SCI, where PDGFR-beta-positive cells upregulate tenascin-C alongside pro-growth extracellular matrix components (cthrc1a, col12a1a/b), underscoring species-dependent duality of TNC.\", \"In progressive multiple sclerosis (PMID:33436375, PMC8105904), elevated CSF SERPINA3 correlates with neurofilament light chain levels and is interpreted as a marker of disease progression rather than neuroprotection, reinforcing the need for causal loss-of-function testing of SERPINA3 in mammalian SCI.\", \"Tractability synthesis favours ITGAV (nine clinical drugs across small-molecule and antibody modalities, including anti-fibrotic antibodies STX-100 and ABITUZUMAB) and TNC (two oncology antibodies, TENATUMOMAB and F16IL2) over downstream targets (zero clinical drugs except non-selective anti-mitotic TUBB2B agents). Causal perturbation data further warn that beneficial anti-scarring effects of ITGB1 or CDH2 blockade must be balanced against preserving pro-regenerative GAP43 expression and avoiding detrimental lesion expansion.\"]"
+  },
+  {
+    "agent_role": "Phase A3 Orthogonal Programme-as-Unit Researcher",
+    "phase": "Phase A",
+    "conversation_id": "e4f0ddb6-9378-4062-9044-a54bcb2e3dc6",
+    "model_id": "Antigravity Gemini (Isolated Phase A3)",
+    "prompt_sha256": "458c4b9b2d698061",
+    "delegation_contract": {
+      "objective": "Orthogonal Researcher",
+      "allowed_sources": [
+        "hpa_core.json (commercial-safe HPA v25.1 core only)",
+        "fulltext.sqlite via scripts/batch_25/passages.py search"
+      ],
+      "excluded_sources": [
+        "GTEx",
+        "TCGA",
+        "DepMap",
+        "OpenCell",
+        "BioPlex"
+      ],
+      "max_tool_calls": 8,
+      "era_stratified_retrieval": true
+    },
+    "queries_executed": [
+      "single-cell spatial astrocyte spinal cord injury TNC SERPINA3",
+      "proteomic spinal cord injury tenascin-C TNC ITGB1 ITGAV CDH2 GAP43",
+      "border-forming astrocyte scar single-nucleus transcriptomics spinal cord injury",
+      "oligodendrocyte precursor OPC TNC CADM3 MAP1B TUBB2B CLIC4",
+      "TNC tenascin-C astrocyte spinal cord",
+      "SERPINA3 astrocyte spinal cord injury",
+      "ITGAV ITGB1 ITGA3 tenascin integrin",
+      "CDH2 N-cadherin astrocyte border scar",
+      "proteomics mass spectrometry spinal cord injury",
+      "single-cell atlas astrocyte OPC spinal cord injury",
+      "CLIC4 MAP1B TUBB2B CADM3",
+      "reactive astrocyte border TNC SERPINA3"
+    ],
+    "claims_emitted": 8,
+    "claims_verified": 8,
+    "claims_rejected": 0,
+    "notes": "[\"All 5 PubMed claims derive from unique full_text_xml records indexed in local fulltext.sqlite; no TCGA-based or glioma-confounded records (such as PMID:39595145) were included.\", \"All 3 HPA claims derive exclusively from commercial-safe HPA v25.1 core (hpa_core.json), strictly excluding GTEx, TCGA, DepMap, OpenCell, and BioPlex.\", \"Orthogonal single-cell SCI evidence confirms primate peri-lesional reactive astrocyte SERPINA3 induction alongside activated/dividing OPC emergence (PMID:37558705), functional ITGB1/CDH2/GAP43 coupling at the astrocytic-fibrotic SCI border (PMID:42439612), CNS mass-spectrometry Serpina3n proteomics (PMID:33436375), neurotrauma focal-adhesion Itgb1 module conservation (PMID:39002719), and chronic SCI GAP43 protein upregulation by IHC and western blot (PMID:33356694).\", \"No independent SCI mass-spectrometry or spatial atlas passage in the local corpus simultaneously quantified all 10 Add-on_77_GP genes as a single pre-named module; rather, orthogonal corroboration converges across component axes (secreted border astrocyte SERPINA3/TNC, integrin-cadherin border sensing ITGB1/ITGAV/ITGA3/CDH2, and GAP43/MAP1B/TUBB2B/CLIC4 cytoskeletal-membrane remodelling).\"]"
+  },
+  {
+    "agent_role": "Phase B Adversarial Stress-Test and ClinicalTrials.gov v2 Auditor",
+    "phase": "Phase B",
+    "conversation_id": "d175dd6e-edeb-4cf7-af0f-db1a3bee281d",
+    "model_id": "Antigravity Gemini (Isolated Phase B)",
+    "prompt_sha256": "3a1f5ed567668187",
+    "delegation_contract": {
+      "objective": "Adversarial Auditor",
+      "allowed_sources": [
+        "research_brief.json",
+        "spatial_test_result.json",
+        "phaseA_lit.json",
+        "phaseA_causal.json",
+        "phaseA_orth.json",
+        "registry_evidence.json (ClinicalTrials.gov v2 + Open Targets v4)",
+        "fulltext.sqlite via scripts/batch_25/passages.py search"
+      ],
+      "excluded_sources": [
+        "SemMedDB",
+        "Enrichr",
+        "ARCHS4",
+        "DisGeNET",
+        "KEGG",
+        "COSMIC",
+        "OncoKB",
+        "snippet_only"
+      ],
+      "max_tool_calls": 12,
+      "era_stratified_retrieval": true
+    },
+    "queries_executed": [
+      "tenascin-C TNC neurite outgrowth axon regeneration astrocyte scar border containment",
+      "GAP43 SERPINA3 neuroprotective granzyme B regeneration OPC integrin ITGAV ITGB1 ITGA3",
+      "tenascin integrin binding ligands fibronectin osteopontin laminin myelin remyelination",
+      "TNC tenascin-C neurite outgrowth axon regeneration astrocyte scar",
+      "SERPINA3 Serpina3n granzyme B neuroprotective neuroprotection",
+      "ITGAV ITGA3 ITGB1 integrin tenascin OPC oligodendrocyte differentiation remyelination"
+    ],
+    "claims_emitted": 6,
+    "claims_verified": 6,
+    "claims_rejected": 0,
+    "notes": "[\"Audited Add-on_77_GP (Astrocyte TNC -> OPCs via ITGA3/ITGAV/ITGB1; prior targets CADM3 and CDH2; de novo targets GAP43, SERPINA3, TUBB2B, MAP1B, and CLIC4 in Reactive lesion border of human SCI MONDO:0005570) strictly from allowed local Phase A, spatial test, registry_evidence.json, and fulltext.sqlite sources.\", \"All 4 mandatory adversarial categories are covered across 6 verified challenges: 4 CRITICAL (ADV-001 clinical_safety_efficacy, ADV-002 spatial_functional_contradiction, ADV-003 competing_ligands, ADV-004 cellular_attribution) and 2 MAJOR (ADV-005 spatial_functional_contradiction, ADV-006 clinical_safety_efficacy).\", \"Every verbatim_quote was programmatically verified as an exact byte-for-byte substring of its corresponding source_passage; all authored text uses British Academic English with zero em dashes, zero occurrences of prohibited wording, and strict evidence calibration.\"]"
+  }
+]

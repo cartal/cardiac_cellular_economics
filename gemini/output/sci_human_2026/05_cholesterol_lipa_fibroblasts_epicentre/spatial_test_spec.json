@@ -1,0 +1,74 @@
+{
+  "spec_version": "1.0.0",
+  "created_utc": "2026-12-26T14:38:26+00:00",
+  "programme_name": "Cholesterol_metabolite_enzyme_sensor_GP",
+  "niche": "Epicentre",
+  "covariate": "time_post_injury_ordinal_stage",
+  "receiver": {
+    "cell_type": "Fibroblasts",
+    "n_min_per_donor": 50
+  },
+  "sender": {
+    "cell_type": "Myeloid_lipid",
+    "ligand": "LIPA",
+    "ligand_high_rule": "top_tercile_within_donor"
+  },
+  "contact_definition": "within_k_microns",
+  "k_microns": 30.0,
+  "contrast": "contact vs matched non-contact receiver cells, same donor and niche",
+  "matching": {
+    "method": "mahalanobis_nearest_neighbour",
+    "covariates": [
+      "local_cell_density",
+      "receiver_baseline_pc1",
+      "total_counts"
+    ],
+    "max_standardised_distance": 1.0
+  },
+  "statistic": "within_donor_paired_difference",
+  "null_model": "within_donor_density_stratified",
+  "n_permutations": 999,
+  "outcome": {
+    "signature": [
+      "ABCA1",
+      "ABCG1",
+      "LRP1",
+      "TREM2",
+      "CTSL",
+      "LGMN",
+      "MSR1",
+      "MAFB",
+      "CREG1"
+    ],
+    "scorer": "scaled_rank_mean"
+  },
+  "gene_filter": {
+    "min_prop_cells_detected": 0.1,
+    "min_total_count": 15
+  },
+  "pseudobulk": {
+    "min_cells_per_sample": 10,
+    "min_total_counts_per_sample": 1000,
+    "min_samples": 4
+  },
+  "composition": {
+    "model": "dirichlet_multinomial",
+    "reference_cell_type": "Endothelial cells",
+    "credible_mass": 0.95,
+    "n_posterior_draws": 4000
+  },
+  "threshold": {
+    "effect_min": 0.1,
+    "p_max": 0.05,
+    "spillover_retention_min": 0.5,
+    "moran_p_max": 0.05,
+    "lodo_min_abs_rho": 0.2,
+    "min_donor_sign_agreement": 0.75
+  },
+  "test_progression_association": true,
+  "test_segmentation_spillover": false,
+  "nucleus_only_sensitivity": true,
+  "decontamination_arm": "neighbour_subtraction",
+  "random_seed": 42,
+  "canonical_sha256": "ac6f4c4176ff14c0ed59395292e21ad62cb25207dd040092fb8d6b344cea7aec"
+}

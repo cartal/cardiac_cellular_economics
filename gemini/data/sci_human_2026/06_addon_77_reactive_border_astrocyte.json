@@ -1,0 +1,225 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "sci_human_2026_06_addon_77_reactive_border_astrocyte",
+    "reference_origin": "De novo NicheCompass Add-on_77_GP (active in obsm['nichecompass_latent'], top niche Reactive lesion border +12.56, top cell states Astrocyte +11.47 & OPCs +8.70). Because .varm is empty (checkpoint unpublished), gene membership is empirically reconstructed from cross-donor expression-to-latent correlations.",
+    "platform": "10x Xenium Prime 5K Human (5,001 genes, ProSeg v3.1.0)",
+    "nichecompass_version": "0.2.3",
+    "upstream_artefacts_status": "ASSUMED_RESOLVED_UPSTREAM",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+  },
+  "niche_metadata": {
+    "niche_id": "reactive_lesion_border",
+    "niche_name": "Reactive lesion border",
+    "disease_indication": {
+      "label": "spinal cord injury",
+      "mondo_id": "MONDO:0005570",
+      "efo_id": "EFO:0004260",
+      "tissue_uberon_id": "UBERON:0002240"
+    },
+    "progression_covariate": {
+      "name": "time_post_injury_ordinal_stage",
+      "scale": "ordinal_0_to_4_6d_to_5.6m",
+      "direction": "higher_indicates_later_post_injury_remodelling_6.1d_to_5.6m"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "Oligodendrocytes",
+      "cell_ontology_id": "CL:0000128",
+      "proportion_in_niche": 0.2326,
+      "mean_cells_per_donor_niche": 3974,
+      "primary_spatial_neighbours": [
+        "Microglia",
+        "Astrocyte",
+        "Myeloid"
+      ]
+    },
+    {
+      "cell_type": "Microglia",
+      "cell_ontology_id": "CL:0000129",
+      "proportion_in_niche": 0.23,
+      "mean_cells_per_donor_niche": 3929,
+      "primary_spatial_neighbours": [
+        "Oligodendrocytes",
+        "Astrocyte",
+        "Myeloid"
+      ]
+    },
+    {
+      "cell_type": "Astrocyte",
+      "cell_ontology_id": "CL:0000127",
+      "proportion_in_niche": 0.1542,
+      "mean_cells_per_donor_niche": 2635,
+      "primary_spatial_neighbours": [
+        "Oligodendrocytes",
+        "Microglia",
+        "Myeloid"
+      ]
+    },
+    {
+      "cell_type": "Myeloid",
+      "cell_ontology_id": "CL:0000763",
+      "proportion_in_niche": 0.1336,
+      "mean_cells_per_donor_niche": 2283,
+      "primary_spatial_neighbours": [
+        "Oligodendrocytes",
+        "Microglia",
+        "Astrocyte"
+      ]
+    },
+    {
+      "cell_type": "OPCs",
+      "cell_ontology_id": "CL:0002453",
+      "proportion_in_niche": 0.1136,
+      "mean_cells_per_donor_niche": 1941,
+      "primary_spatial_neighbours": [
+        "Oligodendrocytes",
+        "Microglia",
+        "Astrocyte"
+      ]
+    },
+    {
+      "cell_type": "Myeloid_lipid",
+      "cell_ontology_id": "CL:0000235",
+      "proportion_in_niche": 0.0493,
+      "mean_cells_per_donor_niche": 843,
+      "primary_spatial_neighbours": [
+        "Oligodendrocytes",
+        "Microglia",
+        "Astrocyte"
+      ]
+    },
+    {
+      "cell_type": "Endothelial cells",
+      "cell_ontology_id": "CL:0000115",
+      "proportion_in_niche": 0.0461,
+      "mean_cells_per_donor_niche": 788,
+      "primary_spatial_neighbours": [
+        "Oligodendrocytes",
+        "Microglia",
+        "Astrocyte"
+      ]
+    },
+    {
+      "cell_type": "Myeloid_proliferating-Microglia",
+      "cell_ontology_id": "CL:0000129",
+      "proportion_in_niche": 0.0405,
+      "mean_cells_per_donor_niche": 692,
+      "primary_spatial_neighbours": [
+        "Oligodendrocytes",
+        "Microglia",
+        "Astrocyte"
+      ]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "Add-on_77_GP",
+      "programme_type": "de_novo_addon_gp",
+      "prior_mask_sources": [
+        "NicheCompass_AddOn_Empirical_Latent_Deconvolution"
+      ],
+      "candidate_sender_cell_type": "Astrocyte",
+      "candidate_receiver_cell_type": "OPCs",
+      "prior_masked_genes": [
+        {
+          "symbol": "TNC",
+          "ensembl_id": "ENSG00000041982",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.698,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "ITGA3",
+          "ensembl_id": "ENSG00000005884",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.534,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "ITGAV",
+          "ensembl_id": "ENSG00000138448",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.554,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CADM3",
+          "ensembl_id": "ENSG00000162706",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.538,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CDH2",
+          "ensembl_id": "ENSG00000170558",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.548,
+          "circularity_flag": "PRIOR_MASKED"
+        }
+      ],
+      "de_novo_addon_genes": [
+        {
+          "symbol": "GAP43",
+          "ensembl_id": "ENSG00000172020",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.569,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "SERPINA3",
+          "ensembl_id": "ENSG00000196136",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.55,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "TUBB2B",
+          "ensembl_id": "ENSG00000137285",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.63,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "MAP1B",
+          "ensembl_id": "ENSG00000131711",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.559,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "CLIC4",
+          "ensembl_id": "ENSG00000169504",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.553,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        }
+      ]
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "5_donors_12_sections",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_SPATIAL_AND_OFFSET_PSEUDOBULK"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 0.0,
+      "receiver_intrinsic_niche_de_effect": 0.0,
+      "receiver_intrinsic_empirical_p": 1.0,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "time_post_injury_ordinal_stage",
+      "pseudobulk_spearman_rho": 0.0,
+      "pseudobulk_p_value": 1.0,
+      "lodo_sign_consistent": false,
+      "lodo_min_rho": 0.0
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": false,
+      "sccoda_receiver_shift_credible": false,
+      "intrinsic_signal_persists_after_conditioning": false
+    }
+  }
+}

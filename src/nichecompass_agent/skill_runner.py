@@ -29,6 +29,10 @@ from nichecompass_agent.compliance.integrity_gate import run_integrity_gate
 from nichecompass_agent.compliance.online_fdr import OnlineFDRLedger
 from nichecompass_agent.compliance.provenance import write_ro_crate_metadata
 from nichecompass_agent.figure_generator import render_mechanism_figure
+from nichecompass_agent.hypothesis_synthesizer import (
+    synthesize_hypothesis_portfolio,
+    write_portfolio_artefacts,
+)
 from nichecompass_agent.ingestion import load_fixture
 from nichecompass_agent.mechanism_compiler import compile_and_seal_spec
 from nichecompass_agent.report_generator import render_html_report
@@ -42,8 +46,97 @@ from nichecompass_agent.schemas import (
     OrthogonalEvaluationResult,
     PreRegisteredTestSpec,
     Severity,
+    TargetHypothesisBlueprint,
+    TargetHypothesisPortfolio,
     WeakEvidenceLink,
 )
+
+
+def resolve_agent_workspace_dir(
+    agent_family: str,
+    subdir: str = "output",
+    run_id: str | None = None,
+    repo_root: str | Path = ".",
+) -> Path:
+    """Resolve an isolated workspace path under ``gemini/`` or ``claude/``.
+
+    Enforces agent workspace separation so Gemini/Antigravity runs and Claude
+    runs never collide on shared directories.
+    """
+    normalised = agent_family.strip().lower()
+    if normalised in {"gemini", "antigravity"}:
+        root_name = "gemini"
+    elif normalised == "claude":
+        root_name = "claude"
+    else:
+        raise ValueError(
+            f"Unsupported agent_family '{agent_family}'; expected 'gemini' or 'claude'."
+        )
+    base = Path(repo_root) / root_name / subdir
+    return (base / run_id) if run_id else base
+
+
+def build_tiered_hypothesis_portfolio(
+    portfolio_id: str,
+    dataset_label: str,
+    fixture_paths: list[str | Path],
+    dossier_paths: list[str | Path],
+    output_dir: str | Path,
+    blueprints_path: str | Path | None = None,
+    stage1_additional_fixture_paths: list[str | Path] | None = None,
+    fdr_ledger_path: str | Path | None = None,
+    stage1_triage_path: str | Path | None = None,
+    include_unmapped_dossiers: bool = True,
+) -> tuple[TargetHypothesisPortfolio, dict[str, str]]:
+    """Synthesise a non-filtering tiered target hypothesis portfolio (T1H1, T2H1, T3H1)."""
+    fixtures = [load_fixture(p) for p in fixture_paths]
+    stage1_extra = [load_fixture(p) for p in (stage1_additional_fixture_paths or [])]
+    dossiers = [
+        HierarchicalDossier.model_validate_json(Path(p).read_text(encoding="utf-8"))
+        for p in dossier_paths
+    ]
+
+    blueprints: list[TargetHypothesisBlueprint] | None = None
+    if blueprints_path is not None:
+        raw_bps = json.loads(Path(blueprints_path).read_text(encoding="utf-8"))
+        blueprints = [TargetHypothesisBlueprint.model_validate(item) for item in raw_bps]
+
+    mechanism_svgs: dict[str, str] = {}
+    for dp, dossier in zip(dossier_paths, dossiers, strict=False):
+        svg_candidate = Path(dp).parent / "mechanism_figure.svg"
+        if svg_candidate.exists():
+            mechanism_svgs[dossier.quadruple.programme_name] = svg_candidate.read_text(
+                encoding="utf-8"
+            )
+
+    fdr_data = (
+        json.loads(Path(fdr_ledger_path).read_text(encoding="utf-8"))
+        if fdr_ledger_path is not None and Path(fdr_ledger_path).exists()
+        else None
+    )
+    triage_data = (
+        json.loads(Path(stage1_triage_path).read_text(encoding="utf-8"))
+        if stage1_triage_path is not None and Path(stage1_triage_path).exists()
+        else None
+    )
+
+    portfolio = synthesize_hypothesis_portfolio(
+        portfolio_id=portfolio_id,
+        dataset_label=dataset_label,
+        dossiers=dossiers,
+        fixtures=fixtures,
+        blueprints=blueprints,
+        stage1_additional_fixtures=stage1_extra,
+        include_unmapped_dossiers=include_unmapped_dossiers,
+    )
+    paths = write_portfolio_artefacts(
+        portfolio=portfolio,
+        output_dir=output_dir,
+        mechanism_svgs=mechanism_svgs,
+        fdr_ledger=fdr_data,
+        stage1_triage=triage_data,
+    )
+    return portfolio, paths
 
 
 def run_from_research_bundle(

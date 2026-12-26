@@ -1,0 +1,278 @@
+{
+  "agent_role": "Phase A3 Orthogonal Programme-as-Unit Researcher",
+  "phase": "A3",
+  "delegation_contract": {
+    "programme_dir": "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border",
+    "programme_name": "Add-on_0_GP",
+    "niche_name": "Reactive lesion border",
+    "sender_cell_type": "Myeloid_lipid",
+    "receiver_cell_type": "Astrocyte",
+    "mediating_ligands": [
+      "VEGFA"
+    ],
+    "mediating_receptors": [
+      "CXCR4",
+      "KDR",
+      "NRP1"
+    ],
+    "downstream_prior_targets": [
+      "ADM",
+      "PLAUR"
+    ],
+    "downstream_de_novo_targets": [
+      "SLC2A1",
+      "LDHA",
+      "NDRG1"
+    ],
+    "allowed_sources": [
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/hpa_core.json (HPA v25.1 commercial-safe core only)",
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/fulltext.sqlite (via scripts/batch_25/passages.py search)"
+    ],
+    "excluded_sources": [
+      "GTEx",
+      "TCGA",
+      "DepMap",
+      "OpenCell",
+      "BioPlex"
+    ],
+    "max_tool_calls": 8
+  },
+  "queries_executed": [
+    "single-cell spatial transcriptomics spinal cord injury hypoxia VEGFA myeloid",
+    "proteomics single-cell atlas spinal cord injury SLC2A1 LDHA NDRG1 glycolysis",
+    "spinal cord injury single-cell macrophage microglia border VEGFA ADM PLAUR",
+    "spatial transcriptomics proteomics spinal cord injury astrocyte CXCR4 KDR NRP1",
+    "LDHA SLC2A1 NDRG1 hypoxia glycolysis spinal cord injury",
+    "VEGFA ADM PLAUR hypoxia myeloid macrophage spinal cord injury",
+    "proteomic mass spectrometry spinal cord injury LDHA VEGFA SLC2A1 PLAUR"
+  ],
+  "protein_asymmetric_boost": true,
+  "claims": [
+    {
+      "claim_id": "ORTH-01",
+      "claim_text": "An independent multi-omic mouse spinal cord injury study integrating proteomics, transcriptomics, and metabolomics with Western blotting and immunofluorescence demonstrates significantly elevated LDHA protein and tissue lactate in injured spinal cord, with robust LDHA co-localisation in activated IBA-1+ CD86+ spinal microglia, directly corroborating myeloid-compartment protein expression of the de novo glycolytic target LDHA.",
+      "direction": "supports",
+      "genes_covered": [
+        "LDHA"
+      ],
+      "evidence_modality": "multi_omic_proteomics_and_if_sci",
+      "source_type": "pubmed",
+      "source_id": "PMID:42806831",
+      "pmcid": "PMC13621200",
+      "year": 2026,
+      "title": "H4K12 Lactylation Regulates NDUFS7 to Drive Microglia Reverse Electron Transport in Spinal Cord Injury.",
+      "retrieval_depth": "full_text_xml",
+      "verbatim_quote": "LDHA protein levels were significantly elevated in the injured spinal cord (Figure 1D,E). Consistent with LDHA upregulation, lactate levels in the SCI‐injured tissue were significantly elevated (Figure 1F). Specifically, LDHA intensity was robustly enriched in spinal microglia (IBA‐1+ and CD86+), indicating a prominent co‐localization between LDHA and CD86 (Figures 1G and S2A,B).",
+      "source_passage": "We next validated these findings in a mouse model of SCI. LDHA protein levels were significantly elevated in the injured spinal cord (Figure 1D,E). Consistent with LDHA upregulation, lactate levels in the SCI‐injured tissue were significantly elevated (Figure 1F). Specifically, LDHA intensity was robustly enriched in spinal microglia (IBA‐1+ and CD86+), indicating a prominent co‐localization between LDHA and CD86 (Figures 1G and S2A,B).",
+      "asymmetric_weighting_applied": false,
+      "caveats": "Murine spinal cord injury model; validates LDHA protein enrichment in microglia rather than specifically lipid-laden macrophages or astrocytes at the human lesion border."
+    },
+    {
+      "claim_id": "ORTH-02",
+      "claim_text": "A cross-species mouse and human mechanical CNS compression transcriptomic atlas demonstrates coordinated hypoxia-driven leading-edge upregulation of glycolysis (SLC2A1) and angiogenesis (VEGFA, CXCR4) genes alongside glial scarring, providing orthogonal human transcriptional corroboration for programme-as-unit co-expression of VEGFA, CXCR4, and SLC2A1 under compressive tissue hypoxia.",
+      "direction": "supports",
+      "genes_covered": [
+        "VEGFA",
+        "CXCR4",
+        "SLC2A1"
+      ],
+      "evidence_modality": "cross_species_compression_transcriptomics",
+      "source_type": "pubmed",
+      "source_id": "PMID:41481451",
+      "pmcid": "PMC12773780",
+      "year": 2026,
+      "title": "Mechanical compression induces neuronal apoptosis, reduces synaptic activity, and promotes glial neuroinflammation in mice and humans.",
+      "retrieval_depth": "full_text_xml",
+      "verbatim_quote": "Leading edge analysis highlighted increased expression of genes involved in glycolysis (HK2, PDK1, PGK1, ENO1, SLC2A1), angiogenesis (VEGFA, ANG, ANGPTL4, CXCL12, CXCR4), and apoptosis (FAM162A, BNIP3, BNIP3L, BBC3, CASP8, BAX), indicating a mix of prosurvival and proapoptotic hypoxia-driven responses (Fig. 3D).",
+      "source_passage": "l compression. To distinguish between neuronal and glial transcriptional responses, sequencing reads were aligned separately to the human and mouse reference genomes using BBmap (Fig. 3 A and B and SI Appendix, Fig. S1C). In human iNs, gene set enrichment analysis (GSEA) identified hypoxia response as the most strongly activated pathway (Fig. 3C). Leading edge analysis highlighted increased expression of genes involved in glycolysis (HK2, PDK1, PGK1, ENO1, SLC2A1), angiogenesis (VEGFA, ANG, ANGPTL4, CXCL12, CXCR4), and apoptosis (FAM162A, BNIP3, BNIP3L, BBC3, CASP8, BAX), indicating a mix of prosurvival and proapoptotic hypoxia-driven responses (Fig. 3D). Additionally, we observed significant activation of the neuronal apoptotic program that included both overlapping and distinct markers from the hypoxia response, such as DAXX, FOXO3, DDIT3 (CHOP), PML, ATM, CHEK2, E2F1, and PARP3 (Fig. 3D). Notably, we detected activation of inflammatory signaling pathways, including the NF-κB, AP-1, and JAK/STAT",
+      "asymmetric_weighting_applied": false,
+      "caveats": "Leading-edge co-expression of SLC2A1, VEGFA, and CXCR4 was profiled in human induced neurons co-cultured under mechanical compression rather than primary human spinal cord macrophages and astrocytes, although the same study also links ADM, SLC2A1, and VEGFA to shared hypoxia-stress GO categories."
+    },
+    {
+      "claim_id": "ORTH-03",
+      "claim_text": "An independent single-cell RNA-sequencing atlas of acute mouse mid-thoracic contusion spinal cord injury (uninjured, 1, 3, and 7 dpi) resolves transient injury-induced myeloid and glial subpopulations and maps intercellular ligand-receptor signalling networks predicted to govern angiogenesis, gliosis, and fibrosis at the lesion site.",
+      "direction": "supports",
+      "genes_covered": [
+        "VEGFA",
+        "CXCR4",
+        "KDR",
+        "NRP1"
+      ],
+      "evidence_modality": "mouse_sci_scrna_seq_atlas",
+      "source_type": "pubmed",
+      "source_id": "PMID:34132743",
+      "pmcid": "PMC8212781",
+      "year": 2021,
+      "title": "Single-cell analysis of the cellular heterogeneity and interactions in the injured mouse spinal cord.",
+      "retrieval_depth": "full_text_xml",
+      "verbatim_quote": "In this study, we used scRNA-seq to generate a single-cell transcriptomics dataset of virtually all cell types that comprise the uninjured and injured spinal cord at 1, 3, and 7 dpi using a mouse mid-thoracic contusion model. We characterized the unique molecular signatures of multiple cell types, as well as their subtypes, and identified the transient appearance of injury-induced subpopulations during this acute period.",
+      "source_passage": "In this study, we used scRNA-seq to generate a single-cell transcriptomics dataset of virtually all cell types that comprise the uninjured and injured spinal cord at 1, 3, and 7 dpi using a mouse mid-thoracic contusion model. We characterized the unique molecular signatures of multiple cell types, as well as their subtypes, and identified the transient appearance of injury-induced subpopulations during this acute period. By assessing expression of ligand–receptor pairs on different cell types, we highlight potential signaling relationships that may mediate angiogenesis",
+      "asymmetric_weighting_applied": false,
+      "caveats": "Murine acute contusion atlas (up to 7 dpi); corroborates cellular-interaction architecture for angiogenesis and gliosis at the SCI lesion rather than directly quantifying all nine human Add-on_0_GP transcripts in a single quoted figure."
+    },
+    {
+      "claim_id": "ORTH-04",
+      "claim_text": "An independent longitudinal single-cell RNA-sequencing atlas integrating 59,558 spinal cord cells across uninjured, 4-hour, 3-dpi, 7-dpi, 14-dpi, and 38-dpi murine SCI stages resolves temporally dynamic microglial and astrocytic compartments linked to glycolytic lactate signalling, confirming persistent myeloid-astrocyte presence across acute through chronic injury phases.",
+      "direction": "supports",
+      "genes_covered": [
+        "LDHA"
+      ],
+      "evidence_modality": "longitudinal_mouse_sci_scrna_seq_atlas",
+      "source_type": "pubmed",
+      "source_id": "PMID:39218784",
+      "pmcid": "PMC11366449",
+      "year": 2024,
+      "title": "Single-cell RNA sequencing integrated with bulk RNA sequencing analysis reveals the protective effects of lactate-mediated lactylation of microglia-related proteins on spinal cord injury.",
+      "retrieval_depth": "full_text_xml",
+      "verbatim_quote": "After integrating data from the uninjured group (33,285 cells), the 4‐hour group after SCI (3401 cells), the 3‐dpi group (936 cells), the 7‐dpi group (6237 cells), the 14‐dpi group (9449 cells), and the 38‐dpi group (3800 cells), a total of 59,558 cells were identified.",
+      "source_passage": "After integrating data from the uninjured group (33,285 cells), the 4‐hour group after SCI (3401 cells), the 3‐dpi group (936 cells), the 7‐dpi group (6237 cells), the 14‐dpi group (9449 cells), and the 38‐dpi group (3800 cells), a total of 59,558 cells were identified. The single‐cell atlas of the spinal cord following injury is presented in Figure 1. Cluster analysis of these cells resulted in 12 distinct clusters including astrocyte, endothelial cell, ependyma cell, erythrocyte, leukocyte, microglia, neuron, neutrophil, stromal cell, pericyte, oligodendrocyte (ODC), and oligodendrocyte progenitor cells (OPC) with specific temporal progression when visualized on a uniform manifold approximatio",
+      "asymmetric_weighting_applied": false,
+      "caveats": "Murine single-cell and bulk RNA-seq integration; notably, this study reports weakened glycolysis and lactylation during the acute phase relative to exercise-induced lactate supplementation, highlighting temporal heterogeneity compared with elevated microglial LDHA in PMID:42806831."
+    },
+    {
+      "claim_id": "ORTH-05",
+      "claim_text": "An independent GEO-based spinal cord injury hypoxia-related differentially expressed gene cohort identifies CXCR4 alongside glycolytic PKM among strongly positively co-expressed hypoxia-associated SCI biomarkers, with CXCR4 achieving an ROC AUC of 0.991 for SCI discrimination, corroborating hypoxic induction of the Add-on_0_GP receptor CXCR4 in SCI.",
+      "direction": "supports",
+      "genes_covered": [
+        "CXCR4"
+      ],
+      "evidence_modality": "geo_sci_hypoxia_transcriptomics",
+      "source_type": "pubmed",
+      "source_id": "PMID:40462837",
+      "pmcid": "PMC12130011",
+      "year": 2025,
+      "title": "Exploring hypoxia-related genes in spinal cord injury: a pathway to new therapeutic targets.",
+      "retrieval_depth": "full_text_xml",
+      "verbatim_quote": "(D–G) ROC curve analysis of key genes (D) Casp6, (E) Cxcr4, (F) Hexa, and (G) Pkm was conducted to evaluate the diagnostic ability of these genes in spinal cord injury. The area under the curve (AUC) was 0.991 (Casp6, Cxcr4, and Hexa) and 0.982 (Pkm), indicating very high diagnostic accuracy for these genes.",
+      "source_passage": "showing that these genes are significantly correlated. Correlation values above 0.5 in the heatmap are represented by color shades, where p < 0.05 indicates a significant positive correlation between key genes. (C) The chromosomal mapping of key genes in the human body shows the distribution of Cxcr4, Hexa, Pkm, and Casp6 on different chromosomes. (D–G) ROC curve analysis of key genes (D) Casp6, (E) Cxcr4, (F) Hexa, and (G) Pkm was conducted to evaluate the diagnostic ability of these genes in spinal cord injury. The area under the curve (AUC) was 0.991 (Casp6, Cxcr4, and Hexa) and 0.982 (Pkm), indicating very high diagnostic accuracy for these genes. When the AUC value is close to 1, it indicates a better diagnostic effect; when the AUC value is above 0.9, it is considered to have higher accuracy.",
+      "asymmetric_weighting_applied": false,
+      "caveats": "Bulk GEO transcriptomic differential expression lacks single-cell spatial resolution to separate myeloid from astrocytic CXCR4 expression, and high ROC AUCs in small bulk cohorts may reflect sample-size inflation."
+    },
+    {
+      "claim_id": "ORTH-06",
+      "claim_text": "HPA v25.1 core classifies both the mediating ligand VEGFA (ENSG00000112715, P15692; also an FDA-approved drug target) and the hypoxic prior target ADM (ENSG00000148926, P35318) as Predicted secreted proteins and Plasma proteins with null subcellular_main, secretome_location, and rna_brain_specificity entries. Under asymmetric non-veto protein weighting, null intracellular localisation and baseline brain-specificity records do not penalise secreted paracrine factors; instead, secreted and plasma protein annotations positively corroborate extracellular paracrine bioavailability from lipid-laden myeloid cells to border astrocytes.",
+      "direction": "supports",
+      "genes_covered": [
+        "VEGFA",
+        "ADM"
+      ],
+      "evidence_modality": "hpa_v25_1_core_secretome_non_veto",
+      "source_type": "hpa",
+      "source_id": "HPA:ENSG00000112715;HPA:ENSG00000148926",
+      "pmcid": null,
+      "year": null,
+      "hpa_version": "v25.1",
+      "title": "Human Protein Atlas v25.1 core records for secreted programme factors VEGFA and ADM.",
+      "retrieval_depth": "registry_record",
+      "verbatim_quote": "{\"gene\": \"VEGFA\", \"ensembl\": \"ENSG00000112715\", \"uniprot\": [\"P15692\"], \"protein_class\": [\"Cancer-related genes\", \"Candidate cardiovascular disease genes\", \"Disease related genes\", \"FDA approved drug targets\", \"Human disease related genes\", \"Plasma proteins\", \"Predicted intracellular proteins\", \"Predicted membrane proteins\", \"Predicted secreted proteins\", \"RAS pathway related proteins\"], \"subcellular_main\": null, \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}",
+      "source_passage": "{\"VEGFA\": {\"gene\": \"VEGFA\", \"ensembl\": \"ENSG00000112715\", \"uniprot\": [\"P15692\"], \"protein_class\": [\"Cancer-related genes\", \"Candidate cardiovascular disease genes\", \"Disease related genes\", \"FDA approved drug targets\", \"Human disease related genes\", \"Plasma proteins\", \"Predicted intracellular proteins\", \"Predicted membrane proteins\", \"Predicted secreted proteins\", \"RAS pathway related proteins\"], \"subcellular_main\": null, \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}, \"ADM\": {\"gene\": \"ADM\", \"ensembl\": \"ENSG00000148926\", \"uniprot\": [\"P35318\"], \"protein_class\": [\"Cancer-related genes\", \"Plasma proteins\", \"Predicted intracellular proteins\", \"Predicted secreted proteins\"], \"subcellular_main\": null, \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}}",
+      "asymmetric_weighting_applied": true,
+      "caveats": "HPA v25.1 core records reflect baseline human protein class and subcellular annotations without injured spinal cord lesion-border immunohistochemistry; asymmetric non-veto weighting prevents false-negative penalisation of secreted ligands lacking fixed intracellular staining."
+    },
+    {
+      "claim_id": "ORTH-07",
+      "claim_text": "HPA v25.1 core provides direct subcellular protein corroboration for all three de novo hypoxic-glycolytic targets: SLC2A1 (ENSG00000117394, P11166) localises to the Plasma membrane as an Essential metabolic transporter and Potential drug target; LDHA (ENSG00000134333, P00338) localises to the Cytosol as a metabolic enzyme, biomarker, and FDA-approved drug target; and NDRG1 (ENSG00000104419, Q92597) localises to the Cytosol as a predicted intracellular and membrane protein. Under asymmetric non-veto weighting, confirmed compartment localisation boosts mechanistic plausibility while null baseline CNS RNA-specificity entries are non-penalising for injury-induced hypoxia programmes.",
+      "direction": "supports",
+      "genes_covered": [
+        "SLC2A1",
+        "LDHA",
+        "NDRG1"
+      ],
+      "evidence_modality": "hpa_v25_1_core_subcellular_proteomics",
+      "source_type": "hpa",
+      "source_id": "HPA:ENSG00000117394;HPA:ENSG00000134333;HPA:ENSG00000104419",
+      "pmcid": null,
+      "year": null,
+      "hpa_version": "v25.1",
+      "title": "Human Protein Atlas v25.1 core records for de novo hypoxic-glycolytic targets SLC2A1, LDHA, and NDRG1.",
+      "retrieval_depth": "registry_record",
+      "verbatim_quote": "{\"gene\": \"SLC2A1\", \"ensembl\": \"ENSG00000117394\", \"uniprot\": [\"P11166\"], \"protein_class\": [\"Cancer-related genes\", \"Disease related genes\", \"Essential proteins\", \"Human disease related genes\", \"Metabolic proteins\", \"Plasma proteins\", \"Potential drug targets\", \"Predicted intracellular proteins\", \"Predicted membrane proteins\", \"Transporters\"], \"subcellular_main\": [\"Plasma membrane\"], \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}",
+      "source_passage": "{\"SLC2A1\": {\"gene\": \"SLC2A1\", \"ensembl\": \"ENSG00000117394\", \"uniprot\": [\"P11166\"], \"protein_class\": [\"Cancer-related genes\", \"Disease related genes\", \"Essential proteins\", \"Human disease related genes\", \"Metabolic proteins\", \"Plasma proteins\", \"Potential drug targets\", \"Predicted intracellular proteins\", \"Predicted membrane proteins\", \"Transporters\"], \"subcellular_main\": [\"Plasma membrane\"], \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}, \"LDHA\": {\"gene\": \"LDHA\", \"ensembl\": \"ENSG00000134333\", \"uniprot\": [\"P00338\"], \"protein_class\": [\"Biomarker genes\", \"Cancer-related genes\", \"Disease related genes\", \"Enzymes\", \"FDA approved drug targets\", \"Human disease related genes\", \"Metabolic proteins\", \"Plasma proteins\", \"Predicted intracellular proteins\"], \"subcellular_main\": [\"Cytosol\"], \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}, \"NDRG1\": {\"gene\": \"NDRG1\", \"ensembl\": \"ENSG00000104419\", \"uniprot\": [\"Q92597\"], \"protein_class\": [\"Cancer-related genes\", \"Disease related genes\", \"Human disease related genes\", \"Plasma proteins\", \"Predicted intracellular proteins\", \"Predicted membrane proteins\"], \"subcellular_main\": [\"Cytosol\", \"Connecting piece\", \"Mid piece\", \"Principal piece\", \"End piece\"], \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}}",
+      "asymmetric_weighting_applied": true,
+      "caveats": "HPA subcellular annotations are derived from immortalised human cell lines rather than reactive spinal cord astrocytes; NDRG1 additionally shows sperm flagellar piece annotations in baseline HPA records."
+    },
+    {
+      "claim_id": "ORTH-08",
+      "claim_text": "HPA v25.1 core corroborates membrane-receptor and pericellular-protease architecture across the mediating receptor triad and membrane prior target: PLAUR (ENSG00000011422, Q03405) localises to the Plasma membrane as an FDA-approved drug target and CD marker; KDR (ENSG00000128052, P35968) localises to Vesicles as an FDA-approved drug target and RAS-pathway membrane receptor; CXCR4 (ENSG00000121966, P61073) is an FDA-approved G-protein coupled receptor CD marker with null subcellular_main (non-veto); and NRP1 (ENSG00000099250, O14786) carries dual Predicted membrane and Predicted secreted protein CD-marker annotations with mitochondrial subcellular entry.",
+      "direction": "supports",
+      "genes_covered": [
+        "CXCR4",
+        "KDR",
+        "NRP1",
+        "PLAUR"
+      ],
+      "evidence_modality": "hpa_v25_1_core_membrane_receptors",
+      "source_type": "hpa",
+      "source_id": "HPA:ENSG00000121966;HPA:ENSG00000128052;HPA:ENSG00000099250;HPA:ENSG00000011422",
+      "pmcid": null,
+      "year": null,
+      "hpa_version": "v25.1",
+      "title": "Human Protein Atlas v25.1 core records for mediating receptors CXCR4, KDR, NRP1, and prior target PLAUR.",
+      "retrieval_depth": "registry_record",
+      "verbatim_quote": "{\"gene\": \"PLAUR\", \"ensembl\": \"ENSG00000011422\", \"uniprot\": [\"Q03405\"], \"protein_class\": [\"Cancer-related genes\", \"CD markers\", \"FDA approved drug targets\", \"Predicted intracellular proteins\", \"Predicted membrane proteins\"], \"subcellular_main\": [\"Plasma membrane\"], \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}",
+      "source_passage": "{\"CXCR4\": {\"gene\": \"CXCR4\", \"ensembl\": \"ENSG00000121966\", \"uniprot\": [\"P61073\"], \"protein_class\": [\"Cancer-related genes\", \"CD markers\", \"Disease related genes\", \"FDA approved drug targets\", \"G-protein coupled receptors\", \"Human disease related genes\", \"Predicted membrane proteins\", \"Transporters\"], \"subcellular_main\": null, \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}, \"KDR\": {\"gene\": \"KDR\", \"ensembl\": \"ENSG00000128052\", \"uniprot\": [\"P35968\"], \"protein_class\": [\"Cancer-related genes\", \"CD markers\", \"Disease related genes\", \"Enzymes\", \"FDA approved drug targets\", \"Human disease related genes\", \"Plasma proteins\", \"Predicted membrane proteins\", \"RAS pathway related proteins\"], \"subcellular_main\": [\"Vesicles\"], \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}, \"NRP1\": {\"gene\": \"NRP1\", \"ensembl\": \"ENSG00000099250\", \"uniprot\": [\"O14786\"], \"protein_class\": [\"Cancer-related genes\", \"CD markers\", \"Plasma proteins\", \"Predicted intracellular proteins\", \"Predicted membrane proteins\", \"Predicted secreted proteins\", \"Transporters\"], \"subcellular_main\": [\"Mitochondria\"], \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}, \"PLAUR\": {\"gene\": \"PLAUR\", \"ensembl\": \"ENSG00000011422\", \"uniprot\": [\"Q03405\"], \"protein_class\": [\"Cancer-related genes\", \"CD markers\", \"FDA approved drug targets\", \"Predicted intracellular proteins\", \"Predicted membrane proteins\"], \"subcellular_main\": [\"Plasma membrane\"], \"secretome_location\": null, \"rna_brain_specificity\": null, \"rna_tissue_specificity\": null}}",
+      "asymmetric_weighting_applied": true,
+      "caveats": "NRP1 subcellular_main is annotated as Mitochondria in baseline HPA cell-line imaging despite Predicted membrane proteins and CD markers classes; CXCR4 lacks a subcellular_main call (non-veto). Baseline HPA core records do not resolve astrocytic versus endothelial expression in injured human spinal cord."
+    }
+  ],
+  "protein_corroboration_summary": {
+    "asymmetric_non_veto_policy": "Applied strictly per Phase A3 protocol: positive protein-class, subcellular, or SCI-tissue protein detection boosts mechanistic plausibility, whereas null HPA subcellular_main, secretome_location, or baseline brain/tissue specificity fields never veto secreted paracrine ligands (VEGFA, ADM) or injury-induced hypoxic programmes.",
+    "hpa_core_version": "HPA v25.1 commercial-safe core (excluding GTEx, TCGA, DepMap, OpenCell, BioPlex)",
+    "genes_assessed": 9,
+    "secreted_non_veto_genes": [
+      "VEGFA",
+      "ADM"
+    ],
+    "subcellular_corroborated_genes": {
+      "SLC2A1": [
+        "Plasma membrane"
+      ],
+      "PLAUR": [
+        "Plasma membrane"
+      ],
+      "LDHA": [
+        "Cytosol"
+      ],
+      "NDRG1": [
+        "Cytosol",
+        "Connecting piece",
+        "Mid piece",
+        "Principal piece",
+        "End piece"
+      ],
+      "KDR": [
+        "Vesicles"
+      ],
+      "NRP1": [
+        "Mitochondria"
+      ]
+    },
+    "null_subcellular_non_veto_genes": [
+      "VEGFA",
+      "ADM",
+      "CXCR4"
+    ],
+    "fda_approved_drug_targets_in_hpa_core": [
+      "VEGFA",
+      "CXCR4",
+      "KDR",
+      "PLAUR",
+      "LDHA"
+    ],
+    "potential_drug_targets_in_hpa_core": [
+      "SLC2A1"
+    ],
+    "direct_sci_tissue_protein_corroboration": [
+      "LDHA elevated at protein level by Western blot and enriched in IBA-1+ CD86+ spinal microglia by immunofluorescence in mouse SCI (PMID:42806831)."
+    ],
+    "uncorroborated_human_sci_proteomics_gaps": [
+      "No independent human SCI spatial proteomics or mass-spectrometry dataset in the local fulltext corpus directly quantifies ADM, PLAUR, or NDRG1 protein co-localisation at the myeloid-astrocyte lesion border."
+    ]
+  },
+  "notes": [
+    "Five unique full-text PubMed studies (PMID:42806831, PMID:41481451, PMID:34132743, PMID:39218784, PMID:40462837) and three HPA v25.1 commercial-safe core registry records provide orthogonal corroboration across the Add-on_0_GP hypoxic-myeloid-border module.",
+    "Programme-as-unit co-expression is strongest for the hypoxic glycolysis and angiogenesis core (VEGFA, CXCR4, SLC2A1 in human mechanical CNS compression PMID:41481451; CXCR4 co-expressed with glycolytic PKM in SCI hypoxia DEGs PMID:40462837; LDHA protein and lactate elevation in SCI microglia PMID:42806831).",
+    "Temporal metabolic directionality warrants caution: whereas PMID:42806831 demonstrates elevated LDHA protein and lactate in SCI microglia, PMID:39218784 notes weakened glycolysis and lactylation during the acute SCI phase prior to lactate supplementation, indicating phase-dependent regulation across injury timelines.",
+    "Direct orthogonal evidence for NDRG1 and PLAUR protein co-expression specifically within human SCI reactive-border astrocytes remains absent from the indexed fulltext corpus and should be flagged as a targeted validation priority in downstream synthesis."
+  ]
+}

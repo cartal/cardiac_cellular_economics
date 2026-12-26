@@ -1,0 +1,86 @@
+{
+  "spec_sha256": "926bde677eb1143b93d98a52cebae4e8a0338af7e976bca8df9b6a568e7ae926",
+  "programme_name": "Cholesterol_metabolite_enzyme_sensor_GP",
+  "niche": "Stromal-inflammation",
+  "executed_utc": "2026-12-26T14:40:13+00:00",
+  "dataset_id": "Burnside_et_al_H_sapiens_SCI_Xenium5K_12sections_v1",
+  "dataset_sha256": "3decb10f14fe8c6fc6823e025634f58ac99525494b13a9e0bde6c1abe4f618f4",
+  "n_cells": 767855,
+  "n_donors": 5,
+  "arms": [
+    {
+      "arm": "primary",
+      "matrix": "whole_cell",
+      "n_contact": 325,
+      "n_matched_control": 325,
+      "effect": 0.12433759467793463,
+      "effect_ci_low": -0.10979786224350989,
+      "effect_ci_high": 0.18057569993994885,
+      "empirical_p": 0.098,
+      "n_donors_contributing": 5,
+      "donor_sign_agreement": 0.6,
+      "donor_sign_consistent": false,
+      "notes": "mean of 5 within-donor matched contrasts; 60% of donors agree on the direction"
+    }
+  ],
+  "composition": {
+    "reference_cell_type": "Endothelial cells",
+    "sender_log2_fold_change": -0.8044577942405958,
+    "sender_ci_low": -0.8493880441150473,
+    "sender_ci_high": -0.7593434293251062,
+    "sender_shift_credible": true,
+    "receiver_log2_fold_change": 0.2598218049546648,
+    "receiver_ci_low": 0.2239956066395959,
+    "receiver_ci_high": 0.294807418876821,
+    "receiver_shift_credible": true,
+    "niche_level_effect": 0.08797350254925902,
+    "matched_within_cell_type_effect": 0.12433759467793463,
+    "variance_explained_by_composition": 0.9999999999999998,
+    "intrinsic_signal_persists_after_conditioning": false,
+    "verdict_reason": "The niche-level signal is log2 0.09, but it does not survive the contrast between contacting and matched non-contacting Myeloid cells (effect 0.12, p=0.0980). Meanwhile the Myeloid_lipid fraction changes by log2 -0.80 per unit of the covariate against Endothelial cells (95% CI -0.85 to -0.76), and composition explains 100% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+  },
+  "spillover": {
+    "tested": false,
+    "whole_cell_effect": 0.12433759467793463,
+    "nucleus_only_effect": 0.0,
+    "decontaminated_effect": 0.0,
+    "nucleus_only_retention": 0.0,
+    "decontaminated_retention": 0.0,
+    "spillover_index": 0.0,
+    "survives_spillover_gate": true,
+    "verdict_reason": "segmentation spillover was not tested: the scope assumption is that imaging artefacts were corrected upstream, before ingestion"
+  },
+  "moran": {
+    "moran_i": 0.2758126253592407,
+    "moran_i_z": 232.69707975845438,
+    "empirical_p": 0.005,
+    "null_model": "permutation within cell-type by niche strata",
+    "exceeds_composition_matched_null": true
+  },
+  "progression": {
+    "tested": true,
+    "covariate": "time_post_injury_ordinal_stage",
+    "n_donors": 5,
+    "n_donors_dropped_by_floor": 0,
+    "pseudobulk_spearman_rho": 0.6,
+    "pseudobulk_p_value": 0.28475697986529386,
+    "lodo_sign_consistent": true,
+    "lodo_min_rho": 0.39999999999999997,
+    "donor_stage_confounding_flag": true,
+    "not_tested_reason": ""
+  },
+  "target_niche_vs_rest_log2fc": 0.08797350254925902,
+  "receiver_intrinsic_niche_de_effect": 0.0605116194968606,
+  "receiver_intrinsic_empirical_p": 0.083,
+  "gates_passed": [
+    "spatial_autocorrelation",
+    "progression_association"
+  ],
+  "gates_failed": [
+    "contact_effect",
+    "composition_confound",
+    "donor_sign_consistency"
+  ],
+  "overall_spatial_verdict": "REFUTED",
+  "verdict_reason": "refuted on a hard gate: composition_confound. The niche-level signal is log2 0.09, but it does not survive the contrast between contacting and matched non-contacting Myeloid cells (effect 0.12, p=0.0980). Meanwhile the Myeloid_lipid fraction changes by log2 -0.80 per unit of the covariate against Endothelial cells (95% CI -0.85 to -0.76), and composition explains 100% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+}

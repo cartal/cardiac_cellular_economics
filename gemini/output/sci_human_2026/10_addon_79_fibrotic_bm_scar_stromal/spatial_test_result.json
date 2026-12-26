@@ -1,0 +1,86 @@
+{
+  "spec_sha256": "313084d13daf7068bae02bacd63db486a9e3d3fc8dd3e8c9a09a76ce9e80f872",
+  "programme_name": "Add-on_79_GP",
+  "niche": "Stromal-inflammation",
+  "executed_utc": "2026-12-26T14:42:51+00:00",
+  "dataset_id": "Burnside_et_al_H_sapiens_SCI_Xenium5K_12sections_v1",
+  "dataset_sha256": "3decb10f14fe8c6fc6823e025634f58ac99525494b13a9e0bde6c1abe4f618f4",
+  "n_cells": 767855,
+  "n_donors": 5,
+  "arms": [
+    {
+      "arm": "primary",
+      "matrix": "whole_cell",
+      "n_contact": 4401,
+      "n_matched_control": 4401,
+      "effect": -0.06753278110040697,
+      "effect_ci_low": -0.12182143007764094,
+      "effect_ci_high": -0.04254020953322262,
+      "empirical_p": 0.002,
+      "n_donors_contributing": 5,
+      "donor_sign_agreement": 0.8,
+      "donor_sign_consistent": true,
+      "notes": "mean of 5 within-donor matched contrasts; 80% of donors agree on the direction; 1 signature gene(s) fell below the detection floor in Endothelial cells: CTHRC1"
+    }
+  ],
+  "composition": {
+    "reference_cell_type": "Oligodendrocytes",
+    "sender_log2_fold_change": -0.49629241446837163,
+    "sender_ci_low": -0.5297179318616085,
+    "sender_ci_high": -0.463218745937441,
+    "sender_shift_credible": true,
+    "receiver_log2_fold_change": -0.4672620680883415,
+    "receiver_ci_low": -0.49712625101713737,
+    "receiver_ci_high": -0.43695852153472853,
+    "receiver_shift_credible": true,
+    "niche_level_effect": 0.16294530825816694,
+    "matched_within_cell_type_effect": -0.06753278110040697,
+    "variance_explained_by_composition": 0.8099999999999996,
+    "intrinsic_signal_persists_after_conditioning": false,
+    "verdict_reason": "The niche-level signal is log2 0.16, but it does not survive the contrast between contacting and matched non-contacting Endothelial cells cells (effect -0.07, p=0.0020). Meanwhile the Fibroblasts fraction changes by log2 -0.50 per unit of the covariate against Oligodendrocytes (95% CI -0.53 to -0.46), and composition explains 81% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+  },
+  "spillover": {
+    "tested": false,
+    "whole_cell_effect": -0.06753278110040697,
+    "nucleus_only_effect": 0.0,
+    "decontaminated_effect": 0.0,
+    "nucleus_only_retention": 0.0,
+    "decontaminated_retention": 0.0,
+    "spillover_index": 0.0,
+    "survives_spillover_gate": true,
+    "verdict_reason": "segmentation spillover was not tested: the scope assumption is that imaging artefacts were corrected upstream, before ingestion"
+  },
+  "moran": {
+    "moran_i": 0.40786239101645366,
+    "moran_i_z": 376.783797158616,
+    "empirical_p": 0.005,
+    "null_model": "permutation within cell-type by niche strata",
+    "exceeds_composition_matched_null": true
+  },
+  "progression": {
+    "tested": true,
+    "covariate": "time_post_injury_ordinal_stage",
+    "n_donors": 5,
+    "n_donors_dropped_by_floor": 0,
+    "pseudobulk_spearman_rho": 0.8999999999999998,
+    "pseudobulk_p_value": 0.03738607346849874,
+    "lodo_sign_consistent": true,
+    "lodo_min_rho": 0.7999999999999999,
+    "donor_stage_confounding_flag": true,
+    "not_tested_reason": ""
+  },
+  "target_niche_vs_rest_log2fc": 0.16294530825816694,
+  "receiver_intrinsic_niche_de_effect": 0.35630088148561345,
+  "receiver_intrinsic_empirical_p": 0.001,
+  "gates_passed": [
+    "spatial_autocorrelation",
+    "progression_association",
+    "donor_sign_consistency"
+  ],
+  "gates_failed": [
+    "contact_effect",
+    "composition_confound"
+  ],
+  "overall_spatial_verdict": "REFUTED",
+  "verdict_reason": "refuted on a hard gate: composition_confound. The niche-level signal is log2 0.16, but it does not survive the contrast between contacting and matched non-contacting Endothelial cells cells (effect -0.07, p=0.0020). Meanwhile the Fibroblasts fraction changes by log2 -0.50 per unit of the covariate against Oligodendrocytes (95% CI -0.53 to -0.46), and composition explains 81% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+}

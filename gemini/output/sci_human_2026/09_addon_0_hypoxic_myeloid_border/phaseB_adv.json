@@ -1,0 +1,239 @@
+{
+  "agent_role": "Phase B Adversarial Stress-Test & ClinicalTrials.gov v2 Auditor",
+  "phase": "Phase B",
+  "delegation_contract": {
+    "programme_dir": "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border",
+    "programme_name": "Add-on_0_GP",
+    "niche_name": "Reactive lesion border",
+    "sender_cell_type": "Myeloid_lipid",
+    "receiver_cell_type": "Astrocyte",
+    "disease_label": "spinal cord injury",
+    "disease_mondo_id": "MONDO:0005570",
+    "allowed_sources": [
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/research_brief.json",
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/spatial_test_result.json",
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/phaseA_lit.json",
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/phaseA_causal.json",
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/phaseA_orth.json",
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/registry_evidence.json",
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/fulltext.sqlite via scripts/batch_25/passages.py search"
+    ],
+    "excluded_sources": [
+      "SemMedDB",
+      "Enrichr",
+      "ARCHS4",
+      "DisGeNET",
+      "KEGG",
+      "COSMIC",
+      "OncoKB",
+      "snippet_only"
+    ]
+  },
+  "queries_executed": [
+    {
+      "query_id": "ADV-Q1",
+      "query": "VEGFA KDR VEGFR2 vascular permeability oedema blood-spinal cord barrier endothelial astrocyte",
+      "k": 6,
+      "source": "fulltext.sqlite"
+    },
+    {
+      "query_id": "ADV-Q2",
+      "query": "CXCL12 SDF-1 CXCR4 VEGFA ligand competition HIF-1alpha hypoxia intrinsic SLC2A1 NDRG1",
+      "k": 6,
+      "source": "fulltext.sqlite"
+    },
+    {
+      "query_id": "ADV-Q3",
+      "query": "LDHA lactate glycolysis astrocyte spinal cord injury detrimental neuroprotective contradiction",
+      "k": 6,
+      "source": "fulltext.sqlite"
+    }
+  ],
+  "challenges": [
+    {
+      "challenge_id": "ADV-01",
+      "category": "clinical_safety_efficacy",
+      "description": "Live ClinicalTrials.gov v2 screening across 32 indexed spinal cord injury (SCI) records reveals zero pharmacological clinical trials testing VEGFA, KDR, NRP1, or CXCR4 modulators in human SCI, whilst demonstrating high attrition amongst proximal acute-neuroprotection and hypoxia-conditioning SCI studies. Specifically, the Erythropoietin versus Methylprednisolone spinal shock study (NCT00561067) was terminated following an Italian Medicines Agency decision; the Riluzole in Spinal Cord Injury Study (NCT01597518) was terminated due to slow enrolment challenges; Acute Intermittent Hypoxia for Spinal Cord Repair (NCT03780829) was terminated after losing funding; Combined Therapeutic Air Mixture and Electrical Stimulation (NCT06101199) was terminated prior to redesign; and the AV650 tolperisone spasticity trial (NCT00531466) and catheter safety study (NCT01292941) were terminated or withdrawn. The three trials returned under the VEGF SCI query (NCT04017767, NCT03736382, NCT04889092) tested non-pharmacological intermittent hypoxia or blood-flow restriction exercise rather than VEGFA/KDR therapeutics. Repurposing oncology or ophthalmology VEGFA/KDR/CXCR4 drugs into acute human SCI therefore faces an unvalidated translational path compounded by demonstrated regulatory and recruitment attrition.",
+      "severity": "MAJOR",
+      "source_id": "ClinicalTrials:NCT00561067",
+      "verbatim_quote": "NCT00561067 (TERMINATED): Evaluation of Tolerability and Efficacy of Erythropoietin (EPO) Treatment in Spinal Shock: Comparative Study Versus Methylprednisolone (MP). Interventions: Erythropoietin, Methylprednisolone. Why stopped: Italian Medicines Agency decision.",
+      "source_passage": "NCT00561067 (TERMINATED): Evaluation of Tolerability and Efficacy of Erythropoietin (EPO) Treatment in Spinal Shock: Comparative Study Versus Methylprednisolone (MP). Interventions: Erythropoietin, Methylprednisolone. Why stopped: Italian Medicines Agency decision.",
+      "suggested_revision": "Downgrade translational readiness for VEGFA, KDR, and CXCR4 in SCI from high clinical tractability to unvalidated repurposing, explicitly separating approved oncology/ophthalmology drug precedent from the zero-trial pharmacological evidence base and documented termination history in acute human SCI (NCT00561067, NCT01597518, NCT03780829).",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "CAUSAL-03",
+          "target_source_id": "OpenTargets:ENSG00000112715;ENSG00000128052",
+          "weakness_type": "indication_transfer_overreach",
+          "critique_summary": "Cites 13 Open Targets v4 VEGFA/KDR drugs approved in oncology and ophthalmology without qualifying that zero interventional VEGFA/KDR drug trials exist in ClinicalTrials.gov v2 for human SCI and that proximal acute SCI pharmacotherapy trials (NCT00561067, NCT01597518) were terminated."
+        },
+        {
+          "target_claim_id": "CAUSAL-04",
+          "target_source_id": "OpenTargets:ENSG00000121966;ENSG00000099250",
+          "weakness_type": "indication_transfer_overreach",
+          "critique_summary": "Highlights CXCR4 clinical approvals in haematological malignancies (motixafortide, plerixafor) despite complete absence of CXCR4 pharmacological clinical trials in human SCI and acute-trial recruitment attrition."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-02",
+      "category": "clinical_safety_efficacy",
+      "description": "Pharmacological modulation of the VEGFA->KDR/NRP1 axis poses severe bidirectional vascular safety liabilities in human SCI. Primary single-cell evidence (PMID:40238113) demonstrates that myeloid VEGFA engagement of NRP1 and KDR drives enhanced vascular permeability and immune cell infiltration, corroborated by SIGNOR 4.0 (SIGNOR-157089), which explicitly annotates KDR autophosphorylation with increased permeability, and by SCI pathology evidence (PMID:41845409) showing that progressive vascular oedema worsens secondary ischaemia and neuronal apoptosis. Conversely, Open Targets v4 safety pharmacology records major mechanism-based vascular toxicities for both VEGFA (grade 3 hypertension, increase in systolic blood pressure and grade 3 hypertension, gastrointestinal toxicity, hand-foot syndrome, and AOP-Wiki Increase, Early Life Stage Mortality) and KDR (Hypertension, aneurysm, Hypertension and hand-foot skin reactions, drug toxicity, and Increased, Developmental Defects). In acute-to-subacute SCI patients already vulnerable to spinal shock, blood-spinal cord barrier breakdown, and autonomic dysreflexia, neither systemic VEGFA agonism (oedema and leukocyte extravasation hazard) nor systemic VEGFA/KDR blockade (grade 3 hypertension, aneurysm risk, and impaired microvascular perfusion) provides a safe therapeutic window without strict local, time-restricted dosing.",
+      "severity": "CRITICAL",
+      "source_id": "PMID:40238113",
+      "verbatim_quote": "VEGFA from myeloid cells interacted with NRP1, KDR, and FLT1 exclusively in SS conjunctiva (Fig. 5D), which are all related to angiogenesis and enhanced vascular permeability.30 In such a way, we speculated macrophages provided conditions for immune cell infiltration.",
+      "source_passage": "mechanism of immune cells’ infiltration. Systemic autoimmune diseases are often accompanied by migration of immune cells, and the local invasion also depends on interactions with endothelial cells.32 In order to understand it, we adopted cellphoneDB to show the existence of pairs of ligand and receptor between endothelial cells and myeloid cells. VEGFA from myeloid cells interacted with NRP1, KDR, and FLT1 exclusively in SS conjunctiva (Fig. 5D), which are all related to angiogenesis and enhanced vascular permeability.30 In such a way, we speculated macrophages provided conditions for immune cell infiltration.",
+      "suggested_revision": "Classify systemic VEGFA and KDR modulation as high-liability in acute human SCI, requiring explicit risk stratification for blood-spinal cord barrier permeability/oedema (agonism) and Open Targets v4 grade 3 hypertension and aneurysm toxicities (antagonism) before nominating either gene as a therapeutic target.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "CAUSAL-01",
+          "target_source_id": "SIGNOR-157100",
+          "weakness_type": "omitted_mechanism_safety_liability",
+          "critique_summary": "Presents SIGNOR-157100 VEGFA->KDR activation mechanistically without integrating the companion SIGNOR-157089 annotation of increased vascular permeability or the secondary oedema and immune infiltration hazard in SCI."
+        },
+        {
+          "target_claim_id": "CAUSAL-03",
+          "target_source_id": "OpenTargets:ENSG00000112715;ENSG00000128052",
+          "weakness_type": "omitted_opentargets_safety_liabilities",
+          "critique_summary": "Emphasises Open Targets v4 clinical druggability for VEGFA and KDR whilst omitting Open Targets v4 safety liabilities including grade 3 hypertension, systolic blood pressure elevation, and aneurysm risk."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-03",
+      "category": "cellular_attribution",
+      "description": "The inferred Add-on_0_GP cell-cell communication direction (Myeloid_lipid VEGFA -> Astrocyte KDR/NRP1) is directly contradicted by primary mammalian SCI single-cell transcriptomics (PMID:34132743), which maps Vegfr1 and Vegfr2 (KDR) predominantly to endothelial cells across all post-injury time points whilst identifying astrocytes themselves as the highest VEGFA-expressing population prior to injury and at 1 dpi. Cross-tissue scRNA-seq (PMID:40238113) independently confirms that myeloid VEGFA engages KDR and NRP1 on endothelial cells rather than glia, and PMID:34132743 further maps Glut1 (SLC2A1) to astrocyte-associated blood-spinal cord barrier vessels rather than strictly astrocytic cytoplasm. Crucially, in the human Xenium Prime 5K spatial audit (spatial_test_result.json), segmentation spillover was not tested (spillover.tested = false), and the prior downstream target PLAUR fell below the detection floor in Astrocyte. Apparent Astrocyte KDR/NRP1/SLC2A1 signal in whole-cell masks adjacent to Myeloid_lipid cells is therefore highly vulnerable to neurovascular-unit endothelial transcript spillover and sender-receiver inversion.",
+      "severity": "CRITICAL",
+      "source_id": "PMID:34132743",
+      "verbatim_quote": "Vegfa expression was highest in astrocytes before injury and at 1 dpi, and Vegfr1 and Vegfr2 receptors were highly expressed by endothelial cells at all time points.",
+      "source_passage": "ing to Vegfr1 and Vegfr2 on endothelial cells facilitates the proliferation, survival, and directional sprouting of tip cell filipodia during angiogenesis (Apte et al., 2019; Gerhardt et al., 2003; Reinert et al., 2014). High Vegfa interaction scores were present for many cell types across myeloid, vascular, and macroglia categories (Fig. 7, B–D). Vegfa expression was highest in astrocytes before injury and at 1 dpi, and Vegfr1 and Vegfr2 receptors were highly expressed by endothelial cells at all time points. These data may lead to the hypothesis that major cues for new vessel formation are derived from multiple cell types including infiltrating myeloid as well as resident neural cells (Fig. 7 F). Strikingly, the strongest interactions among the Vegf family members after SCI were associated with Plgf binding to Vegfr1 (Fig. 7, C and D). PLGF mediates a",
+      "suggested_revision": "Reframe VEGFA->KDR/NRP1 signalling at the reactive lesion border as a myeloid/astrocytic-to-endothelial neurovascular axis rather than a direct Myeloid_lipid-to-Astrocyte paracrine edge, and require nucleus-only transcript re-quantification and endothelial marker decontamination before attributing KDR, NRP1, or SLC2A1 to Astrocyte receivers.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "CAUSAL-02",
+          "target_source_id": "OmniPath:VEGFA->NRP1;NRP1->KDR;VEGFA->KDR",
+          "weakness_type": "cell_type_agnostic_network_misattribution",
+          "critique_summary": "Commercial OmniPath edges (VEGFA->KDR curation effort 72; VEGFA->NRP1) verify molecular binding but are cell-type-agnostic and do not validate Astrocyte receptor localisation against primary SCI endothelial KDR enrichment (PMID:34132743)."
+        },
+        {
+          "target_claim_id": "ORTH-08",
+          "target_source_id": "HPA:ENSG00000121966;HPA:ENSG00000128052;HPA:ENSG00000099250;HPA:ENSG00000011422",
+          "weakness_type": "bulk_tissue_localisation_confound",
+          "critique_summary": "HPA baseline expression of KDR, NRP1, CXCR4, and PLAUR cannot resolve endothelial versus astrocytic compartmentalisation at the human SCI lesion border, where PLAUR is below the detection floor in Astrocyte and segmentation spillover remains untested."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-04",
+      "category": "competing_ligands",
+      "description": "Attributing CXCR4 receptor signalling in Add-on_0_GP to Myeloid_lipid VEGFA ignores both canonical chemokine ligand competition and the absence of a curated direct VEGFA->CXCR4 binding edge in OmniPath or SIGNOR 4.0 (CAUSAL-02). Primary single-cell interaction analysis (PMID:40238113) identifies CXCL12-CXCR4 and CXCL14-CXCR4 as the dominant immune-infiltrating ligand-receptor pairs driving CXCR4 activation, whilst human mechanical neural compression (PMID:41481451) co-induces CXCL12 alongside CXCR4 and VEGFA within the same hypoxia-angiogenesis leading edge. Furthermore, within the VEGF family itself after SCI (PMID:34132743), the strongest ligand-receptor interaction scores arise from Plgf (PGF) binding to Vegfr1 (FLT1) rather than myeloid VEGFA signalling to astrocytic receptors. Consequently, CXCR4 activity in the reactive lesion border is far more plausibly governed by CXCL12/CXCL14 chemokine gradients and hypoxia-driven transcriptional co-regulation than by direct VEGFA ligation.",
+      "severity": "MAJOR",
+      "source_id": "PMID:40238113",
+      "verbatim_quote": "Cxcl12-Cxcr4 and Cxcl14-Cxcr4 interactions both existed in healthy and SS conjunctiva, and their upregulated expression might be the initiator of T cell infiltration in the conjunctiva.",
+      "source_passage": "d CXCL families from immune cells promoted T cell infiltration,61 and recently fibroblast was also found to participate in it through mainly Cxcl12-Cxcr4 and Cxcl14-Cxcr4.33,34 We have identified three immuno-fibroblast clusters with high expression of complement bodies, Cxcl12 and Cxcl14, and their proportions all increased in the SS conjunctiva. Cxcl12-Cxcr4 and Cxcl14-Cxcr4 interactions both existed in healthy and SS conjunctiva, and their upregulated expression might be the initiator of T cell infiltration in the conjunctiva.",
+      "suggested_revision": "Decouple CXCR4 from direct VEGFA ligand attribution in Add-on_0_GP, explicitly modelling CXCL12 and CXCL14 as competing canonical ligands for CXCR4 and PGF as a competing VEGF-family ligand in future spatial regression and perturbation assays.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "LIT-05",
+          "target_source_id": "PMID:40462837",
+          "weakness_type": "competing_canonical_ligand_confound",
+          "critique_summary": "Supports CXCR4 as a high-AUC hypoxia-associated hub gene in SCI but provides no mechanistic proof that VEGFA rather than canonical CXCL12 or CXCL14 engages CXCR4."
+        },
+        {
+          "target_claim_id": "ORTH-05",
+          "target_source_id": "PMID:40462837",
+          "weakness_type": "unverified_ligand_receptor_pairing",
+          "critique_summary": "Orthogonal co-expression of CXCR4 in SCI hypoxia DEGs reflects shared hypoxic transcriptional control rather than confirming a non-canonical VEGFA->CXCR4 receptor interaction absent from OmniPath and SIGNOR 4.0."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-05",
+      "category": "spatial_functional_contradiction",
+      "description": "Quantitative spatial verification of Add-on_0_GP in the human SCI Xenium Prime 5K dataset (spatial_test_result.json) yields an overall spatial verdict of WEAK, directly undermining the claim of a reproducible paracrine signalling programme in reactive-border astrocytes. Two mandatory gates failed: progression_association failed leave-one-donor-out consistency (pseudobulk Spearman rho = 0.30, p = 0.6238, lodo_sign_consistent = false, donor_stage_confounding_flag = true), and donor_sign_consistency failed with only 60% donor agreement (donor_sign_agreement = 0.60 across n = 5 donors). Moreover, the niche-level effect is negative (target_niche_vs_rest_log2fc = -0.0584), and receiver-intrinsic differential expression in reactive-border astrocytes is negative with null statistical support (receiver_intrinsic_niche_de_effect = -0.2863, receiver_intrinsic_empirical_p = 1.0), whilst PLAUR fell below detection floor in Astrocyte and segmentation spillover was untested. Mechanistically, human mechanical neural compression data (PMID:41481451) prove that VEGFA, ADM, SLC2A1, and glycolytic genes are co-activated cell-intrinsically via shared HIF-1alpha hypoxia and oxidative stress pathways, requiring their exclusion to isolate stress-specific signatures. Because Add-on_0_GP was reconstructed post hoc via NicheCompass_AddOn_Empirical_Latent_Deconvolution from an unconstrained empty-.varm add-on latent factor rather than a prior ligand-receptor mask, its apparent covariance most parsimoniously captures shared local tissue hypoxia and donor-heterogeneous stress collinearity rather than causal Myeloid_lipid-to-Astrocyte paracrine signalling.",
+      "severity": "CRITICAL",
+      "source_id": "PMID:41481451",
+      "verbatim_quote": "Nonetheless, several genes, including ADM, HK2, ANG, ANGPTL4, DDIT4, FOSL2, PLOD2, SLC2A1, STC2, and VEGFA, were also shared with GO terms related to hypoxia and oxidative stress responses.",
+      "source_passage": "ess responses (e.g., hypoxia, nutrient deprivation), we computed the Jaccard overlap between our gene set and all relevant child Gene Ontology (GO) terms under the “response to stress” (GO:0006950) root term. The analysis revealed minimal overlap, indicating that our gene signature was largely distinct from other stress-related pathways (Fig. 5L). Nonetheless, several genes, including ADM, HK2, ANG, ANGPTL4, DDIT4, FOSL2, PLOD2, SLC2A1, STC2, and VEGFA, were also shared with GO terms related to hypoxia and oxidative stress responses. Because the expression of these genes can be influenced by multiple stressors, we refined our gene set by excluding any genes present in other stress-associated GO categories, thereby obtaining a solid stress–specific gene signature.",
+      "suggested_revision": "Retain Add-on_0_GP strictly as an exploratory, non-prioritised hypoxia-collinear latent factor (overall spatial verdict WEAK) rather than a validated paracrine drug-target axis, and require donor-balanced replication, HIF-1alpha hypoxia covariate adjustment, and nucleus-only spillover testing before any downstream translational escalation.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "LIT-01",
+          "target_source_id": "PMID:41481451",
+          "weakness_type": "cell_intrinsic_hypoxia_collinearity",
+          "critique_summary": "Co-upregulation of VEGFA, ADM, and SLC2A1 in mechanical compression (PMID:41481451) reflects cell-intrinsic HIF-1alpha hypoxia collinearity, explaining why post-hoc empty-.varm add-on deconvolution groups these genes despite receiver_intrinsic_empirical_p = 1.0 and WEAK spatial reproducibility."
+        },
+        {
+          "target_claim_id": "ORTH-06",
+          "target_source_id": "HPA:ENSG00000112715;HPA:ENSG00000148926",
+          "weakness_type": "failed_spatial_replication_and_posthoc_reconstruction",
+          "critique_summary": "Baseline HPA co-presence of VEGFA and ADM does not overcome failed human SCI spatial progression (rho = 0.30, lodo = false), failed donor sign consistency (0.60), inverted receiver-intrinsic niche expression (-0.2863), or post-hoc empty-.varm latent reconstruction."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-06",
+      "category": "spatial_functional_contradiction",
+      "description": "The de novo downstream metabolic targets of Add-on_0_GP (LDHA, SLC2A1, NDRG1) exhibit sharp 2024-2026 functional polarity contradictions and cell-type mismatches in SCI that prevent unambiguous agonist or antagonist target specification. In 2026, PMID:42806831 demonstrated that AAV-shLDHA knockdown in SCI mice lowers injury-site lactate, H4K12la histone lactylation, and NDUFS7-driven microglial reverse electron transport, implicating elevated LDHA as pro-inflammatory and detrimental. Directly opposing this polarity, PMID:39218784 (2024) reported weakened glycolysis and protein lactylation in acute SCI where exercise-mediated lactate elevation enhanced lactylation and improved motor recovery, whilst PMID:42553307 described a biphasic FKBP5-LDHA trajectory shifting from acute IL-1beta inflammation to late repair. Critically, all three mechanistic studies attribute the LDHA/lactylation phenotype primarily to microglia and macrophages rather than reactive-border astrocytes. In parallel, chronic human spinal cord inflammatory lesion borders display persistent NDRG1 downregulation rather than hypoxic induction (PMID:28981455), further contradicting uniform co-activation of the de novo Add-on_0_GP target module.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42806831",
+      "verbatim_quote": "To further validate the causal relationship between lactate metabolism, H4K12la, and NDUFS7 expression in vivo, we knocked down LDHA in the spinal cord of SCI mice using an AAV system.",
+      "source_passage": "To further validate the causal relationship between lactate metabolism, H4K12la, and NDUFS7 expression in vivo, we knocked down LDHA in the spinal cord of SCI mice using an AAV system. AAV‐shLDHA was injected 14 days before SCI, and spinal cord tissues were harvested at 28 Dpi (Figure S5A). Western blot showed that LDHA knockdown significantly reduced histone lactylation and H4K12la levels, and downregulated NDUFS7 protein expression (Figure S5B–F). Local lactate concentration at the injury site was also significantly decreased",
+      "suggested_revision": "Do not nominate LDHA, SLC2A1, or NDRG1 as unidirectional therapeutic targets from Add-on_0_GP; instead, stratify glycolytic and lactylation hypotheses by post-injury phase (acute versus subacute/chronic) and cell compartment (myeloid versus astrocyte versus endothelium) to resolve the 2024-2026 polarity conflict.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "LIT-07",
+          "target_source_id": "PMID:29349661",
+          "weakness_type": "unresolved_functional_polarity_conflict",
+          "critique_summary": "HIF-1/PKM2 transcriptional induction of SLC2A1 and LDHA in injured spinal cord does not resolve whether glycolytic lactate elevation is detrimental (PMID:42806831) or neuroprotective (PMID:39218784) across SCI phases."
+        },
+        {
+          "target_claim_id": "ORTH-07",
+          "target_source_id": "HPA:ENSG00000117394;HPA:ENSG00000134333;HPA:ENSG00000104419",
+          "weakness_type": "cell_type_and_chronic_state_discordance",
+          "critique_summary": "HPA baseline expression of SLC2A1, LDHA, and NDRG1 ignores the microglial/endothelial provenance of SCI functional phenotypes and chronic human spinal cord border NDRG1 downregulation (PMID:28981455)."
+        }
+      ]
+    }
+  ],
+  "notes": {
+    "overall_adversarial_verdict": "Add-on_0_GP fails critical spatial, cellular-attribution, and vascular-safety stress tests (3 CRITICAL, 3 MAJOR challenges). Given the WEAK human spatial verdict (failed progression_association rho=0.30, lodo=false; failed donor_sign_consistency 0.60; receiver_intrinsic_empirical_p = 1.0), post-hoc empty-.varm reconstruction, endothelial KDR misattribution, untested segmentation spillover, competing CXCL12/CXCL14 ligands on CXCR4, unresolved 2024-2026 LDHA/lactate polarity, zero clinical VEGFA/CXCR4 SCI drug precedent, and severe Open Targets v4 VEGFA/KDR vascular safety liabilities, this programme should be held as an exploratory hypoxia-collinear signature rather than escalated for therapeutic targeting.",
+    "severity_counts": {
+      "CRITICAL": 3,
+      "MAJOR": 3,
+      "MINOR": 0
+    },
+    "mandatory_categories_covered": [
+      "clinical_safety_efficacy",
+      "competing_ligands",
+      "cellular_attribution",
+      "spatial_functional_contradiction"
+    ],
+    "nct_trials_cited": [
+      "NCT00561067",
+      "NCT01597518",
+      "NCT03780829",
+      "NCT06101199",
+      "NCT00531466",
+      "NCT01292941",
+      "NCT04017767",
+      "NCT03736382",
+      "NCT04889092"
+    ],
+    "spatial_gates_audited": {
+      "overall_spatial_verdict": "WEAK",
+      "gates_failed": [
+        "progression_association",
+        "donor_sign_consistency"
+      ],
+      "donor_sign_agreement": 0.6,
+      "progression_spearman_rho": 0.3,
+      "progression_lodo_sign_consistent": false,
+      "receiver_intrinsic_niche_de_effect": -0.28628923277363666,
+      "receiver_intrinsic_empirical_p": 1.0,
+      "spillover_tested": false,
+      "below_detection_floor_in_astrocyte": [
+        "PLAUR"
+      ]
+    }
+  }
+}

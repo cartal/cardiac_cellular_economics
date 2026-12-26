@@ -47,7 +47,7 @@ CANONICAL_NODES: list[dict[str, object]] = [
     {"id": "ctgov", "stage": 3, "x": 450, "y": 168, "w": 190, "h": 72, "title": "3b. ClinicalTrials v2"},
     {"id": "verify", "stage": 4, "x": 690, "y": 20, "w": 165, "h": 56, "title": "4a. Verifier Gate"},
     {"id": "retract", "stage": 4, "x": 690, "y": 92, "w": 165, "h": 56, "title": "4b. Retraction Gate"},
-    {"id": "adj", "stage": 4, "x": 690, "y": 164, "w": 165, "h": 56, "title": "4c. Adjudicator"},
+    {"id": "adj", "stage": 4, "x": 690, "y": 164, "w": 165, "h": 56, "title": "4c. Tier Synthesiser"},
     {"id": "crate", "stage": 4, "x": 690, "y": 236, "w": 165, "h": 56, "title": "4d. RO-Crate 1.3"},
     {"id": "viz", "stage": 5, "x": 900, "y": 106, "w": 150, "h": 96, "title": "5. Explorer"},
 ]

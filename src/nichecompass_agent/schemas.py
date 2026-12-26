@@ -42,6 +42,21 @@ class Severity(StrEnum):
     MINOR = "MINOR"
 
 
+class HypothesisTier(StrEnum):
+    """Priority tier for synthesised target hypotheses (no hard filtering)."""
+
+    T1 = "T1"
+    T2 = "T2"
+    T3 = "T3"
+
+
+class SpotPolarity(StrEnum):
+    """Whether an evidence finding represents a strong spot or weak spot."""
+
+    STRONG_SPOT = "STRONG_SPOT"
+    WEAK_SPOT = "WEAK_SPOT"
+
+
 # ---------------------------------------------------------------------------
 # NicheCompass Input Fixture Models
 # ---------------------------------------------------------------------------
@@ -481,3 +496,118 @@ class MechanismFigureSpec(BaseModel):
     adversarial_caveats: list[str]
     cohort_summary_line: str
     spatial_summary_lines: list[str] = Field(default_factory=list)
+
+
+# ---------------------------------------------------------------------------
+# Tiered Multi-Programme Target Hypothesis Synthesis Models (T1H1, T2H1, T3H1)
+# ---------------------------------------------------------------------------
+
+
+class CommunityCellRole(BaseModel):
+    """Role of a specific cell type inside a NicheCompass spatial community."""
+
+    cell_type: str
+    cell_ontology_id: str
+    proportion_in_niche: float = Field(ge=0.0, le=1.0)
+    mean_cells_per_donor_niche: int = Field(ge=0, default=0)
+    mechanistic_role: str
+    primary_spatial_neighbours: list[str] = Field(default_factory=list)
+    active_genes_in_cell_type: list[str] = Field(default_factory=list)
+    evidence_note: str = ""
+
+
+class NicheCommunityContext(BaseModel):
+    """Spatial community and resident cell architecture grounding a hypothesis."""
+
+    niche_id: str
+    niche_name: str
+    disease_label: str
+    disease_mondo_id: str
+    disease_efo_id: str
+    tissue_uberon_id: str
+    involved_cells: list[CommunityCellRole] = Field(default_factory=list)
+    spatial_interaction_summary: str = ""
+    spatial_provenance_kind: SpatialProvenanceKind = SpatialProvenanceKind.DECLARED
+
+
+class HypothesisSpot(BaseModel):
+    """Verified strong spot or weak spot annotated onto a target hypothesis."""
+
+    pillar: str
+    polarity: SpotPolarity
+    strength_or_risk_level: str
+    summary: str
+    source_ids: list[str] = Field(default_factory=list)
+    verbatim_quote: str = ""
+    verified: bool = False
+    de_risking_experiment: str = ""
+
+
+class EvidencePillarProfile(BaseModel):
+    """Non-filtering evidence layers attached to a synthesised target hypothesis."""
+
+    spatial_community_status: str
+    literature_sources_count: int = 0
+    full_text_xml_count: int = 0
+    de_novo_gene_coverage_ratio: float | None = None
+    causal_signalling_summary: str = ""
+    orthogonal_corroboration_summary: str = ""
+    tractability_summary: str = ""
+    clinical_safety_summary: str = ""
+    bioinformatics_notes: str = ""
+
+
+class TargetHypothesisBlueprint(BaseModel):
+    """Optional multi-programme or refined target hypothesis synthesis blueprint."""
+
+    title: str
+    target_genes: list[str]
+    proposed_modality_direction: str
+    source_programme_names: list[str]
+    mechanistic_summary: str
+    preferred_tier: HypothesisTier | None = None
+    tier_rationale: str = ""
+    primary_niche_name: str = ""
+    involved_sender_cells: list[str] = Field(default_factory=list)
+    involved_receiver_cells: list[str] = Field(default_factory=list)
+    co_involved_cells: list[str] = Field(default_factory=list)
+    extra_strong_spots: list[HypothesisSpot] = Field(default_factory=list)
+    extra_weak_spots: list[HypothesisSpot] = Field(default_factory=list)
+    next_experiments: list[str] = Field(default_factory=list)
+
+
+class TargetHypothesis(BaseModel):
+    """Single prioritised target hypothesis grounded in niche communities and cells."""
+
+    hypothesis_id: str
+    tier: HypothesisTier
+    rank_in_tier: int = Field(ge=1)
+    title: str
+    mechanistic_summary: str
+    target_genes: list[str]
+    proposed_modality_direction: str
+    source_programme_names: list[str]
+    source_dossier_ids: list[str] = Field(default_factory=list)
+    community_contexts: list[NicheCommunityContext] = Field(default_factory=list)
+    evidence_pillars: EvidencePillarProfile
+    strong_spots: list[HypothesisSpot] = Field(default_factory=list)
+    weak_spots: list[HypothesisSpot] = Field(default_factory=list)
+    tier_rationale: str = ""
+    next_experiments: list[str] = Field(default_factory=list)
+
+
+class TargetHypothesisPortfolio(BaseModel):
+    """Complete non-filtering inventory of tiered target hypotheses (T1H1, T2H1, T3H1)."""
+
+    portfolio_id: str
+    dataset_label: str
+    generated_utc: str = Field(
+        default_factory=lambda: datetime.now(UTC).isoformat(timespec="seconds")
+    )
+    filtering_policy: str = "NO_HARD_FILTERING_EVIDENCE_ANNOTATED_TIERING"
+    total_programmes_analysed: int
+    total_hypotheses_synthesised: int
+    tier_counts: dict[str, int] = Field(default_factory=lambda: {"T1": 0, "T2": 0, "T3": 0})
+    community_inventory: list[dict[str, Any]] = Field(default_factory=list)
+    hypotheses: list[TargetHypothesis] = Field(default_factory=list)
+    compliance_summary: dict[str, Any] = Field(default_factory=dict)

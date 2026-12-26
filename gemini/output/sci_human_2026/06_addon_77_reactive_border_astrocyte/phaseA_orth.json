@@ -1,0 +1,225 @@
+{
+  "agent_role": "Phase A3 Orthogonal Programme-as-Unit Researcher",
+  "phase": "A3_orthogonal_programme_as_unit",
+  "delegation_contract": {
+    "programme_dir": "output/sci_human_2026/06_addon_77_reactive_border_astrocyte/",
+    "programme_name": "Add-on_77_GP",
+    "niche_name": "Reactive lesion border",
+    "allowed_sources": [
+      "hpa_core.json (commercial-safe HPA v25.1 core only)",
+      "fulltext.sqlite via scripts/batch_25/passages.py search"
+    ],
+    "excluded_sources": [
+      "GTEx",
+      "TCGA",
+      "DepMap",
+      "OpenCell",
+      "BioPlex"
+    ],
+    "max_tool_calls": 8
+  },
+  "queries_executed": [
+    "single-cell spatial astrocyte spinal cord injury TNC SERPINA3",
+    "proteomic spinal cord injury tenascin-C TNC ITGB1 ITGAV CDH2 GAP43",
+    "border-forming astrocyte scar single-nucleus transcriptomics spinal cord injury",
+    "oligodendrocyte precursor OPC TNC CADM3 MAP1B TUBB2B CLIC4",
+    "TNC tenascin-C astrocyte spinal cord",
+    "SERPINA3 astrocyte spinal cord injury",
+    "ITGAV ITGB1 ITGA3 tenascin integrin",
+    "CDH2 N-cadherin astrocyte border scar",
+    "proteomics mass spectrometry spinal cord injury",
+    "single-cell atlas astrocyte OPC spinal cord injury",
+    "CLIC4 MAP1B TUBB2B CADM3",
+    "reactive astrocyte border TNC SERPINA3"
+  ],
+  "claims": [
+    {
+      "claim_id": "ORTH-01",
+      "source_type": "pubmed",
+      "source_id": "PMID:37558705",
+      "pmcid": "PMC10412553",
+      "year": 2023,
+      "title": "Single-cell analysis reveals region-heterogeneous responses in rhesus monkey spinal cord with complete injury.",
+      "retrieval_depth": "full_text_xml",
+      "evidence_tier": "orthogonal_single_cell_atlas",
+      "genes_corroborated": [
+        "SERPINA3"
+      ],
+      "claim": "In an independent non-human primate single-cell and single-nucleus RNA-seq spinal cord injury atlas (199,870 profiles across acute to chronic stages), all astrocytes in the lesion-adjacent spared activated region exhibited coordinated upregulation of SERPINA3 alongside CHI3L1 and GFAP, whilst activated and dividing OPC states co-emerged in the same peri-lesional compartment.",
+      "programme_unit_relevance": "Directly corroborates de novo Add-on_77_GP target SERPINA3 induction in reactive lesion-border astrocytes within a primate SCI single-cell atlas that also resolves reactive astrocyte and OPC niche co-occupancy.",
+      "verbatim_quote": "Our data showed that all astrocytes in the SA showed upregulation of SERPINA3, CHI3L1, and GFAP.",
+      "source_passage": "Previous reports in mice identified Serpina3n as a marker of reactive astrocytes55. Our data showed that all astrocytes in the SA showed upregulation of SERPINA3, CHI3L1, and GFAP. However, most of the injury-induced genes except GFAP were upregulated in the SL mainly at 7 dpi and recovered to lower levels thereafter (Fig. 5i). Combined with the low proportion of AW-AS and AG-AS in SL, these results suggest the astrocytes were minimally activated in the distal lumbar tissue after SCI.",
+      "asymmetric_non_veto_applied": false,
+      "commercial_safe": true
+    },
+    {
+      "claim_id": "ORTH-02",
+      "source_type": "pubmed",
+      "source_id": "PMID:42439612",
+      "pmcid": "PMC13359628",
+      "year": 2026,
+      "title": "Understanding the Role of Fibrotic Scarring in Shaping the Lesion Site and Neural Repair After Spinal Cord Injury.",
+      "retrieval_depth": "full_text_xml",
+      "evidence_tier": "orthogonal_spatial_border_functional",
+      "genes_corroborated": [
+        "ITGB1",
+        "CDH2",
+        "GAP43",
+        "TNC"
+      ],
+      "claim": "Lesion-border SCI studies demonstrate functional coupling between integrin beta-1 (ITGB1), N-cadherin (CDH2), and GAP43-positive axonal remodelling at the astrocytic-fibrotic border: blockade of integrin beta-1 attenuated astrocytic border scarring and increased GAP43-positive fibres, and N-cadherin blockade reduced astrocyte scar formation to a comparable degree in response to fibrotic extracellular matrix.",
+      "programme_unit_relevance": "Orthogonally links the Add-on_77_GP integrin receptor complex (ITGB1 pairing with ITGAV/ITGA3), prior cell-adhesion target CDH2, and de novo remodelling target GAP43 within the reactive lesion border niche.",
+      "verbatim_quote": "Integrin β1 antibody treatment reduced astrocyte scar formation, improved functional recovery, and increased the number of 5-HT, GAP43, and tyrosine hydroxylase-positive axonal fibers both within and beyond the injury site [82]. Similarly, antibody blockade of N-cadherin attenuated astrocyte scar formation to a comparable extent, supporting the role of this pathway in astrocytic responses to fibrotic ECM [82].",
+      "source_passage": "o scar-forming astrocytes, potentially through integrin-mediated ECM sensing, thereby reinforcing the astrocytic border. Integrin β1 antibody treatment reduced astrocyte scar formation, improved functional recovery, and increased the number of 5-HT, GAP43, and tyrosine hydroxylase-positive axonal fibers both within and beyond the injury site [82]. Similarly, antibody blockade of N-cadherin attenuated astrocyte scar formation to a comparable extent, supporting the role of this pathway in astrocytic responses to fibrotic ECM [82].",
+      "asymmetric_non_veto_applied": false,
+      "commercial_safe": true
+    },
+    {
+      "claim_id": "ORTH-03",
+      "source_type": "pubmed",
+      "source_id": "PMID:33436375",
+      "pmcid": "PMC8105904",
+      "year": 2021,
+      "title": "CSF SERPINA3 Levels Are Elevated in Patients With Progressive MS.",
+      "retrieval_depth": "full_text_xml",
+      "evidence_tier": "orthogonal_ms_proteomics",
+      "genes_corroborated": [
+        "SERPINA3"
+      ],
+      "claim": "Paired CNS transcriptomic microarray and mass-spectrometry proteomic profiling across chronic neuroinflammatory CNS injury time points (days 8, 36, 50, and 90) quantified concordant mRNA and protein abundance of Serpina3n (murine orthologue of SERPINA3), complementing elevated secreted SERPINA3 detected in human cerebrospinal fluid.",
+      "programme_unit_relevance": "Provides mass-spectrometry proteomic and extracellular biofluid corroboration that SERPINA3 translates to detectable CNS and secreted protein during chronic neuroinflammatory remodelling.",
+      "verbatim_quote": "(B) Gene expression levels and protein abundance for Serpina3n and S100A4 were determined by means of microarrays and mass spectrometry, respectively, in CNS samples obtained at d8, d36, d50, and d90 postimmunization (n = 4).",
+      "source_passage": "(A) Disease course after EAE induction. Only time points chosen for analyses are annotated. (B) Gene expression levels and protein abundance for Serpina3n and S100A4 were determined by means of microarrays and mass spectrometry, respectively, in CNS samples obtained at d8, d36, d50, and d90 postimmunization (n = 4). (C) messenger RNA expression levels for Serpina3n and S100A4 determined by quantitative PCR in CNS from EAE mice or control mice during disease course. Gray bars indicate the additional time point during the inflammatory phase of the disease (d16 postimmunization). Glyceraldehyde-3-phosphate dehydrogenase was used as endogenous control. Results ar",
+      "asymmetric_non_veto_applied": false,
+      "commercial_safe": true
+    },
+    {
+      "claim_id": "ORTH-04",
+      "source_type": "pubmed",
+      "source_id": "PMID:39002719",
+      "pmcid": "PMC12147598",
+      "year": 2025,
+      "title": "Convergent and divergent transcriptional reprogramming of motor and sensory neurons underlying response to peripheral nerve injury.",
+      "retrieval_depth": "full_text_xml",
+      "evidence_tier": "orthogonal_single_cell_reanalysis",
+      "genes_corroborated": [
+        "ITGB1"
+      ],
+      "claim": "Cross-dataset neurotrauma transcriptomic analysis incorporating rat SCI single-cell RNA-seq identified an injury-induced focal-adhesion module encompassing integrin beta-1 (Itgb1) alongside focal-adhesion adaptors mediating cell-matrix adhesion and axonal regeneration.",
+      "programme_unit_relevance": "Corroborates conservation of the integrin beta-1 focal-adhesion receptor axis as a coordinated injury-responsive transcriptional module across independent neurotrauma single-cell datasets.",
+      "verbatim_quote": "We found nine genes annotated with the term of “focal adhesion”, including integrins (Itga7, Itgb1), and FA molecules (Tln1, Tes, Trim15, Fig. 3b). Six out of nine genes have been reported with roles in axon regeneration, including Pdlim1, Flrt3, Itgb1, Itga7, Tln1 and the recently identified Map2k1 [43].",
+      "source_passage": "rentiation gene, had extremely low expression during development but was induced in damaged nerve and soma, including sensory and motor neurons and RGCs (Fig. 4a). Focal adhesions (FAs) are sub-cellular structures containing integrins and FA molecules, such as talin, vinculin, paxillin and focal adhesion kinase, and mediating cell-matrix adhesion. We found nine genes annotated with the term of “focal adhesion”, including integrins (Itga7, Itgb1), and FA molecules (Tln1, Tes, Trim15, Fig. 3b). Six out of nine genes have been reported with roles in axon regeneration, including Pdlim1, Flrt3, Itgb1, Itga7, Tln1 and the recently identified Map2k1 [43]. We found up-regulation of Pdlim1, a regulator of focal adhesion, in DRG and spinal cord upon PNI and/or SCI, but was low expressed in RGCs (Fig. 4a), suggesting a distinct regulation of foca",
+      "asymmetric_non_veto_applied": false,
+      "commercial_safe": true
+    },
+    {
+      "claim_id": "ORTH-05",
+      "source_type": "pubmed",
+      "source_id": "PMID:33356694",
+      "pmcid": "PMC7783896",
+      "year": 2020,
+      "title": "Effects of repetitive magnetic stimulation on motor function and GAP43 and 5-HT expression in rats with spinal cord injury.",
+      "retrieval_depth": "full_text_xml",
+      "evidence_tier": "orthogonal_protein_validation",
+      "genes_corroborated": [
+        "GAP43"
+      ],
+      "claim": "Immunohistochemical and western blot assays of injured rat spinal cord at 8 weeks post-SCI confirmed significant protein-level upregulation of GAP43 relative to sham controls, directly validating translation of this de novo Add-on_77_GP cytoskeletal-plasticity effector in chronic spinal cord injury tissue.",
+      "programme_unit_relevance": "Supplies direct spinal cord tissue protein corroboration for de novo programme target GAP43 in chronic SCI, complementing Xenium spatial transcriptomic detection.",
+      "verbatim_quote": "In the present study, we found that GAP43 protein expression was significantly increased in SCI rats compared with the sham group, indicating that GAP43 was highly expressed after nerve injury to promote the rapid axon growth.36",
+      "source_passage": "Regeneration and budding of axons are affected by many factors, and GAP43 plays a key role in this process. In the field of neuroscience, GAP43 is known as a marker of axon regeneration and new connection formation in nerve cells.35 Therefore, changes in GAP43 in spinal cord tissue can accurately reflect nerve cell growth in the damaged spinal cord. In the present study, we found that GAP43 protein expression was significantly increased in SCI rats compared with the sham group, indicating that GAP43 was highly expressed after nerve injury to promote the rapid axon growth.36 In addition, our study showed that rTSMS effectively promoted GAP43 protein expression in the SCI area of rats, and L2 s",
+      "asymmetric_non_veto_applied": false,
+      "commercial_safe": true
+    },
+    {
+      "claim_id": "ORTH-06",
+      "source_type": "hpa",
+      "source_id": "HPA:ENSG00000041982",
+      "pmcid": null,
+      "year": 2025,
+      "title": "Human Protein Atlas v25.1 Core Registry Record: TNC (ENSG00000041982 / UniProt P24821)",
+      "retrieval_depth": "registry_record",
+      "evidence_tier": "hpa_core_secreted_non_veto",
+      "genes_corroborated": [
+        "TNC"
+      ],
+      "claim": "Commercial-safe HPA v25.1 core classifies mediating ligand TNC (ENSG00000041982, UniProt P24821) under Predicted secreted proteins and Plasma proteins with null subcellular_main annotation; under asymmetric non-veto weighting, absent intracellular localisation does not penalise reactive-border astrocyte expression and instead supports extracellular paracrine signalling to OPC integrins.",
+      "programme_unit_relevance": "Applies asymmetric non-veto protein weighting to secreted ligand TNC, confirming extracellular secretion competence without falsely penalising missing intracellular ICC annotation.",
+      "verbatim_quote": "\"Predicted secreted proteins\"",
+      "source_passage": "{\n  \"TNC\": {\n    \"gene\": \"TNC\",\n    \"ensembl\": \"ENSG00000041982\",\n    \"uniprot\": [\n      \"P24821\"\n    ],\n    \"protein_class\": [\n      \"Cancer-related genes\",\n      \"Disease related genes\",\n      \"Human disease related genes\",\n      \"Plasma proteins\",\n      \"Predicted intracellular proteins\",\n      \"Predicted secreted proteins\"\n    ],\n    \"subcellular_main\": null,\n    \"secretome_location\": null,\n    \"rna_brain_specificity\": null,\n    \"rna_tissue_specificity\": null\n  }\n}",
+      "asymmetric_non_veto_applied": true,
+      "commercial_safe": true
+    },
+    {
+      "claim_id": "ORTH-07",
+      "source_type": "hpa",
+      "source_id": "HPA:ENSG00000196136",
+      "pmcid": null,
+      "year": 2025,
+      "title": "Human Protein Atlas v25.1 Core Registry Record: SERPINA3 (ENSG00000196136 / UniProt P01011)",
+      "retrieval_depth": "registry_record",
+      "evidence_tier": "hpa_core_secreted_non_veto",
+      "genes_corroborated": [
+        "SERPINA3"
+      ],
+      "claim": "Commercial-safe HPA v25.1 core classifies de novo target SERPINA3 (ENSG00000196136, UniProt P01011) under Predicted secreted proteins and Plasma proteins with null subcellular_main annotation; asymmetric non-veto weighting treats this secreted-protein classification as corroborative of extracellular astrocyte-derived protease-inhibitor release rather than an intracellular staining veto.",
+      "programme_unit_relevance": "Applies asymmetric non-veto weighting to secreted de novo target SERPINA3, reconciling its null intracellular subcellular_main field with extracellular reactive-astrocyte secretion observed in SCI atlases and CSF proteomics.",
+      "verbatim_quote": "\"Predicted secreted proteins\"",
+      "source_passage": "{\n  \"SERPINA3\": {\n    \"gene\": \"SERPINA3\",\n    \"ensembl\": \"ENSG00000196136\",\n    \"uniprot\": [\n      \"P01011\"\n    ],\n    \"protein_class\": [\n      \"Cancer-related genes\",\n      \"Candidate cardiovascular disease genes\",\n      \"Metabolic proteins\",\n      \"Plasma proteins\",\n      \"Predicted intracellular proteins\",\n      \"Predicted secreted proteins\"\n    ],\n    \"subcellular_main\": null,\n    \"secretome_location\": null,\n    \"rna_brain_specificity\": null,\n    \"rna_tissue_specificity\": null\n  }\n}",
+      "asymmetric_non_veto_applied": true,
+      "commercial_safe": true
+    },
+    {
+      "claim_id": "ORTH-08",
+      "source_type": "hpa",
+      "source_id": "HPA:ENSG00000138448",
+      "pmcid": null,
+      "year": 2025,
+      "title": "Human Protein Atlas v25.1 Core Registry Record: ITGAV (ENSG00000138448 / UniProt P06756) and Membrane/Cytoskeletal Module Members",
+      "retrieval_depth": "registry_record",
+      "evidence_tier": "hpa_core_receptor_subcellular",
+      "genes_corroborated": [
+        "ITGAV",
+        "ITGA3",
+        "CDH2",
+        "CADM3",
+        "GAP43",
+        "TUBB2B",
+        "MAP1B",
+        "CLIC4"
+      ],
+      "claim": "Commercial-safe HPA v25.1 core annotates receptor ITGAV (ENSG00000138448) as an FDA approved drug target and Predicted membrane protein localised to Focal adhesion sites and Cytosol, whilst corroborating membrane and cytoskeletal compartment coherence across ITGA3 (Plasma membrane), CDH2 (Plasma membrane), CADM3 (Predicted membrane proteins), GAP43 (Plasma membrane), CLIC4 (Plasma membrane, Centrosome), TUBB2B (Microtubules), and MAP1B (Cytosol).",
+      "programme_unit_relevance": "Provides compartment-level protein corroboration for the full receiver and intracellular remodelling architecture of Add-on_77_GP, linking focal-adhesion/plasma-membrane receptor engagement (ITGAV, ITGA3, CDH2, CADM3) directly to microtubule and membrane-associated effectors (TUBB2B, MAP1B, GAP43, CLIC4).",
+      "verbatim_quote": "\"FDA approved drug targets\"",
+      "source_passage": "{\n  \"ITGAV\": {\n    \"gene\": \"ITGAV\",\n    \"ensembl\": \"ENSG00000138448\",\n    \"uniprot\": [\n      \"P06756\"\n    ],\n    \"protein_class\": [\n      \"Cancer-related genes\",\n      \"CD markers\",\n      \"FDA approved drug targets\",\n      \"Predicted intracellular proteins\",\n      \"Predicted membrane proteins\",\n      \"Transporters\"\n    ],\n    \"subcellular_main\": [\n      \"Focal adhesion sites\",\n      \"Cytosol\"\n    ],\n    \"secretome_location\": null,\n    \"rna_brain_specificity\": null,\n    \"rna_tissue_specificity\": null\n  },\n  \"ITGA3\": {\n    \"gene\": \"ITGA3\",\n    \"ensembl\": \"ENSG00000005884\",\n    \"uniprot\": [\n      \"P26006\"\n    ],\n    \"protein_class\": [\n      \"Cancer-related genes\",\n      \"CD markers\",\n      \"Disease related genes\",\n      \"Human disease related genes\",\n      \"Predicted intracellular proteins\",\n      \"Predicted membrane proteins\"\n    ],\n    \"subcellular_main\": [\n      \"Plasma membrane\"\n    ],\n    \"secretome_location\": null,\n    \"rna_brain_specificity\": null,\n    \"rna_tissue_specificity\": null\n  },\n  \"CDH2\": {\n    \"gene\": \"CDH2\",\n    \"ensembl\": \"ENSG00000170558\",\n    \"uniprot\": [\n      \"P19022\"\n    ],\n    \"protein_class\": [\n      \"CD markers\",\n      \"Disease related genes\",\n      \"Human disease related genes\",\n      \"Plasma proteins\",\n      \"Predicted intracellular proteins\",\n      \"Predicted membrane proteins\"\n    ],\n    \"subcellular_main\": [\n      \"Plasma membrane\"\n    ],\n    \"secretome_location\": null,\n    \"rna_brain_specificity\": null,\n    \"rna_tissue_specificity\": null\n  },\n  \"GAP43\": {\n    \"gene\": \"GAP43\",\n    \"ensembl\": \"ENSG00000172020\",\n    \"uniprot\": [\n      \"P17677\"\n    ],\n    \"protein_class\": [\n      \"Plasma proteins\",\n      \"Predicted intracellular proteins\",\n      \"Transporters\"\n    ],\n    \"subcellular_main\": [\n      \"Plasma membrane\"\n    ],\n    \"secretome_location\": null,\n    \"rna_brain_specificity\": null,\n    \"rna_tissue_specificity\": null\n  },\n  \"TUBB2B\": {\n    \"gene\": \"TUBB2B\",\n    \"ensembl\": \"ENSG00000137285\",\n    \"uniprot\": [\n      \"Q9BVA1\"\n    ],\n    \"protein_class\": [\n      \"Disease related genes\",\n      \"Human disease related genes\",\n      \"Predicted intracellular proteins\"\n    ],\n    \"subcellular_main\": [\n      \"Microtubules\"\n    ],\n    \"secretome_location\": null,\n    \"rna_brain_specificity\": null,\n    \"rna_tissue_specificity\": null\n  },\n  \"MAP1B\": {\n    \"gene\": \"MAP1B\",\n    \"ensembl\": \"ENSG00000131711\",\n    \"uniprot\": [\n      \"P46821\"\n    ],\n    \"protein_class\": [\n      \"Disease related genes\",\n      \"Human disease related genes\",\n      \"Plasma proteins\",\n      \"Predicted intracellular proteins\"\n    ],\n    \"subcellular_main\": [\n      \"Cytosol\"\n    ],\n    \"secretome_location\": null,\n    \"rna_brain_specificity\": null,\n    \"rna_tissue_specificity\": null\n  },\n  \"CLIC4\": {\n    \"gene\": \"CLIC4\",\n    \"ensembl\": \"ENSG00000169504\",\n    \"uniprot\": [\n      \"Q9Y696\"\n    ],\n    \"protein_class\": [\n      \"Predicted intracellular proteins\",\n      \"Transporters\"\n    ],\n    \"subcellular_main\": [\n      \"Plasma membrane\",\n      \"Centrosome\"\n    ],\n    \"secretome_location\": null,\n    \"rna_brain_specificity\": null,\n    \"rna_tissue_specificity\": null\n  },\n  \"CADM3\": {\n    \"gene\": \"CADM3\",\n    \"ensembl\": \"ENSG00000162706\",\n    \"uniprot\": [\n      \"Q8N126\"\n    ],\n    \"protein_class\": [\n      \"Disease related genes\",\n      \"Human disease related genes\",\n      \"Predicted intracellular proteins\",\n      \"Predicted membrane proteins\"\n    ],\n    \"subcellular_main\": null,\n    \"secretome_location\": null,\n    \"rna_brain_specificity\": null,\n    \"rna_tissue_specificity\": null\n  }\n}",
+      "asymmetric_non_veto_applied": false,
+      "commercial_safe": true
+    }
+  ],
+  "protein_asymmetric_boost": true,
+  "protein_corroboration_summary": {
+    "secreted_non_veto_genes": [
+      "TNC",
+      "SERPINA3"
+    ],
+    "membrane_focal_adhesion_genes": [
+      "ITGAV",
+      "ITGA3",
+      "CDH2",
+      "CADM3"
+    ],
+    "intracellular_cytoskeletal_membrane_genes": [
+      "GAP43",
+      "TUBB2B",
+      "MAP1B",
+      "CLIC4"
+    ],
+    "rationale": "In commercial-safe HPA v25.1 core, secreted extracellular effectors TNC and SERPINA3 carry Predicted secreted proteins and Plasma proteins annotations with null subcellular_main fields. Under asymmetric non-veto weighting, absence of intracellular ICC localisation is not treated as negative evidence against Add-on_77_GP; instead, secreted-protein classification positively boosts confidence in paracrine astrocyte-to-OPC extracellular matrix and protease-inhibitor signalling, complemented by focal-adhesion/plasma-membrane localisation of ITGAV, ITGA3, CDH2, GAP43, and CLIC4 and microtubule/cytosolic localisation of TUBB2B and MAP1B. Notably, ITGB1 is absent from the 10-gene hpa_core.json table for this programme and is corroborated at the functional and transcriptional-module level via independent SCI literature (PMID:42439612, PMID:39002719)."
+  },
+  "notes": [
+    "All 5 PubMed claims derive from unique full_text_xml records indexed in local fulltext.sqlite; no TCGA-based or glioma-confounded records (such as PMID:39595145) were included.",
+    "All 3 HPA claims derive exclusively from commercial-safe HPA v25.1 core (hpa_core.json), strictly excluding GTEx, TCGA, DepMap, OpenCell, and BioPlex.",
+    "Orthogonal single-cell SCI evidence confirms primate peri-lesional reactive astrocyte SERPINA3 induction alongside activated/dividing OPC emergence (PMID:37558705), functional ITGB1/CDH2/GAP43 coupling at the astrocytic-fibrotic SCI border (PMID:42439612), CNS mass-spectrometry Serpina3n proteomics (PMID:33436375), neurotrauma focal-adhesion Itgb1 module conservation (PMID:39002719), and chronic SCI GAP43 protein upregulation by IHC and western blot (PMID:33356694).",
+    "No independent SCI mass-spectrometry or spatial atlas passage in the local corpus simultaneously quantified all 10 Add-on_77_GP genes as a single pre-named module; rather, orthogonal corroboration converges across component axes (secreted border astrocyte SERPINA3/TNC, integrin-cadherin border sensing ITGB1/ITGAV/ITGA3/CDH2, and GAP43/MAP1B/TUBB2B/CLIC4 cytoskeletal-membrane remodelling)."
+  ]
+}

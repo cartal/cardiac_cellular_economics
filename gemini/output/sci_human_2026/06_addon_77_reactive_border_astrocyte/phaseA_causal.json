@@ -1,0 +1,240 @@
+{
+  "agent_role": "Phase A2 Causal & Tractability Researcher",
+  "phase": "phaseA_causal",
+  "delegation_contract": {
+    "programme_id": "06_addon_77_reactive_border_astrocyte",
+    "programme_name": "Add-on_77_GP",
+    "niche_name": "Reactive lesion border",
+    "disease_label": "spinal cord injury",
+    "disease_mondo_id": "MONDO:0005570",
+    "disease_efo_id": "EFO:0004260",
+    "scope": "output/sci_human_2026/06_addon_77_reactive_border_astrocyte/",
+    "allowed_sources": [
+      "registry_evidence.json (commercial OmniPath, SIGNOR 4.0, Open Targets v4)",
+      "fulltext.sqlite via scripts/batch_25/passages.py search"
+    ],
+    "excluded_sources": [
+      "SemMedDB",
+      "Enrichr",
+      "ARCHS4",
+      "DisGeNET",
+      "KEGG",
+      "COSMIC",
+      "OncoKB"
+    ],
+    "prior_recovery_tagging_enforced": true
+  },
+  "queries_executed": [
+    "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"tenascin-C TNC knockout deficient spinal cord injury\" --k 6",
+    "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"integrin ITGB1 ITGAV blocking antibody spinal cord injury\" --k 6",
+    "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"GAP43 SERPINA3 CDH2 N-cadherin knockout overexpression spinal cord injury\" --k 6",
+    "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"tenascin-C TNC astrocyte oligodendrocyte\" --k 6",
+    "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"SERPINA3 integrin blocking antibody inhibition\" --k 6",
+    "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"tenascin\" --k 4",
+    "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"SERPINA3\" --k 4",
+    "passages.py search output/sci_human_2026/06_addon_77_reactive_border_astrocyte \"N-cadherin\" --k 4"
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-CAUS-001",
+      "category": "prior_pathway_edge",
+      "genes_involved": [
+        "TNC",
+        "ITGAV",
+        "ITGB1",
+        "ITGB3",
+        "ITGB6"
+      ],
+      "statement": "Commercial OmniPath curates directed, stimulatory ligand-receptor signalling from TNC to the ITGAV_ITGB1 heterodimer (SIGNOR:38058842), the ITGAV_ITGB3 heterodimer (five resources, curation_effort 3), and monomeric ITGAV (ten resources, curation_effort 3), alongside a directed interaction with ITGAV_ITGB6. Because these edges derive from curated prior databases, they represent prior recovery rather than independent causal validation in human spinal cord injury.",
+      "evidence_direction": "neutral_prior",
+      "source_type": "omnipath",
+      "source_id": "OMNIPATH:TNC->ITGAV_ITGB1;ITGAV_ITGB3;ITGAV",
+      "pmcid": null,
+      "year": null,
+      "title": "Commercial OmniPath curated interactions for 06_addon_77_reactive_border_astrocyte",
+      "retrieval_depth": "registry_record",
+      "circularity_flag": "PRIOR_RECOVERY",
+      "source_passage": "Commercial OmniPath edges for 06_addon_77_reactive_border_astrocyte: TNC -> ITGAV_ITGB3 (is_directed=True, is_stimulation=True, curation_effort=3, sources=ICELLNET;CellChatDB;SIGNOR;CellPhoneDB;Baccin2019, references=Baccin2019:16988024;ICELLNET:9314546;SIGNOR:38058842); TNC -> ITGAV_ITGB1 (is_directed=True, is_stimulation=True, curation_effort=1, sources=SIGNOR, references=SIGNOR:38058842); TNC -> ITGAV (is_directed=True, is_stimulation=True, curation_effort=3, sources=Fantom5_LRdb;Wang;EMBRACE;ConnectomeDB2025;STRING_talklr;LRdb;iTALK;connectomeDB2020;talklr;CellTalkDB, references=CellTalkDB:32196115;ConnectomeDB2025:7693733;connectomeDB2020:9314546); TNC -> ITGAV_ITGB6 (is_directed=True, is_stimulation=False, curation_effort=1, sources=Baccin2019;CellChatDB;CellPhoneDB, references=Baccin2019:23958855).",
+      "verbatim_quote": "TNC -> ITGAV_ITGB1 (is_directed=True, is_stimulation=True, curation_effort=1, sources=SIGNOR, references=SIGNOR:38058842)"
+    },
+    {
+      "claim_id": "CLM-CAUS-002",
+      "category": "prior_pathway_edge",
+      "genes_involved": [
+        "TNC",
+        "ITGA3"
+      ],
+      "statement": "Within commercial OmniPath, the TNC to ITGA3 interaction is supported only by a single resource (Wang) with zero curation effort and no attached PubMed references, and the standalone SIGNOR 4.0 table contains zero edges for Add-on_77_GP. Prior pathway evidence therefore favours TNC signalling through ITGAV-containing heterodimers over ITGA3.",
+      "evidence_direction": "nuanced",
+      "source_type": "omnipath",
+      "source_id": "OMNIPATH:TNC->ITGA3",
+      "pmcid": null,
+      "year": null,
+      "title": "Commercial OmniPath TNC-ITGA3 edge and SIGNOR 4.0 coverage",
+      "retrieval_depth": "registry_record",
+      "circularity_flag": "PRIOR_RECOVERY",
+      "source_passage": "Commercial OmniPath edge for TNC -> ITGA3: is_directed=True, is_stimulation=True, is_inhibition=False, curation_effort=0, sources=Wang, references='', licence=commercial. Standalone signor_4_edges: [] (0 edges).",
+      "verbatim_quote": "TNC -> ITGA3: is_directed=True, is_stimulation=True, is_inhibition=False, curation_effort=0, sources=Wang, references='', licence=commercial."
+    },
+    {
+      "claim_id": "CLM-CAUS-003",
+      "category": "tractability_and_drugs",
+      "genes_involved": [
+        "TNC"
+      ],
+      "statement": "Open Targets v4 classifies TNC (ENSG00000041982, tenascin C) as clinically tractable for antibody therapeutics (AB:Advanced Clinical) with ligand-bound structural coverage (SM:Structure with Ligand) and zero recorded safety liabilities. Its two clinical assets, TENATUMOMAB (Phase 3) and F16IL2 (Phase 2), are oncology programmes targeting glioma and solid tumours rather than spinal cord injury.",
+      "evidence_direction": "supporting",
+      "source_type": "open_targets",
+      "source_id": "OPENTARGETS:ENSG00000041982",
+      "pmcid": null,
+      "year": null,
+      "title": "Open Targets v4 tractability, clinical assets, and safety profile for TNC",
+      "retrieval_depth": "registry_record",
+      "circularity_flag": null,
+      "source_passage": "Open Targets v4 TNC (ENSG00000041982, tenascin C): tractability_true=[SM:Structure with Ligand, AB:Advanced Clinical, AB:GO CC high conf, AB:UniProt loc med conf, AB:UniProt SigP or TMHMM, PR:Half-life Data]; drug_count=2; top_drugs=[TENATUMOMAB (PHASE_3: glioma, colorectal cancer, lung cancer), F16IL2 (PHASE_2: Merkel cell skin cancer, solid tumors, breast cancer)]; safety_liabilities=[].",
+      "verbatim_quote": "drug_count=2; top_drugs=[TENATUMOMAB (PHASE_3: glioma, colorectal cancer, lung cancer), F16IL2 (PHASE_2: Merkel cell skin cancer, solid tumors, breast cancer)]; safety_liabilities=[]."
+    },
+    {
+      "claim_id": "CLM-CAUS-004",
+      "category": "tractability_and_drugs",
+      "genes_involved": [
+        "ITGAV"
+      ],
+      "statement": "Open Targets v4 identifies ITGAV (ENSG00000138448, integrin subunit alpha V) as the most druggable receptor in Add-on_77_GP across both small-molecule (high-quality pocket and ligand) and antibody (approved drug) modalities, with nine clinical drugs including ABCIXIMAB (Phase 4), CILENGITIDE (Phase 3), and anti-fibrotic antibodies STX-100 (Phase 2 in idiopathic pulmonary fibrosis) and ABITUZUMAB (Phase 2 in systemic sclerosis), and zero recorded safety liabilities in the registry snapshot.",
+      "evidence_direction": "supporting",
+      "source_type": "open_targets",
+      "source_id": "OPENTARGETS:ENSG00000138448",
+      "pmcid": null,
+      "year": null,
+      "title": "Open Targets v4 tractability, clinical assets, and safety profile for ITGAV",
+      "retrieval_depth": "registry_record",
+      "circularity_flag": null,
+      "source_passage": "Open Targets v4 ITGAV (ENSG00000138448, integrin subunit alpha V): tractability_true=[SM:Structure with Ligand, SM:High-Quality Ligand, SM:High-Quality Pocket, SM:Druggable Family, AB:Approved Drug, AB:GO CC high conf, AB:UniProt loc med conf, AB:UniProt SigP or TMHMM, PR:Database Ubiquitination, PR:Half-life Data, PR:Small Molecule Binder, OC:Advanced Clinical]; drug_count=9; top_drugs=[CILENGITIDE (PHASE_3: rheumatoid arthritis, glioblastoma, melanoma), STX-100 (PHASE_2: idiopathic pulmonary fibrosis, interstitial fibrosis and tubular atrophy), RG-7594 (PHASE_1: solid tumour/cancer), ABCIXIMAB (PHASE_4: non-ST-segment elevation myocardial infarction, acute ST-elevation myocardial infarction, non-ST segment elevation acute coronary syndromes), INTETUMUMAB (PHASE_2: prostate cancer, melanoma, neoplasm), ABITUZUMAB (PHASE_2: colorectal cancer, prostate cancer, systemic sclerosis)]; safety_liabilities=[].",
+      "verbatim_quote": "SM:High-Quality Ligand, SM:High-Quality Pocket, SM:Druggable Family, AB:Approved Drug"
+    },
+    {
+      "claim_id": "CLM-CAUS-005",
+      "category": "tractability_and_drugs",
+      "genes_involved": [
+        "ITGA3",
+        "CADM3",
+        "CDH2",
+        "GAP43",
+        "SERPINA3",
+        "TUBB2B",
+        "MAP1B",
+        "CLIC4"
+      ],
+      "statement": "Open Targets v4 reports zero clinical drugs for seven programme members (ITGA3, CADM3, CDH2, GAP43, SERPINA3, MAP1B, and CLIC4), with only SERPINA3 displaying a medium-quality small-molecule pocket alongside cell-surface antibody localisation flags for ITGA3, CADM3, CDH2, SERPINA3, and CLIC4. Although TUBB2B lists 86 clinical drugs including COLCHICINE (Phase 4) and tubulin-directed antibody-drug conjugates (such as TISOTUMAB VEDOTIN and withdrawn BELANTAMAB MAFODOTIN), these agents act as non-selective microtubule poisons unsuitable for selective reactive-border glial modulation.",
+      "evidence_direction": "nuanced",
+      "source_type": "open_targets",
+      "source_id": "OPENTARGETS:ADDON77_DOWNSTREAM_AND_ITGA3",
+      "pmcid": null,
+      "year": null,
+      "title": "Open Targets v4 tractability comparison across remaining Add-on_77_GP members",
+      "retrieval_depth": "registry_record",
+      "circularity_flag": null,
+      "source_passage": "Open Targets v4 programme targets with drug_count=0 and safety_liabilities=[]: ITGA3 (ENSG00000005884), CADM3 (ENSG00000162706), CDH2 (ENSG00000170558), GAP43 (ENSG00000172020), SERPINA3 (ENSG00000196136, SM:Med-Quality Pocket), MAP1B (ENSG00000131711), CLIC4 (ENSG00000169504). Contrast TUBB2B (ENSG00000137285, tubulin beta 2B class IIb): drug_count=86; tractability_true includes SM:Approved Drug, OC:Approved Drug; top_drugs=[ASG-5ME (PHASE_1), CROLIBULIN (PHASE_1_2), TISOTUMAB VEDOTIN (PHASE_4), DENINTUZUMAB MAFODOTIN (PHASE_2), BELANTAMAB MAFODOTIN (WITHDRAWAL), COLCHICINE (PHASE_4)]; safety_liabilities=[].",
+      "verbatim_quote": "ITGA3 (ENSG00000005884), CADM3 (ENSG00000162706), CDH2 (ENSG00000170558), GAP43 (ENSG00000172020), SERPINA3 (ENSG00000196136, SM:Med-Quality Pocket), MAP1B (ENSG00000131711), CLIC4 (ENSG00000169504)."
+    },
+    {
+      "claim_id": "CLM-CAUS-006",
+      "category": "causal_perturbation",
+      "genes_involved": [
+        "ITGB1",
+        "GAP43"
+      ],
+      "statement": "In preclinical spinal cord injury, antibody blockade of integrin beta-1 (the shared beta subunit partnering with ITGA3 and ITGAV) causally reduced astrocytic scar formation, improved functional recovery, and increased serotonergic (5-HT), GAP43-positive, and tyrosine hydroxylase-positive axonal fibres within and beyond the lesion site.",
+      "evidence_direction": "supporting",
+      "source_type": "pubmed",
+      "source_id": "PMID:42439612",
+      "pmcid": "PMC13359628",
+      "year": 2026,
+      "title": "Understanding the Role of Fibrotic Scarring in Shaping the Lesion Site and Neural Repair After Spinal Cord Injury.",
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "source_passage": "tly associate with collagen I-negative regions, whereas scar-forming astrocytes show strong colocalization with collagen I [82]. This suggests fibroblast-derived collagen I contributes to the conversion of reactive astrocytes into scar-forming astrocytes, potentially through integrin-mediated ECM sensing, thereby reinforcing the astrocytic border. Integrin β1 antibody treatment reduced astrocyte scar formation, improved functional recovery, and increased the number of 5-HT, GAP43, and tyrosine hydroxylase-positive axonal fibers both within and beyond the injury site [82]. Similarly, antibody blockade of N-cadherin attenuated astrocyte scar formation to a comparable extent, supporting the role of this pathway in astrocytic responses to fibrotic ECM [82].",
+      "verbatim_quote": "Integrin β1 antibody treatment reduced astrocyte scar formation, improved functional recovery, and increased the number of 5-HT, GAP43, and tyrosine hydroxylase-positive axonal fibers both within and beyond the injury site [82]."
+    },
+    {
+      "claim_id": "CLM-CAUS-007",
+      "category": "causal_perturbation",
+      "genes_involved": [
+        "CDH2",
+        "ITGB1"
+      ],
+      "statement": "Antibody blockade of N-cadherin (CDH2, a prior downstream target of Add-on_77_GP) attenuated astrocytic scar formation in spinal cord injury to a comparable extent to integrin beta-1 blockade, causally linking integrin-mediated extracellular matrix sensing and N-cadherin adhesion to reactive astrocyte border scarring.",
+      "evidence_direction": "supporting",
+      "source_type": "pubmed",
+      "source_id": "PMID:42439612",
+      "pmcid": "PMC13359628",
+      "year": 2026,
+      "title": "Understanding the Role of Fibrotic Scarring in Shaping the Lesion Site and Neural Repair After Spinal Cord Injury.",
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "source_passage": "o scar-forming astrocytes, potentially through integrin-mediated ECM sensing, thereby reinforcing the astrocytic border. Integrin β1 antibody treatment reduced astrocyte scar formation, improved functional recovery, and increased the number of 5-HT, GAP43, and tyrosine hydroxylase-positive axonal fibers both within and beyond the injury site [82]. Similarly, antibody blockade of N-cadherin attenuated astrocyte scar formation to a comparable extent, supporting the role of this pathway in astrocytic responses to fibrotic ECM [82].",
+      "verbatim_quote": "Similarly, antibody blockade of N-cadherin attenuated astrocyte scar formation to a comparable extent, supporting the role of this pathway in astrocytic responses to fibrotic ECM [82]."
+    },
+    {
+      "claim_id": "CLM-CAUS-008",
+      "category": "causal_perturbation",
+      "genes_involved": [
+        "ITGAV",
+        "ITGB8"
+      ],
+      "statement": "Pharmacological blockade of alpha-v beta-8 integrin using the neutralising antibody ADWA11, which inhibits alpha-v integrin-mediated TGF-beta activation and phenocopies astrocyte-specific Itgb8 deletion, reduced injury-site fibroblasts and extracellular matrix deposition without reducing lesion area, demonstrating both causal fibrotic licensing by perilesional astrocytic alpha-v integrins and a ceiling on lesion-size reduction.",
+      "evidence_direction": "nuanced",
+      "source_type": "pubmed",
+      "source_id": "PMID:42439612",
+      "pmcid": "PMC13359628",
+      "year": 2026,
+      "title": "Understanding the Role of Fibrotic Scarring in Shaping the Lesion Site and Neural Repair After Spinal Cord Injury.",
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "source_passage": "the injury-induced fibroblast response [69]. This is complemented by the findings that deletion of TGFBR2 in Col1a2+ fibroblasts after PT stroke or transient middle cerebral artery occlusion reduced lesional fibroblasts and associated ECM but increased lesion size, sub-acute mortality, and neuronal degeneration despite intact glial scarring [69]. The αvβ8-blocking antibody ADWA11, which blocks αv-paired integrin-mediated TGFβ cytokine activation, also reduced injury site fibroblasts and ECM deposition, but not lesion areas [61]. Itgb8 was shown to label perilesional astrocytes, and astrocyte-specific knockout of Itgb8 had a similar phenotype to ADWA11 treatment, suggesting that αvβ8 integrin on lesion-adjacent glial cells licenses TGF-β-mediated myofibroblast expansion [69]. Pharmacological inhibition of PDGF signaling, to prevent myofibroblast generation, reduced fibroti",
+      "verbatim_quote": "The αvβ8-blocking antibody ADWA11, which blocks αv-paired integrin-mediated TGFβ cytokine activation, also reduced injury site fibroblasts and ECM deposition, but not lesion areas [61]."
+    },
+    {
+      "claim_id": "CLM-CAUS-009",
+      "category": "causal_perturbation",
+      "genes_involved": [
+        "GAP43"
+      ],
+      "statement": "In rat spinal cord transection, genetic loss of GAP43 (a de novo downstream target of Add-on_77_GP) or its upstream competing endogenous RNA regulator vof16 impaired spinal cord self-repair and neurite outgrowth, whereas miR-185-5p knockout derepressed GAP43 and enhanced axonal growth and sensorimotor recovery. Therapeutic strategies targeting Add-on_77_GP must therefore preserve or augment rather than inhibit GAP43 activity.",
+      "evidence_direction": "nuanced",
+      "source_type": "pubmed",
+      "source_id": "PMID:38168094",
+      "pmcid": "PMC11017428",
+      "year": 2024,
+      "title": "Vof16-miR-185-5p-GAP43 network improves the outcomes following spinal cord injury via enhancing self-repair and promoting axonal growth.",
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "source_passage": "Here, we found that vof16‐miR185‐5p‐GAP43 network is closely related to SCT self‐repair, and simultaneously enhances motor and sensory function after SCT. Knocking out vof16 or GAP43 could inhibit the self‐repair of spinal cord and neurite growth, while miR‐185‐5p knockout promoted the axonal growth after SCT. Furthermore, miR‐185‐5p can competitively bind the same regulatory region of vof16 and GAP43. Our study provides a novel regulatory network that functions via a miRNA competitive mechanism mediated by vof16 in SCT self‐repair and axonal growth.",
+      "verbatim_quote": "Knocking out vof16 or GAP43 could inhibit the self‐repair of spinal cord and neurite growth, while miR‐185‐5p knockout promoted the axonal growth after SCT."
+    },
+    {
+      "claim_id": "CLM-CAUS-010",
+      "category": "primate_cellular_validation",
+      "genes_involved": [
+        "SERPINA3"
+      ],
+      "statement": "In complete rhesus monkey spinal cord injury, single-cell transcriptomics and immunostaining confirmed that SERPINA3 marks two injury-emergent disease-associated oligodendrocyte subsets (DOL1 and DOL2) enriched in the severed corticospinal tract (70.9% of APC-positive oligodendrocytes at 7 days post-injury), corroborating primate oligodendrocyte-lineage induction of this de novo Add-on_77_GP target; however, direct causal SERPINA3 perturbation in mammalian spinal cord injury is absent from the indexed full-text corpus.",
+      "evidence_direction": "supporting",
+      "source_type": "pubmed",
+      "source_id": "PMID:37558705",
+      "pmcid": "PMC10412553",
+      "year": 2023,
+      "title": "Single-cell analysis reveals region-heterogeneous responses in rhesus monkey spinal cord with complete injury.",
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "source_passage": "e subtypes after SCI. They highly expressed SERPINA3, NRXN3, MT2A, and UBASH3B compared with other oligodendrocytes (Fig. 4e). SERPINA3 has been reported as a key marker of disease-associated oligodendrocytes (DOLs) in neurodegenerative and autoimmune inflammatory conditions40,41. Therefore, we named these two clusters DOL1 and DOL2, respectively. We confirmed the distribution of these DOLs by immunostaining of SERPINA3 in SL. We found that SERPINA3+ oligodendrocytes were mainly distributed in the CST area and less in the FG area, accounting for about 70.9% in the CST area and 23.3% in the FG area among APC-positive oligodendrocytes at 7dpi (Fig. 4f, g). GO analysis showed that DOL1 and DOL2 upregulated genes shared many biological processes, such as synapse organizatio",
+      "verbatim_quote": "We found that SERPINA3+ oligodendrocytes were mainly distributed in the CST area and less in the FG area, accounting for about 70.9% in the CST area and 23.3% in the FG area among APC-positive oligodendrocytes at 7dpi (Fig. 4f, g)."
+    }
+  ],
+  "notes": [
+    "All commercial OmniPath edges are explicitly tagged with circularity_flag='PRIOR_RECOVERY'; standalone signor_4_edges in registry_evidence.json is empty.",
+    "Direct mammalian TNC knockout perturbation studies in spinal cord injury were not retrieved in fulltext.sqlite; the sole tenascin-C passage in the indexed corpus (PMID:42439612, PMC13359628) describes zebrafish SCI, where PDGFR-beta-positive cells upregulate tenascin-C alongside pro-growth extracellular matrix components (cthrc1a, col12a1a/b), underscoring species-dependent duality of TNC.",
+    "In progressive multiple sclerosis (PMID:33436375, PMC8105904), elevated CSF SERPINA3 correlates with neurofilament light chain levels and is interpreted as a marker of disease progression rather than neuroprotection, reinforcing the need for causal loss-of-function testing of SERPINA3 in mammalian SCI.",
+    "Tractability synthesis favours ITGAV (nine clinical drugs across small-molecule and antibody modalities, including anti-fibrotic antibodies STX-100 and ABITUZUMAB) and TNC (two oncology antibodies, TENATUMOMAB and F16IL2) over downstream targets (zero clinical drugs except non-selective anti-mitotic TUBB2B agents). Causal perturbation data further warn that beneficial anti-scarring effects of ITGB1 or CDH2 blockade must be balanced against preserving pro-regenerative GAP43 expression and avoiding detrimental lesion expansion."
+  ]
+}

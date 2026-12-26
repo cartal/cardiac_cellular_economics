@@ -1,0 +1,86 @@
+{
+  "spec_sha256": "ac6f4c4176ff14c0ed59395292e21ad62cb25207dd040092fb8d6b344cea7aec",
+  "programme_name": "Cholesterol_metabolite_enzyme_sensor_GP",
+  "niche": "Epicentre",
+  "executed_utc": "2026-12-26T14:40:10+00:00",
+  "dataset_id": "Burnside_et_al_H_sapiens_SCI_Xenium5K_12sections_v1",
+  "dataset_sha256": "3decb10f14fe8c6fc6823e025634f58ac99525494b13a9e0bde6c1abe4f618f4",
+  "n_cells": 767855,
+  "n_donors": 5,
+  "arms": [
+    {
+      "arm": "primary",
+      "matrix": "whole_cell",
+      "n_contact": 3025,
+      "n_matched_control": 3025,
+      "effect": 0.06679014768375915,
+      "effect_ci_low": -0.010164409509649534,
+      "effect_ci_high": 0.09473651035215404,
+      "empirical_p": 0.007,
+      "n_donors_contributing": 4,
+      "donor_sign_agreement": 1.0,
+      "donor_sign_consistent": true,
+      "notes": "mean of 4 within-donor matched contrasts; 100% of donors agree on the direction; 2 signature gene(s) fell below the detection floor in Fibroblasts: ABCG1, TREM2"
+    }
+  ],
+  "composition": {
+    "reference_cell_type": "Endothelial cells",
+    "sender_log2_fold_change": -1.2226785663838384,
+    "sender_ci_low": -1.45812496636836,
+    "sender_ci_high": -1.0210386990799185,
+    "sender_shift_credible": true,
+    "receiver_log2_fold_change": -0.4670919664912727,
+    "receiver_ci_low": -0.5824761167946477,
+    "receiver_ci_high": -0.35690949632244257,
+    "receiver_shift_credible": true,
+    "niche_level_effect": 0.07657302706712377,
+    "matched_within_cell_type_effect": 0.06679014768375915,
+    "variance_explained_by_composition": 0.36,
+    "intrinsic_signal_persists_after_conditioning": false,
+    "verdict_reason": "The niche-level signal is log2 0.08, but it does not survive the contrast between contacting and matched non-contacting Fibroblasts cells (effect 0.07, p=0.0070). Meanwhile the Myeloid_lipid fraction changes by log2 -1.22 per unit of the covariate against Endothelial cells (95% CI -1.46 to -1.02), and composition explains 36% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+  },
+  "spillover": {
+    "tested": false,
+    "whole_cell_effect": 0.06679014768375915,
+    "nucleus_only_effect": 0.0,
+    "decontaminated_effect": 0.0,
+    "nucleus_only_retention": 0.0,
+    "decontaminated_retention": 0.0,
+    "spillover_index": 0.0,
+    "survives_spillover_gate": true,
+    "verdict_reason": "segmentation spillover was not tested: the scope assumption is that imaging artefacts were corrected upstream, before ingestion"
+  },
+  "moran": {
+    "moran_i": 0.2812690477826173,
+    "moran_i_z": 250.73807595955026,
+    "empirical_p": 0.005,
+    "null_model": "permutation within cell-type by niche strata",
+    "exceeds_composition_matched_null": true
+  },
+  "progression": {
+    "tested": true,
+    "covariate": "time_post_injury_ordinal_stage",
+    "n_donors": 4,
+    "n_donors_dropped_by_floor": 1,
+    "pseudobulk_spearman_rho": 0.39999999999999997,
+    "pseudobulk_p_value": 0.6,
+    "lodo_sign_consistent": false,
+    "lodo_min_rho": 0.5,
+    "donor_stage_confounding_flag": true,
+    "not_tested_reason": ""
+  },
+  "target_niche_vs_rest_log2fc": 0.07657302706712377,
+  "receiver_intrinsic_niche_de_effect": -0.6467641241843628,
+  "receiver_intrinsic_empirical_p": 0.001,
+  "gates_passed": [
+    "spatial_autocorrelation",
+    "donor_sign_consistency"
+  ],
+  "gates_failed": [
+    "contact_effect",
+    "composition_confound",
+    "progression_association"
+  ],
+  "overall_spatial_verdict": "REFUTED",
+  "verdict_reason": "refuted on a hard gate: composition_confound. The niche-level signal is log2 0.08, but it does not survive the contrast between contacting and matched non-contacting Fibroblasts cells (effect 0.07, p=0.0070). Meanwhile the Myeloid_lipid fraction changes by log2 -1.22 per unit of the covariate against Endothelial cells (95% CI -1.46 to -1.02), and composition explains 36% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+}

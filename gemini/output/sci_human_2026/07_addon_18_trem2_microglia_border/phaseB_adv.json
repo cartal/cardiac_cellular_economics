@@ -1,0 +1,289 @@
+{
+  "agent_role": "Phase B Adversarial Stress-Test & ClinicalTrials.gov v2 Auditor",
+  "phase": "Phase B",
+  "delegation_contract": {
+    "scope": "output/sci_human_2026/07_addon_18_trem2_microglia_border/",
+    "programme_id": "07_addon_18_trem2_microglia_border",
+    "programme_name": "Add-on_18_GP",
+    "allowed_sources": [
+      "research_brief.json",
+      "spatial_test_result.json",
+      "phaseA_lit.json",
+      "phaseA_causal.json",
+      "phaseA_orth.json",
+      "registry_evidence.json (ClinicalTrials.gov v2 + Open Targets v4)",
+      "fulltext.sqlite via scripts/batch_25/passages.py search"
+    ],
+    "excluded_sources": [
+      "SemMedDB",
+      "Enrichr",
+      "ARCHS4",
+      "DisGeNET",
+      "KEGG",
+      "COSMIC",
+      "OncoKB",
+      "snippet_only"
+    ],
+    "excluded_acronym_collisions": [
+      "PMID:40612928 (LIPA = light intensity physical activity in SCI adults; strictly excluded)"
+    ]
+  },
+  "queries_executed": [
+    {
+      "query": "TREM2 microglia spinal cord injury deleterious knockout protective polarity",
+      "k": 6,
+      "tool": "scripts/batch_25/passages.py search"
+    },
+    {
+      "query": "ITGB2 CD18 efalizumab PML progressive multifocal leukoencephalopathy withdrawal rovelizumab",
+      "k": 6,
+      "tool": "scripts/batch_25/passages.py search"
+    },
+    {
+      "query": "MSR1 foamy macrophage myelin debris LGMN ferroptosis MAFB fibrosis pain",
+      "k": 6,
+      "tool": "scripts/batch_25/passages.py search"
+    },
+    {
+      "query": "LGMN legumain ferroptosis glutathione GPX4 spinal cord",
+      "k": 4,
+      "tool": "scripts/batch_25/passages.py search"
+    },
+    {
+      "query": "MAFB microglia neuropathic pain fibrosis scar spinal cord",
+      "k": 4,
+      "tool": "scripts/batch_25/passages.py search"
+    },
+    {
+      "query": "TREM2 deficiency deletion improves recovery neurotoxic microglia spinal cord",
+      "k": 4,
+      "tool": "scripts/batch_25/passages.py search"
+    }
+  ],
+  "challenges": [
+    {
+      "challenge_id": "ADV-01",
+      "category": "clinical_safety_efficacy",
+      "description": "Across the entire 12-gene Add-on_18_GP programme, Open Targets v4 (registry_evidence.json) shows that ITGB2 (ENSG00000160255, CD18) is the sole member with catalogued clinical compounds (drug_count: 3), yet its systemic immunomodulatory track record carries a severe clinical safety and efficacy liability. Efalizumab (anti-CD11a targeting the LFA-1 CD11a/CD18 heterodimer) holds max_stage WITHDRAWAL following documented fatal cases of progressive multifocal leukoencephalopathy (PML) arising from impaired central nervous system immune surveillance; rovelizumab (anti-CD11/CD18 evaluated in cerebrovascular disorder) has status UNKNOWN with stalled CNS clinical translation; and lifitegrast (PHASE_4) is restricted to topical ophthalmic dry eye indications rather than systemic CNS dosing. The remaining 11 programme genes (TREM2, CD68, CD163, VSIG4, CTSL, LGMN, MSR1, LIPA, MAFB, CREG1, UCP2) have zero catalogued clinical drugs and empty Open Targets safety_liabilities arrays, reflecting an absence of clinical safety characterisation rather than confirmed tolerability. Concurrently, live ClinicalTrials.gov v2 screening for spinal cord injury in registry_evidence.json (six trials under the cholesterol query: NCT03113994, NCT02455336, NCT03940274, NCT01244594, NCT01718977, NCT03515122) reveals zero trials testing direct modulators of any Add-on_18_GP gene: NCT03113994 (rosuvastatin calcium monotherapy for endocrine metabolic risk) was TERMINATED due to the COVID-19 pandemic, NCT02455336 (fenofibrate, COMPLETED) targeted systemic dyslipidaemia rather than lesion-border microglial signalling, and NCT03940274, NCT01244594, NCT01718977, and NCT03515122 evaluated walking training, functional electrical stimulation cycling, exercise education, or observational cardiopulmonary outcomes.",
+      "severity": "CRITICAL",
+      "source_id": "ClinicalTrials:NCT03113994;NCT02455336;OpenTargets:ENSG00000160255",
+      "verbatim_quote": "NCT03113994 (TERMINATED): Statin Monotherapy for Treatment of Endocrine Metabolic Disease Risk. Interventions: Rosuvastatin Calcium, Placebo Oral Tablet, Coenzyme Q10, Calcium Carbonate, Vitamin D. Why stopped: COVID-19 Pandemic.",
+      "source_passage": "Open Targets v4 (registry_evidence.json): ITGB2 (ENSG00000160255, integrin subunit beta 2). tractability_true: SM:Approved Drug, SM:Structure with Ligand, SM:High-Quality Ligand, SM:Med-Quality Pocket, SM:Druggable Family, AB:Advanced Clinical, AB:UniProt loc high conf, AB:GO CC high conf, AB:UniProt SigP or TMHMM, AB:Human Protein Atlas loc, PR:Database Ubiquitination, PR:Half-life Data, PR:Small Molecule Binder. drug_count: 3. top_drugs: ROVELIZUMAB (UNKNOWN; cerebrovascular disorder), EFALIZUMAB (WITHDRAWAL; psoriasis, psoriasis vulgaris), LIFITEGRAST (PHASE_4; dry eye disease, dry eye syndrome, contact lens discomfort). safety_liabilities: []. | NCT03113994 (TERMINATED): Statin Monotherapy for Treatment of Endocrine Metabolic Disease Risk. Interventions: Rosuvastatin Calcium, Placebo Oral Tablet, Coenzyme Q10, Calcium Carbonate, Vitamin D. Why stopped: COVID-19 Pandemic. | NCT02455336 (COMPLETED): Fenofibrate Treatment in SCI. Interventions: Fenofibrate, No intervention. Why stopped: No termination reason reported.",
+      "suggested_revision": "Deprioritise systemic ITGB2/CD18 antagonism as a therapeutic entry point owing to the efalizumab PML withdrawal precedent and lack of CNS efficacy with rovelizumab. Explicitly frame Add-on_18_GP as having zero target-matched clinical precedent in human SCI (citing NCT03113994 and NCT02455336 as systemic lipid-lowering comparators only) and require intrathecal or CNS-restricted delivery plus opportunistic-infection safety gating for any myeloid-receptor or lysosomal protease candidate.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "CAUSAL-01",
+          "target_source_id": "ENSG00000160255",
+          "weakness_type": "clinical_safety_liability_understated",
+          "critique_summary": "CAUSAL-01 highlights ITGB2 as the most clinically druggable programme node (drug_count: 3) without elevating the fatal PML regulatory withdrawal of efalizumab, the stalled CNS development of rovelizumab, or the strictly ophthalmic restriction of lifitegrast as a critical translational barrier."
+        },
+        {
+          "target_claim_id": "CAUSAL-02",
+          "target_source_id": "ENSG00000095970;ENSG00000177575;ENSG00000129226;ENSG00000155659",
+          "weakness_type": "absence_of_clinical_precedent",
+          "critique_summary": "CAUSAL-02 notes zero catalogued Open Targets safety liabilities for TREM2, CD163, CD68, and VSIG4 alongside drug_count: 0; combined with zero target-matched SCI trials in ClinicalTrials.gov v2 (NCT03113994 terminated; NCT02455336 non-specific), this reflects untested translational risk rather than established safety."
+        },
+        {
+          "target_claim_id": "CLM-03",
+          "target_source_id": "PMID:39101644",
+          "weakness_type": "missing_human_safety_context",
+          "critique_summary": "CLM-03 anchors sender ITGB2 dynamics in murine SCI immune trajectories without accounting for the severe human CNS immunosuppression liability (PML) associated with systemic beta-2 integrin blockade."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-02",
+      "category": "competing_ligands",
+      "description": "The proposed Myeloid_lipid ITGB2 -> Microglia TREM2/CD68/CD163 paracrine axis lacks curated biochemical support and is confounded by unmeasured canonical ligands and post-hoc factor attribution. First, registry_evidence.json records zero commercial OmniPath edges (omnipath_commercial_edges: []) and zero SIGNOR 4.0 edges (signor_4_edges: []) linking ITGB2 to TREM2, CD68, or CD163; biochemically, ITGB2 (CD18) functions as a leukocyte beta-2 integrin heterodimer (LFA-1/MAC-1) binding endothelial ICAMs, iC3b, and fibrinogen rather than acting as a direct soluble or juxtacrine agonist of TREM2. Second, Add-on_18_GP is an empirical NicheCompass add-on factor (NicheCompass_AddOn_Empirical_Latent_Deconvolution) with empty .varm prior-mask constraints, so its 12-gene ligand-receptor-target partitioning reflects post-hoc co-expression deconvolution rather than a prior-validated signalling circuit. Third, the canonical protein ligand of TREM2, APOE, is absent from the 10x Xenium Prime 5K Human 5,001-gene panel (forcing Add-on_18_GP to be interpreted as a panel-native APOE-axis equivalent), whilst primary myelin-associated phospholipids, anionic lipids, and complement C1q are non-transcriptomic or unmeasured competing ligands that directly trigger TREM2-DAP12-SYK signalling (PMID:40313091, PMID:41467418). Furthermore, PMID:40313091 explicitly states that it remains uncertain whether TREM2 directly mediates myelin debris phagocytosis in SCI.",
+      "severity": "CRITICAL",
+      "source_id": "PMID:40313091",
+      "verbatim_quote": "While it remains uncertain whether TREM2 facilitates the phagocytosis of myelin debris in the context of spinal cord injury (SCI), current evidence suggests that it may represent a novel mechanism for improving myelin debris clearance.",
+      "source_passage": "s promotes an M2 phenotype, while the knockout of TREM2 exerts the opposite effect (Takahashi et al., 2005, 2007). TREM2 overexpression also enhances the effectiveness of non-inflammatory phagocytosis. In experimental models of MS, TREM2 facilitates myelin removal and promotes the production of anti-inflammatory cytokines (Takahashi et al., 2007). While it remains uncertain whether TREM2 facilitates the phagocytosis of myelin debris in the context of spinal cord injury (SCI), current evidence suggests that it may represent a novel mechanism for improving myelin debris clearance.",
+      "suggested_revision": "Reframe Add-on_18_GP as an empirically deconvolved, co-localised myeloid lipid-sensing and phagocytic state rather than a validated ITGB2 -> TREM2 ligand-receptor circuit. Explicitly disclose the empty .varm prior mask, zero OmniPath/SIGNOR edges, and absence of APOE from the 5,001-gene Xenium panel, and test competing ligands (myelin phospholipids, APOE protein, and iC3b/ICAM-MAC-1 binding) via spatial proteomics or whole-transcriptome Visium/snRNA-seq before nominating an upstream ligand intervention.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "CLM-01",
+          "target_source_id": "PMID:41467418",
+          "weakness_type": "unmeasured_canonical_ligand",
+          "critique_summary": "CLM-01 maps TREM2-DAP12-SYK signalling to APOE/LPL-linked lipid processing, yet APOE is absent from the 5,001-gene Xenium panel and cannot be verified in situ as the active ligand driving Microglia receiver scores in Add-on_18_GP."
+        },
+        {
+          "target_claim_id": "CAUSAL-10",
+          "target_source_id": "PMID:39101644",
+          "weakness_type": "uncoupled_ligand_receptor_wiring",
+          "critique_summary": "CAUSAL-10 validates immune-restricted Itgb2 expression as an LFA-1/MAC-1 subunit in murine SCI but provides zero curated OmniPath/SIGNOR or biochemical evidence that ITGB2 directly signals through TREM2, CD68, or CD163."
+        },
+        {
+          "target_claim_id": "ORTH-04",
+          "target_source_id": "PMID:39010173",
+          "weakness_type": "panel_dropout_of_apoe_axis",
+          "critique_summary": "ORTH-04 corroborates murine post-SCI upregulation of Apoe, Abca1, Lpl, and Lipa, underscoring that key lipid-efflux and TREM2-ligand genes (including APOE) are missing from the 5,001-gene human Xenium panel and are substituted by post-hoc empty-.varm add-on attribution."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-03",
+      "category": "spatial_functional_contradiction",
+      "description": "The primary mediating receptor TREM2 exhibits a direct, unresolved functional polarity conflict in spinal cord injury that makes the therapeutic sign (agonism versus antagonism) indeterminate. Whereas demyelination and multiple sclerosis models show that Trem2 deletion impairs myelin debris clearance, reduces oligodendrocyte survival, and worsens axonal dystrophy (PMID:40313091, CAUSAL-06), and review syntheses highlight protective DAP12-SYK lipid processing (PMID:41467418, CLM-01), SCI-specific microglial profiling demonstrates the opposite causal direction: reactive microglia exhibiting heightened Trem2 expression exacerbate neuroinflammatory responses and drive neural cell death (PMID:40624302, CAUSAL-07). This aligns with broader SCI microglial bivalency (PMID:38819048), wherein microglia exert protective or deleterious effects on oligodendrocytes and OPCs depending on niche state and injury stage. Nominating TREM2 agonism based on demyelination literature therefore risks accelerating secondary neurotoxicity in reactive human SCI lesion-border microglia.",
+      "severity": "CRITICAL",
+      "source_id": "PMID:40624302",
+      "verbatim_quote": "Conversely, reactive microglia exhibiting heightened Trem2 expression were found to exacerbate neuroinflammatory responses and drive neural cell death.",
+      "source_passage": "expansion of reactive microglial subsets. Mechanistically, the TGFβ signaling pathway was identified as a critical regulator of innate microglial migration, promoting functional recovery after SCI. Conversely, reactive microglia exhibiting heightened Trem2 expression were found to exacerbate neuroinflammatory responses and drive neural cell death. Conclusions These findings collectively indicate that targeting the dual regulatory axis of Trem2-mediated neuroinflammation and TGFβ-driven repair mechanisms may offer a synergistic therapeutic strategy to enhance functional recovery following spinal cord injury.",
+      "suggested_revision": "Suspend directional target nomination (agonist versus antagonist) for TREM2 in human SCI until conditional, temporally inducible Trem2 gain- and loss-of-function experiments are completed specifically in contusive SCI across acute, subacute, and chronic phases, paired with human lesion-border spatial stratification separating lipid-clearing from pro-apoptotic TREM2-high states.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "CLM-01",
+          "target_source_id": "PMID:41467418",
+          "weakness_type": "directional_polarity_conflict",
+          "critique_summary": "CLM-01 frames TREM2-DAP12-SYK signalling as protective against cell death in SCI, directly contradicting SCI reactive-microglia evidence in PMID:40624302 showing that elevated Trem2 exacerbates neuroinflammation and neural cell death."
+        },
+        {
+          "target_claim_id": "CAUSAL-06",
+          "target_source_id": "PMID:40313091",
+          "weakness_type": "disease_model_extrapolation",
+          "critique_summary": "CAUSAL-06 extrapolates protective Trem2 knockout and overexpression phenotypes primarily from demyelination/MS models to SCI without resolving the SCI-specific neurotoxic polarity conflict reported in CAUSAL-07 (PMID:40624302)."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-04",
+      "category": "spatial_functional_contradiction",
+      "description": "Multiple de novo downstream effectors of Add-on_18_GP (MSR1, LGMN, and MAFB) exhibit directly deleterious causal phenotypes in SCI, CNS trauma, or spinal microglial pathology, contradicting any uniform framing of the programme as a reparative clearance axis. In primary murine SCI genetic experiments (PMID:32066456, corroborated spatially in the glial scar by PMID:35788904), MSR1 promotes myelin debris uptake, foamy macrophage accumulation, NF-kappaB-mediated inflammatory cytokine release, and neuronal apoptosis, whereas Msr1 knockout significantly improves functional locomotor recovery from day 7 post-injury. Similarly, LGMN (legumain) is preferentially secreted by pro-inflammatory M1 macrophages and binds the ferroptosis inhibitor GPX4 to accelerate lysosomal GPX4 degradation and promote ferroptosis (PMID:38057699). Finally, although MAFB supports homeostatic C1q efferocytosis in non-SCI models (PMID:29167450), in murine SCI MAFB directly binds the Cxcl4 promoter in Spp1+Fn1+ macrophages to drive profibrotic scarring (PMID:41836554), and spinal microglial Mafb drives mechanical hypersensitivity and neuropathic pain that is abolished by conditional Mafb deletion or intrathecal siRNA (PMID:30485546). Activating Add-on_18_GP as a unified module would therefore risk aggravating foamy macrophage neurotoxicity, ferroptosis, fibrotic scarring, and chronic neuropathic pain.",
+      "severity": "MAJOR",
+      "source_id": "PMID:32066456",
+      "verbatim_quote": "Furthermore, MSR1 promoted the phagocytosis of myelin debris and the formation of foamy macrophage, leading to pro-inflammatory polarization in vitro and in vivo.",
+      "source_passage": "In this study, we found improved recovery from traumatic SCI in MSR1-knockout mice over that in MSR1 wild-type mice. Furthermore, MSR1 promoted the phagocytosis of myelin debris and the formation of foamy macrophage, leading to pro-inflammatory polarization in vitro and in vivo. Mechanistically, in the presence of myelin debris, MSR1-mediated NF-κB signaling pathway contributed to the release of inflammatory mediators and subsequently the apoptosis of neurons.",
+      "suggested_revision": "Decompose Add-on_18_GP into opposing sub-modules rather than targeting the entire programme unidirectionally: evaluate selective antagonism of MSR1 (foamy macrophage neurotoxicity) or LGMN (GPX4-degradation ferroptosis) as distinct inhibitory hypotheses, whilst explicitly flagging MAFB agonism as contraindicated due to CXCL4-driven fibrosis and neuropathic pain.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "CLM-10",
+          "target_source_id": "PMID:35835751",
+          "weakness_type": "unipolar_protective_framing",
+          "critique_summary": "CLM-10 emphasises microglial coordination of protective cholesterol processing and cathepsin pathways at 28 dpi without reconciling how co-regulated de novo effectors MSR1, LGMN, and MAFB causally drive neuronal apoptosis, ferroptosis, fibrosis, and neuropathic pain."
+        },
+        {
+          "target_claim_id": "CAUSAL-03",
+          "target_source_id": "ENSG00000135047;ENSG00000100600;ENSG00000107798",
+          "weakness_type": "tractability_without_polarity_resolution",
+          "critique_summary": "CAUSAL-03 ranks lysosomal enzymes CTSL, LGMN, and LIPA as top small-molecule/PROTAC candidates, yet LGMN mediates GPX4 degradation and ferroptosis (PMID:38057699), requiring strict inhibitory polarity and separation from protective lysosomal lipid hydrolysis."
+        },
+        {
+          "target_claim_id": "ORTH-05",
+          "target_source_id": "PMID:32066456",
+          "weakness_type": "maladaptive_pathway_corroboration",
+          "critique_summary": "ORTH-05 corroborates lysosomal myelin packaging into neutral lipid droplets via PMID:32066456, but that same primary study proves this MSR1-driven foamy macrophage cascade is causally neurotoxic and detrimental to SCI locomotor recovery."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-05",
+      "category": "cellular_attribution",
+      "description": "Sender-to-receiver attribution between Myeloid_lipid and Microglia is vulnerable to myeloid lineage convergence, untested transcript spillover across ProSeg v3.1.0 whole-cell boundaries, and strong compositional shifts. First, in human CNS trauma snRNA-seq (GSE209552, PMID:41952146), lesion-associated microglia and infiltrating monocyte-derived macrophages transcriptionally converge and co-express CD68, CD163, ITGB2, TMEM119, P2RY12, and CX3CR1 so closely that they were initially analysed as a combined population; murine SCI single-cell analyses likewise require multi-marker gating (CD11b, CD45, P2RY12, MSR1; PMID:34132743) and document ITGB2 expression across macrophages, microglia, and even CNS neuron-like cells (PMID:39101644). Second, spatial_test_result.json explicitly reports spillover.tested: false (with nucleus_only_effect: 0.0 and decontaminated_effect: 0.0) because upstream imaging correction was assumed rather than verified; when transcriptionally overlapping Myeloid_lipid and Microglia cells are in physical contact (n_contact: 385), lateral cytoplasmic transcript bleed-through of shared markers (CD68, CD163, MSR1, LIPA, ITGB2) can artificially inflate the apparent contact-conditioned effect (+0.236, 95% CI 0.048 to 0.332). Third, compositional shifts explain 36% of niche-level score variance across donors (variance_explained_by_composition: 0.36), with credible negative abundance shifts for both sender (log2FC -0.85, 95% CI -0.92 to -0.79) and receiver (log2FC -0.27, 95% CI -0.29 to -0.24) and a negative niche-level log2FC (-0.0187).",
+      "severity": "MAJOR",
+      "source_id": "PMID:41952146",
+      "verbatim_quote": "Based on SingleR annotation and classical marker gene expression, microglia/macrophages, expressing TMEM119, P2RY12, CX3CR1, CD68, and CD163, were initially analyzed as a combined population (Fig. 3A-B).",
+      "source_passage": "To characterize the cellular landscape in the human brain after TBI, we analyzed a publicly available snRNA-seq dataset (GSE209552) [24]. After quality control, 14,071 cells were included for Seurat analysis. Based on SingleR annotation and classical marker gene expression, microglia/macrophages, expressing TMEM119, P2RY12, CX3CR1, CD68, and CD163, were initially analyzed as a combined population (Fig. 3A-B). This approach was adopted due to their transcriptional similarity [12], which complicates definitive separation in initial unsupervised clustering, and to maintain consistency with our prior bulk RNA‑seq analysis performed using the CIBERSORT algorithm. Compared with normal controls, injured brains from TBI patients exhibited increased infiltratio",
+      "suggested_revision": "Execute the nucleus-only and boundary-eroded spillover gate directly on the 10x Xenium Prime 5K ProSeg v3.1.0 transcripts to quantify spillover_index and confirm retention of the +0.236 contact effect. Pair this with lineage-restricted marker sensitivity analyses (excluding shared pan-myeloid transcripts CD68, CD163, and ITGB2 from receiver scoring) to separate true heterotypic Myeloid_lipid -> Microglia signalling from homotypic myeloid state transitions or segmentation bleed-through.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "CLM-04",
+          "target_source_id": "PMID:41952146",
+          "weakness_type": "lineage_convergence_and_disease_transfer",
+          "critique_summary": "CLM-04 cites human TBI snRNA-seq (PMID:41952146) as supporting CD68/CD163/ITGB2 co-expression, yet the same passage reveals transcriptional convergence of microglia and macrophages that undermines sharp sender (Myeloid_lipid) versus receiver (Microglia) separation in spatial data."
+        },
+        {
+          "target_claim_id": "ORTH-01",
+          "target_source_id": "PMID:39101644",
+          "weakness_type": "untested_spatial_spillover",
+          "critique_summary": "ORTH-01 maps Itgb2 overlap with macrophages and microglia in murine SCI, but in the human Xenium dataset spillover.tested is false and 36% of niche-level variance is compositional, leaving contact-induced receiver elevation vulnerable to segmentation bleed-through."
+        },
+        {
+          "target_claim_id": "ORTH-06",
+          "target_source_id": "HPA:v25.1:ITGB2-TREM2-CD163-CD68-VSIG4-MSR1",
+          "weakness_type": "cell_type_unspecific_protein_anchor",
+          "critique_summary": "ORTH-06 confirms plasma membrane and vesicular protein localisation of ITGB2, TREM2, CD163, CD68, VSIG4, and MSR1 in HPA v25.1, which does not resolve whether transcripts attributed to contacting human Microglia originate from endogenous expression or abutting Myeloid_lipid cytoplasm."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-06",
+      "category": "clinical_safety_efficacy",
+      "description": "Human statistical generalisability and therapeutic-window definition are severely constrained by sample size, donor-stage confounding, and an acute-versus-chronic temporal mismatch. In spatial_test_result.json, the primary contact-conditioned contrast rests on only N=4 contributing human SCI donors (n_contact: 385, n_matched_control: 385) with a wide 95% confidence interval (0.048 to 0.332), whilst the pseudobulk progression analysis across all 5 donors fails to reach statistical significance (pseudobulk_spearman_rho: 0.70, pseudobulk_p_value: 0.1881) and explicitly triggers donor_stage_confounding_flag: true because donor identity is confounded with post-injury time stage across the acute-to-chronic (up to 5.6 months) human cohort. Moreover, almost all mechanistic SCI studies cited in Phase A interrogate acute or subacute rodent injury windows (3 to 28 days post-injury: PMID:32066456 at 7 dpi, PMID:35788904 at 3-7 dpi, PMID:39010173 at 14 dpi, PMID:35835751 at 28 dpi, and time-dependent Itgb2 downregulation in PMID:39101644), whereas pre-2019 and chronic SCI myeloid evidence (PMID:25452166, PMID:39097074) demonstrates that persistent lipid-laden foamy macrophages in later windows mark overwhelmed cholesterol efflux, sustained neurotoxicity, and impaired wound healing rather than reparative clearance. Simultaneously, the overall target_niche_vs_rest_log2fc in the human cohort is slightly negative (-0.0187) and Myeloid_lipid fraction declines (log2FC -0.85), leaving the optimal clinical intervention window between acute clearance and chronic (5.6-month) lipid-overload pathology unresolved.",
+      "severity": "MAJOR",
+      "source_id": "PMID:25452166",
+      "verbatim_quote": "The persistence of these cells indicates a pro-inflammatory environment, associated with enhanced neurotoxicity and impaired wound healing.",
+      "source_passage": "witches BMDMs from M2 phenotype towards M1-like phenotype. Myelin debris activates ATP-binding cassette transporter A1 (ABCA1) for cholesterol efflux in response to myelin debris loading in vitro. However, this homeostatic mechanism in injured site is overwhelmed, leading to the development of foamy macrophages and lipid plaque in the lesion site. The persistence of these cells indicates a pro-inflammatory environment, associated with enhanced neurotoxicity and impaired wound healing. These foamy macrophages have poor capacity to phagocytose apoptotic neutrophils resulting in uningested neutrophils releasing their toxic contents and further tissue damage. In conclusion, these data demonstrate for the first time that myelin debris generated in injured spinal cord modulates macrophage activation. Lipid accumulation following macr",
+      "suggested_revision": "Downgrade translational readiness from stage-agnostic therapeutic nomination to an exploratory biomarker and stage-stratification hypothesis until replicated in an independent, stage-balanced human SCI cohort (more than 4 contributing donors per injury phase) that decouples donor identity from acute (<14 days), subacute (1-3 months), and chronic (>=5.6 months) post-injury windows.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "CLM-06",
+          "target_source_id": "PMID:39010173",
+          "weakness_type": "acute_to_chronic_window_mismatch",
+          "critique_summary": "CLM-06 links lipid hydrolysis and ABCA1/APOE efflux mainly via 14 dpi murine SCI and in vitro models, which cannot establish whether human Add-on_18_GP activity up to 5.6 months post-injury represents active clearance or stalled, neurotoxic LDAM persistence."
+        },
+        {
+          "target_claim_id": "ORTH-03",
+          "target_source_id": "PMID:39097074",
+          "weakness_type": "underpowered_human_stage_progression",
+          "critique_summary": "ORTH-03 cites murine chronic lipid-droplet myeloid proteomics to corroborate Add-on_18_GP, but the human spatial progression test has only N=5 donors (N=4 in contact contrasts), non-significant p=0.1881, and donor_stage_confounding_flag: true."
+        },
+        {
+          "target_claim_id": "CAUSAL-05",
+          "target_source_id": "PMID:32066456",
+          "weakness_type": "acute_murine_endpoint_extrapolation",
+          "critique_summary": "CAUSAL-05 relies on day-7 post-injury murine BMS recovery in Msr1 knockout mice, leaving efficacy and safety in the chronic human SCI window (5.6 months post-injury) unproven."
+        }
+      ]
+    }
+  ],
+  "notes": {
+    "severity_summary": {
+      "CRITICAL": 3,
+      "MAJOR": 3,
+      "MINOR": 0
+    },
+    "mandatory_categories_covered": [
+      "clinical_safety_efficacy",
+      "competing_ligands",
+      "cellular_attribution",
+      "spatial_functional_contradiction"
+    ],
+    "clinicaltrials_v2_sci_audit": {
+      "total_trials_screened": 6,
+      "target_matched_programme_trials": 0,
+      "trials_cited": [
+        "NCT03113994 (TERMINATED: Rosuvastatin Calcium monotherapy in SCI; stopped due to COVID-19 Pandemic)",
+        "NCT02455336 (COMPLETED: Fenofibrate Treatment in SCI)",
+        "NCT03940274 (COMPLETED: Walk-Training Program in Chronic SCI)",
+        "NCT01244594 (COMPLETED: Functional Electrical Stimulation Cycling)",
+        "NCT01718977 (COMPLETED: CHOICES exercise/education in SCI)",
+        "NCT03515122 (COMPLETED: Swedish SCI cardiopulmonary/autonomic observational study)"
+      ]
+    },
+    "open_targets_and_signalling_audit": {
+      "omnipath_commercial_edges": 0,
+      "signor_4_edges": 0,
+      "drugged_genes": [
+        "ITGB2 (drug_count=3: EFALIZUMAB WITHDRAWAL, ROVELIZUMAB UNKNOWN, LIFITEGRAST PHASE_4)"
+      ],
+      "undrugged_genes_count": 11
+    },
+    "spatial_statistics_audit": {
+      "n_donors_total": 5,
+      "n_donors_contributing_contact": 4,
+      "contact_effect": 0.23611737221649287,
+      "contact_ci": [
+        0.04841685878394872,
+        0.33249078642710694
+      ],
+      "spillover_tested": false,
+      "variance_explained_by_composition": 0.36,
+      "target_niche_vs_rest_log2fc": -0.018735341633199867,
+      "progression_spearman_rho": 0.7,
+      "progression_p_value": 0.1881204043741873,
+      "donor_stage_confounding_flag": true
+    },
+    "acronym_collision_control": "PMID:40612928 (LIPA = light intensity physical activity in community-dwelling SCI adults) was strictly excluded from all biological and adversarial evidence.",
+    "overall_adversarial_verdict": "Add-on_18_GP passes its statistical contact-conditioned spatial gate (effect +0.236, p=0.0040, 4/4 donor sign agreement), yet faces three CRITICAL translational blockers: (1) severe systemic safety and withdrawal liability on the sole drugged node ITGB2 (efalizumab PML withdrawal, rovelizumab stalled, 11/12 genes undrugged, zero target-matched SCI trials), (2) zero curated ITGB2 -> TREM2/CD68/CD163 signalling edges in OmniPath/SIGNOR alongside missing panel APOE and empty-.varm post-hoc attribution, and (3) an unresolved TREM2 polarity contradiction in SCI (PMID:40624302 vs PMID:40313091). Three additional MAJOR challenges (deleterious MSR1/LGMN/MAFB effectors, myeloid/microglial lineage overlap with untested ProSeg spillover, and N=4 donor-stage-confounded acute-vs-chronic window uncertainty) require targeted mechanistic de-risking before therapeutic advancement."
+  }
+}

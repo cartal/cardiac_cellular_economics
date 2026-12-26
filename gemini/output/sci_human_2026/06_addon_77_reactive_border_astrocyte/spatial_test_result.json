@@ -1,0 +1,85 @@
+{
+  "spec_sha256": "7a225abb166ecdbfc981676bdbed72945f39f630dc416b5642d628758772827e",
+  "programme_name": "Add-on_77_GP",
+  "niche": "Reactive lesion border",
+  "executed_utc": "2026-12-26T14:42:15+00:00",
+  "dataset_id": "Burnside_et_al_H_sapiens_SCI_Xenium5K_12sections_v1",
+  "dataset_sha256": "3decb10f14fe8c6fc6823e025634f58ac99525494b13a9e0bde6c1abe4f618f4",
+  "n_cells": 767855,
+  "n_donors": 5,
+  "arms": [
+    {
+      "arm": "primary",
+      "matrix": "whole_cell",
+      "n_contact": 839,
+      "n_matched_control": 839,
+      "effect": 0.27432376446593765,
+      "effect_ci_low": 0.11057189129242205,
+      "effect_ci_high": 0.29652573449387076,
+      "empirical_p": 0.001,
+      "n_donors_contributing": 5,
+      "donor_sign_agreement": 1.0,
+      "donor_sign_consistent": true,
+      "notes": "mean of 5 within-donor matched contrasts; 100% of donors agree on the direction"
+    }
+  ],
+  "composition": {
+    "reference_cell_type": "Endothelial cells",
+    "sender_log2_fold_change": -0.07111540159931949,
+    "sender_ci_low": -0.11284586152012765,
+    "sender_ci_high": -0.02922461784660918,
+    "sender_shift_credible": true,
+    "receiver_log2_fold_change": -0.0741348763593984,
+    "receiver_ci_low": -0.1175772942491075,
+    "receiver_ci_high": -0.030536291565269224,
+    "receiver_shift_credible": true,
+    "niche_level_effect": 0.010932517909567311,
+    "matched_within_cell_type_effect": 0.27432376446593765,
+    "variance_explained_by_composition": 0.8099999999999996,
+    "intrinsic_signal_persists_after_conditioning": true,
+    "verdict_reason": "The niche-level signal is log2 0.01 and the Astrocyte fraction changes by log2 -0.07 per unit of the covariate against Endothelial cells (95% CI -0.11 to -0.03), explaining 81% of the niche-level score across donors. The signal nevertheless persists between contacting and matched non-contacting OPCs cells in the same donor and niche (effect 0.27, p=0.0010), so this is a change in how the cell uses the programme and not only a change in which cells are present."
+  },
+  "spillover": {
+    "tested": false,
+    "whole_cell_effect": 0.27432376446593765,
+    "nucleus_only_effect": 0.0,
+    "decontaminated_effect": 0.0,
+    "nucleus_only_retention": 0.0,
+    "decontaminated_retention": 0.0,
+    "spillover_index": 0.0,
+    "survives_spillover_gate": true,
+    "verdict_reason": "segmentation spillover was not tested: the scope assumption is that imaging artefacts were corrected upstream, before ingestion"
+  },
+  "moran": {
+    "moran_i": 0.3533614689572556,
+    "moran_i_z": 177.44278948137338,
+    "empirical_p": 0.005,
+    "null_model": "permutation within cell-type by niche strata",
+    "exceeds_composition_matched_null": true
+  },
+  "progression": {
+    "tested": true,
+    "covariate": "time_post_injury_ordinal_stage",
+    "n_donors": 5,
+    "n_donors_dropped_by_floor": 0,
+    "pseudobulk_spearman_rho": 0.7,
+    "pseudobulk_p_value": 0.1881204043741873,
+    "lodo_sign_consistent": true,
+    "lodo_min_rho": 0.39999999999999997,
+    "donor_stage_confounding_flag": true,
+    "not_tested_reason": ""
+  },
+  "target_niche_vs_rest_log2fc": 0.010932517909567311,
+  "receiver_intrinsic_niche_de_effect": 0.19860771656917922,
+  "receiver_intrinsic_empirical_p": 0.001,
+  "gates_passed": [
+    "contact_effect",
+    "composition_confound",
+    "spatial_autocorrelation",
+    "progression_association",
+    "donor_sign_consistency"
+  ],
+  "gates_failed": [],
+  "overall_spatial_verdict": "SUPPORTED",
+  "verdict_reason": "every gate passed. The contact-conditioned effect is 0.27 at p=0.0010, and it persists in matched receiver cells at fixed composition."
+}

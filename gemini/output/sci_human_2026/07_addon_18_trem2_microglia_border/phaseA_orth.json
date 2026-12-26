@@ -1,0 +1,199 @@
+{
+  "agent_role": "Phase A3 Orthogonal Programme-as-Unit Researcher",
+  "phase": "Phase A3 (Orthogonal Programme-as-Unit Corroboration)",
+  "delegation_contract": {
+    "programme_dir": "output/sci_human_2026/07_addon_18_trem2_microglia_border",
+    "programme_name": "Add-on_18_GP",
+    "niche_name": "Reactive lesion border",
+    "sender_cell_type": "Myeloid_lipid",
+    "receiver_cell_type": "Microglia",
+    "allowed_sources": [
+      "hpa_core.json (HPA v25.1 commercial-safe core only; GTEx, TCGA, DepMap, OpenCell, BioPlex excluded)",
+      "fulltext.sqlite via scripts/batch_25/passages.py search"
+    ],
+    "exclusions_enforced": [
+      "GTEx",
+      "TCGA",
+      "DepMap",
+      "OpenCell",
+      "BioPlex",
+      "LIPA acronym collisions (e.g. PMID:40612928 light intensity physical activity)"
+    ]
+  },
+  "queries_executed": [
+    "single-cell spatial spinal cord injury TREM2 lipid microglia macrophage",
+    "proteomic proteomics spinal cord injury microglia macrophage TREM2 CD68",
+    "CD163 MSR1 CTSL LGMN VSIG4 MAFB spinal cord injury atlas",
+    "foamy macrophage lipid-associated microglia DAM spinal cord injury single-cell",
+    "ITGB2 UCP2 CREG1 LIPA lysosomal acid lipase spinal cord injury microglia",
+    "Itgb2 microglia macrophages spatial transcriptomics",
+    "Trem2 Msr1 Cd68 Apoe single-cell microglia macrophage subtype",
+    "Ctsl Lgmn Mafb Vsig4 Cd163 microglia macrophage",
+    "lysosomal acid lipase cholesterol Ucp2 Creg1 lipid droplet microglia macrophage"
+  ],
+  "claims": [
+    {
+      "claim_id": "ORTH-01",
+      "claim_text": "Independent single-cell RNA sequencing integrated with Visium spatial transcriptomics and SpaTalk deconvolution at 7 days post-SCI corroborates exclusive immune-cell Itgb2 expression enriched in macrophages at the central lesion site adjacent to sparsely distributed border-zone microglia.",
+      "source_type": "pubmed",
+      "source_id": "PMID:39101644",
+      "pmcid": "PMC11974661",
+      "year": 2025,
+      "title": "Dynamic development of microglia and macrophages after spinal cord injury.",
+      "retrieval_depth": "full_text_xml",
+      "modality": "scRNA-seq + Visium spatial transcriptomics (SpaTalk deconvolution)",
+      "genes_corroborated": [
+        "ITGB2"
+      ],
+      "protein_level_evidence": false,
+      "verbatim_quote": "Itgb2 was predominantly localized to the central injury site (Figure 6D), exhibiting high overlap with the distribution of macrophages (Figure 6F). In contrast, microglia, the second-largest cell population with Itgb2 expression, were sparsely distributed at the injury border zone (Figure 6E), and may have a slight overlap in expression with Itgb2",
+      "source_passage": "Therefore, we further examined its expression and distribution after SCI. Itgb2 was exclusively expressed in immune cells (Figure 6A), with gradually decreased expression over time in all cell types examined. Itgb2 displayed a consistent post-SCI downregulation trend in neutrophils, monocytes, macrophages, dendritic cells, and T cells (Figure 6B). Spatial transcriptomics at 7 dpi indicated that the central injury site was primarily surrounded by fibroblasts and macrophages (Figure 6C). Itgb2 was predominantly localized to the central injury site (Figure 6D), exhibiting high overlap with the distribution of macrophages (Figure 6F). In contrast, microglia, the second-largest cell population with Itgb2 expression, were sparsely distributed at the injury border zone (Figure 6E), and may have a slight overlap in expression with Itgb2",
+      "corroboration_role": "Orthogonally validates the spatial sender-receiver geometry of Add-on_18_GP, with ITGB2-high macrophages concentrated at the lesion core interface next to reactive border-zone microglia."
+    },
+    {
+      "claim_id": "ORTH-02",
+      "claim_text": "An independent single-cell RNA-sequencing and flow-cytometry atlas of the injured mouse spinal cord demonstrates that MSR1 protein expression separates non-homeostatic injury-activated microglia from P2RY12-positive homeostatic microglia alongside lysosomal CD63-positive and APOE-positive macrophage subtypes.",
+      "source_type": "pubmed",
+      "source_id": "PMID:34132743",
+      "pmcid": "PMC8212781",
+      "year": 2021,
+      "title": "Single-cell analysis of the cellular heterogeneity and interactions in the injured mouse spinal cord.",
+      "retrieval_depth": "full_text_xml",
+      "modality": "scRNA-seq + flow cytometry protein gating",
+      "genes_corroborated": [
+        "MSR1"
+      ],
+      "protein_level_evidence": true,
+      "verbatim_quote": "The microglia cluster was gated on P2RY12 and MSR1 to differentiate between homeostatic and non-homeostatic microglia.",
+      "source_passage": "CD45+ leukocytes, neutrophils were excluded based on Ly6G expression. Ly6G− cells were separated based on CD11b and CD45, which identified lymphocytes (CD11b−), monocyte/macrophages (CD11b+/CD45hi), and microglia (CD11b+/CD45lo). The microglia cluster was gated on P2RY12 and MSR1 to differentiate between homeostatic and non-homeostatic microglia. The monocyte/macrophage cluster was first gated on CD63+ cells to identify macrophages, and then gated on APOE and CD11b to separate the two macrophage subtypes. Spinal cord tissues rostral and caudal to the injury site as well as injury site from MSR1 knockout mice were used as negative controls for gating.",
+      "corroboration_role": "Provides independent single-cell transcriptomic and protein-level flow-cytometric corroboration of de novo target MSR1 as a defining marker of injury-reactive SCI microglia."
+    },
+    {
+      "claim_id": "ORTH-03",
+      "claim_text": "An integrated multi-omics SCI study combining proteomics, lipidomics, transcriptomics, and epitranscriptomics corroborates progressive lipid accumulation across resident microglia and infiltrating monocyte-derived macrophages at the lesion rim, with proteomic metabolic rewiring and cholesterol accumulation in lipid-droplet-accumulating myeloid cells.",
+      "source_type": "pubmed",
+      "source_id": "PMID:39097074",
+      "pmcid": null,
+      "year": 2024,
+      "title": "Integrated multi-omics analysis reveals molecular changes associated with chronic lipid accumulation following contusive spinal cord injury.",
+      "retrieval_depth": "abstract",
+      "modality": "proteomics + lipidomics + transcriptomics + epitranscriptomics",
+      "genes_corroborated": [
+        "TREM2",
+        "MSR1",
+        "LIPA",
+        "UCP2"
+      ],
+      "protein_level_evidence": true,
+      "verbatim_quote": "Following transcriptomic, proteomic, and epitranscriptomic studies identified an increase of cholesterol and m 6 A methylation in lipid-droplet-accumulating myeloid cells as a core feature of chronic SCI.",
+      "source_passage": "lipid accumulation in myeloid cells, including resident microglia and infiltrating monocyte-derived macrophages. At tissue level, we found significant changes of proteins indicative of glycolytic, tricarboxylic acid cycle (TCA), and fatty acid metabolic pathways with an accumulation of triacylglycerides with C16:0 fatty acyl chains in chronic SCI. Following transcriptomic, proteomic, and epitranscriptomic studies identified an increase of cholesterol and m 6 A methylation in lipid-droplet-accumulating myeloid cells as a core feature of chronic SCI. By characterizing the multiple metabolic pathways altered in SCI, our work highlights a key role of lipid metabolism in the chronic response of the immune and central nervous system to damage.",
+      "corroboration_role": "Directly corroborates the Myeloid_lipid-to-Microglia chronic lesion-rim lipid-overload phenotype at proteomic and lipidomic resolution."
+    },
+    {
+      "claim_id": "ORTH-04",
+      "claim_text": "Independent transcriptomic profiling of injured mouse spinal cord corroborates significant co-upregulation of lysosomal acid lipase (Lipa) alongside lipid-handling genes Abca1, Apoc1, Apoc2, Apoe, Lpl, and Npc2 at 14 days post-SCI during microglial lipid-droplet processing.",
+      "source_type": "pubmed",
+      "source_id": "PMID:39010173",
+      "pmcid": "PMC11247820",
+      "year": 2024,
+      "title": "miR-223 accelerates lipid droplets clearance in microglia following spinal cord injury by upregulating ABCA1.",
+      "retrieval_depth": "full_text_xml",
+      "modality": "SCI transcriptomic lipid-metabolism profiling",
+      "genes_corroborated": [
+        "LIPA"
+      ],
+      "protein_level_evidence": false,
+      "verbatim_quote": "It is noteworthy that genes associated with lipid metabolism, such as Abca1, Apoc1, Apoc2, Apoe, Lipa, Lpl, and Npc2, exhibited significant upregulation in expression at 14 days post- SCI.",
+      "source_passage": "It is noteworthy that genes associated with lipid metabolism, such as Abca1, Apoc1, Apoc2, Apoe, Lipa, Lpl, and Npc2, exhibited significant upregulation in expression at 14 days post- SCI. Among these genes, Abca1 plays a crucial role in regulating cholesterol efflux and modulating the phenotype of macrophages post-SCI, Apoe contributes to protecting the blood-spinal cord barrier and reducing post-SCI inflammatory responses, while Npc2 is involved in intracellular cholesterol metabolism, thereby reducing lipid accumulation in lysosomes.",
+      "corroboration_role": "Validates de novo target LIPA specifically as a biological lysosomal lipid-metabolism gene upregulated post-SCI, cleanly separating it from non-genetic LIPA physical-activity acronym collisions."
+    },
+    {
+      "claim_id": "ORTH-05",
+      "claim_text": "Genetic ablation of Msr1 in murine SCI combined with immunofluorescence, Oil Red O neutral-lipid staining, and transmission electron microscopy corroborates that MSR1-mediated myelin debris uptake feeds lysosomal neutral-lipid packaging into foamy macrophages within the lesion core at 7 days post-injury.",
+      "source_type": "pubmed",
+      "source_id": "PMID:32066456",
+      "pmcid": "PMC7027125",
+      "year": 2020,
+      "title": "Macrophage MSR1 promotes the formation of foamy macrophage and neuronal apoptosis after spinal cord injury.",
+      "retrieval_depth": "full_text_xml",
+      "modality": "in vivo genetic knockout + immunofluorescence + Oil Red O + TEM",
+      "genes_corroborated": [
+        "MSR1"
+      ],
+      "protein_level_evidence": true,
+      "verbatim_quote": "After phagocytosis, myelin debris are delivered to the lysosomes and packaged as neutral lipids into intracellular lipid droplets, eventually leading to the formation of foamy macrophages [8].",
+      "source_passage": "KO mice at day 7 post SCI. There were no significant differences in macrophage infiltration between the two mouse groups (Fig. 2a, b). However, the macrophages from MSR1 WT mice contained numerous myelin debris puncta; the staining pattern was absent in those of the MSR1 KO mice, suggesting reduced phagocytic activity in the KO group (Fig. 2a, c). After phagocytosis, myelin debris are delivered to the lysosomes and packaged as neutral lipids into intracellular lipid droplets, eventually leading to the formation of foamy macrophages [8]. Oil Red O staining is highly specific for those intracellular neutral lipids [27]. As indicated in Fig. 2 d and e, the lesion core in the MSR1 KO mice showed significantly less Oil Red O staining than that in the MSR1 WT mice at day 7 post injury, suggesting a limitation in the formation of foamy macrophages in the mice lacking MSR1. The foamy mac",
+      "corroboration_role": "Mechanistically links de novo scavenger receptor MSR1 to lysosomal lipid-droplet biogenesis and foamy-macrophage differentiation in the SCI lesion core."
+    },
+    {
+      "claim_id": "ORTH-06",
+      "claim_text": "Commercial-safe Human Protein Atlas v25.1 core records corroborate the membrane and vesicular signalling topology of the Add-on_18_GP interface: ITGB2, CD163, VSIG4, and MSR1 localise to the plasma membrane, whereas TREM2 (annotated as a potential drug target and predicted membrane/secreted protein) and CD68 localise to vesicular and Golgi-vesicular membrane compartments.",
+      "source_type": "hpa",
+      "source_id": "HPA:v25.1:ITGB2-TREM2-CD163-CD68-VSIG4-MSR1",
+      "pmcid": null,
+      "year": 2025,
+      "title": "Human Protein Atlas v25.1 core protein localisation and class registry (surface and vesicular receptor module)",
+      "retrieval_depth": "registry_record",
+      "modality": "HPA v25.1 core protein subcellular localisation and protein class registry",
+      "genes_corroborated": [
+        "ITGB2",
+        "TREM2",
+        "CD163",
+        "CD68",
+        "VSIG4",
+        "MSR1"
+      ],
+      "protein_level_evidence": true,
+      "verbatim_quote": "ITGB2 (ENSG00000160255; UniProt P05107): subcellular_main=[Plasma membrane]; protein_class=[CD markers, Disease related genes, Human disease related genes, Plasma proteins, Predicted intracellular proteins, Predicted membrane proteins]. TREM2 (ENSG00000095970; UniProt Q9NZC2): subcellular_main=[Vesicles]; protein_class=[Disease related genes, Human disease related genes, Potential drug targets, Predicted membrane proteins, Predicted secreted proteins, Transporters]. CD163 (ENSG00000177575; UniProt Q86VB7): subcellular_main=[Plasma membrane]; protein_class=[Biomarker genes, CD markers, Plasma proteins, Predicted intracellular proteins, Predicted membrane proteins, Predicted secreted proteins]. CD68 (ENSG00000129226; UniProt P34810): subcellular_main=[Golgi apparatus, Vesicles]; protein_class=[CD markers, Plasma proteins, Predicted intracellular proteins, Predicted membrane proteins]. VSIG4 (ENSG00000155659; UniProt Q9Y279): subcellular_main=[Plasma membrane, Cytosol]; protein_class=[Plasma proteins, Predicted membrane proteins]. MSR1 (ENSG00000038945; UniProt P21757): subcellular_main=[Plasma membrane]; protein_class=[Cancer-related genes, CD markers, Disease related genes, Human disease related genes, Plasma proteins, Predicted intracellular proteins, Predicted membrane proteins].",
+      "source_passage": "HPA v25.1 core registry records: ITGB2 (ENSG00000160255; UniProt P05107): subcellular_main=[Plasma membrane]; protein_class=[CD markers, Disease related genes, Human disease related genes, Plasma proteins, Predicted intracellular proteins, Predicted membrane proteins]. TREM2 (ENSG00000095970; UniProt Q9NZC2): subcellular_main=[Vesicles]; protein_class=[Disease related genes, Human disease related genes, Potential drug targets, Predicted membrane proteins, Predicted secreted proteins, Transporters]. CD163 (ENSG00000177575; UniProt Q86VB7): subcellular_main=[Plasma membrane]; protein_class=[Biomarker genes, CD markers, Plasma proteins, Predicted intracellular proteins, Predicted membrane proteins, Predicted secreted proteins]. CD68 (ENSG00000129226; UniProt P34810): subcellular_main=[Golgi apparatus, Vesicles]; protein_class=[CD markers, Plasma proteins, Predicted intracellular proteins, Predicted membrane proteins]. VSIG4 (ENSG00000155659; UniProt Q9Y279): subcellular_main=[Plasma membrane, Cytosol]; protein_class=[Plasma proteins, Predicted membrane proteins]. MSR1 (ENSG00000038945; UniProt P21757): subcellular_main=[Plasma membrane]; protein_class=[Cancer-related genes, CD markers, Disease related genes, Human disease related genes, Plasma proteins, Predicted intracellular proteins, Predicted membrane proteins].",
+      "corroboration_role": "Confirms human protein-level plasma-membrane and vesicular-membrane compartmentalisation for the mediating ligand, mediating receptors, prior target VSIG4, and scavenger receptor MSR1."
+    },
+    {
+      "claim_id": "ORTH-07",
+      "claim_text": "Commercial-safe Human Protein Atlas v25.1 core records confirm that four de novo Add-on_18_GP targets (LIPA, CTSL, LGMN, and CREG1) converge within vesicular and Golgi-vesicular compartments, with LIPA (annotated as a potential drug target), CTSL, and LGMN classified as metabolic enzymes.",
+      "source_type": "hpa",
+      "source_id": "HPA:v25.1:LIPA-CTSL-LGMN-CREG1",
+      "pmcid": null,
+      "year": 2025,
+      "title": "Human Protein Atlas v25.1 core protein localisation and class registry (vesicular catabolic and lipid-hydrolysis module)",
+      "retrieval_depth": "registry_record",
+      "modality": "HPA v25.1 core protein subcellular localisation and protein class registry",
+      "genes_corroborated": [
+        "LIPA",
+        "CTSL",
+        "LGMN",
+        "CREG1"
+      ],
+      "protein_level_evidence": true,
+      "verbatim_quote": "LIPA (ENSG00000107798; UniProt P38571): subcellular_main=[Vesicles, Cytosol]; protein_class=[Disease related genes, Enzymes, Housekeeping proteins, Human disease related genes, Metabolic proteins, Potential drug targets, Predicted intracellular proteins]. CTSL (ENSG00000135047; UniProt P07711): subcellular_main=[Golgi apparatus, Vesicles]; protein_class=[Cancer-related genes, Enzymes, Metabolic proteins, Plasma proteins, Predicted intracellular proteins]. LGMN (ENSG00000100600; UniProt Q99538): subcellular_main=[Vesicles]; protein_class=[Cancer-related genes, Enzymes, Metabolic proteins, Predicted intracellular proteins]. CREG1 (ENSG00000143162; UniProt O75629): subcellular_main=[Golgi apparatus, Vesicles]; protein_class=[Housekeeping proteins, Predicted secreted proteins].",
+      "source_passage": "HPA v25.1 core registry records: LIPA (ENSG00000107798; UniProt P38571): subcellular_main=[Vesicles, Cytosol]; protein_class=[Disease related genes, Enzymes, Housekeeping proteins, Human disease related genes, Metabolic proteins, Potential drug targets, Predicted intracellular proteins]. CTSL (ENSG00000135047; UniProt P07711): subcellular_main=[Golgi apparatus, Vesicles]; protein_class=[Cancer-related genes, Enzymes, Metabolic proteins, Plasma proteins, Predicted intracellular proteins]. LGMN (ENSG00000100600; UniProt Q99538): subcellular_main=[Vesicles]; protein_class=[Cancer-related genes, Enzymes, Metabolic proteins, Predicted intracellular proteins]. CREG1 (ENSG00000143162; UniProt O75629): subcellular_main=[Golgi apparatus, Vesicles]; protein_class=[Housekeeping proteins, Predicted secreted proteins].",
+      "corroboration_role": "Provides human protein-compartment corroboration that the de novo lysosomal enzyme and vesicular regulator cluster co-localises in endolysosomal vesicles alongside TREM2 and CD68."
+    },
+    {
+      "claim_id": "ORTH-08",
+      "claim_text": "Commercial-safe Human Protein Atlas v25.1 core records corroborate the orthogonal intracellular effector compartments of MAFB (nucleoplasm transcription factor) and UCP2 (mitochondrial membrane metabolic transporter), completing protein-level spatial compartmentalisation across all twelve Add-on_18_GP genes.",
+      "source_type": "hpa",
+      "source_id": "HPA:v25.1:MAFB-UCP2",
+      "pmcid": null,
+      "year": 2025,
+      "title": "Human Protein Atlas v25.1 core protein localisation and class registry (nuclear and mitochondrial effector module)",
+      "retrieval_depth": "registry_record",
+      "modality": "HPA v25.1 core protein subcellular localisation and protein class registry",
+      "genes_corroborated": [
+        "MAFB",
+        "UCP2"
+      ],
+      "protein_level_evidence": true,
+      "verbatim_quote": "MAFB (ENSG00000204103; UniProt Q9Y5Q3): subcellular_main=[Nucleoplasm]; protein_class=[Cancer-related genes, Disease related genes, Human disease related genes, Predicted intracellular proteins, Transcription factors]. UCP2 (ENSG00000175567; UniProt P55851): subcellular_main=[Mitochondria]; protein_class=[Human disease related genes, Metabolic proteins, Predicted intracellular proteins, Predicted membrane proteins, Transporters].",
+      "source_passage": "HPA v25.1 core registry records: MAFB (ENSG00000204103; UniProt Q9Y5Q3): subcellular_main=[Nucleoplasm]; protein_class=[Cancer-related genes, Disease related genes, Human disease related genes, Predicted intracellular proteins, Transcription factors]. UCP2 (ENSG00000175567; UniProt P55851): subcellular_main=[Mitochondria]; protein_class=[Human disease related genes, Metabolic proteins, Predicted intracellular proteins, Predicted membrane proteins, Transporters].",
+      "corroboration_role": "Establishes human protein-level subcellular assignment for the nuclear transcriptional regulator MAFB and mitochondrial metabolic effector UCP2 downstream of myeloid lipid uptake."
+    }
+  ],
+  "protein_asymmetric_boost": true,
+  "protein_corroboration_summary": "Protein-level evidence provides asymmetric corroboration across all twelve Add-on_18_GP genes using commercial-safe HPA v25.1 core records combined with independent SCI proteomic, flow-cytometric, and immunohistochemical studies. In HPA v25.1, the twelve programme proteins partition into three coherent subcellular compartments: plasma membrane signalling and scavenger receptors (ITGB2, CD163, VSIG4, MSR1), vesicular and Golgi-vesicular phagocytic and catabolic machinery (TREM2, CD68, LIPA, CTSL, LGMN, CREG1), and downstream nuclear (MAFB, transcription factor) plus mitochondrial (UCP2, metabolic membrane transporter) effectors, with TREM2 and LIPA flagged as potential drug targets. Independent SCI datasets corroborate protein-level activity in vivo: flow-cytometric gating confirms MSR1 protein induction on non-homeostatic P2RY12-low microglia alongside CD63-positive and APOE-positive macrophages (PMID:34132743); tissue proteomics coupled with lipidomics identifies glycolytic, TCA, and fatty-acid metabolic protein shifts alongside cholesterol buildup in lipid-droplet-accumulating microglia and macrophages at the chronic SCI lesion rim (PMID:39097074); and immunofluorescence with Oil Red O and TEM confirms MSR1-dependent lysosomal foamy-macrophage maturation at 7 dpi (PMID:32066456). Commercial-restricted resources (GTEx, TCGA, DepMap, OpenCell, BioPlex) were excluded, and HPA RNA tissue/brain specificity fields were null in hpa_core.json and left unextrapolated.",
+  "notes": [
+    "LIPA acronym collision control: PMID:40612928 (PMC12224063) uses LIPA as an abbreviation for light intensity physical activity in community-dwelling SCI adults and was strictly excluded; biological Lipa (lysosomal acid lipase) upregulation post-SCI is instead corroborated by PMID:39010173 (PMC11247820) and HPA v25.1 (ENSG00000107798, UniProt P38571).",
+    "Additional SCI corpus context not included as primary atlas claims: PMID:40313091 (PMC12407535, 2026 review) synthesises TREM2 lipid-sensing and Trem2-knockout demyelination defects in SCI; PMID:40392018 (PMC12412555, 2025) reports elevated microglial CD163 mRNA and protein in murine SCI; and PMID:41952146 (PMC13217801, 2026) documents human CNS-trauma (TBI, GSE209552) co-expression of CD163, CD68, and ITGB2 in phagocytic myeloid/microglial subclusters, kept separate from SCI-specific claims.",
+    "Species and coverage caveat: the five orthogonal PubMed SCI studies in fulltext.sqlite derive from murine SCI models and provide direct transcriptomic, spatial, or protein-level SCI corroboration for ITGB2, MSR1, LIPA, and the chronic lipid-droplet myeloid proteome, whereas human protein-level compartmentalisation for all twelve genes (including VSIG4, CTSL, LGMN, CREG1, MAFB, and UCP2) is anchored by HPA v25.1 core records."
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "agent_role": "Phase A2 Causal & Tractability Researcher",
+  "phase": "A2",
+  "delegation_contract": {
+    "programme_id": "09_addon_0_hypoxic_myeloid_border",
+    "programme_name": "Add-on_0_GP",
+    "disease_label": "spinal cord injury",
+    "disease_mondo_id": "MONDO:0005570",
+    "sender_cell_type": "Myeloid_lipid",
+    "receiver_cell_type": "Astrocyte",
+    "mediating_ligands": [
+      "VEGFA"
+    ],
+    "mediating_receptors": [
+      "CXCR4",
+      "KDR",
+      "NRP1"
+    ],
+    "downstream_prior_targets": [
+      "ADM",
+      "PLAUR"
+    ],
+    "downstream_de_novo_targets": [
+      "SLC2A1",
+      "LDHA",
+      "NDRG1"
+    ],
+    "allowed_sources": [
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/registry_evidence.json (OmniPath commercial, SIGNOR 4.0, Open Targets v4)",
+      "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/fulltext.sqlite (via scripts/batch_25/passages.py search)"
+    ],
+    "excluded_sources": [
+      "SemMedDB",
+      "Enrichr",
+      "ARCHS4",
+      "DisGeNET",
+      "KEGG",
+      "COSMIC",
+      "OncoKB"
+    ],
+    "circularity_policy": "All OmniPath commercial and SIGNOR 4.0 edges are tagged circularity_flag='PRIOR_RECOVERY'; Open Targets v4 and PubMed full-text causal perturbation records carry circularity_flag=null."
+  },
+  "queries_executed": [
+    {
+      "query": "VEGFA KDR NRP1 spinal cord injury angiogenesis permeability knockout inhibition",
+      "k": 6,
+      "source": "fulltext.sqlite"
+    },
+    {
+      "query": "CXCR4 AMD3100 plerixafor spinal cord injury astrocyte glial scar myeloid macrophage",
+      "k": 6,
+      "source": "fulltext.sqlite"
+    },
+    {
+      "query": "HIF1A SLC2A1 LDHA NDRG1 ADM PLAUR hypoxia glycolysis spinal cord injury",
+      "k": 6,
+      "source": "fulltext.sqlite"
+    },
+    {
+      "query": "VEGFA VEGF KDR VEGFR2 spinal cord injury",
+      "k": 4,
+      "source": "fulltext.sqlite"
+    },
+    {
+      "query": "CXCR4 CXCL12 AMD3100 NDRG1 PLAUR ADM spinal cord injury",
+      "k": 4,
+      "source": "fulltext.sqlite"
+    },
+    {
+      "query": "LDHA SLC2A1 GLUT1 lactate glycolysis spinal cord injury",
+      "k": 3,
+      "source": "fulltext.sqlite"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CAUSAL-01",
+      "category": "pathway_prior_signalling",
+      "genes": [
+        "VEGFA",
+        "KDR"
+      ],
+      "claim_statement": "SIGNOR 4.0 curates direct binding of VEGFA to KDR (VEGFR2) as an up-regulating interaction that triggers receptor dimerisation, intracellular tyrosine autophosphorylation, and downstream cascades governing proliferation, migration, survival, and increased vascular permeability.",
+      "direction_of_effect": "activating",
+      "source_type": "signor",
+      "source_id": "SIGNOR-157100",
+      "pmid": "PMID:17658244",
+      "pmcid": null,
+      "year": 2007,
+      "retrieval_depth": "registry_record",
+      "circularity_flag": "PRIOR_RECOVERY",
+      "verbatim_quote": "Binding of vegf to the receptor induces dimerisation and autophosphorylation of specific intracellular tyrosine residues. Activation of intracellular cascades results in proliferation, migration, survival and increased permeability.",
+      "source_passage": "SIGNOR-157100 (VEGFA -> KDR, effect: up-regulates, mechanism: binding, pmid: 17658244): Binding of vegf to the receptor induces dimerisation and autophosphorylation of specific intracellular tyrosine residues. Activation of intracellular cascades results in proliferation, migration, survival and increased permeability. Corroborated by KDR autophosphorylation records SIGNOR-157089, SIGNOR-157097, SIGNOR-157081, SIGNOR-157085, SIGNOR-157093, and SIGNOR-66040 (pmid: 10102632).",
+      "translational_implication": "Confirms canonical ligand-receptor mechanism for VEGFA->KDR, but as a curated pathway prior it represents prior recovery rather than independent SCI-specific causal proof and highlights vascular permeability as a canonical downstream outcome."
+    },
+    {
+      "claim_id": "CAUSAL-02",
+      "category": "pathway_prior_signalling",
+      "genes": [
+        "VEGFA",
+        "NRP1",
+        "KDR",
+        "CXCR4"
+      ],
+      "claim_statement": "Commercial OmniPath strongly supports directed stimulatory interactions for VEGFA->KDR (curation effort 72), VEGFA->NRP1 (curation effort 62), and reciprocal NRP1<->KDR co-receptor signalling (curation effort 16 and 12), whereas no direct VEGFA->CXCR4 edge is curated in commercial OmniPath or SIGNOR 4.0.",
+      "direction_of_effect": "activating",
+      "source_type": "omnipath",
+      "source_id": "OmniPath:VEGFA->NRP1;NRP1->KDR;VEGFA->KDR",
+      "pmid": null,
+      "pmcid": null,
+      "year": 2026,
+      "retrieval_depth": "registry_record",
+      "circularity_flag": "PRIOR_RECOVERY",
+      "verbatim_quote": "VEGFA -> NRP1 (is_directed: True, is_stimulation: True, curation_effort: 62, licence: commercial); NRP1 -> KDR (is_directed: True, is_stimulation: True, curation_effort: 16, licence: commercial)",
+      "source_passage": "OmniPath commercial edges for 09_addon_0_hypoxic_myeloid_border: VEGFA -> KDR (is_directed: True, is_stimulation: True, is_inhibition: True, curation_effort: 72, licence: commercial); VEGFA -> NRP1 (is_directed: True, is_stimulation: True, curation_effort: 62, licence: commercial); NRP1 -> KDR (is_directed: True, is_stimulation: True, curation_effort: 16, licence: commercial); KDR -> NRP1 (is_directed: True, is_stimulation: True, curation_effort: 12, licence: commercial). No direct VEGFA -> CXCR4 edge is present in omnipath_commercial_edges or signor_4_edges.",
+      "translational_implication": "Supports NRP1 as a co-receptor modulating VEGFA-KDR signalling, while indicating that CXCR4 in Add-on_0_GP is likely co-regulated by hypoxia (for example via HIF1A/CXCL12) rather than directly bound by VEGFA."
+    },
+    {
+      "claim_id": "CAUSAL-03",
+      "category": "tractability_and_safety",
+      "genes": [
+        "VEGFA",
+        "KDR"
+      ],
+      "claim_statement": "Open Targets v4 establishes high clinical druggability for both VEGFA (13 drugs, including Phase 4 biologics faricimab and ranibizumab) and KDR (75 drugs, including approved small-molecule kinase inhibitor rivoceranib mesylate and Phase 3 inhibitors vatalanib and linifanib), but documents substantial cardiovascular, vascular, and developmental safety liabilities including grade 3 hypertension, aneurysm, and hand-foot skin reactions.",
+      "direction_of_effect": "druggable_with_vascular_safety_liabilities",
+      "source_type": "open_targets",
+      "source_id": "OpenTargets:ENSG00000112715;ENSG00000128052",
+      "pmid": null,
+      "pmcid": null,
+      "year": 2026,
+      "retrieval_depth": "registry_record",
+      "circularity_flag": null,
+      "verbatim_quote": "VEGFA (ENSG00000112715): drug_count=13 (FARICIMAB PHASE_4, RANIBIZUMAB PHASE_4, BEVACIZUMAB WITHDRAWAL); safety_liabilities: grade 3 hypertension, gastrointestinal toxicity, hand-foot syndrome. KDR (ENSG00000128052): drug_count=75 (RIVOCERANIB MESYLATE APPROVAL, VATALANIB PHASE_3, LINIFANIB PHASE_3, OLINVACIMAB PHASE_2); safety_liabilities: Hypertension, aneurysm, Hypertension and hand-foot skin reactions, Increased, Developmental Defects.",
+      "source_passage": "Open Targets v4 registry record: VEGFA (ENSG00000112715): drug_count=13 (FARICIMAB PHASE_4, RANIBIZUMAB PHASE_4, BEVACIZUMAB WITHDRAWAL); safety_liabilities: grade 3 hypertension, gastrointestinal toxicity, hand-foot syndrome. KDR (ENSG00000128052): drug_count=75 (RIVOCERANIB MESYLATE APPROVAL, VATALANIB PHASE_3, LINIFANIB PHASE_3, OLINVACIMAB PHASE_2); safety_liabilities: Hypertension, aneurysm, Hypertension and hand-foot skin reactions, Increased, Developmental Defects.",
+      "translational_implication": "Systemic VEGFA or KDR blockade carries serious haemodynamic and vascular toxicity risks (hypertension, aneurysm, impaired angiogenesis) that are particularly hazardous in acute or subacute SCI, where spinal cord perfusion and blood-spinal cord barrier restoration are fragile."
+    },
+    {
+      "claim_id": "CAUSAL-04",
+      "category": "tractability_and_safety",
+      "genes": [
+        "CXCR4",
+        "NRP1"
+      ],
+      "claim_statement": "Open Targets v4 records CXCR4 as a clinically validated small-molecule and antibody-tractable receptor with 8 drugs including three approved antagonists (plerixafor, mavorixafor, motixafortide) and zero logged safety liabilities in Open Targets v4, whereas NRP1 has only one early clinical antibody (vesencumab, Phase 1) and medium-quality small-molecule pocket tractability.",
+      "direction_of_effect": "druggable_approved",
+      "source_type": "open_targets",
+      "source_id": "OpenTargets:ENSG00000121966;ENSG00000099250",
+      "pmid": null,
+      "pmcid": null,
+      "year": 2026,
+      "retrieval_depth": "registry_record",
+      "circularity_flag": null,
+      "verbatim_quote": "CXCR4 (ENSG00000121966): tractability includes SM:Approved Drug, AB:Advanced Clinical; drug_count=8 (PLERIXAFOR APPROVAL, MAVORIXAFOR APPROVAL, MOTIXAFORTIDE APPROVAL, BALIXAFORTIDE PHASE_3); safety_liabilities=[]. NRP1 (ENSG00000099250): tractability includes AB:Advanced Clinical, SM:Med-Quality Pocket; drug_count=1 (VESENCUMAB PHASE_1); safety_liabilities=[].",
+      "source_passage": "Open Targets v4 registry record: CXCR4 (ENSG00000121966): tractability includes SM:Approved Drug, AB:Advanced Clinical; drug_count=8 (PLERIXAFOR APPROVAL, MAVORIXAFOR APPROVAL, MOTIXAFORTIDE APPROVAL, BALIXAFORTIDE PHASE_3); safety_liabilities=[]. NRP1 (ENSG00000099250): tractability includes AB:Advanced Clinical, SM:Med-Quality Pocket; drug_count=1 (VESENCUMAB PHASE_1); safety_liabilities=[].",
+      "translational_implication": "CXCR4 offers the cleanest immediate repurposing tractability among Add-on_0_GP receptors (with approved CNS-investigatable antagonists such as plerixafor and mavorixafor), although absence of Open Targets safety flags does not exclude haematopoietic mobilisation liabilities; NRP1 remains early-stage."
+    },
+    {
+      "claim_id": "CAUSAL-05",
+      "category": "tractability_and_safety",
+      "genes": [
+        "LDHA",
+        "ADM",
+        "PLAUR",
+        "SLC2A1",
+        "NDRG1"
+      ],
+      "claim_statement": "Among Add-on_0_GP downstream targets in Open Targets v4, LDHA has one approved RNAi therapeutic (nedosiran sodium for primary hyperoxaluria) and a high-quality small-molecule pocket, and ADM has one Phase 2/3 antibody (enibarcimab for shock), whereas PLAUR (with a ToxCast gene-expression flag), SLC2A1, and NDRG1 have zero clinical drugs.",
+      "direction_of_effect": "mixed_tractability",
+      "source_type": "open_targets",
+      "source_id": "OpenTargets:ENSG00000134333;ENSG00000148926;ENSG00000011422;ENSG00000117394;ENSG00000104419",
+      "pmid": null,
+      "pmcid": null,
+      "year": 2026,
+      "retrieval_depth": "registry_record",
+      "circularity_flag": null,
+      "verbatim_quote": "LDHA (ENSG00000134333): drug_count=1 (NEDOSIRAN SODIUM APPROVAL for primary hyperoxaluria), SM:High-Quality Pocket. ADM (ENSG00000148926): drug_count=1 (ENIBARCIMAB PHASE_2_3 for cardiogenic shock, septic shock, heart failure). PLAUR (ENSG00000011422): drug_count=0, safety_liabilities=[regulation of gene expression (ToxCast)]. SLC2A1 (ENSG00000117394): drug_count=0. NDRG1 (ENSG00000104419): drug_count=0.",
+      "source_passage": "Open Targets v4 registry record: LDHA (ENSG00000134333): drug_count=1 (NEDOSIRAN SODIUM APPROVAL for primary hyperoxaluria), SM:High-Quality Pocket. ADM (ENSG00000148926): drug_count=1 (ENIBARCIMAB PHASE_2_3 for cardiogenic shock, septic shock, heart failure). PLAUR (ENSG00000011422): drug_count=0, safety_liabilities=[regulation of gene expression (ToxCast)]. SLC2A1 (ENSG00000117394): drug_count=0. NDRG1 (ENSG00000104419): drug_count=0.",
+      "translational_implication": "Downstream de novo hypoxic-glycolytic targets (SLC2A1, NDRG1, PLAUR) lack approved small-molecule or antibody interventions, and hepatic-targeted RNAi for LDHA (nedosiran) does not cross the blood-spinal cord barrier, making upstream signalling (CXCR4/VEGFA/ADM) more immediately tractable than intracellular effectors."
+    },
+    {
+      "claim_id": "CAUSAL-06",
+      "category": "causal_perturbation",
+      "genes": [
+        "VEGFA",
+        "KDR"
+      ],
+      "claim_statement": "Causal genetic ablation of the endogenous VEGF decoy receptor neuronal sFlt1 in vivo relieves an angiogenic brake and drives vascular network sprouting into the spinal cord in a Vegfaa-Kdrl-dependent manner, demonstrating tight dosage sensitivity of VEGFA-KDR signalling at the spinal cord neurovascular interface.",
+      "direction_of_effect": "activating",
+      "source_type": "pubmed",
+      "source_id": "PMID:28071661",
+      "pmid": "PMID:28071661",
+      "pmcid": "PMC5234075",
+      "year": 2017,
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "verbatim_quote": "We demonstrate that on genetic ablation of neuronal sFlt1 this brake is relieved resulting in the formation of a vascular network supplying the spinal cord in a Vegfaa-Kdrl dependent manner.",
+      "source_passage": "In this study we show that developing spinal cord neurons located in the trunk of the zebrafish embryo produce Vegfaa and sFlt1 affecting the angiogenic behaviour of intersegmental vessels at the neurovascular interface. We find that during early development neuronal sFlt1 restricts angiogenesis around the spinal cord. We demonstrate that on genetic ablation of neuronal sFlt1 this brake is relieved resulting in the formation of a vascular network supplying the spinal cord in a Vegfaa-Kdrl dependent manner. Using inducible neuron-specific vegfaa gain-of-function approaches and analysis of several mutants with vegfaa gain-of-function scenarios, we furthermore show",
+      "translational_implication": "Provides causal in vivo genetic proof that spinal cord VEGFA bioavailability directly controls KDR-dependent spinal vascularisation, while noting that this experiment was performed in developing zebrafish rather than adult mammalian traumatic SCI."
+    },
+    {
+      "claim_id": "CAUSAL-07",
+      "category": "causal_perturbation",
+      "genes": [
+        "VEGFA",
+        "KDR",
+        "SLC2A1"
+      ],
+      "claim_statement": "Single-cell profiling of injured mouse spinal cord shows that Vegfa expression peaks in astrocytes before injury and at 1 dpi whilst Vegfr1 and Vegfr2 (Kdr) are predominantly expressed by endothelial cells across all time points, alongside astrocyte-associated restoration of mature Glut1 (Slc2a1)-positive blood-spinal cord barrier vessels by 21 dpi.",
+      "direction_of_effect": "context_dependent",
+      "source_type": "pubmed",
+      "source_id": "PMID:34132743",
+      "pmid": "PMID:34132743",
+      "pmcid": "PMC8212781",
+      "year": 2021,
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "verbatim_quote": "Vegfa expression was highest in astrocytes before injury and at 1 dpi, and Vegfr1 and Vegfr2 receptors were highly expressed by endothelial cells at all time points.",
+      "source_passage": "ing to Vegfr1 and Vegfr2 on endothelial cells facilitates the proliferation, survival, and directional sprouting of tip cell filipodia during angiogenesis (Apte et al., 2019; Gerhardt et al., 2003; Reinert et al., 2014). High Vegfa interaction scores were present for many cell types across myeloid, vascular, and macroglia categories (Fig. 7, B–D). Vegfa expression was highest in astrocytes before injury and at 1 dpi, and Vegfr1 and Vegfr2 receptors were highly expressed by endothelial cells at all time points. These data may lead to the hypothesis that major cues for new vessel formation are derived from multiple cell types including infiltrating myeloid as well as resident neural cells (Fig. 7 F). Strikingly, the strongest interactions among the Vegf family members after SCI were associated with Plgf binding to Vegfr1 (Fig. 7, C and D). PLGF mediates a",
+      "translational_implication": "Directly challenges a strictly Myeloid_lipid VEGFA -> Astrocyte KDR directionality in Add-on_0_GP: Kdr is predominantly endothelial in injured spinal cord, suggesting that spatial segmentation spill-over between perivascular astrocytes and capillary endothelium must be audited before nominating astrocytic KDR as a target."
+    },
+    {
+      "claim_id": "CAUSAL-08",
+      "category": "causal_perturbation",
+      "genes": [
+        "VEGFA",
+        "CXCR4",
+        "SLC2A1",
+        "ADM"
+      ],
+      "claim_statement": "Controlled mechanical compression of human induced neurons and mouse CNS cells causally activates hypoxia response as the top enriched pathway, co-inducing glycolysis genes (including SLC2A1, HK2, PDK1, PGK1, ENO1), angiogenesis and chemokine genes (VEGFA, CXCR4, CXCL12, ANGPTL4), and proapoptotic mediators, with ADM, SLC2A1, and VEGFA shared across hypoxia and oxidative stress responses.",
+      "direction_of_effect": "activating",
+      "source_type": "pubmed",
+      "source_id": "PMID:41481451",
+      "pmid": "PMID:41481451",
+      "pmcid": "PMC12773780",
+      "year": 2026,
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "verbatim_quote": "Leading edge analysis highlighted increased expression of genes involved in glycolysis (HK2, PDK1, PGK1, ENO1, SLC2A1), angiogenesis (VEGFA, ANG, ANGPTL4, CXCL12, CXCR4), and apoptosis (FAM162A, BNIP3, BNIP3L, BBC3, CASP8, BAX), indicating a mix of prosurvival and proapoptotic hypoxia-driven responses (Fig. 3D).",
+      "source_passage": "l compression. To distinguish between neuronal and glial transcriptional responses, sequencing reads were aligned separately to the human and mouse reference genomes using BBmap (Fig. 3 A and B and SI Appendix, Fig. S1C). In human iNs, gene set enrichment analysis (GSEA) identified hypoxia response as the most strongly activated pathway (Fig. 3C). Leading edge analysis highlighted increased expression of genes involved in glycolysis (HK2, PDK1, PGK1, ENO1, SLC2A1), angiogenesis (VEGFA, ANG, ANGPTL4, CXCL12, CXCR4), and apoptosis (FAM162A, BNIP3, BNIP3L, BBC3, CASP8, BAX), indicating a mix of prosurvival and proapoptotic hypoxia-driven responses (Fig. 3D). Additionally, we observed significant activation of the neuronal apoptotic program that included both overlapping and distinct markers from the hypoxia response, such as DAXX, FOXO3, DDIT3 (CHOP), PML, ATM, CHEK2, E2F1, and PARP3 (Fig. 3D). Notably, we detected activation of inflammatory signaling pathways, including the NF-κB, AP-1, and JAK/STAT",
+      "translational_implication": "Demonstrates in human neural cells that mechanical compression directly co-activates VEGFA, CXCR4, SLC2A1, and ADM as an integrated hypoxia-driven stress programme combining pro-survival metabolic adaptation with pro-apoptotic signalling."
+    },
+    {
+      "claim_id": "CAUSAL-09",
+      "category": "causal_perturbation",
+      "genes": [
+        "LDHA",
+        "SLC2A1"
+      ],
+      "claim_statement": "In murine spinal cord injury, acute-phase glycolysis and protein lactylation are reduced in microglia, and causal restoration of lactate availability through exercise supplementation increases protein lactylation and improves motor functional recovery.",
+      "direction_of_effect": "protective_metabolic",
+      "source_type": "pubmed",
+      "source_id": "PMID:39218784",
+      "pmid": "PMID:39218784",
+      "pmcid": "PMC11366449",
+      "year": 2024,
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "verbatim_quote": "In the acute phase of spinal cord injury, glycolysis is weakened, and at the same time, lactic acid modification is weakened. After lactate supplementation through exercise, lactylation is increased and the motor function of mice is improved.",
+      "source_passage": "In the acute phase of spinal cord injury, glycolysis is weakened, and at the same time, lactic acid modification is weakened. After lactate supplementation through exercise, lactylation is increased and the motor function of mice is improved.",
+      "translational_implication": "Warns against assuming that the de novo hypoxic-glycolytic module (SLC2A1, LDHA) is purely maladaptive: glycolytic lactate flux can exert neuroprotective and anti-inflammatory effects via microglial protein lactylation, meaning LDHA or SLC2A1 inhibition could worsen acute SCI recovery."
+    },
+    {
+      "claim_id": "CAUSAL-10",
+      "category": "causal_perturbation",
+      "genes": [
+        "SLC2A1",
+        "LDHA"
+      ],
+      "claim_statement": "In rat spinal cord, nuclear translocation of dimeric PKM2 interacts with HIF-1 and beta-catenin to transcriptionally induce GLUT1 (SLC2A1), LDHA, and PDK1, elevating glucose consumption and spinal cord lactate production linked to central sensitisation and neuropathic pain.",
+      "direction_of_effect": "maladaptive_pain_signalling",
+      "source_type": "pubmed",
+      "source_id": "PMID:29349661",
+      "pmid": "PMID:29349661",
+      "pmcid": "PMC5773456",
+      "year": 2018,
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "verbatim_quote": "When epidermal growth factor receptor and platelet-derived growth factor receptor are activated, the dimeric PKM2 translocates into the nucleus and interacts with hypoxia inducible factor-1 and β-catenin to promote the expression of target genes, including GLUT1, SLC2A1, LDHA and PDK1.",
+      "source_passage": "tive tetramer and protein kinase active dimeric. The tetramer form drives glucose towards oxidative metabolism via the tricarboxylic acid cycle, accompanied by the generation of large amounts of ATP [43]. Although the dimers form of PKM2 does not exert metabolic enzyme activity, it can regulate cell metabolism via its non-metabolic functions [44]. When epidermal growth factor receptor and platelet-derived growth factor receptor are activated, the dimeric PKM2 translocates into the nucleus and interacts with hypoxia inducible factor-1 and β-catenin to promote the expression of target genes, including GLUT1, SLC2A1, LDHA and PDK1. Upregulation of these glycolysis genes enhances glucose consumption and lactate production [44, 45]. ATP and lactate are important energy substance [19] involved in central sensitization and mediate allodynia in multiple pain models [20, 21]. In our study, we observed increases in ATP and lactate in SC. Interestingly, lactate significantly decreas",
+      "translational_implication": "Provides a mechanistic transcriptional axis explaining co-expression of de novo targets SLC2A1 and LDHA in spinal cord glia/neurons, while revealing a bidirectional therapeutic trade-off between acute neuroprotective lactate signalling (CAUSAL-09) and chronic spinal lactate-associated central sensitisation."
+    }
+  ],
+  "notes": [
+    "All 10 claims strictly adhere to the allowed sources (registry_evidence.json for commercial OmniPath, SIGNOR 4.0, and Open Targets v4; fulltext.sqlite for full-text XML PubMed passages). Excluded databases (SemMedDB, Enrichr, ARCHS4, DisGeNET, KEGG, COSMIC, OncoKB) were not accessed or cited.",
+    "Circularity control: CAUSAL-01 (SIGNOR-157100) and CAUSAL-02 (commercial OmniPath VEGFA->KDR, VEGFA->NRP1, NRP1<->KDR) are tagged circularity_flag='PRIOR_RECOVERY'. Open Targets v4 tractability/safety records (CAUSAL-03 to CAUSAL-05) and PubMed full-text causal/mechanistic evidence (CAUSAL-06 to CAUSAL-10) carry circularity_flag=null.",
+    "Evidence gaps noted in the local corpus: direct causal genetic or pharmacological perturbation of NDRG1 or PLAUR specifically in mammalian SCI was not retrieved in fulltext.sqlite, and CXCR4 appeared in SCI diagnostic/hypoxia studies (PMID:40462837, PMID:41481451) rather than direct AMD3100/plerixafor SCI knockout trials in the indexed full-text corpus.",
+    "Key biological tension for downstream synthesis: (1) KDR is canonically endothelial in injured mouse spinal cord (PMID:34132743), creating a potential perivascular segmentation artefact for inferred Myeloid_lipid VEGFA -> Astrocyte KDR signalling; (2) systemic VEGFA/KDR inhibition carries grade 3 hypertension and aneurysm liabilities; (3) glycolytic lactate production via SLC2A1/LDHA shows dual context-dependent effects in spinal cord (protective microglial lactylation in acute SCI in PMID:39218784 versus central sensitisation in chronic neuropathic pain in PMID:29349661)."
+  ]
+}

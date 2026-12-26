@@ -1,0 +1,86 @@
+{
+  "spec_sha256": "f5822534ad42da094f82af32596e0d6b884832309017cc35917603606c465621",
+  "programme_name": "ABCA1_ligand_receptor_target_gene_GP",
+  "niche": "Reactive lesion border",
+  "executed_utc": "2026-12-26T14:40:26+00:00",
+  "dataset_id": "Burnside_et_al_H_sapiens_SCI_Xenium5K_12sections_v1",
+  "dataset_sha256": "3decb10f14fe8c6fc6823e025634f58ac99525494b13a9e0bde6c1abe4f618f4",
+  "n_cells": 767855,
+  "n_donors": 5,
+  "arms": [
+    {
+      "arm": "primary",
+      "matrix": "whole_cell",
+      "n_contact": 272,
+      "n_matched_control": 272,
+      "effect": -0.06726195880789584,
+      "effect_ci_low": -0.0096737085589789,
+      "effect_ci_high": 0.3164318958481713,
+      "empirical_p": 0.387,
+      "n_donors_contributing": 4,
+      "donor_sign_agreement": 0.75,
+      "donor_sign_consistent": true,
+      "notes": "mean of 4 within-donor matched contrasts; 75% of donors agree on the direction"
+    }
+  ],
+  "composition": {
+    "reference_cell_type": "Oligodendrocytes",
+    "sender_log2_fold_change": -0.8504600265887772,
+    "sender_ci_low": -0.9189844339772159,
+    "sender_ci_high": -0.7858877219791296,
+    "sender_shift_credible": true,
+    "receiver_log2_fold_change": -0.05733141177489281,
+    "receiver_ci_low": -0.08496244182049366,
+    "receiver_ci_high": -0.029693721817644767,
+    "receiver_shift_credible": true,
+    "niche_level_effect": -0.10235443886461361,
+    "matched_within_cell_type_effect": -0.06726195880789584,
+    "variance_explained_by_composition": 0.48999999999999994,
+    "intrinsic_signal_persists_after_conditioning": false,
+    "verdict_reason": "The niche-level signal is log2 -0.10, but it does not survive the contrast between contacting and matched non-contacting Astrocyte cells (effect -0.07, p=0.3870). Meanwhile the Myeloid_lipid fraction changes by log2 -0.85 per unit of the covariate against Oligodendrocytes (95% CI -0.92 to -0.79), and composition explains 49% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+  },
+  "spillover": {
+    "tested": false,
+    "whole_cell_effect": -0.06726195880789584,
+    "nucleus_only_effect": 0.0,
+    "decontaminated_effect": 0.0,
+    "nucleus_only_retention": 0.0,
+    "decontaminated_retention": 0.0,
+    "spillover_index": 0.0,
+    "survives_spillover_gate": true,
+    "verdict_reason": "segmentation spillover was not tested: the scope assumption is that imaging artefacts were corrected upstream, before ingestion"
+  },
+  "moran": {
+    "moran_i": 0.34465376987281177,
+    "moran_i_z": 387.14260792801974,
+    "empirical_p": 0.005,
+    "null_model": "permutation within cell-type by niche strata",
+    "exceeds_composition_matched_null": true
+  },
+  "progression": {
+    "tested": true,
+    "covariate": "time_post_injury_ordinal_stage",
+    "n_donors": 5,
+    "n_donors_dropped_by_floor": 0,
+    "pseudobulk_spearman_rho": 0.7,
+    "pseudobulk_p_value": 0.1881204043741873,
+    "lodo_sign_consistent": true,
+    "lodo_min_rho": 0.39999999999999997,
+    "donor_stage_confounding_flag": true,
+    "not_tested_reason": ""
+  },
+  "target_niche_vs_rest_log2fc": -0.10235443886461361,
+  "receiver_intrinsic_niche_de_effect": -0.7345962801957207,
+  "receiver_intrinsic_empirical_p": 0.001,
+  "gates_passed": [
+    "spatial_autocorrelation",
+    "progression_association",
+    "donor_sign_consistency"
+  ],
+  "gates_failed": [
+    "contact_effect",
+    "composition_confound"
+  ],
+  "overall_spatial_verdict": "REFUTED",
+  "verdict_reason": "refuted on a hard gate: composition_confound. The niche-level signal is log2 -0.10, but it does not survive the contrast between contacting and matched non-contacting Astrocyte cells (effect -0.07, p=0.3870). Meanwhile the Myeloid_lipid fraction changes by log2 -0.85 per unit of the covariate against Oligodendrocytes (95% CI -0.92 to -0.79), and composition explains 49% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+}

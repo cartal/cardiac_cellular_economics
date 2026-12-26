@@ -1,0 +1,86 @@
+{
+  "spec_sha256": "e39858c40ed8e2fca5b50215f7d8727aa769951c09cc02df4cb1599d5e95de6c",
+  "programme_name": "THBS1_ligand_receptor_target_gene_GP",
+  "niche": "Stromal-inflammation",
+  "executed_utc": "2026-12-26T14:44:00+00:00",
+  "dataset_id": "Burnside_et_al_H_sapiens_SCI_Xenium5K_12sections_v1",
+  "dataset_sha256": "3decb10f14fe8c6fc6823e025634f58ac99525494b13a9e0bde6c1abe4f618f4",
+  "n_cells": 767855,
+  "n_donors": 5,
+  "arms": [
+    {
+      "arm": "primary",
+      "matrix": "whole_cell",
+      "n_contact": 4383,
+      "n_matched_control": 4383,
+      "effect": -0.11678075247676238,
+      "effect_ci_low": -0.1471667299571517,
+      "effect_ci_high": -0.06092256115760859,
+      "empirical_p": 0.001,
+      "n_donors_contributing": 5,
+      "donor_sign_agreement": 1.0,
+      "donor_sign_consistent": true,
+      "notes": "mean of 5 within-donor matched contrasts; 100% of donors agree on the direction"
+    }
+  ],
+  "composition": {
+    "reference_cell_type": "Oligodendrocytes",
+    "sender_log2_fold_change": -0.4963064345417092,
+    "sender_ci_low": -0.5299165300766217,
+    "sender_ci_high": -0.463041437335156,
+    "sender_shift_credible": true,
+    "receiver_log2_fold_change": -0.46701509289980825,
+    "receiver_ci_low": -0.4972051192534878,
+    "receiver_ci_high": -0.4366822147021599,
+    "receiver_shift_credible": true,
+    "niche_level_effect": 0.1198286878043264,
+    "matched_within_cell_type_effect": -0.11678075247676238,
+    "variance_explained_by_composition": 0.8099999999999996,
+    "intrinsic_signal_persists_after_conditioning": false,
+    "verdict_reason": "The niche-level signal is log2 0.12, but it does not survive the contrast between contacting and matched non-contacting Endothelial cells cells (effect -0.12, p=0.0010). Meanwhile the Fibroblasts fraction changes by log2 -0.50 per unit of the covariate against Oligodendrocytes (95% CI -0.53 to -0.46), and composition explains 81% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+  },
+  "spillover": {
+    "tested": false,
+    "whole_cell_effect": -0.11678075247676238,
+    "nucleus_only_effect": 0.0,
+    "decontaminated_effect": 0.0,
+    "nucleus_only_retention": 0.0,
+    "decontaminated_retention": 0.0,
+    "spillover_index": 0.0,
+    "survives_spillover_gate": true,
+    "verdict_reason": "segmentation spillover was not tested: the scope assumption is that imaging artefacts were corrected upstream, before ingestion"
+  },
+  "moran": {
+    "moran_i": 0.3710617020858364,
+    "moran_i_z": 303.57801196877426,
+    "empirical_p": 0.005,
+    "null_model": "permutation within cell-type by niche strata",
+    "exceeds_composition_matched_null": true
+  },
+  "progression": {
+    "tested": true,
+    "covariate": "time_post_injury_ordinal_stage",
+    "n_donors": 5,
+    "n_donors_dropped_by_floor": 0,
+    "pseudobulk_spearman_rho": 0.3,
+    "pseudobulk_p_value": 0.623837664781073,
+    "lodo_sign_consistent": false,
+    "lodo_min_rho": 0.19999999999999998,
+    "donor_stage_confounding_flag": true,
+    "not_tested_reason": ""
+  },
+  "target_niche_vs_rest_log2fc": 0.1198286878043264,
+  "receiver_intrinsic_niche_de_effect": 0.1769896594063136,
+  "receiver_intrinsic_empirical_p": 0.001,
+  "gates_passed": [
+    "spatial_autocorrelation",
+    "donor_sign_consistency"
+  ],
+  "gates_failed": [
+    "contact_effect",
+    "composition_confound",
+    "progression_association"
+  ],
+  "overall_spatial_verdict": "REFUTED",
+  "verdict_reason": "refuted on a hard gate: composition_confound. The niche-level signal is log2 0.12, but it does not survive the contrast between contacting and matched non-contacting Endothelial cells cells (effect -0.12, p=0.0010). Meanwhile the Fibroblasts fraction changes by log2 -0.50 per unit of the covariate against Oligodendrocytes (95% CI -0.53 to -0.46), and composition explains 81% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+}

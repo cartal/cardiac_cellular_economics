@@ -1,0 +1,165 @@
+[
+  {
+    "agent_role": "Phase A1 Literature Researcher",
+    "phase": "Phase A",
+    "conversation_id": "d99fb3b3-1e05-4c8b-a0bd-3da55c1d34dd",
+    "model_id": "Antigravity Gemini (Isolated Phase A1)",
+    "prompt_sha256": "e5811279d88818a2",
+    "delegation_contract": {
+      "objective": "Literature Researcher",
+      "allowed_sources": [
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/fulltext.sqlite via scripts/batch_25/passages.py search --k 8"
+      ],
+      "excluded_sources": [
+        "SemMedDB",
+        "Enrichr",
+        "ARCHS4",
+        "DisGeNET",
+        "KEGG",
+        "COSMIC",
+        "OncoKB",
+        "Human Cytokine Dictionary",
+        "snippet_only"
+      ],
+      "max_tool_calls": 12,
+      "era_stratified_retrieval": true
+    },
+    "queries_executed": [
+      "{'query_id': 'Q1', 'query': 'VEGFA KDR NRP1 spinal cord injury hypoxia macrophage astrocyte', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q2', 'query': 'CXCR4 ADM PLAUR spinal cord injury hypoxia macrophage border', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q3', 'query': 'SLC2A1 GLUT1 astrocyte hypoxia spinal cord injury glucose', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q4', 'query': 'LDHA lactate glycolysis astrocyte macrophage spinal cord injury', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q5', 'query': 'NDRG1 hypoxia astrocyte spinal cord injury border', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q6', 'query': 'VEGFA vascular permeability edema blood-spinal cord barrier detrimental', 'k': 8, 'direction_opposed': True}",
+      "{'query_id': 'Q7', 'query': 'KDR VEGFR2 endothelial localization astrocyte expression spinal cord', 'k': 8, 'direction_opposed': True}",
+      "{'query_id': 'Q8', 'query': 'lactate LDHA neurotoxicity acidosis detrimental glycolysis spinal cord', 'k': 8, 'direction_opposed': True}",
+      "{'query_id': 'Q9', 'query': 'ADM adrenomedullin hypoxia spinal cord injury', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q10', 'query': 'PLAUR uPAR urokinase plasminogen activator receptor macrophage spinal cord', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q11', 'query': 'NDRG1 hypoxia ischemia spinal cord astrocyte oligodendrocyte', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q12', 'query': 'CXCR4 CXCL12 macrophage astrocyte border spinal cord injury', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q13', 'query': 'NRP1 neuropilin VEGFA spinal cord injury vascular', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q14', 'query': 'VEGF permeability edema blood-spinal cord barrier exacerbation', 'k': 8, 'direction_opposed': True}",
+      "{'query_id': 'Q15', 'query': 'HIF-1alpha VEGFA GLUT1 SLC2A1 LDHA hypoxia spinal cord', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q16', 'query': 'adrenomedullin ADM', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q17', 'query': 'PLAUR uPAR urokinase', 'k': 8, 'direction_opposed': False}",
+      "{'query_id': 'Q18', 'query': 'NDRG1', 'k': 8, 'direction_opposed': False}"
+    ],
+    "claims_emitted": 12,
+    "claims_verified": 12,
+    "claims_rejected": 0,
+    "notes": "{\"corpus_summary\": \"18 era-stratified and direction-opposed queries against fulltext.sqlite retrieved 23 unique PMIDs, from which 12 non-duplicate full_text_xml primary records were selected (7 from 2024-2026 [58.3%], 2 from 2019-2023 [16.7%], and 3 from pre-2019 [25.0%]).\", \"gene_coverage_audit\": {\"covered_in_claims\": [\"VEGFA\", \"KDR\", \"NRP1\", \"CXCR4\", \"ADM\", \"SLC2A1\", \"LDHA\", \"NDRG1\"], \"corpus_gap_flags\": [\"PLAUR (uPAR) was explicitly queried across Q2, Q10, and Q17; no SCI-specific full-text mechanistic passage for PLAUR exists in the scoped fulltext.sqlite corpus (only a peripheral reference in cross-tissue conjunctival scRNA-seq PMID:40238113). PLAUR downstream prioritisation therefore lacks direct SCI literature grounding in this corpus and should be flagged for wet-lab or spatial validation.\"]}, \"key_adversarial_tensions\": [\"Endothelial versus astrocytic receptor localisation: SCI single-cell profiling (PMID:34132743) and cross-tissue scRNA-seq (PMID:40238113) map KDR/Vegfr2 and NRP1 signalling predominantly to endothelial cells rather than astrocytes, whilst astrocytes themselves express peak Vegfa at 1 dpi.\", \"Vascular permeability and oedema liability: Myeloid VEGFA engagement of KDR/NRP1 increases vascular permeability and immune infiltration (PMID:40238113), and progressive vascular oedema exacerbates secondary ischaemia and neuronal apoptosis in SCI (PMID:41845409), with unbuffered VEGFA dosage risking non-productive angiogenesis (PMID:28071661).\", \"LDHA and lactate polarity conflict: Recent SCI studies report opposing functional polarities for glycolysis and histone lactylation, with AAV-shLDHA knockdown suppressing detrimental microglial H4K12la/NDUFS7 and macrophage H3K9la/NLRP3 inflammation (PMID:42806831), versus exercise-elevated lactate and biphasic FKBP5-LDHA lactylation supporting motor recovery (PMID:39218784, PMID:42553307).\", \"NDRG1 and SLC2A1 cell-type and state specificity: Human spinal cord chronic inflammatory periplaques exhibit persistent NDRG1 downregulation rather than hypoxic upregulation (PMID:28981455), and SLC2A1 (GLUT1) is canonically a blood-CNS barrier endothelial transporter whose expression increases upon microglial depletion (PMID:33052221).\"]}"
+  },
+  {
+    "agent_role": "Phase A2 Causal & Tractability Researcher",
+    "phase": "Phase A",
+    "conversation_id": "6566bd03-da20-4b5b-86ee-14e91bfb1b4c",
+    "model_id": "Antigravity Gemini (Isolated Phase A2)",
+    "prompt_sha256": "507b0e9935280084",
+    "delegation_contract": {
+      "objective": "Causal & Tractability Researcher",
+      "allowed_sources": [
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/registry_evidence.json (OmniPath commercial, SIGNOR 4.0, Open Targets v4)",
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/fulltext.sqlite (via scripts/batch_25/passages.py search)"
+      ],
+      "excluded_sources": [
+        "SemMedDB",
+        "Enrichr",
+        "ARCHS4",
+        "DisGeNET",
+        "KEGG",
+        "COSMIC",
+        "OncoKB"
+      ],
+      "max_tool_calls": 12,
+      "era_stratified_retrieval": true
+    },
+    "queries_executed": [
+      "{'query': 'VEGFA KDR NRP1 spinal cord injury angiogenesis permeability knockout inhibition', 'k': 6, 'source': 'fulltext.sqlite'}",
+      "{'query': 'CXCR4 AMD3100 plerixafor spinal cord injury astrocyte glial scar myeloid macrophage', 'k': 6, 'source': 'fulltext.sqlite'}",
+      "{'query': 'HIF1A SLC2A1 LDHA NDRG1 ADM PLAUR hypoxia glycolysis spinal cord injury', 'k': 6, 'source': 'fulltext.sqlite'}",
+      "{'query': 'VEGFA VEGF KDR VEGFR2 spinal cord injury', 'k': 4, 'source': 'fulltext.sqlite'}",
+      "{'query': 'CXCR4 CXCL12 AMD3100 NDRG1 PLAUR ADM spinal cord injury', 'k': 4, 'source': 'fulltext.sqlite'}",
+      "{'query': 'LDHA SLC2A1 GLUT1 lactate glycolysis spinal cord injury', 'k': 3, 'source': 'fulltext.sqlite'}"
+    ],
+    "claims_emitted": 10,
+    "claims_verified": 10,
+    "claims_rejected": 0,
+    "notes": "[\"All 10 claims strictly adhere to the allowed sources (registry_evidence.json for commercial OmniPath, SIGNOR 4.0, and Open Targets v4; fulltext.sqlite for full-text XML PubMed passages). Excluded databases (SemMedDB, Enrichr, ARCHS4, DisGeNET, KEGG, COSMIC, OncoKB) were not accessed or cited.\", \"Circularity control: CAUSAL-01 (SIGNOR-157100) and CAUSAL-02 (commercial OmniPath VEGFA->KDR, VEGFA->NRP1, NRP1<->KDR) are tagged circularity_flag='PRIOR_RECOVERY'. Open Targets v4 tractability/safety records (CAUSAL-03 to CAUSAL-05) and PubMed full-text causal/mechanistic evidence (CAUSAL-06 to CAUSAL-10) carry circularity_flag=null.\", \"Evidence gaps noted in the local corpus: direct causal genetic or pharmacological perturbation of NDRG1 or PLAUR specifically in mammalian SCI was not retrieved in fulltext.sqlite, and CXCR4 appeared in SCI diagnostic/hypoxia studies (PMID:40462837, PMID:41481451) rather than direct AMD3100/plerixafor SCI knockout trials in the indexed full-text corpus.\", \"Key biological tension for downstream synthesis: (1) KDR is canonically endothelial in injured mouse spinal cord (PMID:34132743), creating a potential perivascular segmentation artefact for inferred Myeloid_lipid VEGFA -> Astrocyte KDR signalling; (2) systemic VEGFA/KDR inhibition carries grade 3 hypertension and aneurysm liabilities; (3) glycolytic lactate production via SLC2A1/LDHA shows dual context-dependent effects in spinal cord (protective microglial lactylation in acute SCI in PMID:39218784 versus central sensitisation in chronic neuropathic pain in PMID:29349661).\"]"
+  },
+  {
+    "agent_role": "Phase A3 Orthogonal Programme-as-Unit Researcher",
+    "phase": "Phase A",
+    "conversation_id": "eec1ab4b-481d-471d-8373-d49139d4a531",
+    "model_id": "Antigravity Gemini (Isolated Phase A3)",
+    "prompt_sha256": "026b00b90f9a08bb",
+    "delegation_contract": {
+      "objective": "Orthogonal Researcher",
+      "allowed_sources": [
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/hpa_core.json (HPA v25.1 commercial-safe core only)",
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/fulltext.sqlite (via scripts/batch_25/passages.py search)"
+      ],
+      "excluded_sources": [
+        "GTEx",
+        "TCGA",
+        "DepMap",
+        "OpenCell",
+        "BioPlex"
+      ],
+      "max_tool_calls": 8,
+      "era_stratified_retrieval": true
+    },
+    "queries_executed": [
+      "single-cell spatial transcriptomics spinal cord injury hypoxia VEGFA myeloid",
+      "proteomics single-cell atlas spinal cord injury SLC2A1 LDHA NDRG1 glycolysis",
+      "spinal cord injury single-cell macrophage microglia border VEGFA ADM PLAUR",
+      "spatial transcriptomics proteomics spinal cord injury astrocyte CXCR4 KDR NRP1",
+      "LDHA SLC2A1 NDRG1 hypoxia glycolysis spinal cord injury",
+      "VEGFA ADM PLAUR hypoxia myeloid macrophage spinal cord injury",
+      "proteomic mass spectrometry spinal cord injury LDHA VEGFA SLC2A1 PLAUR"
+    ],
+    "claims_emitted": 8,
+    "claims_verified": 8,
+    "claims_rejected": 0,
+    "notes": "[\"Five unique full-text PubMed studies (PMID:42806831, PMID:41481451, PMID:34132743, PMID:39218784, PMID:40462837) and three HPA v25.1 commercial-safe core registry records provide orthogonal corroboration across the Add-on_0_GP hypoxic-myeloid-border module.\", \"Programme-as-unit co-expression is strongest for the hypoxic glycolysis and angiogenesis core (VEGFA, CXCR4, SLC2A1 in human mechanical CNS compression PMID:41481451; CXCR4 co-expressed with glycolytic PKM in SCI hypoxia DEGs PMID:40462837; LDHA protein and lactate elevation in SCI microglia PMID:42806831).\", \"Temporal metabolic directionality warrants caution: whereas PMID:42806831 demonstrates elevated LDHA protein and lactate in SCI microglia, PMID:39218784 notes weakened glycolysis and lactylation during the acute SCI phase prior to lactate supplementation, indicating phase-dependent regulation across injury timelines.\", \"Direct orthogonal evidence for NDRG1 and PLAUR protein co-expression specifically within human SCI reactive-border astrocytes remains absent from the indexed fulltext corpus and should be flagged as a targeted validation priority in downstream synthesis.\"]"
+  },
+  {
+    "agent_role": "Phase B Adversarial Stress-Test & ClinicalTrials.gov v2 Auditor",
+    "phase": "Phase B",
+    "conversation_id": "69ce4eb9-c264-401b-bcbb-8d690da1f17b",
+    "model_id": "Antigravity Gemini (Isolated Phase B)",
+    "prompt_sha256": "dfcabdc0bf8aca1b",
+    "delegation_contract": {
+      "objective": "Adversarial Auditor",
+      "allowed_sources": [
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/research_brief.json",
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/spatial_test_result.json",
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/phaseA_lit.json",
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/phaseA_causal.json",
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/phaseA_orth.json",
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/registry_evidence.json",
+        "output/sci_human_2026/09_addon_0_hypoxic_myeloid_border/fulltext.sqlite via scripts/batch_25/passages.py search"
+      ],
+      "excluded_sources": [
+        "SemMedDB",
+        "Enrichr",
+        "ARCHS4",
+        "DisGeNET",
+        "KEGG",
+        "COSMIC",
+        "OncoKB",
+        "snippet_only"
+      ],
+      "max_tool_calls": 12,
+      "era_stratified_retrieval": true
+    },
+    "queries_executed": [
+      "{'query_id': 'ADV-Q1', 'query': 'VEGFA KDR VEGFR2 vascular permeability oedema blood-spinal cord barrier endothelial astrocyte', 'k': 6, 'source': 'fulltext.sqlite'}",
+      "{'query_id': 'ADV-Q2', 'query': 'CXCL12 SDF-1 CXCR4 VEGFA ligand competition HIF-1alpha hypoxia intrinsic SLC2A1 NDRG1', 'k': 6, 'source': 'fulltext.sqlite'}",
+      "{'query_id': 'ADV-Q3', 'query': 'LDHA lactate glycolysis astrocyte spinal cord injury detrimental neuroprotective contradiction', 'k': 6, 'source': 'fulltext.sqlite'}"
+    ],
+    "claims_emitted": 6,
+    "claims_verified": 6,
+    "claims_rejected": 0,
+    "notes": "{\"overall_adversarial_verdict\": \"Add-on_0_GP fails critical spatial, cellular-attribution, and vascular-safety stress tests (3 CRITICAL, 3 MAJOR challenges). Given the WEAK human spatial verdict (failed progression_association rho=0.30, lodo=false; failed donor_sign_consistency 0.60; receiver_intrinsic_empirical_p = 1.0), post-hoc empty-.varm reconstruction, endothelial KDR misattribution, untested segmentation spillover, competing CXCL12/CXCL14 ligands on CXCR4, unresolved 2024-2026 LDHA/lactate polarity, zero clinical VEGFA/CXCR4 SCI drug precedent, and severe Open Targets v4 VEGFA/KDR vascular safety liabilities, this programme should be held as an exploratory hypoxia-collinear signature rather than escalated for therapeutic targeting.\", \"severity_counts\": {\"CRITICAL\": 3, \"MAJOR\": 3, \"MINOR\": 0}, \"mandatory_categories_covered\": [\"clinical_safety_efficacy\", \"competing_ligands\", \"cellular_attribution\", \"spatial_functional_contradiction\"], \"nct_trials_cited\": [\"NCT00561067\", \"NCT01597518\", \"NCT03780829\", \"NCT06101199\", \"NCT00531466\", \"NCT01292941\", \"NCT04017767\", \"NCT03736382\", \"NCT04889092\"], \"spatial_gates_audited\": {\"overall_spatial_verdict\": \"WEAK\", \"gates_failed\": [\"progression_association\", \"donor_sign_consistency\"], \"donor_sign_agreement\": 0.6, \"progression_spearman_rho\": 0.3, \"progression_lodo_sign_consistent\": false, \"receiver_intrinsic_niche_de_effect\": -0.28628923277363666, \"receiver_intrinsic_empirical_p\": 1.0, \"spillover_tested\": false, \"below_detection_floor_in_astrocyte\": [\"PLAUR\"]}}"
+  }
+]

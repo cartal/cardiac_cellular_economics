@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NicheCompass Target Hypothesis Explorer: Add-on_77_GP</title>
+  <style>
+    :root {
+      --bg: #F2F3F0;
+      --surface: #FAFAF8;
+      --border: #CBD5D8;
+      --ink: #1F2B34;
+      --muted: #4C626D;
+      --accent: #33454F;
+      --accent-soft: #E4E8E7;
+      --green: #1F2B34;
+      --green-soft: #E7EBEC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Helvetica Neue', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 1.6rem; }
+    h2 { margin: 0 0 14px 0; font-size: 1.2rem; }
+    h3 { margin: 0 0 10px 0; font-size: 1.05rem; }
+    h4 { margin: 0; font-size: 1rem; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .kpi {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FAFAF8;
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .figure-wrap svg { width: 100%; height: auto; display: block; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      min-width: 240px;
+      font-size: 0.9rem;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #F2F3F0;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #FAFAF8;
+      border-color: var(--ink);
+    }
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .explorer-grid { grid-template-columns: 1fr; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E4E8E7;
+      vertical-align: top;
+    }
+    th { background: #E4E8E7; font-weight: 600; }
+    tr.gene-row { cursor: pointer; transition: background 0.12s ease; }
+    tr.gene-row:hover { background: var(--accent-soft); }
+    tr.gene-row.selected { background: #E4E8E7; }
+    .detail-drawer {
+      background: #F2F3F0;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 16px;
+    }
+    .evidence-card {
+      background: #FAFAF8;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 14px;
+    }
+    .adv-card {
+      background: #FAFAF8;
+      border: 1px solid #C8B18B;
+      border-radius: 2px;
+      padding: 14px 16px;
+    }
+    .quote-box {
+      background: #F2F3F0;
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: #33454F;
+      margin: 8px 0;
+    }
+    details.cell-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    details.cell-card summary {
+      padding: 13px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F2F3F0;
+    }
+    .card-body { padding: 14px 18px; }
+    .programme-card {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #FAFAF8;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .quote-list { margin: 8px 0 0 18px; padding: 0; font-size: 0.88rem; }
+    .quote-list li { margin-bottom: 8px; }
+    .quote-inline { color: #33454F; font-style: italic; font-size: 0.83rem; }
+    .reason { color: var(--muted); font-size: 0.91rem; margin: 4px 0 8px 0; }
+    .small-note { font-size: 0.83rem; color: var(--muted); margin: 4px 0 0 0; }
+    code { background: #E4E8E7; padding: 1px 5px; border-radius: 2px; font-size: 0.84em; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>NicheCompass Target Hypothesis Explorer: Add-on_77_GP</h1>
+          <p class="reason">Rejected owing to 4 verified CRITICAL adversarial finding(s): No clinical trial in ClinicalTrials.gov v2 has tested a TNC, ITGAV, or ITGA3 modulator in human spinal cord injury (MONDO:0005570), and prior translational efforts targeting lesion-scar or myelin-inhibitory signalling in SCI show high clinical failure and attrition. Specifically, NCT02669849 (VX-210, a Rho antagonist designed to overcome scar and myelin inhibition in acute traumatic cervical SCI) was terminated, whilst other pharmacological and neurostimulation SCI trials in registry_evidence.json were terminated or withdrawn due to accrual failure, sponsor withdrawal, or undisclosed futility (including NCT00531466 for AV650 spasticity, NCT03200613 for acute SCI apixaban due to slow recruitment, and NCT04043715 withdrawn for loss of funding and investigator departure). Completed SCI scar-axis and oligodendrocyte trials (NCT03935321 NG-101, NCT03989440 AXER-204, NCT04295538 elezanumab, and NCT02302157 AST-OPC1) have not yet yielded an approved disease-modifying therapy. Meanwhile, Open Targets v4 lists clinical assets for TNC (TENATUMOMAB, F16IL2) and ITGAV (CILENGITIDE, STX-100, ABCIXIMAB, INTETUMUMAB, ABITUZUMAB) exclusively in oncology, systemic fibrosis, or acute coronary syndromes rather than CNS trauma.</p>
+          <p class="small-note">
+            <strong>Directed Quadruple:</strong> <code>Astrocyte</code> &rarr;
+            <code>TNC / ITGA3, ITGAV</code> &rarr;
+            <code>OPCs</code> &nbsp;|&nbsp;
+            <strong>Indication:</strong> spinal cord injury (<code>EFO:0004260</code>, <code>MONDO:0005570</code>)
+          </p>
+        </div>
+        <div><span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">De Novo Unmasked Targets</div>
+          <div class="kpi-value" style="color:var(--green);">5 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Prior-Masked Genes</div>
+          <div class="kpi-value">5 genes</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Adversarial Stress-Tests</div>
+          <div class="kpi-value">6 challenges</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Pre-Registration SHA-256</div>
+          <div class="kpi-value" style="font-size:0.9rem;"><code>0f19efa7ad1d20...</code></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Research Engine</div>
+          <div class="kpi-value" style="font-size:0.84rem;font-weight:600;">Antigravity Tier 2 Isolated Subagents (1-Programme-Per-4-Workers, open_citation_graph) + Deterministic Verifier</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-overview">1. Mechanistic Figure &amp; Overview</button>
+      <button class="tab-btn" data-tab="tab-explorer">2. Interactive Target Explorer (10 Genes)</button>
+      <button class="tab-btn" data-tab="tab-hierarchy">3. Full Hierarchy (Niche &rarr; Gene)</button>
+      <button class="tab-btn" data-tab="tab-orthogonal">4. Orthogonal Programme Corroboration</button>
+      <button class="tab-btn" data-tab="tab-adversary">5. Adversarial Stress-Tests (6)</button>
+      <button class="tab-btn" data-tab="tab-compliance">6. Compliance &amp; Provenance</button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW & BIORENDER FIGURE -->
+    <div id="tab-overview" class="tab-panel active">
+      <div class="section-card">
+        <h2>BioRender-Style Mechanistic Spatial Hypothesis</h2>
+        <p class="small-note" style="margin-bottom:12px;">
+          Run Mode: <strong>LIVE DEEP RESEARCH (Antigravity Gemini Subagents + Deterministic Verifier)</strong>. Switch to Tab 2 to filter and click any individual target gene for its full verbatim evidence dossier.
+        </p>
+        <div class="figure-wrap"><?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="876px" version="1.1" viewBox="0 0 1400 876" width="1400px">
+  <defs>
+    <marker id="arrow_dark" markerHeight="8" markerWidth="10" orient="auto" refX="8" refY="4">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C626D"/>
+    </marker>
+  </defs>
+  <rect fill="#FAFAF8" height="876" width="1400" x="0" y="0"/>
+  <rect fill="#FAFAF8" height="852" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1376" x="12" y="12"/>
+  <rect fill="#F2F3F0" height="136" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="28"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="22px" font-weight="bold" x="48" y="60">Mechanistic Spatial Hypothesis: Add-on_77_GP</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" x="48" y="86">Niche: Reactive lesion border   |   Indication: spinal cord injury (EFO:0004260 | MONDO:0005570)   |   Spec SHA-256: 0f19efa7ad1d</text>
+  <rect fill="#F0E6E3" height="42" rx="2" ry="2" stroke="#9C5244" stroke-width="1.1" width="172" x="1180" y="42"/>
+  <text fill="#9C5244" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="1266" y="68">VERDICT: REJECT</text>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="303.3104" x="48.0" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="299.92" x="351.3104" y="104.0"/>
+  <rect fill="#C8B18B" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="201.0768" x="651.2304" y="104.0"/>
+  <rect fill="#4C626D" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="174.21439999999998" x="852.3072" y="104.0"/>
+  <rect fill="#A9B8BF" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="148.1344" x="1026.5216" y="104.0"/>
+  <rect fill="#CBD5D8" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="64.2872" x="1174.656" y="104.0"/>
+  <rect fill="#33454F" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="60.1144" x="1238.9432" y="104.0"/>
+  <rect fill="#78909C" height="18.0" stroke="#FAFAF8" stroke-width="0.9" width="52.812000000000005" x="1299.0575999999999" y="104.0"/>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="48.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="64.0" y="142">Oligodendrocytes (23%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="303.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="319.0" y="142">Microglia (23%)</text>
+  <rect fill="#C8B18B" height="11" rx="0" ry="0" width="11" x="558.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="574.0" y="142">Astrocyte (15%)</text>
+  <rect fill="#4C626D" height="11" rx="0" ry="0" width="11" x="813.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="829.0" y="142">Myeloid (13%)</text>
+  <rect fill="#A9B8BF" height="11" rx="0" ry="0" width="11" x="1068.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="1084.0" y="142">OPCs (11%)</text>
+  <rect fill="#CBD5D8" height="11" rx="0" ry="0" width="11" x="1323.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="1339.0" y="142">Myeloid_lipid (5%)</text>
+  <rect fill="#33454F" height="11" rx="0" ry="0" width="11" x="1578.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="1594.0" y="142">Endothelial cells (5%)</text>
+  <rect fill="#78909C" height="11" rx="0" ry="0" width="11" x="1833.0" y="132"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="1849.0" y="142">Myeloid_proliferating-Microglia (4%)</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="215" y="200">SENDER CELL</text>
+  <rect fill="#E4E8E7" height="450" rx="2" ry="2" stroke="#33454F" stroke-width="1.1" width="335" x="48" y="214"/>
+  <rect fill="none" height="430" rx="2" ry="2" stroke="#A9B8BF" stroke-dasharray="5,4" stroke-width="0.9" width="315" x="58" y="224"/>
+  <ellipse cx="195" cy="425" fill="#CBD5D8" rx="92" ry="108" stroke="#33454F" stroke-width="1.1"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="195" y="418">Nucleus</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="215" y="266">Astrocyte</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" text-anchor="middle" x="215" y="622">Neighbourhood Ligand Source</text>
+  <rect fill="#33454F" height="30" rx="2" ry="15.0" stroke="#1F2B34" stroke-width="0.9" width="86" x="342" y="375"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="385.0" y="394.55">TNC</text>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="582" y="200">EXTRACELLULAR SIGNALLING</text>
+  <line marker-end="url(#arrow_dark)" stroke="#4C626D" stroke-width="1.1" x1="438" x2="715" y1="390" y2="390"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14px" font-weight="bold" text-anchor="middle" x="578" y="372">TNC -&gt; ITGA3 / ITGAV</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" text-anchor="middle" x="578" y="412">Paracrine Niche Coupling (30 um kernel)</text>
+  <rect fill="#F2F3F0" height="122" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="224"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="248">Independent Corroboration Layers</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="274.675">SIGNOR 4.0</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="260"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="274.675">Open Targets</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="302.675">Rummagene/GEO</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="584" y="288"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="653.0" y="302.675">HumanBase</text>
+  <rect fill="#E7EBEC" height="22" rx="2" ry="11.0" stroke="#33454F" stroke-width="0.9" width="138" x="436" y="316"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="505.0" y="330.675">HPA v25.1 / PaxDb</text>
+  <rect fill="#F2F3F0" height="176" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="316" x="422" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="580" y="492">Adversarial Stress-Test Caveats</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="516">- [CRITICAL] clinical safety efficacy: No</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="531">  clinical trial in ClinicalTrials.gov v2 has</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="546">  tested a TNC, ITGAV, or ITGA3 m...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="578">- [CRITICAL] spatial functional contradiction:</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="593">  Add-on_77_GP combines effectors with sharply</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.8px" x="436" y="608">  opposing functional polarities in...</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13px" font-weight="bold" text-anchor="middle" x="1065" y="200">RECEIVER CELL &amp; ACTIVATED GENE PROGRAMME</text>
+  <rect fill="#FAFAF8" height="450" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="584" x="770" y="214"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="16px" font-weight="bold" text-anchor="middle" x="1065" y="256">OPCs</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="335"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="354.375">ITGA3</text>
+  <rect fill="#C8792F" height="30" rx="2" ry="15.0" stroke="#8E5420" stroke-width="0.9" width="92" x="728" y="381"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" text-anchor="middle" x="774.0" y="400.375">ITGAV</text>
+  <line marker-end="url(#arrow_dark)" stroke="#8E5420" stroke-dasharray="6,3" stroke-width="2.6" x1="832" x2="904" y1="396" y2="396"/>
+  <rect fill="#FAFAF8" height="356" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="410" x="916" y="276"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13.5px" font-weight="bold" text-anchor="middle" x="1121" y="306">Receiver Nucleus: Activated Gene Programme</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="336">Prior-Masked Targets (OmniPath / NicheNet)</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="940" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="982.0" y="365.025">CADM3</text>
+  <rect fill="#E4E8E7" height="26" rx="2" ry="13.0" stroke="#4C626D" stroke-width="0.9" width="84" x="1032" y="348"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="normal" text-anchor="middle" x="1074.0" y="365.025">CDH2</text>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" font-weight="bold" x="940" y="456">De Novo Add-On Targets (Unmasked, Independent)</text>
+  <rect fill="#E7EBEC" height="28" rx="2" ry="14.0" stroke="#33454F" stroke-width="0.9" width="84" x="940" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" font-weight="bold" text-anchor="middle" x="982.0" y="486.2">GAP43</text>
+  <rect fill="#E7EBEC" height="28" rx="2" ry="14.0" stroke="#33454F" stroke-width="0.9" width="84" x="1032" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" font-weight="bold" text-anchor="middle" x="1074.0" y="486.2">SERPINA3</text>
+  <rect fill="#E7EBEC" height="28" rx="2" ry="14.0" stroke="#33454F" stroke-width="0.9" width="84" x="1124" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" font-weight="bold" text-anchor="middle" x="1166.0" y="486.2">TUBB2B</text>
+  <rect fill="#E7EBEC" height="28" rx="2" ry="14.0" stroke="#33454F" stroke-width="0.9" width="84" x="1216" y="468"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" font-weight="bold" text-anchor="middle" x="1258.0" y="486.2">MAP1B</text>
+  <rect fill="#E7EBEC" height="28" rx="2" ry="14.0" stroke="#33454F" stroke-width="0.9" width="84" x="940" y="504"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12px" font-weight="bold" text-anchor="middle" x="982.0" y="522.2">CLIC4</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" text-anchor="middle" x="1121" y="608">Prior overlap tagged PRIOR_RECOVERY; de novo targets carry independent weight.</text>
+  <rect fill="#F2F3F0" height="156" rx="2" ry="2" stroke="#CBD5D8" stroke-width="0.9" width="1344" x="28" y="692"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12.5px" font-weight="bold" x="48" y="724">SDC Cohort (5_to_10 donors): Niche-DE=0.20 (p=0.0010), Progression rho=0.70 (LODO consistent=True)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="746">Spatial test computed on Burnside_et_al_H_sapiens_SCI_Xenium5K_12sections_v1 (767,855 cells, 5 donors): contact effect 0.274 (p=0.0010); spillover assumed corrected upstream; Moran's I 0.3534 (p=0.0050)</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11px" x="48" y="766">Gates passed: contact effect, composition confound, spatial autocorrelation, progression association, donor sign consistency  |  failed: none  |  SUPPORTED  |  spec 7a225abb16  |  data 3decb10f14</text>
+  <rect fill="#33454F" height="24" rx="2" ry="12.0" stroke="#1F2B34" stroke-width="0.9" width="110" x="48" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="103.0" y="815.675">Secreted Ligand</text>
+  <rect fill="#C8792F" height="24" rx="2" ry="12.0" stroke="#8E5420" stroke-width="0.9" width="130" x="174" y="800"/>
+  <text fill="#FAFAF8" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="239.0" y="815.675">Receiver Receptor</text>
+  <rect fill="#E4E8E7" height="24" rx="2" ry="12.0" stroke="#4C626D" stroke-width="0.9" width="145" x="320" y="800"/>
+  <text fill="#33454F" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="normal" text-anchor="middle" x="392.5" y="815.675">Prior-Masked Target</text>
+  <rect fill="#E7EBEC" height="24" rx="2" ry="12.0" stroke="#33454F" stroke-width="0.9" width="165" x="481" y="800"/>
+  <text fill="#1F2B34" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="10.5px" font-weight="bold" text-anchor="middle" x="563.5" y="815.675">De Novo Add-On Target</text>
+  <text fill="#4C626D" font-family="Inter, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="11.5px" x="670" y="816">Commercial licence guardrails active (OmniPath license=commercial; HPA NC subsets excluded).</text>
+</svg>
+</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: INTERACTIVE TARGET HYPOTHESIS EXPLORER -->
+    <div id="tab-explorer" class="tab-panel">
+      <div class="section-card">
+        <h2>Interactive Target Gene Hypothesis Explorer</h2>
+        <div class="controls">
+          <input id="gene-search" type="search" placeholder="Filter by gene symbol, role, or quote..." />
+          <button class="filter-btn active" data-prov="ALL">All Provenance</button>
+          <button class="filter-btn" data-prov="DE_NOVO_UNMASKED">De Novo Unmasked (5)</button>
+          <button class="filter-btn" data-prov="PRIOR_MASKED">Prior-Masked (5)</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Target Gene</th>
+                  <th>NicheCompass Role</th>
+                  <th>Weight</th>
+                  <th>Provenance</th>
+                  <th>Verdict</th>
+                  <th>Verified Sources</th>
+                </tr>
+              </thead>
+              <tbody id="gene-table-body"></tbody>
+            </table>
+          </div>
+          <div id="gene-detail-drawer" class="detail-drawer">
+            <p class="reason">Click any gene row on the left to inspect its verified verbatim quotes, druggability/causal evidence, and adjudication rationale.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: STRICT HIERARCHY -->
+    <div id="tab-hierarchy" class="tab-panel">
+      <div class="section-card">
+        <div class="card-header">
+          <h2>Niche: Reactive lesion border <code>reactive_lesion_border</code></h2>
+          <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>
+        </div>
+        <ul class="quote-list"><li><code>Fixture:sci_human_2026_06_addon_77_reactive_border_astrocyte</code> (verified=True): &ldquo;receiver-intrinsic Niche-DE effect=0.20 (empirical p=0.0010 at 30.0 um), progression Spearman rho=0.70&rdquo;</li><li><code>PMID:25751153</code> (verified=True): &ldquo;Normally, upon optic nerve injury in gap43:egfp zebrafish, RGCs display a strong induction of gap43:egfp transgene expression [18]. In contrast, injured RGCs with Ascl1a knockdown showed a dramatic reduction in the expression of the gap43:egfp transgene (Fig. 1A-H).&rdquo;</li><li><code>PMID:35340202</code> (verified=True): &ldquo;GIT1 promoted the entry of Nrf2 into the nucleus by regulating the phosphorylation of ERK, thus promoting the transcription and expression of MAP1B. Although the level of phosphorylated MAP1B increased, the phosphorylation ratio did not increase. Therefore, GIT1 increased the levels of phosphorylated MAP1B mainly by promoting the expression of MAP1B. Finally, it promoted the growth of axons.&rdquo;</li></ul>
+        <div style="margin-top:16px;">
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Oligodendrocytes</strong> <code>CL:0000128</code>
+                (23% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 23% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>PMID:37558705</code> <span class="tag-ok">verified=True</span>: &ldquo;Previous reports in mice identified Serpina3n as a marker of reactive astrocytes55. Our data showed that all astrocytes in the SA showed upregulation of SERPINA3, CHI3L1, and GFAP.&rdquo;</li><li><code>PMID:39701305</code> <span class="tag-ok">verified=True</span>: &ldquo;Mechanically, GAP43 played a crucial part to promote the branching and mature of oligodendrocytes and axonal regeneration via anti-apoptotic and antioxidative stress effects. Furthermore, oligodendrocytes subjected to magnetic stimulation exerted neuroprotective effects on neurons by secreting exosomes containing GAP43.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Microglia</strong> <code>CL:0000129</code>
+                (23% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 23% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:sci_human_2026_06_addon_77_reactive_border_astrocyte</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=0.20 (empirical p=0.0010 at 30.0 um), progression Spearman rho=0.70&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Astrocyte</strong> <code>CL:0000127</code>
+                (15% of niche, Sender Cell Type)</span>
+                <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed ligand-producing sender (TNC) adjacent to OPCs.</p>
+                <ul class="quote-list"><li><code>PMID:25751153</code> <span class="tag-ok">verified=True</span>: &ldquo;Normally, upon optic nerve injury in gap43:egfp zebrafish, RGCs display a strong induction of gap43:egfp transgene expression [18]. In contrast, injured RGCs with Ascl1a knockdown showed a dramatic reduction in the expression of the gap43:egfp transgene (Fig. 1A-H).&rdquo;</li><li><code>PMID:33436375</code> <span class="tag-ok">verified=True</span>: &ldquo;In this regard, a previous work by Haile et al.35 demonstrated that in vivo treatment with Serpina3n attenuated EAE severity through inhibition of the enzymatic activity of the granzyme B released by activated T cells, which protected from neuronal death.&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Myeloid</strong> <code>CL:0000763</code>
+                (13% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 13% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:sci_human_2026_06_addon_77_reactive_border_astrocyte</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=0.20 (empirical p=0.0010 at 30.0 um), progression Spearman rho=0.70&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" open>
+              <summary>
+                <span><strong>OPCs</strong> <code>CL:0002453</code>
+                (11% of niche, Receiver Cell Type)</span>
+                <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Confirmed receiver cell type expressing ITGA3, ITGAV with intrinsic Add-on_77_GP activation.</p>
+                <ul class="quote-list"><li><code>PMID:25751153</code> <span class="tag-ok">verified=True</span>: &ldquo;Normally, upon optic nerve injury in gap43:egfp zebrafish, RGCs display a strong induction of gap43:egfp transgene expression [18]. In contrast, injured RGCs with Ascl1a knockdown showed a dramatic reduction in the expression of the gap43:egfp transgene (Fig. 1A-H).&rdquo;</li><li><code>PMID:35873659</code> <span class="tag-ok">verified=True</span>: &ldquo;Due to the location of the tubb2b-positive cell bodies and the observation that TH- and CR-immunoreactive interneurons are tubb2b-negative, we assume tubb2b is exclusively expressed in projection neurons.&rdquo;</li></ul>
+                
+                <div class="programme-card">
+                  <div class="card-header">
+                    <h4>Gene Programme: Add-on_77_GP <code>de_novo_addon_gp</code></h4>
+                    <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>
+                  </div>
+                  <p class="reason">Rejected owing to 4 verified CRITICAL adversarial finding(s): No clinical trial in ClinicalTrials.gov v2 has tested a TNC, ITGAV, or ITGA3 modulator in human spinal cord injury (MONDO:0005570), and prior translational efforts targeting lesion-scar or myelin-inhibitory signalling in SCI show high clinical failure and attrition. Specifically, NCT02669849 (VX-210, a Rho antagonist designed to overcome scar and myelin inhibition in acute traumatic cervical SCI) was terminated, whilst other pharmacological and neurostimulation SCI trials in registry_evidence.json were terminated or withdrawn due to accrual failure, sponsor withdrawal, or undisclosed futility (including NCT00531466 for AV650 spasticity, NCT03200613 for acute SCI apixaban due to slow recruitment, and NCT04043715 withdrawn for loss of funding and investigator departure). Completed SCI scar-axis and oligodendrocyte trials (NCT03935321 NG-101, NCT03989440 AXER-204, NCT04295538 elezanumab, and NCT02302157 AST-OPC1) have not yet yielded an approved disease-modifying therapy. Meanwhile, Open Targets v4 lists clinical assets for TNC (TENATUMOMAB, F16IL2) and ITGAV (CILENGITIDE, STX-100, ABCIXIMAB, INTETUMUMAB, ABITUZUMAB) exclusively in oncology, systemic fibrosis, or acute coronary syndromes rather than CNS trauma.</p>
+                  <ul class="quote-list"><li><strong>TNC</strong> (<code>PRIOR_MASKED</code>, weight=0.70, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:39595145, verified=True] &ldquo;The analysis revealed positive associations between CLIC4 and VIM (r = 0.762, p &lt; 0.001), MMP1 (r = 0.406, p &lt; 0.001), MMP9 (r = 0.516, p &lt; 0.001), SNAI1 (r = 0.507, p &lt; 0.001), SNAI2 (r = 0.495, p &lt; 0.001), COL1A1 (r = 0.631, p &lt; 0.001), COL3A1 (r = 0.631, p &lt; 0.001), FN1 (0.720, p &lt; 0.001), ITGB1 (r = 0.796, p &lt; 0.001), LAMC1 (r = 0.743, p &lt; 0.001), HAS2 (r = 0.666, p &lt; 0.001), and TNC (r = 0.782, p &lt; 0.001) (Figure 10).&rdquo;</span></li><li><strong>ITGA3</strong> (<code>PRIOR_MASKED</code>, weight=0.53, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[OMNIPATH:TNC-&gt;ITGA3, verified=True] &ldquo;TNC -&gt; ITGA3: is_directed=True, is_stimulation=True, is_inhibition=False, curation_effort=0, sources=Wang, references=&#x27;&#x27;, licence=commercial.&rdquo;</span></li><li><strong>ITGAV</strong> (<code>PRIOR_MASKED</code>, weight=0.55, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:42152981, verified=True] &ldquo;In endothelial cells with an intact BBB, the expression levels of integrin receptors (such as αvβ3 and αvβ5) are low.73 In addition, when the BBB is compromised, endothelial cells undergo a phenotypic shift, leading to a significant upregulation of integrin receptor expression.&rdquo;</span></li><li><strong>CADM3</strong> (<code>PRIOR_MASKED</code>, weight=0.54, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[OPENTARGETS:ADDON77_DOWNSTREAM_AND_ITGA3, verified=True] &ldquo;ITGA3 (ENSG00000005884), CADM3 (ENSG00000162706), CDH2 (ENSG00000170558), GAP43 (ENSG00000172020), SERPINA3 (ENSG00000196136, SM:Med-Quality Pocket), MAP1B (ENSG00000131711), CLIC4 (ENSG00000169504).&rdquo;</span></li><li><strong>CDH2</strong> (<code>PRIOR_MASKED</code>, weight=0.55, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:42286677, verified=True] &ldquo;Furthermore, some experimental studies suggest that these reactive astrocytes facilitate and even support axonal regeneration when combined with appropriate growth factors. They act as a scaffold that can bridge the lesion site and allow axon extension across the injury. Therefore, ablating of the glial scar does not necessarily create a suitable environment for axon regrowth [50, 51].&rdquo;</span></li><li><strong>GAP43</strong> (<code>DE_NOVO_UNMASKED</code>, weight=0.57, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:25751153, verified=True] &ldquo;Normally, upon optic nerve injury in gap43:egfp zebrafish, RGCs display a strong induction of gap43:egfp transgene expression [18]. In contrast, injured RGCs with Ascl1a knockdown showed a dramatic reduction in the expression of the gap43:egfp transgene (Fig. 1A-H).&rdquo;</span></li><li><strong>SERPINA3</strong> (<code>DE_NOVO_UNMASKED</code>, weight=0.55, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:33436375, verified=True] &ldquo;In this regard, a previous work by Haile et al.35 demonstrated that in vivo treatment with Serpina3n attenuated EAE severity through inhibition of the enzymatic activity of the granzyme B released by activated T cells, which protected from neuronal death.&rdquo;</span></li><li><strong>TUBB2B</strong> (<code>DE_NOVO_UNMASKED</code>, weight=0.63, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:35873659, verified=True] &ldquo;Due to the location of the tubb2b-positive cell bodies and the observation that TH- and CR-immunoreactive interneurons are tubb2b-negative, we assume tubb2b is exclusively expressed in projection neurons.&rdquo;</span></li><li><strong>MAP1B</strong> (<code>DE_NOVO_UNMASKED</code>, weight=0.56, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:35215230, verified=True] &ldquo;Map1b knockdown does not affect the amount of regeneration per se, however it plays a role in the cytoskeleton organization in the new-formed branch.&rdquo;</span></li><li><strong>CLIC4</strong> (<code>DE_NOVO_UNMASKED</code>, weight=0.55, <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">REJECT</span>): Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation. <br><span class="quote-inline">[PMID:39595145, verified=True] &ldquo;The analysis revealed positive associations between CLIC4 and VIM (r = 0.762, p &lt; 0.001), MMP1 (r = 0.406, p &lt; 0.001), MMP9 (r = 0.516, p &lt; 0.001), SNAI1 (r = 0.507, p &lt; 0.001), SNAI2 (r = 0.495, p &lt; 0.001), COL1A1 (r = 0.631, p &lt; 0.001), COL3A1 (r = 0.631, p &lt; 0.001), FN1 (0.720, p &lt; 0.001), ITGB1 (r = 0.796, p &lt; 0.001), LAMC1 (r = 0.743, p &lt; 0.001), HAS2 (r = 0.666, p &lt; 0.001), and TNC (r = 0.782, p &lt; 0.001) (Figure 10).&rdquo;</span></li></ul>
+                </div>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Myeloid_lipid</strong> <code>CL:0000235</code>
+                (5% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 5% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:sci_human_2026_06_addon_77_reactive_border_astrocyte</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=0.20 (empirical p=0.0010 at 30.0 um), progression Spearman rho=0.70&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Endothelial cells</strong> <code>CL:0000115</code>
+                (5% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 5% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:sci_human_2026_06_addon_77_reactive_border_astrocyte</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=0.20 (empirical p=0.0010 at 30.0 um), progression Spearman rho=0.70&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            
+            <details class="cell-card" >
+              <summary>
+                <span><strong>Myeloid_proliferating-Microglia</strong> <code>CL:0000129</code>
+                (4% of niche, Niche Context / Bystander Comparator)</span>
+                <span class="badge" style="color:#1F2B34;background:#E7EBEC;border:1px solid #1F2B34;">PROMOTE</span>
+              </summary>
+              <div class="card-body">
+                <p class="reason">Present at 4% niche proportion; tracked as swapped-sender and bystander comparator.</p>
+                <ul class="quote-list"><li><code>Fixture:sci_human_2026_06_addon_77_reactive_border_astrocyte</code> <span class="tag-ok">verified=True</span>: &ldquo;receiver-intrinsic Niche-DE effect=0.20 (empirical p=0.0010 at 30.0 um), progression Spearman rho=0.70&rdquo;</li></ul>
+                
+              </div>
+            </details>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ORTHOGONAL CORROBORATION -->
+    <div id="tab-orthogonal" class="tab-panel">
+      <div class="section-card">
+        <h2>Orthogonal Programme-as-Unit Evaluation</h2>
+        <p><strong>Evaluated Module (10 genes):</strong> TNC, ITGA3, ITGAV, CADM3, CDH2, GAP43, SERPINA3, TUBB2B, MAP1B, CLIC4</p>
+        <p><strong>Protein Asymmetric Boost:</strong> True &nbsp;|&nbsp; <strong>Programme Corroborated:</strong> True</p>
+        <p class="small-note">{&#x27;secreted_non_veto_genes&#x27;: [&#x27;TNC&#x27;, &#x27;SERPINA3&#x27;], &#x27;membrane_focal_adhesion_genes&#x27;: [&#x27;ITGAV&#x27;, &#x27;ITGA3&#x27;, &#x27;CDH2&#x27;, &#x27;CADM3&#x27;], &#x27;intracellular_cytoskeletal_membrane_genes&#x27;: [&#x27;GAP43&#x27;, &#x27;TUBB2B&#x27;, &#x27;MAP1B&#x27;, &#x27;CLIC4&#x27;], &#x27;rationale&#x27;: &#x27;In commercial-safe HPA v25.1 core, secreted extracellular effectors TNC and SERPINA3 carry Predicted secreted proteins and Plasma proteins annotations with null subcellular_main fields. Under asymmetric non-veto weighting, absence of intracellular ICC localisation is not treated as negative evidence against Add-on_77_GP; instead, secreted-protein classification positively boosts confidence in paracrine astrocyte-to-OPC extracellular matrix and protease-inhibitor signalling, complemented by focal-adhesion/plasma-membrane localisation of ITGAV, ITGA3, CDH2, GAP43, and CLIC4 and microtubule/cytosolic localisation of TUBB2B and MAP1B. Notably, ITGB1 is absent from the 10-gene hpa_core.json table for this programme and is corroborated at the functional and transcriptional-module level via independent SCI literature (PMID:42439612, PMID:39002719).&#x27;}</p>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Single-cell analysis reveals region-heterogeneous responses in rhesus monkey spinal cord with complete injury.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>In an independent non-human primate single-cell and single-nucleus RNA-seq spinal cord injury atlas (199,870 profiles across acute to chronic stages), all astrocytes in the lesion-adjacent spared activated region exhibited coordinated upregulation of SERPINA3 alongside CHI3L1 and GFAP, whilst activated and dividing OPC states co-emerged in the same peri-lesional compartment.</p>
+          <p class="quote-box"><code>PMID:37558705</code> (verified=True, confidence=0.85):
+          &ldquo;Our data showed that all astrocytes in the SA showed upregulation of SERPINA3, CHI3L1, and GFAP.&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Understanding the Role of Fibrotic Scarring in Shaping the Lesion Site and Neural Repair After Spinal Cord Injury.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Lesion-border SCI studies demonstrate functional coupling between integrin beta-1 (ITGB1), N-cadherin (CDH2), and GAP43-positive axonal remodelling at the astrocytic-fibrotic border: blockade of integrin beta-1 attenuated astrocytic border scarring and increased GAP43-positive fibres, and N-cadherin blockade reduced astrocyte scar formation to a comparable degree in response to fibrotic extracellular matrix.</p>
+          <p class="quote-box"><code>PMID:42439612</code> (verified=True, confidence=0.85):
+          &ldquo;Integrin β1 antibody treatment reduced astrocyte scar formation, improved functional recovery, and increased the number of 5-HT, GAP43, and tyrosine hydroxylase-positive axonal fibers both within and beyond the injury site [82]. Similarly, antibody blockade of N-cadherin attenuated astrocyte scar formation to a comparable extent, supporting the role of this pathway in astrocytic responses to fibrotic ECM [82].&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>CSF SERPINA3 Levels Are Elevated in Patients With Progressive MS.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Paired CNS transcriptomic microarray and mass-spectrometry proteomic profiling across chronic neuroinflammatory CNS injury time points (days 8, 36, 50, and 90) quantified concordant mRNA and protein abundance of Serpina3n (murine orthologue of SERPINA3), complementing elevated secreted SERPINA3 detected in human cerebrospinal fluid.</p>
+          <p class="quote-box"><code>PMID:33436375</code> (verified=True, confidence=0.85):
+          &ldquo;(B) Gene expression levels and protein abundance for Serpina3n and S100A4 were determined by means of microarrays and mass spectrometry, respectively, in CNS samples obtained at d8, d36, d50, and d90 postimmunization (n = 4).&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Convergent and divergent transcriptional reprogramming of motor and sensory neurons underlying response to peripheral nerve injury.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Cross-dataset neurotrauma transcriptomic analysis incorporating rat SCI single-cell RNA-seq identified an injury-induced focal-adhesion module encompassing integrin beta-1 (Itgb1) alongside focal-adhesion adaptors mediating cell-matrix adhesion and axonal regeneration.</p>
+          <p class="quote-box"><code>PMID:39002719</code> (verified=True, confidence=0.85):
+          &ldquo;We found nine genes annotated with the term of “focal adhesion”, including integrins (Itga7, Itgb1), and FA molecules (Tln1, Tes, Trim15, Fig. 3b). Six out of nine genes have been reported with roles in axon regeneration, including Pdlim1, Flrt3, Itgb1, Itga7, Tln1 and the recently identified Map2k1 [43].&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Effects of repetitive magnetic stimulation on motor function and GAP43 and 5-HT expression in rats with spinal cord injury.</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">PUBMED</span>
+          </div>
+          <p>Immunohistochemical and western blot assays of injured rat spinal cord at 8 weeks post-SCI confirmed significant protein-level upregulation of GAP43 relative to sham controls, directly validating translation of this de novo Add-on_77_GP cytoskeletal-plasticity effector in chronic spinal cord injury tissue.</p>
+          <p class="quote-box"><code>PMID:33356694</code> (verified=True, confidence=0.85):
+          &ldquo;In the present study, we found that GAP43 protein expression was significantly increased in SCI rats compared with the sham group, indicating that GAP43 was highly expressed after nerve injury to promote the rapid axon growth.36&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas v25.1 Core Registry Record: TNC (ENSG00000041982 / UniProt P24821)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>Commercial-safe HPA v25.1 core classifies mediating ligand TNC (ENSG00000041982, UniProt P24821) under Predicted secreted proteins and Plasma proteins with null subcellular_main annotation; under asymmetric non-veto weighting, absent intracellular localisation does not penalise reactive-border astrocyte expression and instead supports extracellular paracrine signalling to OPC integrins.</p>
+          <p class="quote-box"><code>HPA:ENSG00000041982</code> (verified=True, confidence=0.85):
+          &ldquo;&quot;Predicted secreted proteins&quot;&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas v25.1 Core Registry Record: SERPINA3 (ENSG00000196136 / UniProt P01011)</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>Commercial-safe HPA v25.1 core classifies de novo target SERPINA3 (ENSG00000196136, UniProt P01011) under Predicted secreted proteins and Plasma proteins with null subcellular_main annotation; asymmetric non-veto weighting treats this secreted-protein classification as corroborative of extracellular astrocyte-derived protease-inhibitor release rather than an intracellular staining veto.</p>
+          <p class="quote-box"><code>HPA:ENSG00000196136</code> (verified=True, confidence=0.85):
+          &ldquo;&quot;Predicted secreted proteins&quot;&rdquo;</p>
+        </div>
+        
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>Human Protein Atlas v25.1 Core Registry Record: ITGAV (ENSG00000138448 / UniProt P06756) and Membrane/Cytoskeletal Module Members</strong>
+            <span class="badge" style="color:#33454F;background:#E4E8E7;border:1px solid #33454F;">HPA</span>
+          </div>
+          <p>Commercial-safe HPA v25.1 core annotates receptor ITGAV (ENSG00000138448) as an FDA approved drug target and Predicted membrane protein localised to Focal adhesion sites and Cytosol, whilst corroborating membrane and cytoskeletal compartment coherence across ITGA3 (Plasma membrane), CDH2 (Plasma membrane), CADM3 (Predicted membrane proteins), GAP43 (Plasma membrane), CLIC4 (Plasma membrane, Centrosome), TUBB2B (Microtubules), and MAP1B (Cytosol).</p>
+          <p class="quote-box"><code>HPA:ENSG00000138448</code> (verified=True, confidence=0.85):
+          &ldquo;&quot;FDA approved drug targets&quot;&rdquo;</p>
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- TAB 5: ADVERSARIAL STRESS-TESTS -->
+    <div id="tab-adversary" class="tab-panel">
+      <div class="section-card">
+        <h2>Adversarial Falsification &amp; Clinical Risk Stress-Tests</h2>
+        <div class="adv-grid">
+            <div class="adv-card" data-severity="CRITICAL">
+              <div class="card-header">
+                <strong>Clinical Safety Efficacy</strong>
+                <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">CRITICAL</span>
+              </div>
+              <p>No clinical trial in ClinicalTrials.gov v2 has tested a TNC, ITGAV, or ITGA3 modulator in human spinal cord injury (MONDO:0005570), and prior translational efforts targeting lesion-scar or myelin-inhibitory signalling in SCI show high clinical failure and attrition. Specifically, NCT02669849 (VX-210, a Rho antagonist designed to overcome scar and myelin inhibition in acute traumatic cervical SCI) was terminated, whilst other pharmacological and neurostimulation SCI trials in registry_evidence.json were terminated or withdrawn due to accrual failure, sponsor withdrawal, or undisclosed futility (including NCT00531466 for AV650 spasticity, NCT03200613 for acute SCI apixaban due to slow recruitment, and NCT04043715 withdrawn for loss of funding and investigator departure). Completed SCI scar-axis and oligodendrocyte trials (NCT03935321 NG-101, NCT03989440 AXER-204, NCT04295538 elezanumab, and NCT02302157 AST-OPC1) have not yet yielded an approved disease-modifying therapy. Meanwhile, Open Targets v4 lists clinical assets for TNC (TENATUMOMAB, F16IL2) and ITGAV (CILENGITIDE, STX-100, ABCIXIMAB, INTETUMUMAB, ABITUZUMAB) exclusively in oncology, systemic fibrosis, or acute coronary syndromes rather than CNS trauma.</p>
+              <p class="quote-box"><code>NCT02669849</code> (verified=True):
+              &ldquo;NCT02669849 (TERMINATED): Study to Assess the Efficacy and Safety of VX-210 in Subjects With Acute Traumatic Cervical Spinal Cord Injury.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Downgrade translational readiness for TNC and ITGAV from clinical repurposing to preclinical target validation. Explicitly document the termination of NCT02669849 (VX-210), acute SCI accrual bottlenecks (NCT03200613), and the complete absence of CNS-validated TNC/ITGAV/ITGA3 trials in SCI before proposing any therapeutic modality.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="CRITICAL">
+              <div class="card-header">
+                <strong>Spatial Functional Contradiction</strong>
+                <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">CRITICAL</span>
+              </div>
+              <p>Add-on_77_GP combines effectors with sharply opposing functional polarities in spinal cord injury, contradicting a unidirectional antagonistic therapeutic hypothesis. First, reactive astrocytes at the lesion border perform essential protective functions in wound containment, inflammatory restriction, and permissive axonal scaffolding when paired with trophic cues (PMID:42286677); indiscriminate disruption of border astrocyte ECM adhesion risks secondary lesion expansion. Second, de novo effector GAP43 is directly pro-regenerative: GAP43 knockout impairs spinal cord self-repair and neurite outgrowth (PMID:38168094), and oligodendrocyte-intrinsic GAP43 promotes branching, maturation, remyelination, and neuroprotective exosome release via anti-apoptotic and antioxidative pathways (PMID:39701305). Third, SERPINA3/Serpina3n displays context-dependent neuroprotection by inhibiting T-cell granzyme B and preventing neuronal death in neuroinflammation (PMID:33436375), whilst MAP1B knockdown does not alter overall regeneration magnitude per se (PMID:35215230). Suppressing the Add-on_77_GP axis as a purely inhibitory scar programme would therefore risk neutralising protective border containment and intrinsic pro-repair OPC and axonal effectors.</p>
+              <p class="quote-box"><code>PMID:42286677</code> (verified=True):
+              &ldquo;Furthermore, some experimental studies suggest that these reactive astrocytes facilitate and even support axonal regeneration when combined with appropriate growth factors. They act as a scaffold that can bridge the lesion site and allow axon extension across the injury. Therefore, ablating of the glial scar does not necessarily create a suitable environment for axon regrowth [50, 51].&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Reframe Add-on_77_GP as a mixed adaptive-and-containment border module rather than a purely pathogenic axis. Separate scar-restricting ECM/adhesion signalling (TNC, ITGB1, CDH2) from pro-repair and neuroprotective downstream effectors (GAP43, SERPINA3), and require functional genetic perturbation assays confirming whether inhibiting TNC-ITGAV/ITGA3 spares border containment and OPC GAP43 maturation.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="CRITICAL">
+              <div class="card-header">
+                <strong>Competing Ligands</strong>
+                <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">CRITICAL</span>
+              </div>
+              <p>Both the proposed ligand (TNC) and its integrin receptors (ITGAV, ITGA3, paired with ITGB1) exhibit extensive ligand-receptor promiscuity across the SCI lesion extracellular matrix, creating severe functional redundancy and bypass risk. Fibrotic and peri-lesional SCI scars contain high concentrations of competing ECM ligands (including collagen I, fibronectin via RGD motifs, laminins via YIGSR/IKVAV, chondroitin sulphate proteoglycans, and latent TGF-beta) that signal through the same ITGAV, ITGA3, and ITGB1 heterodimers (PMID:42439612; PMID:41880985). Moreover, commercial OmniPath edges show TNC binding multiple alpha-v heterodimers (ITGAV_ITGB3, ITGAV_ITGB1, ITGAV_ITGB6), whereas the proposed TNC -&gt; ITGA3 edge carries curation_effort=0 with no literature references (sources=Wang, licence=commercial) and standalone SIGNOR 4.0 coverage is empty (signor_4_edges=[]). No direct mammalian TNC knockout SCI perturbation study exists in the indexed corpus, and selective alpha-v beta-8 blockade (ADWA11) reduced fibroblasts and ECM deposition without reducing lesion area (PMID:42439612). Consequently, neutralising TNC alone is vulnerable to immediate bypass by collagen I, fibronectin, and laminin, whereas broad ITGAV or ITGB1 inhibition risks disrupting physiological neuronal focal adhesion signalling required for axon regeneration (PMID:39002719).</p>
+              <p class="quote-box"><code>PMID:42439612</code> (verified=True):
+              &ldquo;Traditionally, chondroitin sulfate proteoglycans, myelin-associated inhibitors, semaphorins, and certain collagens have been classified as inhibitory [43,82,131,132,133,134,135,136,137,138,139,140,141,142], while laminin and fibronectin have been considered growth-permissive [84,143,144].&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Remove ITGA3 from the primary therapeutic receptor hypothesis until primary biochemical binding and SCI perturbation evidence is obtained. Quantify competing lesion-border ligands (COL1A1, FN1, LAMA/LAMB, SPP1, VTN) in the Xenium 5K dataset and test in co-culture whether TNC loss is functionally compensated by fibroblast-derived collagen I or fibronectin before advancing TNC or ITGAV.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="CRITICAL">
+              <div class="card-header">
+                <strong>Cellular Attribution</strong>
+                <span class="badge" style="color:#6E382E;background:#F0E6E3;border:1px solid #6E382E;">CRITICAL</span>
+              </div>
+              <p>Cellular attribution of Add-on_77_GP to an Astrocyte (TNC) -&gt; OPCs (ITGA3/ITGAV/ITGB1) axis driving GAP43, SERPINA3, TUBB2B, MAP1B, and CLIC4 is severely confounded by post-hoc empty-.varm gene assignment, untested spatial transcript spillover, and primary cross-lineage expression conflicts. First, the five de novo downstream genes were assigned post-hoc via NicheCompass empirical latent deconvolution (prior_mask: NicheCompass_AddOn_Empirical_Latent_Deconvolution) rather than a constrained prior .varm mask, leaving sender versus receiver ownership unverified. Second, spatial_test_result.json explicitly records spillover.tested = false (nucleus_only_effect = 0.0; decontaminated_effect = 0.0), so whole-cell ProSeg v3.1.0 segmentation in the densely interdigitated lesion border has not ruled out transcript bleed from neighbouring reactive astrocytes, fibroblasts, or sprouting axons into OPC boundaries. Third, primary literature contradicts OPC-specific attribution: ITGB1 and CDH2 mediate fibroblast-derived collagen I conversion of reactive astrocytes into scar-forming astrocytes (PMID:42439612), TUBB2B is classically projection-neuron-restricted (PMID:35873659; PMID:39002719), SERPINA3 is upregulated across all peri-lesional reactive astrocytes and 70.9% of APC+ CST oligodendrocytes at 7 dpi as well as OPCs (PMID:37558705), and CLIC4-TNC-ITGB1 co-expression derives from glioma cohorts rather than non-neoplastic SCI (PMID:39595145).</p>
+              <p class="quote-box"><code>PMID:42439612</code> (verified=True):
+              &ldquo;This suggests fibroblast-derived collagen I contributes to the conversion of reactive astrocytes into scar-forming astrocytes, potentially through integrin-mediated ECM sensing, thereby reinforcing the astrocytic border.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Run mandatory nucleus-only and segmentation-decontaminated spatial sensitivity arms on the Xenium 5K dataset to verify whether GAP43, TUBB2B, MAP1B, SERPINA3, and CLIC4 persist inside OPC nuclei after removing astrocyte and axonal contact spillover. Separate fibroblast-to-astrocyte ITGB1/CDH2 scar conversion from putative astrocyte-to-OPC signalling, and exclude glioma-derived CLIC4 correlations (PMID:39595145) from SCI mechanistic weighting.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Spatial Functional Contradiction</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>The human spatial cohort suffers from small sample size (N=5 donors), non-significant temporal progression, severe donor-stage confounding across acute (6 to 18 days) versus chronic (5.6 months) post-injury windows, and post-mortem interval (PMI) variability, alongside heavy niche-level compositional confounding. In spatial_test_result.json, the pseudobulk progression association across time_post_injury_ordinal_stage does not reach statistical significance (Spearman rho = 0.70, p = 0.1881, N = 5) and explicitly triggers donor_stage_confounding_flag = true, meaning biological time post-injury cannot be disentangled from individual donor baseline, lesion level, or PMI-dependent RNA degradation. Furthermore, cell-type composition explains 81.0% of niche-level score variance across donors (target_niche_vs_rest_log2fc = 0.0109), even though the matched within-donor OPC contact effect persists (effect = 0.274, p = 0.001, 5/5 donors sign-consistent). Mechanistically, primary SCI scar studies show that fibrotic and astrocytic border architecture stabilises after approximately 14 dpi with minimal active remodelling in the chronic phase (PMID:42439612), indicating that any therapeutic window targeting active border ECM conversion between acute (6 to 18 days) and chronic (5.6 months) human SCI is narrow and unproven.</p>
+              <p class="quote-box"><code>PMID:42439612</code> (verified=True):
+              &ldquo;In the chronic phase of fibrotic scar formation following SCI, which begins around 14 dpi and persists chronically, the scar structure largely stabilizes with minimal further active remodeling or expansion compared to the maturing phase.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Treat the temporal progression trend (rho = 0.70, p = 0.1881) as exploratory only and explicitly gate therapeutic window claims on replicated human SCI cohorts stratified by acute (&lt;14 dpi), subacute, and chronic (&gt;3 months) stages with matched PMI covariates. Distinguish acute scar-assembly interventions from chronic established-scar interventions.</p>
+            </div>
+            
+            <div class="adv-card" data-severity="MAJOR">
+              <div class="card-header">
+                <strong>Clinical Safety Efficacy</strong>
+                <span class="badge" style="color:#6B5A38;background:#EFEBE1;border:1px solid #6B5A38;">MAJOR</span>
+              </div>
+              <p>Pharmacological modulation of TNC or ITGAV in spinal cord injury faces substantial blood-spinal cord barrier (BSCB) penetrance barriers for antibody therapeutics alongside systemic vascular and haemorrhagic off-target liabilities. All clinical TNC candidates (TENATUMOMAB, F16IL2) and anti-fibrotic ITGAV antibodies (STX-100, ABITUZUMAB) are macromolecular biologics with restricted parenchymal access across an intact or partially resealed subacute/chronic BSCB, likely requiring invasive intrathecal or local biomaterial delivery (paralleling preclinical intrathecal scar inhibitors in PMID:42439612 and intrathecal NG-101 in NCT03935321). Conversely, systemic administration of small-molecule or antibody ITGAV antagonists engages upregulated endothelial alpha-v beta-3 and alpha-v beta-5 integrins at sites of barrier disruption as well as ubiquitous peripheral vascular and platelet integrins (exemplified by anti-platelet ABCIXIMAB in Open Targets v4 and endothelial injury upregulation in PMID:42152981), creating bleeding, impaired angiogenesis, and wound-healing hazards in acute trauma patients who already carry high thromboprophylaxis complexity (NCT03200613).</p>
+              <p class="quote-box"><code>PMID:42152981</code> (verified=True):
+              &ldquo;In endothelial cells with an intact BBB, the expression levels of integrin receptors (such as αvβ3 and αvβ5) are low.73 In addition, when the BBB is compromised, endothelial cells undergo a phenotypic shift, leading to a significant upregulation of integrin receptor expression.&rdquo;</p>
+              <p class="small-note"><strong>Counter-Test / Revision Action:</strong> Specify route-of-administration constraints explicitly: evaluate local intrathecal, epidural hydrogel, or CNS-restricted delivery rather than systemic ITGAV blockade, and incorporate preclinical BSCB pharmacokinetics, microvascular haemorrhage, and angiogenesis safety endpoints before candidate nomination.</p>
+            </div>
+            </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: COMPLIANCE & PROVENANCE -->
+    <div id="tab-compliance" class="tab-panel">
+      <div class="section-card">
+        <h2>Commercial Licence Guardrails &amp; W3C PROV Audit</h2>
+        <table>
+          <thead><tr><th>Audit Field</th><th>Value</th></tr></thead>
+          <tbody><tr><td><strong>sdc_airlock_status</strong></td><td><code>NON_RECONSTRUCTABLE_AGGREGATES_ONLY</code></td></tr><tr><td><strong>omnipath_licence_enforced</strong></td><td><code>commercial</code></td></tr><tr><td><strong>blocked_sources_used</strong></td><td><code>[]</code></td></tr><tr><td><strong>unverified_quotes_rejected</strong></td><td><code>0</code></td></tr><tr><td><strong>prior_recovery_claims_flagged</strong></td><td><code>2</code></td></tr><tr><td><strong>depth_audit</strong></td><td><code>{&#x27;tier2_depth_floors_enforced&#x27;: True, &#x27;unique_primary_sources&#x27;: 8, &#x27;de_novo_gene_coverage_ratio&#x27;: 1.0, &#x27;adversarial_challenges_audited&#x27;: 6, &#x27;full_text_xml_sources&#x27;: 7, &#x27;depth_deficits&#x27;: []}</code></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GENES = [{"symbol": "TNC", "ensembl_id": "ENSG00000041982", "role": "neighbourhood_source_ligand", "weight": 0.7, "provenance": "PRIOR_MASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:39595145", "source_type": "pubmed", "title": "CLIC4 Is a New Biomarker for Glioma Prognosis.", "claim_text": "In human central nervous system glioma cohorts, CLIC4 expression exhibits strong positive correlation with extracellular matrix remodelling genes including ITGB1 (r = 0.796, p < 0.001) and TNC (r = 0.782, p < 0.001) alongside mesenchymal and TGF-beta-associated transcripts, providing cross-pathology human glial evidence linking CLIC4 to the TNC-ITGB1 extracellular matrix axis.", "verbatim_quote": "The analysis revealed positive associations between CLIC4 and VIM (r = 0.762, p < 0.001), MMP1 (r = 0.406, p < 0.001), MMP9 (r = 0.516, p < 0.001), SNAI1 (r = 0.507, p < 0.001), SNAI2 (r = 0.495, p < 0.001), COL1A1 (r = 0.631, p < 0.001), COL3A1 (r = 0.631, p < 0.001), FN1 (0.720, p < 0.001), ITGB1 (r = 0.796, p < 0.001), LAMC1 (r = 0.743, p < 0.001), HAS2 (r = 0.666, p < 0.001), and TNC (r = 0.782, p < 0.001) (Figure 10).", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "PMID:42286677", "source_type": "pubmed", "title": "Restoring neuroplasticity after CNS trauma: cell therapy approaches in spinal cord and traumatic brain injury.", "claim_text": "In spinal cord and brain trauma, the reactive astrocyte lesion border performs essential protective functions in wound containment, inflammatory restriction, and tissue preservation, and can act as a permissive scaffold for axonal extension when paired with trophic cues; consequently, indiscriminate ablation of the reactive astrocyte scar does not necessarily improve axonal regeneration.", "verbatim_quote": "Furthermore, some experimental studies suggest that these reactive astrocytes facilitate and even support axonal regeneration when combined with appropriate growth factors. They act as a scaffold that can bridge the lesion site and allow axon extension across the injury. Therefore, ablating of the glial scar does not necessarily create a suitable environment for axon regrowth [50, 51].", "verified": true, "circularity": null, "confidence": 0.9}, {"source_id": "PMID:42439612", "source_type": "pubmed", "title": "Understanding the Role of Fibrotic Scarring in Shaping the Lesion Site and Neural Repair After Spinal Cord Injury.", "claim_text": "At the spinal cord injury lesion border, integrin beta-1 (ITGB1) and N-cadherin (CDH2) mediate the conversion of reactive astrocytes into scar-forming border astrocytes upon sensing fibrotic extracellular matrix; antibody blockade of either ITGB1 or CDH2 attenuates astrocytic scar formation and, for ITGB1 blockade, increases GAP43-positive axonal fibres and functional recovery.", "verbatim_quote": "Integrin \u03b21 antibody treatment reduced astrocyte scar formation, improved functional recovery, and increased the number of 5-HT, GAP43, and tyrosine hydroxylase-positive axonal fibers both within and beyond the injury site [82]. Similarly, antibody blockade of N-cadherin attenuated astrocyte scar formation to a comparable extent, supporting the role of this pathway in astrocytic responses to fibrotic ECM [82].", "verified": true, "circularity": null, "confidence": 0.9}]}, {"symbol": "ITGA3", "ensembl_id": "ENSG00000005884", "role": "self_target_receptor", "weight": 0.53, "provenance": "PRIOR_MASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "OMNIPATH:TNC->ITGA3", "source_type": "omnipath", "title": "Commercial OmniPath TNC-ITGA3 edge and SIGNOR 4.0 coverage", "claim_text": "Within commercial OmniPath, the TNC to ITGA3 interaction is supported only by a single resource (Wang) with zero curation effort and no attached PubMed references, and the standalone SIGNOR 4.0 table contains zero edges for Add-on_77_GP. Prior pathway evidence therefore favours TNC signalling through ITGAV-containing heterodimers over ITGA3.", "verbatim_quote": "TNC -> ITGA3: is_directed=True, is_stimulation=True, is_inhibition=False, curation_effort=0, sources=Wang, references='', licence=commercial.", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.82}, {"source_id": "OPENTARGETS:ADDON77_DOWNSTREAM_AND_ITGA3", "source_type": "open_targets", "title": "Open Targets v4 tractability comparison across remaining Add-on_77_GP members", "claim_text": "Open Targets v4 reports zero clinical drugs for seven programme members (ITGA3, CADM3, CDH2, GAP43, SERPINA3, MAP1B, and CLIC4), with only SERPINA3 displaying a medium-quality small-molecule pocket alongside cell-surface antibody localisation flags for ITGA3, CADM3, CDH2, SERPINA3, and CLIC4. Although TUBB2B lists 86 clinical drugs including COLCHICINE (Phase 4) and tubulin-directed antibody-drug conjugates (such as TISOTUMAB VEDOTIN and withdrawn BELANTAMAB MAFODOTIN), these agents act as non-selective microtubule poisons unsuitable for selective reactive-border glial modulation.", "verbatim_quote": "ITGA3 (ENSG00000005884), CADM3 (ENSG00000162706), CDH2 (ENSG00000170558), GAP43 (ENSG00000172020), SERPINA3 (ENSG00000196136, SM:Med-Quality Pocket), MAP1B (ENSG00000131711), CLIC4 (ENSG00000169504).", "verified": true, "circularity": null, "confidence": 0.82}, {"source_id": "HPA:ENSG00000138448", "source_type": "hpa", "title": "Human Protein Atlas v25.1 Core Registry Record: ITGAV (ENSG00000138448 / UniProt P06756) and Membrane/Cytoskeletal Module Members", "claim_text": "Commercial-safe HPA v25.1 core annotates receptor ITGAV (ENSG00000138448) as an FDA approved drug target and Predicted membrane protein localised to Focal adhesion sites and Cytosol, whilst corroborating membrane and cytoskeletal compartment coherence across ITGA3 (Plasma membrane), CDH2 (Plasma membrane), CADM3 (Predicted membrane proteins), GAP43 (Plasma membrane), CLIC4 (Plasma membrane, Centrosome), TUBB2B (Microtubules), and MAP1B (Cytosol).", "verbatim_quote": "\"FDA approved drug targets\"", "verified": true, "circularity": null, "confidence": 0.85}]}, {"symbol": "ITGAV", "ensembl_id": "ENSG00000138448", "role": "self_target_receptor", "weight": 0.55, "provenance": "PRIOR_MASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:42152981", "source_type": "pubmed", "title": "The Design Strategies and Applications of Engineered Nanoparticles for Traumatic Brain Injury.", "claim_text": "Following central nervous system trauma and blood-brain barrier disruption, alpha-v integrin heterodimers (such as alphavbeta3 and alphavbeta5 containing ITGAV) undergo marked injury-induced upregulation and recognise RGD matrix motifs, although ubiquitous integrin expression across peripheral organs creates systemic off-target liability for pharmacological targeting.", "verbatim_quote": "In endothelial cells with an intact BBB, the expression levels of integrin receptors (such as \u03b1v\u03b23 and \u03b1v\u03b25) are low.73 In addition, when the BBB is compromised, endothelial cells undergo a phenotypic shift, leading to a significant upregulation of integrin receptor expression.", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "OMNIPATH:TNC->ITGAV_ITGB1;ITGAV_ITGB3;ITGAV", "source_type": "omnipath", "title": "Commercial OmniPath curated interactions for 06_addon_77_reactive_border_astrocyte", "claim_text": "Commercial OmniPath curates directed, stimulatory ligand-receptor signalling from TNC to the ITGAV_ITGB1 heterodimer (SIGNOR:38058842), the ITGAV_ITGB3 heterodimer (five resources, curation_effort 3), and monomeric ITGAV (ten resources, curation_effort 3), alongside a directed interaction with ITGAV_ITGB6. Because these edges derive from curated prior databases, they represent prior recovery rather than independent causal validation in human spinal cord injury.", "verbatim_quote": "TNC -> ITGAV_ITGB1 (is_directed=True, is_stimulation=True, curation_effort=1, sources=SIGNOR, references=SIGNOR:38058842)", "verified": true, "circularity": "PRIOR_RECOVERY", "confidence": 0.82}, {"source_id": "OPENTARGETS:ENSG00000138448", "source_type": "open_targets", "title": "Open Targets v4 tractability, clinical assets, and safety profile for ITGAV", "claim_text": "Open Targets v4 identifies ITGAV (ENSG00000138448, integrin subunit alpha V) as the most druggable receptor in Add-on_77_GP across both small-molecule (high-quality pocket and ligand) and antibody (approved drug) modalities, with nine clinical drugs including ABCIXIMAB (Phase 4), CILENGITIDE (Phase 3), and anti-fibrotic antibodies STX-100 (Phase 2 in idiopathic pulmonary fibrosis) and ABITUZUMAB (Phase 2 in systemic sclerosis), and zero recorded safety liabilities in the registry snapshot.", "verbatim_quote": "SM:High-Quality Ligand, SM:High-Quality Pocket, SM:Druggable Family, AB:Approved Drug", "verified": true, "circularity": null, "confidence": 0.82}]}, {"symbol": "CADM3", "ensembl_id": "ENSG00000162706", "role": "self_downstream_target", "weight": 0.54, "provenance": "PRIOR_MASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "OPENTARGETS:ADDON77_DOWNSTREAM_AND_ITGA3", "source_type": "open_targets", "title": "Open Targets v4 tractability comparison across remaining Add-on_77_GP members", "claim_text": "Open Targets v4 reports zero clinical drugs for seven programme members (ITGA3, CADM3, CDH2, GAP43, SERPINA3, MAP1B, and CLIC4), with only SERPINA3 displaying a medium-quality small-molecule pocket alongside cell-surface antibody localisation flags for ITGA3, CADM3, CDH2, SERPINA3, and CLIC4. Although TUBB2B lists 86 clinical drugs including COLCHICINE (Phase 4) and tubulin-directed antibody-drug conjugates (such as TISOTUMAB VEDOTIN and withdrawn BELANTAMAB MAFODOTIN), these agents act as non-selective microtubule poisons unsuitable for selective reactive-border glial modulation.", "verbatim_quote": "ITGA3 (ENSG00000005884), CADM3 (ENSG00000162706), CDH2 (ENSG00000170558), GAP43 (ENSG00000172020), SERPINA3 (ENSG00000196136, SM:Med-Quality Pocket), MAP1B (ENSG00000131711), CLIC4 (ENSG00000169504).", "verified": true, "circularity": null, "confidence": 0.82}, {"source_id": "HPA:ENSG00000138448", "source_type": "hpa", "title": "Human Protein Atlas v25.1 Core Registry Record: ITGAV (ENSG00000138448 / UniProt P06756) and Membrane/Cytoskeletal Module Members", "claim_text": "Commercial-safe HPA v25.1 core annotates receptor ITGAV (ENSG00000138448) as an FDA approved drug target and Predicted membrane protein localised to Focal adhesion sites and Cytosol, whilst corroborating membrane and cytoskeletal compartment coherence across ITGA3 (Plasma membrane), CDH2 (Plasma membrane), CADM3 (Predicted membrane proteins), GAP43 (Plasma membrane), CLIC4 (Plasma membrane, Centrosome), TUBB2B (Microtubules), and MAP1B (Cytosol).", "verbatim_quote": "\"FDA approved drug targets\"", "verified": true, "circularity": null, "confidence": 0.85}, {"source_id": "Fixture:sci_human_2026_06_addon_77_reactive_border_astrocyte", "source_type": "cohort_aggregate", "title": "SDC-cleared spatial cohort enrichment and progression summary", "claim_text": "Add-on_77_GP persists after compositional conditioning and correlates with time_post_injury_ordinal_stage across leave-one-donor-out checks.", "verbatim_quote": "receiver-intrinsic Niche-DE effect=0.20 (empirical p=0.0010 at 30.0 um), progression Spearman rho=0.70", "verified": true, "circularity": null, "confidence": 0.92}]}, {"symbol": "CDH2", "ensembl_id": "ENSG00000170558", "role": "self_downstream_target", "weight": 0.55, "provenance": "PRIOR_MASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:42286677", "source_type": "pubmed", "title": "Restoring neuroplasticity after CNS trauma: cell therapy approaches in spinal cord and traumatic brain injury.", "claim_text": "In spinal cord and brain trauma, the reactive astrocyte lesion border performs essential protective functions in wound containment, inflammatory restriction, and tissue preservation, and can act as a permissive scaffold for axonal extension when paired with trophic cues; consequently, indiscriminate ablation of the reactive astrocyte scar does not necessarily improve axonal regeneration.", "verbatim_quote": "Furthermore, some experimental studies suggest that these reactive astrocytes facilitate and even support axonal regeneration when combined with appropriate growth factors. They act as a scaffold that can bridge the lesion site and allow axon extension across the injury. Therefore, ablating of the glial scar does not necessarily create a suitable environment for axon regrowth [50, 51].", "verified": true, "circularity": null, "confidence": 0.9}, {"source_id": "PMID:42439612", "source_type": "pubmed", "title": "Understanding the Role of Fibrotic Scarring in Shaping the Lesion Site and Neural Repair After Spinal Cord Injury.", "claim_text": "At the spinal cord injury lesion border, integrin beta-1 (ITGB1) and N-cadherin (CDH2) mediate the conversion of reactive astrocytes into scar-forming border astrocytes upon sensing fibrotic extracellular matrix; antibody blockade of either ITGB1 or CDH2 attenuates astrocytic scar formation and, for ITGB1 blockade, increases GAP43-positive axonal fibres and functional recovery.", "verbatim_quote": "Integrin \u03b21 antibody treatment reduced astrocyte scar formation, improved functional recovery, and increased the number of 5-HT, GAP43, and tyrosine hydroxylase-positive axonal fibers both within and beyond the injury site [82]. Similarly, antibody blockade of N-cadherin attenuated astrocyte scar formation to a comparable extent, supporting the role of this pathway in astrocytic responses to fibrotic ECM [82].", "verified": true, "circularity": null, "confidence": 0.9}, {"source_id": "OPENTARGETS:ADDON77_DOWNSTREAM_AND_ITGA3", "source_type": "open_targets", "title": "Open Targets v4 tractability comparison across remaining Add-on_77_GP members", "claim_text": "Open Targets v4 reports zero clinical drugs for seven programme members (ITGA3, CADM3, CDH2, GAP43, SERPINA3, MAP1B, and CLIC4), with only SERPINA3 displaying a medium-quality small-molecule pocket alongside cell-surface antibody localisation flags for ITGA3, CADM3, CDH2, SERPINA3, and CLIC4. Although TUBB2B lists 86 clinical drugs including COLCHICINE (Phase 4) and tubulin-directed antibody-drug conjugates (such as TISOTUMAB VEDOTIN and withdrawn BELANTAMAB MAFODOTIN), these agents act as non-selective microtubule poisons unsuitable for selective reactive-border glial modulation.", "verbatim_quote": "ITGA3 (ENSG00000005884), CADM3 (ENSG00000162706), CDH2 (ENSG00000170558), GAP43 (ENSG00000172020), SERPINA3 (ENSG00000196136, SM:Med-Quality Pocket), MAP1B (ENSG00000131711), CLIC4 (ENSG00000169504).", "verified": true, "circularity": null, "confidence": 0.82}]}, {"symbol": "GAP43", "ensembl_id": "ENSG00000172020", "role": "self_de_novo_addon", "weight": 0.57, "provenance": "DE_NOVO_UNMASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:25751153", "source_type": "pubmed", "title": "MASH1/Ascl1a leads to GAP43 expression and axon regeneration in the adult CNS.", "claim_text": "In adult zebrafish central nervous system injury, optic nerve transection strongly induces GAP43 expression in retinal ganglion cells via an Ascl1a-dependent transcriptional axis, establishing GAP43 as a conserved injury-induced axonal regeneration effector.", "verbatim_quote": "Normally, upon optic nerve injury in gap43:egfp zebrafish, RGCs display a strong induction of gap43:egfp transgene expression [18]. In contrast, injured RGCs with Ascl1a knockdown showed a dramatic reduction in the expression of the gap43:egfp transgene (Fig. 1A-H).", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "PMID:35215230", "source_type": "pubmed", "title": "Will Cannabigerol Trigger Neuroregeneration after a Spinal Cord Injury? An In Vitro Answer from NSC-34 Scratch-Injured Cells Transcriptome.", "claim_text": "In an in vitro scratch-injury model of spinal cord motor neuron-like NSC-34 cells, MAP1B upregulation reflects cytoskeletal remodelling, yet MAP1B knockdown does not alter overall regeneration magnitude per se and instead modulates cytoskeletal organisation within newly formed branches, qualifying MAP1B as a structural modulator rather than an indispensable driver of regeneration.", "verbatim_quote": "Map1b knockdown does not affect the amount of regeneration per se, however it plays a role in the cytoskeleton organization in the new-formed branch.", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "PMID:39701305", "source_type": "pubmed", "title": "Double-target magnetic stimulation attenuates oligodendrocyte apoptosis and oxidative stress impairment after spinal cord injury via GAP43.", "claim_text": "In spinal cord injury, oligodendrocyte-intrinsic GAP43 directly promotes oligodendrocyte branching, maturation, and remyelination via anti-apoptotic and antioxidative mechanisms while supporting neuronal survival via GAP43-containing exosomes, establishing a direct oligodendrocyte-lineage role for GAP43 beyond classical axonal sprouting.", "verbatim_quote": "Mechanically, GAP43 played a crucial part to promote the branching and mature of oligodendrocytes and axonal regeneration via anti-apoptotic and antioxidative stress effects. Furthermore, oligodendrocytes subjected to magnetic stimulation exerted neuroprotective effects on neurons by secreting exosomes containing GAP43.", "verified": true, "circularity": null, "confidence": 0.9}]}, {"symbol": "SERPINA3", "ensembl_id": "ENSG00000196136", "role": "self_de_novo_addon", "weight": 0.55, "provenance": "DE_NOVO_UNMASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:33436375", "source_type": "pubmed", "title": "CSF SERPINA3 Levels Are Elevated in Patients With Progressive MS.", "claim_text": "Although cerebrospinal fluid SERPINA3 correlates with clinical progression in primary progressive multiple sclerosis, in vivo administration of its murine orthologue Serpina3n attenuates neuroinflammatory disease severity and prevents neuronal death by inhibiting T-cell granzyme B, challenging a purely detrimental interpretation of reactive-astrocyte SERPINA3 induction.", "verbatim_quote": "In this regard, a previous work by Haile et al.35 demonstrated that in vivo treatment with Serpina3n attenuated EAE severity through inhibition of the enzymatic activity of the granzyme B released by activated T cells, which protected from neuronal death.", "verified": true, "circularity": null, "confidence": 0.9}, {"source_id": "PMID:37558705", "source_type": "pubmed", "title": "Single-cell analysis reveals region-heterogeneous responses in rhesus monkey spinal cord with complete injury.", "claim_text": "Single-cell transcriptomic profiling of rhesus monkey complete spinal cord injury demonstrates that all reactive astrocytes adjacent to the lesion robustly upregulate SERPINA3 alongside CHI3L1 and GFAP, while SERPINA3 also marks injury-induced disease-associated oligodendrocytes in degenerating tracts, directly confirming primate cross-glial SERPINA3 activation after spinal cord trauma.", "verbatim_quote": "Previous reports in mice identified Serpina3n as a marker of reactive astrocytes55. Our data showed that all astrocytes in the SA showed upregulation of SERPINA3, CHI3L1, and GFAP.", "verified": true, "circularity": null, "confidence": 0.9}, {"source_id": "OPENTARGETS:ADDON77_DOWNSTREAM_AND_ITGA3", "source_type": "open_targets", "title": "Open Targets v4 tractability comparison across remaining Add-on_77_GP members", "claim_text": "Open Targets v4 reports zero clinical drugs for seven programme members (ITGA3, CADM3, CDH2, GAP43, SERPINA3, MAP1B, and CLIC4), with only SERPINA3 displaying a medium-quality small-molecule pocket alongside cell-surface antibody localisation flags for ITGA3, CADM3, CDH2, SERPINA3, and CLIC4. Although TUBB2B lists 86 clinical drugs including COLCHICINE (Phase 4) and tubulin-directed antibody-drug conjugates (such as TISOTUMAB VEDOTIN and withdrawn BELANTAMAB MAFODOTIN), these agents act as non-selective microtubule poisons unsuitable for selective reactive-border glial modulation.", "verbatim_quote": "ITGA3 (ENSG00000005884), CADM3 (ENSG00000162706), CDH2 (ENSG00000170558), GAP43 (ENSG00000172020), SERPINA3 (ENSG00000196136, SM:Med-Quality Pocket), MAP1B (ENSG00000131711), CLIC4 (ENSG00000169504).", "verified": true, "circularity": null, "confidence": 0.82}]}, {"symbol": "TUBB2B", "ensembl_id": "ENSG00000137285", "role": "self_de_novo_addon", "weight": 0.63, "provenance": "DE_NOVO_UNMASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:35873659", "source_type": "pubmed", "title": "Patterns of tubb2b Promoter-Driven Fluorescence in the Forebrain of Larval Xenopus laevis.", "claim_text": "In larval Xenopus laevis forebrain, class II beta-tubulin (TUBB2B) promoter activity is restricted to specific projection neuron populations and absent from non-projection cell classes, introducing a cell-type specificity caveat for interpreting TUBB2B transcripts within reactive border astrocyte or OPC spatial compartments.", "verbatim_quote": "Due to the location of the tubb2b-positive cell bodies and the observation that TH- and CR-immunoreactive interneurons are tubb2b-negative, we assume tubb2b is exclusively expressed in projection neurons.", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "PMID:39002719", "source_type": "pubmed", "title": "Convergent and divergent transcriptional reprogramming of motor and sensory neurons underlying response to peripheral nerve injury.", "claim_text": "Comparative transcriptional profiling of injured mammalian neurons identifies beta-tubulin TUBB2B and focal-adhesion integrin ITGB1 as injury-responsive cytoskeletal and adhesion effectors during peripheral nerve regeneration, contrasting with blunted cytoskeletal reprogramming after spinal cord injury.", "verbatim_quote": "Two genes encoding \u03b2-tubulin, related to microtubule dynamics and growth cone, showed dramatic changes in SNs and MNs after PNI: Tubb6 and neuronal Tubb2b (Fig. 4a).", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "OPENTARGETS:ADDON77_DOWNSTREAM_AND_ITGA3", "source_type": "open_targets", "title": "Open Targets v4 tractability comparison across remaining Add-on_77_GP members", "claim_text": "Open Targets v4 reports zero clinical drugs for seven programme members (ITGA3, CADM3, CDH2, GAP43, SERPINA3, MAP1B, and CLIC4), with only SERPINA3 displaying a medium-quality small-molecule pocket alongside cell-surface antibody localisation flags for ITGA3, CADM3, CDH2, SERPINA3, and CLIC4. Although TUBB2B lists 86 clinical drugs including COLCHICINE (Phase 4) and tubulin-directed antibody-drug conjugates (such as TISOTUMAB VEDOTIN and withdrawn BELANTAMAB MAFODOTIN), these agents act as non-selective microtubule poisons unsuitable for selective reactive-border glial modulation.", "verbatim_quote": "ITGA3 (ENSG00000005884), CADM3 (ENSG00000162706), CDH2 (ENSG00000170558), GAP43 (ENSG00000172020), SERPINA3 (ENSG00000196136, SM:Med-Quality Pocket), MAP1B (ENSG00000131711), CLIC4 (ENSG00000169504).", "verified": true, "circularity": null, "confidence": 0.82}]}, {"symbol": "MAP1B", "ensembl_id": "ENSG00000131711", "role": "self_de_novo_addon", "weight": 0.56, "provenance": "DE_NOVO_UNMASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:35215230", "source_type": "pubmed", "title": "Will Cannabigerol Trigger Neuroregeneration after a Spinal Cord Injury? An In Vitro Answer from NSC-34 Scratch-Injured Cells Transcriptome.", "claim_text": "In an in vitro scratch-injury model of spinal cord motor neuron-like NSC-34 cells, MAP1B upregulation reflects cytoskeletal remodelling, yet MAP1B knockdown does not alter overall regeneration magnitude per se and instead modulates cytoskeletal organisation within newly formed branches, qualifying MAP1B as a structural modulator rather than an indispensable driver of regeneration.", "verbatim_quote": "Map1b knockdown does not affect the amount of regeneration per se, however it plays a role in the cytoskeleton organization in the new-formed branch.", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "PMID:35340202", "source_type": "pubmed", "title": "GIT1 Promotes Axonal Growth in an Inflammatory Environment by Promoting the Phosphorylation of MAP1B.", "claim_text": "Under inflammatory conditions mimicking the spinal cord injury microenvironment, GIT1 activates ERK-Nrf2 signalling to elevate total and phosphorylated MAP1B expression, promoting axonal outgrowth through transcriptional upregulation rather than altered phosphorylation stoichiometry.", "verbatim_quote": "GIT1 promoted the entry of Nrf2 into the nucleus by regulating the phosphorylation of ERK, thus promoting the transcription and expression of MAP1B. Although the level of phosphorylated MAP1B increased, the phosphorylation ratio did not increase. Therefore, GIT1 increased the levels of phosphorylated MAP1B mainly by promoting the expression of MAP1B. Finally, it promoted the growth of axons.", "verified": true, "circularity": null, "confidence": 0.9}, {"source_id": "OPENTARGETS:ADDON77_DOWNSTREAM_AND_ITGA3", "source_type": "open_targets", "title": "Open Targets v4 tractability comparison across remaining Add-on_77_GP members", "claim_text": "Open Targets v4 reports zero clinical drugs for seven programme members (ITGA3, CADM3, CDH2, GAP43, SERPINA3, MAP1B, and CLIC4), with only SERPINA3 displaying a medium-quality small-molecule pocket alongside cell-surface antibody localisation flags for ITGA3, CADM3, CDH2, SERPINA3, and CLIC4. Although TUBB2B lists 86 clinical drugs including COLCHICINE (Phase 4) and tubulin-directed antibody-drug conjugates (such as TISOTUMAB VEDOTIN and withdrawn BELANTAMAB MAFODOTIN), these agents act as non-selective microtubule poisons unsuitable for selective reactive-border glial modulation.", "verbatim_quote": "ITGA3 (ENSG00000005884), CADM3 (ENSG00000162706), CDH2 (ENSG00000170558), GAP43 (ENSG00000172020), SERPINA3 (ENSG00000196136, SM:Med-Quality Pocket), MAP1B (ENSG00000131711), CLIC4 (ENSG00000169504).", "verified": true, "circularity": null, "confidence": 0.82}]}, {"symbol": "CLIC4", "ensembl_id": "ENSG00000169504", "role": "self_de_novo_addon", "weight": 0.55, "provenance": "DE_NOVO_UNMASKED", "verdict": "REJECT", "reason": "Inherited REJECT verdict from parent programme adjudication; evaluate independently for targeted reformulation.", "claims": [{"source_id": "PMID:39595145", "source_type": "pubmed", "title": "CLIC4 Is a New Biomarker for Glioma Prognosis.", "claim_text": "In human central nervous system glioma cohorts, CLIC4 expression exhibits strong positive correlation with extracellular matrix remodelling genes including ITGB1 (r = 0.796, p < 0.001) and TNC (r = 0.782, p < 0.001) alongside mesenchymal and TGF-beta-associated transcripts, providing cross-pathology human glial evidence linking CLIC4 to the TNC-ITGB1 extracellular matrix axis.", "verbatim_quote": "The analysis revealed positive associations between CLIC4 and VIM (r = 0.762, p < 0.001), MMP1 (r = 0.406, p < 0.001), MMP9 (r = 0.516, p < 0.001), SNAI1 (r = 0.507, p < 0.001), SNAI2 (r = 0.495, p < 0.001), COL1A1 (r = 0.631, p < 0.001), COL3A1 (r = 0.631, p < 0.001), FN1 (0.720, p < 0.001), ITGB1 (r = 0.796, p < 0.001), LAMC1 (r = 0.743, p < 0.001), HAS2 (r = 0.666, p < 0.001), and TNC (r = 0.782, p < 0.001) (Figure 10).", "verified": true, "circularity": null, "confidence": 0.75}, {"source_id": "OPENTARGETS:ADDON77_DOWNSTREAM_AND_ITGA3", "source_type": "open_targets", "title": "Open Targets v4 tractability comparison across remaining Add-on_77_GP members", "claim_text": "Open Targets v4 reports zero clinical drugs for seven programme members (ITGA3, CADM3, CDH2, GAP43, SERPINA3, MAP1B, and CLIC4), with only SERPINA3 displaying a medium-quality small-molecule pocket alongside cell-surface antibody localisation flags for ITGA3, CADM3, CDH2, SERPINA3, and CLIC4. Although TUBB2B lists 86 clinical drugs including COLCHICINE (Phase 4) and tubulin-directed antibody-drug conjugates (such as TISOTUMAB VEDOTIN and withdrawn BELANTAMAB MAFODOTIN), these agents act as non-selective microtubule poisons unsuitable for selective reactive-border glial modulation.", "verbatim_quote": "ITGA3 (ENSG00000005884), CADM3 (ENSG00000162706), CDH2 (ENSG00000170558), GAP43 (ENSG00000172020), SERPINA3 (ENSG00000196136, SM:Med-Quality Pocket), MAP1B (ENSG00000131711), CLIC4 (ENSG00000169504).", "verified": true, "circularity": null, "confidence": 0.82}, {"source_id": "HPA:ENSG00000138448", "source_type": "hpa", "title": "Human Protein Atlas v25.1 Core Registry Record: ITGAV (ENSG00000138448 / UniProt P06756) and Membrane/Cytoskeletal Module Members", "claim_text": "Commercial-safe HPA v25.1 core annotates receptor ITGAV (ENSG00000138448) as an FDA approved drug target and Predicted membrane protein localised to Focal adhesion sites and Cytosol, whilst corroborating membrane and cytoskeletal compartment coherence across ITGA3 (Plasma membrane), CDH2 (Plasma membrane), CADM3 (Predicted membrane proteins), GAP43 (Plasma membrane), CLIC4 (Plasma membrane, Centrosome), TUBB2B (Microtubules), and MAP1B (Cytosol).", "verbatim_quote": "\"FDA approved drug targets\"", "verified": true, "circularity": null, "confidence": 0.85}]}];
+    let activeProv = "ALL";
+    let searchTerm = "";
+    let selectedSymbol = GENES.length ? GENES[0].symbol : null;
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function badgeHtml(label, fg, bg) {
+      return `<span class="badge" style="color:${fg};background:${bg};border:1px solid ${fg};">${label}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+
+    function renderDrawer(gene) {
+      const drawer = document.getElementById("gene-detail-drawer");
+      if (!gene) {
+        drawer.innerHTML = `<p class="reason">No gene selected.</p>`;
+        return;
+      }
+      const provBadge = gene.provenance === "DE_NOVO_UNMASKED"
+        ? badgeHtml("DE_NOVO_UNMASKED", "#1F2B34", "#E7EBEC")
+        : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+
+      const claimsHtml = gene.claims.map(c => `
+        <div class="evidence-card">
+          <div class="card-header">
+            <strong>${escapeHtml(c.title || c.source_id)}</strong>
+            ${badgeHtml(c.source_type.toUpperCase(), "#33454F", "#E4E8E7")}
+          </div>
+          <p class="small-note" style="margin-bottom:6px;">
+            <code>${escapeHtml(c.source_id)}</code> &nbsp;|&nbsp;
+            verified=<strong>${c.verified}</strong> &nbsp;|&nbsp;
+            confidence=${c.confidence}
+            ${c.circularity ? ` &nbsp;|&nbsp; ${badgeHtml(c.circularity, "#6B5A38", "#EFEBE1")}` : ""}
+          </p>
+          <p style="margin:4px 0;">${escapeHtml(c.claim_text)}</p>
+          <p class="quote-box">&ldquo;${escapeHtml(c.verbatim_quote)}&rdquo;</p>
+        </div>
+      `).join("");
+
+      drawer.innerHTML = `
+        <div class="card-header">
+          <h3>${escapeHtml(gene.symbol)} <code>${escapeHtml(gene.ensembl_id)}</code></h3>
+          ${provBadge}
+        </div>
+        <p class="small-note"><strong>Role:</strong> ${escapeHtml(gene.role)} &nbsp;|&nbsp; <strong>Decoder Weight:</strong> ${gene.weight}</p>
+        <p class="reason" style="margin-top:8px;">${escapeHtml(gene.reason)}</p>
+        <h4 style="margin-top:14px;">Verified Evidence &amp; Verbatim Quotes (${gene.claims.length})</h4>
+        ${claimsHtml || '<p class="small-note">No claims attached.</p>'}
+      `;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("gene-table-body");
+      const q = searchTerm.trim().toLowerCase();
+      const filtered = GENES.filter(g => {
+        if (activeProv !== "ALL" && g.provenance !== activeProv) return false;
+        if (!q) return true;
+        const hay = `${g.symbol} ${g.role} ${g.ensembl_id} ${g.claims.map(c => c.verbatim_quote + ' ' + c.source_id).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(g => {
+        const provBadge = g.provenance === "DE_NOVO_UNMASKED"
+          ? badgeHtml("DE_NOVO", "#1F2B34", "#E7EBEC")
+          : badgeHtml("PRIOR_MASKED", "#33454F", "#E4E8E7");
+        const vBadge = g.verdict === "PROMOTE"
+          ? badgeHtml("PROMOTE", "#1F2B34", "#E7EBEC")
+          : g.verdict === "REJECT"
+          ? badgeHtml("REJECT", "#6E382E", "#F0E6E3")
+          : badgeHtml("REVISE", "#6B5A38", "#EFEBE1");
+        const sel = g.symbol === selectedSymbol ? "selected" : "";
+        return `
+          <tr class="gene-row ${sel}" data-symbol="${escapeHtml(g.symbol)}">
+            <td><strong>${escapeHtml(g.symbol)}</strong><br><small>${escapeHtml(g.ensembl_id)}</small></td>
+            <td>${escapeHtml(g.role)}</td>
+            <td>${g.weight}</td>
+            <td>${provBadge}</td>
+            <td>${vBadge}</td>
+            <td>${g.claims.length} verified</td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr.gene-row").forEach(row => {
+        row.addEventListener("click", () => {
+          selectedSymbol = row.dataset.symbol;
+          renderTable();
+          renderDrawer(GENES.find(g => g.symbol === selectedSymbol));
+        });
+      });
+
+      const current = filtered.find(g => g.symbol === selectedSymbol) || filtered[0] || null;
+      if (current) selectedSymbol = current.symbol;
+      renderDrawer(current);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeProv = btn.dataset.prov;
+        renderTable();
+      });
+    });
+
+    document.getElementById("gene-search").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

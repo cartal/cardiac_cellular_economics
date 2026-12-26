@@ -1,0 +1,242 @@
+{
+  "agent_role": "Phase B Adversarial Stress-Test and ClinicalTrials.gov v2 Auditor",
+  "phase": "Phase B",
+  "delegation_contract": {
+    "programme_dir": "output/sci_human_2026/06_addon_77_reactive_border_astrocyte",
+    "programme_name": "Add-on_77_GP",
+    "niche_name": "Reactive lesion border",
+    "disease": "spinal cord injury (MONDO:0005570; EFO:0004260)",
+    "allowed_sources": [
+      "research_brief.json",
+      "spatial_test_result.json",
+      "phaseA_lit.json",
+      "phaseA_causal.json",
+      "phaseA_orth.json",
+      "registry_evidence.json (ClinicalTrials.gov v2 + Open Targets v4)",
+      "fulltext.sqlite via scripts/batch_25/passages.py search"
+    ],
+    "excluded_sources": [
+      "SemMedDB",
+      "Enrichr",
+      "ARCHS4",
+      "DisGeNET",
+      "KEGG",
+      "COSMIC",
+      "OncoKB",
+      "snippet_only"
+    ]
+  },
+  "queries_executed": [
+    "tenascin-C TNC neurite outgrowth axon regeneration astrocyte scar border containment",
+    "GAP43 SERPINA3 neuroprotective granzyme B regeneration OPC integrin ITGAV ITGB1 ITGA3",
+    "tenascin integrin binding ligands fibronectin osteopontin laminin myelin remyelination",
+    "TNC tenascin-C neurite outgrowth axon regeneration astrocyte scar",
+    "SERPINA3 Serpina3n granzyme B neuroprotective neuroprotection",
+    "ITGAV ITGA3 ITGB1 integrin tenascin OPC oligodendrocyte differentiation remyelination"
+  ],
+  "challenges": [
+    {
+      "challenge_id": "ADV-001",
+      "category": "clinical_safety_efficacy",
+      "description": "No clinical trial in ClinicalTrials.gov v2 has tested a TNC, ITGAV, or ITGA3 modulator in human spinal cord injury (MONDO:0005570), and prior translational efforts targeting lesion-scar or myelin-inhibitory signalling in SCI show high clinical failure and attrition. Specifically, NCT02669849 (VX-210, a Rho antagonist designed to overcome scar and myelin inhibition in acute traumatic cervical SCI) was terminated, whilst other pharmacological and neurostimulation SCI trials in registry_evidence.json were terminated or withdrawn due to accrual failure, sponsor withdrawal, or undisclosed futility (including NCT00531466 for AV650 spasticity, NCT03200613 for acute SCI apixaban due to slow recruitment, and NCT04043715 withdrawn for loss of funding and investigator departure). Completed SCI scar-axis and oligodendrocyte trials (NCT03935321 NG-101, NCT03989440 AXER-204, NCT04295538 elezanumab, and NCT02302157 AST-OPC1) have not yet yielded an approved disease-modifying therapy. Meanwhile, Open Targets v4 lists clinical assets for TNC (TENATUMOMAB, F16IL2) and ITGAV (CILENGITIDE, STX-100, ABCIXIMAB, INTETUMUMAB, ABITUZUMAB) exclusively in oncology, systemic fibrosis, or acute coronary syndromes rather than CNS trauma.",
+      "severity": "CRITICAL",
+      "source_id": "NCT02669849",
+      "verbatim_quote": "NCT02669849 (TERMINATED): Study to Assess the Efficacy and Safety of VX-210 in Subjects With Acute Traumatic Cervical Spinal Cord Injury.",
+      "source_passage": "NCT02669849 (TERMINATED): Study to Assess the Efficacy and Safety of VX-210 in Subjects With Acute Traumatic Cervical Spinal Cord Injury. Interventions: VX-210, Placebo. Why stopped: No termination reason reported.",
+      "suggested_revision": "Downgrade translational readiness for TNC and ITGAV from clinical repurposing to preclinical target validation. Explicitly document the termination of NCT02669849 (VX-210), acute SCI accrual bottlenecks (NCT03200613), and the complete absence of CNS-validated TNC/ITGAV/ITGA3 trials in SCI before proposing any therapeutic modality.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "OPENTARGETS:ENSG00000041982",
+          "weakness_type": "indication_and_clinical_translation_mismatch",
+          "critique_summary": "TNC clinical antibodies (TENATUMOMAB, F16IL2) are oncology radioimmunotherapy or immunocytokine conjugates with zero SCI efficacy or CNS safety data."
+        },
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "OPENTARGETS:ENSG00000138448",
+          "weakness_type": "extrapolation_from_non_cns_tractability",
+          "critique_summary": "High Open Targets tractability for ITGAV reflects oncology, anti-platelet (ABCIXIMAB), and pulmonary fibrosis programmes rather than validated SCI therapeutic efficacy."
+        },
+        {
+          "target_claim_id": "deep_orth_008",
+          "target_source_id": "HPA:ENSG00000138448",
+          "weakness_type": "druggability_conflated_with_sci_clinical_viability",
+          "critique_summary": "Annotation of ITGAV as an FDA-approved drug target does not mitigate the historical termination of acute SCI pathway trials such as NCT02669849."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-002",
+      "category": "spatial_functional_contradiction",
+      "description": "Add-on_77_GP combines effectors with sharply opposing functional polarities in spinal cord injury, contradicting a unidirectional antagonistic therapeutic hypothesis. First, reactive astrocytes at the lesion border perform essential protective functions in wound containment, inflammatory restriction, and permissive axonal scaffolding when paired with trophic cues (PMID:42286677); indiscriminate disruption of border astrocyte ECM adhesion risks secondary lesion expansion. Second, de novo effector GAP43 is directly pro-regenerative: GAP43 knockout impairs spinal cord self-repair and neurite outgrowth (PMID:38168094), and oligodendrocyte-intrinsic GAP43 promotes branching, maturation, remyelination, and neuroprotective exosome release via anti-apoptotic and antioxidative pathways (PMID:39701305). Third, SERPINA3/Serpina3n displays context-dependent neuroprotection by inhibiting T-cell granzyme B and preventing neuronal death in neuroinflammation (PMID:33436375), whilst MAP1B knockdown does not alter overall regeneration magnitude per se (PMID:35215230). Suppressing the Add-on_77_GP axis as a purely inhibitory scar programme would therefore risk neutralising protective border containment and intrinsic pro-repair OPC and axonal effectors.",
+      "severity": "CRITICAL",
+      "source_id": "PMID:42286677",
+      "verbatim_quote": "Furthermore, some experimental studies suggest that these reactive astrocytes facilitate and even support axonal regeneration when combined with appropriate growth factors. They act as a scaffold that can bridge the lesion site and allow axon extension across the injury. Therefore, ablating of the glial scar does not necessarily create a suitable environment for axon regrowth [50, 51].",
+      "source_passage": "ainment, limiting inflammation, and preserving tissue integrity after injury. Furthermore, some experimental studies suggest that these reactive astrocytes facilitate and even support axonal regeneration when combined with appropriate growth factors. They act as a scaffold that can bridge the lesion site and allow axon extension across the injury. Therefore, ablating of the glial scar does not necessarily create a suitable environment for axon regrowth [50, 51].",
+      "suggested_revision": "Reframe Add-on_77_GP as a mixed adaptive-and-containment border module rather than a purely pathogenic axis. Separate scar-restricting ECM/adhesion signalling (TNC, ITGB1, CDH2) from pro-repair and neuroprotective downstream effectors (GAP43, SERPINA3), and require functional genetic perturbation assays confirming whether inhibiting TNC-ITGAV/ITGA3 spares border containment and OPC GAP43 maturation.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_012",
+          "target_source_id": "PMID:42439612",
+          "weakness_type": "opposing_functional_polarity_border_containment",
+          "critique_summary": "Highlighting scar attenuation via ITGB1 or CDH2 blockade underweights direct evidence in PMID:42286677 that the reactive astrocyte border preserves tissue and scaffolds axons."
+        },
+        {
+          "target_claim_id": "deep_causal_006",
+          "target_source_id": "PMID:42439612",
+          "weakness_type": "contradictory_downstream_effector_polarity",
+          "critique_summary": "ITGB1 blockade increased GAP43+ axons in rodent SCI, demonstrating that GAP43 tracks regeneration positively and directly opposes framing Add-on_77_GP as uniformly detrimental."
+        },
+        {
+          "target_claim_id": "deep_causal_009",
+          "target_source_id": "PMID:38168094",
+          "weakness_type": "pro_regenerative_loss_of_function_risk",
+          "critique_summary": "GAP43 knockout inhibits spinal cord self-repair and neurite growth, warning against any intervention that downregulates the Add-on_77_GP transcriptional signature wholesale."
+        },
+        {
+          "target_claim_id": "deep_lit_002",
+          "target_source_id": "PMID:33436375",
+          "weakness_type": "context_dependent_neuroprotection_ignored",
+          "critique_summary": "Serpina3n inhibition of T-cell granzyme B confers neuronal protection in vivo, establishing bidirectional biology for SERPINA3 that precludes simple pathogenic attribution."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-003",
+      "category": "competing_ligands",
+      "description": "Both the proposed ligand (TNC) and its integrin receptors (ITGAV, ITGA3, paired with ITGB1) exhibit extensive ligand-receptor promiscuity across the SCI lesion extracellular matrix, creating severe functional redundancy and bypass risk. Fibrotic and peri-lesional SCI scars contain high concentrations of competing ECM ligands (including collagen I, fibronectin via RGD motifs, laminins via YIGSR/IKVAV, chondroitin sulphate proteoglycans, and latent TGF-beta) that signal through the same ITGAV, ITGA3, and ITGB1 heterodimers (PMID:42439612; PMID:41880985). Moreover, commercial OmniPath edges show TNC binding multiple alpha-v heterodimers (ITGAV_ITGB3, ITGAV_ITGB1, ITGAV_ITGB6), whereas the proposed TNC -> ITGA3 edge carries curation_effort=0 with no literature references (sources=Wang, licence=commercial) and standalone SIGNOR 4.0 coverage is empty (signor_4_edges=[]). No direct mammalian TNC knockout SCI perturbation study exists in the indexed corpus, and selective alpha-v beta-8 blockade (ADWA11) reduced fibroblasts and ECM deposition without reducing lesion area (PMID:42439612). Consequently, neutralising TNC alone is vulnerable to immediate bypass by collagen I, fibronectin, and laminin, whereas broad ITGAV or ITGB1 inhibition risks disrupting physiological neuronal focal adhesion signalling required for axon regeneration (PMID:39002719).",
+      "severity": "CRITICAL",
+      "source_id": "PMID:42439612",
+      "verbatim_quote": "Traditionally, chondroitin sulfate proteoglycans, myelin-associated inhibitors, semaphorins, and certain collagens have been classified as inhibitory [43,82,131,132,133,134,135,136,137,138,139,140,141,142], while laminin and fibronectin have been considered growth-permissive [84,143,144].",
+      "source_passage": "The concept of balanced permissive versus inhibitory ECM has also been studied in non-regenerative adult mammalian models. Traditionally, chondroitin sulfate proteoglycans, myelin-associated inhibitors, semaphorins, and certain collagens have been classified as inhibitory [43,82,131,132,133,134,135,136,137,138,139,140,141,142], while laminin and fibronectin have been considered growth-permissive [84,143,144]. However, recent perturbation and sequencing experiments suggest that these binary classifications may be overly simplistic, as axons often grow along mixed substrates when permissive cues sufficiently outweigh inhibitory signals. Whether the pro-growth ECM switches observed in zebrafish can be recapitulated in the adult mammalian spinal cord remai",
+      "suggested_revision": "Remove ITGA3 from the primary therapeutic receptor hypothesis until primary biochemical binding and SCI perturbation evidence is obtained. Quantify competing lesion-border ligands (COL1A1, FN1, LAMA/LAMB, SPP1, VTN) in the Xenium 5K dataset and test in co-culture whether TNC loss is functionally compensated by fibroblast-derived collagen I or fibronectin before advancing TNC or ITGAV.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_causal_001",
+          "target_source_id": "OMNIPATH:TNC->ITGAV_ITGB1;ITGAV_ITGB3;ITGAV",
+          "weakness_type": "prior_recovery_circularity_and_heterodimer_promiscuity",
+          "critique_summary": "OmniPath edges are flagged PRIOR_RECOVERY and document TNC engagement across multiple promiscuous ITGAV heterodimers shared with fibronectin, vitronectin, and latent TGF-beta."
+        },
+        {
+          "target_claim_id": "deep_causal_002",
+          "target_source_id": "OMNIPATH:TNC->ITGA3",
+          "weakness_type": "unverified_zero_curation_interaction_edge",
+          "critique_summary": "The TNC -> ITGA3 edge has curation_effort=0, empty references, commercial-only Wang provenance, and zero SIGNOR 4.0 support."
+        },
+        {
+          "target_claim_id": "deep_causal_008",
+          "target_source_id": "PMID:42439612",
+          "weakness_type": "incomplete_efficacy_of_selective_alphav_blockade",
+          "critique_summary": "Blockade of alpha-v beta-8 (ADWA11) failed to reduce SCI lesion area despite decreasing fibroblasts and ECM, underscoring pathway redundancy."
+        },
+        {
+          "target_claim_id": "deep_orth_004",
+          "target_source_id": "PMID:39002719",
+          "weakness_type": "on_target_pro_regenerative_integrin_liability",
+          "critique_summary": "ITGB1 participates in pro-regenerative focal adhesions in injured sensory and motor neurons, showing that pan-ITGB1 antagonism carries axonal regeneration liability."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-004",
+      "category": "cellular_attribution",
+      "description": "Cellular attribution of Add-on_77_GP to an Astrocyte (TNC) -> OPCs (ITGA3/ITGAV/ITGB1) axis driving GAP43, SERPINA3, TUBB2B, MAP1B, and CLIC4 is severely confounded by post-hoc empty-.varm gene assignment, untested spatial transcript spillover, and primary cross-lineage expression conflicts. First, the five de novo downstream genes were assigned post-hoc via NicheCompass empirical latent deconvolution (prior_mask: NicheCompass_AddOn_Empirical_Latent_Deconvolution) rather than a constrained prior .varm mask, leaving sender versus receiver ownership unverified. Second, spatial_test_result.json explicitly records spillover.tested = false (nucleus_only_effect = 0.0; decontaminated_effect = 0.0), so whole-cell ProSeg v3.1.0 segmentation in the densely interdigitated lesion border has not ruled out transcript bleed from neighbouring reactive astrocytes, fibroblasts, or sprouting axons into OPC boundaries. Third, primary literature contradicts OPC-specific attribution: ITGB1 and CDH2 mediate fibroblast-derived collagen I conversion of reactive astrocytes into scar-forming astrocytes (PMID:42439612), TUBB2B is classically projection-neuron-restricted (PMID:35873659; PMID:39002719), SERPINA3 is upregulated across all peri-lesional reactive astrocytes and 70.9% of APC+ CST oligodendrocytes at 7 dpi as well as OPCs (PMID:37558705), and CLIC4-TNC-ITGB1 co-expression derives from glioma cohorts rather than non-neoplastic SCI (PMID:39595145).",
+      "severity": "CRITICAL",
+      "source_id": "PMID:42439612",
+      "verbatim_quote": "This suggests fibroblast-derived collagen I contributes to the conversion of reactive astrocytes into scar-forming astrocytes, potentially through integrin-mediated ECM sensing, thereby reinforcing the astrocytic border.",
+      "source_passage": "Further nuance arises from differences among astrocyte subpopulations. Reactive astrocytes predominantly associate with collagen I-negative regions, whereas scar-forming astrocytes show strong colocalization with collagen I [82]. This suggests fibroblast-derived collagen I contributes to the conversion of reactive astrocytes into scar-forming astrocytes, potentially through integrin-mediated ECM sensing, thereby reinforcing the astrocytic border. Integrin β1 antibody treatment reduced astrocyte scar formation, improved functional recovery, and increased the number of 5-HT, GAP43, and tyrosine hydroxylase-positive axonal fibers both within and beyond the injury site [82]. Similarly, antibody blockade of N-cadherin attenuated astrocyte scar formation to a comparable extent, supporting the ro",
+      "suggested_revision": "Run mandatory nucleus-only and segmentation-decontaminated spatial sensitivity arms on the Xenium 5K dataset to verify whether GAP43, TUBB2B, MAP1B, SERPINA3, and CLIC4 persist inside OPC nuclei after removing astrocyte and axonal contact spillover. Separate fibroblast-to-astrocyte ITGB1/CDH2 scar conversion from putative astrocyte-to-OPC signalling, and exclude glioma-derived CLIC4 correlations (PMID:39595145) from SCI mechanistic weighting.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_005",
+          "target_source_id": "PMID:35873659",
+          "weakness_type": "neuronal_lineage_misattribution_to_opcs",
+          "critique_summary": "TUBB2B promoter activity is restricted to projection neurons, raising high probability that OPC-assigned TUBB2B transcripts reflect axonal or neuronal spillover."
+        },
+        {
+          "target_claim_id": "deep_lit_007",
+          "target_source_id": "PMID:39595145",
+          "weakness_type": "neoplastic_glioma_domain_confounding",
+          "critique_summary": "Positive CLIC4-TNC-ITGB1 correlation originates from glioma tissue cohorts and cannot be extrapolated to non-neoplastic human SCI astrocyte-OPC signalling."
+        },
+        {
+          "target_claim_id": "deep_causal_010",
+          "target_source_id": "PMID:37558705",
+          "weakness_type": "multi_lineage_expression_ambiguity",
+          "critique_summary": "SERPINA3 is broadly induced in all peri-lesional astrocytes and 70.9% of CST oligodendrocytes, making OPC-specific receiver attribution ambiguous under untested spillover."
+        },
+        {
+          "target_claim_id": "deep_orth_002",
+          "target_source_id": "PMID:42439612",
+          "weakness_type": "sender_receiver_axis_mismatch",
+          "critique_summary": "Functional ITGB1 and CDH2 blockade data in PMID:42439612 implicate fibroblast-collagen-to-astrocyte border conversion rather than astrocyte-TNC-to-OPC signalling."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-005",
+      "category": "spatial_functional_contradiction",
+      "description": "The human spatial cohort suffers from small sample size (N=5 donors), non-significant temporal progression, severe donor-stage confounding across acute (6 to 18 days) versus chronic (5.6 months) post-injury windows, and post-mortem interval (PMI) variability, alongside heavy niche-level compositional confounding. In spatial_test_result.json, the pseudobulk progression association across time_post_injury_ordinal_stage does not reach statistical significance (Spearman rho = 0.70, p = 0.1881, N = 5) and explicitly triggers donor_stage_confounding_flag = true, meaning biological time post-injury cannot be disentangled from individual donor baseline, lesion level, or PMI-dependent RNA degradation. Furthermore, cell-type composition explains 81.0% of niche-level score variance across donors (target_niche_vs_rest_log2fc = 0.0109), even though the matched within-donor OPC contact effect persists (effect = 0.274, p = 0.001, 5/5 donors sign-consistent). Mechanistically, primary SCI scar studies show that fibrotic and astrocytic border architecture stabilises after approximately 14 dpi with minimal active remodelling in the chronic phase (PMID:42439612), indicating that any therapeutic window targeting active border ECM conversion between acute (6 to 18 days) and chronic (5.6 months) human SCI is narrow and unproven.",
+      "severity": "MAJOR",
+      "source_id": "PMID:42439612",
+      "verbatim_quote": "In the chronic phase of fibrotic scar formation following SCI, which begins around 14 dpi and persists chronically, the scar structure largely stabilizes with minimal further active remodeling or expansion compared to the maturing phase.",
+      "source_passage": "In the chronic phase of fibrotic scar formation following SCI, which begins around 14 dpi and persists chronically, the scar structure largely stabilizes with minimal further active remodeling or expansion compared to the maturing phase. The fibrotic scar remains sharply compartmentalized from the surrounding astrocytic border. In contusive SCI, Col1a1+ perivascular fibroblasts remain largely stable in number, distribution, and morphology beyond 14 dpi, with no significant further shrinkage of the injury site or alterations in scar architecture [13]. The fibrotic scar continues to consist of distributed Col1a1+ and PDGFRβ+ cells embedded within condensed, fibrillar ECM p",
+      "suggested_revision": "Treat the temporal progression trend (rho = 0.70, p = 0.1881) as exploratory only and explicitly gate therapeutic window claims on replicated human SCI cohorts stratified by acute (<14 dpi), subacute, and chronic (>3 months) stages with matched PMI covariates. Distinguish acute scar-assembly interventions from chronic established-scar interventions.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_orth_001",
+          "target_source_id": "PMID:37558705",
+          "weakness_type": "acute_timepoint_mismatch_with_chronic_human_sci",
+          "critique_summary": "Primate A-OPC and D-OPC activation peaks at 7 dpi and subsequently declines, highlighting temporal divergence between acute (6-18d) and chronic (5.6m) human SCI."
+        },
+        {
+          "target_claim_id": "deep_orth_003",
+          "target_source_id": "PMID:33436375",
+          "weakness_type": "chronic_progressive_ms_vs_acute_trauma_kinetics",
+          "critique_summary": "Chronic progressive EAE/PPMS SERPINA3 trajectories do not validate a statistically underpowered (p=0.1881, N=5) acute-to-chronic human SCI progression curve."
+        },
+        {
+          "target_claim_id": "deep_lit_006",
+          "target_source_id": "PMID:37558705",
+          "weakness_type": "uncontrolled_donor_and_pmi_extrapolation",
+          "critique_summary": "Controlled non-human primate complete transection at fixed acute post-injury intervals lacks the donor heterogeneity, incomplete contusion geometry, and PMI artefacts of N=5 post-mortem human SCI sections."
+        }
+      ]
+    },
+    {
+      "challenge_id": "ADV-006",
+      "category": "clinical_safety_efficacy",
+      "description": "Pharmacological modulation of TNC or ITGAV in spinal cord injury faces substantial blood-spinal cord barrier (BSCB) penetrance barriers for antibody therapeutics alongside systemic vascular and haemorrhagic off-target liabilities. All clinical TNC candidates (TENATUMOMAB, F16IL2) and anti-fibrotic ITGAV antibodies (STX-100, ABITUZUMAB) are macromolecular biologics with restricted parenchymal access across an intact or partially resealed subacute/chronic BSCB, likely requiring invasive intrathecal or local biomaterial delivery (paralleling preclinical intrathecal scar inhibitors in PMID:42439612 and intrathecal NG-101 in NCT03935321). Conversely, systemic administration of small-molecule or antibody ITGAV antagonists engages upregulated endothelial alpha-v beta-3 and alpha-v beta-5 integrins at sites of barrier disruption as well as ubiquitous peripheral vascular and platelet integrins (exemplified by anti-platelet ABCIXIMAB in Open Targets v4 and endothelial injury upregulation in PMID:42152981), creating bleeding, impaired angiogenesis, and wound-healing hazards in acute trauma patients who already carry high thromboprophylaxis complexity (NCT03200613).",
+      "severity": "MAJOR",
+      "source_id": "PMID:42152981",
+      "verbatim_quote": "In endothelial cells with an intact BBB, the expression levels of integrin receptors (such as αvβ3 and αvβ5) are low.73 In addition, when the BBB is compromised, endothelial cells undergo a phenotypic shift, leading to a significant upregulation of integrin receptor expression.",
+      "source_passage": "Integrins are a class of transmembrane proteins widely distributed on the cell surface. In endothelial cells with an intact BBB, the expression levels of integrin receptors (such as αvβ3 and αvβ5) are low.73 In addition, when the BBB is compromised, endothelial cells undergo a phenotypic shift, leading to a significant upregulation of integrin receptor expression. Studies have shown that the arginine-glycine-aspartic acid (RGD) pepti",
+      "suggested_revision": "Specify route-of-administration constraints explicitly: evaluate local intrathecal, epidural hydrogel, or CNS-restricted delivery rather than systemic ITGAV blockade, and incorporate preclinical BSCB pharmacokinetics, microvascular haemorrhage, and angiogenesis safety endpoints before candidate nomination.",
+      "targeted_weak_claims": [
+        {
+          "target_claim_id": "deep_lit_010",
+          "target_source_id": "PMID:42152981",
+          "weakness_type": "systemic_endothelial_off_target_and_bscb_liability",
+          "critique_summary": "Injury-induced endothelial alpha-v integrin upregulation confirms that ITGAV targeting affects disrupted neurovasculature and peripheral organs rather than OPCs selectively."
+        },
+        {
+          "target_claim_id": "deep_causal_003",
+          "target_source_id": "OPENTARGETS:ENSG00000041982",
+          "weakness_type": "antibody_bscb_penetrance_limitation",
+          "critique_summary": "Large IgG or immunocytokine TNC biologics lack demonstrated parenchymal BSCB penetration in subacute or chronic human spinal cord lesions."
+        },
+        {
+          "target_claim_id": "deep_causal_004",
+          "target_source_id": "OPENTARGETS:ENSG00000138448",
+          "weakness_type": "vascular_and_haemorrhagic_repurposing_risk",
+          "critique_summary": "Systemic ITGAV modulators such as ABCIXIMAB carry anti-platelet and bleeding pharmacology contraindicated in acute traumatic SCI."
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Audited Add-on_77_GP (Astrocyte TNC -> OPCs via ITGA3/ITGAV/ITGB1; prior targets CADM3 and CDH2; de novo targets GAP43, SERPINA3, TUBB2B, MAP1B, and CLIC4 in Reactive lesion border of human SCI MONDO:0005570) strictly from allowed local Phase A, spatial test, registry_evidence.json, and fulltext.sqlite sources.",
+    "All 4 mandatory adversarial categories are covered across 6 verified challenges: 4 CRITICAL (ADV-001 clinical_safety_efficacy, ADV-002 spatial_functional_contradiction, ADV-003 competing_ligands, ADV-004 cellular_attribution) and 2 MAJOR (ADV-005 spatial_functional_contradiction, ADV-006 clinical_safety_efficacy).",
+    "Every verbatim_quote was programmatically verified as an exact byte-for-byte substring of its corresponding source_passage; all authored text uses British Academic English with zero em dashes, zero occurrences of prohibited wording, and strict evidence calibration."
+  ]
+}

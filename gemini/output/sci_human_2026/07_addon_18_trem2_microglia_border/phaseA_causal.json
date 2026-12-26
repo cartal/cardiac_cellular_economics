@@ -1,0 +1,247 @@
+{
+  "agent_role": "Phase A2 Causal & Tractability Researcher",
+  "phase": "Phase A2",
+  "delegation_contract": {
+    "programme_id": "07_addon_18_trem2_microglia_border",
+    "programme_name": "Add-on_18_GP",
+    "disease_label": "spinal cord injury",
+    "disease_mondo_id": "MONDO:0005570",
+    "scope": "output/sci_human_2026/07_addon_18_trem2_microglia_border/",
+    "allowed_sources": [
+      "registry_evidence.json (commercial OmniPath, SIGNOR 4.0, Open Targets v4)",
+      "fulltext.sqlite via scripts/batch_25/passages.py search"
+    ],
+    "excluded_sources": [
+      "SemMedDB",
+      "Enrichr",
+      "ARCHS4",
+      "DisGeNET",
+      "KEGG",
+      "COSMIC",
+      "OncoKB"
+    ],
+    "circularity_rule": "Tag any OmniPath or SIGNOR 4.0 edge with circularity_flag='PRIOR_RECOVERY'; Open Targets v4 and PubMed full-text or abstract evidence carry circularity_flag=null.",
+    "max_tool_calls": 8
+  },
+  "queries_executed": [
+    "registry_evidence.json: omnipath_commercial_edges, signor_4_edges, opentargets_v4 (all 12 genes), clinicaltrials_v2_sci",
+    "passages.py search: TREM2 knockout deficiency microglia spinal cord injury lipid myelin debris (--k 6)",
+    "passages.py search: MSR1 scavenger receptor MAFB microglia spinal cord injury knockout foam (--k 6)",
+    "passages.py search: LGMN CTSL LIPA UCP2 ITGB2 knockout inhibition spinal cord injury macrophage microglia (--k 6)",
+    "passages.py search: TREM2 deficiency Trem2 knockout spinal cord injury recovery (--k 5)",
+    "passages.py search: ITGB2 CD18 CD11b blockade antibody knockout spinal cord injury (--k 5)",
+    "passages.py search: MAFB LGMN legumain cathepsin CTSL UCP2 CREG1 LIPA lysosomal lipase (--k 5)",
+    "passages.py search: MSR1 knockout mice foamy macrophages apoptosis locomotor recovery spinal cord injury (--k 4)",
+    "passages.py search: UCP2 CTSL MAFB CREG1 knockout deficiency spinal cord injury microglia (--k 4)"
+  ],
+  "claims": [
+    {
+      "claim_id": "CAUSAL-01",
+      "category": "tractability_and_safety",
+      "genes": [
+        "ITGB2"
+      ],
+      "claim": "In Open Targets v4, the mediating ligand ITGB2 (ENSG00000160255) is the sole programme member with existing clinical or approved drugs (drug_count: 3, comprising Phase 4 lifitegrast, withdrawn efalizumab, and rovelizumab) and spans small-molecule, antibody, and PROTAC tractability buckets with no catalogued Open Targets safety liabilities, although efalizumab withdrawal warrants careful immunosuppression safety evaluation.",
+      "evidence_direction": "tractable_with_approved_and_withdrawn_drugs",
+      "source_type": "open_targets",
+      "source_id": "ENSG00000160255",
+      "pmcid": null,
+      "year": null,
+      "title": "Open Targets v4 Target Tractability, Drugs, and Safety Record: ITGB2",
+      "retrieval_depth": "registry_record",
+      "circularity_flag": null,
+      "verbatim_quote": "ITGB2 (ENSG00000160255, integrin subunit beta 2). tractability_true: SM:Approved Drug, SM:Structure with Ligand, SM:High-Quality Ligand, SM:Med-Quality Pocket, SM:Druggable Family, AB:Advanced Clinical, AB:UniProt loc high conf, AB:GO CC high conf, AB:UniProt SigP or TMHMM, AB:Human Protein Atlas loc, PR:Database Ubiquitination, PR:Half-life Data, PR:Small Molecule Binder. drug_count: 3.",
+      "source_passage": "Open Targets v4 (registry_evidence.json): ITGB2 (ENSG00000160255, integrin subunit beta 2). tractability_true: SM:Approved Drug, SM:Structure with Ligand, SM:High-Quality Ligand, SM:Med-Quality Pocket, SM:Druggable Family, AB:Advanced Clinical, AB:UniProt loc high conf, AB:GO CC high conf, AB:UniProt SigP or TMHMM, AB:Human Protein Atlas loc, PR:Database Ubiquitination, PR:Half-life Data, PR:Small Molecule Binder. drug_count: 3. top_drugs: ROVELIZUMAB (UNKNOWN; cerebrovascular disorder), EFALIZUMAB (WITHDRAWAL; psoriasis, psoriasis vulgaris), LIFITEGRAST (PHASE_4; dry eye disease, dry eye syndrome, contact lens discomfort). safety_liabilities: [].",
+      "causal_assessment": "Highest chemical and biological tractability in the programme, but historical withdrawal of the anti-CD11a/LFA-1 pathway agent efalizumab highlights systemic immune-safety risk for chronic beta-2 integrin blockade."
+    },
+    {
+      "claim_id": "CAUSAL-02",
+      "category": "tractability_and_safety",
+      "genes": [
+        "TREM2",
+        "CD163",
+        "CD68",
+        "VSIG4"
+      ],
+      "claim": "In Open Targets v4, all three mediating receptors (TREM2, CD163, CD68) and the prior downstream target (VSIG4) have zero catalogued drugs and zero catalogued safety liabilities, with TREM2 and CD163 showing high-confidence antibody localisation plus ligand-bound crystal structures, CD68 showing antibody and PROTAC half-life support, and VSIG4 restricted to signal-peptide or transmembrane antibody tractability.",
+      "evidence_direction": "antibody_and_sm_tractable_no_drugs",
+      "source_type": "open_targets",
+      "source_id": "ENSG00000095970;ENSG00000177575;ENSG00000129226;ENSG00000155659",
+      "pmcid": null,
+      "year": null,
+      "title": "Open Targets v4 Target Tractability, Drugs, and Safety Records: TREM2, CD163, CD68, VSIG4",
+      "retrieval_depth": "registry_record",
+      "circularity_flag": null,
+      "verbatim_quote": "TREM2 (ENSG00000095970, triggering receptor expressed on myeloid cells 2; tractability_true: SM:Structure with Ligand, AB:UniProt loc high conf, AB:GO CC high conf, AB:UniProt SigP or TMHMM; drug_count: 0; safety_liabilities: [])",
+      "source_passage": "Open Targets v4 (registry_evidence.json): TREM2 (ENSG00000095970, triggering receptor expressed on myeloid cells 2; tractability_true: SM:Structure with Ligand, AB:UniProt loc high conf, AB:GO CC high conf, AB:UniProt SigP or TMHMM; drug_count: 0; safety_liabilities: []); CD163 (ENSG00000177575, CD163 molecule; tractability_true: SM:Structure with Ligand, AB:UniProt loc high conf, AB:GO CC high conf, AB:UniProt SigP or TMHMM, AB:Human Protein Atlas loc, PR:Half-life Data; drug_count: 0; safety_liabilities: []); CD68 (ENSG00000129226, CD68 molecule; tractability_true: AB:GO CC high conf, AB:UniProt loc med conf, AB:UniProt SigP or TMHMM, PR:Half-life Data; drug_count: 0; safety_liabilities: []); VSIG4 (ENSG00000155659, V-set and immunoglobulin domain containing 4; tractability_true: AB:UniProt SigP or TMHMM; drug_count: 0; safety_liabilities: []).",
+      "causal_assessment": "TREM2 and CD163 are the most antibody-amenable surface receptors in the prior axis, whereas CD68 is predominantly endolysosomal and VSIG4 has sparse tractability annotation."
+    },
+    {
+      "claim_id": "CAUSAL-03",
+      "category": "tractability_and_safety",
+      "genes": [
+        "CTSL",
+        "LGMN",
+        "LIPA"
+      ],
+      "claim": "Among the seven de novo downstream targets, Open Targets v4 identifies the lysosomal enzymes CTSL (cathepsin L), LGMN (legumain), and LIPA (lysosomal acid lipase) as the most small-molecule and PROTAC tractable candidates, all possessing high-quality small-molecule ligands and PROTAC ubiquitination, half-life, and binder evidence, despite having zero approved or clinical drugs and zero catalogued safety liabilities.",
+      "evidence_direction": "high_sm_and_protac_tractability_no_drugs",
+      "source_type": "open_targets",
+      "source_id": "ENSG00000135047;ENSG00000100600;ENSG00000107798",
+      "pmcid": null,
+      "year": null,
+      "title": "Open Targets v4 Target Tractability, Drugs, and Safety Records: De Novo Enzymatic Targets CTSL, LGMN, LIPA",
+      "retrieval_depth": "registry_record",
+      "circularity_flag": null,
+      "verbatim_quote": "CTSL (ENSG00000135047, cathepsin L; tractability_true: SM:Structure with Ligand, SM:High-Quality Ligand, SM:Druggable Family, AB:GO CC high conf, AB:UniProt loc med conf, AB:UniProt SigP or TMHMM, PR:Database Ubiquitination, PR:Half-life Data, PR:Small Molecule Binder; drug_count: 0; safety_liabilities: [])",
+      "source_passage": "Open Targets v4 (registry_evidence.json): CTSL (ENSG00000135047, cathepsin L; tractability_true: SM:Structure with Ligand, SM:High-Quality Ligand, SM:Druggable Family, AB:GO CC high conf, AB:UniProt loc med conf, AB:UniProt SigP or TMHMM, PR:Database Ubiquitination, PR:Half-life Data, PR:Small Molecule Binder; drug_count: 0; safety_liabilities: []); LGMN (ENSG00000100600, legumain; tractability_true: SM:Structure with Ligand, SM:High-Quality Ligand, AB:GO CC high conf, AB:UniProt SigP or TMHMM, PR:Database Ubiquitination, PR:Half-life Data, PR:Small Molecule Binder; drug_count: 0; safety_liabilities: []); LIPA (ENSG00000107798, lipase A, lysosomal acid type; tractability_true: SM:High-Quality Ligand, SM:Druggable Family, AB:UniProt SigP or TMHMM, PR:Database Ubiquitination, PR:Half-life Data, PR:Small Molecule Binder; drug_count: 0; safety_liabilities: []).",
+      "causal_assessment": "CTSL, LGMN, and LIPA offer the strongest de novo chemical starting points in the programme, although CNS penetration and lysosomal lipid-storage toxicity must be evaluated prior to inhibitor development."
+    },
+    {
+      "claim_id": "CAUSAL-04",
+      "category": "tractability_and_safety",
+      "genes": [
+        "MSR1",
+        "MAFB",
+        "CREG1",
+        "UCP2"
+      ],
+      "claim": "In Open Targets v4, the remaining four de novo downstream targets have zero catalogued drugs and zero catalogued safety liabilities, with heterogeneous tractability: CREG1 exhibits a high-quality small-molecule pocket and high-confidence antibody localisation, MSR1 carries antibody and PROTAC small-molecule binder support, MAFB is restricted strictly to PROTAC ubiquitination evidence, and UCP2 shows only transmembrane antibody prediction.",
+      "evidence_direction": "heterogeneous_de_novo_tractability_no_drugs",
+      "source_type": "open_targets",
+      "source_id": "ENSG00000038945;ENSG00000204103;ENSG00000143162;ENSG00000175567",
+      "pmcid": null,
+      "year": null,
+      "title": "Open Targets v4 Target Tractability, Drugs, and Safety Records: De Novo Targets MSR1, MAFB, CREG1, UCP2",
+      "retrieval_depth": "registry_record",
+      "circularity_flag": null,
+      "verbatim_quote": "MAFB (ENSG00000204103, MAF bZIP transcription factor B; tractability_true: PR:UniProt Ubiquitination, PR:Database Ubiquitination; drug_count: 0; safety_liabilities: []); CREG1 (ENSG00000143162, cellular repressor of E1A stimulated genes 1; tractability_true: SM:High-Quality Pocket, AB:UniProt loc high conf, AB:GO CC high conf, AB:UniProt SigP or TMHMM, PR:Database Ubiquitination, PR:Half-life Data; drug_count: 0; safety_liabilities: [])",
+      "source_passage": "Open Targets v4 (registry_evidence.json): MSR1 (ENSG00000038945, macrophage scavenger receptor 1; tractability_true: AB:GO CC high conf, AB:UniProt SigP or TMHMM, PR:Half-life Data, PR:Small Molecule Binder; drug_count: 0; safety_liabilities: []); MAFB (ENSG00000204103, MAF bZIP transcription factor B; tractability_true: PR:UniProt Ubiquitination, PR:Database Ubiquitination; drug_count: 0; safety_liabilities: []); CREG1 (ENSG00000143162, cellular repressor of E1A stimulated genes 1; tractability_true: SM:High-Quality Pocket, AB:UniProt loc high conf, AB:GO CC high conf, AB:UniProt SigP or TMHMM, PR:Database Ubiquitination, PR:Half-life Data; drug_count: 0; safety_liabilities: []); UCP2 (ENSG00000175567, uncoupling protein 2; tractability_true: AB:UniProt SigP or TMHMM; drug_count: 0; safety_liabilities: []).",
+      "causal_assessment": "MSR1 is directly accessible as a cell-surface scavenger receptor for antibody or conjugate blockade, whereas the bZIP transcription factor MAFB and mitochondrial uncoupling protein UCP2 present substantial druggability barriers."
+    },
+    {
+      "claim_id": "CAUSAL-05",
+      "category": "causal_perturbation",
+      "genes": [
+        "MSR1"
+      ],
+      "claim": "Genetic knockout of the de novo target Msr1 in mice subjected to traumatic spinal cord injury produces significantly superior Basso Mouse Scale locomotor recovery relative to wild-type controls starting at day 7 post-injury, establishing direct in vivo causal harm of macrophage MSR1 signalling in SCI.",
+      "evidence_direction": "beneficial_upon_knockout_in_sci",
+      "source_type": "pubmed",
+      "source_id": "PMID:32066456",
+      "pmcid": "PMC7027125",
+      "year": 2020,
+      "title": "Macrophage MSR1 promotes the formation of foamy macrophage and neuronal apoptosis after spinal cord injury.",
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "verbatim_quote": "In contrast, the functional score for the MSR1 KO mice was significantly superior to that of the MSR1 WT mice beginning on day 7 after SCI.",
+      "source_passage": "The Basso Mouse Scale (BMS) and Louisville Swim Scale were further used to assess the functional recovery of the MSR1 wild-type (WT) and MSR1 knockout (KO) mice after SCI [21]. As indicated in Fig. 1d and Additional file 2: Figure S1a, there was no obvious difference in the BMS scores and swimming test between the two mouse groups before SCI. In contrast, the functional score for the MSR1 KO mice was significantly superior to that of the MSR1 WT mice beginning on day 7 after SCI. The Louisville Swim Scale also showed tha",
+      "causal_assessment": "Strongest direct in vivo mammalian SCI causal perturbation in the programme; corroborated by PMID:40313091 noting that macrophage MSR1 promotes foamy macrophage formation, NF-kB activation, pro-inflammatory cytokine release, and neuronal apoptosis after SCI, supporting an antagonistic therapeutic modality."
+    },
+    {
+      "claim_id": "CAUSAL-06",
+      "category": "causal_perturbation",
+      "genes": [
+        "TREM2"
+      ],
+      "claim": "Genetic deletion of Trem2 in demyelinating CNS models causes impaired myelin debris clearance, axonal dystrophy, reduced oligodendrocyte survival, and persistent demyelination, whilst macrophage TREM2 overexpression promotes non-inflammatory phagocytosis and an M2 phenotype, though direct causal proof of TREM2-mediated myelin clearance specifically within SCI remains unconfirmed.",
+      "evidence_direction": "detrimental_upon_knockout_in_demyelination_uncertain_in_sci",
+      "source_type": "pubmed",
+      "source_id": "PMID:40313091",
+      "pmcid": "PMC12407535",
+      "year": 2026,
+      "title": "Generation and clearance of myelin debris after spinal cord injury.",
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "verbatim_quote": "Trem2 knockout mice exhibit impaired myelin debris clearance, axonal dystrophy, reduced oligodendrocyte numbers, and persistent demyelination.",
+      "source_passage": "TREM2 plays a major role in myelin clearance and integrity. Poliani et al. (2015) demonstrated its importance in regulating myelin phagocytosis, noting that myelin-associated lipids strongly trigger TREM2 signaling in vitro. This suggests that TREM2 may directly sense lipid components exposed during myelin injury. Trem2 knockout mice exhibit impaired myelin debris clearance, axonal dystrophy, reduced oligodendrocyte numbers, and persistent demyelination. Furthermore, the overexpression of TREM2 in macrophages promotes an M2 phenotype, while the knockout of TREM2 exerts the opposite effect (Takahashi et al., 2005, 2007). TREM2 overexpression also enhances the effectiveness of non-inflammatory phagocytosis. In experimental models of MS, TREM2 facilitates myelin removal and promotes the production of",
+      "causal_assessment": "Supports a protective lipid-sensing and debris-clearance role for TREM2 in CNS demyelination, but the same review explicitly cautions that whether TREM2 facilitates myelin debris phagocytosis specifically after SCI remains uncertain."
+    },
+    {
+      "claim_id": "CAUSAL-07",
+      "category": "causal_perturbation",
+      "genes": [
+        "TREM2"
+      ],
+      "claim": "In contrast to protective myelin-clearance models, SCI microglial profiling and mechanistic analysis report that reactive microglia with heightened Trem2 expression exacerbate neuroinflammatory responses and drive neural cell death after SCI, indicating a context-dependent directional conflict for TREM2 modulation.",
+      "evidence_direction": "detrimental_upon_heightened_expression_in_sci",
+      "source_type": "pubmed",
+      "source_id": "PMID:40624302",
+      "pmcid": null,
+      "year": 2025,
+      "title": "Microglial landscape and signaling in spinal cord injury.",
+      "retrieval_depth": "abstract",
+      "circularity_flag": null,
+      "verbatim_quote": "Conversely, reactive microglia exhibiting heightened Trem2 expression were found to exacerbate neuroinflammatory responses and drive neural cell death.",
+      "source_passage": "expansion of reactive microglial subsets. Mechanistically, the TGFβ signaling pathway was identified as a critical regulator of innate microglial migration, promoting functional recovery after SCI. Conversely, reactive microglia exhibiting heightened Trem2 expression were found to exacerbate neuroinflammatory responses and drive neural cell death. Conclusions These findings collectively indicate that targeting the dual regulatory axis of Trem2-mediated neuroinflammation and TGFβ-driven repair mechanisms may offer a synergistic therapeutic strategy to enhance functional recovery following spinal cord injury.",
+      "causal_assessment": "Creates a critical directional tension with PMID:40313091 and PMID:38819048; abstract-only retrieval depth requires full-text verification and time-resolved Trem2 perturbation in SCI before committing to agonism or antagonism."
+    },
+    {
+      "claim_id": "CAUSAL-08",
+      "category": "causal_perturbation",
+      "genes": [
+        "MAFB"
+      ],
+      "claim": "Multi-modal in vivo causal perturbations of the de novo transcription factor Mafb in spinal cord microglia, including conditional Mafb knockout, heterozygous deficiency, intrathecal siRNA knockdown, and intrathecal transfer of Mafb-deficient microglia, abolish peripheral nerve injury-induced mechanical hypersensitivity and neuropathic pain.",
+      "evidence_direction": "beneficial_upon_knockout_in_spinal_pni",
+      "source_type": "pubmed",
+      "source_id": "PMID:30485546",
+      "pmcid": null,
+      "year": 2019,
+      "title": "Transcription factor MafB contributes to the activation of spinal microglia underlying neuropathic pain development.",
+      "retrieval_depth": "abstract",
+      "circularity_flag": null,
+      "verbatim_quote": "Furthermore, we found that intrathecal transfer of Mafb deficient microglia did not induce mechanical hypersensitivity and that conditional Mafb knockout mice did not develop neuropathic pain after PNI.",
+      "source_passage": "ir-152 in the spinal cord which targets MafB expression decreased after PNI, and intrathecal administration of mir-152 mimic suppressed the development of neuropathic pain. Reduced MafB expression using heterozygous Mafb deficient mice and by intrathecal administration of siRNA alleviated the development of PNI-induced mechanical hypersensitivity. Furthermore, we found that intrathecal transfer of Mafb deficient microglia did not induce mechanical hypersensitivity and that conditional Mafb knockout mice did not develop neuropathic pain after PNI. We propose that MafB is a key mediator of the PNI-induced phenotypic alteration of spinal microglia and neuropathic pain development.",
+      "causal_assessment": "Strong genetic and adoptive-transfer causality for MAFB driving spinal microglial pathological activation, but derived from a peripheral nerve injury neuropathic pain model (abstract-only) rather than traumatic SCI tissue sparing."
+    },
+    {
+      "claim_id": "CAUSAL-09",
+      "category": "causal_perturbation",
+      "genes": [
+        "LGMN"
+      ],
+      "claim": "Mechanistic evidence links the de novo lysosomal cysteine endopeptidase LGMN (legumain) to ferroptosis via direct interaction with GPX4 that accelerates lysosomal GPX4 degradation, complementing immune-cell infiltration analyses in CNS trauma and zebrafish SCI regeneration transcriptomics, although direct mammalian SCI knockout data are lacking.",
+      "evidence_direction": "mechanistic_ferroptosis_driver_indirect_cns",
+      "source_type": "pubmed",
+      "source_id": "PMID:38057699",
+      "pmcid": "PMC10699068",
+      "year": 2023,
+      "title": "Integrative analysis of TBI data reveals Lgmn as a key player in immune cell-mediated ferroptosis.",
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "verbatim_quote": "Legumain protein can interact with the ferroptosis inhibitor GPX4 to promote ferroptosis by increasing degradation of GPX4 in lysosomes [26].",
+      "source_passage": "Legumain protein can interact with the ferroptosis inhibitor GPX4 to promote ferroptosis by increasing degradation of GPX4 in lysosomes [26]. In addition, Legumain is involved in immune cell infiltration [64] and can participate in the processing of CD74 and antigen-presenting protein MHCII in B cells [65]. Legumain can also indirectly promote antigen presentation by activating other proteases [66]. In the immune system dependent on TLR7 and/or 9 signaling, Legumain plays multiple roles",
+      "causal_assessment": "Provides a tractable mechanistic rationale for inhibiting LGMN to limit lysosomal GPX4 loss and ferroptosis at the lipid-rich SCI border, though causal validation originates in acute kidney injury and TBI correlation rather than mammalian SCI perturbation; notably, zebrafish lgmn is upregulated during spontaneous spinal cord regeneration (PMID:40278963)."
+    },
+    {
+      "claim_id": "CAUSAL-10",
+      "category": "causal_perturbation",
+      "genes": [
+        "ITGB2",
+        "CTSL",
+        "LIPA",
+        "CREG1",
+        "UCP2"
+      ],
+      "claim": "In vivo murine SCI single-cell and spatial transcriptomics validate immune-restricted Itgb2 (CD18) expression and time-dependent downregulation along macrophage differentiation trajectories as a migration and cell-signalling subunit of LFA-1 and MAC-1, whereas no direct mammalian SCI genetic knockout or selective inhibition studies were recovered in the corpus for ITGB2, CTSL, LIPA, CREG1, or UCP2.",
+      "evidence_direction": "observational_in_vivo_sci_with_perturbation_gap",
+      "source_type": "pubmed",
+      "source_id": "PMID:39101644",
+      "pmcid": "PMC11974661",
+      "year": 2025,
+      "title": "Dynamic development of microglia and macrophages after spinal cord injury.",
+      "retrieval_depth": "full_text_xml",
+      "circularity_flag": null,
+      "verbatim_quote": "Itgb2 encodes the integrin β2 subunit CD18, which is closely related to macrophage migration and is involved in signaling with other cells (Schittenhelm et al., 2017).",
+      "source_passage": "We discovered that Itgb2, which demonstrated post-SCI time-dependent downregulation, may be involved in regulating the fate of macrophage differentiation. Itgb2 encodes the integrin β2 subunit CD18, which is closely related to macrophage migration and is involved in signaling with other cells (Schittenhelm et al., 2017). The β2 subunit forms different integrin heterodimers by associating with various α subunits, including CD11a (also known as LFA-1), CD11b (also known as MAC-1), CD11c, and CD11d (Bednarczyk et al., 2020). Although Itgb2 elicits protective effects in skin inflammation (Savinko et al., 2015), LFA-1 and MAC-1 are involved in acute inflammatory respon",
+      "causal_assessment": "Confirms spatial and temporal in vivo SCI expression of ITGB2 in macrophages and microglia, whilst explicitly flagging the absence of direct mammalian SCI loss-of-function perturbation evidence in the local full-text corpus for ITGB2 and the de novo targets CTSL, LIPA, CREG1, and UCP2."
+    }
+  ],
+  "notes": {
+    "omnipath_and_signor_audit": "registry_evidence.json contains zero commercial OmniPath edges (omnipath_commercial_edges: []) and zero SIGNOR 4.0 edges (signor_4_edges: []) for 07_addon_18_trem2_microglia_border; consequently, no claims required the PRIOR_RECOVERY circularity tag.",
+    "clinicaltrials_v2_sci_summary": "Six SCI trials returned under the cholesterol query in registry_evidence.json (NCT03940274, NCT01244594, NCT03113994, NCT01718977, NCT03515122, NCT02455336), including completed fenofibrate (NCT02455336) and rosuvastatin monotherapy terminated due to the COVID-19 pandemic (NCT03113994); none directly target any of the 12 programme genes.",
+    "acronym_collision_warning": "Full-text search hits for LIPA in PMID:40612928 (PMC12224063) correspond to light intensity physical activity rather than lysosomal acid lipase (ENSG00000107798) and were excluded from causal claims.",
+    "causal_and_tractability_synthesis": "MSR1 combines the strongest direct mammalian SCI genetic knockout rescue (PMID:32066456) with cell-surface antibody and PROTAC tractability. TREM2 displays strong antibody and ligand-bound structural tractability but exhibits a major directional conflict between protective myelin clearance in demyelination (PMID:40313091) and pro-inflammatory neurotoxicity in reactive SCI microglia (PMID:40624302). Among de novo enzymes, CTSL, LGMN, and LIPA offer the highest small-molecule and PROTAC tractability, with LGMN additionally linked to lysosomal GPX4 degradation and ferroptosis (PMID:38057699). MAFB shows strong genetic causality in spinal microglial neuropathic pain (PMID:30485546) but is limited to PROTAC tractability. ITGB2 has the highest clinical druggability (lifitegrast, rovelizumab, withdrawn efalizumab) but lacks direct SCI perturbation proof in the corpus and carries systemic immunosuppression risk."
+  }
+}

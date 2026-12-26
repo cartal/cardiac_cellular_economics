@@ -1,0 +1,315 @@
+{
+  "fixture_metadata": {
+    "fixture_id": "sci_human_2026_02_cholesterol_lipa_myeloid_stromal",
+    "reference_origin": "APOE is absent from the 5,001-gene Human Xenium Prime panel. Evaluates MEBOCOST Cholesterol_metabolite_enzyme_sensor_GP (LIPA -> CD36/LDLR/SCARB1) coupled with APOE-receptor/efflux genes (LRP1/TREM2/ABCA1/ABCG1) and post-hoc Add-on_18_GP correlates (empty .varm; unpublished checkpoint).",
+    "platform": "10x Xenium Prime 5K Human (5,001 genes, ProSeg v3.1.0)",
+    "nichecompass_version": "0.2.3",
+    "upstream_artefacts_status": "SPILLOVER_ASSUMED_CORRECTED_UPSTREAM__COMPOSITION_TESTED_IN_PIPELINE",
+    "sdc_airlock_status": "NON_RECONSTRUCTABLE_AGGREGATES_ONLY"
+  },
+  "niche_metadata": {
+    "niche_id": "stromal_inflammation",
+    "niche_name": "Stromal-inflammation",
+    "disease_indication": {
+      "label": "spinal cord injury",
+      "mondo_id": "MONDO:0005570",
+      "efo_id": "EFO:0004260",
+      "tissue_uberon_id": "UBERON:0002240"
+    },
+    "progression_covariate": {
+      "name": "time_post_injury_ordinal_stage",
+      "scale": "ordinal_0_to_4_6d_to_5.6m",
+      "direction": "higher_indicates_later_post_injury_remodelling_6.1d_to_5.6m"
+    }
+  },
+  "cellular_composition": [
+    {
+      "cell_type": "Endothelial cells",
+      "cell_ontology_id": "CL:0000115",
+      "proportion_in_niche": 0.2035,
+      "mean_cells_per_donor_niche": 3273,
+      "primary_spatial_neighbours": [
+        "Microglia",
+        "Oligodendrocytes",
+        "Fibroblasts"
+      ]
+    },
+    {
+      "cell_type": "Microglia",
+      "cell_ontology_id": "CL:0000129",
+      "proportion_in_niche": 0.1538,
+      "mean_cells_per_donor_niche": 2472,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Oligodendrocytes",
+        "Fibroblasts"
+      ]
+    },
+    {
+      "cell_type": "Oligodendrocytes",
+      "cell_ontology_id": "CL:0000128",
+      "proportion_in_niche": 0.1515,
+      "mean_cells_per_donor_niche": 2437,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Fibroblasts"
+      ]
+    },
+    {
+      "cell_type": "Fibroblasts",
+      "cell_ontology_id": "CL:0000057",
+      "proportion_in_niche": 0.1315,
+      "mean_cells_per_donor_niche": 2115,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "Astrocyte",
+      "cell_ontology_id": "CL:0000127",
+      "proportion_in_niche": 0.1039,
+      "mean_cells_per_donor_niche": 1670,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "Myeloid",
+      "cell_ontology_id": "CL:0000763",
+      "proportion_in_niche": 0.0652,
+      "mean_cells_per_donor_niche": 1048,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "Pericytes",
+      "cell_ontology_id": "CL:0000669",
+      "proportion_in_niche": 0.0636,
+      "mean_cells_per_donor_niche": 1023,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "T cells",
+      "cell_ontology_id": "CL:0000084",
+      "proportion_in_niche": 0.0364,
+      "mean_cells_per_donor_niche": 585,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "OPCs",
+      "cell_ontology_id": "CL:0002453",
+      "proportion_in_niche": 0.0356,
+      "mean_cells_per_donor_niche": 573,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "Myeloid_lipid",
+      "cell_ontology_id": "CL:0000235",
+      "proportion_in_niche": 0.0332,
+      "mean_cells_per_donor_niche": 533,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    },
+    {
+      "cell_type": "Inhibitory neurons",
+      "cell_ontology_id": "CL:0000498",
+      "proportion_in_niche": 0.0218,
+      "mean_cells_per_donor_niche": 350,
+      "primary_spatial_neighbours": [
+        "Endothelial cells",
+        "Microglia",
+        "Oligodendrocytes"
+      ]
+    }
+  ],
+  "gene_programmes": [
+    {
+      "programme_name": "Cholesterol_metabolite_enzyme_sensor_GP",
+      "programme_type": "combined_interaction_gp",
+      "prior_mask_sources": [
+        "OmniPath",
+        "NicheNet_v2",
+        "MEBOCOST"
+      ],
+      "candidate_sender_cell_type": "Myeloid_lipid",
+      "candidate_receiver_cell_type": "Myeloid",
+      "prior_masked_genes": [
+        {
+          "symbol": "LIPA",
+          "ensembl_id": "ENSG00000107798",
+          "nichecompass_role": "neighbourhood_source_ligand",
+          "decoder_weight": 0.815,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "CD36",
+          "ensembl_id": "ENSG00000135218",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.548,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "LDLR",
+          "ensembl_id": "ENSG00000130164",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.5,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "SCARB1",
+          "ensembl_id": "ENSG00000073060",
+          "nichecompass_role": "self_target_receptor",
+          "decoder_weight": 0.531,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "ABCA1",
+          "ensembl_id": "ENSG00000165029",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.64,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "ABCG1",
+          "ensembl_id": "ENSG00000160179",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.498,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "LRP1",
+          "ensembl_id": "ENSG00000123384",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.585,
+          "circularity_flag": "PRIOR_MASKED"
+        },
+        {
+          "symbol": "TREM2",
+          "ensembl_id": "ENSG00000095970",
+          "nichecompass_role": "self_downstream_target",
+          "decoder_weight": 0.624,
+          "circularity_flag": "PRIOR_MASKED"
+        }
+      ],
+      "de_novo_addon_genes": [
+        {
+          "symbol": "CTSL",
+          "ensembl_id": "ENSG00000135047",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.802,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "LGMN",
+          "ensembl_id": "ENSG00000100600",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.741,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "MSR1",
+          "ensembl_id": "ENSG00000038945",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.714,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "MAFB",
+          "ensembl_id": "ENSG00000204103",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.693,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "CREG1",
+          "ensembl_id": "ENSG00000143162",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.649,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        },
+        {
+          "symbol": "UCP2",
+          "ensembl_id": "ENSG00000175567",
+          "nichecompass_role": "self_de_novo_addon",
+          "decoder_weight": 0.608,
+          "circularity_flag": "DE_NOVO_UNMASKED"
+        }
+      ]
+    }
+  ],
+  "aggregate_statistics": {
+    "cohort_summary": {
+      "n_donors_band": "5_to_10",
+      "donor_stage_confounding_flag": true,
+      "inference_mode": "WITHIN_DONOR_CONTACT_CONDITIONED_MATCHED_CONTRAST"
+    },
+    "programme_niche_enrichment": {
+      "target_niche_vs_rest_log2fc": 0.08797350254925902,
+      "receiver_intrinsic_niche_de_effect": 0.0605116194968606,
+      "receiver_intrinsic_empirical_p": 0.083,
+      "spatial_kernel_bandwidth_um": 30.0
+    },
+    "progression_association": {
+      "covariate": "time_post_injury_ordinal_stage",
+      "pseudobulk_spearman_rho": 0.6,
+      "pseudobulk_p_value": 0.28475697986529386,
+      "lodo_sign_consistent": true,
+      "lodo_min_rho": 0.39999999999999997
+    },
+    "composition_audit": {
+      "sccoda_sender_shift_credible": true,
+      "sccoda_receiver_shift_credible": true,
+      "intrinsic_signal_persists_after_conditioning": false
+    },
+    "spatial_provenance": {
+      "kind": "COMPUTED",
+      "spec_sha256": "926bde677eb1143b93d98a52cebae4e8a0338af7e976bca8df9b6a568e7ae926",
+      "dataset_id": "Burnside_et_al_H_sapiens_SCI_Xenium5K_12sections_v1",
+      "dataset_sha256": "3decb10f14fe8c6fc6823e025634f58ac99525494b13a9e0bde6c1abe4f618f4",
+      "executed_utc": "2026-12-26T14:40:13+00:00",
+      "n_cells": 767855,
+      "n_donors": 5,
+      "contact_effect": 0.12433759467793463,
+      "contact_empirical_p": 0.098,
+      "spillover_tested": false,
+      "spillover_gate_passed": true,
+      "spillover_decontaminated_retention": 0.0,
+      "moran_i": 0.2758126253592407,
+      "moran_empirical_p": 0.005,
+      "gates_passed": [
+        "spatial_autocorrelation",
+        "progression_association"
+      ],
+      "gates_failed": [
+        "contact_effect",
+        "composition_confound",
+        "donor_sign_consistency"
+      ],
+      "spatial_verdict": "REFUTED",
+      "verdict_reason": "refuted on a hard gate: composition_confound. The niche-level signal is log2 0.09, but it does not survive the contrast between contacting and matched non-contacting Myeloid cells (effect 0.12, p=0.0980). Meanwhile the Myeloid_lipid fraction changes by log2 -0.80 per unit of the covariate against Endothelial cells (95% CI -0.85 to -0.76), and composition explains 100% of the niche-level score, so the claim is demoted from a change in programme usage to a change in niche composition."
+    }
+  }
+}
