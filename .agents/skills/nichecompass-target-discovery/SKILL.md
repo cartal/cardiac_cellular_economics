@@ -33,6 +33,8 @@ Use this skill whenever the user supplies a NicheCompass spatial gene programme 
 ### Step 0: Auto-Open Reproducible Real-Time Pipeline Visualiser Inline in Chat
 **Strict UI Reproducibility Mandate**: NEVER hand-write ad-hoc HTML, cards, or progress bars for `pipeline_live_status.html`. Always generate its HTML deterministically via `nichecompass_agent.ui_templates.render_live_pipeline_dag_html(PipelineLiveStatus(...))` so every run across every chat renders the exact same canonical 5-stage, 12-node SVG DAG:
 ```bash
+# The agent environment is not committed. Build it once per machine; the script is idempotent.
+[ -f env/.venvs/agent/bin/activate ] || ./env/setup_envs.sh agent
 source env/load_env.sh agent
 python3 -c "from nichecompass_agent.ui_templates import PipelineLiveStatus, render_live_pipeline_dag_html; print(render_live_pipeline_dag_html(PipelineLiveStatus(programme_label='MY_PROGRAMME', current_stage=1, stage_subtitle='Stage 1: Ingesting fixture and sealing SHA-256 spec...')))"
 ```
